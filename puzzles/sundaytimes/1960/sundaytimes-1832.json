@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "MORSEL",
+   "1-down": "MARITIME",
+   "2-down": "RAVENOUS",
+   "3-down": "ENVIRONS",
+   "4-across": "SWITCHES",
+   "5-down": "WONDERLAND",
+   "6-down": "TRIFLE",
+   "7-down": "HOOVES",
+   "8-down": "STEADY",
+   "9-across": "REVIVE",
+   "10-across": "ANTIDOTE",
+   "11-across": "TENURE",
+   "12-across": "WELLHEAD",
+   "13-down": "RUSHLIGHTS",
+   "14-across": "MOURNFULLY",
+   "15-down": "CYNOSURE",
+   "16-down": "FANTAILS",
+   "17-down": "AFFLUENT",
+   "18-across": "SHANDYGAFF",
+   "20-down": "ANIMUS",
+   "21-down": "SAVAGE",
+   "22-across": "MANDARIN",
+   "23-across": "PORTAL",
+   "24-across": "SYMPATHY",
+   "25-across": "LUPINE",
+   "26-across": "DISPENSE",
+   "27-across": "TEASET"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,57 @@
     "text": "A little extra salt?",
     "enumeration": "6"
    },
-   "solution": "MORSEL"
+   "solution": "MORSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little extra salt?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "A little",
+         "at": 0,
+         "note": "a little of something is not the whole of it, so a word falls short by a letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "extra",
+         "at": 9,
+         "gives": "MORE",
+         "note": "extra means additional, as in 'one extra helping'"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "salt",
+       "at": 15,
+       "gives": "SEL",
+       "note": "sel is the French word for salt"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone at the table is offered another pinch of seasoning.",
+     "walkthrough": "'A little' takes the last letter off MORE. Nothing in the clue says that the salt is French; the question mark is the only warning.",
+     "definitionFit": "A tiny quantity of food, such as one more pinch of seasoning, is a small mouthful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +129,11 @@
     "text": "The sailor naturally thinks every seas",
     "enumeration": "8"
    },
-   "solution": "MARITIME"
+   "solution": "MARITIME",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'The sailor naturally thinks every seas': it is cut short in the middle of a word, with no scan to give the rest.",
+    "clue": "The sailor naturally thinks every seas"
+   }
   },
   {
    "number": 2,
@@ -58,7 +147,31 @@
     "text": "Hungry as an inhabitant of the Tower?",
     "enumeration": "8"
    },
-   "solution": "RAVENOUS"
+   "solution": "RAVENOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hungry",
+      "at": 0,
+      "meaning": "in great need of food"
+     },
+     {
+      "text": "as an inhabitant of the Tower",
+      "at": 7,
+      "meaning": "the Tower of London is famous for its resident black birds, and the ending -ous can mean 'like'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Ravens are kept at the Tower of London; legend says the kingdom will fall if they leave.",
+     "definitionFit": "The word means starving, and read as a raven plus '-ous' it would mean like one of the Tower's birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inhabitant"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +185,30 @@
     "text": "Invests in the neighbourhood.",
     "enumeration": "8"
    },
-   "solution": "ENVIRONS"
+   "solution": "ENVIRONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invests",
+      "at": 0,
+      "meaning": "to invest a place is to surround it, as a besieging army does"
+     },
+     {
+      "text": "the neighbourhood",
+      "at": 11,
+      "meaning": "the area round about a place"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "\"Invests\" looks financial; it is the military sense, to surround.",
+     "definitionFit": "As a verb it means surrounds, like a besieging army; as a noun it means the surrounding district."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Invests"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +222,28 @@
     "text": "Changes in hair-style.",
     "enumeration": "8"
    },
-   "solution": "SWITCHES"
+   "solution": "SWITCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changes",
+      "at": 0,
+      "meaning": "swaps one thing for another"
+     },
+     {
+      "text": "in hair-style",
+      "at": 8,
+      "meaning": "in hairdressing, these are tresses of detached hair added to fill out a style"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To swap over is to change, and the noun names the false tresses a hairdresser works into a coiffure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +257,32 @@
     "text": "Alice, where art thou? Here!",
     "enumeration": "10"
    },
-   "solution": "WONDERLAND"
+   "solution": "WONDERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alice, where art thou? Here!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alice, where art thou? Here!",
+       "at": 0,
+       "note": "the question is the title of a Victorian song, but the Alice to find is Lewis Carroll's, down the rabbit hole"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lewis Carroll's heroine finds herself in this strange place after falling down a rabbit hole."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +296,28 @@
     "text": "A bit of pudding.",
     "enumeration": "6"
    },
-   "solution": "TRIFLE"
+   "solution": "TRIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit",
+      "at": 0,
+      "meaning": "a small amount, as in 'a bit late'"
+     },
+     {
+      "text": "pudding",
+      "at": 9,
+      "meaning": "a British dessert of sponge, fruit, custard and cream"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a small amount, and also a layered British dessert of sponge, custard and cream."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +331,33 @@
     "text": "\"On burnished —— his warhorse trode\" (Tennyson).",
     "enumeration": "6"
    },
-   "solution": "HOOVES"
+   "solution": "HOOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"On burnished —— his warhorse trode\" (Tennyson).",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"On burnished —— his warhorse trode\" (Tennyson).",
+       "at": 0,
+       "note": "a quotation with one word missing: the part of a horse that meets the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Tennyson's 'The Lady of Shalott' and describes Sir Lancelot's horse.",
+     "definitionFit": "The missing noun names a horse's feet, on which Lancelot's mount treads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +371,28 @@
     "text": "Sober, industrious and regular",
     "enumeration": "6"
    },
-   "solution": "STEADY"
+   "solution": "STEADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sober, industrious",
+      "at": 0,
+      "meaning": "describing a reliable, hard-working person"
+     },
+     {
+      "text": "regular",
+      "at": 23,
+      "meaning": "even and unvarying, like a constant pulse"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes a dependable worker of sensible habits, and also a pulse or pace that never varies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -155,7 +405,33 @@
    "clue": {
     "text": "Heaven's great lamps do dive Into their west, and straight again ——\" (Campion)."
    },
-   "solution": "REVIVE"
+   "solution": "REVIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heaven's great lamps do dive Into their west, and straight again ——\" (Campion).",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heaven's great lamps do dive Into their west, and straight again ——\" (Campion).",
+       "at": 0,
+       "note": "a quotation with one word missing: the sun and moon set, then come back to life"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Thomas Campion's 'My sweetest Lesbia'. The poet contrasts the sun, which rises again, with people, who do not.",
+     "definitionFit": "The missing verb says that the sun and moon return to life after setting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -169,7 +445,41 @@
     "text": "I don't eat as a preventive.",
     "enumeration": "8"
    },
-   "solution": "ANTIDOTE"
+   "solution": "ANTIDOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a preventive",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as",
+       "at": 12,
+       "note": "as can mean 'in the form of', so the letters are to take on another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I don't eat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fasting to ward off illness.",
+     "walkthrough": "'as' is a very light anagram signal, typical of clues from this period.",
+     "definitionFit": "Both are remedies taken to stop a poison or other harm from having its effect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eat"
+    }
+   }
   },
   {
    "number": 11,
@@ -183,7 +493,33 @@
     "text": "It keeps one in occupation.",
     "enumeration": "6"
    },
-   "solution": "TENURE"
+   "solution": "TENURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It keeps one in occupation.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It keeps one in occupation.",
+       "at": 0,
+       "note": "occupation can be a job or the occupying of property, and this right secures a person in either"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The right to hold a post or a property lets a person stay in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "occupation"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +532,37 @@
    "clue": {
     "text": "Migraine gone? It's the spring!"
    },
-   "solution": "WELLHEAD"
+   "solution": "WELLHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the spring",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WELL HEAD",
+     "parts": [
+      {
+       "words": "Migraine gone",
+       "at": 0,
+       "note": "once a migraine has gone, the part of the body that ached is healthy again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sufferer's headache lifts, and the season gets the credit.",
+     "walkthrough": "\"Spring\" looks like the season; it is the place where water rises from the ground.",
+     "definitionFit": "Both name the source where water comes out of the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,7 +576,11 @@
     "text": "Hurry up with the cat's dinner!",
     "enumeration": "10"
    },
-   "solution": "RUSHLIGHTS"
+   "solution": "RUSHLIGHTS",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Hurry up with the cat's dinner!': RUSH and LIGHTS use every word, so no words are left to define the answer, an old kind of candle.",
+    "clue": "Hurry up with the cat's dinner!"
+   }
   },
   {
    "number": 14,
@@ -230,7 +600,48 @@
      }
     ]
    },
-   "solution": "MOURNFULLY"
+   "solution": "MOURNFULLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No half measures with regret.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with sets one part alongside another, so the two are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regret",
+       "at": 22,
+       "gives": "MOURN",
+       "note": "to regret a loss is to grieve over it"
+      },
+      {
+       "words": "No half measures",
+       "at": 0,
+       "gives": "FULLY",
+       "note": "taking no half measures means doing a thing completely"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is sorry, and wholeheartedly so.",
+     "definitionFit": "A person who does something in deep sorrow does it with wholehearted regret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -244,7 +655,29 @@
     "text": "It's the dog's tail that excites admiration",
     "enumeration": "8"
    },
-   "solution": "CYNOSURE"
+   "solution": "CYNOSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dog's tail",
+      "at": 5,
+      "meaning": "the literal meaning of the Greek word behind it, a name for the constellation Ursa Minor"
+     },
+     {
+      "text": "that excites admiration",
+      "at": 20,
+      "meaning": "a person or thing that everyone looks at admiringly"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Greek original meant a hound's tail, the stars sailors steered by, and so came to mean a centre of attention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 16,
@@ -258,7 +691,11 @@
     "text": "An enthusiast over queues?",
     "enumeration": "8"
    },
-   "solution": "FANTAILS"
+   "solution": "FANTAILS",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'An enthusiast over queues?': FAN over TAILS uses every word, so no words are left to define the answer, a kind of pigeon.",
+    "clue": "An enthusiast over queues?"
+   }
   },
   {
    "number": 17,
@@ -272,7 +709,11 @@
     "text": "Flute: fan. 4 in society.",
     "enumeration": "8"
    },
-   "solution": "AFFLUENT"
+   "solution": "AFFLUENT",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Flute: fan. 4 in society.': the '4' and the stops are garbled print, and the word signalling the anagram of FLUTE FAN is lost, with no scan to restore it.",
+    "clue": "Flute: fan. 4 in society."
+   }
   },
   {
    "number": 18,
@@ -292,7 +733,11 @@
      }
     ]
    },
-   "solution": "SHANDYGAFF"
+   "solution": "SHANDYGAFF",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Tristram goes to land the catch at th for a mixed drink': the text after 'at th' is cut short, with no scan to give the missing words.",
+    "clue": "Tristram goes to land the catch at th for a mixed drink."
+   }
   },
   {
    "number": 19,
@@ -305,6 +750,40 @@
    "clue": {
     "text": "Entertained' ie employed morning in",
     "enumeration": "6"
+   },
+   "solution": "AMUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "morning",
+       "at": 25,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "words": "employed",
+       "at": 16,
+       "gives": "USED",
+       "note": "employed means put to work, as a tool is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was kept happy by having work to do before lunch.",
+     "definitionFit": "Someone who has been entertained has been kept happily diverted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -319,7 +798,52 @@
     "text": "Sum up in a word.",
     "enumeration": "6"
    },
-   "solution": "ANIMUS"
+   "solution": "ANIMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "word",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 4,
+       "note": "in a down entry, up means that the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sum",
+         "at": 0,
+         "gives": "SUM"
+        },
+        {
+         "words": "in a",
+         "at": 7,
+         "gives": "INA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked for the briefest possible summary.",
+     "walkthrough": "'up' turns SUM and IN A together. The clue gives no real meaning for the answer, which is hostility or ill feeling.",
+     "definitionFit": "The clue says only that the result is a piece of vocabulary; its meaning, ill feeling, is left unsaid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sum"
+    }
+   }
   },
   {
    "number": 21,
@@ -333,7 +857,11 @@
     "text": "There is something wise about little Virginia.",
     "enumeration": "6"
    },
-   "solution": "SAVAGE"
+   "solution": "SAVAGE",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'There is something wise about little Virginia.': SAGE about VA uses the whole clue, so no words are left to define the answer.",
+    "clue": "There is something wise about little Virginia."
+   }
   },
   {
    "number": 22,
@@ -347,7 +875,34 @@
     "text": "Celestial mugwump.",
     "enumeration": "8"
    },
-   "solution": "MANDARIN"
+   "solution": "MANDARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celestial mugwump.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Celestial mugwump.",
+       "at": 0,
+       "note": "Celestial is an old word for Chinese, from the Celestial Empire, and a mugwump is a person of importance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "\"Celestial\" suggests the heavens, but China was once called the Celestial Empire.",
+     "definitionFit": "A high-ranking official of imperial China was a Chinese bigwig."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Celestial"
+    }
+   }
   },
   {
    "number": 23,
@@ -358,10 +913,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"From out the fiery ——— of the\" (Richard In).",
+    "text": "\"From out the fiery ——— of the\" (Richard II).",
     "enumeration": "6"
    },
-   "solution": "PORTAL"
+   "solution": "PORTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"From out the fiery ——— of the\" (Richard II).",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"From out the fiery ——— of the\" (Richard II).",
+       "at": 0,
+       "note": "a quotation with one word missing: the sun comes out through a doorway in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line in Shakespeare's play ends 'of the east'. The king, appearing on the castle walls, is compared to the rising sun.",
+     "definitionFit": "The missing noun is a grand doorway, through which the sun is pictured coming out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -374,7 +955,40 @@
    "clue": {
     "text": "Myths pay when one wants understanding."
    },
-   "solution": "SYMPATHY"
+   "solution": "SYMPATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understanding",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when one wants",
+       "at": 10,
+       "note": "wanting something else from the letters means they must be put to a new use, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Myths pay",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Legends reward anyone who hopes to make sense of the world.",
+     "walkthrough": "'when one wants' is a loose anagram signal, typical of clues from this period.",
+     "definitionFit": "Both can mean compassion for what another person feels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -388,7 +1002,33 @@
     "text": "Of a certain kind of whistle?",
     "enumeration": "6"
    },
-   "solution": "LUPINE"
+   "solution": "LUPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of a certain kind of whistle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of a certain kind of whistle?",
+       "at": 0,
+       "note": "the whistle is the two-note one of admiration named after a wild animal, and the adjective belongs to that animal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The adjective means 'of a wolf', and a wolf whistle is a well-known kind of whistle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "whistle"
+    }
+   }
   },
   {
    "number": 26,
@@ -401,7 +1041,32 @@
    "clue": {
     "text": "What to do with medicine and justice."
    },
-   "solution": "DISPENSE"
+   "solution": "DISPENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to do with medicine and justice.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to do with medicine and justice.",
+       "at": 0,
+       "note": "one verb serves for both: a pharmacist hands out the first and a judge deals out the second"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pharmacists give out medicine and judges administer justice, and the same verb covers both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -415,7 +1080,33 @@
     "text": "With it, it is — at mealtime.",
     "enumeration": "6"
    },
-   "solution": "TEASET"
+   "solution": "TEASET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With it, it is — at mealtime.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With it, it is — at mealtime.",
+       "at": 0,
+       "note": "the thing is matching crockery, and its name split in two also fills the dash, saying the meal is laid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Matching pot, cups and saucers are what a host lays out for an afternoon meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
