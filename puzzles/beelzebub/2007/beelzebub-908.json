@@ -29,8 +29,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 96 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +49,39 @@
    "clue": {
     "text": "I end bad clue in anagram that's indeterminate",
     "enumeration": "11"
+   },
+   "solution": "UNDECIDABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indeterminate",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in anagram",
+       "at": 15,
+       "note": "the setter states openly that some letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I end bad clue",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword setter finishes off a poor clue whose anagram leads nowhere definite.",
+     "definitionFit": "Both describe a question that cannot be settled one way or the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +95,58 @@
    "clue": {
     "text": "Element one repeatedly holds",
     "enumeration": "4"
+   },
+   "solution": "NEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Element",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 23,
+       "note": "what is held lies inside, so the outer letters doing the holding are left out"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly",
+         "at": 12,
+         "note": "repeatedly means more than once, so the same letters are written out twice in a row"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody keeps on gripping a piece of some chemical element.",
+     "definitionFit": "It is a noble gas, number 10 in the periodic table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -69,6 +160,72 @@
    "clue": {
     "text": "Dickens character, amongst foremost of his characters, repeatedly did hard work",
     "enumeration": "7"
+   },
+   "solution": "DRUDGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "did hard work",
+      "at": 66
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "amongst",
+       "at": 19,
+       "note": "amongst means surrounded by, so one piece sits with others on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly",
+         "at": 55,
+         "note": "repeatedly means more than once, so the same thing is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "foremost of",
+           "at": 27,
+           "note": "foremost means at the very front, so only the leading letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "his characters",
+           "at": 39,
+           "gives": "DICKENS",
+           "note": "characters are letters here, and 'his' points back to Dickens, so these are the letters of the novelist's name"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Dickens character",
+       "at": 0,
+       "gives": "RUDGE",
+       "note": "Barnaby Rudge is the title character of an 1841 Dickens novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the leading people in Dickens's novels toiled away time after time.",
+     "definitionFit": "Someone who toiled at dull, menial tasks was slaving away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {
@@ -82,6 +239,54 @@
    "clue": {
     "text": "Ancient Gauls hidden up in castle chamber",
     "enumeration": "5"
+   },
+   "solution": "CELTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient Gauls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 21,
+       "note": "in a down entry, up means the letters are read from bottom to top, so backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "hidden",
+         "at": 14,
+         "note": "hidden says the letters lie concealed inside a longer run of text"
+        }
+       ],
+       "parts": [
+        {
+         "words": "castle chamber",
+         "at": 27,
+         "gives": "STLEC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early French tribesmen are concealed in an upper room of a fortress.",
+     "walkthrough": "'hidden' is the signal for letters concealed in 'castle chamber', not part of the definition; 'up' turns STLEC round.",
+     "definitionFit": "The Gauls were one of the peoples of this family in pre-Roman Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -95,6 +300,43 @@
    "clue": {
     "text": "Tricky recipe? Strive regardless",
     "enumeration": "12"
+   },
+   "solution": "IRRESPECTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regardless",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Tricky",
+       "at": 0,
+       "note": "something tricky is awkward and not straightforward, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recipe",
+       "at": 7
+      },
+      {
+       "words": "Strive",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook facing a difficult dish is urged to keep trying anyway.",
+     "definitionFit": "Both mean without taking something into account, as in carrying on whatever the weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -107,6 +349,39 @@
    "length": 12,
    "clue": {
     "text": "Scaremonger misrepresenting common thread"
+   },
+   "solution": "DOOMMERCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scaremonger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misrepresenting",
+       "at": 12,
+       "note": "to misrepresent is to present something wrongly, so the letters appear in a false order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "common thread",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alarmist gives a false account of what links several things.",
+     "definitionFit": "Both are people who constantly spread predictions of disaster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -120,6 +395,45 @@
    "clue": {
     "text": "Errs, not opening parts of church",
     "enumeration": "5"
+   },
+   "solution": "APSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parts of church",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not opening",
+       "at": 6,
+       "note": "the opening is the first letter, and 'not' says to leave it off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Errs",
+       "at": 0,
+       "gives": "LAPSES",
+       "note": "errs means slips up or falls from a standard, so lapses"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a mistake by keeping areas of a church shut.",
+     "definitionFit": "They are the rounded, vaulted recesses usually found at the east end behind the altar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -133,6 +447,74 @@
    "clue": {
     "text": "Emperor, but not entirely one that's aloof, internalised",
     "enumeration": "10"
+   },
+   "solution": "BUONAPARTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emperor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not entirely",
+         "at": 13,
+         "note": "not entirely means incompletely, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 9,
+         "gives": "BUT",
+         "note": "taken as written, before it is cut short"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "internalised",
+         "at": 44,
+         "note": "to internalise is to take in, so one piece goes inside the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 26,
+         "gives": "ONE",
+         "note": "taken as written"
+        },
+        {
+         "words": "that's aloof",
+         "at": 30,
+         "gives": "APART",
+         "note": "someone aloof keeps at a distance from others, so apart"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler is, at heart, not wholly the distant figure he seems.",
+     "definitionFit": "The Italian-style spelling of the surname of Napoleon, who ruled France from 1804."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -146,6 +528,60 @@
    "clue": {
     "text": "I'd put in mechanical performance, upsetting film-maker",
     "enumeration": "6"
+   },
+   "solution": "EDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "film-maker",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upsetting",
+       "at": 35,
+       "note": "in a down entry, to upset is to turn upside down, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put in",
+         "at": 4,
+         "note": "put in says that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mechanical performance",
+         "at": 11,
+         "gives": "ROTE",
+         "note": "rote is doing something mechanically, by repetition and without thought"
+        },
+        {
+         "words": "I'd",
+         "at": 0,
+         "gives": "ID",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lifeless acting job from the speaker distresses the person shooting the movie.",
+     "definitionFit": "This person helps make a movie by cutting and joining the shots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upsetting"
+    }
    }
   },
   {
@@ -159,6 +595,62 @@
    "clue": {
     "text": "Bosses, showing no leadership — in fact, perverted modern-day Mussolini!",
     "enumeration": "11"
+   },
+   "solution": "NEOFASCISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "modern-day Mussolini",
+      "at": 51,
+      "note": "the clue names one such person, where the grid entry is plural"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perverted",
+       "at": 41,
+       "note": "perverted means turned from the proper course, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "showing no leadership",
+         "at": 8,
+         "note": "the leader of a word is its first letter, and this says it is absent"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bosses",
+         "at": 0,
+         "note": "taken as written, before it loses a letter"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "in fact",
+       "at": 32,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Managers who cannot lead are really a twisted present-day version of an Italian dictator.",
+     "definitionFit": "Mussolini led Italy's far-right dictatorship, and these are people reviving his politics today."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leadership"
+    }
    }
   },
   {
@@ -172,6 +664,54 @@
    "clue": {
     "text": "African Muslim repeatedly backing Jewish title",
     "enumeration": "6"
+   },
+   "solution": "BERBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African Muslim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "repeatedly",
+       "at": 15,
+       "note": "repeatedly means more than once, so the same letters appear twice"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 26,
+         "note": "backing means moving backwards, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jewish title",
+         "at": 34,
+         "gives": "REB",
+         "note": "Reb is a Yiddish title of respect, like Mr"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A follower of Islam from Africa keeps supporting an honour given to Jews.",
+     "definitionFit": "A member of a mostly Islamic people native to Morocco, Algeria and their neighbours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -184,6 +724,47 @@
    "length": 11,
    "clue": {
     "text": "Having success in ending call by bishop"
+   },
+   "solution": "BRINGINGOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having success in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bishop",
+       "at": 33,
+       "gives": "B",
+       "note": "B is the chess abbreviation for bishop"
+      },
+      {
+       "words": "ending call",
+       "at": 18,
+       "gives": "RINGINGOFF",
+       "note": "to ring off is British English for hanging up the telephone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone manages to get a chatty clergyman off the telephone.",
+     "definitionFit": "Both mean achieving something difficult, such as a daring plan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -197,6 +778,42 @@
    "clue": {
     "text": "Having points, but poorly fashioned, half twisted",
     "enumeration": "4"
+   },
+   "solution": "URDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "half twisted",
+       "at": 37,
+       "note": "only one half is twisted, meaning turned round, while the other half stays as it is"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poorly fashioned",
+       "at": 19,
+       "gives": "RUDE",
+       "note": "rude can mean roughly or crudely made, as in a rude hut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object has sharp tips but is badly made and partly bent.",
+     "definitionFit": "A heraldic term for a cross or other charge whose ends are pointed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -209,6 +826,11 @@
    "length": 10,
    "clue": {
     "text": "Organ pipe I repaired? The issue here's a couple Winners of 905 R Elbourne, Reading; J Hall, Barnoldswick, Lancashire; and W Dady, Basingstoke."
+   },
+   "solution": "PIGEONPAIR",
+   "annotationWithheld": {
+    "why": "The clue as held runs on into the page's notice of the winners of puzzle 905. The clue itself is 'Organ pipe I repaired? The issue here's a couple' (an anagram, 'repaired', then the definition). Everything from 'Winners of 905' on must be cut from the puzzle file; no scan is cached to support a printedClue that long.",
+    "clue": "Organ pipe I repaired? The issue here's a couple Winners of 905 R Elbourne, Reading; J Hall, Barnoldswick, Lancashire; and W Dady, Basingstoke."
    }
   },
   {
@@ -222,6 +844,59 @@
    "clue": {
     "text": "Sweet drink-run out? One's brought in for one",
     "enumeration": "7"
+   },
+   "solution": "ROSOLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "run out",
+       "at": 12,
+       "gives": "RO",
+       "note": "RO is the cricket scorer's abbreviation for run out, a way of being dismissed"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "brought in",
+         "at": 27,
+         "note": "brought in says that one piece is carried inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for one",
+         "at": 38,
+         "gives": "SOLO",
+         "note": "something for one performer is a solo"
+        },
+        {
+         "words": "One's",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sugary drinks have all gone, so a bottle is fetched for somebody.",
+     "definitionFit": "It is a sugary Italian cordial made with spirits, raisins and flavourings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -235,6 +910,48 @@
    "clue": {
     "text": "Article in request for goods one's dictated",
     "enumeration": "10"
+   },
+   "solution": "INDITEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one's dictated",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "request for goods",
+       "at": 11,
+       "gives": "INDENT",
+       "note": "an indent is a British term for an official order for supplies"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "ITEM",
+       "note": "an article is a single thing, so an item"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has spoken aloud the order form for an object they want.",
+     "definitionFit": "To indite is an old word for composing or dictating, so this is a piece of such writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -248,6 +965,49 @@
    "clue": {
     "text": "Snags when doubling good alcoholic drinks",
     "enumeration": "5"
+   },
+   "solution": "NOGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alcoholic drinks",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "doubling",
+       "at": 11,
+       "note": "doubling means making two of something, so a single letter becomes a pair"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snags",
+       "at": 0,
+       "gives": "NOGS",
+       "note": "a nog, like a snag, is a stump or short projecting piece of a branch"
+      },
+      {
+       "gives": "G"
+      },
+      {
+       "gives": "GG",
+       "note": "the single letter after it has been made into two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are drawbacks to pouring twice as many fine strong drinks.",
+     "definitionFit": "They are strong ales, or egg-based tipples, in a less common spelling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Snags"
+    }
    }
   },
   {
@@ -261,6 +1021,41 @@
    "clue": {
     "text": "It's a bird no longer seen in Pacific nation",
     "enumeration": "5"
+   },
+   "solution": "SAMOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific nation",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's",
+       "at": 0,
+       "gives": "SA",
+       "note": "'it' is sex appeal, abbreviated to SA; the 's only joins the pieces"
+      },
+      {
+       "words": "a bird no longer seen",
+       "at": 5,
+       "gives": "MOA",
+       "note": "the moa was a huge flightless bird of New Zealand, now extinct"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird species has died out in an island country.",
+     "definitionFit": "This island state in Polynesia has Apia as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "It's"
+    }
    }
   },
   {
@@ -273,6 +1068,41 @@
    "length": 12,
    "clue": {
     "text": "Environmentalist does for vegetables"
+   },
+   "solution": "GREENPEPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetables",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Environmentalist",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "a Green is a supporter of environmental politics"
+      },
+      {
+       "words": "does for",
+       "at": 17,
+       "gives": "PEPPERS",
+       "note": "to pepper someone is to finish them off, an old sense found in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eco-campaigner will serve in place of a portion of veg.",
+     "definitionFit": "These are unripe capsicums, eaten in salads or stuffed and baked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "does"
+    }
    }
   },
   {
@@ -286,6 +1116,61 @@
    "clue": {
     "text": "Parasites finish Australian off, agonisingly at first",
     "enumeration": "7"
+   },
+   "solution": "ENDOZOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parasites",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "finish",
+       "at": 10,
+       "gives": "END",
+       "note": "to finish is to end"
+      },
+      {
+       "words": "Australian",
+       "at": 17,
+       "gives": "OZ",
+       "note": "Oz is an informal name for Australia, also used as an adjective"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 45,
+         "note": "at first points to the beginning of each word, so only initial letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "off",
+         "at": 28
+        },
+        {
+         "words": "agonisingly",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bloodsuckers slowly and painfully kill somebody from Down Under.",
+     "definitionFit": "They are creatures that live inside the body of a host animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -299,6 +1184,39 @@
    "clue": {
     "text": "Describing language that could make comedian grin?",
     "enumeration": "12"
+   },
+   "solution": "INDOGERMANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 25,
+       "note": "could make says that the letters can be built into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comedian grin",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Colourful words might bring a smile to a stand-up comic's face.",
+     "definitionFit": "An older term for the family of tongues now usually called Indo-European."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -312,6 +1230,67 @@
    "clue": {
     "text": "Drug agents ran up a considerable amount of expense",
     "enumeration": "6"
+   },
+   "solution": "NARCOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug agents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "in a down entry, up means the letters climb, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ran",
+         "at": 12,
+         "note": "taken as written, before it is turned"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a considerable amount of",
+         "at": 19,
+         "note": "a considerable amount is most but not all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expense",
+         "at": 44,
+         "gives": "COST",
+         "note": "an expense is a cost"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undercover officers chasing dealers spent a great deal of money.",
+     "definitionFit": "American slang for police officers who enforce the laws on narcotics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ran"
+    }
    }
   },
   {
@@ -325,6 +1304,58 @@
    "clue": {
     "text": "Sister sheltering a tense old relative",
     "enumeration": "5"
+   },
+   "solution": "NAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old relative",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "sheltering",
+         "at": 7,
+         "note": "sheltering means giving cover to, so one piece has another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sister",
+         "at": 0,
+         "gives": "NUN",
+         "note": "a sister can be a member of a convent, so a nun"
+        },
+        {
+         "words": "a",
+         "at": 18,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "tense",
+       "at": 20,
+       "gives": "T",
+       "note": "T is the grammatical abbreviation for tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman gives refuge to her anxious elderly family member.",
+     "definitionFit": "An obsolete form of the word for a parent's sister; 'old' marks the word, not her age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -338,6 +1369,45 @@
    "clue": {
     "text": "Trace line from ring",
     "enumeration": "5"
+   },
+   "solution": "TINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "from says that something is taken away from the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ring",
+       "at": 16,
+       "gives": "TINGLE",
+       "note": "to tingle can mean to ring or tinkle, as ears do"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to find where a telephone call came from.",
+     "definitionFit": "Both mean a slight amount, as of colour or sadness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trace"
+    }
    }
   },
   {
@@ -351,6 +1421,67 @@
    "clue": {
     "text": "Irish influence mostly recalled in Irish leader",
     "enumeration": "5"
+   },
+   "solution": "ARDRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish leader",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "recalled",
+       "at": 23,
+       "note": "recalled means called back, so the letters are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Irish",
+         "at": 0,
+         "gives": "IR"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 16,
+           "note": "mostly means not completely, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "influence",
+           "at": 6,
+           "gives": "DRAG",
+           "note": "drag is American slang for influence or pull"
+          },
+          {
+           "gives": "G"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People remember most of the sway that Ireland held over its head of government.",
+     "definitionFit": "This was the title of the High King of ancient Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recalled"
+    }
    }
   },
   {
@@ -364,6 +1495,46 @@
    "clue": {
     "text": "America, say, is getting protection",
     "enumeration": "5"
+   },
+   "solution": "AEGIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protection",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "America",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "say",
+       "at": 9,
+       "gives": "EG",
+       "note": "say means for example, which is e.g."
+      },
+      {
+       "words": "is",
+       "at": 14,
+       "gives": "IS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country such as the United States is being given a defence.",
+     "definitionFit": "Originally the shield of Zeus or Athena, it came to mean any safeguard or sponsorship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -377,6 +1548,41 @@
    "clue": {
     "text": "Point these represented would describe a quality?",
     "enumeration": "10"
+   },
+   "solution": "EPITHETONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "would describe a quality",
+      "at": 24,
+      "note": "the clue says what these things do, where the grid entry is a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "represented",
+       "at": 12,
+       "note": "represented is read as re-presented, so the letters are presented again in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Point these",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Might the argument these people stood for sum up some virtue?",
+     "definitionFit": "These are adjectives expressing a characteristic, in an old spelling of 'epithets'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "represented"
+    }
    }
   },
   {
@@ -390,6 +1596,53 @@
    "clue": {
     "text": "Lump of wood upset river flow",
     "enumeration": "4"
+   },
+   "solution": "NURR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lump of wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 13,
+       "note": "in a down entry, upset means turned upside down, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "river",
+         "at": 19,
+         "gives": "R",
+         "note": "R is the map abbreviation for river"
+        },
+        {
+         "words": "flow",
+         "at": 25,
+         "gives": "RUN",
+         "note": "to flow is to run, as water does"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A floating log disturbed the current of a stream.",
+     "definitionFit": "A dialect term for a hard knot on a tree, or a wooden ball used in games."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -403,6 +1656,57 @@
    "clue": {
     "text": "Pacific region round a nice redeveloped area",
     "enumeration": "7"
+   },
+   "solution": "OCEANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific region",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "round",
+       "at": 15,
+       "gives": "O",
+       "note": "O is a letter that is round in shape"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "redeveloped",
+         "at": 28,
+         "note": "redeveloped means built again in a new form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a nice",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "area",
+       "at": 40,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside district surrounds a pleasant neighbourhood that has been rebuilt.",
+     "definitionFit": "It takes in Polynesia, Micronesia and Melanesia, usually along with Australia and New Zealand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -416,6 +1720,41 @@
    "clue": {
     "text": "Without payment one gets crucial points",
     "enumeration": "4"
+   },
+   "solution": "FOCI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crucial points",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Without payment",
+       "at": 0,
+       "gives": "FOC",
+       "note": "FOC is the commercial abbreviation for free of charge"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody picks up vital marks in a contest for nothing.",
+     "definitionFit": "They are centres of attention or activity, or the places where rays of light meet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -429,6 +1768,60 @@
    "clue": {
     "text": "Cooking smells? On reflection, wrong to envelop staff",
     "enumeration": "6"
+   },
+   "solution": "NIDORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooking smells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "On reflection",
+       "at": 16,
+       "note": "a reflection in a mirror is back to front, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to envelop",
+         "at": 37,
+         "note": "to envelop is to wrap round, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wrong",
+         "at": 31,
+         "gives": "SIN",
+         "note": "a wrong is an immoral act, so a sin"
+        },
+        {
+         "words": "staff",
+         "at": 48,
+         "gives": "ROD",
+         "note": "a staff is a stick, so a rod"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should kitchen odours be allowed to surround the employees? Perhaps not, after some thought.",
+     "definitionFit": "A rare word for strong odours, particularly of meat or fat on the fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -442,6 +1835,64 @@
    "clue": {
     "text": "Setter dodging reversing vehicles, knowing the city ways?",
     "enumeration": "11"
+   },
+   "solution": "STREETSMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knowing the city ways",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dodging",
+         "at": 7,
+         "note": "dodging means darting this way and that, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Setter",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversing",
+         "at": 15,
+         "note": "reversing means going backwards, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicles",
+         "at": 25,
+         "gives": "TRAMS",
+         "note": "trams are passenger vehicles that run on rails in the road"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog avoids cars backing up, being used to life in town.",
+     "definitionFit": "Someone like this has the savvy to survive in a tough urban area."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Setter"
+    }
    }
   }
  ]
