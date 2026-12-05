@@ -139,6 +139,66 @@ try:
 finally:
     shutil.rmtree(scratch, ignore_errors=True)
 
+# reindex_from_deploy leaves a stale shim alone (lazy), makes a missing one, and
+# says so in puzzles/shims.lazy; --with-shims (lazy=False) makes them all
+# current and clears it. No puzzle is changed since the deploy here, so no row
+# is re-made and only the shims differ.
+import copy
+tmp = Path(tempfile.mkdtemp())
+keep_fns = {n: getattr(F, n) for n in ("_deployed_index", "_deployed_usable", "_changed_ids",
+                                       "_queue_moved_ids", "_sibling_shim_dirs", "_shim_sig_file")}
+try:
+    (tmp / "times" / "2008").mkdir(parents=True)
+    for f in src[:4]:
+        shutil.copy(f, tmp / "times" / "2008" / f.name)
+    puzzle_paths.PUZZLE_DIR = tmp
+    os.environ["CT_REINDEX_IDS"] = ",".join(f.stem for f in src)
+    deployed = F.reindex()
+    files = {f.stem: f for f in F.puzzle_files()}
+    ids = sorted(files)
+    good = {i: puzzle_paths.shim_path(files[i]).read_text(encoding="utf-8") for i in ids}
+    F._deployed_index = lambda: copy.deepcopy(deployed)
+    F._deployed_usable = lambda index: "0" * 40
+    F._changed_ids = lambda commit: set()
+    F._queue_moved_ids = lambda commit: set()
+    F._sibling_shim_dirs = lambda: []
+    F._shim_sig_file = lambda tree=None: tmp / "sigs.json"
+    mark = tmp / F.LAZY_SHIMS
+    shim_of = lambda i: puzzle_paths.shim_path(files[i])
+    old_text = "window.CRYPTIC_PUZZLES = {};  // an older shim\n"
+
+    def spoil():
+        shim_of(ids[0]).write_text(old_text, encoding="utf-8")     # stale, unrecorded
+        shim_of(ids[1]).write_text(old_text, encoding="utf-8")     # stale, recorded as such
+        shim_of(ids[2]).unlink()                                    # missing
+        sig = F._stat_sig(shim_of(ids[1]))
+        time.sleep(0.01)
+        F._write_shim_sigs({shim_of(ids[1]).name: ["bbbbbbbb", *sig]})
+
+    spoil()
+    line = F.reindex_from_deploy()
+    check("lazy: a stale shim is left", old_text, shim_of(ids[0]).read_text(encoding="utf-8"))
+    check("lazy: a stale shim the record knows is left", old_text, shim_of(ids[1]).read_text(encoding="utf-8"))
+    check("lazy: a missing shim is made", good[ids[2]], shim_of(ids[2]).read_text(encoding="utf-8"))
+    check("lazy: the untouched shim is as it was", good[ids[3]], shim_of(ids[3]).read_text(encoding="utf-8"))
+    check("lazy: says some were left", True, mark.exists() and "left 2 unchecked" in line)
+    check("lazy: no row re-made", True, "re-made 0 row(s)" in line)
+    line = F.reindex_from_deploy(lazy=False)
+    check("with shims: every shim is the row's", good, {i: shim_of(i).read_text(encoding="utf-8") for i in ids})
+    check("with shims: the marker is gone", False, mark.exists())
+    line = F.reindex_from_deploy()
+    check("lazy, all current: no marker", False, mark.exists())
+    shim_of(ids[0]).write_text(old_text, encoding="utf-8")
+    shim_of(ids[1]).write_text(old_text, encoding="utf-8")
+    check("--write-shims makes the asked ones only", 1, F.write_shims([ids[0], "no-such-1"]))
+    check("  that one is current", good[ids[0]], shim_of(ids[0]).read_text(encoding="utf-8"))
+    check("  the other is not touched", old_text, shim_of(ids[1]).read_text(encoding="utf-8"))
+    check("  a current one is not rewritten", 0, F.write_shims([ids[0]]))
+finally:
+    for n, fn in keep_fns.items():
+        setattr(F, n, fn)
+    shutil.rmtree(tmp, ignore_errors=True)
+
 if fails:
     print(f"{fails} failed")
     sys.exit(1)

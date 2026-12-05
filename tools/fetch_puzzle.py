@@ -19,7 +19,10 @@ Usage:
   python3 tools/fetch_puzzle.py --reindex-changed  # same, re-reading only files newer than the index
                                                  # from the puzzle files already on disk
   python3 tools/fetch_puzzle.py --reindex-from-deploy  # the live site's (CI-built) index, re-making
-                                                 # only puzzles changed since; else --reindex-changed
+                                                 # only puzzles changed since; else --reindex-changed.
+                                                 # Shims missing or of a changed puzzle only (puzzles/shims.lazy
+                                                 # says some were not checked); --with-shims checks them all
+  python3 tools/fetch_puzzle.py --write-shims ID...  # the shims of just these puzzles, where not current
   python3 tools/fetch_puzzle.py --refresh-unsolved  # re-fetch puzzles still missing
                                                  # solutions (Saturday prize puzzles
                                                  # publish theirs about a week late)
@@ -3694,6 +3697,8 @@ def reindex():
         index["build"] = index_build()
     _phase("tags, reprints, order")
     write_index(index)
+    if not only:  # every row made or reused with the shim it hashed: none left unchecked
+        (puzzle_paths.PUZZLE_DIR / LAZY_SHIMS).unlink(missing_ok=True)
     _phase("write")
     return index
 
@@ -3925,7 +3930,7 @@ def _stat_sig(path):
     return [st.st_mtime_ns, st.st_ctime_ns, st.st_size, st.st_ino]
 
 
-def _shim_current(path, v, sigs=None, seen=None):
+def _shim_current(path, v, sigs=None, seen=None, read=True):
     """Does the puzzle's shim hash (md5[:8]) to v? Hashing every shim read all
     ~78k (1.6 GB) on every run whatever had changed (11-14, the IO monitor).
     `sigs` (_read_shim_sigs) holds what each shim hashed to at a stat: a shim
@@ -3933,7 +3938,9 @@ def _shim_current(path, v, sigs=None, seen=None):
     deploy that moves every row's `v` costs no reads here either (11-15, 1.8 GB
     a run: the record then held only `v`, and a new `v` re-read every shim).
     Any write changes the stat, and only then is the shim read. `seen`
-    collects the record for _write_shim_sigs."""
+    collects the record for _write_shim_sigs. With `read` false a shim whose
+    stat the record does not vouch for is not read: None, "not known", is
+    answered (a missing shim is still False)."""
     shim = shim_path(path)
     try:
         sig = _stat_sig(shim)
@@ -3944,6 +3951,8 @@ def _shim_current(path, v, sigs=None, seen=None):
         if seen is not None:
             seen[shim.name] = known
         return known[0] == v
+    if not read:
+        return None
     try:
         got = hashlib.md5(shim.read_bytes()).hexdigest()[:8]
     except OSError:
@@ -4035,7 +4044,37 @@ def _record_made(seen, made):
             seen[shim.name] = [h, *sig]
 
 
-def reindex_from_deploy():
+#: Left in puzzles/ by a reindex_from_deploy() that did not check every shim
+#: against its row (lazy): some shim there may not be the row's `v`. Nothing
+#: reads a shim's content in Python; the node harnesses that do boot through
+#: tools/reindex.js, which sees this file and brings the shims up (or, for a
+#: few puzzles, writes theirs: --write-shims). Cleared by a rebuild that
+#: leaves every shim as its row says.
+LAZY_SHIMS = "shims.lazy"
+
+
+def write_shims(ids):
+    """Write the shim of each puzzle in `ids` that is not already what
+    shim_text() makes (the on-demand path of a harness that reads a few).
+    Returns how many were written."""
+    files = {f.stem: f for f in puzzle_files()}
+    n = 0
+    for pid in ids:
+        f = files.get(pid)
+        if f is None:
+            continue
+        text = shim_text(f, read_puzzle_view(f))
+        try:
+            if shim_path(f).read_text(encoding="utf-8") == text:
+                continue
+        except OSError:
+            pass
+        write_whole(shim_path(f), text)
+        n += 1
+    return n
+
+
+def reindex_from_deploy(lazy=True):
     """The index the deploy built (pages.yml's full reindex, live at
     deployed_index_url()), brought up to this checkout, instead of making every row
     here: a change to the code a row reaches makes all ~63k rows again, ~2000
@@ -4046,7 +4085,16 @@ def reindex_from_deploy():
     longer on disk loses its row, and a shim missing or not the row's `v` is
     copied from another tree whose record vouches for it, else written (~5 ms
     each, ~340 CPU-s for a tree with none). Otherwise
-    reindex_changed(). Returns a line saying which."""
+    reindex_changed(). Returns a line saying which.
+
+    `lazy` (the default) makes only the shims that are missing and those of
+    the puzzles whose rows it makes: of the rest, a shim the tree's record
+    shows is not the row's `v` is left, and one it cannot tell without
+    reading is not read. That is the 2 GB a rebuild of a tree with ~100k
+    shims read and wrote after a change to what every shim holds, for files
+    only a node harness reads. LAZY_SHIMS says so, and tools/reindex.js has
+    the harness that reads them bring them up (lazy=False, --with-shims).
+    CI makes every row, so every shim, itself."""
     index = _deployed_index()
     commit = index and _deployed_usable(index)
     if not commit:
@@ -4064,8 +4112,16 @@ def reindex_from_deploy():
     # checked this run (the changed rows') stay: dropping them re-read those.
     names = {shim_path(f).name for f in files.values()}
     seen = {k: s for k, s in sigs.items() if k in names}
-    stale = [(files[r["id"]], r["v"]) for key in kept for r in kept[key]
-             if r["id"] not in changed and not _shim_current(files[r["id"]], r.get("v"), sigs, seen)]
+    stale, unchecked = [], 0
+    for key in kept:
+        for r in kept[key]:
+            if r["id"] in changed:
+                continue
+            cur = _shim_current(files[r["id"]], r.get("v"), sigs, seen, read=not lazy)
+            if cur is None or (cur is False and lazy and shim_path(files[r["id"]]).exists()):
+                unchecked += 1   # lazy: not known, or known stale; left as it is
+            elif not cur:
+                stale.append((files[r["id"]], r["v"]))
     import parallel
     # A stale shim is often current in another tree (the unit trees go days
     # between rebuilds): copy that one, and only make the shims no tree has.
@@ -4079,8 +4135,14 @@ def reindex_from_deploy():
     _merge_rows(index, [files[i] for i in sorted(changed)])
     _record_made(seen, made)  # after the merge: by then most are past SIG_RACY_NS
     _write_shim_sigs(seen)
+    mark = puzzle_paths.PUZZLE_DIR / LAZY_SHIMS
+    if unchecked:
+        write_whole(mark, f"{unchecked}\n")
+    else:
+        mark.unlink(missing_ok=True)
     return (f"deployed index from {commit[:11]}: re-made {len(changed)} row(s), "
-            f"copied {copied} shim(s), wrote {len(todo)} shim(s), dropped {dropped} row(s) with no file here")
+            f"copied {copied} shim(s), wrote {len(todo)} shim(s), left {unchecked} unchecked or stale, "
+            f"dropped {dropped} row(s) with no file here")
 
 
 def _fresh_stamp():
@@ -4111,8 +4173,8 @@ def _index_fresh():
     return bool(now) and now == was and not _files_newer(now["index"])
 
 
-def reindex_from_deploy_once():
-    """reindex_from_deploy(), one at a time on this box: two at once (11-14)
+def reindex_from_deploy_once(lazy=True):
+    """reindex_from_deploy(lazy), one at a time on this box: two at once (11-14)
     each read the corpus in parallel on a swapping host. A second run waits
     for the first; if that left this tree's index current (_index_fresh) it
     returns without doing it again. The lock is ~/.cache's, shared by every
@@ -4126,9 +4188,9 @@ def reindex_from_deploy_once():
         except OSError:
             print("reindex-from-deploy already running; waiting for it", file=sys.stderr)
             fcntl.flock(fh, fcntl.LOCK_EX)
-            if _index_fresh():
+            if _index_fresh() and (lazy or not (puzzle_paths.PUZZLE_DIR / LAZY_SHIMS).exists()):
                 return "index already current here (a concurrent run made it)"
-        line = reindex_from_deploy()
+        line = reindex_from_deploy(lazy)
         stamp = _fresh_stamp()
         if stamp:
             try:
@@ -4695,8 +4757,11 @@ def main(argv):
         print(line)
         log_rebuild(argv[0], line)
         return 0
+    if argv[0] == "--write-shims":
+        print(f"wrote {write_shims(argv[1:])} shim(s)")
+        return 0
     if argv[0] == "--reindex-from-deploy":
-        line = reindex_from_deploy_once()
+        line = reindex_from_deploy_once(lazy="--with-shims" not in argv[1:])
         print(line)
         log_rebuild(argv[0], line)
         return 0

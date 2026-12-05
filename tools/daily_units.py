@@ -170,6 +170,10 @@ GENERATED = {
     "checks": False,
     # The validators and tools/smoke_test.js read index.js, the shims and
     # abbreviations.js, and a run that edits tools/ pushes through its tests.
+    # Only the node harnesses read a shim's content, and they boot through
+    # tools/reindex.js, which has any shim the rebuild left unchecked
+    # (puzzles/shims.lazy) made first: the rebuild itself makes only the
+    # shims that are missing or of a changed puzzle.
     "annotate": True,
     "miss": True,
 }

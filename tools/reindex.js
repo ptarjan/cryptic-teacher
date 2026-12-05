@@ -116,6 +116,14 @@ function staleReason() {
 
 const current = () => staleReason() === null;
 
+// puzzles/shims.lazy: the last --reindex-from-deploy made only the shims that
+// were missing or of a changed puzzle, and did not check the rest against
+// their rows (a change to what every shim holds would have rewritten ~100k).
+// The index is right then, but a shim may be an older one. A harness that
+// reads shims must not use one unchecked: reindex() brings them all up, and
+// scoped() writes those of its puzzles (fetch_puzzle.py --write-shims).
+const shimsUnchecked = () => fs.existsSync(path.join(PUZZLES, "shims.lazy"));
+
 // A checkout with no puzzles/ at all (the fast test tier's) has no corpus to
 // index. Rebuilding would make one that lists nothing, and every harness that
 // booted on it would pass against an empty site; say so instead.
@@ -136,7 +144,7 @@ function reindex() {
   if (built) return;
   built = true;
   requireCorpus();
-  const why = staleReason();
+  const why = staleReason() || (shimsUnchecked() ? "the shims were not all checked against the deploy's rows" : null);
   if (why === null) return;
   refuseWhileBuilding(why);
   // Said where the test output is: a rebuild is ~25s of every boot that pays it.
@@ -148,8 +156,8 @@ function reindex() {
   // output is, not silently leave a stale index behind.
   // CI makes every row (free minutes); a local tree starts from the deploy's
   // index, since a plain --reindex is refused there (a ~2000 CPU-s cold scan).
-  const mode = process.env.GITHUB_ACTIONS ? "--reindex" : "--reindex-from-deploy";
-  execFileSync("python3", [path.join(ROOT, "tools", "fetch_puzzle.py"), mode],
+  const mode = process.env.GITHUB_ACTIONS ? ["--reindex"] : ["--reindex-from-deploy", "--with-shims"];
+  execFileSync("python3", [path.join(ROOT, "tools", "fetch_puzzle.py"), ...mode],
     { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
 }
 
@@ -168,7 +176,14 @@ function reindex() {
 function scoped(ids) {
   built = true;
   requireCorpus();
-  if (current()) return;
+  if (current()) {
+    if (shimsUnchecked()) {
+      refuseWhileBuilding("their shims are written beside the index");
+      execFileSync("python3", [path.join(ROOT, "tools", "fetch_puzzle.py"), "--write-shims", ...ids],
+        { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
+    }
+    return;
+  }
   refuseWhileBuilding("an index of a few puzzles would overwrite it");
   execFileSync("python3", [path.join(ROOT, "tools", "fetch_puzzle.py"), "--reindex"],
     { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
