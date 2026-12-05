@@ -634,7 +634,11 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
           for (let k = 0; k < s.text.length; k++) (covered[cls] = covered[cls] || new Set()).add(s.i + k);
       }
       const anyMarked = new Set([].concat(...Object.values(covered).map((v) => [...v])));
-      for (const { text: frag } of ann.indicators || []) {
+      // A clue whose wordplay is quoted from another clue (wordplaySource: a preamble that
+      // swaps wordplay between clues) has its indicators in THAT clue, and the app lights only
+      // this clue's definition (app-view.js wordplayQuoted). A word of them that this clue
+      // happens to contain ("in" inside "requiring") is not an indicator of this clue.
+      for (const { text: frag } of e.wordplaySource ? [] : ann.indicators || []) {
         if (!clueText(e).includes(frag)) continue;
         // An indicator is short and specific, so shortest-first guarantees it
         // wins any overlap outright: it must appear whole, in its own colour,
