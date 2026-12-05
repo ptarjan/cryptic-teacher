@@ -40,11 +40,72 @@ def tally_path():
     return Path(os.environ.get("HOME") or "/tmp") / ".cache" / "corpus_queue" / "first_reads.json"
 
 
+def shapes_path():
+    return tally_path().with_name("first_reads_shapes.json")
+
+
+#: {edition rel: whether Gale's index cites its page with no number} of the pages seen so far (shapes_path keeps it).
+_SHAPES = {}
+_SHAPES_LOADED = []
+NO_NUMBER = " (citation prints no number)"
+
+
+def unnumbered(sources):
+    """Whether the Gale index entries `sources` (an edition's sources-*.json) cite their pages with no digit in the title:
+    a page of such a print (1925-26 Telegraph "Today's Crossword Puzzle") has no number to file a puzzle under, while the
+    same paper's later pages (cited "... No. 1,618") do. False when `sources` holds no citation."""
+    cited = [s.get("cited") for s in sources if isinstance(s, dict) and s.get("cited")]
+    return bool(cited) and not any(re.search(r"\d", c) for c in cited)
+
+
+def _load_shapes():
+    if not _SHAPES_LOADED:
+        _SHAPES_LOADED.append(True)
+        try:
+            data = json.loads(shapes_path().read_text())
+            _SHAPES.update({k: bool(v) for k, v in data.items()} if isinstance(data, dict) else {})
+        except (OSError, ValueError):
+            pass
+
+
+def warm_shapes(rels, root, budget_s=5.0, clock=time.monotonic):
+    """Read the Gale index (sources-*.json under `root`/rel) of the Gale pages in `rels` not seen yet, for at most
+    `budget_s` seconds of one plan pass (a Samba read is ~3 ms), and keep what was read in shapes_path()."""
+    _load_shapes()
+    end, new = clock() + budget_s, 0
+    for rel in rels:
+        if rel in _SHAPES or not rel.startswith("Gale"):
+            continue
+        if clock() > end:
+            break
+        try:
+            sources = []
+            for f in sorted(Path(root, rel).glob("sources-*.json")):
+                data = json.loads(f.read_text())
+                sources += data if isinstance(data, list) else []
+        except (OSError, ValueError):
+            continue
+        _SHAPES[rel] = unnumbered(sources)
+        new += 1
+    if new:
+        try:
+            path = shapes_path()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(_SHAPES))
+            os.replace(tmp, path)
+        except OSError:
+            pass
+    return new
+
+
 def group_of(rel):
-    """A page's group: its series' decade (backlog_value.group)."""
+    """A page's group: its series' decade (backlog_value.group), a page whose Gale citation prints no number a group of
+    its own (warm_shapes): its yield is measured apart from the decade's numbered pages (no paper or year named)."""
+    _load_shapes()
     m = re.match(r"([A-Za-z]+?)(\d{4})[A-Z]", rel)
     if m:
-        return f"{m[1]} {m[2][:3]}0s"
+        return f"{m[1]} {m[2][:3]}0s" + (NO_NUMBER if _SHAPES.get(rel) else "")
     m = re.search(r"(1[89]|20)\d\d", rel.rsplit("/", 1)[-1]) if "/" in rel else None
     return rel.split("/")[0].split(":")[0][:14] + (f" {m[0][:3]}0s" if m else "")
 

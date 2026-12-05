@@ -100,5 +100,15 @@ turns = F.scouts_scans([{"kind": "scan", "paper": "p", "rel": r} for u in two fo
 check("each group's first scout is scanned before any group's second, its hosts with it",
       [s["rel"][-2:] for s in turns if s["rel"].startswith("h/")] == ["50", "60", "51", "61"])
 
+# A page whose Gale citation prints no number is a group of its own, measured apart from its decade's numbered pages.
+check("unnumbered: no digit in any citation", F.unnumbered([{"cited": "Today's Crossword Puzzle"}]))
+check("unnumbered: a numbered citation", not F.unnumbered([{"cited": "Today's Crossword Puzzle No. 1,618"}]))
+check("unnumbered: no citation at all", not F.unnumbered([{"file": "x"}]) and not F.unnumbered([]))
+F._SHAPES_LOADED.append(True)
+F._SHAPES["GaleTelegraph1926UKEnglish/1926-03-02"] = True
+check("group_of splits an unnumbered page", F.group_of("GaleTelegraph1926UKEnglish/1926-03-02") == "GaleTelegraph 1920s" + F.NO_NUMBER)
+check("group_of keeps a numbered page in its decade", F.group_of("GaleTelegraph1928UKEnglish/1928-03-02") == "GaleTelegraph 1920s")
+F._SHAPES.clear()
+
 print("first reads:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)

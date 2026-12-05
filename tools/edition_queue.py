@@ -977,6 +977,7 @@ def arrange_first_reads(planned, out=None):
     scans, reads = planned[0], planned[1]
     try:
         counts = FIRST_READS_TALLY.counts(plan_saved.identity())
+        first_reads.warm_shapes([u["rel"] for u in reads if first_reads.is_first_read(u)], fetch_ao.downloads.ARCHIVE_ORG)
         new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"})
         if scouts or held:
             line = first_reads.log_line(new, scouts, held)
