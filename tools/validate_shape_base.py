@@ -105,7 +105,9 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           ("QUARTERMASTER", "Q"), ("QUILLERCOUCH", "Q"),
                           # round 23 (12-04, the owner's pick): "favourite" F, the crossword convention (fifteensquared
                           # accepts it); the other one-letter readings of that group (damned D, distance D) were not picked
-                          ("FAVOURITE", "F"), ("FAVORITE", "F")})
+                          ("FAVOURITE", "F"), ("FAVORITE", "F"),
+                          # a synonym pair that shares its letters, so the scrambled-leaf rule needs it attested (VISIBLE)
+                          ("EVIL", "VILE")})
 
 
 def _known_pair(words, gives):

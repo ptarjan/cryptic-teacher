@@ -136,10 +136,13 @@ def traded_indicators(tree):
             if top == own:
                 continue
             if counts[top] >= 0.75 * total and counts.get(own, 0) <= 0.2 * total:
-                found.append((id(node), own, top, False))
+                found.append((id(node), own, top, False, counts.get(own, 0) / total))
             if counts[top] >= 0.9 * total and counts.get(own, 0) <= 0.02 * total:
-                found.append((id(node), own, top, True))
-    mutual = {a for a in found if any(b[0] != a[0] and b[1] == a[2] and b[2] == a[1] for b in found)}
+                found.append((id(node), own, top, True, counts.get(own, 0) / total))
+    # round 23 (TRAVERSAL: "about" and "going over" each signal both ops, "going over" at 20%): a swap is
+    # certain only when one of the two words is clearly foreign to its own op, at most 10% of its uses
+    mutual = {a for a in found if any(b[0] != a[0] and b[1] == a[2] and b[2] == a[1] and min(a[4], b[4]) <= 0.1
+                                      for b in found)}
     hid = {a for a in found if a[3] and a[1] == "hidden_word" and a[2] == "reversal" and any(
         _OP_LEXICON[o["op"]] == "reversal" and _lacks_role(o, "reversal") for o in nodes)}
     return len({(a[0], a[1]) for a in mutual | hid})

@@ -11,7 +11,7 @@ import wordplay
 import annotation
 import preamble_grants
 
-from validate_shape_base import _walk, _OP_LEXICON, REPEAT_WORDS, _POSITION_WORD, _owner_type
+from validate_shape_base import _walk, _OP_LEXICON, REPEAT_WORDS, _POSITION_WORD, _owner_type, _known_pair
 
 UNCHECKED_STEP = "unchecked wordplay step"
 #: The finding for a charade filed directly under an anagram. An anagram's
@@ -1267,7 +1267,9 @@ def scrambled_leaves(tree, min_len=4):
         if parent and parent.get("op") in ("reversal", "cycling"):
             continue
         w, g = wordplay.letters(node["words"]), wordplay.letters(node["gives"])
-        n += len(g) >= min_len and g != w and collections.Counter(g) == collections.Counter(w)
+        # round 23: evil/VILE is a plain synonym pair that happens to share its letters (VISIBLE); a pair the tables hold is no scramble
+        n += len(g) >= min_len and g != w and collections.Counter(g) == collections.Counter(w) \
+            and not _known_pair(node["words"], g)
     return n
 
 # --- a second complete wordplay (`alsoWordplay`) -------------------------------------------------

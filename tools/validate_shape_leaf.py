@@ -896,12 +896,31 @@ def del_as_move(tree):
     return n
 
 
+def _behead_misread(words, gives):
+    """Whether a leaf `words` that _BEHEAD matches is no cut folded in (round 23): the phrase is all the leaf
+    holds, so there is no word to cut ("lacking finish" = RAW, RUFF's sound-alike ROUGH), or it is "tailless"/"headless"
+    and the letters, with one letter put back at that end, are no word ("tailless monkeys" = APES, no APESx)."""
+    text = " ".join(words)
+    m = _BEHEAD.search(text)
+    if not m or not (text[:m.start()] + text[m.end():]).strip():
+        return True
+    lex = _lexicon_letters()
+    cut = m.group(0).lower()
+    if lex and cut in ("tailless", "headless"):
+        g = wordplay.letters(gives).lower()
+        back = (lambda c: g + c) if cut == "tailless" else (lambda c: c + g)
+        return not any(back(c) in lex for c in "abcdefghijklmnopqrstuvwxyz")
+    return False
+
+
 def behead_in_leaf(tree):
     """Plain leaves of 2+ words holding "losing head", "without its tail", "headless" and giving letters
     (r34 FN IDLER: "Youngster losing head" giving ID): the cut is a deletion with its own indicator.
-    r35 judged 3 of 33 fine."""
+    r35 judged 3 of 33 fine. Round 23: not a leaf that is only the phrase, nor "tailless"/"headless" over letters
+    that are no word with one letter put back."""
     return sum(1 for node, words in _plain_leaves(tree)
-               if len(words) >= 2 and _BEHEAD.search(" ".join(words)) and len(wordplay.letters(node["gives"])) >= 2)
+               if len(words) >= 2 and _BEHEAD.search(" ".join(words)) and len(wordplay.letters(node["gives"])) >= 2
+               and not _behead_misread(words, node["gives"]))
 
 
 _NOTE_CAPS = re.compile(r"\b[A-Z]{3,}\b")

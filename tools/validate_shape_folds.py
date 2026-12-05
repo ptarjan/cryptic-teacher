@@ -173,6 +173,20 @@ def _separate_insertion(outer, inner):
     return bool(x and y and same(x[0]) and same(x[0]) == same(y[0]))
 
 
+def _piece_values(node):
+    """The strings a piece going into a holder can give: its values, or for an anagram (which needs the
+    answer to say its order) every order of its letters, up to 7 letters (round 23, PREPLAN's lap*)."""
+    try:
+        return wordplay.values(node)
+    except wordplay._NeedTarget:
+        out = set()
+        for letters in wordplay._bag(node):
+            if len(letters) > 7:
+                raise
+            out |= {"".join(p) for p in itertools.permutations(letters)}
+        return out
+
+
 def _flat_insert_reaches(outer, inner, answer):
     """Whether the two pieces `outer` and `inner` put into one holder can be joined into one
     charade, in either order, that goes into the holder at a single gap and spells `answer`.
@@ -180,7 +194,7 @@ def _flat_insert_reaches(outer, inner, answer):
     B, then MEDICI after BIO, two insertions with an indicator each): the nesting is the
     only parse. Unreadable pieces count as reaching, so the flag stays."""
     try:
-        xs, ys = wordplay.values(inner["parts"][1]), wordplay.values(outer["parts"][1])
+        xs, ys = _piece_values(inner["parts"][1]), _piece_values(outer["parts"][1])
         target = wordplay.letters(answer)
         try:
             holder = wordplay.values(inner["parts"][0])
@@ -192,8 +206,11 @@ def _flat_insert_reaches(outer, inner, answer):
                        for i in range(1, len(target) - len(xy))
                        if target[i:i + len(xy)] == xy
                        and "".join(sorted(target[:i] + target[i + len(xy):])) in bags)
-        if target not in wordplay.values(outer):
-            return True  # the nesting does not even give the answer: a wrong tree, not a double gap
+        try:
+            if target not in wordplay.values(outer):
+                return True  # the nesting does not even give the answer: a wrong tree, not a double gap
+        except wordplay._NeedTarget:
+            pass  # an anagram piece (PREPLAN): its letters in any order are read below
         return any(o[:k] + a + b + o[k:] == target for o in holder for x in xs for y in ys
                    for a, b in ((x, y), (y, x)) for k in range(1, len(o)))
     except Exception:  # an anagram in the pieces needs the target: leave the flag
@@ -524,8 +541,9 @@ DELETION_LEAF_WORD = re.compile(
 
 #: Words that name which end an indicator takes ("far edges of", "last extremity"): with one of them the
 #: indicator picks one end, so a first/last op is right (round 23, cryptic-29759 ENCHANT).
-END_NAMING_WORD = re.compile(r"\b(?:far|farthest|furthest|last|final|ultimate|rear|tail|back|trailing|end|"
-                            r"first|initial|leading|front|head|top|opening)\b", re.I)
+END_NAMING_WORD = {
+    "last": re.compile(r"\b(?:far|farthest|furthest|last|final|ultimate|rear|trailing)\b", re.I),
+    "first": re.compile(r"\b(?:first|initial|leading|front|opening)\b", re.I)}
 
 
 def extremes_as_one_end(tree):
@@ -540,7 +558,7 @@ def extremes_as_one_end(tree):
         parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
         for i in node.get("indicators") or []:
             text = i.get("text") or ""
-            if not EXTREMES_WORD.search(text) or END_NAMING_WORD.search(text):
+            if not EXTREMES_WORD.search(text) or END_NAMING_WORD[node["op"]].search(text):
                 continue
             if re.fullmatch(r"\W*extremely\W*", text, re.I) and len(parts) == 1 and "op" not in parts[0] \
                     and len(str(parts[0].get("words") or "").split()) == 1:

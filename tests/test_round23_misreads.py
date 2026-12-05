@@ -59,5 +59,21 @@ one = {"op": "deletion", "indicators": [{"text": "without bottoms"}], "parts": [
     {"gives": "E"}]}
 check("one letter over two pieces is still a deletion inside one", 1, v.deletion_inside_node(one, "Bare relative remaining without bottoms"))
 
+two = lambda cut: {"op": "deletion", "indicators": [{"text": "without bottoms"}], "parts": [
+    {"op": "charade", "parts": [{"words": "relative", "gives": "UNCLE"}, {"words": "remaining", "gives": "OTHER"}]}] + cut}
+check("without bottoms taking each word's first letter is not its bottom", 1, v.deletion_inside_node(
+    two([{"gives": "U"}, {"gives": "O"}]), "Bare relative remaining without bottoms"))
+check("a 'top' in the indicator does not name the end of a last op", 1, v.extremes_as_one_end(last("extremities at the top", "fine")))
+
+# beheadInLeaf: the phrase alone has no word to cut; a word with its head cut still does
+check("[lacking finish]RAW is only the phrase (STRAW)", 0, v.behead_in_leaf(
+    {"op": "charade", "parts": [{"words": "lacking finish", "gives": "RAW"}]}))
+check("[Youngster losing head]ID is still a folded cut", 1, v.behead_in_leaf(
+    {"op": "charade", "parts": [{"words": "Youngster losing head", "gives": "ID"}]}))
+
+# upfront is U + front, a word that names its own pick; a plain word is still a bare initial
+check("[upfront]U names its own pick (AUGUR)", 0, v.bare_initials({"op": "charade", "parts": [{"words": "upfront", "gives": "U"}]}))
+check("[upset]U is still a bare initial", 1, v.bare_initials({"op": "charade", "parts": [{"words": "upset", "gives": "U"}]}))
+
 print("FAILED" if fails else "all ok", fails)
 sys.exit(1 if fails else 0)

@@ -8,6 +8,7 @@ import itertools
 import re
 import wordplay
 
+from validate_shape_folds import _lexicon_letters
 from validate_shape_base import _walk, _attested, _dictionary_pairs, _EXTRA_PAIRS, _known_pair, _POSITION_WORD
 from validate_shape_ops import (
     NEEDS_INDICATOR, _repeated_copies, _moved_letter_ops, _self_signed_ops, _self_holding_containers,
@@ -139,6 +140,8 @@ def bare_initial_leaves(tree):
                and any(wordplay.letters(i.get("text")) == words or _POSITION_WORD.search(str(i.get("text") or ""))
                        for i in a.get("indicators") or []) for a in anc):
             continue  # del<Wifeless>(.., [Wifeless]W): the words that cut name what is cut (RIGHTING)
+        if re.fullmatch(re.escape(gives) + r"[a-z]*(?:front|head|lead|top|start|first|opening)", words, re.I):
+            continue  # upfront is U + front: the word names its own pick, as redhead and ringleader do (AUGUR)
         if words in _ORDINALS and _ORDINALS[words] == gives:
             continue  # twentieth is T, the twentieth letter (FILET)
         if _acrostic_run(leaf, anc) or _position_word_cut(leaf, anc) or _split_word_leaf(leaf, anc):
@@ -227,24 +230,29 @@ def scoping_indicators(node):
 
 
 #: An indicator that speaks for every word it stands over ("without bottoms", "half-heartedly": a bottom, a
-#: heart for each word), so one deletion over the charade takes one letter from each piece.
-_DISTRIBUTED = re.compile(r"\b(?:bottoms|tops|heads|tails|ends|fronts|backs|firsts|lasts|extremes|extremities|"
-                          r"half-?heartedly|half-?hearted|heartlessly|heartless|disheartened|endlessly|headlessly)\b", re.I)
+#: heart for each word), so one deletion over the charade takes one letter from each piece, at the place the
+#: indicator names: its last letter, its first, either end, or its heart.
+_DISTRIBUTED = (
+    (re.compile(r"\b(?:bottoms|tails|backs|lasts|endlessly)\b", re.I), lambda ch, w: w.endswith(ch)),
+    (re.compile(r"\b(?:tops|heads|fronts|firsts|headlessly)\b", re.I), lambda ch, w: w.startswith(ch)),
+    (re.compile(r"\b(?:ends|extremes|extremities)\b", re.I), lambda ch, w: w.startswith(ch) or w.endswith(ch)),
+    (re.compile(r"\b(?:half-?heartedly|half-?hearted|heartlessly|heartless|disheartened)\b", re.I),
+     lambda ch, w: ch in (w[(len(w) - 1) // 2], w[len(w) // 2])))
 
 
 def _distributed_cut(text, cvals, cuts):
     """Whether the deletion's indicator `text` is a plural or an adverb for each word, the charade has as
-    many pieces as the deletion takes letters, and every piece loses exactly one of them (UNCLE+OTHER
-    less E and R, "without bottoms"; KEEP+LEER less EE, "half-heartedly"). Round 23: the indicator acts on
-    each piece, so nothing narrows it to one: the deletion over the charade is the right tree."""
-    if not _DISTRIBUTED.search(text) or len(cvals) < 2:
-        return False
+    many pieces as the deletion takes letters, and every piece loses exactly one of them at the place the
+    indicator names (UNCLE+OTHER less E and R, "without bottoms": each word's last; KEEP+LEER less EE,
+    "half-heartedly": each word's heart). Round 23: the indicator acts on each piece, so nothing narrows it
+    to one: the deletion over the charade is the right tree."""
+    at = [place for rx, place in _DISTRIBUTED if rx.search(text)]
     letters = "".join(v[0] for v in cuts)
-    if len(letters) != len(cvals):
+    if len(at) != 1 or len(cvals) < 2 or len(letters) != len(cvals):
         return False
     for combo in itertools.product(*cvals):
         for order in set(itertools.permutations(letters)):
-            if all(ch in piece for ch, piece in zip(order, combo)):
+            if all(at[0](ch, piece) for ch, piece in zip(order, combo)):
                 return True
     return False
 
@@ -809,5 +817,12 @@ def _reading_reuses_words(node, leaf):
     words = re.findall(r"[A-Za-z']+", str(leaf.get("words") or ""))
     runs = {"".join(sorted(wordplay.letters("".join(words[len(words) - k:])))) for k in (1, 2, 3, 4)
             if k <= len(words)}  # the end of the phrase, as in "What makes pets" (ROUGH + HEWN fails on "When")
-    return any(len(w) >= 3 and "".join(sorted(w.upper())) in runs
-               for w in re.findall(r"[A-Za-z]+", str(node.get("reading") or "")))
+    if any(len(w) >= 3 and "".join(sorted(w.upper())) in runs
+           for w in re.findall(r"[A-Za-z]+", str(node.get("reading") or ""))):
+        return True
+    # round 23 (MUGUP): "mug up" read upwards is GUM, a word the leaf's note names for "something to chew on"
+    lex = _lexicon_letters()
+    read = re.findall(r"[A-Za-z]+", str(node.get("reading") or ""))
+    note = str(leaf.get("note") or "").lower()
+    return bool(lex) and len(read) == 2 and read[1].lower() in ("up", "back", "down", "over") and len(read[0]) >= 3 \
+        and read[0][::-1].lower() in lex and re.search(r"\b" + read[0][::-1].lower() + r"\b", note) is not None
