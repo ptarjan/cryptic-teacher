@@ -18396,16 +18396,30 @@ def solution_crop(sol, number):
 
 def lone_answers(answers, grid, info, spared=()):
     """(answers, info) of a solution grid's reading `answers` ({"12-across": word}) without the answers nothing
-    corroborates, when the page's blocks did not settle that it is the puzzle's grid: a reading of blocks under
-    trove_solution_ocr.SURE_BLOCKS that no heavy print's every block found (info "heavy": the classifier read its cells)
-    vouches for keeps only a light bounded_light passed, which a word of another puzzle's grid can by one chance fit
-    (sundaytel-29, 1961: STOCKING off the 1977-02-13 page, blocks 0.858, 8 of the puzzle's 65 blocks read as lights). An
-    answer stands there only when another answer crosses it on the same letter; one that none crosses so (a lone answer,
-    or two crossing on different letters) goes, {light: word} in info["lone"]. A light of `spared` (read twice over: the
-    VLM's, the agreed ones) stands. A sure grid, or a reading with no blocks, is returned as read."""
+    corroborates, when no second reader vouches for the reading's letters. Two things can be wrong with a read, and
+    each leaves a lone answer unchecked:
+    - the picture is not the puzzle's grid: a reading of blocks under trove_solution_ocr.SURE_BLOCKS that no heavy print's
+      every block found (info "heavy": the classifier read its cells) vouches for keeps only a light bounded_light passed,
+      which a word of another puzzle's grid can by one chance fit (sundaytel-29, 1961: STOCKING off the 1977-02-13 page,
+      blocks 0.858, 8 of the puzzle's 65 blocks read as lights);
+    - the picture is the grid, its letters misread: blocks at or over SURE_BLOCKS say nothing of the
+      letters, which the recogniser alone read when the cell classifier never ran on them (no "vetoed" in the stats, set
+      by read_framed's classifier pass for every sure lattice it read). A print the recogniser reads surely in only part of
+      its cells (sundaytimes-3406, 3419, 3435, 3436, 3443 off one 1991-92 Gale scan batch: cellsSure 76-149 of 160,
+      cellsMatched 1-7, 11-24 of 28-32 lights accepted, blocks .97-1.0) gave whole other words at the lights no crossing
+      read (BEGATS for REVOLT, DIAL for ISLE, URATE for YETIS, AARE for CLAD and for ONCE), none of them vetoed or
+      rivalled (uncrossed's misread_rival asks the classifier, and checked_answers never ran for a paper outside
+      CELLS_CLASSIFIED, full_read_answers' first line): 10 of the 12 answers of those five files that no other answer crossed
+      were wrong (the five are measured: the sure share of cells 0.47-0.93, fully accepted reads' median 0.98). Where the
+      classifier read, a lone answer is rare and right (unsure_lone: 2,527 of 2,559); where no pass did it is 5 times as
+      common, 1,527 of 364,917 filed answers against 625 of 731,533, in 698 puzzles of every paper (12-05 list).
+    An answer stands on a reading so unvouched only when another answer crosses it on the same letter; one that none
+    crosses so (a lone answer, or two crossing on different letters) goes, {light: word} in info["lone"], its light blank
+    for the VLM's strip read. A light of `spared` (read twice over: the VLM's, the agreed ones) stands. A reading the
+    classifier vetted (info "vetoed"), or one with no blocks, is returned as read."""
     blocks = info.get("blocks")
-    if not answers or info.get("refused") or info.get("heavy") or not isinstance(blocks, (int, float)) \
-            or not 0 < blocks < trove_solution_ocr.SURE_BLOCKS:
+    if not answers or info.get("refused") or info.get("heavy") or not isinstance(blocks, (int, float)) or blocks <= 0 \
+            or "vetoed" in info:
         return answers, info
     lts = trove_solution_ocr.lights(grid)
     at = {}

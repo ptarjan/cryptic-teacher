@@ -7257,6 +7257,20 @@ try:
           ([{"1-across": "BAT", "1-down": "BEX", "2-down": "TOE", "3-across": "DOE"}, {"accepted": 4}], {"refused": "x"}),
           (list(f.full_read_answers(f.FT, 1, fr_reading, *fr_args)),
            f.full_read_answers(f.TIMES, 1, fr_reading, *fr_args[:3], {"refused": "x"})[1]))
+    # lone_answers: a sure grid whose letters no cell classifier read (sundaytimes-3406/3419/3435/3436/3443, Gale's
+    # Sunday Times: no "vetoed" in the stats) keeps only an answer another crosses on the same letter, as an unsure
+    # grid does; the classifier's pass ("vetoed"), a heavy print and a reading with no blocks are as read.
+    fr_lone = {"1-across": "BAT", "3-across": "DOE"}
+    fr_cross = {"1-across": "BAT", "2-down": "TOE"}
+    fr_run = lambda ans, info: f.full_read_answers(f.FT, 1, fr_reading, fr_args[0], fr_args[1], ans, info)
+    check("a sure grid no classifier read: a lone answer goes (info lone), answers crossing on a letter stand",
+          (({}, {"BAT", "DOE"}, 0), (fr_cross, None, 2)),
+          ((lambda a, i: (a, set((i.get("lone") or {}).values()), i["accepted"]))(*fr_run(fr_lone, {"accepted": 2, "blocks": 1.0})),
+           (lambda a, i: (a, i.get("lone"), i["accepted"]))(*fr_run(fr_cross, {"accepted": 2, "blocks": 1.0}))))
+    check("... read by the classifier (vetoed), a heavy print, a reading with no blocks: filed as read",
+          [fr_lone] * 3,
+          [fr_run(fr_lone, i)[0] for i in ({"accepted": 2, "blocks": 1.0, "vetoed": 0, "classified": 0},
+                                           {"accepted": 2, "blocks": 0.9, "heavy": True}, {"accepted": 2})])
 finally:
     for n, fn in fr_real.items():
         setattr(f, n, fn)
