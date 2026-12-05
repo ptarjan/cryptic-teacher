@@ -16,8 +16,28 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 54 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
+  "printed": {
+   "1-across": "AGAR",
+   "4-across": "LICKCHEESE",
+   "8-down": "SHEM",
+   "10-across": "WHEATLEY",
+   "14-down": "IPHIGENIA",
+   "16-across": "BEULAH",
+   "17-down": "LEANDER",
+   "18-across": "ASSEMBLY",
+   "18-down": "ABELARD",
+   "21-down": "AUDEN",
+   "22-down": "CASS",
+   "26-across": "ALMA"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +51,28 @@
     "text": "In Wise Virgin, Louise's sort of jelly",
     "enumeration": "4"
    },
-   "solution": "AGAR"
+   "solution": "AGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Wise Virgin, Louise's",
+      "at": 0,
+      "meaning": "Wise Virgin is a novel by A. N. Wilson, and this asks for the surname of its character Louise"
+     },
+     {
+      "text": "sort of jelly",
+      "at": 25,
+      "meaning": "a setting substance made from seaweed, used in cooking and in laboratory dishes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Louise's surname in A. N. Wilson's novel is also the name of a seaweed extract that sets firm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -44,6 +85,29 @@
    "clue": {
     "text": "Cheese: one with vile jelly removed",
     "enumeration": "10"
+   },
+   "solution": "GLOUCESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0,
+      "meaning": "a hard English cheese, sold as Single or Double"
+     },
+     {
+      "text": "one with vile jelly removed",
+      "at": 8,
+      "meaning": "in King Lear, Cornwall cries 'Out, vile jelly!' as he gouges out an earl's eye"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The English cheese shares its name with the earl blinded in King Lear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "jelly"
+    }
    }
   },
   {
@@ -63,6 +127,58 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RIGVEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hindu poems",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 16,
+       "note": "to include something is to hold it inside, so one part takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "altered",
+         "at": 8,
+         "note": "altered means changed, so letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A dirge",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "five",
+       "at": 27,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A funeral song has been rewritten to take in some Hindu verse.",
+     "definitionFit": "This is the oldest of the sacred Sanskrit collections of hymns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -77,7 +193,48 @@
     "text": "Rent-collector's part in Shaw's defeat by Lancashire?",
     "enumeration": "10"
    },
-   "solution": "LICKCHEESE"
+   "solution": "LICKCHEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rent-collector's part in Shaw's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 39,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "defeat",
+       "at": 32,
+       "gives": "LICK",
+       "note": "to lick an opponent is to beat them soundly"
+      },
+      {
+       "words": "Lancashire",
+       "at": 42,
+       "gives": "CHEESE",
+       "note": "Lancashire is a crumbly English cheese, named after the county; the question mark admits it is only an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shaw's rent-collector has had a hand in a loss to the Lancashire cricket team.",
+     "definitionFit": "This is the character who gathers the slum rents in Shaw's play Widowers' Houses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lancashire"
+    }
+   }
   },
   {
    "number": 4,
@@ -90,6 +247,43 @@
    "clue": {
     "text": "Composer's record on the radio",
     "enumeration": "5"
+   },
+   "solution": "LISZT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LISZT",
+     "indicators": [
+      {
+       "text": "on the radio",
+       "at": 18,
+       "note": "on the radio means a word reaches you by ear, so its sound matters and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 11,
+       "gives": "LIST",
+       "note": "to list things is to record them one by one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer's disc is being broadcast.",
+     "definitionFit": "Franz, the Hungarian pianist, wrote the Hungarian Rhapsodies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -103,6 +297,29 @@
    "clue": {
     "text": "Mrs Worthington's writer's chickens",
     "enumeration": "7"
+   },
+   "solution": "COWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs Worthington's writer's",
+      "at": 0,
+      "meaning": "the English playwright of Blithe Spirit also wrote the song 'Don't Put Your Daughter on the Stage, Mrs Worthington'; his surname is needed in the possessive"
+     },
+     {
+      "text": "chickens",
+      "at": 27,
+      "meaning": "people who are easily frightened"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Noël's surname in the possessive, without its apostrophe, also names people lacking courage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chickens"
+    }
    }
   },
   {
@@ -116,6 +333,68 @@
    "clue": {
     "text": "Compounds of Carbon in Michael Smith's first novel",
     "enumeration": "9"
+   },
+   "solution": "CHEMICALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compounds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Carbon",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the chemical symbol for carbon"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "novel",
+         "at": 45,
+         "note": "novel is an adjective here, meaning new, so letters take on a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Michael",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 39,
+         "note": "first asks for only the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Smith's",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Michael Smith's debut work of fiction has carbon compounds in it.",
+     "definitionFit": "Substances made of elements bonded together, such as salt or ammonia, fit both words."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -129,6 +408,54 @@
    "clue": {
     "text": "French art report by a Dickens girl",
     "enumeration": "7"
+   },
+   "solution": "ESTELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickens girl",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French art",
+       "at": 0,
+       "gives": "ES",
+       "note": "art is the old verb in 'thou art', which in French is 'tu es'"
+      },
+      {
+       "words": "report",
+       "at": 11,
+       "gives": "TELL",
+       "note": "to report something is to tell it"
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl from Dickens has written an account of painting in France.",
+     "definitionFit": "She is the cold beauty raised by Miss Havisham in Great Expectations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "art"
+    }
    }
   },
   {
@@ -143,7 +470,51 @@
     "text": "A novel meat starter relative to Ham",
     "enumeration": "4"
    },
-   "solution": "SHEM"
+   "solution": "SHEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relative to Ham",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A novel",
+       "at": 0,
+       "gives": "SHE",
+       "note": "She is an adventure novel by H. Rider Haggard"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 13,
+         "note": "a starter is what comes at the beginning, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meat",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual meaty first course is compared with ham.",
+     "definitionFit": "He and Ham were brothers, both sons of Noah in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Ham"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,6 +527,59 @@
    "clue": {
     "text": "Grand parts bother South Argentinian short story writer and poet",
     "enumeration": "6"
+   },
+   "solution": "BORGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argentinian short story writer and poet",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "parts",
+         "at": 6,
+         "note": "parts is a verb here: to part something is to separate it, so one piece splits another open"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bother",
+         "at": 12,
+         "gives": "BORE",
+         "note": "to bore someone is to weary or bother them"
+        },
+        {
+         "words": "Grand",
+         "at": 0,
+         "gives": "G",
+         "note": "G is an abbreviation for grand, a thousand pounds or dollars"
+        }
+       ]
+      },
+      {
+       "words": "South",
+       "at": 19,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Impressive roles trouble a South Argentinian author.",
+     "definitionFit": "Jorge Luis, born in Buenos Aires, wrote the story collection Ficciones as well as verse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
    }
   },
   {
@@ -170,7 +594,46 @@
     "text": "Thriller writer with warm land for grazing",
     "enumeration": "8"
    },
-   "solution": "WHEATLEY"
+   "solution": "WHEATLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thriller writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 16,
+       "gives": "W"
+      },
+      {
+       "words": "warm",
+       "at": 21,
+       "gives": "HEAT",
+       "note": "warm is a verb here: to heat something"
+      },
+      {
+       "words": "land for grazing",
+       "at": 26,
+       "gives": "LEY",
+       "note": "a ley is a field put down to grass for a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author of thrillers owns some sunny pasture.",
+     "definitionFit": "Dennis of that surname wrote bestselling British thrillers such as The Devil Rides Out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "warm"
+    }
+   }
   },
   {
    "number": 11,
@@ -183,6 +646,40 @@
    "clue": {
     "text": "Letter writing Lord's wayward child, set free",
     "enumeration": "12"
+   },
+   "solution": "CHESTERFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter writing Lord's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wayward",
+       "at": 22,
+       "note": "wayward means unruly and hard to control, so letters refuse to keep their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "child, set free",
+       "at": 30,
+       "note": "taken as written, these are the twelve letters to use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The errant offspring of a nobleman who writes letters has been released.",
+     "definitionFit": "The fourth Earl of that title is famous for the 18th-century letters of advice he sent his son."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -196,6 +693,62 @@
    "clue": {
     "text": "Relax hatred periodically is Mark Wycliffe's doctrine",
     "enumeration": "10"
+   },
+   "solution": "LOLLARDISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wycliffe's doctrine",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Relax",
+       "at": 0,
+       "gives": "LOLL",
+       "note": "to loll is to lie or lean back lazily"
+      },
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "periodically",
+         "at": 13,
+         "note": "periodically means at regular intervals, so every other letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hatred",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 26,
+       "note": "taken as written"
+      },
+      {
+       "words": "Mark",
+       "at": 29,
+       "gives": "M",
+       "note": "M is an abbreviation for mark, the old German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mark Wycliffe teaches that people should ease off their loathing now and then.",
+     "definitionFit": "John Wycliffe's 14th-century English followers held these reforming religious beliefs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
    }
   },
   {
@@ -209,6 +762,61 @@
    "clue": {
     "text": "A survey by one useless, vacuous son of Creusa",
     "enumeration": "8"
+   },
+   "solution": "ASCANIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "son of Creusa",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "survey",
+       "at": 2,
+       "gives": "SCAN",
+       "note": "to scan a scene is to survey it"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "vacuous",
+         "at": 25,
+         "note": "vacuous means empty, so everything inside is taken away and only the outside letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "useless",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Creusa's idle, empty-headed son has carried out a survey.",
+     "definitionFit": "In Virgil's Aeneid, Creusa and Aeneas are the parents of this Trojan boy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vacuous"
+    }
    }
   },
   {
@@ -223,7 +831,74 @@
     "text": "Greek princess or two outside pub with unfinished cordial",
     "enumeration": "9"
    },
-   "solution": "IPHIGENIA"
+   "solution": "IPHIGENIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 22,
+         "note": "outside means one part of the wordplay is placed around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two",
+         "at": 18,
+         "gives": "II",
+         "note": "II is the Roman numeral for two"
+        },
+        {
+         "words": "pub",
+         "at": 30,
+         "gives": "PH",
+         "note": "PH stands for public house, as marked on British maps"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 39,
+         "note": "unfinished means the end is missing, so a last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cordial",
+         "at": 50,
+         "gives": "GENIAL",
+         "note": "cordial is an adjective here: warm and friendly, or genial"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple of Greek royals stand outside a bar with half-drunk soft drinks.",
+     "definitionFit": "She was the daughter whom King Agamemnon of Mycenae sacrificed for a fair wind to Troy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cordial"
+    }
+   }
   },
   {
    "number": 15,
@@ -236,6 +911,57 @@
    "clue": {
     "text": "Island paradise in a lake in a river",
     "enumeration": "6"
+   },
+   "solution": "AVALON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island paradise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "pick": 2,
+       "note": "in means inside, so one part of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 31,
+       "gives": "AVON",
+       "note": "the Avon is an English river, the one that runs through Stratford"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19
+        },
+        {
+         "words": "lake",
+         "at": 21,
+         "gives": "L",
+         "note": "L is the map abbreviation for lake"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idyllic isle lies in a lake that is itself part of a river.",
+     "definitionFit": "Legend says the wounded King Arthur was carried to this blessed isle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,7 +976,48 @@
     "text": "Nonsense talked about a country club in Israel",
     "enumeration": "6"
    },
-   "solution": "BEULAH"
+   "solution": "BEULAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Israel",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one part of the wordplay surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nonsense talked",
+       "at": 0,
+       "gives": "BLAH",
+       "note": "blah is empty, meaningless talk"
+      },
+      {
+       "words": "a country club",
+       "at": 22,
+       "gives": "EU",
+       "note": "the EU, or European Union, is a club whose members are countries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are spreading rubbish about a smart Israeli leisure club.",
+     "definitionFit": "The prophet Isaiah gives this name, meaning 'married', to the restored land of the Jews."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 17,
@@ -264,7 +1031,41 @@
     "text": "Skinny German, the one who drowned tragically",
     "enumeration": "7"
    },
-   "solution": "LEANDER"
+   "solution": "LEANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who drowned tragically",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Skinny",
+       "at": 0,
+       "gives": "LEAN",
+       "note": "a lean person is thin, or skinny"
+      },
+      {
+       "words": "German, the",
+       "at": 7,
+       "gives": "DER",
+       "note": "der is one of the German words for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thin man from Germany met a sad end in the water.",
+     "definitionFit": "In Greek myth he died swimming the Hellespont at night to visit his lover Hero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 18,
@@ -278,7 +1079,28 @@
     "text": "Natasha Brown's debut construction",
     "enumeration": "8"
    },
-   "solution": "ASSEMBLY"
+   "solution": "ASSEMBLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natasha Brown's debut",
+      "at": 0,
+      "meaning": "Natasha Brown is a British novelist, and this is the title of the first novel, published in 2021"
+     },
+     {
+      "text": "construction",
+      "at": 22,
+      "meaning": "the act of putting parts together, as with flat-pack furniture"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The title of Brown's 2021 first novel is also a word for fitting parts together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -292,7 +1114,48 @@
     "text": "President supported by fat French theologian",
     "enumeration": "7"
    },
-   "solution": "ABELARD"
+   "solution": "ABELARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French theologian",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supported by",
+       "at": 10,
+       "note": "in a down clue, what supports something stands beneath it, so one piece goes below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "President",
+       "at": 0,
+       "gives": "ABE",
+       "note": "Abe is the short first name of President Lincoln"
+      },
+      {
+       "words": "fat",
+       "at": 23,
+       "gives": "LARD",
+       "note": "lard is pig fat used in cooking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overweight religious scholar from France backs the head of state.",
+     "definitionFit": "Peter, the medieval Paris philosopher, is remembered for his love affair with Héloïse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fat"
+    }
+   }
   },
   {
    "number": 19,
@@ -305,6 +1168,28 @@
    "clue": {
     "text": "The Beatles' lady singer",
     "enumeration": "7"
+   },
+   "solution": "MADONNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Beatles' lady",
+      "at": 0,
+      "meaning": "the Beatles' 1968 hit single has a title made of the word Lady and this name"
+     },
+     {
+      "text": "singer",
+      "at": 18,
+      "meaning": "the American pop star who recorded Like a Virgin and Vogue"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The name that follows 'Lady' in a 1968 Beatles title is also that of the Vogue star."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,6 +1209,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAGGIELAUDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Scottish song",
+      "at": 0,
+      "meaning": "a traditional Scots ballad about a woman who meets a piper"
+     },
+     {
+      "text": "one praising Thatcher?",
+      "at": 19,
+      "meaning": "an admirer of Margaret Thatcher, the former British Prime Minister, described using the nickname the press gave her"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The ballad's heroine has a name that could also describe a fan of Britain's first woman Prime Minister."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -338,7 +1246,65 @@
     "text": "After university, study under a poet",
     "enumeration": "5"
    },
-   "solution": "AUDEN"
+   "solution": "AUDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 24,
+       "note": "in a down clue, under means one piece is written below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 30,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "After",
+         "at": 0,
+         "note": "after means one piece follows another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "university",
+         "at": 6,
+         "gives": "U"
+        },
+        {
+         "words": "study",
+         "at": 18,
+         "gives": "DEN",
+         "note": "study is a noun here: a den is a private room for work"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once you have graduated, take lessons from someone who writes verse.",
+     "definitionFit": "W. H., the English-born writer, is known for the verse of Funeral Blues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 22,
@@ -352,7 +1318,47 @@
     "text": "The squire of Raveloe is out of fruit syrup",
     "enumeration": "4"
    },
-   "solution": "CASS"
+   "solution": "CASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The squire of Raveloe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 25,
+       "note": "out of means something has left, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit syrup",
+       "at": 32,
+       "gives": "CASSIS",
+       "note": "cassis is a blackcurrant syrup or liqueur"
+      },
+      {
+       "words": "is",
+       "at": 22,
+       "gives": "IS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A village landowner has run short of something sweet to pour.",
+     "definitionFit": "He is the leading landowner in the village of George Eliot's Silas Marner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -365,6 +1371,51 @@
    "clue": {
     "text": "Reading about a flower",
     "enumeration": "8"
+   },
+   "solution": "GARDENIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 8,
+         "note": "about can mean here and there, so letters are scattered into new positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Reading",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is studying a book on a bloom.",
+     "definitionFit": "This is a shrub grown for its fragrant white blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -378,6 +1429,42 @@
    "clue": {
     "text": "Offended over Auntie Mame's creator",
     "enumeration": "6"
+   },
+   "solution": "DENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Auntie Mame's creator",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 9,
+       "note": "over can mean turned over, so a word is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Offended",
+       "at": 0,
+       "gives": "SINNED",
+       "note": "to sin is to offend against a moral law, here in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone took umbrage about the author of Auntie Mame.",
+     "definitionFit": "Patrick of that surname wrote the 1955 comic novel Auntie Mame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Offended"
+    }
    }
   },
   {
@@ -391,6 +1478,40 @@
    "clue": {
     "text": "A hard-nosed, lively, Assyrian king",
     "enumeration": "10"
+   },
+   "solution": "ESARHADDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assyrian king",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "lively",
+       "at": 14,
+       "note": "lively means full of movement, so letters will not stay in their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hard-nosed",
+       "at": 0,
+       "note": "taken as written, these are the ten letters to use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient monarch is tough and energetic.",
+     "definitionFit": "He was the son of Sennacherib and ruled from Nineveh in the 7th century BC."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -405,7 +1526,51 @@
     "text": "A line put to old lady Winemiller in Summer and Smoke",
     "enumeration": "4"
    },
-   "solution": "ALMA"
+   "solution": "ALMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Winemiller in Summer and Smoke",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put to",
+       "at": 7,
+       "note": "put to means placed against, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "line",
+       "at": 2,
+       "gives": "L"
+      },
+      {
+       "words": "old lady",
+       "at": 14,
+       "gives": "MA",
+       "note": "old lady is slang for a mother, or ma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone delivers a remark to elderly Miss Winemiller in a play.",
+     "definitionFit": "She is the minister's daughter in Tennessee Williams's play."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "lady"
+    }
+   }
   }
  ]
 }
