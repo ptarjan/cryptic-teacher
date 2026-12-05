@@ -3626,6 +3626,20 @@ def stray_runs(rows, height=None):
     return out
 
 
+#: HEAD_OVER (columns(); any paper, measured on the box): a list's heading ("ACROSS", "DOWN", read however badly: heading_of) is a
+#: box of its own, centred over the two columns its list runs through, so it starts in the first and ends past that column's right
+#: edge (1932-10-17's Telegraph: ACROSS x 2241-2310 over a gutter at 2275, DOWN x 2632-2690 over one at 2660). columns() takes a
+#: word by its left edge and drops one ending past the edge, so every reader lost both headings, and a reader whose list then
+#: parsed only with them (en5: "no ACROSS and DOWN lists under the grid") left the vote one reading, the other clues of the page
+#: "no reading laid a clue on it". A heading box is kept in the column its left edge is in, where the list it heads starts.
+HEAD_OVER = contextvars.ContextVar("HEAD_OVER", default=False)
+
+
+def head_over(word):
+    """Whether `word` (x0, y0, x1, y1, text) is a list heading (clue_text.heading_of)."""
+    return bool(clue_text.heading_of(str(word[4]).strip()))
+
+
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3633,6 +3647,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     x1, text) per line] per column, left to right], each cut where the clues
     stop."""
     gx0, gy0, gx1, gy1 = grid
+    heads_on = HEAD_OVER.get()
     bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
     wins = windows(grid, third, margin, above, left, split, lead, right, strip)
     main = [w for w in wins if len(w) == 4]
@@ -3671,7 +3686,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             # overhang.
             over = reach if (side >= (len(lead) - 2 if lead else 0) or not lead) and side < len(main) else None
             part = [w for w in ws if x0 <= w[0] < x1 and top <= w[1] <= foot and (
-                w[2] <= right or over and w[2] <= over and w[0] < gx1 - gutter)]
+                w[2] <= right or heads_on and head_over(w) or over and w[2] <= over and w[0] < gx1 - gutter)]
             placed[side].append(part)
     for side, (x0, x1, *_) in enumerate(wins):
         # STRAY_RUNS: print set apart from a row's clue line, in the column's window, is not the clue's.
@@ -22088,11 +22103,17 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
     tidied = kind == "tidied"
+    # HEAD_OVER: the same window with a list heading centred over two columns kept in the first (columns(); the alternates
+    # "heads", "titleheads", "titlequartersheads"), tried after the same window read poor, kept only if _read_best scores it better.
+    heads = kind in ("heads", "titleheads", "titlequartersheads")
+    HEAD_OVER.set(heads)
+    if heads:
+        kind = {"titleheads": "titleover", "titlequartersheads": "titlequarters"}.get(kind)
     # TITLE_OVER_GRID: the layout the paper's own (clues over the grid, the title heading the lists) is not: the title over the grid, the
     # lists under it. The window is read as that layout, the clue lists of a clues_above paper under the grid like the Times's.
     titlequarters = kind == "titlequarters"
     titleover = kind in ("titleover", "titlequarters")
-    if centred or tidied or titleover:
+    if centred or tidied or titleover or heads:
         kind = None
     n, leaf = hit["number"], hit["leaf"]
     paper = paper_of(d)
@@ -22136,12 +22157,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # TITLE_OVER_GRID: a clues-above paper's title that has a grid right under it (the 1925-39 Telegraph's "CROSSWORD PUZZLE No. N" over
     # its grid, the lists under it) is read as that layout too, first of the other windows, kept only if it reads better.
     if paper.clues_above and kind is None and alts is not None and title_heads_grid(img, hit["box"]):
+        alts.insert(0, ("titleheads", None))
         alts.insert(0, ("titleover", None))
         # TITLE_QUARTERS: where the ink under that grid holds the three gutters of four clue columns (quarter_gutters: the 1930s
         # Telegraph prints its lists as the Times' then, ACROSS over the first two columns, DOWN under them and on in the third and
         # fourth, with no counts), the lists are read in those four columns first of the other windows, kept only if they read better.
         under_grid = located_grid(d, leaf, img, hit["box"], False)[0]
         if under_grid is not None and quarter_gutters(img, under_grid):
+            alts.insert(0, ("titlequartersheads", None))
             alts.insert(0, ("titlequarters", None))
     if kind == "latticegrid" and not paper.four:
         # LATTICE_GRID: the located grid read no lattice; the lattice block standing where locate_grid looks for the title's grid is it.
@@ -22982,6 +23005,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 lines, rapid = moved[0], dict(zip(READERS, moved[1:]))
             elif any(x is not y for x, y in zip(moved, was)):
                 alts.append(("centred", None))
+        # HEAD_OVER: a list heading's box across a gutter between the windows, in some reader: the window read again with it kept.
+        if alts is not None and kind is None and not heads and alt_window_paper(paper):
+            gutters = [e[1] for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4][:-1]
+            if any(head_over(w) and w[0] < x < w[2] for r in rapid.values() for ws in r for w in ws for x in gutters):
+                alts.append(("heads", None))
         # TIDIED_WORDS: margin marks dropped and a clue's box across the gutter cut there (tidied_lines), after a poor read.
         if tidied or alts is not None and kind is None and alt_window_paper(paper):
             edges = windows(gbox, third, m, above, left, split, lead, right, strip)
