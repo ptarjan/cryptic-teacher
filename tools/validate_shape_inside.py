@@ -9,7 +9,7 @@ import re
 import wordplay
 
 from validate_shape_folds import _lexicon_letters
-from validate_shape_base import _walk, _attested, _dictionary_pairs, _frozen_readings, _EXTRA_PAIRS, _known_pair, _POSITION_WORD
+from validate_shape_base import _walk, _attested, _dictionary_pairs, _frozen_readings, _frozen_attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD
 from validate_shape_ops import (
     NEEDS_INDICATOR, _repeated_copies, _moved_letter_ops, _self_signed_ops, _self_holding_containers,
     _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _paired_ends, _picks_with_indicator,
@@ -753,7 +753,7 @@ def half_leaves(tree):
     """Leaves of one clue word that give exactly its first or last half, with no selection
     op above and no abbreviation saying so: quiptic-1389 22d LION, "only half of" filed on
     live -> LI and again, unmarked, on ones -> ON (one indicator over two words)."""
-    pairs, usage = _attested()
+    _, usage = _frozen_attested()  # frozen: our own hints must not switch the rule off
     if not usage or not any(re.search(r"\bhalf\b|\bhalves\b|50\s*%|\bhalf-", str(i.get("text") or ""), re.I)
                             for n in _walk(tree) for i in n.get("indicators") or []):
         return 0  # no half indicator in the tree: a short leaf is an abbreviation (STR strait, DOL dollar)

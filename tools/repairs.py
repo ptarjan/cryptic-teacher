@@ -33,7 +33,7 @@ from fix_shape_base import walk, leaf, unchecked, _splices
 from fix_shape_leaves import (
     r_ins_split, r_del_removed, r_del_unwrap, r_link_leaf, r_sel_literal, r_arity_wrap, r_leaf_trim, r_ind_trim,
     r_leaf_check, r_leaf_fold, r_ind_in_leaf, r_own_ind_leaf, r_trunc_leaf, r_link_in_leaf, r_ind_leaf_overlap,
-    r_half_cut, r_arity_ins, r_removed_leaf, r_literal_fodder, r_half_leaf, r_arity_other, r_span_overlap,
+    r_half_cut, r_literal_operand, r_arity_ins, r_removed_leaf, r_literal_fodder, r_half_leaf, r_arity_other, r_span_overlap,
 )
 from fix_shape_indicators import (
     r_role_swap, r_role_move, r_ind_trade, r_shared_indicator, r_unindicated_move, r_unindicated_spare,
@@ -203,7 +203,7 @@ _FIXES = (
     ("selectWordInLeaf", r_own_ind_leaf), ("ownIndInLeaf", r_own_ind_leaf), ("truncInLeaf", r_trunc_leaf),
     ("doesNotGive", r_does_not_give), ("indicatorNote", r_indicator_note), ("blockNote", r_block_note),
     ("selectorInLeaf", r_leaf_select), ("linkVocab", r_link_indicator), ("metaCoincidence", r_meta_coincidence),
-    ("bareInitial", r_compound_pick),
+    ("bareInitial", r_compound_pick), ("nonWordOperand", r_literal_operand),
 )
 _COUNTS = _counters()
 RULES = {name: Rule(name, fix, _COUNTS.get(name)) for name, fix in _FIXES}
@@ -497,6 +497,8 @@ MODEL_MENDS = (
          (), _rule_mend("truncInLeaf")),
     Mend("noteLetters", "a lone leaf of notes/keys over an A-G answer, spelt out one note per letter",
          (), _note_letters),
+    Mend("nonWordOperand", "deletion, substitution and homophone operands that give exactly their own clue words, "
+         "the words left as written", (), _rule_mend("nonWordOperand")),
     Mend("misplacedIndicator", "indicators filed on a charade that signal another op, moved onto that op",
          ("+",), _rule_mend("misplacedIndicator")),
     Mend("doubleIndicator", "reversals, deletions, hidden words and selections with two separate indicators, "

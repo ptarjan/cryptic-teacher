@@ -736,7 +736,7 @@ _ABBR = {}
 def _abbreviations(words):
     """The letters the abbreviation tables read `words` as (king K, billions B, unknown X/Y/Z)."""
     if not _ABBR:
-        pairs, _ = V._attested()
+        pairs, _ = V._frozen_attested()  # frozen: the tables our own hints cannot grow
         for k, g in pairs | set(V._EXTRA_PAIRS):
             _ABBR.setdefault(k, set()).add(g)
     key = re.sub(r"[^A-Z]", "", str(words).upper())
@@ -807,6 +807,25 @@ def r_literal_fodder(node, parent, ctx):
 
 
 _HALF = re.compile(r"\bhalf\b|\bhalves\b|50\s*%|\bhalf-", re.I)
+
+
+def r_literal_operand(node, parent, ctx):
+    """nonWordOperand: the operand of a deletion, substitution or homophone is a leaf whose `gives` are
+    exactly its own clue words' letters (a dame ADAME, Arthur's ARTHURS, Red Lion REDLION), which are
+    no word and no attested pair. The words are the operand as they stand in the clue, so the leaf
+    drops its `gives`: no reading was claimed. Only where the letters are identical; any other
+    reading stays for the model."""
+    if node.get("op") not in ("deletion", "substitution", "homophone"):
+        return None
+    parts = node.get("parts") or []
+    new = None
+    for i, p in enumerate(parts[:1] if node["op"] != "homophone" else parts):
+        if not isinstance(p, dict) or "op" in p or not p.get("gives") or not V.leaf_is_no_word(p) \
+                or W.letters(p.get("words")) != W.letters(p.get("gives")):
+            continue
+        new = new or copy.deepcopy(node)
+        new["parts"][i] = {k: v for k, v in p.items() if k != "gives"}
+    return new
 
 
 def r_half_leaf(node, parent, ctx):

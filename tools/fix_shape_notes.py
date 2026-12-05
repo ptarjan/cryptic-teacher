@@ -221,7 +221,7 @@ def _abbr_values(words):
     """The letters the abbreviation tables read `words` as (Motorway MI, European EU); a possessive 's is
     tried bare. Never the clue word's own letters: that is no abbreviation."""
     if not _ABBR:
-        pairs, _ = V._attested()
+        pairs, _ = V._frozen_attested()  # frozen: the tables our own hints cannot grow
         for k, g in pairs | set(V._EXTRA_PAIRS):
             _ABBR.setdefault(k, set()).add(g)
     text = str(words).upper()

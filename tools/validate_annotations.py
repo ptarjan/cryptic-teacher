@@ -190,7 +190,7 @@ from validate_committed import (
 )
 from validate_shape_base import (
     _walk, _OP_LEXICON, REPEAT_WORDS, ROLE_TYPES, indicator_role_key, _indicator_roles, _role_counts,
-    _attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD, _owner_type, CUT_WORDS, _clue_words,
+    _attested, _frozen_attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD, _owner_type, CUT_WORDS, _clue_words,
     CONNECTIVE_WORDS, _accounted_words,
 )
 from definitions import misplaced_definitions, running_text_device

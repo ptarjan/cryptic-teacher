@@ -135,6 +135,17 @@ def _frozen_attested():
 
 
 @functools.lru_cache(maxsize=1)
+def _hand_read_pairs():
+    """{(WORDS, LETTERS)} read by hand on 2026-12-05 (tools/data/lexicons/hand_read_operand_pairs.json): right
+    readings of stored hints that no table holds. Only validate_shape_leaf.leaf_is_no_word asks for them."""
+    try:
+        return {(k, g) for k, g in json.loads((ROOT / "tools" / "data" / "lexicons" /
+                                               "hand_read_operand_pairs.json").read_text())["pairs"]}
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
+@functools.lru_cache(maxsize=1)
 def _frozen_readings():
     """{WORD: LETTERS} one-letter readings of the usage lexicon as it stood before the daily rebuild
     fed our own hints back into it (blocks.json at 35096ee8e5, committed as
@@ -146,7 +157,7 @@ def _frozen_readings():
         return {}
 
 
-def _known_pair(words, gives, usage_ok=True):
+def _known_pair(words, gives, usage_ok=True, hand=False):
     """Whether (clue words, letters) is an abbreviation the table holds or a reading the
     usage lexicon has seen 3+ times (blocks.json keeps no rarer ones). `usage_ok=False` reads the
     frozen readings instead of the live usage lexicon, so new hints cannot add to it."""
@@ -164,7 +175,7 @@ def _known_pair(words, gives, usage_ok=True):
     for text in (str(words), bare):
         key = re.sub(r"[^A-Z0-9]", "", text.upper())
         seen = gives in frozen.get(key, "") if frozen is not None else usage.get(key, {}).get(gives, 0) > 0
-        if (key, gives) in pairs or seen:
+        if (key, gives) in pairs or seen or (hand and (key, gives) in _hand_read_pairs()):
             return True
     return False
 

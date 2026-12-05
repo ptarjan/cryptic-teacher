@@ -102,7 +102,7 @@ def leaf_is_no_word(p):
     if "op" in p or not p.get("words") or p.get("unchecked") or len(g) < 5 or g in lex \
             or p.get("select") or p.get("soundsLike") or re.search(r"\d", str(p["words"])):
         return False
-    return not _known_pair(p["words"], wordplay.letters(p["gives"]))
+    return not _known_pair(p["words"], wordplay.letters(p["gives"]), hand=True)
 
 
 def non_word_operands(tree):
