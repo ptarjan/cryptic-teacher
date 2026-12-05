@@ -1241,6 +1241,12 @@ check("strays: letter-spaced emphasis passes; a speck ('study o gambling', 'to r
 check("spaced_runs: a stretch that spells a word two ways ('A light-weight' / 'Alight-weight') is left alone",
       [[], [(1, 7, "little")]],
       [oc.spaced_runs("A l i g h t - w e i g h t beast".split()), oc.spaced_runs("in l i t t l e time".split())])
+check("spaced_runs: a capitalised letter-spaced proper adjective the lexicon lacks closes up (a name known + ian/ean/esque, "
+      "'Tennysonian'); a speck in it, a letter lost from its ending, or spaced capitals (a grid's letters) do not",
+      [[(0, 11, "Tennysonian")], [(0, 13, "Shakespearean")], [(0, 10, "Kafkaesque")], [], [], []],
+      [oc.spaced_runs("T e n n y s o n i a n ephemerae (7)".split()), oc.spaced_runs("S h a k e s p e a r e a n sonnets".split()),
+       oc.spaced_runs("K a f k a e s q u e".split()), oc.spaced_runs("T e n n y s o n x i a n ephemerae".split()),
+       oc.spaced_runs("T E N N Y S O N I A N ephemerae".split()), oc.spaced_runs("t e n n y s o n i a n ephemerae".split())])
 check("suspect: a Mc or Mac surname ('McTavish', 'McNeile', 'MacGregor') and 'Messrs.' stand; a name that lost "
       "its accent ('Mnchen'), a Mc before one ('McKrlea') and a word misread as a name ('Murat') do not",
       [[], [], [], [], [("Mnchen", "a letter lost from a name")], [("McKrlea", "a letter lost from a name")],

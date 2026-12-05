@@ -4203,9 +4203,37 @@ def spaced_spelt(pieces, fewer=0):
     if len(letters) < SPACED_WORD or not re.fullmatch(r"[A-Za-z]+(?:-[A-Za-z]+)*", core) \
             or not (letters.islower() or letters[0].isupper() and letters[1:].islower()):
         return None
-    if not all(is_word(part.lower()) for part in core.split("-")):
+    if not all(is_word(part.lower()) or n == 0 and letters[0].isupper() and name_derived(part)
+               for n, part in enumerate(core.split("-"))):
         return None
     return word
+
+
+#: How a proper adjective ends: "Tennysonian", "Shakespearean", "Spenserian", "Miltonic",
+#: "Kafkaesque", "Thatcherite" (name_derived).
+NAME_ENDINGS = ("ian", "ean", "an", "ic", "esque", "ite")
+#: What a name may lose before its ending, put back: "Georg(e)ian", "Ital(y)ian", "Victori(a)n".
+NAME_LOST = ("", "e", "a", "y")
+#: The fewest letters of the name a proper adjective is built on ("Byron", not "Bi").
+NAME_STEM = 4
+
+
+def name_derived(part):
+    """Whether the capitalised `part`, a word the lexicon lacks, is a proper adjective on evidence: a name
+    or word the lexicon or the corpus's clues know (known) of NAME_STEM letters or more, with a NAME_ENDINGS
+    ending ("Tennysonian": Tennyson + ian), or the corpus itself prints it often enough (known: "Dickensian").
+    A letter-spaced reading's speck lands in the stem or ending ("Tennysonxian") and fails both."""
+    if not part[:1].isupper() or not part[1:].islower():
+        return False
+    low = part.lower()
+    if known(low):
+        return True
+    for end in NAME_ENDINGS:
+        if low.endswith(end):
+            stem = low[:-len(end)]
+            if any(len(stem + lost) >= NAME_STEM and known(stem + lost) for lost in NAME_LOST):
+                return True
+    return False
 
 
 def spaced_joined(text):

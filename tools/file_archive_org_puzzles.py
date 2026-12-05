@@ -32049,6 +32049,12 @@ def spaced_worded(row):
     if paper_of(Path(rel)).key not in ("gale", "times", "times1930") or not m or int(m.group(1)) > SPACED_YEARS \
             or not scan_queue.read_before(row, scan_queue.when(REREAD_LETTER_SPACED)):
         return False
+    return spaced_unfiled(row)
+
+
+def spaced_unfiled(row):
+    """Whether ledger `row` (any paper, year or read time) wrote a puzzle unfiled one of whose blank clues was
+    a lone small letter (spaced_blank) and the corpus does not hold with every clue."""
     for v in row.get("verdicts", ()):
         if v.get("refused") or v.get("skip") or not v.get("id") or not isinstance(v.get("blank"), dict):
             continue
