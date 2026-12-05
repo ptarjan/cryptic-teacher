@@ -649,12 +649,14 @@ cached_one = [{"grid": {"rows": OPEN, "sides": {"[0, 0, \"r\"]": 1.0}}, "fit": N
 (gcache / "had.json").write_text(json.dumps({"code": f.code_key(f.lg, *f.GRID_CODE), "grids": cached_one}))
 found, said = [], io.StringIO()
 real_page_grids, f.page_grids = f.page_grids, lambda path, sha, cache=f.GRIDS: found.append(path.name) or []
+real_uncut, f.uncut = f.uncut, lambda grids, path: grids   # no such files here to measure
 grids_of = f.filing_grids("mine.pdf", cache=gcache, out=said)
 check("the unit's own page is found under the lock, another cached is read from the cache, one not cached is skipped",
       ([], [{"grid": {"rows": OPEN, "sides": {(0, 0, "r"): 1.0}}, "fit": None}], None, ["mine.pdf"], True),
       (grids_of(Path("mine.pdf"), "new"), grids_of(Path("x.pdf"), "had"), grids_of(Path("y.pdf"), "none"), found,
        "y.pdf: grids not found yet" in said.getvalue()))
 f.page_grids = real_page_grids
+f.uncut = real_uncut
 rows_of = {"a": {"file": "a.pdf", "number": 5}, "b": {"file": "b.pdf", "number": 9}, "c": {"file": "c.pdf", "number": 10},
            "d": {"file": "gone.pdf", "number": 6}}
 check("the pages joined for No 5 are No 5's to REPORT_WITHIN on, of those saved",

@@ -1330,12 +1330,29 @@ def filing_grids(own=None, cache=GRIDS, out=sys.stdout):
     return grids_of
 
 
+def page_shapes(path):
+    """(rows, columns) of each picture gi.images(path) gives, read off a PDF's own index: decoding its scans
+    (up to ~100 MB each) to measure them would hold the filing lock for every page joined."""
+    if path.suffix.lower() == ".pdf":
+        shapes = []
+        for page in gi.pypdf.PdfReader(str(path)).pages:
+            held = (page.get("/Resources") or {}).get("/XObject") or {}
+            found = [x.get_object() for x in held.values()]
+            sizes = [(x["/Height"], x["/Width"]) for x in found if x.get("/Subtype") == "/Image"]
+            if not sizes or any(x.get("/Subtype") == "/Form" for x in found):
+                break   # no picture, or one nested where only gi.images looks
+            shapes.append(max(sizes, key=lambda s: s[0] * s[1]))
+        else:
+            return shapes
+    return [(img.height, img.width) for img, _ in gi.images(path)]
+
+
 def uncut(grids, path):
     """`grids` (page_grids' result for the saved file `path`) without the grids the page's edge cuts (cut_off): a cache
     written before grids_here left them out holds No 563's 14 columns of 15, which would be joined all the same."""
     if not grids:
         return grids
-    shapes = [(img.height, img.width) for img, _ in gi.images(path)]
+    shapes = page_shapes(path)
     return [g for g in grids if not cut_off(g["grid"]["box"], shapes[g["grid"].get("page", 0)])]
 
 
