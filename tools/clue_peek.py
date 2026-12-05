@@ -59,6 +59,10 @@ def try_wp(puzzle, eid, wp):
         return f"{eid} {answer}: {err}"
     said = f"{eid} {answer}: ok, the letters come out\n" + json.dumps(tree, ensure_ascii=False, indent=1)
     if refused := _redo_gate(puzzle, e, wp):
+        # Logged like apply's own refusal: a run that tried its trees here and then kept the old hint (null) left
+        # no trace, and the ledger said "each new hint came out as the old one" (12-05, toughie-231 and others).
+        import apply_annotations
+        apply_annotations.log_refusals(puzzle.get("id"), [f"{eid}: {refused}"], {eid: {"wp": wp}})
         said += f"\n\nBUT apply would refuse this tree: {refused}"
     return said
 

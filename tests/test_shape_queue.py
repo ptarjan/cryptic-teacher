@@ -224,6 +224,14 @@ check("pending is built from the rows", Q.pending() == {"m-1": {"1a": "x"}})
 check("and reused while the rows are unchanged", Q.pending() is Q.pending())
 Q.PATH.write_text(json.dumps([{"id": "m-1#1a", "reason": "x", "tried": True}, {"id": "m-2#2d", "reason": "yy"}]))
 check("a changed file rebuilds it", Q.pending() == {"m-2": {"2d": "yy"}})
+# A row held for a cause no run can fix is taken by none, until that cause is released.
+Q.PATH.write_text(json.dumps([{"id": "m-1#1a", "reason": "x", "cause": "link-phrase", "tried": True, "tries": 3},
+                              {"id": "m-2#2d", "reason": "yy", "cause": "no-indicator"}]))
+check("a row with a cause is not pending", Q.pending() == {})
+check("releasing a cause names its rows", Q.release("link-phrase") == ["m-1#1a"])
+check("... and puts them back untried, the other cause's kept", Q.load_all() == [
+    {"id": "m-1#1a", "reason": "x"}, {"id": "m-2#2d", "reason": "yy", "cause": "no-indicator"}])
+check("... so a run takes them", Q.pending() == {"m-1": {"1a": "x"}})
 
 # fix_shape_suspects: a dry run writes nothing; --apply touches only the rows it fixed.
 import fix_shape_suspects as FX
@@ -297,7 +305,14 @@ check("the flagged tree fires its detector", Q.settled(pz["entries"][0], "arity_
 check("a fixed tree is settled for its detector", Q.settled(pz["entries"][1], "arity_ins: x"))
 check("a reason the detectors cannot judge is never settled", not Q.settled(pz["entries"][2], "model-fixable: x"))
 check("one unknown name keeps the row", not Q.settled(pz["entries"][2], "arity_ins: x; ddMissesWordplay: y"))
-check("a clue with no tree is never settled", not Q.settled({"annotation": None}, "arity_ins: x"))
+check("a clue with no hint is never settled", not Q.settled({"annotation": None}, "arity_ins: x"))
+def _dd(*defs): return {"solution": "NORM", "clue": {"text": "Standard: Christie's choice in book"},
+                        "annotation": {"definitions": [{"text": d} for d in defs]}}
+check("a hint rewritten as a double definition settles a shape row", Q.settled(
+    _dd("Standard", "Christie's choice in book"), "singleLeaf: singleLeaf"))
+check("... but not one definition alone, nor a reason no shape rule judges", not Q.settled(
+    _dd("Standard"), "singleLeaf: singleLeaf") and not Q.settled(
+    _dd("Standard", "Christie's choice in book"), "model-fixable: x"))
 _cj = entry(5, {"op": "charade", "parts": [leaf("a", "A"), leaf("b", "B")]})
 check("a walkthrough-gate row whose tree is fine settles (round 12)", Q.settled(
     _cj, "walkthrough-gate: the repaired tree gives the answer but the validator holds it back; re-narrate"))

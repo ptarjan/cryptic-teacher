@@ -17,6 +17,11 @@ its old hint and its row, marked "tried", so it is not redone; pending() skips
 tried rows. A later write in the same run still settles it (done() looks at
 every listed row, tried or not).
 
+A row a reader found no run can fix holds a "cause": the hint is right and a rule
+refuses it, or the format has no form for the clue. No run takes it, at any tries; a rule or
+form that changes settles it as ever, or `shape_queue.py --release CAUSE` puts that cause's
+rows back in the queue together, untried. `--causes` counts them.
+
 The row changes ship in the puzzle's own commit (tools/own_rows.py), so a
 pruned row reaches master with the tree that settled it, and a discarded run
 puts its rows back.
@@ -232,7 +237,7 @@ def pending():
     if _pending_cache.get("rows") is not rs or _pending_cache.get("sha") != sha:  # rows() returns one list per file version
         out = {}
         for r in rs:
-            if r.get("tried") and not rearmed(r, sha):
+            if r.get("cause") or (r.get("tried") and not rearmed(r, sha)):
                 continue
             pid, _, clue = r["id"].partition("#")
             reason = model_reason(r.get("reason", ""))
@@ -241,6 +246,18 @@ def pending():
             out.setdefault(pid, {})[clue] = reason
         _pending_cache.update(rows=rs, out=out, sha=sha)
     return _pending_cache["out"]
+
+
+def release(cause):
+    """Put every row held for `cause` back in the queue as never tried: what it waited for (a rule, a form)
+    is there. Returns the ids."""
+    with locked():
+        rs = load_all()
+        ids = [r["id"] for r in rs if r.get("cause") == cause]
+        drop = {"cause", "tried", "tries", "tried_code"}
+        if ids:
+            save_all([{k: v for k, v in r.items() if k not in drop} if r.get("cause") == cause else r for r in rs])
+    return ids
 
 
 #: A clue the model nulled is tried again when the annotate code (or the flagging rule, which
@@ -1087,8 +1104,9 @@ def settled(entry, reason, puzzle=None):
     the entry's annotation as it stands: the row is stale (the clue was fixed
     by another sweep, or the detector changed after the row was queued) and a
     run on it would redo a clue nothing flags (~4k tokens). A reason that names
-    anything else (walkthrough-gate, ddMissesWordplay, ...) or a clue with no tree
-    is never settled: only the model can say those are done. "model-fixable" and
+    anything else (walkthrough-gate, ddMissesWordplay, ...) or a clue with no hint
+    is never settled: only the model can say those are done (a double definition has
+    no tree, and settles a shape rule's row). "model-fixable" and
     "walkthrough" are re-checked (the tree gives the answer now; no walkthrough gap)."""
     ann = entry.get("annotation")
     if str(reason).strip() == CLUE_MENDED:
@@ -1116,8 +1134,15 @@ def settled(entry, reason, puzzle=None):
         # an indicator among the other words).
         import lesson_checks
         return not lesson_checks.dd_misses_wordplay(ann, (entry.get("clue") or {}).get("text", ""), _answer(entry))
-    if not ann or ann.get("wordplay") is None:
+    if not ann:
         return False
+    if ann.get("wordplay") is None:
+        # Two definitions and no tree: the faulty tree is gone, and no shape rule reads a definition. Kept while
+        # the lesson check says the words hold a wordplay the hint misses. Without this the row never settled: each
+        # redo was the same double definition, so it was bought again to the cap (NORM, "Standard: Christie's choice").
+        import lesson_checks
+        return (len(ann.get("definitions") or []) > 1 and shape_reason(reason)
+                and not lesson_checks.dd_misses_wordplay(ann, (entry.get("clue") or {}).get("text", ""), _answer(entry)))
     # A hint may hold "; " itself (unindicatedBare's): a class starts only at "<word>:" after one.
     import re
     names = re.findall(r"(?:^|; )([A-Za-z][\w-]*)(?=:|;|$)", str(reason)) or [str(reason).split(":")[0].strip()]
@@ -1307,5 +1332,11 @@ if __name__ == "__main__":
         print(unshipped(sys.argv[2]))
     elif len(sys.argv) == 3 and sys.argv[1] == "--unshipped":
         print(unshipped(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == "--release":
+        print("\n".join(release(sys.argv[2])))
+    elif sys.argv[1:] == ["--causes"]:
+        import collections
+        for c, n in sorted(collections.Counter(r["cause"] for r in load_all() if r.get("cause")).items()):
+            print(n, c)
     else:
-        sys.exit("usage: shape_queue.py --mark-tried|--unshipped PUZZLE")
+        sys.exit("usage: shape_queue.py --mark-tried|--unshipped PUZZLE | --causes | --release CAUSE")

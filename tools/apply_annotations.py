@@ -570,7 +570,10 @@ PROSE_KEYS = frozenset({"note", "meaning", "walkthrough", "surface", "definition
 # A listed clue whose reason is about the prose is redone for the prose. metaDraft is one: the
 # explanation narrates "the draft", and the true redo is the same tree with that sentence
 # rewritten (12-04: 149 clues of ~140 puzzles redone cleanly, refused as "unchanged").
-PROSE_REASONS = ("walkthrough", "ddMisses", "model-fixable", "metaDraft")
+# So is a clue whose ANSWER changed under its hint (the other half of a linked answer was joined on, a
+# misread key was mended): a cryptic definition of the new answer has the old one's tree, and only its
+# words differ (12-05: OLD MOTHER, now OLD MOTHER HUBBARD, redone and thrown away as "unchanged").
+PROSE_REASONS = ("walkthrough", "ddMisses", "model-fixable", "metaDraft", shape_queue.LINK_JOINED, "answer_key_mend")
 
 
 def bones(ann):

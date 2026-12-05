@@ -152,6 +152,11 @@ bare = "cd([" + ent["clue"]["text"].split(" (")[0] + "])"
 tried = clue_peek.try_wp(fx, fid, bare)
 check("--try says apply would refuse a downgrade to a bare cryptic op",
       "BUT apply would refuse this tree" in tried and "downgraded" in tried)
+with tempfile.TemporaryDirectory() as tmp:
+    A.REFUSAL_LOG = Path(tmp)
+    clue_peek.try_wp(fx, fid, bare)
+    check("a tree refused at --try is in the refusal log", f"{fid}: shape_queue.py regressions: downgraded"
+          in A.refusal_summary(fx["id"], ""))
 check("apply's gate says the same of it", "downgraded" in (A.redo_refusal(
     ent, {**ent["annotation"], "wordplay": {"op": "cryptic", "parts": [{"words": "x", "at": 0}]}}, {}, fx.get("id")) or ""))
 check("the clue's own annotation passes the gate", A.redo_refusal(ent, ent["annotation"], {}, fx.get("id")) is None)

@@ -45,6 +45,9 @@ for what, edit in [("letters", lambda a: a["wordplay"]["parts"][0].update(gives=
     check(f"a changed {what} is a real redo", not A.redo_adds_nothing(old, changed))
 check("a clue listed for its walkthrough is redone for the prose",
       not A.redo_adds_nothing(old, reworded, "walkthrough: step unnamed"))
+for why in (Q.LINK_JOINED, "answer_key_mend: key SLOTHING misread, now CLOTHING"):
+    check(f"a clue whose answer changed under its hint is redone for the prose ({why[:15]})",
+          not A.redo_adds_nothing(old, reworded, why))
 check("no old hint: nothing to keep", not A.redo_adds_nothing(None, reworded))
 
 # apply(): a key outside annotateOnly never rewrites its clue.

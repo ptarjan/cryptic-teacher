@@ -1286,7 +1286,7 @@ _worker_finish() {
         if [ -n "$refused" ]; then
           nochange_why="$nochange_why; refused: $refused"
         else
-          nochange_why="$nochange_why: no refusal was logged, each new hint came out as the old one"
+          nochange_why="$nochange_why: no refusal was logged, each clue was given null or the hint it had"
         fi
       fi
       python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$nochange_why"
