@@ -39005,6 +39005,12 @@ def rewritten(was, now):
 COLUMN_GLUE_GAIN = 3
 
 
+def glue_tokens(text):
+    """The lower-cased CLUE_TOKENs of `text`, a clue number the reader glued to the word after it ("20if" for "20 If") read as
+    that word: the neighbouring clue's line then matches the same words in the clue it is lifted from (GLUE_NUMBER_TOKEN)."""
+    return [re.sub(r"^\d{1,2}(?!(?:st|nd|rd|th)\b)(?=[^\W\d_])", "", m.group().lower()) or m.group().lower() for m in CLUE_TOKEN.finditer(text or "")]
+
+
 def glue_dropped(was, now, others, printed=()):
     """Whether the clue `now` is the held clue `was` with the lines of other clues taken out (COLUMN_GLUE_DROPPED):
     `others` are the file's other clues' texts; every run of held tokens `now` lacks lies in one of them in a row
@@ -39016,9 +39022,8 @@ def glue_dropped(was, now, others, printed=()):
     if ocr_clues.suspect(now, printed=printed) or ocr_clues.bled(now, printed) or ocr_clues.stray(now) \
             or punctuation.faults(now):
         return False
-    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was)]
-    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now)]
-    rows = [[m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for t in others]
+    old, new = glue_tokens(was), glue_tokens(now)
+    rows = [glue_tokens(t) for t in others]
 
     def inside(run):
         return any(r[k:k + len(run)] == run for r in rows for k in range(len(r) - len(run) + 1))
