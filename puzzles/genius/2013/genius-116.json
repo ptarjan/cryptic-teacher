@@ -16,6 +16,13 @@
    "words": "The definition element in each clue refers to the solution to a different clue"
   }
  ],
+ "messages": [
+  {
+   "text": "PRIME NUMBER ANSWERS ARE REVERSED",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 15,
   "rows": 15
@@ -29,8 +36,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 56 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +56,11 @@
    "clue": {
     "text": "Perhaps pink eggs with red tea? Romantic supper",
     "enumeration": "10"
+   },
+   "solution": "SEGREGATED",
+   "annotationWithheld": {
+    "why": "Parsed as ana([eggs] + [red tea]), but the clue prints the definition of a different entry ('Perhaps pink'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Perhaps pink eggs with red tea? Romantic supper"
    }
   },
   {
@@ -56,6 +74,68 @@
    "clue": {
     "text": "Mature women and their struggles to wear X?",
     "enumeration": "8"
+   },
+   "solution": "NEETRIHT",
+   "alteration": {
+    "from": "THIRTEEN",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to wear",
+       "at": 33,
+       "note": "to wear something is to be inside it, so letters go within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "X",
+       "at": 41,
+       "gives": "TEN",
+       "note": "X is the Roman numeral for this figure"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "struggles",
+         "at": 23,
+         "note": "a thing that struggles writhes about, so the letters shift position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "their",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Older ladies find it hard to get into a certain garment.",
+     "walkthrough": "'Mature' defines a different answer, as the preamble warns. 'struggles' mixes THEIR, and 'to wear' puts the result inside TEN.",
+     "definitionFit": "It is the total in a baker's dozen, and is often thought unlucky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "X"
+    },
+    "removedWord": "women",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "W",
+     "at": 7
+    }
    }
   },
   {
@@ -69,6 +149,19 @@
    "clue": {
     "text": "Large canine was excitedly biting good heels of shoe and slipper",
     "enumeration": "6"
+   },
+   "solution": "SREGAW",
+   "alteration": {
+    "from": "WAGERS",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Parsed as ins([was], [good]G + last([shoe], [slipper])), but the clue prints the definition of a different entry ('Large canine'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Large canine was excitedly biting good heels of shoe and slipper"
    }
   },
   {
@@ -82,6 +175,70 @@
    "clue": {
     "text": "Mayfly remembers a grand day following end of life",
     "enumeration": "4"
+   },
+   "solution": "AGED",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 29,
+       "note": "following tells you which piece comes later in the running order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      },
+      {
+       "words": "grand",
+       "at": 19,
+       "gives": "G",
+       "note": "G is the informal abbreviation for a grand, a thousand pounds or dollars"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 39,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "life",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "words": "day",
+       "at": 25,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dying insect looks back on one splendid day.",
+     "walkthrough": "'Mayfly' defines a different answer, as the preamble warns. 'end of' takes E from 'life', and 'following' puts D after it.",
+     "definitionFit": "Good cheese and whisky that have been left for years are described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grand"
+    },
+    "removedWord": "remembers",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 7
+    }
    }
   },
   {
@@ -95,6 +252,68 @@
    "clue": {
     "text": "Pressing swordplay gains soldier merit",
     "enumeration": "10"
+   },
+   "solution": "HTROWSDROW",
+   "alteration": {
+    "from": "WORDSWORTH",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gains",
+       "at": 19,
+       "note": "gains means acquires, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "play",
+         "at": 14,
+         "note": "play suggests free movement, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sword",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "merit",
+       "at": 33,
+       "gives": "WORTH",
+       "note": "merit is the value or quality of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An urgent bout of fencing earns a fighting man some credit.",
+     "walkthrough": "'Pressing' defines a different answer, as the preamble warns. Split 'swordplay' in two: 'play' turns SWORD into WORDS, and 'gains' adds the rest.",
+     "definitionFit": "He was the English Romantic who wrote about a host of golden daffodils."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "swordplay"
+    },
+    "removedWord": "soldier",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 25
+    }
    }
   },
   {
@@ -108,6 +327,53 @@
    "clue": {
     "text": "Herb Alpert, blow one out!",
     "enumeration": "8"
+   },
+   "solution": "PUNCHEON",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "blow",
+       "at": 13,
+       "gives": "PUNCH",
+       "note": "a blow with the fist is a punch"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 22,
+         "note": "out can mean dislocated or wrong, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The trumpeter Herb Alpert is urged to play a tune.",
+     "walkthrough": "'Herb' defines a different answer, as the preamble warns. 'out' turns ONE into EON.",
+     "definitionFit": "It is a large cask, used for ageing rum and whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    },
+    "removedWord": "Alpert",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 5
+    }
    }
   },
   {
@@ -121,6 +387,51 @@
    "clue": {
     "text": "Number 51 ran and qualified",
     "enumeration": "6"
+   },
+   "solution": "ELBAIL",
+   "alteration": {
+    "from": "LIABLE",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "51",
+       "at": 7,
+       "gives": "LI",
+       "note": "L is fifty and I is one in Roman numerals"
+      },
+      {
+       "words": "qualified",
+       "at": 18,
+       "gives": "ABLE",
+       "note": "a person qualified to do a job is able to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The runner wearing a certain race number got through to the next round.",
+     "walkthrough": "'Number' defines a different answer, as the preamble warns.",
+     "definitionFit": "A person who must pay for damage in law is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "qualified"
+    },
+    "removedWord": "ran",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 10
+    }
    }
   },
   {
@@ -134,6 +445,42 @@
    "clue": {
     "text": "Pledge beats dust easily",
     "enumeration": "4"
+   },
+   "solution": "STUD",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "beats",
+       "at": 7,
+       "note": "to beat is to whisk or stir, as with eggs, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dust",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pledge, a brand of furniture polish, cleans without any trouble.",
+     "walkthrough": "'Pledge' defines a different answer, as the preamble warns. 'beats' is the anagram signal.",
+     "definitionFit": "It is slang for a sexually attractive, well-built man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pledge"
+    },
+    "removedWord": "easily",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 18
+    }
    }
   },
   {
@@ -147,6 +494,11 @@
    "clue": {
     "text": "Examine British plants suitable for garden…",
     "enumeration": "9"
+   },
+   "solution": "EYEBRIGHT",
+   "annotationWithheld": {
+    "why": "Parsed as [Examine]EYE + [British]B + [suitable]RIGHT, but the clue prints the definition of a different entry ('garden'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Examine British plants suitable for garden…"
    }
   },
   {
@@ -160,6 +512,42 @@
    "clue": {
     "text": "… until tangled rose was set apart",
     "enumeration": "5"
+   },
+   "solution": "UNLIT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tangled",
+       "at": 8,
+       "note": "something tangled is twisted out of order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "until",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knotted rose bush is finally moved away from the other plants.",
+     "walkthrough": "'set apart' defines a different answer, as the preamble warns. 'tangled' is the anagram signal.",
+     "definitionFit": "A street with no lamps burning is in gloom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "until"
+    },
+    "removedWord": "rose",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 16
+    }
    }
   },
   {
@@ -179,6 +567,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RATSGOD",
+   "alteration": {
+    "from": "DOGSTAR",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "shadows",
+       "at": 5,
+       "gives": "DOGS",
+       "note": "to shadow or dog people is to follow them closely"
+      },
+      {
+       "words": "sailor",
+       "at": 24,
+       "gives": "TAR",
+       "note": "tar is an old nickname for a seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is frightened by gloomy shapes.",
+     "walkthrough": "'Dark' defines a different answer, as the preamble warns.",
+     "definitionFit": "It is the popular name of the brightest object in the night sky, in Canis Major."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shadows"
+    },
+    "removedWord": "intimidate",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 13
+    }
    }
   },
   {
@@ -192,6 +625,11 @@
    "clue": {
     "text": "Massive monster has tough little beak",
     "enumeration": "7"
+   },
+   "solution": "ORCHARD",
+   "annotationWithheld": {
+    "why": "Parsed as [monster]ORC + [tough]HARD, but the clue prints the definition of a different entry ('little beak'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Massive monster has tough little beak"
    }
   },
   {
@@ -205,6 +643,50 @@
    "clue": {
     "text": "Gambles with electric circuit",
     "enumeration": "5"
+   },
+   "solution": "GNIRW",
+   "alteration": {
+    "from": "WRING",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 8,
+       "gives": "W"
+      },
+      {
+       "words": "circuit",
+       "at": 22,
+       "gives": "RING",
+       "note": "a circuit is a closed loop, as a ring is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody takes risks with the wiring.",
+     "walkthrough": "'Gambles' defines a different answer, as the preamble warns.",
+     "definitionFit": "This is what hands do to a wet cloth to squeeze out the water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    },
+    "removedWord": "electric",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 13
+    }
    }
   },
   {
@@ -218,6 +700,11 @@
    "clue": {
     "text": "Pickled sot, half unwell, found nirvana in drink barrel",
     "enumeration": "9"
+   },
+   "solution": "ROSTELLUM",
+   "annotationWithheld": {
+    "why": "Parsed as ins([drink]RUM, ana([sot]) + last([unwell])), but the clue prints the definition of a different entry ('barrel'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Pickled sot, half unwell, found nirvana in drink barrel"
    }
   },
   {
@@ -231,6 +718,50 @@
    "clue": {
     "text": "Twist metal into phone receiver, perhaps",
     "enumeration": "10"
+   },
+   "solution": "RINGLEADER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 12,
+       "note": "into sends one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "phone",
+       "at": 17,
+       "gives": "RINGER",
+       "note": "a phone is one example of a thing that rings, as 'perhaps' admits"
+      },
+      {
+       "words": "metal",
+       "at": 6,
+       "gives": "LEAD",
+       "note": "lead is a heavy, soft grey metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bends a piece of steel to make a handset.",
+     "walkthrough": "'Twist' defines a different answer, as the preamble warns. 'into' puts the metal inside the phone.",
+     "definitionFit": "It is the head of a gang or a plot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "metal"
+    },
+    "removedWord": "receiver",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 23
+    }
    }
   },
   {
@@ -244,6 +775,11 @@
    "clue": {
     "text": "Feed, earth and a bit of rain essentially care for tree",
     "enumeration": "10"
+   },
+   "solution": "MASTERMIND",
+   "annotationWithheld": {
+    "why": "Parsed as [Feed]MAST + [earth]E + first([rain]) + [care for]MIND, but the clue prints the definition of a different entry ('tree'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Feed, earth and a bit of rain essentially care for tree"
    }
   },
   {
@@ -263,6 +799,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TITUSANDRONICUS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 24,
+         "note": "mixed means stirred together, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and curious tint",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "small",
+       "at": 33,
+       "gives": "S",
+       "note": "S is the clothing-label abbreviation for small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little street child blends paints into a strange shade.",
+     "walkthrough": "'Colour' defines a different answer, as the preamble warns. 'mixed' is the anagram signal.",
+     "definitionFit": "It is Shakespeare's bloodiest play, in which a Roman general loses most of his family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "removedWord": "urchin",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 39
+    }
    }
   },
   {
@@ -276,6 +858,19 @@
    "clue": {
     "text": "Vera and I dance like this for a hunk",
     "enumeration": "8"
+   },
+   "solution": "SUHTNAID",
+   "alteration": {
+    "from": "DIANTHUS",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Parsed as ana([and I]) + [like this]THUS, but the clue prints the definition of a different entry ('hunk'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Vera and I dance like this for a hunk"
    }
   },
   {
@@ -289,6 +884,42 @@
    "clue": {
     "text": "Thin material fashions elegant grey coat",
     "enumeration": "8"
+   },
+   "solution": "CATEGORY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashions",
+       "at": 14,
+       "note": "to fashion is to shape or make, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grey coat",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stylish item of outerwear is made from light cloth.",
+     "walkthrough": "'Thin material' defines a different answer, as the preamble warns. 'fashions' is the anagram signal.",
+     "definitionFit": "It is a group of things sorted together because they share a feature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fashions"
+    },
+    "removedWord": "elegant",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 23
+    }
    }
   },
   {
@@ -302,6 +933,19 @@
    "clue": {
     "text": "It's a tragedy how foul Macbeth butchered new duke",
     "enumeration": "9"
+   },
+   "solution": "DNUOHFLOW",
+   "alteration": {
+    "from": "WOLFHOUND",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Parsed as ana([how foul]) + [new]N + [duke]D, but the clue prints the definition of a different entry (\"It's a tragedy\"), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "It's a tragedy how foul Macbeth butchered new duke"
    }
   },
   {
@@ -315,6 +959,11 @@
    "clue": {
     "text": "Old city fellow is Roman architect",
     "enumeration": "6"
+   },
+   "solution": "URGENT",
+   "annotationWithheld": {
+    "why": "Parsed as [Old city]UR + [fellow]GENT, but the clue prints the definition of a different entry ('architect'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Old city fellow is Roman architect"
    }
   },
   {
@@ -328,6 +977,43 @@
    "clue": {
     "text": "University of Cambridge boasts about class",
     "enumeration": "5"
+   },
+   "solution": "MITRE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "University of Cambridge",
+       "at": 0,
+       "gives": "MIT",
+       "note": "the Massachusetts Institute of Technology is in Cambridge, near Boston"
+      },
+      {
+       "words": "about",
+       "at": 31,
+       "gives": "RE",
+       "note": "re means concerning, as at the top of a memo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English university brags of its high standing.",
+     "walkthrough": "'class' defines a different answer, as the preamble warns. The surface suggests the English city, but this Cambridge is in Massachusetts.",
+     "definitionFit": "It is the tall pointed hat that a bishop wears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cambridge"
+    },
+    "removedWord": "boasts",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "B",
+     "at": 24
+    }
    }
   },
   {
@@ -341,6 +1027,11 @@
    "clue": {
     "text": "Game over soon? I'm beginning to sense funeral",
     "enumeration": "6"
+   },
+   "solution": "MINIMS",
+   "annotationWithheld": {
+    "why": "Parsed as rev([Game]NIM) + [I'm]IM + first([sense]), but the clue prints the definition of a different entry ('funeral'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "Game over soon? I'm beginning to sense funeral"
    }
   },
   {
@@ -354,6 +1045,60 @@
    "clue": {
     "text": "Zappa's gutted after instrument produces evil notes",
     "enumeration": "7"
+   },
+   "solution": "ORGANZA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after says that one piece follows the other in the running order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instrument",
+       "at": 21,
+       "gives": "ORGAN",
+       "note": "an organ is a keyboard instrument with pipes"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "gutted",
+         "at": 8,
+         "note": "gutted means having the insides taken out, leaving only the outside letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Zappa",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rock musician Frank Zappa is upset when a guitar makes horrible sounds.",
+     "walkthrough": "'notes' defines a different answer, as the preamble warns. 'gutted' leaves ZA from 'Zappa', and 'after' puts it second.",
+     "definitionFit": "It is a sheer, stiff fabric used for wedding dresses and evening wear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gutted"
+    },
+    "removedWord": "evil",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 41
+    }
    }
   },
   {
@@ -367,6 +1112,42 @@
    "clue": {
     "text": "Responsible for eating a hot stew",
     "enumeration": "4"
+   },
+   "solution": "OATH",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stew",
+       "at": 29,
+       "note": "to stew is to cook things up together, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hot",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to blame for finishing off the casserole.",
+     "walkthrough": "'Responsible' defines a different answer, as the preamble warns. 'stew' is the anagram signal.",
+     "definitionFit": "It is a solemn promise, such as a witness makes in court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stew"
+    },
+    "removedWord": "eating",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 16
+    }
    }
   },
   {
@@ -380,6 +1161,56 @@
    "clue": {
     "text": "Wizard books by Rowling, a poet",
     "enumeration": "7"
+   },
+   "solution": "ATNEGAM",
+   "alteration": {
+    "from": "MAGENTA",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wizard",
+       "at": 0,
+       "gives": "MAGE",
+       "note": "mage is an old word for a magician"
+      },
+      {
+       "words": "books",
+       "at": 7,
+       "gives": "NT",
+       "note": "NT is the New Testament, a collection of books in the Bible"
+      },
+      {
+       "words": "a",
+       "at": 25,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Harry Potter novels are the work of a writer of verse.",
+     "walkthrough": "'poet' defines a different answer, as the preamble warns.",
+     "definitionFit": "It is a purplish red, one of the inks in a printer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    },
+    "removedWord": "Rowling",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 16
+    }
    }
   },
   {
@@ -393,6 +1224,49 @@
    "clue": {
     "text": "Woman designs a headdress",
     "enumeration": "4"
+   },
+   "solution": "AEHS",
+   "alteration": {
+    "from": "SHEA",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "SHE",
+       "note": "she is the pronoun for a woman"
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A milliner is at work on a new hat.",
+     "walkthrough": "'headdress' defines a different answer, as the preamble warns.",
+     "definitionFit": "It is an African plant whose nuts give a butter used in skin creams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "removedWord": "designs",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 6
+    }
    }
   },
   {
@@ -406,6 +1280,42 @@
    "clue": {
     "text": "Giant asteroid orbiting Sirius",
     "enumeration": "5"
+   },
+   "solution": "TANGI",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "orbiting",
+       "at": 15,
+       "note": "orbiting means moving round, so the letters circulate into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Giant",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge space rock circles a distant star.",
+     "walkthrough": "'Sirius' defines a different answer, as the preamble warns. 'orbiting' is the anagram signal.",
+     "definitionFit": "It is a Maori ceremony of mourning for the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Giant"
+    },
+    "removedWord": "asteroid",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 6
+    }
    }
   },
   {
@@ -419,6 +1329,11 @@
    "clue": {
     "text": "News chief hacks phone over mere trifle",
     "enumeration": "9"
+   },
+   "solution": "EPHEMERON",
+   "annotationWithheld": {
+    "why": "Parsed as ins(ana([phone]), ana([mere])), but the clue prints the definition of a different entry ('chief'), as the preamble says, and no annotation field files such words: wordplay.linkVocab reads them as link words, which they are not. Needs a field for a definition printed in another clue.",
+    "clue": "News chief hacks phone over mere trifle"
    }
   }
  ]
