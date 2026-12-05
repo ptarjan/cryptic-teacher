@@ -736,6 +736,21 @@ def filed_rows(store=STORE):
     return out
 
 
+#: The refusal solve_puzzle gives when no tried solution page has the puzzle's blocks.
+NO_BLOCKS = "no solution page has the puzzle's blocks"
+
+
+def stale_reading(last):
+    """Whether the solved row `last` ({} when none) was made by an older reading than SOLVED_VERSION's. A row
+    refused for want of a page with the puzzle's blocks (NO_BLOCKS) is not stale: that fit is judged before any
+    cell is read, so a newer cell reader cannot change it; only a solution page it has not tried can (the
+    callers' tried-set test). Every such refusal was read again at each bump and refused again (SOLVED_VERSION 4:
+    36 of 36)."""
+    if last.get("version") == SOLVED_VERSION:
+        return False
+    return not str(last.get("refused") or "").startswith(NO_BLOCKS) or not last.get("version")
+
+
 def plan_solutions(store=STORE, solutions=SOLUTIONS, docs=DOCS):
     """One unit per filed puzzle with a solution page on disk that was not tried at SOLVED_VERSION."""
     rows = filed_rows(store)
@@ -749,7 +764,7 @@ def plan_solutions(store=STORE, solutions=SOLUTIONS, docs=DOCS):
     for r in sorted(rows, key=lambda r: r["date"], reverse=True):
         cands = candidates(r, files)
         last = done.get(r["number"]) or {}
-        if cands and (last.get("version") != SOLVED_VERSION or set(cands) - set(last.get("tried") or ())
+        if cands and (stale_reading(last) or set(cands) - set(last.get("tried") or ())
                       or (r["number"] in tie_numbers() and last.get("tieFix", 0) < TIE_FIX)):
             out.append({"rel": SOLUTION_PREFIX + str(r["number"]), "rank": fa.RANKS[fa.JUMBO_SOLUTION],
                         "reason": fa.JUMBO_SOLUTION, "needs": []})
@@ -895,7 +910,7 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
         if found and (best is None or found[0] > best[0][0]):
             best = (found, name)
     if best is None or best[0][0] < FIT:
-        verdict["refused"] = "no solution page has the puzzle's blocks" + (f" (best {best[0][0]:.2f})" if best else "")
+        verdict["refused"] = NO_BLOCKS + (f" (best {best[0][0]:.2f})" if best else "")
         return verdict, None
     (fit, index, box), name = best
     verdict.update(solutionFrom=name, fit=round(fit, 3))
@@ -941,7 +956,7 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
     names = candidates(row, solution_files(solutions, docs, store)) if row else []
     last = load_solved(store).get(n) or {}
     retake = n in tie_numbers() and last.get("tieFix", 0) < TIE_FIX
-    todo = [x for x in names if x not in (last.get("tried") or ())] if last.get("version") == SOLVED_VERSION and not retake else names
+    todo = [x for x in names if x not in (last.get("tried") or ())] if not stale_reading(last) and not retake else names
     if not todo:
         return "current"
     verdict = {"number": n, "version": SOLVED_VERSION, "tieFix": TIE_FIX}
