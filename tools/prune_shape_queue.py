@@ -78,6 +78,12 @@ def _load(pid):
         return None
 
 
+def removable(rs, load=_load):
+    """The ids of the rows in `rs` nothing owes a redo: the stale ones and a convention series' shape rows."""
+    return stale_ids(rs, load) | {r["id"] for r in rs
+                                  if Q.exempt_reason(r["id"].partition("#")[0], r.get("reason", ""))}
+
+
 AUTO_EVERY_S = 1800   # the planner prunes at most this often: it loads every queued puzzle
 
 
@@ -96,8 +102,7 @@ def auto(load=_load, stamp=None, every=AUTO_EVERY_S):
         seed_pending(rs)
         import puzzle_paths
         with puzzle_paths.listed_once():   # each series listed once, not a find a clue
-            gone = stale_ids(rs, load)
-            gone |= {r["id"] for r in rs if Q.exempt_reason(r["id"].partition("#")[0], r.get("reason", ""))}
+            gone = removable(rs, load)
         if gone:
             Q.save_all([r for r in rs if r["id"] not in gone])
             note_pending(gone)
@@ -112,7 +117,7 @@ def pending_path():
 
 def note_pending(ids):
     """Remember pruned ids: the planner's prune edits the burn tree's list only, and
-    own_rows.stage drops these rows from the next puzzle commit's copy (pending())."""
+    own_rows.stage drops these rows from the shard's next puzzle commit (take_pending())."""
     with pending_path().open("a") as f:
         f.write("".join(f"{i}\n" for i in sorted(ids)))
 
@@ -126,16 +131,22 @@ def seed_pending(rs):
     note_pending(head - {r["id"] for r in rs})
 
 
-def pending(head_ids):
-    """The pruned ids HEAD's list still holds. The file keeps only those, so a row
-    whose drop was committed (or never existed) is forgotten and a later re-queue stays."""
+def take_pending(rows, shard=None, load=_load):
+    """The pruned ids among `rows`, HEAD's rows of one shard ("times-18"; None: the whole list), taken
+    off the file: their drop is being committed, and one that is not comes back to the tree at the next
+    sync and is pruned again. The other shards' ids stay for their own commits. Each is judged once more
+    (removable): a row queued again since, or pruned by a tree with other code or files, is kept."""
     path = pending_path()
     try:
-        ids = set(path.read_text().split()) & set(head_ids)
-        path.write_text("".join(f"{i}\n" for i in sorted(ids)))
+        ids = set(path.read_text().split())
     except OSError:
         return set()
-    return ids
+    here = {i for i in ids if shard is None or Q.shard_of(i.partition("#")[0]) == shard}
+    if not here:
+        return set()
+    path.write_text("".join(f"{i}\n" for i in sorted(ids - here)))
+    mine = [r for r in rows if r["id"] in here]
+    return removable(mine, load) if mine else set()
 
 
 def log_line(msg):

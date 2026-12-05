@@ -329,6 +329,18 @@ Q.PATH.write_text(json.dumps(rows_))
 check("flagged skips the stale row", Q.flagged(pz) == {"1-across": "arity_ins: x", "3-across": "model-fixable: x"})
 check("prune drops only the stale row",
       PR.stale_ids(rows_, lambda pid: pz if pid == "stale-1" else None) == {"stale-1#2a"})
+# The prune's drops ship with each shard's next commit (own_rows.drop_pruned), one shard at a time:
+# a commit of another shard once cut the file to its own ids, and master kept 480 ghost rows (12-05).
+_path, PR.pending_path = PR.pending_path, lambda: tmp / "prune-pending.txt"
+_one = lambda pid: pz if pid == "stale-1" else None
+PR.note_pending({"stale-1#1a", "stale-1#2a", "times-18749#3d"})
+check("another shard's commit takes none of these", PR.take_pending([{"id": "times-18001#1a", "reason": "arity_ins: x"}],
+      Q.shard_of("times-18749"), _one) == set())
+check("... and leaves them pending", PR.pending_path().read_text().split() == ["stale-1#1a", "stale-1#2a"])
+check("their own takes the settled row, not one still flagged",
+      PR.take_pending(rows_, Q.shard_of("stale-1"), _one) == {"stale-1#2a"})
+check("each id once", PR.pending_path().read_text() == "")
+PR.pending_path = _path
 
 # mephisto-3264 (11-15..17): a pending row on a puzzle that awaits its preamble is no one's to
 # redo (shape_due answers []), yet the planner re-picked it hourly and the launch skipped it.

@@ -2899,6 +2899,41 @@ def reannotate_tier(rows, annotate_blocked=(), only=(), taken=()):
                         and (not only or p["series"] in only)])
 
 
+def misread_lights(puzzle):
+    """The entry ids of `puzzle` a re-read of its scan is about: each clue a source_clue_wrong row
+    corrects (the "printedClue" requests) and each that looks cut short (the "clueCutShort" ones)."""
+    import clue_cutoff
+    import sharded_table
+    pid = puzzle["id"]
+    shard = sharded_table.folder("source_clue_wrong") / f"{sharded_table.shard_of(pid)}.json"
+    rows = json.loads(shard.read_text(encoding="utf-8")) if shard.is_file() else {}
+    return {k.partition("/")[2] for k in rows if k.partition("/")[0] == pid} | set(clue_cutoff.suspects(puzzle))
+
+
+def redo_apart(requests=(), lights=misread_lights):
+    """The redo puzzles that need not wait for a re-read of their scan: a redo writes only the clues
+    it owes, so it waits when one of those (or a light linked to it) is in doubt, not when another
+    clue of the puzzle is. A re-read asked for any other reason (`requests`) may be about any clue,
+    and holds its puzzle. 12-05: 16 of the 39 hints due a redo waited on a clue that was not theirs."""
+    import annotate_check
+    import puzzle_paths
+    import shape_queue
+    held = {r["id"] for r in requests if not set(r["why"]) <= {"printedClue", "clueCutShort"}}
+    out = set()
+    for pid in shape_queue.puzzle_ids() - held:
+        try:
+            puzzle = json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8"))
+            due = annotate_check.to_write(puzzle, None)
+        except (AttributeError, OSError, ValueError, SystemExit):
+            continue
+        if not due:     # None: the run takes the whole puzzle
+            continue
+        groups = {f"{e['number']}-{e['direction']}": e.get("group") or () for e in puzzle["entries"]}
+        if not {x for d in due for x in (d, *groups.get(d, ()))} & lights(puzzle):
+            out.add(pid)
+    return out
+
+
 def round_robin(rows):
     """rows round-robin across their series, BY_DEMAND's first, newest first
     inside each series; undated last in its lane; LAST's lanes after all of it,
@@ -3376,7 +3411,7 @@ def print_backlog(annotate_blocked, solve_blocked):
     are to be solved first on stderr, which is the burn's log. A puzzle whose
     scan is queued for an OCR re-read (scan_queue.open_requests) is left out
     like an annotate-blocked one: its clue may be misread, and the re-read
-    decides. $CT_SERIES, a space-separated list of series keys, narrows it to
+    decides. Not a redo of other clues (redo_apart). $CT_SERIES, a space-separated list of series keys, narrows it to
     those papers. Clues-only puzzles join it as clues_only_rows()."""
     import clue_cutoff
     import scan_queue
@@ -3388,7 +3423,9 @@ def print_backlog(annotate_blocked, solve_blocked):
         raise SystemExit(f"prereset_plan: {INDEX} is missing; run "
                          "python3 tools/fetch_puzzle.py --reindex-from-deploy")
     _progress(f"index read, {len(index['puzzles'])} rows", began)
-    rereads ={r["id"] for r in scan_queue.open_requests()}
+    requests = scan_queue.open_requests()
+    apart = redo_apart(requests)
+    rereads = {r["id"] for r in requests} - apart
     if rereads:
         print(f"  {len(rereads)} OCR'd puzzles wait on a re-read of their scan, left out until it lands",
               file=sys.stderr)
@@ -3415,6 +3452,8 @@ def print_backlog(annotate_blocked, solve_blocked):
     ids = sorted(queued)
     cut = best_effort("clue cut-short gate", lambda: memo_gate(clue_cutoff, ids),
                       clue_cutoff.held_only(ids), 0.5)
+    # "*": no re-read can mend the puzzle, whichever clue is in doubt
+    cut = {pid: why for pid, why in cut.items() if pid not in apart or "*" in why}
     if cut:
         todo = [p for p in todo if p["id"] not in cut]
         queued -= set(cut)

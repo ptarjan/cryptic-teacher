@@ -16,6 +16,12 @@ added arrives; a row origin removed goes; a row the tree settled stays settled; 
 row both changed keeps origin's changes in the fields the tree left alone and the
 tree's value in a field both changed (its run is still writing it).
 
+That is for a puzzle still being written: its file differs from HEAD's, so its rows
+ship with its commit. The redo list's rows of any other puzzle are HEAD's, whatever
+the tree holds (idle_from_head): nothing will commit the tree's, and the guess below
+took a row released or queued again on master for one the tree had changed or
+settled (12-05: cryptic-29418's kept its old `cause`, times-14299's never came back).
+
 The common version is not remembered anywhere, so it is found: the version of
 the file, among HEAD's and the last commits that touched it, that holds all but
 the fewest rows of the tree's copy (common_version). A tree that already moved
@@ -97,18 +103,74 @@ def common_version(path, head, work):
     return best
 
 
+LIST_DIR = "tools/data/shape_reannotate/"
+
+
+def being_written():
+    """The ids of the puzzles whose file differs from HEAD's: a run's, not committed yet. Every
+    puzzle with a row on the list is tracked, so no walk for untracked files. None when git cannot say."""
+    out = git("--no-optional-locks", "diff", "--name-only", "HEAD", "--", "puzzles")
+    return None if out is None else {Path(p).stem for p in out.splitlines()}
+
+
+def merge_lists(paths):
+    """How many of the redo list's shards `paths` changed. The runs read-modify-write them
+    under the list's lock, so this holds it. being_written() is asked inside it: a run writes
+    its puzzle's file before it takes the lock to settle the rows."""
+    if not paths:
+        return 0
+    import shape_queue
+    with shape_queue.locked():
+        busy = being_written()
+        return 0 if busy is None else sum(merge_shard(p, busy) for p in paths)
+
+
+def merge_shard(path, busy):
+    """One shard: HEAD's rows, but a `busy` puzzle's as the per-row merge has them. A shard one
+    side lacks holds no rows (a puzzle's first row makes it, the last one's going removes it)."""
+    p = Path(path)
+    work = p.read_text() if p.is_file() else "[]"
+    head = git("show", f"HEAD:{path}") or "[]"
+    h, w = parse(head), parse(work)
+    if not isinstance(h, list) or not isinstance(w, list):
+        print(f"merge_held_rows: {path} does not parse; left as it is", file=sys.stderr)
+        return False
+    if h == w:
+        return False
+    merged = w
+    if any(pid_of(r) in busy for r in h + w):
+        merged = parse(three_way(path, head, work) or "")
+        if not isinstance(merged, list):
+            return False
+    out = idle_from_head(h, merged, busy)
+    if out == w:
+        return False
+    if out:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        replace(p, "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n]\n")
+    else:
+        p.unlink(missing_ok=True)
+    return True
+
+
+def pid_of(row):
+    return row["id"].partition("#")[0]
+
+
+def idle_from_head(head, merged, busy):
+    """`head`'s rows in its order, each `busy` puzzle's replaced by `merged`'s."""
+    mine = {}
+    for r in merged:
+        if pid_of(r) in busy:
+            mine.setdefault(pid_of(r), []).append(r)
+    out = []
+    for r in head:
+        out += [r] if pid_of(r) not in busy else mine.pop(pid_of(r), [])
+    return out + [r for rows in mine.values() for r in rows]
+
+
 def merge_file(path):
-    """Merge `path`'s working copy with HEAD's; True when the file changed. The
-    redo list's shards are read-modify-written by the runs under its lock, so
-    the merge takes it too."""
-    if path.startswith("tools/data/shape_reannotate/"):
-        import shape_queue
-        with shape_queue.locked():
-            return merge_unlocked(path)
-    return merge_unlocked(path)
-
-
-def merge_unlocked(path):
+    """Merge the keyed file `path`'s working copy with HEAD's; True when it changed."""
     head = git("show", f"HEAD:{path}")
     work = Path(path).read_text() if Path(path).is_file() else None
     if head is None or work is None:
@@ -119,7 +181,16 @@ def merge_unlocked(path):
         return False
     if h == w:
         return False
-    base = common_version(path, head, w)
+    merged = three_way(path, head, work)
+    if merged is None or parse(merged) == w:
+        return False
+    replace(Path(path), merged)
+    return True
+
+
+def three_way(path, head, work):
+    """`work` merged per row with `head` from the version both started from; None when it will not merge."""
+    base = common_version(path, head, parse(work))
     with tempfile.TemporaryDirectory() as d:
         o, a, b = (Path(d) / n for n in "oab")
         o.write_text(base)
@@ -127,18 +198,20 @@ def merge_unlocked(path):
         b.write_text(work)   # %B: the tree's, which wins a field both changed
         if json_merge.main(str(o), str(a), str(b)) != 0:
             print(f"merge_held_rows: {path} would not merge; left as it is", file=sys.stderr)
-            return False
-        merged = a.read_text()
-    if parse(merged) == w:
-        return False
-    part = Path(path).with_name(f".{Path(path).name}.merge.part")
-    part.write_text(merged)
-    part.replace(path)   # one step: a reader and `git add` never see half a file
-    return True
+            return None
+        return a.read_text()
+
+
+def replace(path, text):
+    """In one step: a reader and `git add` never see half a file."""
+    part = path.with_name(f".{path.name}.merge.part")
+    part.write_text(text)
+    part.replace(path)
 
 
 def main(paths):
-    n = sum(merge_file(p) for p in paths)
+    n = merge_lists([p for p in paths if p.startswith(LIST_DIR)])
+    n += sum(merge_file(p) for p in paths if not p.startswith(LIST_DIR))
     if n:
         print(f"sync: merged origin's rows into {n} edited data file(s)", file=sys.stderr)
     return 0

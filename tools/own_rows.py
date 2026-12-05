@@ -285,14 +285,14 @@ def keep_unlanded(base, text, pids):
     return shape_queue.dump(out)
 
 
-def drop_pruned(text):
+def drop_pruned(text, rel):
     """`text` (the list as staged) without the rows the planner's prune dropped from the
-    burn tree (prune_shape_queue.pending): nothing else commits that edit, so the
+    burn tree (prune_shape_queue.take_pending): nothing else commits that edit, so the
     committed list kept its ghost rows (1804 on master against 677 in the burn)."""
     import prune_shape_queue
     import shape_queue
     rows = json.loads(text or "[]")
-    gone = prune_shape_queue.pending(r["id"] for r in rows)
+    gone = prune_shape_queue.take_pending(rows, Path(rel).stem if _is_shard(rel) else None)
     if not gone:
         return text
     return shape_queue.dump([r for r in rows if r["id"] not in gone])
@@ -315,7 +315,7 @@ def stage(*pids):
         for pid in pids:
             text = _merger(rel)(text, donor, pid)
         if is_list(rel):
-            text = drop_pruned(text)
+            text = drop_pruned(text, rel)
             text = keep_unlanded(head, text, set(pids))   # after the drop: a pid's unsettled row stays
         info.append(_stage_blob(rel, text))
     git("update-index", "--index-info", stdin="".join(info))

@@ -112,7 +112,9 @@ check "a real JSON change is left alone" '[ "$(cat tools/d.json)" = "{\"k\": 2}"
 # edited in the tree and shipped with the puzzle commit, so they are dirty at
 # nearly every sync. Merged per row (tools/merge_held_rows.py) from the version
 # HEAD had: a row origin added arrives; a row the burn settled stays settled; a
-# row origin removed goes; a field both changed keeps the burn's value.
+# row origin removed goes; a field both changed keeps the burn's value. That is for
+# a puzzle whose file is still being written; any other puzzle's rows of the redo
+# list are origin's (below).
 rows() { printf '[\n'; local i=0 r; for r in "$@"; do [ $i -gt 0 ] && printf ',\n'; printf '%s' "$r"; i=1; done; printf '\n]\n'; }
 ids_of() { python3 -c 'import json,sys; print(" ".join(r["id"].split("#")[1] for r in json.load(open(sys.argv[1]))))' "$1"; }
 has() { case " $1 " in *" $2 "*) return 0;; esac; return 1; }
@@ -124,9 +126,11 @@ printf 'tools/data/shape_reannotate/*.json merge=json-keys\n' > .gitattributes
 L=tools/data/shape_reannotate/x-00.json
 rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#2a", "reason": "r"}' '{"id": "x-1#3a", "reason": "r"}' \
   '{"id": "x-1#4a", "reason": "r"}' '{"id": "x-1#5a", "reason": "r"}' > $L
+echo hinted > puzzles/x/1/x-1.json
 g add -A; g commit -qm list; g push -q origin HEAD:master
 cd "$t/b"; git fetch -q origin master; g reset -q --hard origin/master
 # The burn settles 2a, marks 4a tried, edits 5a's reason, adds 6a.
+echo in-flight > puzzles/x/1/x-1.json
 rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#3a", "reason": "r"}' '{"id": "x-1#4a", "reason": "r", "tried": true}' \
   '{"id": "x-1#5a", "reason": "local"}' '{"id": "x-1#6a", "reason": "r"}' > $L
 # Origin adds 7a, removes 3a, changes 4a's and 5a's reasons.
@@ -159,10 +163,30 @@ g commit -qam "two more rows"; g push -q origin HEAD:master
 cd "$t/b"; git fetch -q origin master; g reset -q --hard origin/master
 rows '{"id": "x-1#1a", "reason": "r"}' '{"id": "x-1#3a", "reason": "r"}' '{"id": "x-1#4a", "reason": "r", "tried": true}' \
   '{"id": "x-1#5a", "reason": "r"}' > $L
+echo in-flight > puzzles/x/1/x-1.json
 sync_tree >"$t/out" 2>&1; rc=$?
 ids=$(ids_of $L)
 check "a stale copy takes the rows origin added since" '[ "$rc" -eq 0 ] && has "$ids" 7a && has "$ids" 8a && has "$ids" 9a'
 check "and the row settled since stays settled" '! has "$ids" 2a'
 check "and the row origin removed since is gone" '! has "$ids" 3a'
 check "and the burn's mark lands beside origin's new reason" 'grep -q "\"x-1#4a\", \"reason\": \"new\", \"tried\": true" $L'
+
+# 12-05: redos the planner pins first were never taken. No run of theirs was in
+# flight, yet the tree kept its own copy of their rows: a cause origin had released,
+# a row queued again after the tree dropped it, a shard the tree had emptied.
+cd "$t/m"; g pull -q origin master 2>/dev/null
+I=tools/data/shape_reannotate/y-00.json E=tools/data/shape_reannotate/z-00.json
+rows '{"id": "y-1#1a", "reason": "r"}' '{"id": "y-1#2a", "reason": "r"}' '{"id": "x-1#1a", "reason": "r"}' > $I
+rows '{"id": "z-1#1a", "reason": "r"}' > $E
+g add -A; g commit -qm idle; g push -q origin HEAD:master
+cd "$t/b"; git fetch -q origin master; g reset -q --hard origin/master
+echo in-flight > puzzles/x/1/x-1.json
+rows '{"id": "y-1#1a", "reason": "r", "cause": "stuck"}' '{"id": "x-1#1a", "reason": "r", "tried": true}' > $I
+rm -f $E; rows '{"id": "w-1#1a", "reason": "r"}' > tools/data/shape_reannotate/w-00.json
+sync_tree >"$t/out" 2>&1; rc=$?
+check "an idle puzzle's released row loses the tree's cause" '[ "$rc" -eq 0 ] && grep -q "\"y-1#1a\", \"reason\": \"r\"}" $I'
+check "an idle puzzle's row the tree lacks comes back" 'has "$(ids_of $I)" 2a'
+check "a puzzle being written keeps its mark in the same shard" 'grep -q "\"x-1#1a\", \"reason\": \"r\", \"tried\": true" $I'
+check "a shard the tree emptied comes back" 'cmp -s $E <(git show HEAD:$E)'
+check "a shard origin does not have goes" '[ ! -e tools/data/shape_reannotate/w-00.json ]'
 exit $fail

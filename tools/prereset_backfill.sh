@@ -1560,13 +1560,15 @@ sync_tree() {
 # never arrive (12-05: 49 live redo rows here, 443 on master). Once the tree has
 # moved, each such file is merged per row with origin's, from the version both
 # started from (tools/merge_held_rows.py): origin's additions and removals
-# arrive, the tree's own edits stay. Never fails the move.
+# arrive, the tree's own edits stay, in the redo list only those of a puzzle whose
+# file is still being written. Never fails the move.
 merge_edited_data() {
   local p
   local -a edited=()
   while IFS= read -r p; do
     [ "$(git check-attr merge -- "$p" | sed 's/^.*: //')" = json-keys ] && edited+=("$p")
-  done < <(git --no-optional-locks diff --name-only HEAD -- tools/data)
+  done < <(git --no-optional-locks diff --name-only HEAD -- tools/data
+    git --no-optional-locks ls-files --others --exclude-standard -- tools/data/shape_reannotate) # shards origin removed
   [ "${#edited[@]}" -eq 0 ] || python3 tools/merge_held_rows.py "${edited[@]}" || true
   return 0
 }

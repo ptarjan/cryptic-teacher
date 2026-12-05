@@ -148,6 +148,29 @@ check("then the burn takes it again", ["times-18750", pid], backlog())
 check("and the same clues ask no second re-read", None, q.request_reread(puzzle, clues, ["printedClue"]))
 other = [(e, t + " x") for e, t in clues]
 check("a re-read that changed the clues may ask again", True, bool(q.request_reread(puzzle, other, ["printedClue"])))
+
+# A hint due a redo waits for the re-read only when its own clue is in doubt: the redo writes no
+# other (12-05: 16 redos pinned to go first were left out over another clue of their puzzle).
+import clue_cutoff
+AC.sharded_table.DATA = data
+SHARD_PATH.write_text(json.dumps({f"{pid}/1-across": ["shown", "printed", "OCR misread: test"]}))
+cut = clue_cutoff.suspects
+clue_cutoff.suspects = lambda puzzle: {"2-down": "garbled"}
+check("the lights a re-read is about", {"1-across", "2-down"}, P.misread_lights({"id": pid}))
+clue_cutoff.suspects = cut
+redo = tmp / "redo.json"
+redo.write_text(json.dumps({"id": pid, "entries": [
+    {"number": 1, "direction": "across"}, {"number": 3, "direction": "across", "group": ["3-across", "1-across"]},
+    {"number": 4, "direction": "across"}]}))
+shape_queue.puzzle_ids = lambda: {pid}
+F.puzzle_paths.find_listed = lambda i: redo
+def apart(*due, why="printedClue"):
+    AC.to_write = lambda p, before: list(due)
+    return P.redo_apart([{"id": pid, "why": [why]}], lambda p: {"1-across"})
+check("a redo of another clue does not wait", {pid}, apart("4-across"))
+check("a redo of the doubted clue waits", set(), apart("4-across", "1-across"))
+check("so does one of a clue linked to it", set(), apart("3-across"))
+check("a re-read asked for another reason holds the puzzle", set(), apart("4-across", why="pushConflict"))
 if fails:
     print("test_scan_reread: failed")
     sys.exit(1)
