@@ -493,6 +493,8 @@ GROUP_ORDER = {
                                      "24-across", "27-down", "20-across", "11-across"],
     ("cryptic-23610", "18-down"): ["18-down", "9-across", "10-across", "22-down", "12-across"],
     ("cryptic-24261", "24-across"): ["24-across", "19-down", "23-down", "10-across", "1-down"],
+    # printed (5,3,5) for RUGBY WORLD CUP: RUGBY CUP WORLD cuts it as well
+    ("independent-6540", "13-across"): ["13-across", "15-across", "18-across"],
 }
 
 
@@ -2533,6 +2535,11 @@ PRINTED_COUNT_WRONG = {
         "10", "5,5",
         "ROUTE MARCH is two words; the paper printed (10), as the "
         "timesforthetimes write-up notes"),
+    ("independent-6540", "13-across"): (
+        "5,3,5", "5,5,3",
+        "the Independent's page (2 October 2007, the page image seen) prints \"13/15/18 Sporting "
+        "event involving many races (5,3,5)\", but the grid gives 13-across five cells, 15-across "
+        "five and 18-across three, and the rugby-themed puzzle's answer is RUGBY WORLD CUP"),
 }
 
 
