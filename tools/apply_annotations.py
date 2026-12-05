@@ -888,8 +888,10 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # done() would judge the old hint on file and prune a row whose reason no
     # detector re-checks (sundaytimes-4689 23a, "unchecked_step", 11-03), so it
     # is marked tried like a held one. A redo that came out the same over a mended clue
-    # confirms the hint (shape_queue.CLUE_MENDED): its row is settled.
-    same = {k for k in unchanged if relisted.get(k) != shape_queue.CLUE_MENDED}
+    # confirms the hint (shape_queue.CLUE_MENDED), and so does one that read a preamble filed
+    # after the hint (shape_queue.PREAMBLE_FILED): the row is settled. A refused redo is not
+    # "unchanged": it is in `refused`, its row stays.
+    same = {k for k in unchanged if not shape_queue.confirms_on_same(relisted.get(k))}
     shape_queue.done(puzzle, {k for k, v in annotations.items() if v is not None and k not in held
                       and k not in same and k not in refused and (only is None or k in only)},
                      {k for k in [*held, *same, *refused] if k in relisted})

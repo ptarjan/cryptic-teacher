@@ -352,5 +352,11 @@ check("a clean clue's row is settled, with or without a hint on it",
 check("a row of a puzzle that is not at hand is kept", not Q.settled(_ro["entries"][0], Q.CLUE_MENDED))
 check("another reason is not read as run-on", not Q.settled(_ro["entries"][0], "clue had text run on"))
 
+# "preamble filed after the clue was hinted": no detector clears it, so a redo that read the preamble and came out
+# as the hint on file settles it (apply_annotations' `same`), as a mended clue's does; a detector's row does not.
+check("a redo of the same tree settles a preamble row", Q.confirms_on_same(Q.PREAMBLE_FILED))
+check("... and a mended clue's", Q.confirms_on_same(Q.CLUE_MENDED))
+check("... but not a detector's row", not Q.confirms_on_same("linkVocab: a word filed as a link") and not Q.confirms_on_same(None))
+
 print("FAILED" if fails else "shape queue: all pass")
 raise SystemExit(1 if fails else 0)

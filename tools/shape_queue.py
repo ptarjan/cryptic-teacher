@@ -654,6 +654,21 @@ MECHANICAL = ("metaCoincidence",)
 CLUE_MENDED = "clue had next clue run on"
 
 
+#: A puzzle whose preamble was filed after its clues were hinted (tools/read_preamble.py). No detector tests
+#: it either: a redo that read the preamble and came out the same tree and letters confirms the hint.
+PREAMBLE_FILED = "preamble filed after the clue was hinted"
+
+#: The reasons no detector can clear, where a redo of the same tree and letters confirms the hint and settles
+#: the row (apply_annotations, via confirms_on_same). A redo the checker refused, or a null, settles nothing.
+CONFIRMED_BY_SAME = (CLUE_MENDED, PREAMBLE_FILED)
+
+
+def confirms_on_same(reason):
+    """True when a redo that comes out as the hint on file settles a row of this `reason`. A detector's
+    reason is not: the same tree is the fault the detector found, so the run is marked tried."""
+    return str(reason or "").strip() in CONFIRMED_BY_SAME
+
+
 #: A leader whose hint was written for its own light, before tools/link_see_pointers.py joined the continuation
 #: that finishes its answer. The old hint parsed half an answer: only a new one settles the row.
 LINK_JOINED = "clue joined to its continuation light: hint read the first light alone"
