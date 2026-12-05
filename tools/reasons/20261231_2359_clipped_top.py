@@ -17,7 +17,7 @@ REREAD = "2026-12-05T23:59:00+00:00"  # land_batch stamps the push time
 
 
 def _reading(row, v):
-    """The cached RapidOCR reading (box, words) of the page verdict `v` filed, or None."""
+    """The cached RapidOCR reading (box, words, the words of the page's other windows) of the page verdict `v` filed, or None."""
     import file_archive_org_puzzles as fa
     day = str(row.get("edition") or "").rsplit("/", 1)[-1]
     for stem in (f"{day}_{v.get('number')}", f"{day}_{v.get('leaf')}_{v.get('number')}"):
@@ -26,17 +26,19 @@ def _reading(row, v):
         except (OSError, ValueError):
             continue
         if isinstance(d, dict) and d.get("words") and d.get("box"):
-            return d["box"], [tuple(w) for w in d["words"]]
+            more = [tuple(w) for o in d.get("more") or () if isinstance(o, dict) for w in o.get("words") or ()]
+            return d["box"], [tuple(w) for w in d["words"]], more
     return None
 
 
-def measured(box, words):
-    """Whether the reading's words show a clipped column or a row of two columns the old rule left whole."""
+def measured(box, words, more=()):
+    """Whether the reading's words show a clipped column (another window of the page reads lines above the column's first line)
+    or a row of two columns the old rule left whole (a box twice the median word's width)."""
     import file_archive_org_puzzles as fa
-    if fa.clipped_top_strips(words, box):
+    if fa.clipped_top_strips(words, box) and len(fa.lifted_words(words, list(more), box)) > len(words):
         return True
     widths = sorted(w[2] - w[0] for w in words)
-    wide = widths[len(widths) // 2] * 1.5 if widths else 0
+    wide = widths[len(widths) // 2] * 2 if widths else 0
     for w in words:
         text = str(w[4])
         if w[2] - w[0] > wide and fa.STRADDLE_OPENS.match(text):
