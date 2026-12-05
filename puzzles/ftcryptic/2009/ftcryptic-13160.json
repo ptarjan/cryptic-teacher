@@ -16,8 +16,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "SUBSTANCES",
+   "2-down": "UNUSUAL",
+   "3-down": "SLEEK",
+   "4-down": "APPROVAL",
+   "5-down": "CHARACTERISTICS",
+   "6-down": "SIGNAL",
+   "7-across": "PACE",
+   "7-down": "PROFESSOR",
+   "8-down": "CONTENT",
+   "9-across": "TUBE",
+   "10-across": "PLAYGROUND",
+   "11-across": "CUCKOO",
+   "12-across": "AWAKENED",
+   "13-across": "ELEPHANT",
+   "14-down": "PARACHUTE",
+   "15-across": "SETS",
+   "16-down": "UMBRELLA",
+   "18-down": "ARRANGE",
+   "19-across": "REMARKED",
+   "20-down": "EXPLAIN",
+   "21-down": "SORTED",
+   "22-across": "PRECIOUS",
+   "23-across": "RECIPE",
+   "24-down": "CLAIM",
+   "25-across": "INDUSTRIAL",
+   "26-across": "ARAB",
+   "27-across": "PELE",
+   "28-across": "DISHARMONY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +67,29 @@
     "text": "Drugs matters",
     "enumeration": "10"
    },
-   "solution": "SUBSTANCES"
+   "solution": "SUBSTANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drugs",
+      "at": 0,
+      "meaning": "chemicals that people take, especially illegal or controlled ones"
+     },
+     {
+      "text": "matters",
+      "at": 6,
+      "meaning": "a noun here: kinds of physical material, not issues or concerns"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Controlled chemicals are one sense, and physical materials of any kind are the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "matters"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +103,68 @@
     "text": "Exceptional luna flying around American university",
     "enumeration": "7"
    },
-   "solution": "UNUSUAL"
+   "solution": "UNUSUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exceptional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 24,
+       "note": "around means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flying",
+         "at": 17,
+         "note": "flying things move about in the air, so letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "luna",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "American",
+         "at": 31,
+         "gives": "US",
+         "note": "US is an abbreviation used for American"
+        },
+        {
+         "words": "university",
+         "at": 40,
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remarkable moon moth flutters about a campus in the States.",
+     "definitionFit": "Both describe something out of the ordinary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +178,41 @@
     "text": "Streamlined barges capsized",
     "enumeration": "5"
    },
-   "solution": "SLEEK"
+   "solution": "SLEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Streamlined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "capsized",
+       "at": 19,
+       "note": "a capsized boat has turned upside down, so in a down clue the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barges",
+       "at": 12,
+       "gives": "KEELS",
+       "note": "a keel is a flat-bottomed barge, once used to carry coal on the Tyne in north-east England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some smoothly shaped boats have overturned.",
+     "definitionFit": "Both describe smooth, elegant lines, as on a sports car."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +226,56 @@
     "text": "Applause when a parish priest gets runs on cricket ground",
     "enumeration": "8"
    },
-   "solution": "APPROVAL"
+   "solution": "APPROVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 40,
+       "note": "in a down clue, one part sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "parish priest",
+       "at": 16,
+       "gives": "PP"
+      },
+      {
+       "words": "runs",
+       "at": 35,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      },
+      {
+       "words": "cricket ground",
+       "at": 43,
+       "gives": "OVAL",
+       "note": "the Oval is a famous cricket ground in south London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spectators clap as a local clergyman scores in a match.",
+     "definitionFit": "Clapping shows that an audience likes what it has seen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -87,7 +289,76 @@
     "text": "Tea is brewed with raciest hints of cherry and tangerine flavours",
     "enumeration": "15"
    },
-   "solution": "CHARACTERISTICS"
+   "solution": "CHARACTERISTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flavours",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tea",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "char is British slang for tea"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brewed",
+         "at": 7,
+         "note": "brewing mixes ingredients together, so letters are blended into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 4
+        },
+        {
+         "words": "raciest",
+         "at": 19
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "hints of",
+           "at": 27,
+           "note": "a hint is a tiny amount, so only the opening letter of each word is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cherry",
+           "at": 36
+          },
+          {
+           "words": "tangerine",
+           "at": 47
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hot drink is made with the boldest fruit notes.",
+     "walkthrough": "'brewed' mixes IS, RACIEST, C and T into ACTERISTICS. 'Tea' stays out of the mixture.",
+     "definitionFit": "Distinctive qualities give a place or a piece of writing its own particular feel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flavours"
+    }
+   }
   },
   {
    "number": 6,
@@ -102,7 +373,56 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SIGNAL"
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flag",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "waved",
+       "at": 15,
+       "note": "waving moves something to and fro, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 8,
+         "note": "off means gone or removed, so something has to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sailing",
+         "at": 0
+        },
+        {
+         "words": "I",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone setting out to sea flutters a banner in farewell.",
+     "walkthrough": "SAILING has two Is. 'off' removes one, leaving six letters for 'waved' to rearrange.",
+     "definitionFit": "As verbs, both can mean to communicate by a gesture, as when stopping a driver."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -116,7 +436,52 @@
     "text": "Lick top off profiteroles with a hole in one",
     "enumeration": "4"
    },
-   "solution": "PACE"
+   "solution": "PACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top off",
+         "at": 5,
+         "note": "the top of a word is its opening letter, and that is taken off to be used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "profiteroles",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "a hole in one",
+       "at": 31,
+       "gives": "ACE",
+       "note": "an ace is golf slang for a tee shot that goes straight into the cup"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to lick the topping from cream-filled pastries, one of which has a hole.",
+     "walkthrough": "'top off' usually tells you to throw the first letter away. Here it means the top taken off the pastries, so that letter is the one you keep.",
+     "definitionFit": "Informally, going at a fair lick means moving at a good speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lick"
+    }
+   }
   },
   {
    "number": 7,
@@ -130,7 +495,69 @@
     "text": "One who declares silly ref's poor without basis, finally",
     "enumeration": "9"
    },
-   "solution": "PROFESSOR"
+   "solution": "PROFESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who declares",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 34,
+       "note": "without has an old sense of outside, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "silly",
+         "at": 17,
+         "note": "silly suggests a foolish muddle, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ref's poor",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 49,
+         "note": "finally means at the end, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "basis",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody claims, with no grounds, that a foolish match official is no good.",
+     "walkthrough": "'without' looks like a removal, but it means outside: the anagram of REF'S POOR, signalled by 'silly', goes around S.",
+     "definitionFit": "To profess is to state openly, so this is literally a person who does that, not an academic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,7 +571,28 @@
     "text": "Happy with what's inside",
     "enumeration": "7"
    },
-   "solution": "CONTENT"
+   "solution": "CONTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0,
+      "meaning": "satisfied with how things are"
+     },
+     {
+      "text": "what's inside",
+      "at": 11,
+      "meaning": "the things held by a container, or the material in a book or website"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stressed on the second syllable it means satisfied; stressed on the first, it is the material something holds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -158,7 +606,53 @@
     "text": "London transport only turns east",
     "enumeration": "4"
    },
-   "solution": "TUBE"
+   "solution": "TUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 22,
+         "note": "something that turns faces the other way, so its letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "only",
+         "at": 17,
+         "gives": "BUT",
+         "note": "but can mean only, as in 'he is but a child'"
+        }
+       ]
+      },
+      {
+       "words": "east",
+       "at": 28,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bus or train in the capital can only turn in one direction.",
+     "definitionFit": "Londoners use this nickname for their city's Underground railway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,7 +666,47 @@
     "text": "Softly deposit earth where nippers might be found",
     "enumeration": "10"
    },
-   "solution": "PLAYGROUND"
+   "solution": "PLAYGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where nippers might be found",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Softly",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "deposit",
+       "at": 7,
+       "gives": "LAY",
+       "note": "to lay something is to deposit it, as a hen does with eggs"
+      },
+      {
+       "words": "earth",
+       "at": 15,
+       "gives": "GROUND",
+       "note": "ground and earth both mean soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gently puts soil down in a spot where crabs or pincers may lurk.",
+     "definitionFit": "Nippers is British slang for small children, who gather there for swings and slides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nippers"
+    }
+   }
   },
   {
    "number": 11,
@@ -186,7 +720,63 @@
     "text": "University cock up by old daftie",
     "enumeration": "6"
    },
-   "solution": "CUCKOO"
+   "solution": "CUCKOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daftie",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means next to, so one part stands alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "up can mean in a disturbed state, as in 'stirred up', so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "University",
+         "at": 0,
+         "gives": "U"
+        },
+        {
+         "words": "cock",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "old",
+       "at": 22,
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly fool has made a mess of things at a college.",
+     "walkthrough": "'cock up' reads as the British slang for a blunder, but the phrase splits: only 'up' is the anagram signal.",
+     "definitionFit": "Both are informal British words for a silly or crazy person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cock"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,7 +790,50 @@
     "text": "A new week and vitalised",
     "enumeration": "8"
    },
-   "solution": "AWAKENED"
+   "solution": "AWAKENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vitalised",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 2,
+         "note": "new suggests a fresh version, so letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "week and",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Monday arrives and somebody feels full of energy again.",
+     "walkthrough": "'and' looks like a joining word, but its letters are needed: 'new' rearranges WEEK AND into WAKENED.",
+     "definitionFit": "Both describe someone or something roused and brought to life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 13,
@@ -214,7 +847,41 @@
     "text": "Fantastic — the plane's a jumbo",
     "enumeration": "8"
    },
-   "solution": "ELEPHANT"
+   "solution": "ELEPHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jumbo",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fantastic",
+       "at": 0,
+       "note": "fantastic can mean strange or wildly fanciful, so letters take on an odd new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the plane",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger is thrilled to be flying on a huge airliner.",
+     "walkthrough": "The plane makes you think of a jumbo jet, but the jumbo here is an animal. 'Fantastic' is the anagram signal.",
+     "definitionFit": "Jumbo was a famous Victorian zoo animal, and his name became a nickname for the species."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jumbo"
+    }
+   }
   },
   {
    "number": 14,
@@ -228,7 +895,29 @@
     "text": "Drop safety apparatus",
     "enumeration": "9"
    },
-   "solution": "PARACHUTE"
+   "solution": "PARACHUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop",
+      "at": 0,
+      "meaning": "a verb here: to deliver supplies or troops from an aircraft"
+     },
+     {
+      "text": "safety apparatus",
+      "at": 5,
+      "meaning": "equipment that lets someone leave an aircraft in flight and land unhurt"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to deliver from an aircraft; as a noun it is the canopy that slows a fall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drop"
+    }
+   }
   },
   {
    "number": 15,
@@ -242,7 +931,40 @@
     "text": "Regularly seen in sweetest places",
     "enumeration": "4"
    },
-   "solution": "SETS"
+   "solution": "SETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "places",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "Regularly seen in",
+       "at": 0,
+       "note": "regularly means at even intervals, so every other letter is the one to look at"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sweetest",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is often spotted in the loveliest spots.",
+     "definitionFit": "A verb here: puts something down in position, as a waiter does with cutlery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
+   }
   },
   {
    "number": 16,
@@ -256,7 +978,34 @@
     "text": "You may see some drops before it rises",
     "enumeration": "8"
    },
-   "solution": "UMBRELLA"
+   "solution": "UMBRELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may see some drops before it rises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You may see some drops before it rises",
+       "at": 0,
+       "note": "the drops are of rain, and the thing that rises is what people then put up over their heads"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Drops and rises sound like opposite movements, as of a share price. The drops are a noun, falling from the sky.",
+     "definitionFit": "People put one up when they feel the first spots of rain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drops"
+    }
+   }
   },
   {
    "number": 17,
@@ -269,6 +1018,57 @@
    "clue": {
     "text": "Good aptitude but no zeal, ultimately",
     "enumeration": "4"
+   },
+   "solution": "FAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but no",
+       "at": 14,
+       "note": "but no says that something is lacking, so it has to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aptitude",
+       "at": 5,
+       "gives": "FLAIR",
+       "note": "flair is a natural aptitude or talent"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimately",
+         "at": 27,
+         "note": "ultimately means at the very end, so the final letter is the one wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "zeal",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talented person turns out to lack enthusiasm in the end.",
+     "definitionFit": "Both can mean reasonably satisfactory, as in having a decent chance of success."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -283,7 +1083,73 @@
     "text": "Sort anger out after a touch of rage",
     "enumeration": "7"
    },
-   "solution": "ARRANGE"
+   "solution": "ARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after means following, so one part comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "touch of",
+         "at": 23,
+         "note": "a touch is a very small amount, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rage",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 11,
+         "note": "out can mean not in the proper place, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anger",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should deal with their temper following a small outburst.",
+     "walkthrough": "'Sort ... out' reads as one phrase, but 'Sort' is the definition and 'out' rearranges ANGER into RANGE.",
+     "definitionFit": "Both mean to put things in order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 19,
@@ -297,7 +1163,48 @@
     "text": "Noticed boy cutting grass",
     "enumeration": "8"
    },
-   "solution": "REMARKED"
+   "solution": "REMARKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noticed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cutting",
+       "at": 12,
+       "note": "cutting into something splits it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grass",
+       "at": 20,
+       "gives": "REED",
+       "note": "a reed is a tall grass that grows in or near water"
+      },
+      {
+       "words": "boy",
+       "at": 8,
+       "gives": "MARK",
+       "note": "Mark is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spotted a lad mowing the lawn.",
+     "definitionFit": "An older sense of the verb is to observe or perceive, not just to comment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 20,
@@ -311,7 +1218,68 @@
     "text": "Justify former suffering surrounding start of lumbago",
     "enumeration": "7"
    },
-   "solution": "EXPLAIN"
+   "solution": "EXPLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Justify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 8,
+       "gives": "EX",
+       "note": "ex means former, as in an ex-president"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "surrounding",
+         "at": 25,
+         "note": "surrounding means enclosing, so one part goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suffering",
+         "at": 15,
+         "gives": "PAIN",
+         "note": "pain is suffering"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "start of",
+           "at": 37,
+           "note": "the start of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lumbago",
+           "at": 46
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient must account for earlier discomfort when their back trouble began.",
+     "definitionFit": "Both can mean to give reasons for something, such as one's behaviour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -325,7 +1293,58 @@
     "text": "Ordered to remove pressure from competitive games education",
     "enumeration": "6"
    },
-   "solution": "SORTED"
+   "solution": "SORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ordered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to remove",
+         "at": 8,
+         "note": "to remove is to take away, so something has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "competitive games",
+         "at": 32,
+         "gives": "SPORT",
+         "note": "sport is a general name for competitive games"
+        },
+        {
+         "words": "pressure",
+         "at": 18,
+         "gives": "P",
+         "note": "P is the physics symbol for pressure"
+        }
+       ]
+      },
+      {
+       "words": "education",
+       "at": 50,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school has been told to make its PE lessons less stressful.",
+     "definitionFit": "Both mean put into a proper sequence, such as alphabetically."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ordered"
+    }
+   }
   },
   {
    "number": 22,
@@ -339,7 +1358,29 @@
     "text": "Extremely cherished",
     "enumeration": "8"
    },
-   "solution": "PRECIOUS"
+   "solution": "PRECIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extremely",
+      "at": 0,
+      "meaning": "an informal intensifier, the word before 'little' or 'few' when there is hardly any"
+     },
+     {
+      "text": "cherished",
+      "at": 10,
+      "meaning": "greatly loved or valued, like a treasured keepsake"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means very in phrases about having hardly any of something, and dearly loved when describing a treasured thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Extremely"
+    }
+   }
   },
   {
    "number": 23,
@@ -353,7 +1394,59 @@
     "text": "Plan to tear round Ecuador with European",
     "enumeration": "6"
    },
-   "solution": "RECIPE"
+   "solution": "RECIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 13,
+         "note": "round means surrounding, so one part goes on the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tear",
+         "at": 8,
+         "gives": "RIP",
+         "note": "to rip is to tear"
+        },
+        {
+         "words": "Ecuador",
+         "at": 19,
+         "gives": "EC",
+         "note": "EC is the international country code for Ecuador"
+        }
+       ]
+      },
+      {
+       "words": "European",
+       "at": 32,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two travellers intend to race through a South American country.",
+     "walkthrough": "'tear round' sounds like rushing about, but 'tear' means rip and 'round' wraps it about EC.",
+     "definitionFit": "A set of instructions for achieving a result, as in a formula for success."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
+   }
   },
   {
    "number": 24,
@@ -367,7 +1460,47 @@
     "text": "Seek shellfish around island",
     "enumeration": "5"
    },
-   "solution": "CLAIM"
+   "solution": "CLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 15,
+       "note": "around means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shellfish",
+       "at": 5,
+       "gives": "CLAM",
+       "note": "a clam is a shellfish with two hinged shells"
+      },
+      {
+       "words": "island",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the map abbreviation for island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hunts for seafood along a coast.",
+     "definitionFit": "Both can mean to ask for something as a right, such as damages or compensation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -381,7 +1514,47 @@
     "text": "India and America contest for trade",
     "enumeration": "10"
    },
-   "solution": "INDUSTRIAL"
+   "solution": "INDUSTRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for trade",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "India",
+       "at": 0,
+       "gives": "IND",
+       "note": "IND is an abbreviation for India, used on car stickers and sports scoreboards"
+      },
+      {
+       "words": "America",
+       "at": 10,
+       "gives": "US",
+       "note": "US is the abbreviation for United States"
+      },
+      {
+       "words": "contest",
+       "at": 18,
+       "gives": "TRIAL",
+       "note": "a trial can be a contest, as in a time trial or sheepdog trials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two large countries compete for business.",
+     "definitionFit": "Describes goods or premises meant for business and manufacturing, not home use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contest"
+    }
+   }
   },
   {
    "number": 26,
@@ -395,7 +1568,53 @@
     "text": "One obstacle upset horse",
     "enumeration": "4"
    },
-   "solution": "ARAB"
+   "solution": "ARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "a can stand for one, as in 'a hundred'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 13,
+         "note": "upset means overturned, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "obstacle",
+         "at": 4,
+         "gives": "BAR",
+         "note": "a bar is an obstacle, as in 'a bar to progress'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single fence distressed an animal on a jumping course.",
+     "definitionFit": "A swift, elegant breed, originally from the Middle East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 27,
@@ -409,7 +1628,63 @@
     "text": "Footballer initially lost energy after exercise",
     "enumeration": "4"
    },
-   "solution": "PELE"
+   "solution": "PELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "after means following, so one part comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exercise",
+       "at": 39,
+       "gives": "PE",
+       "note": "PE is short for physical education, the school exercise lesson"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 11,
+         "note": "initially means at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lost",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "energy",
+       "at": 26,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player felt tired at first when training was over.",
+     "definitionFit": "The Brazilian forward who won three World Cups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -423,7 +1698,40 @@
     "text": "Friction getting horny maids excited",
     "enumeration": "10"
    },
-   "solution": "DISHARMONY"
+   "solution": "DISHARMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "excited",
+       "at": 29,
+       "note": "excited means stirred up or agitated, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horny maids",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rubbing is arousing some lustful servants.",
+     "definitionFit": "Both can mean conflict between people who do not get on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Friction"
+    }
+   }
   }
  ]
 }
