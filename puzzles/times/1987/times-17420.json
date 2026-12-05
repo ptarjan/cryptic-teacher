@@ -15,9 +15,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "CHUMP",
+   "1-down": "CHAMPAGNE",
+   "2-down": "USAGE",
+   "3-down": "POOHPOOH",
+   "4-across": "OBBLIGATO",
+   "4-down": "OLID",
+   "5-down": "BUTTONEDUP",
+   "6-down": "INSTEP",
+   "7-down": "AQUILEGIA",
+   "8-down": "OXBOW",
+   "9-across": "ANATOMIST",
+   "10-across": "SQUIB",
+   "11-across": "PREPPY",
+   "12-across": "COLESLAW",
+   "13-down": "WALLSTREET",
+   "14-across": "GASCONADER",
+   "15-down": "SNODGRASS",
+   "16-across": "AGIN",
+   "17-down": "NAKEDNESS",
+   "18-down": "PHONETIC",
+   "19-across": "EBOR",
+   "20-across": "PLOUGHBACK",
+   "21-down": "PELOTA",
+   "22-across": "AIGRETTE",
+   "23-across": "ONWARD",
+   "25-down": "CUBE",
+   "27-across": "EQUITABLE",
+   "28-across": "DISMANTLE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +66,31 @@
     "text": "Fool gets the chop",
     "enumeration": "5"
    },
-   "solution": "CHUMP"
+   "solution": "CHUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0,
+      "meaning": "a silly person, in mildly rude old-fashioned British slang"
+     },
+     {
+      "text": "the chop",
+      "at": 10,
+      "meaning": "a cut of lamb or mutton from the thick end of the loin, named this way at a British butcher's"
+     }
+    ],
+    "explanation": {
+     "surface": "A foolish person is sacked, or worse, executed.",
+     "definitionFit": "A silly person is a chump, and butchers sell a thick loin cut of lamb under the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "chop"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +104,63 @@
     "text": "Victor takes girl endless wine",
     "enumeration": "9"
    },
-   "solution": "CHAMPAGNE"
+   "solution": "CHAMPAGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 7,
+       "note": "takes means picks up, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Victor",
+       "at": 0,
+       "gives": "CHAMP",
+       "note": "a victor is a champ, short for champion"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 18,
+         "note": "endless means without its end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 13,
+         "gives": "AGNES",
+         "note": "Agnes is a girl's name"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Victor brings his girlfriend a limitless supply of drink.",
+     "definitionFit": "The sparkling drink from the region of north-east France around Reims."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Victor"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,10 +171,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Standard practice in 'a sausage .factory",
+    "text": "Standard practice in a sausage factory",
     "enumeration": "5"
    },
-   "solution": "USAGE"
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard practice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means within, so look inside the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sausage factory",
+       "at": 21,
+       "gives": "USAGE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How things are normally done where they make bangers.",
+     "definitionFit": "The customary way of doing things, established by long habit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +227,44 @@
      }
     ]
    },
-   "solution": "POOHPOOH"
+   "solution": "POOHPOOH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a word, be little",
+      "at": 0,
+      "note": "'in a word' tells you to run 'be little' together as one word, belittle"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bears",
+       "at": 21,
+       "gives": "POOH",
+       "note": "A. A. Milne's Winnie is one such bear"
+      },
+      {
+       "words": "bears",
+       "at": 21,
+       "gives": "POOH",
+       "note": "the plural means the same bear is needed again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Told briefly, some bear cubs are urged to stay small.",
+     "walkthrough": "'In a word' means write 'be little' as a single word: belittle. 'Bears' is plural, so Milne's bear comes twice.",
+     "definitionFit": "To belittle an idea is to dismiss it scornfully, as if saying 'pooh!'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 4,
@@ -90,10 +275,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "This 'must be included in a player's score",
+    "text": "This must be included in a player's score",
     "enumeration": "9"
    },
-   "solution": "OBBLIGATO"
+   "solution": "OBBLIGATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This must be included in a player's score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This must be included in a player's score",
+       "at": 0,
+       "note": "the player is a musician and the score is sheet music, so look for a part the composer will not let anyone leave out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In music, an obbligato is an instrumental part that is essential and may not be left out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +319,49 @@
     "text": "Pool becomes rank-smelling when nothing rises to the top",
     "enumeration": "4"
    },
-   "solution": "OLID"
+   "solution": "OLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rank-smelling",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "rises to the top",
+       "at": 40,
+       "note": "in a down entry, rising to the top means moving up to the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pool",
+       "at": 0,
+       "gives": "LIDO",
+       "note": "a lido is an open-air public swimming pool in Britain"
+      },
+      {
+       "words": "nothing",
+       "at": 32,
+       "gives": "O",
+       "note": "nothing is zero, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pool turns stinking once its water goes completely stagnant.",
+     "walkthrough": "The definition sits mid-clue because the sentence states a transformation: the pool becomes the smelly word when its O moves up.",
+     "definitionFit": "A rare adjective from Latin olere, to smell, meaning foul or stinking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +372,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Ready for.,action, became tense",
+    "text": "Ready for action, became tense",
     "enumeration": "8,2",
     "separators": [
      {
@@ -127,7 +381,29 @@
      }
     ]
    },
-   "solution": "BUTTONEDUP"
+   "solution": "BUTTONEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready for action",
+      "at": 0,
+      "meaning": "all settled and prepared, like a coat fastened for going out"
+     },
+     {
+      "text": "became tense",
+      "at": 18,
+      "meaning": "tightened up and turned reserved, showing no feeling"
+     }
+    ],
+    "explanation": {
+     "surface": "A soldier waiting for battle gets nervous.",
+     "definitionFit": "A plan all buttoned up is fully prepared, and a person who buttoned up turned tight-lipped and tense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +417,36 @@
     "text": "Section of foot soldiers march thus",
     "enumeration": "6"
    },
-   "solution": "INSTEP"
+   "solution": "INSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Section of foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN STEP",
+     "parts": [
+      {
+       "words": "soldiers march thus",
+       "at": 16,
+       "note": "say in two words how drilled troops walk, all moving the same leg together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A unit of infantry is shown how to parade.",
+     "walkthrough": "'Foot soldiers' are infantry, but the phrase must be split: the foot is anatomical.",
+     "definitionFit": "The arched upper part between the toes and the ankle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,10 +457,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "As Columbine, for example, I 'appear among the stars",
+    "text": "As Columbine, for example, I appear among the stars",
     "enumeration": "9"
    },
-   "solution": "AQUILEGIA"
+   "solution": "AQUILEGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Columbine",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appear among",
+       "at": 29,
+       "note": "to appear among things is to be surrounded by them, so letters go inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stars",
+       "at": 42,
+       "gives": "AQUILA",
+       "note": "Aquila, the Eagle, is a constellation"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 14,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin meaning for example"
+        },
+        {
+         "words": "I",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor boasts of sharing the bill with the famous when playing Harlequin's sweetheart.",
+     "definitionFit": "The botanical name of the garden flower with spurred petals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Columbine"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +521,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Kind of lake in: neat part of. .London",
+    "text": "Kind of lake in neat part of London",
     "enumeration": "2-3",
     "separators": [
      {
@@ -175,7 +530,41 @@
      }
     ]
    },
-   "solution": "OXBOW"
+   "solution": "OXBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "neat",
+       "at": 16,
+       "gives": "OX",
+       "note": "neat is an old word for a cow or other bovine animal"
+      },
+      {
+       "words": "part of London",
+       "at": 21,
+       "gives": "BOW",
+       "note": "Bow is a district of London's East End"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a pond in a tidy district of the capital.",
+     "definitionFit": "A crescent-shaped lake left behind when a river cuts through the neck of a meander."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +578,28 @@
     "text": "Bridie's play doctor",
     "enumeration": "9"
    },
-   "solution": "ANATOMIST"
+   "solution": "ANATOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridie's play",
+      "at": 0,
+      "meaning": "James Bridie, the Scottish dramatist, wrote a 1930 drama about Dr Knox and the body-snatchers Burke and Hare"
+     },
+     {
+      "text": "doctor",
+      "at": 14,
+      "meaning": "a medical specialist who studies the structure of the body by dissection"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "James Bridie's drama is called The Anatomist, and a medical expert in the body's structure is one too."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +613,30 @@
     "text": "Joke in cracker",
     "enumeration": "5"
    },
-   "solution": "SQUIB"
+   "solution": "SQUIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joke",
+      "at": 0,
+      "meaning": "a short witty or satirical piece, a lampoon"
+     },
+     {
+      "text": "cracker",
+      "at": 8,
+      "meaning": "a small firework that fizzes and goes bang"
+     }
+    ],
+    "explanation": {
+     "surface": "The corny gag on the slip of paper inside a British Christmas cracker.",
+     "definitionFit": "A squib is either a short satirical piece of wit or a small exploding firework."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cracker"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,10 +647,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Lively outside right, young and .classy",
+    "text": "Lively outside right, young and classy",
     "enumeration": "6"
    },
-   "solution": "PREPPY"
+   "solution": "PREPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "young and classy",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 7,
+       "note": "outside tells you that one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lively",
+       "at": 0,
+       "gives": "PEPPY",
+       "note": "lively means peppy, full of energy"
+      },
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football winger is energetic, youthful and stylish.",
+     "walkthrough": "An 'outside right' is an old name for a football winger, but the comma-free pair splits: 'outside' is the container indicator and 'right' gives R.",
+     "definitionFit": "The look or manner of well-off students at an expensive American prep school: neat, youthful and upmarket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +712,44 @@
      }
     ]
    },
-   "solution": "COLESLAW"
+   "solution": "COLESLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in his salad days?",
+      "at": 21,
+      "note": "only 'salad' truly defines: the idiom for youth is bent to point at a dish"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Merry monarch's",
+       "at": 0,
+       "gives": "COLES",
+       "note": "Old King Cole was 'a merry old soul' in the nursery rhyme; take the possessive with its S"
+      },
+      {
+       "words": "rule",
+       "at": 16,
+       "gives": "LAW",
+       "note": "a rule is a law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charles II, the Merry Monarch, recalls how he reigned as a young man.",
+     "walkthrough": "Charles II was nicknamed the Merry Monarch, but this king is from the nursery rhyme. The question mark admits a loose definition: 'salad days' means youth, yet only the salad matters.",
+     "definitionFit": "Shredded cabbage in mayonnaise is a salad, so it might be on the menu on salad days."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "salad"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +760,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Snout has a way of facilitating ' financial dealings here",
+    "text": "Snout has a way of facilitating financial dealings here",
     "enumeration": "4,6",
     "separators": [
      {
@@ -257,7 +769,41 @@
      }
     ]
    },
-   "solution": "WALLSTREET"
+   "solution": "WALLSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "financial dealings here",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Snout",
+       "at": 0,
+       "gives": "WALL",
+       "note": "Tom Snout, the tinker in A Midsummer Night's Dream, plays the Wall in the play within the play"
+      },
+      {
+       "words": "way",
+       "at": 12,
+       "gives": "STREET",
+       "note": "a way is a street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nicknamed Snout has a knack for making business deals run smoothly.",
+     "definitionFit": "The centre of New York's banking and stock trading, where such business is done."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Snout"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,10 +814,54 @@
    },
    "length": 10,
    "clue": {
-    "text": "Man like D'Artagnan dare confound a braggart",
+    "text": "A man like D'Artagnan dare confound a braggart",
     "enumeration": "10"
    },
-   "solution": "GASCONADER"
+   "solution": "GASCONADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a braggart",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A man like D'Artagnan",
+       "at": 0,
+       "gives": "GASCON",
+       "note": "Dumas's musketeer came from Gascony in south-west France, so he is a Gascon"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confound",
+         "at": 27,
+         "note": "to confound is to throw into confusion, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dare",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bold musketeer is brave enough to show up a boaster.",
+     "definitionFit": "Gascons were proverbial for boasting, so gasconade is bragging talk and this is the person who does it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "confound"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,10 +872,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dickensian club member finds fellows clambering over the green,",
+    "text": "Dickensian club member finds fellows clambering over the green",
     "enumeration": "9"
    },
-   "solution": "SNODGRASS"
+   "solution": "SNODGRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian club member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 48,
+       "note": "in a down entry, over means placed above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "clambering",
+         "at": 37,
+         "note": "in a down entry clambering means going up, so letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fellows",
+         "at": 29,
+         "gives": "DONS",
+         "note": "fellows of a college are dons"
+        }
+       ]
+      },
+      {
+       "words": "the green",
+       "at": 53,
+       "gives": "GRASS",
+       "note": "a green is an area of grass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Victorian clubman sees chaps scrambling across the lawn.",
+     "definitionFit": "Augustus Snodgrass is the poetic member of the Pickwick Club in The Pickwick Papers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fellows"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +942,30 @@
     "text": "Gettin' on in Opposition",
     "enumeration": "4"
    },
-   "solution": "AGIN"
+   "solution": "AGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gettin' on",
+      "at": 0,
+      "meaning": "growing old, with the final G dropped in speech as the apostrophe shows"
+     },
+     {
+      "text": "in Opposition",
+      "at": 11,
+      "meaning": "against, in a dialect form"
+     }
+    ],
+    "explanation": {
+     "surface": "A politician is growing old on the benches facing the government.",
+     "definitionFit": "Someone gettin' on is agin', dropping the last G, and in dialect being agin something means being against it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,10 +976,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Send snake-after Creation to re veal lack of clothing",
+    "text": "Send snake after Creation to reveal lack of clothing",
     "enumeration": "9"
    },
-   "solution": "NAKEDNESS"
+   "solution": "NAKEDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of clothing",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after Creation",
+       "at": 11,
+       "note": "after creation means once made into something new, so letters are re-formed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Send snake",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In Eden, the serpent is dispatched to make Adam and Eve notice that they are bare.",
+     "definitionFit": "The state of wearing nothing at all."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Creation"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1026,58 @@
     "text": "One is enthralled by change in pitch of the vocal sound",
     "enumeration": "8"
    },
-   "solution": "PHONETIC"
+   "solution": "PHONETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the vocal sound",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is enthralled by",
+       "at": 4,
+       "note": "to be enthralled is to be held captive, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change in",
+         "at": 21,
+         "note": "a change in something suggests a new arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pitch",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "ONE",
+       "note": "the word as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener is captivated as the singer's voice moves up and down.",
+     "definitionFit": "The adjective for anything to do with the sounds of speech."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "enthralled"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,10 +1088,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Reversible vestment for the. Archbishop",
+    "text": "Reversible vestment for the Archbishop",
     "enumeration": "4"
    },
-   "solution": "EBOR"
+   "solution": "EBOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archbishop",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reversible",
+       "at": 0,
+       "note": "something reversible can be turned round, so it is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vestment",
+       "at": 11,
+       "gives": "ROBE",
+       "note": "a vestment is a ceremonial robe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior churchman has a garment that can be worn inside out.",
+     "definitionFit": "The Archbishop of York, second in the Church of England, signs with this short form of the city's Latin name, Eboracum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reversible"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1137,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Does it make the furrows return, .. having to reinvest?",
+    "text": "Does it make the furrows return, having to reinvest?",
     "enumeration": "6,4",
     "separators": [
      {
@@ -361,7 +1146,41 @@
      }
     ]
    },
-   "solution": "PLOUGHBACK"
+   "solution": "PLOUGHBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reinvest?",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "make the furrows",
+       "at": 8,
+       "gives": "PLOUGH",
+       "note": "to make furrows in a field is to plough"
+      },
+      {
+       "words": "return",
+       "at": 25,
+       "gives": "BACK",
+       "note": "to return is to come or go back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer wonders whether putting more money in will bring the ploughed lines back.",
+     "definitionFit": "A business that puts its profits into itself again is said to do this with them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1194,34 @@
     "text": "The elements of this game are found in basketball",
     "enumeration": "6"
    },
-   "solution": "PELOTA"
+   "solution": "PELOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The elements of this game are found in basketball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The elements of this game are found in basketball",
+       "at": 0,
+       "note": "split the last word in two: the game is played by hurling a ball from a wicker basket strapped to the arm"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Basque court sport pelota needs just a basket and a ball, the two halves of the word basketball."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "basketball"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1235,40 @@
     "text": "Bird the tiger ate was off",
     "enumeration": "8"
    },
-   "solution": "AIGRETTE"
+   "solution": "AIGRETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 23,
+       "note": "off can mean gone bad or not right, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tiger ate",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big cat made a meal of rotten poultry.",
+     "definitionFit": "An egret, the small white heron, is also known by this French-looking name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,8 +1279,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "Promoted assistant to Head of Directorate:",
+    "text": "Promoted assistant to Head of Directorate",
     "enumeration": "5"
+   },
+   "solution": "AIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promoted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 19,
+       "note": "to means attached to, joining the next piece on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "assistant",
+       "at": 9,
+       "gives": "AIDE",
+       "note": "an assistant is an aide"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head of",
+         "at": 22,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Directorate",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior is given the top job in the department.",
+     "definitionFit": "To promote a cause is to help it along, and the past tense matches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Promoted"
+    }
    }
   },
   {
@@ -416,7 +1347,36 @@
     "text": "Where to find nurse making an advance?",
     "enumeration": "6"
    },
-   "solution": "ONWARD"
+   "solution": "ONWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making an advance?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON WARD",
+     "parts": [
+      {
+       "words": "Where to find nurse",
+       "at": 0,
+       "note": "say in two short words where a hospital nurse is when working"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where to catch the nurse who is flirting.",
+     "definitionFit": "A movement going forward, such as an army's, is described by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 24,
@@ -429,6 +1389,57 @@
    "clue": {
     "text": "Doctor is in at about one from round",
     "enumeration": "5"
+   },
+   "solution": "AMBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "round",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 7,
+       "note": "is in means placed within, so letters go inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 13
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a British doctor's degree"
+        },
+        {
+         "words": "about one",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one; 'about' only says it is close by"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The GP is back at the surgery by one o'clock after visiting patients.",
+     "definitionFit": "A round is a circuit, and the old sense of this word is a circuit or compass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -443,7 +1454,31 @@
     "text": "Solid figure may take root",
     "enumeration": "4"
    },
-   "solution": "CUBE"
+   "solution": "CUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solid figure",
+      "at": 0,
+      "meaning": "a three-dimensional shape with six square faces"
+     },
+     {
+      "text": "may take root",
+      "at": 13,
+      "meaning": "this word can be followed by 'root' to name an arithmetical operation"
+     }
+    ],
+    "explanation": {
+     "surface": "A sturdy person might settle down somewhere.",
+     "definitionFit": "A cube is a solid with six square faces, and it can be put before 'root', as in cube root."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "root"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,6 +1491,48 @@
    "clue": {
     "text": "Legislator who approved of death penalty for motorists caught in act",
     "enumeration": "5"
+   },
+   "solution": "DRACO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legislator who approved of death penalty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 55,
+       "note": "caught in means trapped within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "act",
+       "at": 65,
+       "gives": "DO",
+       "note": "to act is to do something"
+      },
+      {
+       "words": "motorists",
+       "at": 45,
+       "gives": "RAC",
+       "note": "the RAC is the Royal Automobile Club, a British drivers' organisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fierce politician would hang drivers found breaking the law.",
+     "definitionFit": "The ancient Athenian lawgiver prescribed death for almost every crime, giving us the word draconian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "motorists"
+    }
    }
   },
   {
@@ -470,7 +1547,50 @@
     "text": "Could be quite effective and fair",
     "enumeration": "9"
    },
-   "solution": "EQUITABLE"
+   "solution": "EQUITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fair",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Could be",
+         "at": 0,
+         "note": "could be suggests a possible other form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quite",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "effective",
+       "at": 15,
+       "gives": "ABLE",
+       "note": "effective means able, capable of doing the job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suggested arrangement might work well and be just.",
+     "definitionFit": "A just division that treats everyone evenly is described by both words."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1604,40 @@
     "text": "Pull down girl's cloak",
     "enumeration": "9"
    },
-   "solution": "DISMANTLE"
+   "solution": "DISMANTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pull down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl's",
+       "at": 10,
+       "gives": "DIS",
+       "note": "Di is a girl's name, short for Diana; add the possessive S"
+      },
+      {
+       "words": "cloak",
+       "at": 17,
+       "gives": "MANTLE",
+       "note": "a mantle is a loose sleeveless cloak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tugs at a young woman's outer garment.",
+     "definitionFit": "To demolish a structure, taking it apart piece by piece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -495,8 +1648,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Plotter made: to heave by choice food",
+    "text": "Plotter made to heave by choice food",
     "enumeration": "5"
+   },
+   "solution": "CATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "choice food",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "made to heave",
+       "at": 8,
+       "note": "to heave is to throw, so something has to be thrown out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plotter",
+       "at": 0,
+       "gives": "CATESBY",
+       "note": "Robert Catesby led the 1605 Gunpowder Plot to blow up Parliament in London"
+      },
+      {
+       "words": "by",
+       "at": 22,
+       "gives": "BY",
+       "note": "the letters of the word as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fine dining makes a conspirator vomit.",
+     "walkthrough": "'Heave' suggests being sick; here 'made to heave' means forced to throw out, and the plotter loses the word 'by'.",
+     "definitionFit": "An archaic word for delicacies or dainties, as used by Shakespeare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   }
  ]
