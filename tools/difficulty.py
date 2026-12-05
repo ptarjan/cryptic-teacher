@@ -545,7 +545,7 @@ def rarity(puz, rank):
     found = []  # (rank of the answer's rarest listed word, whether any word is unlisted)
     later = continuation_ids(puz)  # a linked answer is one answer, scored once at its lead
     items = [x for e in puz["entries"] for x in groups.clue_entries([e])[1:]]  # a shared head's further clues
-    for e in [e for e in puz["entries"] if entry_id(e) not in later] + items:
+    for e in [e for e in puz["entries"] if not later or entry_id(e) not in later] + items:  # a bare fixture has no numbers
         sol, words = answer_words(e, puz)
         if not sol:
             continue

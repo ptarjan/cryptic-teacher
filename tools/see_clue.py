@@ -169,6 +169,8 @@ def unheld_pointers(entries):
     belongs to no answer at all: POINTER_UNHELD), "lone" when N has no group and its count is its
     own light's (link_see_pointers' class, never a refusal). A pointer at a light whose count the
     cells do not fill is not listed: link_see_pointers' proofs link it."""
+    if not any(pointer(e) for e in entries):
+        return []
     by_id = {groups.entry_id(e): e for e in entries}
     held = groups.leader_of(entries)
     out = []
