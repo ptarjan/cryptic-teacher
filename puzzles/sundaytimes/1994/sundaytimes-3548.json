@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "PONY",
+   "1-down": "PATRISTICS",
+   "2-down": "NAMEPLATE",
+   "3-across": "DISAPPOINT",
+   "4-down": "INSURER",
+   "5-down": "AMASSER",
+   "6-down": "POSTMASTERSHIP",
+   "7-down": "IXION",
+   "8-down": "TIKA",
+   "9-down": "PRIVATEINCOMES",
+   "10-across": "TAMER",
+   "11-across": "SLAPSTICK",
+   "12-across": "IMPOVERISHMENT",
+   "13-down": "OPALESCENT",
+   "14-across": "TOASTER",
+   "15-across": "ROSEHIP",
+   "16-down": "HOUSELEEK",
+   "17-across": "CHEVIOT",
+   "18-down": "TERRIER",
+   "19-across": "UNEQUAL",
+   "19-down": "UTOPIAN",
+   "20-across": "PRECARIOUSNESS",
+   "21-down": "RHINO",
+   "22-down": "ITIS",
+   "24-across": "IRENE",
+   "25-across": "SHOESTRING",
+   "26-across": "SKIT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,29 @@
     "text": "Money for a horse",
     "enumeration": "4"
    },
-   "solution": "PONY"
+   "solution": "PONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0,
+      "meaning": "British slang, mostly among gamblers, for twenty-five pounds"
+     },
+     {
+      "text": "a horse",
+      "at": 10,
+      "meaning": "a small breed of riding animal, under about 14.2 hands"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has the cash ready to buy a horse.",
+     "definitionFit": "In British betting slang it is £25, and in a stable it is a small equine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +101,33 @@
     "text": "Fathers' knowledge",
     "enumeration": "10"
    },
-   "solution": "PATRISTICS"
+   "solution": "PATRISTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fathers' knowledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fathers' knowledge",
+       "at": 0,
+       "note": "the Fathers are not dads but the early Christian theologians, such as Augustine, and the knowledge is the study of their writings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the branch of theology that studies early Christian writers such as Augustine and Jerome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fathers'"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +141,64 @@
     "text": "Put me into sleep after time, for it shows who occupies the room",
     "enumeration": "9"
    },
-   "solution": "NAMEPLATE"
+   "solution": "NAMEPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it shows who occupies the room",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "Put",
+         "at": 0,
+         "note": "to put something somewhere is to place it, which with its partner word sets one piece within another"
+        },
+        {
+         "text": "into",
+         "at": 7,
+         "note": "into says that one piece goes within another, splitting it open"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sleep",
+         "at": 12,
+         "gives": "NAP",
+         "note": "a nap is a short sleep"
+        },
+        {
+         "words": "me",
+         "at": 4,
+         "gives": "ME",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "after time",
+       "at": 18,
+       "gives": "LATE",
+       "note": "something that happens after time is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be sent to sleep once the hour is past, in a room with a known occupant.",
+     "walkthrough": "'Put' and 'into' work together, placing ME inside NAP. The comma hides the join: 'for' only links the wordplay to the definition.",
+     "definitionFit": "A sign on a door tells visitors whose office or bedroom lies behind it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +212,60 @@
     "text": "Remove hope but if aimless a country would be in a depression",
     "enumeration": "10"
    },
-   "solution": "DISAPPOINT"
+   "solution": "DISAPPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove hope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 46,
+         "note": "in says that one piece sits within another, splitting it open"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a depression",
+         "at": 49,
+         "gives": "DIP",
+         "note": "a dip is a hollow, or depression, in the ground"
+        },
+        {
+         "words": "a country",
+         "at": 27,
+         "gives": "SA",
+         "note": "SA is the abbreviation for South Africa"
+        }
+       ]
+      },
+      {
+       "words": "aimless",
+       "at": 19,
+       "gives": "POINT",
+       "note": "to be aimless is to lack a point, so the point is the part that has to be there before it can be lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation robbed of hope and drifting without purpose would sink into an economic slump.",
+     "walkthrough": "The clue describes the whole answer: take away its aim, POINT, and what is left is a country 'in' a hollow, SA inside DIP.",
+     "definitionFit": "To let people down is to take away what they were looking forward to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +279,47 @@
     "text": "He has a policy, being fashionable and certainly right",
     "enumeration": "7"
    },
-   "solution": "INSURER"
+   "solution": "INSURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has a policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 23,
+       "gives": "IN",
+       "note": "what is in is fashionable"
+      },
+      {
+       "words": "certainly",
+       "at": 39,
+       "gives": "SURE",
+       "note": "sure can mean certainly, as in 'Sure, I'll come'"
+      },
+      {
+       "words": "right",
+       "at": 49,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician has a trendy programme that is undoubtedly correct.",
+     "walkthrough": "The policy sounds political, but it is the kind that pays out after a fire or a burglary.",
+     "definitionFit": "A company or underwriter offering cover against loss issues a policy to each customer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "policy"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +333,59 @@
     "text": "One who gathers together the state in a different era",
     "enumeration": "7"
    },
-   "solution": "AMASSER"
+   "solution": "AMASSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who gathers together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in says that one piece sits within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 40,
+         "note": "different tells you the letters should appear in another order from the one printed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "era",
+         "at": 50
+        }
+       ]
+      },
+      {
+       "words": "the state",
+       "at": 25,
+       "gives": "MASS",
+       "note": "Mass is the traditional abbreviation for Massachusetts, a US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unites a nation at another time in history.",
+     "walkthrough": "'different' turns ERA into AER, and 'in' places MASS inside that.",
+     "definitionFit": "A person who accumulates things, such as a fortune or a collection, brings them into one heap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +399,34 @@
     "text": "Scholarship for man of letters?",
     "enumeration": "14"
    },
-   "solution": "POSTMASTERSHIP"
+   "solution": "POSTMASTERSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scholarship for man of letters?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scholarship for man of letters?",
+       "at": 0,
+       "note": "the man of letters is not a literary figure but the one in charge of the mail, whose title is also used for a scholar of Merton College, Oxford"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Merton College, Oxford, gives this name to its scholarships, and the mail official's job has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +440,34 @@
     "text": "He was bound to turn",
     "enumeration": "5"
    },
-   "solution": "IXION"
+   "solution": "IXION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was bound to turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was bound to turn",
+       "at": 0,
+       "note": "bound suggests that turning was inevitable, but he was literally tied up: in Greek myth Zeus had him fastened to a wheel that spins for ever"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Zeus punished this Greek mythical king by tying him to an endlessly spinning fiery wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +481,43 @@
     "text": "Red mark given for putting up some equipment",
     "enumeration": "4"
    },
-   "solution": "TIKA"
+   "solution": "TIKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "putting up",
+       "at": 19,
+       "note": "in a down clue, putting something up makes it read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some equipment",
+       "at": 30,
+       "gives": "AKIT",
+       "note": "some equipment is a kit, with its article included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is marked down in red ink for erecting some gear.",
+     "walkthrough": "'putting up' makes A KIT read upwards, which suits a down entry.",
+     "definitionFit": "Hindus may wear this spot of red paste on the forehead as a blessing or sign of welcome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +537,71 @@
      }
     ]
    },
-   "solution": "PRIVATEINCOMES"
+   "solution": "PRIVATEINCOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots of money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a soldier",
+       "at": 24,
+       "gives": "PRIVATE",
+       "note": "a private is a soldier of the lowest rank"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 37,
+         "note": "holding something means having it within one's grasp, so one piece surrounds what it holds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 34,
+         "gives": "IS",
+         "note": "taken as written"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "another one",
+           "at": 45,
+           "gives": "NCO",
+           "note": "another soldier: NCO is short for non-commissioned officer, such as a sergeant"
+          },
+          {
+           "words": "me",
+           "at": 62,
+           "gives": "ME",
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier and the speaker get rich by keeping a fellow soldier captive.",
+     "walkthrough": "The small word 'is' is a piece of the wordplay: 'holding' makes it wrap round NCO and ME.",
+     "definitionFit": "Money from investments or inheritance, rather than from a job, often keeps the wealthy in comfort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +615,53 @@
     "text": "Less exciting although putting me in the black stuff",
     "enumeration": "5"
    },
-   "solution": "TAMER"
+   "solution": "TAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Less exciting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 23,
+       "note": "putting means placing, which with its partner word sets one piece within another"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that one piece sits within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the black stuff",
+       "at": 37,
+       "gives": "TAR",
+       "note": "tar is the black sticky stuff used on roads"
+      },
+      {
+       "words": "me",
+       "at": 31,
+       "gives": "ME",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being dropped into something dark and sticky turns out to be rather dull.",
+     "walkthrough": "'putting' and 'in' work together, placing ME inside TAR. The black stuff may suggest Guinness, the Irish stout, but it is the road material.",
+     "definitionFit": "A tame party is a dull one, and the comparative matches 'less'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +675,46 @@
     "text": "Comedy where punishment is given sign of approval",
     "enumeration": "9"
    },
-   "solution": "SLAPSTICK"
+   "solution": "SLAPSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "punishment",
+       "at": 13,
+       "gives": "SLAP",
+       "note": "a slap is a blow given as a punishment"
+      },
+      {
+       "words": "is",
+       "at": 24,
+       "gives": "S",
+       "note": "is shortens to 'S, as in 'it's'"
+      },
+      {
+       "words": "sign of approval",
+       "at": 33,
+       "gives": "TICK",
+       "note": "a tick is the British name for a check mark, put beside correct work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this funny show, the audience is happy to see someone punished.",
+     "definitionFit": "Custard pies, pratfalls and other knockabout physical humour make up this kind of funny show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +728,71 @@
     "text": "Losing money makes them sin terribly after being finished by a single politician",
     "enumeration": "14"
    },
-   "solution": "IMPOVERISHMENT"
+   "solution": "IMPOVERISHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Losing money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 37,
+       "note": "after tells you that one part of the wordplay follows the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a single",
+       "at": 61,
+       "gives": "I",
+       "note": "I is the Roman numeral for one, a single unit"
+      },
+      {
+       "words": "politician",
+       "at": 70,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "words": "finished",
+       "at": 49,
+       "gives": "OVER",
+       "note": "something finished is over"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terribly",
+         "at": 28,
+         "note": "terribly means badly, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them sin",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ruined by one politician, people lose their money and turn to wicked ways.",
+     "walkthrough": "'terribly' turns THEM SIN into ISHMENT, and 'after' places that behind the other pieces.",
+     "definitionFit": "Becoming poor is what happens as someone's wealth drains away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +806,47 @@
     "text": "A ring with a faint smell, seeming like a precious stone",
     "enumeration": "10"
    },
-   "solution": "OPALESCENT"
+   "solution": "OPALESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seeming like a precious stone",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A ring",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      },
+      {
+       "words": "faint",
+       "at": 14,
+       "gives": "PALE",
+       "note": "a faint colour is a pale one"
+      },
+      {
+       "words": "smell",
+       "at": 20,
+       "gives": "SCENT",
+       "note": "a scent is a smell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of jewellery gives off a slight odour and looks as if it holds a gem.",
+     "definitionFit": "Something with a milky, shifting rainbow shimmer looks like the gem opal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 14,
@@ -232,7 +860,40 @@
     "text": "One who wishes good health to flower",
     "enumeration": "7"
    },
-   "solution": "TOASTER"
+   "solution": "TOASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who wishes good health",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "flower",
+       "at": 30,
+       "gives": "ASTER",
+       "note": "an aster is a daisy-like garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly person hopes that good health will blossom.",
+     "definitionFit": "Someone raising a glass and saying 'Good health!' is drinking to another person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +913,40 @@
      }
     ]
    },
-   "solution": "ROSEHIP"
+   "solution": "ROSEHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 11,
+       "gives": "ROSE",
+       "note": "Rose is a girl's name"
+      },
+      {
+       "words": "something below the waist",
+       "at": 27,
+       "gives": "HIP",
+       "note": "the hip is the part of the body just below the waist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl gets a blow under the belt, and fruit is the result.",
+     "definitionFit": "The red berry left on a wild briar after it flowers is used in syrup and tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +966,43 @@
      }
     ]
    },
-   "solution": "HOUSELEEK"
+   "solution": "HOUSELEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HOUSELEEK",
+     "indicators": [
+      {
+       "text": "sounds as if",
+       "at": 12,
+       "note": "sounds as if means the words are taken as they are heard, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it makes a building let in water",
+       "at": 25,
+       "gives": "HOUSELEAK",
+       "note": "a building that lets in water is a home with a drip coming through, named here in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant is apparently damaging a roof so that rain gets in.",
+     "walkthrough": "'sounds as if' takes HOUSE LEAK by ear, and the plant's name is spelt like the vegetable instead.",
+     "definitionFit": "This succulent, also called sempervivum, grows in rosettes on walls and roofs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +1016,59 @@
     "text": "Sheep discovers man and woman in small dwelling",
     "enumeration": "7"
    },
-   "solution": "CHEVIOT"
+   "solution": "CHEVIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece sits within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small dwelling",
+       "at": 33,
+       "gives": "COT",
+       "note": "cot is an old word for a small cottage"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "man",
+         "at": 16,
+         "gives": "HE",
+         "note": "he is the pronoun for a man"
+        },
+        {
+         "words": "woman",
+         "at": 24,
+         "gives": "VI",
+         "note": "Vi is a woman's name, short for Violet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wandering sheep comes across a couple in their cottage.",
+     "walkthrough": "'in' places HE and VI inside COT. The breed is named after hills on the border of England and Scotland.",
+     "definitionFit": "This hardy white-faced breed comes from the hills between England and Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +1082,49 @@
     "text": "Roll wrong in row",
     "enumeration": "7"
    },
-   "solution": "TERRIER"
+   "solution": "TERRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roll",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece sits within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "row",
+       "at": 14,
+       "gives": "TIER",
+       "note": "a tier is a row, as of seats in a theatre"
+      },
+      {
+       "words": "wrong",
+       "at": 5,
+       "gives": "ERR",
+       "note": "to err is to do wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bread roll has been set down in the wrong line.",
+     "walkthrough": "'in' places ERR inside TIER. The definition is a historical document, not bread or a tumble.",
+     "definitionFit": "Besides the dog, it is an old register of an estate's lands and tenants, and a roll is an official list."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Roll"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +1138,40 @@
     "text": "Not the same in fortune, quality and ability",
     "enumeration": "7"
    },
-   "solution": "UNEQUAL"
+   "solution": "UNEQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in tells you to look within the words that follow for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fortune, quality and ability",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People differ in wealth, character and talent.",
+     "walkthrough": "'in' points to a run of letters crossing the comma; the closing words 'and ability' only fill out the picture.",
+     "definitionFit": "Two amounts or people that differ in size, rank or worth do not match."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1185,46 @@
     "text": "Ideal for turning out with pain",
     "enumeration": "7"
    },
-   "solution": "UTOPIAN"
+   "solution": "UTOPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ideal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 10,
+       "note": "turning means moving round, so the letters change their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "out",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "pain",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is perfect for anyone who twists round in agony.",
+     "walkthrough": "'turning' shuffles OUT and PAIN together; 'with' only joins them.",
+     "definitionFit": "Thomas More's imaginary perfect island gave us this adjective for a flawless society."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1238,11 @@
     "text": "Air changes in value when there is insecurity",
     "enumeration": "14"
    },
-   "solution": "PRECARIOUSNESS"
+   "solution": "PRECARIOUSNESS",
+   "annotationWithheld": {
+    "why": "Held as 'Air changes in value when there is insecurity': an anagram of AIR in PRECIOUSNESS (value) gives 15 letters, one I too many for PRECARIOUSNESS. Either the setter counted the I twice or the scan misread 'Air'; the printed page is needed to tell.",
+    "clue": "Air changes in value when there is insecurity"
+   }
   },
   {
    "number": 21,
@@ -356,7 +1256,46 @@
     "text": "Money needed by prince in love",
     "enumeration": "5"
    },
-   "solution": "RHINO"
+   "solution": "RHINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prince",
+       "at": 16,
+       "gives": "RH",
+       "note": "RH stands for Royal Highness, the style of a prince"
+      },
+      {
+       "words": "in",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "love",
+       "at": 26,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovestruck prince is short of cash.",
+     "definitionFit": "It is old British slang for cash, in use since the seventeenth century, as well as a horned animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 22,
@@ -367,10 +1306,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "sit up at the end of an illness",
+    "text": "I sit up at the end of an illness",
     "enumeration": "4"
    },
-   "solution": "IIIS"
+   "solution": "ITIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the end of an illness",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down clue, up means that letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sit",
+         "at": 2,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient who is recovering can at last sit up in bed.",
+     "walkthrough": "'up' turns SIT into TIS. The definition is about the word's ending, not about recovery.",
+     "definitionFit": "Names of inflammations such as tonsillitis and bronchitis finish with this suffix."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,6 +1368,32 @@
    "clue": {
     "text": "People like Antony",
     "enumeration": "9"
+   },
+   "solution": "TRIUMVIRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People like Antony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People like Antony",
+       "at": 0,
+       "note": "Mark Antony shared the rule of Rome with Octavian and Lepidus, so the people like him are holders of that kind of joint office"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mark Antony, Octavian and Lepidus were three men sharing power in Rome, and this is the Latin plural for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -397,7 +1408,40 @@
     "text": "Woman appearing in satire needs good material",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 6,
+       "note": "appearing in tells you that something can be seen within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "satire needs good material",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress in a satirical show wants a decent script.",
+     "walkthrough": "'appearing in' points to a run of letters crossing from one word to the next; the closing words 'good material' only fill out the picture.",
+     "definitionFit": "It is a female first name, from the Greek for peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -411,7 +1455,29 @@
     "text": "It is useful for tying up small capital",
     "enumeration": "10"
    },
-   "solution": "SHOESTRING"
+   "solution": "SHOESTRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is useful for tying up",
+      "at": 0,
+      "meaning": "a lace, which fastens footwear"
+     },
+     {
+      "text": "small capital",
+      "at": 26,
+      "meaning": "a very small amount of money on which a business is run"
+     }
+    ],
+    "explanation": {
+     "surface": "Something comes in handy for locking away a modest investment.",
+     "definitionFit": "A lace ties up footwear, and a business run on very little money is said to be run on one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -425,7 +1491,46 @@
     "text": "A humorous show taken right out of the garment",
     "enumeration": "4"
    },
-   "solution": "SKIT"
+   "solution": "SKIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A humorous show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 28,
+       "note": "out of says that something leaves the word it was part of"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the garment",
+       "at": 35,
+       "gives": "SKIRT",
+       "note": "a skirt is a garment worn from the waist down"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comic turn is pulled straight from somebody's clothing.",
+     "walkthrough": "'taken' and 'out of' together remove R from SKIRT. 'right out' reads as one phrase, but 'right' is the letter that goes.",
+     "definitionFit": "A short comic sketch, often a parody, is performed for laughs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   }
  ]
 }
