@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "3-down": "EISTEDDFOD",
    "4-down": "TROLLEY",
@@ -49,6 +49,9 @@
    "28-across": "DISCREDITABLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +64,54 @@
    "clue": {
     "text": "Seizure of share after directions to search",
     "enumeration": "13"
+   },
+   "solution": "SEQUESTRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seizure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "one piece is placed following the others, so it comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directions",
+       "at": 23,
+       "gives": "SE",
+       "note": "two compass directions, south and east, abbreviated"
+      },
+      {
+       "words": "to search",
+       "at": 34,
+       "gives": "QUEST",
+       "note": "to quest is to go searching"
+      },
+      {
+       "words": "share",
+       "at": 11,
+       "gives": "RATION",
+       "note": "a ration is an allotted share"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's share is confiscated once orders to search have been given.",
+     "definitionFit": "In law, taking possession of property until a debt is paid or a dispute settled."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "directions"
+    }
    }
   },
   {
@@ -72,7 +123,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Entertainer from south — one humbly retracting his speech:",
+    "text": "Entertainer from south — one humbly retracting his speech",
     "enumeration": "5-9",
     "separators": [
      {
@@ -81,7 +132,42 @@
      }
     ]
    },
-   "solution": "SWORDSWALLOWER"
+   "solution": "SWORDSWALLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "south",
+       "at": 17,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      },
+      {
+       "words": "one humbly retracting his speech",
+       "at": 25,
+       "gives": "WORDSWALLOWER",
+       "note": "to take back what you said is to eat what you said, so this is a person gulping it down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A southern performer meekly takes back what he said.",
+     "walkthrough": "The clue's second part is someone who eats their words; the hyphen in the answer falls elsewhere.",
+     "definitionFit": "A circus or street performer who slides a blade down the throat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,6 +180,41 @@
    "clue": {
     "text": "What Parisian students used to suppress",
     "enumeration": "5"
+   },
+   "solution": "QUELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suppress",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "What Parisian",
+       "at": 0,
+       "gives": "QUE",
+       "note": "que is French for 'what'"
+      },
+      {
+       "words": "students",
+       "at": 14,
+       "gives": "LL",
+       "note": "two learners, each L as on a learner driver's plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which protests or feelings did the undergraduates of Paris once hold down?",
+     "definitionFit": "To put down by force, as troops do with a riot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "What"
+    }
    }
   },
   {
@@ -108,7 +229,46 @@
     "text": "Fêted? Did so freely at the festival",
     "enumeration": "10"
    },
-   "solution": "EISTEDDFOD"
+   "solution": "EISTEDDFOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "festival",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "freely",
+       "at": 14,
+       "note": "freely means without restraint, so the letters may move about as they like"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fêted",
+       "at": 0,
+       "gives": "FETED",
+       "note": "taken as written, without its accent"
+      },
+      {
+       "words": "Did so",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was lavishly celebrated at a public celebration.",
+     "definitionFit": "A Welsh gathering with competitions in poetry, music and drama."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +282,60 @@
     "text": "Vehicle to measure up in Ilium",
     "enumeration": "7"
    },
-   "solution": "TROLLEY"
+   "solution": "TROLLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ilium",
+       "at": 25,
+       "gives": "TROY",
+       "note": "Ilium is another name for the ancient city of Troy"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 19,
+         "note": "in a down entry, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "measure",
+         "at": 11,
+         "gives": "ELL",
+         "note": "an ell is an old unit of length for cloth, 45 inches in England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in an ancient city needs the dimensions of a cart.",
+     "definitionFit": "A wheeled cart, as in a supermarket, or a kind of tram."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,10 +346,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "A direction to. Falstaff's henchman? Quite the opposite",
+    "text": "A direction to Falstaff's henchman? Quite the opposite",
     "enumeration": "7"
    },
-   "solution": "ANTONYM"
+   "solution": "ANTONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite the opposite",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "direction",
+       "at": 2,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      },
+      {
+       "words": "to",
+       "at": 12
+      },
+      {
+       "words": "Falstaff's henchman",
+       "at": 15,
+       "gives": "NYM",
+       "note": "Nym is a crony of Falstaff in Shakespeare's The Merry Wives of Windsor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order given to a fat knight's sidekick turns out to be no such thing.",
+     "definitionFit": "A word meaning the reverse of another, as hot is to cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +405,35 @@
     "text": "The warrior looks smug",
     "enumeration": "4"
    },
-   "solution": "IMPI"
+   "solution": "IMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warrior",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PI",
+     "parts": [
+      {
+       "words": "looks smug",
+       "at": 12,
+       "note": "pi is British slang for pious or self-righteous; the fighter's smug look declares it in the first person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighter appears very pleased with himself.",
+     "walkthrough": "'Pi', British school slang for sanctimonious, is the key: what the smug one's expression says is 'I'm pi'.",
+     "definitionFit": "A Zulu fighter, though the word more often means a whole band of them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +447,34 @@
     "text": "\"My word\", he might say, being original",
     "enumeration": "9"
    },
-   "solution": "NEOLOGIST"
+   "solution": "NEOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"My word\", he might say, being original",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"My word\", he might say, being original",
+       "at": 0,
+       "note": "'My word' sounds like an exclamation of surprise, but read it literally: the speaker claims a term as a personal invention"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who coins new words could claim one as their own creation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "word"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +485,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "It was, for instance, faulty and 'strained",
+    "text": "It was, for instance, faulty and strained",
     "enumeration": "9,5",
     "separators": [
      {
@@ -184,7 +494,41 @@
      }
     ]
    },
-   "solution": "IMPERFECTTENSE"
+   "solution": "IMPERFECTTENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "faulty",
+       "at": 22,
+       "gives": "IMPERFECT",
+       "note": "imperfect means having flaws"
+      },
+      {
+       "words": "strained",
+       "at": 33,
+       "gives": "TENSE",
+       "note": "tense means under strain or stretched tight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A machine or a relationship, to take one case, was defective and under pressure.",
+     "definitionFit": "'Was' is a past form of the verb 'to be' used for a continuing state, so the phrase is an example of the grammar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "instance"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,10 +539,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "jo too far regarding film",
+    "text": "Go too far regarding film",
     "enumeration": "9"
    },
-   "solution": "OVERSHOOT"
+   "solution": "OVERSHOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go too far",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "regarding",
+       "at": 11,
+       "gives": "OVER",
+       "note": "over can mean about or concerning, as in a row over money"
+      },
+      {
+       "words": "film",
+       "at": 21,
+       "gives": "SHOOT",
+       "note": "to film a scene is to shoot it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has become much too extreme in their opinions about a movie.",
+     "definitionFit": "A plane that fails to stop in time runs beyond the end of the runway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +590,58 @@
     "text": "Introduction to literary work about Russian leader",
     "enumeration": "5"
    },
-   "solution": "PROEM"
+   "solution": "PROEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Introduction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "literary work",
+       "at": 16,
+       "gives": "POEM",
+       "note": "a poem is a piece of literature"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 44,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Russian",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The preface to a book on a Kremlin chief.",
+     "definitionFit": "A preface or prelude to a book or speech, from the Greek for 'before the song'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +655,42 @@
     "text": "Some model vegetarians pursue research",
     "enumeration": "5"
    },
-   "solution": "DELVE"
+   "solution": "DELVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pursue research",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "model vegetarians",
+       "at": 5,
+       "gives": "DELVE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few exemplary non-meat-eaters go in for academic study.",
+     "definitionFit": "To dig deep for information, as a scholar does in the archives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +704,40 @@
     "text": "Refracting device belonging to a boy",
     "enumeration": "4"
    },
-   "solution": "LENS"
+   "solution": "LENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refracting device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a boy",
+       "at": 31,
+       "gives": "LEN",
+       "note": "Len is a boy's name, short for Leonard"
+      },
+      {
+       "words": "belonging to",
+       "at": 18,
+       "gives": "S",
+       "note": "possession is shown by an apostrophe and this letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad owns a piece of optical equipment.",
+     "definitionFit": "A curved piece of glass, as in spectacles or a camera, that bends light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +751,49 @@
     "text": "Head of State, after party?",
     "enumeration": "4"
    },
-   "solution": "DOME"
+   "solution": "DOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "one piece follows the other in the finished word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "party",
+       "at": 21,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      },
+      {
+       "words": "State",
+       "at": 8,
+       "gives": "ME",
+       "note": "ME is the postal abbreviation for Maine, a US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A president or monarch is seen once the celebrations are over.",
+     "walkthrough": "'Head of State' looks like one phrase, but only 'Head' defines; 'State, after party' puts the US state second.",
+     "definitionFit": "Slang for the top of the body, especially a bald one, from its rounded shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +807,42 @@
     "text": "Masterton's selection",
     "enumeration": "10"
    },
-   "solution": "ASSORTMENT"
+   "solution": "ASSORTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masterton's selection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "selection",
+       "at": 12,
+       "note": "a selection is a mixed bag, so the letters are jumbled together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Masterton's",
+       "at": 0,
+       "gives": "MASTERTONS",
+       "note": "taken as written, including the final S"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "'selection' does duty for the whole: it calls for the anagram, and the clue read straight through is the definition.",
+     "definitionFit": "A selection, as of Masterton's goods, is a varied collection, like a box of biscuits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +856,66 @@
     "text": "Materialistic and verbose interrupted twice by student",
     "enumeration": "7"
    },
-   "solution": "WORLDLY"
+   "solution": "WORLDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Materialistic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 38,
+       "note": "the breaking-in happens two times, at separate places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "interrupted",
+         "at": 26,
+         "note": "something interrupted is broken into, so a piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "verbose",
+         "at": 18,
+         "gives": "WORDY",
+         "note": "wordy means using too many words"
+        },
+        {
+         "words": "student",
+         "at": 47,
+         "gives": "L",
+         "note": "L stands for learner, as on a learner driver's plates"
+        }
+       ]
+      },
+      {
+       "words": "student",
+       "at": 47,
+       "gives": "L",
+       "note": "the same abbreviation for a learner, used again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-winded, money-minded speaker is heckled a couple of times by an undergraduate.",
+     "definitionFit": "Concerned with money and possessions rather than spiritual things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "interrupted"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +929,34 @@
     "text": "Controlled the progress of the hands?",
     "enumeration": "9"
    },
-   "solution": "REGULATED"
+   "solution": "REGULATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Controlled the progress of the hands?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Controlled the progress of the hands?",
+       "at": 0,
+       "note": "the hands look like workers under a manager, but they are the ones on a clock, kept to the right speed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A clock is adjusted in this way so that it keeps correct time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +970,40 @@
     "text": "Female relative with obstinate sort of dog",
     "enumeration": "7"
    },
-   "solution": "MASTIFF"
+   "solution": "MASTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sort of dog",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Female relative",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is a mother"
+      },
+      {
+       "words": "obstinate",
+       "at": 21,
+       "gives": "STIFF",
+       "note": "stiff can mean unbending or stubborn, as in stiff-necked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aunt or sister owns a stubborn breed.",
+     "definitionFit": "A large, powerful breed long kept for guarding."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +1017,42 @@
     "text": "Pull with part of screw used by anglers",
     "enumeration": "7"
    },
-   "solution": "LUGWORM"
+   "solution": "LUGWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used by anglers",
+      "at": 24,
+      "note": "a describing phrase standing for the thing itself: what fishing people use"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pull",
+       "at": 0,
+       "gives": "LUG",
+       "note": "to lug is to pull or drag with effort"
+      },
+      {
+       "words": "part of screw",
+       "at": 10,
+       "gives": "WORM",
+       "note": "the spiral thread of a screw is called its worm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fishermen tug on a bit of hardware.",
+     "definitionFit": "A burrowing seashore creature dug up as bait for sea fishing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "screw"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +1066,48 @@
     "text": "The second one to walk out on the preacher in church",
     "enumeration": "7"
    },
-   "solution": "MINSTER"
+   "solution": "MINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to walk out on",
+       "at": 15,
+       "note": "to walk out is to leave, so something departs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "preacher",
+       "at": 34,
+       "gives": "MINISTER",
+       "note": "a minister is a member of the clergy"
+      },
+      {
+       "words": "The second one",
+       "at": 0,
+       "gives": "I",
+       "note": "one is I in Roman numerals, and it is the second such letter that counts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another member of the congregation storms out during the sermon.",
+     "definitionFit": "A large or important one, often once attached to a monastery, such as York's."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1121,40 @@
     "text": "Having knowledge of costing materials",
     "enumeration": "7"
    },
-   "solution": "GNOSTIC"
+   "solution": "GNOSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having knowledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "materials",
+       "at": 28,
+       "note": "materials are stuff to be made into something new, so the letters are raw matter to rebuild"
+      }
+     ],
+     "parts": [
+      {
+       "words": "costing",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accountant knows how to price up supplies.",
+     "definitionFit": "From the Greek for knowing; it describes possessing spiritual or esoteric insight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "materials"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1168,32 @@
     "text": "\"O! wither'd is the — of the war\" (A and C)",
     "enumeration": "7"
    },
-   "solution": "GARLAND"
+   "solution": "GARLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"O! wither'd is the — of the war\" (A and C)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"O! wither'd is the — of the war\" (A and C)",
+       "at": 0,
+       "note": "a quotation to complete: Cleopatra mourns the dying Antony in Shakespeare's Antony and Cleopatra, likening the hero to a victor's wreath"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cleopatra's lament for Antony pictures the great soldier as a wreath of victory that has faded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +1207,41 @@
     "text": "King of Bashan the French make eyes at",
     "enumeration": "4"
    },
-   "solution": "OGLE"
+   "solution": "OGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make eyes at",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King of Bashan",
+       "at": 0,
+       "gives": "OG",
+       "note": "Og is the giant king of Bashan defeated by Moses in the Old Testament"
+      },
+      {
+       "words": "the French",
+       "at": 15,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biblical monarch and the people of France flirt with someone.",
+     "definitionFit": "To stare at someone with open desire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1255,28 @@
     "text": "Severe blow for a remarkable person",
     "enumeration": "4"
    },
-   "solution": "ONER"
+   "solution": "ONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severe blow",
+      "at": 0,
+      "meaning": "British slang for a single knockout punch"
+     },
+     {
+      "text": "a remarkable person",
+      "at": 16,
+      "meaning": "someone unique or outstanding, old-fashioned British slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British slang built on 'one': a single heavy punch, or somebody who is one of a kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1290,48 @@
     "text": "Restrained by diplomacy, one understood",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understood",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Restrained by",
+       "at": 0,
+       "note": "to be restrained is to be held in, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diplomacy",
+       "at": 14,
+       "gives": "TACT",
+       "note": "tact is skill in not giving offence"
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Held back by good manners, a person showed they had grasped the point.",
+     "definitionFit": "Implied without being said, like an unspoken agreement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "understood"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1345,41 @@
     "text": "It may be in range for a Conservative member",
     "enumeration": "5"
    },
-   "solution": "CLIMB"
+   "solution": "CLIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be in range",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 25,
+       "gives": "C",
+       "note": "C is the abbreviation for Conservative, the British party"
+      },
+      {
+       "words": "member",
+       "at": 38,
+       "gives": "LIMB",
+       "note": "a member can be a part of the body, an arm or leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory MP might be close enough to hit.",
+     "definitionFit": "An ascent for mountaineers may be found in a mountain range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1393,61 @@
     "text": "Pay out of line for rise, sad to say",
     "enumeration": "4"
    },
-   "solution": "ALAS"
+   "solution": "ALAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sad to say",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "for rise",
+       "at": 16,
+       "note": "in a down entry, a rise means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 4,
+         "note": "something is taken away from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pay",
+         "at": 0,
+         "gives": "SALARY",
+         "note": "a salary is regular pay"
+        },
+        {
+         "words": "line",
+         "at": 11,
+         "gives": "RY",
+         "note": "RY is the abbreviation for railway, a line"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wages have unfortunately fallen behind what others get, so an increase is due.",
+     "walkthrough": "'out of' drops the railway to leave SALA, and 'for rise' turns that upwards.",
+     "definitionFit": "An exclamation of regret, like 'unfortunately'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1461,56 @@
     "text": "Praise curtailment of former levy",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 22,
+       "gives": "EX",
+       "note": "ex- means former, as in ex-husband"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailment of",
+         "at": 7,
+         "note": "to curtail is to cut short, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "levy",
+         "at": 29,
+         "gives": "TOLL",
+         "note": "a toll is a charge, as for using a road"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Voters should applaud the cutting back of an old tax.",
+     "walkthrough": "'curtailment of' applies to 'levy', not to 'former', which comes between them.",
+     "definitionFit": "To speak of something in glowing terms, as in singing its virtues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1524,48 @@
     "text": "Sophocles, say — translated by hoary old Scot",
     "enumeration": "9"
    },
-   "solution": "TRAGEDIAN"
+   "solution": "TRAGEDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sophocles, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "translated",
+       "at": 17,
+       "gives": "TR",
+       "note": "tr. is the abbreviation for translated in books"
+      },
+      {
+       "words": "hoary old",
+       "at": 31,
+       "gives": "AGED",
+       "note": "someone hoary and old is aged"
+      },
+      {
+       "words": "Scot",
+       "at": 41,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greek drama is put into English by an ancient, white-haired man from Edinburgh.",
+     "walkthrough": "'translated' suggests an anagram, but here it is just an abbreviation.",
+     "definitionFit": "The Greek author of Oedipus Rex and Antigone is an example of a writer of such plays."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "translated"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1579,70 @@
     "text": "Underworld message about leftist? It's shameful",
     "enumeration": "13"
    },
-   "solution": "DISCREDITABLE"
+   "solution": "DISCREDITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shameful",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Underworld",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the underworld and its god"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about can mean around, so one piece surrounds what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "message",
+         "at": 11,
+         "gives": "CABLE",
+         "note": "a cable is a telegram"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "leftist",
+           "at": 25,
+           "gives": "RED",
+           "note": "a red is a communist or socialist"
+          },
+          {
+           "words": "It's",
+           "at": 34,
+           "gives": "IT",
+           "note": "taken as written, with the 's read as 'is' and giving no letters"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gangsters send a disgraceful note concerning a socialist.",
+     "definitionFit": "Bringing dishonour on whoever does it, as disgraceful conduct would."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Underworld"
+    }
+   }
   }
  ]
 }
