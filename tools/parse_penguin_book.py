@@ -672,6 +672,70 @@ def _opening_number(line: str) -> int | None:
     return int(re.match(r"\d+", m.group(1)).group()) if m else None
 
 
+# After a closed count, a short run of marks the OCR made of the print's edge or
+# rules ("foe) oa", "it)", "@"), then a clue number and the clue's first word.
+RUN_GARBAGE_RE = re.compile(
+    r"(?<=\))[.]?\s+(?P<junk>(?:\S{1,4}\s+){0,2}?)(?P<num>\d{1,2})\s+(?=[A-Z\u2018\u201c\"'])")
+LEAD_GARBAGE_RE = re.compile(
+    r"^(?P<junk>(?:\S{1,4}\s+){1,2}?)(?P<num>\d{1,2})\s+(?=[A-Z\u2018\u201c\"'])")
+TRAIL_DIGITS_RE = re.compile(r"(?<=\))\s*(\d{1,2})$")
+
+
+def _in_order(num: int, last: int | None, junk: str) -> bool:
+    """Whether `num` after `junk` is the next clue's number given the last
+    one's: exactly the next number, or a later one when the junk holds a mark
+    that is no letter (a number in a clue's own words is never preceded by
+    one). Numbers rise down a list, so anything not above the last is text."""
+    if last is None or num <= last:
+        return False
+    return num == last + 1 or any(not t.isalpha() for t in junk.split())
+
+
+def cut_ordered(line: str, last: int | None) -> tuple[list[str], str | None]:
+    """(pieces, number) for `line`: cut where a closed count is followed by
+    the next clue's number (after any run of marks), so that the number starts
+    a piece; digits after a closed count at the line's end are the next clue's
+    number when it is exactly the one expected (returned, to head the next
+    line) and page text otherwise (dropped). A line with neither is returned
+    whole."""
+    for m in RUN_GARBAGE_RE.finditer(line):
+        head = line[:m.start()]
+        if ENUMERATION_RE.search(head) and _in_order(int(m["num"]), last, m["junk"]):
+            rest, tail = cut_ordered(line[m.start("num"):], int(m["num"]))
+            return [head] + rest, tail
+    m = TRAIL_DIGITS_RE.search(line)
+    if m and ENUMERATION_RE.search(line[:m.start()]):
+        head = line[:m.start()]
+        if last is not None and int(m.group(1)) == last + 1:
+            return [head], m.group(1)
+        return [head], None
+    return [line], None
+
+
+def order_lines(lines: list[str]) -> list[str]:
+    """`lines` with the clue boundaries the numbering proves made plain:
+    cut_ordered's cuts, and the marks before a clue number that opens a clue
+    (after a closed count) dropped. Clue numbers rise down a list, so a number
+    that is the next expected one starts a clue whatever precedes it."""
+    out, last, pending, closed = [], None, None, True
+    for line in lines:
+        if pending and line and not is_garbage_line(line):
+            line, pending = pending + " " + line, None
+        if not line or is_garbage_line(line):
+            out.append(line)
+            continue
+        if closed and (m := LEAD_GARBAGE_RE.match(line)) and _in_order(int(m["num"]), last, m["junk"]):
+            line = line[m.start("num"):]
+        pieces, tail = cut_ordered(line, last if closed else None)
+        for k, piece in enumerate(pieces):
+            if (closed or k) and (n := _opening_number(piece)) is not None:
+                last = n
+            closed = bool(ENUMERATION_RE.search(piece) or SEE_REFERENCE_RE.match(piece))
+            out.append(piece)
+        pending = tail
+    return out
+
+
 def segment_clues(lines: list[str]) -> list[str]:
     """Join wrapped lines into one raw chunk per clue, boundary-anchored on
     the enumeration (or a "See N" cross-reference) at the END of a clue,
@@ -689,7 +753,7 @@ def segment_clues(lines: list[str]) -> list[str]:
             else:
                 merged[-1] += " " + part
         split += merged
-    for line in split:
+    for line in order_lines(split):
         if not line or is_garbage_line(line):
             continue
         # A line that opens with a clue number above the open clue's own is

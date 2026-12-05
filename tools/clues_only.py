@@ -163,6 +163,34 @@ def words_lost(record, clues):
     return sum(max(0, n - new[w]) for w, n in _words(record.get("clues")).items())
 
 
+def digit_repair(record):
+    """(direction, index, new length) when exactly one count's one-digit
+    change makes the clue list a grid's (implausible_lengths), else None: the
+    symmetry of the lengths proves a misread digit only when a single light
+    can carry it. A count of several parts, and a list that is a grid's
+    already, are left alone; two candidate edits are no correction."""
+    clues = record.get("clues") or {}
+    if "across" not in clues or "down" not in clues or implausible(record) is None:
+        return None
+    lengths = {d: [l.get("length") for l in clues[d]] for d in ("across", "down")}
+    found = []
+    for d in ("across", "down"):
+        for i, light in enumerate(clues[d]):
+            n = lengths[d][i]
+            enum = str((light.get("clue") or {}).get("enumeration") or "")
+            if n is None or enum != str(n):
+                continue
+            for pos in range(len(enum)):
+                for digit in "0123456789":
+                    new = enum[:pos] + digit + enum[pos + 1:]
+                    if digit == enum[pos] or new.startswith("0") or int(new) > 15 + 17 * (len(enum) > 1):
+                        continue
+                    trial = dict(lengths, **{d: lengths[d][:i] + [int(new)] + lengths[d][i + 1:]})
+                    if implausible_lengths(trial["across"], trial["down"]) is None:
+                        found.append((d, i, int(new)))
+    return found[0] if len(set(found)) == 1 else None
+
+
 def _squash(text):
     return re.sub(r"[^a-z0-9]", "", (text or "").lower())
 

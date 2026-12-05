@@ -114,6 +114,28 @@ check("lost close", ppb.restore_edges("Abundance of ropes for making things fast
 check("linked and", ppb.parse_clue_chunk("14 and 21 Airy chatterer? (6)")["number"], "14,21")
 check("count with a gap", ppb.parse_clue_chunk("Freight has a late redistribution of little weight (5,2,,7)")["enumeration"], None)
 
+# Numbers rise down a list: the next expected one after a closed count starts a clue.
+check("garbage before next number", ppb.segment_clues(["19 Dance on a razor (5)", "it) 20 Artist who toyed with yoga (4)"]),
+      ["19 Dance on a razor (5)", "20 Artist who toyed with yoga (4)"])
+check("mid-line run in", ppb.segment_clues(["19 Dance on a razor (5) foe) oa 20 Spring shoot (4)"]),
+      ["19 Dance on a razor (5)", "20 Spring shoot (4)"])
+check("page digit after count", ppb.segment_clues(["8 Millais (3-10) 1", "9 Abominable footwear? (8)"]),
+      ["8 Millais (3-10)", "9 Abominable footwear? (8)"])
+check("next number after count", ppb.segment_clues(["8 Millais (3-10) 9", "Abominable footwear? (8)"]),
+      ["8 Millais (3-10)", "9 Abominable footwear? (8)"])
+check("number inside words kept", ppb.segment_clues(["8 Take 2 and 3 tenors for a song (5)", "9 Next (4)"]),
+      ["8 Take 2 and 3 tenors for a song (5)", "9 Next (4)"])
+check("not in order", ppb._in_order(7, 9, "it)"), False)
+
+# One digit changed in one count makes the grid: the only edit is the correction; two are none.
+def rec(across, down):
+    return {"id": "book-1", "clues": {
+        "across": [{"clue": {"text": "a", "enumeration": str(n)}, "length": n} for n in across],
+        "down": [{"clue": {"text": "d", "enumeration": str(n)}, "length": n} for n in down]}}
+check("either side could carry it", clues_only.digit_repair(rec((5, 7, 9, 6, 5), (5, 5, 7, 7, 9))), None)
+check("grid already", clues_only.digit_repair(rec((5, 7, 9, 7, 5), (5, 5, 7, 7, 9))), None)
+check("two ways", clues_only.digit_repair(rec((5, 7, 9, 8, 5, 9), (5, 5, 7, 7, 9, 9))), None)
+
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)
