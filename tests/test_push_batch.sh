@@ -25,7 +25,10 @@ ident() { git config user.email nobody@example.com; git config user.name test; }
 git init -q --bare -b master origin.git
 git clone -q origin.git seed 2>/dev/null && cd seed && ident || exit 1
 mkdir -p tools puzzles/cryptic/2026
-cp "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/clobber_guard.py" tools/
+cp "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/clobber_guard.py" \
+  "$ROOT/tools/reapply_annotation.py" "$ROOT/tools/resolve_promotion_conflict.py" \
+  "$ROOT/tools/json_merge.py" "$ROOT/tools/puzzle_schema.py" tools/
+mkdir -p tools/data && cp "$ROOT/tools/data/puzzle.schema.json" tools/data/
 echo '{"id":"cryptic-0"}' > puzzles/cryptic/2026/cryptic-0.json
 git add -A && git commit -qm base && git push -q origin master
 cd .. && git clone -q origin.git burn && git clone -q origin.git upstream
@@ -68,6 +71,35 @@ file cryptic-5; tools/push_puzzle_commit.sh 2>/dev/null
 file cryptic-6; PUSH_NOW=1 tools/push_puzzle_commit.sh 2>/dev/null
 check "PUSH_NOW pushes the batch and the commit at once" "$(origin_log | cut -d' ' -f1-4)" \
   "Annotate cryptic-6 Annotate cryptic-5"
+
+# A batched annotation origin changed the same field of (a re-date) meanwhile is
+# settled by the same resolvers as a lone commit's, not parked as a conflict: the
+# replay keeps origin's date and the annotation lands.
+ann() {  # $1 date, $2 annotation or ""
+  python3 - "$@" <<'EOF'
+import json, sys
+date, ann = sys.argv[1:3]
+e = {"number": 1, "direction": "across", "clue": {"text": "Fish tale"}, "solution": "COD"}
+if ann:
+    e["annotation"] = {"definition": ann}
+p = {"id": "cryptic-8", "date": date, "entries": [e]}
+if ann:
+    p["annotatedBy"] = ["model"]
+open("puzzles/cryptic/2026/cryptic-8.json", "w").write(json.dumps(p, indent=1) + "\n")
+EOF
+}
+ann 2011-07-01 ""; git add -A && git commit -qm "File cryptic-8"; PUSH_NOW=1 tools/push_puzzle_commit.sh 2>/dev/null
+ann 2011-07-02 Fish; git commit -qam "Annotate cryptic-8"; tools/push_puzzle_commit.sh 2>/dev/null
+(cd ../upstream && git pull -q --rebase origin master && ann 2011-07-18 "" && git add -A &&
+  git commit -qm "Re-date cryptic-8" && git push -q origin master)
+PUSH_NOW=1 tools/push_puzzle_commit.sh --flush 2>/dev/null
+check "a batched annotation over origin's re-date is replayed, not parked" \
+  "$(origin_log | cut -d' ' -f1-4) $(git for-each-ref refs/push-batch/conflicts | wc -l | tr -d ' ')" \
+  "Annotate cryptic-8 Re-date cryptic-8 0"
+check "with origin's date and the annotation" \
+  "$(git --git-dir="$tmp/origin.git" show master:puzzles/cryptic/2026/cryptic-8.json |
+     python3 -c 'import json,sys; p=json.load(sys.stdin); print(p["date"], p["entries"][0]["annotation"]["definition"], p["annotatedBy"])')" \
+  "2011-07-18 Fish ['model']"
 
 # The last commit of a run is never stranded: the detached flusher pushes it
 # once the window opens, with nothing else calling (a 2s window here).

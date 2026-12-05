@@ -395,4 +395,42 @@ replay adds a light: ['o', None, 'r']
 redo lands: ['old', 'redo', 'o']
 no annotation written: refused"
 
+# times-1638 (12-05): the burn cold-solved it (solutions.origin "model") while origin
+# published the answers for 3 of 4 lights and corrected a clue. Origin's whole
+# solutions record stands, no answer of the model's lands in a light origin leaves
+# blank, and an annotation survives only on the answer it was written for.
+scheck() { python3 -c '
+import sys
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def e(n, sol, clue, ann=None):
+    d = {"number": n, "direction": "down", "clue": {"text": clue}}
+    if sol: d["solution"] = sol
+    if ann: d["annotation"] = {"by": ann}
+    return d
+o = {"id": "x-9", "solutions": {"origin": "unsolved"},
+     "entries": [e(1, None, "One"), e(2, None, "Two"), e(3, None, "Three"), e(4, None, "Four")]}
+a = {"id": "x-9", "solutions": {"origin": "published"},
+     "entries": [e(1, "AB", "One"), e(2, "CD", "Two"), e(3, None, "Three"), e(4, "GH", "Four fixed")]}
+b = {"id": "x-9", "solutions": {"origin": "model", "model": "m", "date": "d", "check": "c"},
+     "entries": [e(1, "AB", "One", "r"), e(2, "XX", "Two", "r"), e(3, "EF", "Three", "r"), e(4, "GH", "Four", "r")]}
+m, notes = J.reapply(o, a, b)
+print("solutions:", m["solutions"])
+print("solutions:", [x.get("solution") for x in m["entries"]])
+print("annotated:", [(x.get("annotation") or {}).get("by") for x in m["entries"]])
+print("noted:", sorted(int(n[1]) for n in notes if "annotation dropped, origin" in n and "answer differ" in n))
+# the ordinary merge: origin settled 2-down to another answer than the annotated one
+o2 = {"id": "x-9", "entries": [e(1, "AB", "One"), e(2, "CD", "Two")]}
+a2 = {"id": "x-9", "entries": [e(1, "AB", "One"), e(2, "EF", "Two")]}
+b2 = {"id": "x-9", "entries": [e(1, "AB", "One", "r"), e(2, "CD", "Two", "r")]}
+m = J.merge_puzzle(o2, a2, b2)
+print("merge:", [((x.get("annotation") or {}).get("by"), x["solution"]) for x in m["entries"]])
+' "$ROOT"; }
+check "a replay keeps origin's solutions record and annotates only the answer it was written for" "$(scheck)" \
+"solutions: {'origin': 'published'}
+solutions: ['AB', 'CD', None, 'GH']
+annotated: ['r', None, None, None]
+noted: [2, 3, 4]
+merge: [('r', 'AB'), (None, 'EF')]"
+
 [ "$fails" = 0 ] && echo "json_merge: all checks passed" || { echo "json_merge: $fails FAILED"; exit 1; }

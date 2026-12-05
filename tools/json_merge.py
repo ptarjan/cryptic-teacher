@@ -217,6 +217,12 @@ def reapply_puzzle(o, a, b, notes, path=""):
     if a == o:
         return b
     key = path.rsplit("/", 1)[-1]
+    if not path:
+        b = _under_origin_solutions(o, a, b)
+    if key == "solutions":
+        # one record (origin, model, date, check go together): both sides
+        # changed it, so origin's whole record stands, never a splice of the two
+        return a if a is not MISSING else b
     if key == "annotationWithheld":
         return a
     if key == "annotation":
@@ -249,6 +255,28 @@ def reapply_puzzle(o, a, b, notes, path=""):
         notes.append(f"{path or '/'}: kept origin's value")
         return a
     return b
+
+
+def _under_origin_solutions(o, a, b):
+    """`b` for a replay where both sides changed the puzzle's `solutions`
+    record: origin's record stands, so the answers `b` wrote under its own
+    (a model's guesses) are not added to lights origin leaves as they were;
+    each light's `solution` is origin's."""
+    if not (isinstance(o, dict) and isinstance(a, dict) and isinstance(b, dict)):
+        return b
+    if a.get("solutions") == o.get("solutions") or b.get("solutions") == o.get("solutions"):
+        return b
+    mine = {entry_key(e): e for e in a.get("entries") or [] if isinstance(e, dict)}
+    out = []
+    for e in b.get("entries") or []:
+        if not isinstance(e, dict) or entry_key(e) not in mine:
+            out.append(e)
+            continue
+        e = {k: v for k, v in e.items() if k != "solution"}
+        if "solution" in mine[entry_key(e)]:
+            e["solution"] = mine[entry_key(e)]["solution"]
+        out.append(e)
+    return {**b, "entries": out}
 
 
 def new_annotations(o, b):
@@ -301,7 +329,7 @@ def reapply(o, a, b):
             return puzzle_schema.order(a), notes
         raise Conflict("every annotation the replayed side wrote")
     lost += lost_withheld
-    notes += [f"{k}: annotation dropped, origin's clue words differ" for k in lost]
+    notes += [f"{k}: annotation dropped, origin's clue words or answer differ" for k in lost]
     return merged, notes
 
 
@@ -320,15 +348,21 @@ def clue_text(e):
 
 def annotated_for_clue(merged, a, b):
     """`merged` without its annotation unless a side holding that annotation
-    holds the merged clue's words too: one side re-reading a clue and the
-    other annotating the old words must not combine into an annotation of
-    words the entry no longer has."""
+    holds the merged clue's words and answer (`solution`) too: one side
+    re-reading a clue, or settling its answer, and the other annotating the old
+    words or a guessed answer must not combine into an annotation of words or
+    an answer the entry no longer has. An annotationWithheld goes the same way
+    when its clue words are not the merged clue's (withheld_stands)."""
     if not isinstance(merged, dict):
         return merged
+    held = merged.get("annotationWithheld")
+    if isinstance(held, dict) and "clue" in held and held["clue"] != clue_text(merged):
+        merged = {k: v for k, v in merged.items() if k != "annotationWithheld"}
     if "annotation" not in merged:
         return merged
     if any(isinstance(s, dict) and s.get("annotation") == merged["annotation"]
-           and clue_text(s) == clue_text(merged) for s in (a, b)):
+           and clue_text(s) == clue_text(merged)
+           and s.get("solution") == merged.get("solution") for s in (a, b)):
         return {k: v for k, v in merged.items() if k != "annotationWithheld"}
     return {k: v for k, v in merged.items() if k != "annotation"}
 
