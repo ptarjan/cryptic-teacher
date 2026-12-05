@@ -190,6 +190,8 @@ def read_done(row):
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
             and row.get("file") in cryptic_heads_names():
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
+    if list_due(row):
+        return False  # read before a direction's lines were cut at the Concise's runs (LIST_FIX)
     if mask_due(row):
         return False  # read before a column of the Concise's clues laid on the Jumbo's lights was blanked off the page (MASK_FIX)
     return bool(row) and row.get("version") == VERSION and not (
@@ -217,6 +219,16 @@ def mask_names():
 def mask_due(row):
     """Whether a ledger row is a read MASK_FIX is due on (see MASK_FILE)."""
     if not row or row.get("maskFix", 0) >= MASK_FIX or row.get("failed") or row.get("refused") == NO_NUMBER:
+        return False
+    if row.get("file") in mask_names():
+        return True
+    return bool(row.get("lights")) and row.get("clues", 0) >= MASK_CLUES * row["lights"]
+
+
+def list_due(row):
+    """Whether a ledger row is a read LIST_FIX is due on: the pages MASK_FIX is (mask_due: the committed list of filed
+    Jumbos holding the Concise's clues, any read page whose clues outnumber its lights by MASK_CLUES) not yet read with it."""
+    if not row or row.get("listFix", 0) >= LIST_FIX or row.get("failed") or row.get("refused") == NO_NUMBER:
         return False
     if row.get("file") in mask_names():
         return True
@@ -1501,6 +1513,80 @@ def masked_page(img, words, masks, gl):
     return out, key, kept
 
 
+#: LIST_FIX 1: a Jumbo's clue block (the lists' box, widened over the columns that hold clue numbers) may hold more than the
+#: cryptic's two lists: the Times2 Concise's lists, set on the same grid with the same answers and counts, stand in the
+#: columns after them, their ACROSS / DOWN headings lost or taken for none, so a direction's lines run on from the cryptic's
+#: list into the Concise's (timesjumbo-378's down: the cryptic's 1-64, then the Concise's across 1-70 and down 1-70, laid by
+#: number over the cryptic's, "Dusk drink" for 3 down). Counts and answers fit either list, so only the layout tells them
+#: apart: each direction's lines are cut into runs where the clue numbers restart (a fall to RESTART_TO or under from RESTART_FALL
+#: above, each run holding MASK_LINES clue numbers at least, so one misread number cuts nothing), and a run whose clues average
+#: under CONCISE_RATIO of the longest run's words (the measure concise_masks uses between columns) is the Concise's and is
+#: left out, at whichever end of the block it stands. A direction of one run, or of runs alike in length, is left as read.
+LIST_FIX = 1
+CLUE_LINE = re.compile(r"^\W{0,2}(\d{1,2})\W{0,2}\s+(\S.*)$")
+COUNT_TOKEN = re.compile(r"\(\s*\d[\d,.\- ]*\)?")
+
+
+def list_runs(lines):
+    """[[line]] of `lines` ((y0, y1, x0, x1, text), one direction's, in reading order) cut where the clue numbers restart
+    (see LIST_FIX); a cut leaving a run under MASK_LINES clue numbers is not made."""
+    numbers = [int(m.group(1)) for line in lines if (m := CLUE_LINE.match(line[4]))]
+    runs, last, seen = [[]], None, 0
+    for line in lines:
+        m = CLUE_LINE.match(line[4])
+        n = int(m.group(1)) if m else None
+        if n is not None:
+            after = numbers[seen + 1] if seen + 1 < len(numbers) else None
+            seen += 1
+            # the next clue number is nearer the low one than the list's last (a "1" read for 11 is followed by 12)
+            if last is not None and n <= RESTART_TO and last >= n + RESTART_FALL and runs[-1] \
+                    and (after is None or n < after < (last + n) / 2):
+                runs.append([])
+            last = n
+        runs[-1].append(line)
+    sizes = lambda run: sum(1 for line in run if CLUE_LINE.match(line[4]))
+    out = [runs[0]]
+    for run in runs[1:]:
+        if sizes(run) >= MASK_LINES and sizes(out[-1]) >= MASK_LINES:
+            out.append(run)
+        else:
+            out[-1] = out[-1] + run
+    return out
+
+
+def run_words(run):
+    """Words per clue of the run `run` of list lines: every word of its lines but the clue numbers and the counts."""
+    clues = sum(1 for line in run if CLUE_LINE.match(line[4]))
+    words = 0
+    for line in run:
+        m = CLUE_LINE.match(line[4])
+        text = COUNT_TOKEN.sub(" ", m.group(2) if m else line[4])
+        words += len(text.split())
+    return words / clues if clues else 0.0
+
+
+def cryptic_lines(lines):
+    """`lines` (one direction's list lines) without the runs of the Concise's clues (see LIST_FIX)."""
+    runs = list_runs(lines)
+    if len(runs) < 2:
+        return lines
+    means = [run_words(r) for r in runs]
+    return [line for r, mean in zip(runs, means) if mean >= CONCISE_RATIO * max(means) for line in r]
+
+
+def cryptic_columns(columns):
+    """gale_listener.page_columns as a wrapper: its [across lines, down lines] with the Concise's runs left out of each
+    direction (cryptic_lines); the lists as found where there is no second run."""
+    if getattr(columns, "cryptic", False):
+        return columns
+
+    def wrapped(words):
+        found = columns(words)
+        return [cryptic_lines(lst) for lst in found] if found else found
+    wrapped.cryptic = True
+    return wrapped
+
+
 #: A Jumbo's clue set averaging fewer words than this is the Concise's beside it ("Water-living (7)"): the
 #: filed cryptic Jumbos average 6.3 to 9+, the four Concise sets read 3.0 to 3.5.
 CONCISE_WORDS = 4.5
@@ -1863,6 +1949,18 @@ def resume_retry(gl, lengths, blocks, read, laid, score, reader=None):
 
 
 def read_page(path, store=STORE, asker=None, supplied=False, masked=False):
+    """(verdict, puzzle or None) of one saved page, its lists read without the Concise's runs (cryptic_columns, LIST_FIX);
+    read_one_page has the arguments."""
+    import gale_listener as gl
+    was = gl.page_columns
+    gl.page_columns = cryptic_columns(was)
+    try:
+        return read_one_page(path, store, asker, supplied, masked)
+    finally:
+        gl.page_columns = was
+
+
+def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (vlm_mended). `supplied`: the
     page is read with its "Cryptic clues" title's lost headings supplied (cryptic_heads), as read_page asks of
     itself for a page it first refuses as the Concise's. `masked`: the Concise's lists on the page are blanked first
@@ -1909,6 +2007,7 @@ def read_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict.update(refused=f"{GRID_UNREAD}: {why}", gridded=GRID_FIX)
         return verdict, None
     verdict["maskFix"] = MASK_FIX
+    verdict["listFix"] = LIST_FIX
     if masked:
         masks = concise_masks(words, box, gl, img.height)
         if masks:
@@ -2135,25 +2234,44 @@ def held_mended(old, puzzle, cut=None):
     return out
 
 
+def other_clue(was, new, clue, length):
+    """Whether the held clue `was` is another clue than the reread's `new` for the same light (LIST_FIX: a partial mix,
+    where no run of ten short clues marks the held file): the two are not alike (cut_alike: under 0.6 of their letters
+    shared), the reread has more words (a cryptic clue is longer than the Concise's for the same answer), is no
+    extension of the held words (held_mended's), and passes the suspect and fault checks. Not a verdict on wording:
+    a clue read differently by the OCR is alike, so stays."""
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    if not was or cut_alike(was.split(), new) or len(new.split()) <= len(was.split()) or norm(new).startswith(norm(was)):
+        return False
+    return not (fa.ocr_clues.suspect(new, printed=clue.get("asPrinted") or ())
+                or fa.ocr_clues.fault(new, clue.get("enumeration"), length, clue.get("asPrinted") or ()))
+
+
 def held_replaced(old, puzzle):
     """{light: new clue text} after setting, in place, every clue of the held puzzle `old` to the reread `puzzle`'s,
     where the held file has a run of the Concise's clues (concise_run) or clues ending in a count left on them
     (count_left) and the reread, laid on the same lights (the same numbers, directions and lengths), has none: MASK_FIX's reading is the cryptic's, the held clues a column
-    of the other puzzle's. A replaced clue loses its annotation, written against the other text."""
+    of the other puzzle's. Where the held file shows no such run (a partial mix, 1068's eleven downs, or a file no
+    run of ten marks), a light whose held clue is another clue than the reread's (other_clue) is replaced alone, so a
+    reread under LIST_FIX is not skipped "already held". A replaced clue loses its annotation, written against the other text."""
     def shape(p):
         return {(e.get("number"), e.get("direction")): e.get("length") for e in p.get("entries") or ()}
     faulty = (concise_run(old) and not concise_run(puzzle)) or (count_left(old) >= CLASH_LIGHTS and not count_left(puzzle))
-    if not faulty or not shape(old) or shape(old) != shape(puzzle):
+    if not shape(old) or shape(old) != shape(puzzle):
         return {}
     now = {(e.get("number"), e.get("direction")): e.get("clue") or {} for e in puzzle["entries"]}
     out = {}
     for e in old["entries"]:
         key = (e.get("number"), e.get("direction"))
         new = (now.get(key) or {}).get("text") or ""
-        if not new or new == (e.get("clue") or {}).get("text"):
+        was = (e.get("clue") or {}).get("text") or ""
+        if not new or new == was:
+            continue
+        if not faulty and not other_clue(was, new, now[key], e.get("length")):
             continue
         e["clue"] = dict(now[key])
         e.pop("annotation", None)
+        e.pop("annotationWithheld", None)  # written against the other clue
         out[f"{key[0]}-{key[1]}"] = new
     return out
 
