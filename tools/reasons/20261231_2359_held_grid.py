@@ -9,7 +9,7 @@ Due: a row read before the cutoff, unfiled, whose verdict is pending with "no gr
 from fix_reasons import Reason
 
 TEXT = "page unfiled because its clue list found no grid, the list now laid on the grids its paper has printed and the one it lies on kept, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T08:24:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
