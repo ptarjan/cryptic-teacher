@@ -91,6 +91,27 @@ def disk_missing():
         raise
 
 
+_SHARE_PROBE = []
+
+
+def share_unreachable():
+    """Whether the media share does not answer (media_down's errnos on a stat of ROOT's
+    marker), probed once per process: a read of reference data that has a fallback asks this
+    first and degrades, instead of waiting out the share's multi-second timeout on each path.
+    False for a share that answers, a missing disk (disk_missing says that) or a test's own
+    CT_DOWNLOADS. "Unreachable" is not "absent": a reader that would write a verdict from what
+    it finds on the share must defer, never conclude the file is not there."""
+    if os.environ.get("CT_DOWNLOADS"):
+        return False
+    if not _SHARE_PROBE:
+        try:
+            (ROOT / ".on-media-disk").stat()
+            _SHARE_PROBE.append(False)
+        except OSError as e:
+            _SHARE_PROBE.append(e.errno in MEDIA_DOWN_ERRNOS)
+    return _SHARE_PROBE[0]
+
+
 def require_disk(path=None):
     """Raise MediaMissing before a write under ROOT/MEDIA_ROOT (`path`, or ROOT) while the
     disk is missing. Only writes are guarded, never the import: a tool that reads the

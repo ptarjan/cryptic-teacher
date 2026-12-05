@@ -372,11 +372,18 @@ def scan_path(puzzle):
     out = TOOLS / f"_scan_{puzzle['id']}.png"
     if out.exists():
         return out
+    import downloads
     import scan_crop
+    if downloads.share_unreachable():
+        return None  # the ledgers and pages are on the share: no crop this run, nothing concluded
     try:
         shutil.copyfile(scan_crop.crop(puzzle["id"]), out)
     except scan_crop.NoCrop:
         return None
+    except OSError as e:
+        if downloads.media_down(e):  # the share dropped mid-read: the same, no crop
+            return None
+        raise
     return out
 
 
