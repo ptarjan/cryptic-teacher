@@ -13644,6 +13644,24 @@ def ft_count_off(n, day, held):
     return None
 
 
+def digit_slip(n, other):
+    """Whether number `n` is one digit's misread of `other`, or has a digit lost or gained: what an OCR slip of the same digit
+    in a title and in the solution heading beside it can make. Two or more digits off at the same length is no slip."""
+    a, b = str(n), str(other)
+    return len(a) != len(b) or sum(x != y for x, y in zip(a, b)) <= 1
+
+
+#: placed(): a title the page's own solution heading vouches (No n over the solution of n - 1), that no filed puzzle holds
+#: and that is no digit's slip of the count (digit_slip), is the printed number, not a misread of the date's count: the
+#: page is another issue's. 1935-05-27's Gale page prints No. 1,638 over the solution of 1,637 (twelve issues back) yet filed
+#: as 1,649, the day's count, with its clues (7d "I rob Ian in Africa", NAIROBI) beside the solution of the real 1,649 on
+#: the next day's page, INSTANT, PASTIME, ICHDIEN: another puzzle's answers. ftcryptic-5075 and 3703 likewise take another
+#: edition's 5,205 and 3,729 (the same date's second item) for the day's. The title stands to the date-order checks, which
+#: refuse it: the page is no issue of that day. Of the 11 same-length vouched renumberings in the ledgers 3 are such
+#: (the others' title is filed elsewhere, or one digit off: unchanged), and the count's number is the title of another
+#: page, or the heading on the next issue's, in each.
+
+
 def placed(n, day, held, vouched=False):
     """(number, None) that an edition of `day` read as No `n` files as, or
     (None, why) it cannot file. The edition's date is trusted over a number
@@ -13665,7 +13683,8 @@ def placed(n, day, held, vouched=False):
     count stands."""
     before, after = neighbours(day, held)
     fixed = implied(day, held)
-    if fixed is not None and not (vouched and abs(fixed - n) == 1):
+    # A vouched title no filed puzzle holds that is no digit's slip of the count (TITLE_NOT_SLIP) is not overruled either.
+    if fixed is not None and not (vouched and (abs(fixed - n) == 1 or n not in held and not digit_slip(n, fixed))):
         return fixed, None
     if n in held and held[n] != day:
         return None, f"No {n} is already filed for {held[n]}, not {day}"
