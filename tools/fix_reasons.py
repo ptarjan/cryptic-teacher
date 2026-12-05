@@ -46,6 +46,9 @@ class Reason(NamedTuple):
     kept: bool = False
     due: Optional[Callable] = None
     rescan: Optional[Callable] = None  # True: the row's stored scan is stale, scanned again (scan_current is False)
+    # waits(pid, row): True while puzzle `pid` is listed for this reread and its source edition's ledger row (the slim
+    # row of scan_queue.sources(): "readAt", no "inputs") was last read before the fix. The hint writer puts it off.
+    waits: Optional[Callable] = None
 
 
 @functools.lru_cache(maxsize=None)
@@ -85,3 +88,13 @@ def due(row):
 def rescans(row):
     """Whether a registered reason's `rescan(row)` holds: the row's scan is read again (file_archive_org_puzzles.scan_current)."""
     return any(r.rescan is not None and r.rescan(row) for r in registered().values())
+
+
+def waiting(pid, row):
+    """The text of the first registered reason whose `waits(pid, row)` holds, or None: puzzle `pid` is listed for a reread
+    its source edition's ledger `row` (scan_queue.sources(): readAt only, cheap) has not had yet. Done the moment the
+    edition's row is read after the reason's REREAD stamp, the same test as its `due`."""
+    for r in registered().values():
+        if r.waits is not None and r.waits(pid, row):
+            return r.text
+    return None

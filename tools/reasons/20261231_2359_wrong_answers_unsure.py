@@ -37,4 +37,11 @@ def due(row):
     return fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
 
 
-REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, solution_fix=True, kept=True, due=due)
+def waits(pid, row):
+    """Listed, and its edition not read since REREAD (a slim ledger row: readAt only)."""
+    import scan_queue
+    return pid in ids() and scan_queue.read_before(row, scan_queue.when(REREAD))
+
+
+REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, solution_fix=True, kept=True, due=due,
+                waits=waits)

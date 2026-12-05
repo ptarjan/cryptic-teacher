@@ -2269,6 +2269,28 @@ def requests_self_test():
     return bad
 
 
+def reread_waiting_self_test():
+    """A puzzle listed for a solution reread is put off until its edition's ledger row is read after the fix, then
+    back by itself; an unlisted one, a hand request and one with no ledger row are never put off."""
+    bad = 0
+    ids =sorted(json.loads((Path(__file__).resolve().parent / "data" / "wrong_answers_unsure.json").read_text()))
+    a, b = ids[0], ids[1]
+    rows = [{"id": i} for i in (a, b, "nobody-1", "nobody-2")]
+    old, new = {"readAt": "2000-01-01T00:00:00+00:00"}, {"readAt": "2099-01-01T00:00:00+00:00"}
+    held = {a: ("archive", "e1", old), b: ("archive", "e2", old), "nobody-1": ("archive", "e3", old)}
+    got = reread_waiting(rows, (b,), held)
+    if got != {a}:
+        print(f"FAIL reread_waiting {sorted(got)} (want only {a}: {b} is a hand request, nobody-* unlisted or unread)",
+              file=sys.stderr)
+        bad += 1
+    held[a] = ("archive", "e1", new)
+    if reread_waiting(rows, (), held) != {b}:
+        print(f"FAIL reread_waiting after {a}'s edition was read: {sorted(reread_waiting(rows, (), held))} (want [{b}])",
+              file=sys.stderr)
+        bad += 1
+    return bad
+
+
 def recent_self_test():
     today = dt.date(2026, 10, 20)
     rows = [_dated("a-1", "2026-10-01", True), _dated("a-2", "2026-09-01"),
@@ -2285,7 +2307,7 @@ def recent_self_test():
 
 
 def head_self_test():
-    bad = requests_self_test() + recent_self_test()
+    bad = requests_self_test() + reread_waiting_self_test() + recent_self_test()
     # the queue as a re-plan hands it over: ascending, newly eligible at the back
     queue = sorted((r["id"] for r in _HEAD_ROWS), key=lambda i: int(i.rsplit("-", 1)[1]))
     queue.remove("cryptic-30128")
@@ -3526,6 +3548,13 @@ def print_backlog(annotate_blocked, solve_blocked):
     from fetch_puzzle import clue_index
     held_index = clue_index()
     held = clues_only_rows({r["id"] for r in rows}, index=held_index)
+    # A listed puzzle whose solution reread is still due is put off, not solved and hinted on answers the checker
+    # will not overrule; it joins the queue by itself once its edition is read. Hand requests stay.
+    waiting = best_effort("solution reread wait", lambda: reread_waiting(rows, requested(rows)), set(), 0.4)
+    if waiting:
+        print(f"  {sum(1 for r in rows if r['id'] in waiting and not r['annotated'])} unhinted puzzles wait on "
+              f"their solution reread ({len(waiting)} listed in all), left out until it lands", file=sys.stderr)
+    rereads |= waiting
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
                    os.environ.get("CT_SERIES", "").split(), index=held_index)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
@@ -3739,6 +3768,24 @@ def requested(rows, path=None):
     by_id = {r["id"]: r for r in rows}
     return [i for i in dict.fromkeys(ids)
             if not (by_id.get(i, {}).get("annotated") and not by_id[i].get("unannotated"))]
+
+
+def reread_waiting(rows, asked=(), sources=None):
+    """The ids of `rows` put off while their solution reread is still due: listed by a registered fix reason (tools/reasons,
+    tools/data/wrong_answers_unsure.json, solution_far_lag.json) and their source edition's ledger row not read since its
+    REREAD stamp (fix_reasons.waiting, off scan_queue.sources(): the cached slim rows, never the filed.jsonl). The
+    hinting a model would do on answers the checker will not overrule is wasted. Not deleted, not parked: the id is back
+    in the next plan once the edition has been read after the fix. The hand requests (`asked`) are never put off."""
+    import fix_reasons
+    import scan_queue
+    held = scan_queue.sources() if sources is None else sources
+    asked = set(asked)
+    out = set()
+    for r in rows:
+        pid = r["id"]
+        if pid in held and pid not in asked and fix_reasons.waiting(pid, held[pid][2]):
+            out.add(pid)
+    return out
 
 
 def requested_first(queue, pinned, want):
