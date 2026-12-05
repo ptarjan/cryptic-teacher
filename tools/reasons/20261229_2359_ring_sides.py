@@ -13,7 +13,7 @@ Not measured offline (no OCR, Paul 12-01): live rereads are the A/B."""
 from fix_reasons import Reason
 
 TEXT = "clues-above page whose sides window ended inside a print column, the clue block over and right of the grid read as the window after it, since"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T03:18:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):

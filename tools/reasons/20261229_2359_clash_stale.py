@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "solution grid whose light was filed from a weaker lattice against the lead lattice's sure letters, now refused (two sure letters against one) and the grid read again"
-REREAD = "2026-11-19T23:59:00+00:00"
+REREAD = "2026-12-05T03:18:00+00:00"
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "clash_stale_puzzles.json"
 
 
