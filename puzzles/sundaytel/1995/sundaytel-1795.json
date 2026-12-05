@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "HOLDTHESTAGE",
+   "1-down": "HOSTAGE",
+   "2-down": "LAID",
+   "3-down": "TURNSIN",
+   "4-down": "EASIEST",
+   "5-down": "TEAL",
+   "6-down": "GOESOUT",
+   "7-down": "UNIMAGINATIVE",
+   "8-down": "BEGGINGLETTER",
+   "9-across": "NASTIER",
+   "10-across": "SIAMESE",
+   "11-across": "MEAN",
+   "12-across": "ASHEN",
+   "13-across": "SONG",
+   "14-down": "FLEET",
+   "15-down": "SUNUP",
+   "16-across": "GREMLIN",
+   "17-across": "TRUSTIN",
+   "18-across": "NIPPERS",
+   "19-down": "PENANCE",
+   "20-down": "SHOWERS",
+   "21-across": "NEUTRAL",
+   "21-down": "NOURISH",
+   "22-down": "RAPPORT",
+   "23-across": "TANG",
+   "24-across": "BONUS",
+   "25-across": "SPOT",
+   "26-down": "PAIR",
+   "28-across": "VANTAGE",
+   "29-across": "INSTORE",
+   "30-across": "DEARESTHEART"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +79,30 @@
      }
     ]
    },
-   "solution": "HOLDTHESTAGE"
+   "solution": "HOLDTHESTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop that coach",
+      "at": 6,
+      "meaning": "a horse-drawn coach carried passengers between stops, and this is a call to make one wait"
+     },
+     {
+      "text": "be the focus of attention",
+      "at": 25,
+      "meaning": "what an actor does when every eye in the theatre is on them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A performer who commands the audience's gaze does this; a shout to halt a horse-drawn passenger vehicle uses the same words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coach"
+    }
+   }
   },
   {
    "number": 1,
@@ -54,7 +116,72 @@
     "text": "The shoemaker smuggled a gun back for the prisoner",
     "enumeration": "7"
    },
-   "solution": "HOSTAGE"
+   "solution": "HOSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the prisoner",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "smuggled",
+       "at": 14,
+       "note": "something smuggled is carried hidden inside something else, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maker",
+         "at": 8,
+         "note": "a maker turns raw material into something new, so the letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shoe",
+         "at": 4,
+         "note": "taken as written, the first half of the printed word"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 29,
+         "note": "back means in the opposite direction, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a gun",
+         "at": 23,
+         "gives": "GAT",
+         "note": "gat is old slang for a gun"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cobbler secretly brings a weapon in for somebody in jail.",
+     "walkthrough": "The 'shoemaker' is no person: the word has to be split in two, its second half acting on its first.",
+     "definitionFit": "Kidnappers hold this captive until their demands are met."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shoemaker"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,7 +195,46 @@
     "text": "Put a cover round",
     "enumeration": "4"
    },
-   "solution": "LAID"
+   "solution": "LAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means surrounding, so one piece goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 6,
+       "gives": "LID",
+       "note": "a lid is the cover of a pot or a box"
+      },
+      {
+       "words": "a",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to wrap something up.",
+     "definitionFit": "Put is past tense here, as in placed a carpet on the floor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 3,
@@ -88,7 +254,29 @@
      }
     ]
    },
-   "solution": "TURNSIN"
+   "solution": "TURNSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consigns",
+      "at": 0,
+      "meaning": "consigns in the sense of hands over, as with a suspect delivered to the police"
+     },
+     {
+      "text": "retires",
+      "at": 22,
+      "meaning": "retires for the night, that is, goes to bed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means hands over, as with a suspect to the police, and also goes to bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retires"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +290,52 @@
     "text": "I see a new way, simplest of all",
     "enumeration": "7"
    },
-   "solution": "EASIEST"
+   "solution": "EASIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simplest of all",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 8,
+         "note": "new suggests a fresh version, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I see a",
+         "at": 0,
+         "note": "taken as written, five letters in all"
+        }
+       ]
+      },
+      {
+       "words": "way",
+       "at": 12,
+       "gives": "ST",
+       "note": "a way is a street, shortened to St in addresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has spotted a fresh method that could not be less complicated.",
+     "definitionFit": "Both are superlatives for what takes the least effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 5,
@@ -116,7 +349,57 @@
     "text": "Let out a trapped bird",
     "enumeration": "4"
    },
-   "solution": "TEAL"
+   "solution": "TEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped",
+       "at": 10,
+       "note": "something trapped is shut in, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 4,
+         "note": "out can mean not in the right places, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Let",
+         "at": 0,
+         "note": "taken as written, three letters in all"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked to free a captive winged creature.",
+     "definitionFit": "It is a small freshwater duck."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +419,29 @@
      }
     ]
    },
-   "solution": "GOESOUT"
+   "solution": "GOESOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strikes",
+      "at": 0,
+      "meaning": "strikes as a worker does, by walking off the job in protest"
+     },
+     {
+      "text": "doesn't stay alight",
+      "at": 12,
+      "meaning": "stops burning, as a candle does in a draught"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A worker who stops work in protest does this, and so does a candle in a draught."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strikes"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,7 +455,34 @@
     "text": "Fancy-free!",
     "enumeration": "13"
    },
-   "solution": "UNIMAGINATIVE"
+   "solution": "UNIMAGINATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy-free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fancy-free",
+       "at": 0,
+       "note": "the phrase usually means not in love, but fancy is also the power to invent things in the mind, here missing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fancy is an old word for creative thought, so being free of it means being dull and literal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fancy"
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +502,34 @@
      }
     ]
    },
-   "solution": "BEGGINGLETTER"
+   "solution": "BEGGINGLETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The literary touch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The literary touch",
+       "at": 0,
+       "note": "to touch someone for money is slang for asking them for it, and here the asking is done in writing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A touch is slang for a request for cash, and this one arrives by post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +543,68 @@
     "text": "Setting a snare to catch it, anyhow, is more unpleasant",
     "enumeration": "7"
    },
-   "solution": "NASTIER"
+   "solution": "NASTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more unpleasant",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to catch",
+       "at": 16,
+       "note": "catching something means closing around it, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Setting",
+         "at": 0,
+         "note": "setting things is arranging them, so the letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "snare",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyhow",
+         "at": 29,
+         "note": "anyhow means in no particular order, so the letters may be mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Laying a trap to capture some creature by any means is a crueller thing to do.",
+     "definitionFit": "Both are comparatives for something crueller or more disagreeable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Setting"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +618,58 @@
     "text": "About an hour after midnight, sees going out with a foreigner",
     "enumeration": "7"
    },
-   "solution": "SIAMESE"
+   "solution": "SIAMESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a foreigner",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about can mean around, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going out",
+         "at": 35,
+         "note": "going out suggests leaving their usual places, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sees",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "an hour after midnight",
+       "at": 6,
+       "gives": "IAM",
+       "note": "one o'clock in the morning is 1 a.m., with the figure 1 written as I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spots a person leaving at one in the morning with a companion from abroad.",
+     "definitionFit": "Someone from old Thailand would be an overseas visitor to a British solver."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +683,29 @@
     "text": "Tight, as usual",
     "enumeration": "4"
    },
-   "solution": "MEAN"
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tight",
+      "at": 0,
+      "meaning": "tight with money, as a miser is"
+     },
+     {
+      "text": "usual",
+      "at": 10,
+      "meaning": "usual in the sense of average, the middle value in statistics"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A miser is this with money, and an average value is this in statistics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tight"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +719,44 @@
     "text": "A small bird looking terrified",
     "enumeration": "5"
    },
-   "solution": "ASHEN"
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking terrified",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "small",
+       "at": 2,
+       "gives": "S",
+       "note": "S is the abbreviation for small, as on clothing labels"
+      },
+      {
+       "words": "bird",
+       "at": 8,
+       "gives": "HEN",
+       "note": "a hen is a female bird, such as a farmyard chicken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny feathered creature appears to be scared out of its wits.",
+     "definitionFit": "Fear drains the colour from a face, leaving it grey and pale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +770,45 @@
     "text": "With a heartless \"So long! give you the air",
     "enumeration": "4"
    },
-   "solution": "SONG"
+   "solution": "SONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the air",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heartless",
+       "at": 7,
+       "note": "heartless means lacking a heart, so the letters at the very centre are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So long",
+       "at": 18,
+       "note": "taken as written, six letters in all"
+      },
+      {
+       "gives": "LO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone coldly says goodbye and jilts you.",
+     "walkthrough": "To 'give you the air' is to jilt you, but here air is music. 'heartless' drops LO from the centre.",
+     "definitionFit": "An air is a tune, especially one with words to be sung."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +822,29 @@
     "text": "The fast set",
     "enumeration": "5"
    },
-   "solution": "FLEET"
+   "solution": "FLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fast",
+      "at": 4,
+      "meaning": "fast in the sense of quick on one's feet"
+     },
+     {
+      "text": "set",
+      "at": 9,
+      "meaning": "a set of ships, or of cars or lorries, under one owner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes a quick runner, and it names a group of ships or company cars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +864,53 @@
      }
     ]
    },
-   "solution": "SUNUP"
+   "solution": "SUNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being early",
+      "at": 30,
+      "note": "this describes a time of day, so the clue gives a description where a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "standing",
+       "at": 7,
+       "note": "in a down clue, standing means upright, so the letters are read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "joke",
+         "at": 16,
+         "gives": "PUN",
+         "note": "a pun is a joke that plays on words"
+        },
+        {
+         "words": "us",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of friends always laugh about how they arrive ahead of time.",
+     "definitionFit": "Dawn is the time when the day has barely begun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +924,34 @@
     "text": "Whenever he's about, there's mischief in the air",
     "enumeration": "7"
    },
-   "solution": "GREMLIN"
+   "solution": "GREMLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whenever he's about, there's mischief in the air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whenever he's about, there's mischief in the air",
+       "at": 0,
+       "note": "in the air is meant literally: wartime airmen blamed an imaginary imp for faults in their planes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "RAF crews blamed this imaginary imp for unexplained faults in their aircraft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +971,48 @@
      }
     ]
    },
-   "solution": "TRUSTIN"
+   "solution": "TRUSTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has permeated",
+       "at": 31,
+       "note": "to permeate is to spread through the inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "metal",
+       "at": 49,
+       "gives": "TIN",
+       "note": "tin is a metal, with the chemical symbol Sn"
+      },
+      {
+       "words": "corrosion",
+       "at": 21,
+       "gives": "RUST",
+       "note": "rust is the corrosion that forms on iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rests against a metal rail and discovers that it is badly corroded.",
+     "definitionFit": "To lean on a friend is to depend on them with confidence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lean"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +1026,34 @@
     "text": "Children dentists treat warily?",
     "enumeration": "7"
    },
-   "solution": "NIPPERS"
+   "solution": "NIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children dentists treat warily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Children dentists treat warily",
+       "at": 0,
+       "note": "an informal British word for small children also describes anyone who bites, a hazard for fingers in the mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is British slang for small children, and it also suggests patients who might bite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "treat"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1067,46 @@
     "text": "When in the money, an attempt to atone for past wrongs",
     "enumeration": "7"
    },
-   "solution": "PENANCE"
+   "solution": "PENANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attempt to atone for past wrongs",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 12,
+       "gives": "PENCE",
+       "note": "pence are British coins, a hundred to the pound"
+      },
+      {
+       "words": "an",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has become rich tries to make amends for old misdeeds.",
+     "definitionFit": "A priest sets this after confession so that the sinner can make amends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1120,30 @@
     "text": "They let you see the garden sprinklers",
     "enumeration": "7"
    },
-   "solution": "SHOWERS"
+   "solution": "SHOWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They let you see",
+      "at": 0,
+      "meaning": "people who put things on display for you to look at"
+     },
+     {
+      "text": "garden sprinklers",
+      "at": 21,
+      "meaning": "falls of rain, which sprinkle water on the garden"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "People who display things could be called this, and brief falls of rain water the plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sprinklers"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1157,41 @@
     "text": "Run late and will have to be reorganised-that's not in contention",
     "enumeration": "7"
    },
-   "solution": "NEUTRAL"
+   "solution": "NEUTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in contention",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will have to be reorganised",
+       "at": 13,
+       "note": "to reorganise is to put into a different order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run late",
+       "at": 0,
+       "note": "taken as written, seven letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Events are behind schedule and must be rearranged, which nobody disputes.",
+     "definitionFit": "A country that takes no side in a war is not one of those contending."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contention"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1205,60 @@
     "text": "After a quarter hour, is prepared to feed one",
     "enumeration": "7"
    },
-   "solution": "NOURISH"
+   "solution": "NOURISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feed one",
+      "at": 37,
+      "note": "the word 'one' is only the person being fed"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarter",
+       "at": 8,
+       "gives": "N",
+       "note": "the quarters are the points of the compass, and N is short for north"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "prepared",
+         "at": 25,
+         "note": "food that is prepared has been worked on and mixed, so the letters are mixed too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hour, is",
+         "at": 16,
+         "note": "taken as written, six letters in all"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifteen minutes later, somebody is willing to give a person a meal.",
+     "definitionFit": "Both mean to give someone the food needed for health and growth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1272,41 @@
     "text": "Understanding drink is to blame",
     "enumeration": "7"
    },
-   "solution": "RAPPORT"
+   "solution": "RAPPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understanding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "blame",
+       "at": 26,
+       "gives": "RAP",
+       "note": "rap is slang for blame, as in taking the rap"
+      },
+      {
+       "words": "drink",
+       "at": 14,
+       "gives": "PORT",
+       "note": "port is a sweet fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone realises that alcohol is the cause of the trouble.",
+     "definitionFit": "People with a close, sympathetic relationship have this between them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Understanding"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1320,42 @@
     "text": "Bite the biter back",
     "enumeration": "4"
    },
-   "solution": "TANG"
+   "solution": "TANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 15,
+       "note": "back means in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "biter",
+       "at": 9,
+       "gives": "GNAT",
+       "note": "a gnat is a small fly that bites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take revenge on whatever bit you by sinking your own teeth in.",
+     "definitionFit": "The bite of a sharp cheese or a lemon is its strong, piercing flavour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bite"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1369,41 @@
     "text": "Extra good for the French going to America",
     "enumeration": "5"
    },
-   "solution": "BONUS"
+   "solution": "BONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "good for the French",
+       "at": 6,
+       "gives": "BON",
+       "note": "bon is the French word for good"
+      },
+      {
+       "words": "America",
+       "at": 35,
+       "gives": "US",
+       "note": "US is short for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French people travelling to the States do especially well out of it.",
+     "definitionFit": "A payment on top of normal wages is something additional."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Extra"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1417,29 @@
     "text": "Very little notice",
     "enumeration": "4"
    },
-   "solution": "SPOT"
+   "solution": "SPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very little",
+      "at": 0,
+      "meaning": "a very little amount, as in a small drop of lunch or of bother"
+     },
+     {
+      "text": "notice",
+      "at": 12,
+      "meaning": "notice as a verb: to catch sight of"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A small amount of bother or lunch is called this, and to catch sight of something is the verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1453,41 @@
     "text": "Page number two",
     "enumeration": "4"
    },
-   "solution": "PAIR"
+   "solution": "PAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "two",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Page",
+       "at": 0,
+       "gives": "P",
+       "note": "p is the abbreviation for page, as in p 7"
+      },
+      {
+       "words": "number",
+       "at": 5,
+       "gives": "AIR",
+       "note": "a number can be a piece of music, and an air is a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the second sheet of a book or document.",
+     "definitionFit": "A couple of matching things, such as socks, makes one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 27,
@@ -461,6 +1500,53 @@
    "clue": {
     "text": "While having good standing in the East",
     "enumeration": "4"
+   },
+   "solution": "ASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the East",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "While",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean while, as in singing as you work"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "standing",
+         "at": 18,
+         "note": "in a down clue, standing means upright, so the letters are read from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "good",
+         "at": 13,
+         "gives": "AI",
+         "note": "A1 means first-class, with the figure 1 written as I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody enjoys a fine reputation in the Orient.",
+     "definitionFit": "The Orient is a traditional name for this continent, or much of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -475,7 +1561,51 @@
     "text": "A good point from which to see the front gate being opened",
     "enumeration": "7"
    },
-   "solution": "VANTAGE"
+   "solution": "VANTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good point from which to see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "front",
+       "at": 35,
+       "gives": "VAN",
+       "note": "the van is the leading part of an army, short for vanguard"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being opened",
+         "at": 46,
+         "note": "opening something up disturbs how it was closed, so the letters are shifted about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gate",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found an ideal place to watch the main entrance swing open.",
+     "definitionFit": "It is a position giving a clear view, as in the phrase that adds 'point' to it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 29,
@@ -495,7 +1625,52 @@
      }
     ]
    },
-   "solution": "INSTORE"
+   "solution": "INSTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to come",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "packing",
+         "at": 7,
+         "note": "packing a case means arranging its contents to fit, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is not",
+         "at": 0,
+         "note": "taken as written, five letters in all"
+        }
+       ]
+      },
+      {
+       "words": "again",
+       "at": 15,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again, as in redo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody refuses to fill a suitcase for a second visit.",
+     "definitionFit": "What the future holds for you is still waiting ahead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "packing"
+    }
+   }
   },
   {
    "number": 30,
@@ -515,7 +1690,52 @@
      }
     ]
    },
-   "solution": "DEARESTHEART"
+   "solution": "DEARESTHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "my love",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's a luxury",
+       "at": 0,
+       "gives": "DEAR",
+       "note": "a luxury costs a lot, and dear means expensive"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 25,
+         "note": "out can mean not in the right places, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Theatre's",
+         "at": 15,
+         "note": "taken as written, with the S of the 's included"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells their partner that an evening at a play is too expensive.",
+     "definitionFit": "Both are fond names for calling to a sweetheart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   }
  ]
 }
