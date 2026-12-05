@@ -30,7 +30,8 @@ def puzzle():
     # 1A CAT across at (0,0); 1D COW down from (0,0); 2D TEA down from (2,0).
     return {"id": "times-1", "number": 1, "date": "2000-01-01", "dimensions": {"cols": 3, "rows": 3},
             "source": {"publisher": "Times", "retrievedFrom": "newspaper", "acquiredBy": archive.TOOL,
-                       "acquiredOn": "2026-01-01", "gridOrigin": "published"},
+                       "acquiredOn": "2026-01-01", "gridOrigin": "published",
+                       "url": "https://archive.org/details/times-1"},
             "solutions": {"origin": "published"},
             "entries": [entry(1, "across", 0, 0, "CAT", "CAT"), entry(1, "down", 0, 0, "COW", "COW"),
                         entry(2, "down", 2, 0, "TEA", None)]}
