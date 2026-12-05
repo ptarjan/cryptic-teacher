@@ -3937,8 +3937,29 @@ def under_quarters(lines, grid):
     gx0, _, gx1, gy1 = grid
     width = gx1 - gx0
     bottom = gy1 + 1.8 * width
-    return tuple(gutter(lines, (gx0, bottom, gx1, bottom), gy1, gx0 + lo * width, gx0 + hi * width)
-                 for lo, hi in QUARTER_SPANS) + (gx1 + 15,)
+    cuts = tuple(gutter(lines, (gx0, bottom, gx1, bottom), gy1, gx0 + lo * width, gx0 + hi * width)
+                 for lo, hi in QUARTER_SPANS)
+    return tuple(opening_cut(lines, grid, g) for g in cuts) + (gx1 + 15,)
+
+
+def opening_cut(lines, grid, cut):
+    """QUARTER_OPENINGS: `cut`, a gutter between two clue columns under `grid`, moved left of the next column's clue
+    numbers when they start left of it. gutter() takes the exact least-crossed run, so a crossing count one lower in a
+    few pixels beats the wide run between the columns, and a gutter set just right of the numbers hung out of the
+    next column (times-838: numbers at x 2213-2220, cut at 2223) takes each "20 If backward at first," into the column
+    before, interleaving its lines with that column's clue ("Modest, indeed, in 20if backward at first, an attractive
+    way, to the last he is a"). The next column's openings (column_start: OPEN_ROWS or more clue openings aligned within
+    OPEN_ALIGN of each other, within OPEN_REACH either side of the cut) mark its left edge; the cut goes one pixel left of
+    the leftmost of them (the column before overhangs it by less than a line, which centred_lines trims, and columns()
+    takes words by their left edge). A cut at or left of that edge stays. Any paper."""
+    gx0, _, gx1, gy1 = grid
+    bottom = gy1 + 1.8 * (gx1 - gx0)
+    start = column_start(lines, cut - OPEN_REACH, cut + OPEN_REACH, gy1, bottom, cut)
+    if start is None:
+        return cut
+    edge = min(w[0] for ws in lines for w in ws if gy1 <= w[1] < bottom and abs(w[0] - start) <= OPEN_ALIGN
+               and CLUE_OPENING.match(str(w[4])))
+    return min(cut, edge - 1)
 
 
 #: SUB_COLUMNS: the Gale Times 1930-39's ACROSS and DOWN lists are each set in two narrow sub-columns, and the
