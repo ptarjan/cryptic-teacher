@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "SOMEBODY",
+   "1-down": "SPARSE",
+   "2-down": "MANUAL",
+   "3-down": "BASTINADO",
+   "4-down": "DEADTOTHEWORLD",
+   "5-across": "TMESIS",
+   "6-down": "MEANS",
+   "7-down": "SCHNAPPS",
+   "8-down": "SHEDEVIL",
+   "9-down": "FINANCIALTIMES",
+   "10-across": "AMNESIA",
+   "11-across": "IVANHOE",
+   "12-across": "STASI",
+   "13-across": "TRANSLATE",
+   "14-across": "FAITACCOMPLI",
+   "16-down": "MARATHON",
+   "17-down": "AGITPROP",
+   "18-across": "AGGLOMERATED",
+   "19-down": "FIGARO",
+   "20-down": "SHREWD",
+   "21-across": "AFTERMOST",
+   "22-down": "RIFLE",
+   "23-across": "IRISH",
+   "24-across": "HARMFUL",
+   "25-across": "MANDATE",
+   "26-across": "NIPPER",
+   "27-across": "ASTEROID"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +66,28 @@
     "text": "Anonymous person is one of importance",
     "enumeration": "8"
    },
-   "solution": "SOMEBODY"
+   "solution": "SOMEBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anonymous person",
+      "at": 0,
+      "meaning": "a person who is not named, as in 'there is someone at the door'"
+     },
+     {
+      "text": "one of importance",
+      "at": 20,
+      "meaning": "a figure of consequence, the opposite of a nonentity"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same pronoun covers an unnamed individual and, as a noun, a person of high standing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +101,59 @@
     "text": "Lean, with restricted supply at the outset?",
     "enumeration": "6"
    },
-   "solution": "SPARSE"
+   "solution": "SPARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean, with restricted supply at the outset?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "restricted",
+       "at": 11,
+       "note": "something restricted is confined, so a piece is shut inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lean",
+       "at": 0,
+       "gives": "SPARE",
+       "note": "a lean figure is a spare one"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at the outset",
+         "at": 29,
+         "note": "the outset is the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "supply",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is meagre because too little of it was provided from the start.",
+     "walkthrough": "The whole clue serves as both wordplay and definition: 'restricted' confines the S that 'at the outset' takes from 'supply'.",
+     "definitionFit": "What is thin and meagre, with only a limited quantity provided, is scanty."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +167,77 @@
     "text": "Article penned by university student supports staff handbook",
     "enumeration": "6"
    },
-   "solution": "MANUAL"
+   "solution": "MANUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "handbook",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supports",
+       "at": 37,
+       "note": "in a down clue, a piece that supports another stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "staff",
+       "at": 46,
+       "gives": "MAN",
+       "note": "to staff a post is to man it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "penned by",
+         "at": 8,
+         "note": "to be penned is to be shut in an enclosure, so one piece is enclosed by others"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "university",
+           "at": 18,
+           "gives": "U"
+          },
+          {
+           "words": "student",
+           "at": 29,
+           "gives": "L",
+           "note": "L is for learner, as on a learner driver's plate in Britain"
+          }
+         ]
+        },
+        {
+         "words": "Article",
+         "at": 0,
+         "gives": "A",
+         "note": "the indefinite article is 'a'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undergraduate's essay backs up the employees' guide.",
+     "walkthrough": "'penned by' encloses A in U and L, and 'supports' puts that below MAN.",
+     "definitionFit": "It is a book of instructions, such as one that comes with a car."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "penned"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +251,51 @@
     "text": "A bandit's to suffer old and cruel punishment",
     "enumeration": "9"
    },
-   "solution": "BASTINADO"
+   "solution": "BASTINADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cruel punishment",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to suffer",
+         "at": 11,
+         "note": "to suffer is to undergo harm, so the letters are knocked about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A bandit's",
+         "at": 0,
+         "gives": "ABANDITS",
+         "note": "these letters are used as written, ignoring the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "old",
+       "at": 21,
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outlaw is about to face a brutal penalty from a bygone age.",
+     "definitionFit": "It was a torture in which the soles of the feet were beaten with a stick."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +323,60 @@
      }
     ]
    },
-   "solution": "DEADTOTHEWORLD"
+   "solution": "DEADTOTHEWORLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound asleep",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "exotic",
+         "at": 16,
+         "note": "exotic means strange or foreign, so the letters take an unfamiliar arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Toddler who ate",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 28,
+         "note": "only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "food",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child has nodded off after trying some unusual dishes.",
+     "definitionFit": "The idiom describes a person sleeping so deeply that nothing around them is noticed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +390,57 @@
     "text": "Eliot maintaining setter is fan-flipping-tastic, for instance",
     "enumeration": "6"
    },
-   "solution": "TMESIS"
+   "solution": "TMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fan-flipping-tastic, for instance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "maintaining",
+         "at": 6,
+         "note": "to maintain is to keep, so one piece keeps another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eliot",
+         "at": 0,
+         "gives": "TS",
+         "note": "T.S. are the initials of the poet Eliot"
+        },
+        {
+         "words": "setter",
+         "at": 18,
+         "gives": "ME",
+         "note": "the setter of the puzzle refers to themselves as 'me'"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Eliot, who looks after a gun dog, is absolutely marvellous.",
+     "definitionFit": "The term names splitting a word by dropping another word into it, as 'flipping' splits 'fantastic'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "setter"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +454,47 @@
     "text": "Island's guarding European funds",
     "enumeration": "5"
    },
-   "solution": "MEANS"
+   "solution": "MEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "funds",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "guarding",
+       "at": 9,
+       "note": "to guard something is to surround it for safety, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Island's",
+       "at": 0,
+       "gives": "MANS",
+       "note": "the Isle of Man lies between Britain and Ireland; its 's is kept"
+      },
+      {
+       "words": "European",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tax haven is keeping watch over the EU's money.",
+     "definitionFit": "A person's money and resources go by this name, as in living within them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "funds"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +508,61 @@
     "text": "Sleeps soundly after school, having strong drink",
     "enumeration": "8"
    },
-   "solution": "SCHNAPPS"
+   "solution": "SCHNAPPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong drink",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "one piece is placed later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 21,
+       "gives": "SCH"
+      },
+      {
+       "op": "homophone",
+       "spelt": "NAPPS",
+       "indicators": [
+        {
+         "text": "soundly",
+         "at": 7,
+         "note": "read as 'by sound': a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sleeps",
+         "at": 0,
+         "gives": "NAPS",
+         "note": "short sleeps are naps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worn-out teacher knocks back some liquor and drops off.",
+     "walkthrough": "'soundly' seems to describe deep sleep, but it is the homophone signal; 'after' sets the order of the two pieces.",
+     "definitionFit": "It is a potent spirit popular in Germany and neighbouring countries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "soundly"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +582,40 @@
      }
     ]
    },
-   "solution": "SHEDEVIL"
+   "solution": "SHEDEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cruel woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cast aside",
+       "at": 12,
+       "gives": "SHED",
+       "note": "something cast aside, like a snake's skin, is shed"
+      },
+      {
+       "words": "wickedness",
+       "at": 23,
+       "gives": "EVIL",
+       "note": "wickedness is evil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heartless person has turned over a new leaf.",
+     "definitionFit": "A fiendish, malicious female is called this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +635,71 @@
      }
     ]
    },
-   "solution": "FINANCIALTIMES"
+   "solution": "FINANCIALTIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "newspaper?",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "coverage",
+         "at": 46,
+         "note": "coverage means covering, so one piece is wrapped round others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "definitive",
+         "at": 35,
+         "gives": "FINAL",
+         "note": "a definitive version is the final one"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "African political party",
+           "at": 0,
+           "gives": "ANC",
+           "note": "the ANC is the African National Congress, Nelson Mandela's party in South Africa"
+          },
+          {
+           "words": "one",
+           "at": 25,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "by",
+       "at": 55,
+       "gives": "TIMES",
+       "note": "in arithmetic, three by four is three times four"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The press has published the last word on a movement such as Mandela's.",
+     "walkthrough": "'by' looks like a mere joining word, but it is the multiplication sense; 'coverage' wraps FINAL round ANCI.",
+     "definitionFit": "It is the London business daily on pink paper, which publishes this very crossword."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +713,39 @@
     "text": "Inability to recall name is a problem",
     "enumeration": "7"
    },
-   "solution": "AMNESIA"
+   "solution": "AMNESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inability to recall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "problem",
+       "at": 30,
+       "note": "a problem is something disordered that needs working out, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name is a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is embarrassed at forgetting what another person is called.",
+     "definitionFit": "This is the medical word for loss of memory."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +759,59 @@
     "text": "Russian ambassador carries round heroic novel",
     "enumeration": "7"
    },
-   "solution": "IVANHOE"
+   "solution": "IVANHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heroic novel",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Russian",
+       "at": 0,
+       "gives": "IVAN",
+       "note": "Ivan is a typical Russian man's name"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "carries",
+         "at": 19,
+         "note": "to carry something is to hold it, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ambassador",
+         "at": 8,
+         "gives": "HE",
+         "note": "an ambassador is addressed as His or Her Excellency, HE"
+        },
+        {
+         "words": "round",
+         "at": 27,
+         "gives": "O",
+         "note": "the letter O is round in shape"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat from Moscow takes a tale of valour about with them.",
+     "definitionFit": "Walter Scott's 1819 tale of chivalry follows a Saxon knight of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +825,46 @@
     "text": "Secret police arrest the last to leave",
     "enumeration": "5"
    },
-   "solution": "STASI"
+   "solution": "STASI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret police",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the last to leave",
+       "at": 21,
+       "note": "the final letter is told to go away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arrest",
+       "at": 14,
+       "gives": "STASIS",
+       "note": "arrest as a noun is a standstill, stasis"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undercover officers detain whoever stayed until the very end.",
+     "walkthrough": "'arrest' looks like a verb, but it is the noun meaning a stoppage; 'the last to leave' drops its final S.",
+     "definitionFit": "East Germany's state security service, notorious for spying on citizens, had this short name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "arrest"
+    }
+   }
   },
   {
    "number": 13,
@@ -239,7 +878,35 @@
     "text": "Make French Polish?",
     "enumeration": "9"
    },
-   "solution": "TRANSLATE"
+   "solution": "TRANSLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make French Polish?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make French Polish?",
+       "at": 0,
+       "note": "the capital letters matter: these are two languages, and the first is to be turned into the second"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "French polish is a varnish for furniture, but here Polish is the language spoken in Warsaw.",
+     "definitionFit": "Turning a text from one language into another is the work of an interpreter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Polish"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +926,69 @@
      }
     ]
    },
-   "solution": "FAITACCOMPLI"
+   "solution": "FAITACCOMPLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's done in advance",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 29,
+       "note": "one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "needs to be moved",
+         "at": 11,
+         "note": "things that must be moved have to change their positions, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If capital",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "company",
+         "at": 36,
+         "gives": "CO"
+        },
+        {
+         "words": "millions",
+         "at": 49,
+         "gives": "M",
+         "note": "M is the abbreviation for millions, as in sums of money"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich firm shifts its money between accounts ahead of time.",
+     "walkthrough": "'needs to be moved' makes IF CAPITAL into FAITACPLI, and 'around' sets that outside COM.",
+     "definitionFit": "The French phrase is for a thing already settled before anyone affected can object."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,6 +1001,64 @@
    "clue": {
     "text": "It's shown by daughter and niece, possibly, following order",
     "enumeration": "9"
+   },
+   "solution": "OBEDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's shown by daughter and niece, possibly, following order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 44,
+       "note": "some pieces come later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 54,
+       "gives": "OBE",
+       "note": "the OBE, Order of the British Empire, is a UK honour"
+      },
+      {
+       "words": "daughter",
+       "at": 14,
+       "gives": "D"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 34,
+         "note": "possibly suggests one of several outcomes, so the letters may fall another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "niece",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Two well-behaved young relatives do as they are told.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay: 'possibly' signals an anagram, and 'following' fixes what comes first.",
+     "definitionFit": "Children who carry out a command they are given display this quality."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -286,7 +1073,29 @@
     "text": "Running battle",
     "enumeration": "8"
    },
-   "solution": "MARATHON"
+   "solution": "MARATHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Running",
+      "at": 0,
+      "meaning": "as a noun, the sport; here one very long-distance kind of it"
+     },
+     {
+      "text": "battle",
+      "at": 8,
+      "meaning": "the Athenians' defeat of the Persians in 490 BC"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The race of just over 26 miles takes its name from the Greek victory over Persia, whose news a messenger ran to Athens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Running"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +1109,44 @@
     "text": "A fool to support Soviet political stirring",
     "enumeration": "8"
    },
-   "solution": "AGITPROP"
+   "solution": "AGITPROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soviet political stirring",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "fool",
+       "at": 2,
+       "gives": "GIT",
+       "note": "git is British slang for a stupid or unpleasant person"
+      },
+      {
+       "words": "to support",
+       "at": 7,
+       "gives": "PROP",
+       "note": "to support something is to prop it up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only an idiot would back Moscow's troublemaking.",
+     "definitionFit": "The Russian-derived term is for communist agitation spread through art and literature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +1160,39 @@
     "text": "Gathered together and sorted out mortgage deal",
     "enumeration": "12"
    },
-   "solution": "AGGLOMERATED"
+   "solution": "AGGLOMERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gathered together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sorted out",
+       "at": 22,
+       "note": "to sort things out is to put them in a new order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mortgage deal",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People met up and arranged a home loan.",
+     "definitionFit": "Things collected into one mass have been clustered this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1206,89 @@
     "text": "Barber's fine Adagio's last item after jazz piece I knocked up",
     "enumeration": "6"
    },
-   "solution": "FIGARO"
+   "solution": "FIGARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barber's",
+      "at": 0,
+      "note": "read as 'Barber is', the 's linking to the rest of the clue"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "one piece is placed later than the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fine",
+       "at": 9,
+       "gives": "F",
+       "note": "F is the abbreviation for fine, as on pencils"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "knocked up",
+         "at": 52,
+         "note": "in a down clue, something sent upwards is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "jazz piece",
+           "at": 39,
+           "gives": "RAG",
+           "note": "a rag is a ragtime composition"
+          },
+          {
+           "words": "I",
+           "at": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last item",
+         "at": 23,
+         "note": "only the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Adagio's",
+         "at": 14,
+         "gives": "ADAGIO",
+         "note": "the word whose end is used, without its 's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Samuel Barber's lovely Adagio closes a concert, following a jazz number dashed off by the speaker.",
+     "walkthrough": "Samuel Barber wrote a famous Adagio for Strings, but this is an opera hairdresser. 'knocked up' turns RAGI into IGAR; 'after' puts the 'last item', O, at the end.",
+     "definitionFit": "The hairdresser of Seville in Rossini's opera has this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Barber's"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1302,39 @@
     "text": "Kate wants director to be astute",
     "enumeration": "6"
    },
-   "solution": "SHREWD"
+   "solution": "SHREWD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "astute",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kate",
+       "at": 0,
+       "gives": "SHREW",
+       "note": "Katherina, or Kate, is the shrew in Shakespeare's The Taming of the Shrew"
+      },
+      {
+       "words": "director",
+       "at": 11,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor hopes for someone clever in charge of the film.",
+     "definitionFit": "A person with sharp, canny judgement is described so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1348,35 @@
     "text": "Near the back or right at the back",
     "enumeration": "9"
    },
-   "solution": "AFTERMOST"
+   "solution": "AFTERMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right at the back",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AFTER MOST",
+     "parts": [
+      {
+       "words": "Near the back",
+       "at": 0,
+       "note": "someone close to the rear of a queue comes later than the majority of the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is choosing a seat in one of the last rows.",
+     "walkthrough": "Split the answer in two: whoever is near the back of a line comes after most of the people in it.",
+     "definitionFit": "On a ship, aft is towards the stern, so this describes the thing furthest to the rear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1390,28 @@
     "text": "Search for a weapon",
     "enumeration": "5"
    },
-   "solution": "RIFLE"
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search",
+      "at": 0,
+      "meaning": "to go through drawers or bags hurriedly, looking for something"
+     },
+     {
+      "text": "a weapon",
+      "at": 11,
+      "meaning": "a long-barrelled gun fired from the shoulder"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to ransack; as a noun it is a firearm with a grooved barrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1425,52 @@
     "text": "National flag's hoisted first of all",
     "enumeration": "5"
    },
-   "solution": "IRISH"
+   "solution": "IRISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flag",
+       "at": 9,
+       "gives": "IRIS",
+       "note": "flag is another name for the iris plant"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of all",
+         "at": 24,
+         "note": "only the initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hoisted",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before anything else, the country's banner is run up the pole.",
+     "walkthrough": "'National flag' wants to be read together; the flag is a plant, and 'first of all' takes the H of 'hoisted'.",
+     "definitionFit": "It describes people from Dublin or Cork, for example, belonging to one particular country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1484,40 @@
     "text": "Drug, as much as you can carry, that's bad for you",
     "enumeration": "7"
    },
-   "solution": "HARMFUL"
+   "solution": "HARMFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's bad for you",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drug",
+       "at": 0,
+       "gives": "H",
+       "note": "H is slang for heroin"
+      },
+      {
+       "words": "as much as you can carry",
+       "at": 6,
+       "gives": "ARMFUL",
+       "note": "the quantity two arms can hold is an armful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lugging around a huge haul of narcotics will damage your health.",
+     "definitionFit": "Something injurious to health does people damage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1531,40 @@
     "text": "Instruction given by fellow to his girlfriend?",
     "enumeration": "7"
    },
-   "solution": "MANDATE"
+   "solution": "MANDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 21,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "girlfriend",
+       "at": 35,
+       "gives": "DATE",
+       "note": "a girlfriend may be someone's date for the evening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bossy boyfriend tells their partner what to do.",
+     "definitionFit": "It is an official order or command to act in some way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1578,30 @@
     "text": "Young boy who's prone to pinching things?",
     "enumeration": "6"
    },
-   "solution": "NIPPER"
+   "solution": "NIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young boy",
+      "at": 0,
+      "meaning": "an informal British word for a small child, especially a lad"
+     },
+     {
+      "text": "who's prone to pinching things?",
+      "at": 10,
+      "meaning": "to nip is to pinch, so this is one likely to give a squeeze, like a crab's claw"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is British slang for a small lad, and also literally anyone or anything that tends to squeeze sharply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pinching"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1615,39 @@
     "text": "Heavenly body achieved with a performance-enhancing drug",
     "enumeration": "8"
    },
-   "solution": "ASTEROID"
+   "solution": "ASTEROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "words": "performance-enhancing drug",
+       "at": 30,
+       "gives": "STEROID",
+       "note": "a steroid is a substance athletes are banned from taking to build muscle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous physique has been built by cheating with pills.",
+     "definitionFit": "It is a small rocky object orbiting the Sun, out in the heavens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heavenly"
+    }
+   }
   }
  ]
 }
