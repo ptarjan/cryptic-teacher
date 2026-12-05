@@ -192,12 +192,43 @@ def read_done(row):
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
             and row.get("file") in cryptic_heads_names():
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
+    if pick_due(row):
+        return False  # read before the Concise's lists were told from the cryptic's by the page's own facts (PICK_FIX)
     if list_due(row):
         return False  # read before a direction's lines were cut at the Concise's runs (LIST_FIX)
     if mask_due(row):
         return False  # read before a column of the Concise's clues laid on the Jumbo's lights was blanked off the page (MASK_FIX)
     return bool(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
+
+
+#: PICK_FIX 1: a Times Jumbo page prints the Times2 Concise's lists as well (862, 820, 798, 1012, 871, 896, 885, 928, 949's
+#: downs; 530, 591, 506, 527's across; 109), on the same grid with the same counts, so any list lays on the lights. The
+#: cryptic's is told from the Concise's by the page's own facts, whatever headings the OCR kept: (1) a ACROSS / DOWN heading
+#: under a printed "T2 / times2 / Concise clues" title is the Concise's (concise_owned), and a "Cryptic clues" title whose own
+#: headings are lost has them supplied (cryptic_heads, every read now); (2) the lists standing under a Concise title are
+#: blanked off the cut (concise_cuts); (3) where the block still holds several sets, its runs of clue numbers are paired
+#: A1 D1 A2 D2 and the pair whose clues run longer is the cryptic's (cryptic_pair). The rows of PICK_FILE (a committed list
+#: nothing writes) without pickFix are due, whatever their other stamps.
+PICK_FIX = 1
+PICK_FILE = ROOT / "tools" / "data" / "jumbo_pick_fix.json"
+_PICK_NAMES = None
+
+
+def pick_names():
+    """The bare GALE_*.pdf names PICK_FIX is due on (PICK_FILE; none when it is missing)."""
+    global _PICK_NAMES
+    if _PICK_NAMES is None:
+        try:
+            _PICK_NAMES = frozenset(json.loads(PICK_FILE.read_text()))
+        except (OSError, ValueError):
+            _PICK_NAMES = frozenset()
+    return _PICK_NAMES
+
+
+def pick_due(row):
+    """Whether a ledger row is a read PICK_FIX is due on (see PICK_FIX)."""
+    return bool(row and row.get("pickFix", 0) < PICK_FIX and not row.get("failed") and row.get("file") in pick_names())
 
 
 #: MASK_FIX due: the pages of MASK_FILE (tools/data/jumbo_concise_columns.json, the filed puzzles clue_cutoff's concise
@@ -1253,14 +1284,31 @@ def headless_titles(words, gl, heads_of=None):
     return out
 
 
+def concise_owned(heads, words, lh):
+    """`heads` (gale_listener.times_heads' boxes) without those that head the Concise's lists (PICK_FIX): a heading within
+    HEADS_REACH line heights under a printed "T2 / times2 / Concise clues" title, that title being the nearest to its left
+    of the page's titles ("Cryptic clues" or a Concise's) that have it in reach. A pair headed so is never the cryptic's."""
+    concise = concise_titles(words)
+    if not concise:
+        return heads
+    titles = [(t, True) for t in concise] + [(t, False) for t in cryptic_titles(words)]
+    out = []
+    for w in heads:
+        mine = [(t, theirs) for t, theirs in titles if t[3] <= w[1] <= t[3] + HEADS_REACH * lh and t[0] <= w[0] + lh]
+        if mine and max(mine, key=lambda m: m[0][0])[1]:
+            continue
+        out.append(w)
+    return out
+
+
 def cryptic_heads(heads_of, gl):
     """gale_listener.times_heads as a wrapper: a "Cryptic clues" title whose headings the OCR lost (set in a
     reversed-out bar, read "es") gets them supplied just under it, at its left edge, so that the cut under that
     title is the cryptic lists' and not the next ACROSS/DOWN pair on the page, the T2 Jumbo's concise lists
     printed further down."""
     def wrapped(words, lh):
-        out = list(heads_of(words, lh))
-        for title, missing in headless_titles(words, gl, heads_of):
+        out = concise_owned(list(heads_of(words, lh)), words, lh)
+        for title, missing in headless_titles(words, gl, lambda w, h: concise_owned(list(heads_of(w, h)), w, h)):
             for i, name in enumerate(("ACROSS", "DOWN")):
                 if name in missing:
                     y = title[3] + lh * (0.5 + i * 1.5)
@@ -1518,6 +1566,27 @@ def concise_masks(words, grid, gl, bottom):
     return out
 
 
+def concise_cuts(cuts, gl, grid):
+    """gale_listener.times_cuts as a wrapper (PICK_FIX): each cut's box with the lists standing under a printed Concise title
+    ("T2 / times2 / Concise clues", under_title) blanked, so the page's block holds the cryptic's lists alone however its
+    headings fared. Only a title inside the box has its lists blanked."""
+    def wrapped(words):
+        out = []
+        titles = concise_titles(words)
+        for box, masks in cuts(words):
+            extra = []
+            for t in titles:
+                if not (box[1] <= t[1] <= box[3] and box[0] - 2 * (t[3] - t[1]) <= t[0] <= box[2]):
+                    continue
+                m = under_title(t, words, grid, gl, box[3])
+                # a "Cryptic clues" title lower down in the Concise's columns heads lists the blanking would take too
+                if m and not any(c[1] > t[3] and m[0] <= c[0] <= m[2] for c in cryptic_titles(words)):
+                    extra.append(tuple(int(v) for v in m))
+            out.append((box, [*masks, *extra]))
+        return out
+    return wrapped
+
+
 def masked_page(img, words, masks, gl):
     """(image with `masks` blanked white, its key, the words outside them): the words are seeded into the page-words
     cache under the new image's key, so the readers find the page's words without a second whole-page OCR."""
@@ -1577,15 +1646,41 @@ def list_runs(lines):
     return out
 
 
-def run_words(run):
-    """Words per clue of the run `run` of list lines: every word of its lines but the clue numbers and the counts."""
+def run_totals(run):
+    """(words, clues) of the run `run` of list lines: every word of its lines but the clue numbers and the counts."""
     clues = sum(1 for line in run if CLUE_LINE.match(line[4]))
     words = 0
     for line in run:
         m = CLUE_LINE.match(line[4])
         text = COUNT_TOKEN.sub(" ", m.group(2) if m else line[4])
         words += len(text.split())
+    return words, clues
+
+
+def run_words(run):
+    """Words per clue of the run `run` of list lines (run_totals)."""
+    words, clues = run_totals(run)
     return words / clues if clues else 0.0
+
+
+def cryptic_pair(across, down):
+    """[across lines, down lines] of the cryptic's set where a block holds several sets of lists (PICK_FIX), or None. A page
+    holding the Concise's lists beside the cryptic's reads A1 D1 A2 D2 (or the Concise's first) in one block: page_columns
+    ends ACROSS at the first fall of the clue numbers, so `across` is the first run and `down` the rest. The runs are
+    paired as they stand (1st with 2nd, 3rd with 4th) and the pair whose clues run longer is the cryptic's: one set against
+    the other, whatever headings the OCR kept or lost. None where ACROSS is not one run or the runs do not pair."""
+    first = list_runs(across)
+    rest = list_runs(down)
+    if len(first) != 1 or len(rest) < 3 or len(rest) % 2 == 0:
+        return None
+    runs = first + rest
+    pairs = [(runs[i], runs[i + 1]) for i in range(0, len(runs), 2)]
+
+    def length(pair):
+        got = [run_totals(r) for r in pair]
+        return sum(w for w, _ in got) / max(1, sum(c for _, c in got))
+    best = max(pairs, key=length)
+    return [list(best[0]), list(best[1])]
 
 
 def cryptic_lines(lines):
@@ -1605,7 +1700,11 @@ def cryptic_columns(columns):
 
     def wrapped(words):
         found = columns(words)
-        return [cryptic_lines(lst) for lst in found] if found else found
+        if not found:
+            return found
+        if len(found) == 2 and (pair := cryptic_pair(found[0], found[1])):
+            return pair
+        return [cryptic_lines(lst) for lst in found]
     wrapped.cryptic = True
     return wrapped
 
@@ -2032,6 +2131,8 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["maskFix"] = MASK_FIX
     verdict["listFix"] = LIST_FIX
     verdict["hangFix"] = HANG_FIX
+    verdict["pickFix"] = PICK_FIX
+    verdict["headsFix"] = CRYPTIC_HEADS_FIX  # the headings are supplied on every read now (cut_blocks)
     if masked:
         masks = concise_masks(words, box, gl, img.height)
         if masks:
@@ -2041,12 +2142,12 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     def cut_blocks(reach):
         old, old_titles, old_cuts, old_heads = gl.TITLE_WORD, gl.times_titles, gl.times_cuts, gl.times_heads
         gl.TITLE_WORD = TITLE_WORD
-        if supplied:
-            gl.times_heads = cryptic_heads(old_heads, gl)
+        gl.times_heads = cryptic_heads(old_heads, gl)  # PICK_FIX: every read, not only a Concise-refused page's second
         gl.times_titles = with_fallback_title(old_titles, img.width)
         gl.times_cuts = widest_cuts(old_cuts, gl)
         if reach:
             gl.times_cuts = reaching_cuts(gl.times_cuts, gl, box)
+        gl.times_cuts = concise_cuts(gl.times_cuts, gl, box)
         try:
             return gl.times_blocks(img, key)
         finally:
@@ -2136,14 +2237,6 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
             if got is not None and not again.get("refused") and again.get("whole"):
                 return again, got
             verdict["masked"] = 0
-        if not supplied and headless_titles(words, gl):
-            # The cut found no cryptic lists under the "Cryptic clues" title (its headings lost): the Concise's
-            # were read. Read again with the headings supplied; kept only if that reading is not the Concise's.
-            again, got = read_page(path, store, asker, supplied=True, masked=masked)
-            if got is not None and not again.get("refused"):
-                again["headsFix"] = CRYPTIC_HEADS_FIX
-                return again, got
-            verdict["headsFix"] = CRYPTIC_HEADS_FIX
         verdict["refused"] = CONCISE_REFUSAL
         return verdict, None
     verdict["whole"] = bool(fa.complete(puzzle))
