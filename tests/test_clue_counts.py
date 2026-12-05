@@ -155,7 +155,10 @@ check("a count glued to the last word, its bracket lost", enumeration.left_count
 check("a glued figure that fills no light stays", enumeration.left_count("Poet moving unhurriedly 9)", {7}), None)
 check("a bracket the words opened stays", enumeration.left_count("Quoted (Othello, Act 4)", {4}), None)
 for name, text, enum, want in [
-        ("figures after the last word", "Song of joy 141", "4", "Song of joy"),
+        ("figures after the last word are the enumeration", "Song of joy 4", "4", "Song of joy"),
+        ("a count with its marks and a speck", "Follows rich and poor males 6-3>", "6-3", "Follows rich and poor males"),
+        ("figures that are not the enumeration stay", "Leaves 15?", "5", "Leaves 15?"),
+        ("a lone figure that is a light number stays", "Local 8", "8", "Local 8"),
         ("a cross-reference stays", "One side of canal from 1 down 10?", "4,2,4", "One side of canal from 1 down 10?"),
         ("a verse in an open bracket stays", "Mine eyes do (Othello, Act 4", "4", "Mine eyes do (Othello, Act 4"),
         ("a sum stays", "Ill feeling when made to solve 1000+1+51", "6", "Ill feeling when made to solve 1000+1+51"),
@@ -163,7 +166,7 @@ for name, text, enum, want in [
          "Tear demon off church the reason for its invention"),
         ("a bracket of words inside stays", "26 by 8? (5 or 2,3) is odd", "5", "26 by 8? (5 or 2,3) is odd")]:
     cells = sum(enumeration.counts(enum))
-    check(name, count_leak.mended(text, enum, cells if name != "figures after the last word" else 4, {1, 2, 3}), want)
+    check(name, count_leak.mended(text, enum, cells, {1, 2, 3, 8}), want)
 worded = {"text": "Bend gold into shape, say (6, hyphenated)", "enumeration": "6", "countFrom": "grid"}
 got = fetch_puzzle.mend_left_counts(scan(worded["text"], enumeration="6", countFrom="grid"))["entries"][0]["clue"]
 check("a count of words over the grid's bare total is one count", got, {"text": worded["text"]})

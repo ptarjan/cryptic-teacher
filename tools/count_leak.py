@@ -3,10 +3,10 @@
 A clue's count has its own key, `enumeration`; the text holds the words and nothing of the count. A scan's
 clue lost that in four ways (measured on the filed OCR puzzles, 12-05), each the count read or kept twice:
 
-  standing   the count's brackets read as ones or lost, the figures left after the last word
-             ("Song of joy 141" for "(4)", "Leaves 15?" for "(5)?"): clue_text.count_left, as the filers cut it,
-             except where the figures stand in a bracket the words opened ("(Othello, Act 4)") or follow a
-             direction word ("from 1 down 10?"): those are the clue's own numbers.
+  standing   the count's brackets lost, its figures left after the last word ("Song of joy 4"), cut only where
+             they ARE the enumeration (the same figures and marks, or the light's length when it has none).
+             A lone figure that is another light's number, one after a direction word and one in a bracket
+             the words opened are the clue's own cross-references and stay.
   inside     the count closed in the middle of the words, the rest after it ("hill (3.4). area."), the same
              figures as the clue's enumeration: the bracket goes, the words either side stay.
   worded     a count of words the print sets in the text ("(9, hyphenated)", "(12, 2 words)": enumeration.WORDED)
@@ -19,7 +19,6 @@ writer (fetch_puzzle.mend_left_counts), the SHAPE gate (puzzle_integrity) and th
 (tools/mend_left_counts.py) read one rule."""
 import re
 
-import clue_text
 import enumeration
 
 #: A word that names a light: the figures after it are a cross-reference ("from 1 down 10?").
@@ -36,13 +35,32 @@ def opened(words):
     return words.count("(") > words.count(")")
 
 
-def standing(text, cells, lights):
-    """`text` without the figures standing after its last word as the count of `cells` misread, else None."""
-    words = clue_text.count_left(text, cells, lights)
-    if words is None or opened(words) or DIRECTION.search(words):
+#: Figures after the last word as the print sets a count: digits and the marks between them, a bracket either side
+#: or neither, and the specks a scan leaves after it (">", "…").
+STANDING = re.compile(r"\s+[(\[]?\s*(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*[)\]]?[>\u2026\s]*$")
+
+
+def marks(figures):
+    """The marks between a count's figures, a stop read as the comma it is."""
+    return re.sub(r"[^,.\-]", "", figures).replace(".", ",")
+
+
+def standing(text, enum, cells, lights):
+    """`text` without the figures standing after its last word when they ARE the clue's count: the same figures
+    and marks as its `enumeration`, or the light's length (`cells`) when it has none. A lone figure that is
+    another light's number is a cross-reference ("Local 8", "Minus 9"), whatever the count says, and so is any
+    figure after a direction word or inside a bracket the words opened."""
+    m = STANDING.search(text or "")
+    if not m:
         return None
-    # A count is figures and the marks between them: a possessive ("11's 11") or a sum ("1000+1+51") is the clue's.
-    if re.search(r"['’+=×*/]", text[len(words):]):
+    words = text[:m.start()].rstrip()
+    if not re.search(r"[^\W\d_]", words) or opened(words) or DIRECTION.search(words):
+        return None
+    figures = enumeration.counts(m.group(1))
+    want = enumeration.counts(enum) if enum else ([cells] if cells else [])
+    if figures != want or (enum and marks(m.group(1)) != marks(enum)):
+        return None
+    if len(figures) == 1 and figures[0] in lights:
         return None
     return words
 
@@ -74,7 +92,7 @@ def worded_twice(clue):
 def mended(text, enum, cells, lights):
     """`text` with the count left in it taken out where it stands after the words or inside them (the glued and
     bracketed ones are enumeration.left_count's, which the caller runs first), or `text` itself."""
-    found = standing(text, cells, lights)
+    found = standing(text, enum, cells, lights)
     text = text if found is None else found
     found = inside(text, enum)
     return text if found is None else found
