@@ -9331,12 +9331,22 @@ def title_over_box(block, img):
     return (block[0], max(0, block[1] - 8 - h), block[2], max(1, block[1] - 8))
 
 
-def cited_box(d, leaf, number, paper):
+def box_within(box, band):
+    """Whether the middle of `box` lies in `band` (both (x0, y0, x1, y1))."""
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    return band[0] <= cx <= band[2] and band[1] <= cy <= band[3]
+
+
+def cited_box(d, leaf, number, paper, early=False):
     """(box, how) the title box of the page `d` leaf `leaf` whose puzzle is cited `number`, or (None, None) with no lattice block on it. In
     turn: a heading whose figures read as the number (the cached whole-page reads', else the bands round each ruled lattice block,
     lattice_blocks / title_bands, the reads lattice_titled left in the cache); an ACROSS heading or title line round a block, its
-    figures unread; the largest lattice block (the cryptic's, the Quick's and the solution's being smaller), a title's box over it."""
-    for words in gale_page_reads(d, leaf):
+    figures unread; the largest lattice block (the cryptic's, the Quick's and the solution's being smaller), a title's box over it.
+    `early` (grid_first_scan, before the dear reads): no far title band is read (the cheap bands and the cached page reads only); an
+    ACROSS heading or title line the cached page reads hold in a block's far band stands as a heading beside it, its figures unread;
+    and no heading found is (None, None), not the box over the largest block: the far bands are still to read."""
+    reads = gale_page_reads(d, leaf)
+    for words in reads:
         for box, kind, agrees in cited_headings(printed_lines(words), number):
             if agrees:
                 return box, f"the {kind} heading its cited number's figures agree with"
@@ -9346,8 +9356,16 @@ def cited_box(d, leaf, number, paper):
         return None, None
     key = f"{d.parent.name}_{d.name}_{leaf}"
     loose = []
+    if early:
+        for g in blocks:
+            far = title_bands(img, g, True, paper.title_heights)
+            for words in reads:
+                for box, kind, _ in cited_headings(printed_lines(words), number):
+                    if any(box_within(box, band) for band in far):
+                        loose.append((kind != "across", -1, box, kind))
     for g in blocks:
-        for bi, band in enumerate(title_bands(img, g, False, paper.title_heights) + title_bands(img, g, True, paper.title_heights)[3:]):
+        for bi, band in enumerate(title_bands(img, g, False, paper.title_heights)
+                                  + (title_bands(img, g, True, paper.title_heights)[3:] if not early else ())):
             for which in READERS:
                 path = CROPS / "titles" / f"{key}_{'_'.join(map(str, band))}.{reader_key(which)}.json"
                 for box, kind, agrees in cited_headings(printed_lines(band_words(img, band, which, path)), number):
@@ -9359,16 +9377,19 @@ def cited_box(d, leaf, number, paper):
     if loose:
         _, _, box, kind = min(loose, key=lambda c: c[:2])
         return box, f"the {kind} heading beside a ruled lattice block"
+    if early:
+        return None, None
     g = max(blocks, key=lambda b: ((b[2] - b[0]) * (b[3] - b[1]), -b[1]))
     return title_over_box(g, img), "a title's width over the largest ruled lattice block"
 
 
-def cited_titled(d, found):
+def cited_titled(d, found, early=False):
     """Scan `found` of edition directory `d` with its puzzle titled by Gale's citation of the page (CITED_TITLE), where it is a page of a
     Gale paper whose citations carry puzzle numbers (cited_paper) with no title read and no failure, stamped CITED_READ. The number
     is cited_settled's (the citation, vouched by the neighbouring issues' own numbers, or the number they pin), its box cited_box's.
     The page cites a puzzle it holds a grid of (the citation's "grid") or it is not titled. Outside scan(), whose key a change here
-    would move: it titles only pages scan() titled none on; `d` None (a test) gives the page back."""
+    would move: it titles only pages scan() titled none on; `d` None (a test) gives the page back. `early` (grid_first_scan's try before
+    the dear reads): the page is titled only by a heading cited_box(early) finds, else given back as it came, unstamped."""
     paper = paper_of(d) if d is not None else None
     if d is None or found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
             or not str(Path(d).parent.name).startswith("Gale"):
@@ -9382,14 +9403,14 @@ def cited_titled(d, found):
     stamped = {**found, CITED_READ: True, BRACKET_READ: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
-        return stamped
+        return found if early else stamped
     for leaf in leaves:
-        box, label = cited_box(d, leaf, number, paper)
+        box, label = cited_box(d, leaf, number, paper, early)
         if box is not None:
             return {**stamped, "puzzles": [{"number": number, "leaf": leaf, "box": box, "titleReadBy": ["cited"],
                                             "citedHow": how, "citedBox": label}],
                     "solutions": [s for s in found.get("solutions") or () if s["number"] != number]}
-    return stamped
+    return found if early else stamped
 
 
 def title_over_paper(paper):
@@ -9885,11 +9906,13 @@ def grid_first_scan(d):
         _GRID_FIRST.paper = paper_of(d)
         _GRID_FIRST.cited = cited_printed_number(d)
         _GRID_FIRST.resume = []
+        _GRID_FIRST.skip_far = False
         try:
-            found = _scan(d)
+            found = cited_first_scan(d)
         finally:
             _GRID_FIRST.paper = None
             _GRID_FIRST.cited = None
+            _GRID_FIRST.skip_far = False
             _GRID_FIRST.windows = _GRID_FIRST.detected = None
         # No title read (none, or only one solution_titled gave): the page is read whole, as scan() reads it.
         # Its windows are those of the grids grid_lined passes, and a page whose puzzle grid none is (a photo
@@ -9914,6 +9937,48 @@ def grid_first_scan(d):
             kept.append(p)
     found["puzzles"] = kept
     return found
+
+
+def cited_number(d):
+    """The number Gale's citation of `d`'s page settles (cited_settled), or None: a page of no Gale paper, one whose citation names no
+    grid or no number the neighbouring issues or the filed count settle."""
+    try:
+        return cited_settled(d, datetime.date.fromisoformat(Path(d).name), paper_of(d))[0]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def cited_first_scan(d):
+    """_scan(d), inside grid_first_scan (its windowed reads installed), made cheaper where Gale's citation settles the page's number
+    (cited_number): first with the far title bands left unread (_GRID_FIRST.skip_far: ocr_titles' far read, a whole band's recognition
+    for a heading the page's windows already read), and, where that titles nothing, cited_titled(early) takes the heading the cheap
+    bands and the page's windowed reads show, numbers it by the citation, and stands when the page's solution heading was read too (the
+    previous day's key; the answers depend on it): the scan is that, and no whole-page read follows. Otherwise (no number settled, no
+    heading found beside a lattice block, no solution heading read) the scan is _scan(d) as it always was, far bands and whole-page
+    read after it. The windowed reads are cached, so the second _scan repeats none of them. Outside scan(), whose key a change here
+    would move."""
+    number = cited_number(d)
+    if number is None:
+        return _scan(d)
+    _GRID_FIRST.skip_far = True
+    try:
+        found = _scan(d)
+        if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
+            early = cited_titled(d, found, early=True)
+            if any(not p.get("fromSolutions") for p in early["puzzles"]) and early["solutions"]:
+                return early
+    finally:
+        _GRID_FIRST.skip_far = False
+    return _scan(d)
+
+
+def far_title_band(img, band, frame):
+    """Whether `band` is the far band ocr_titles (the code of `frame`, band_words' caller) reads for the grid it is at: title_bands' last."""
+    if frame.f_code.co_name != "ocr_titles" or not frame.f_locals.get("far"):
+        return False
+    grid, paper = frame.f_locals.get("g"), frame.f_locals.get("paper")
+    return grid is not None and paper is not None \
+        and tuple(band) in {tuple(b) for b in title_bands(img, grid, True, paper.title_heights)[3:]}
 
 
 def boxes_overlap(a, b, share=0.5):
@@ -9966,7 +10031,11 @@ def _grid_first_install():
     _PLAIN["band_words"], _PLAIN["grids_on"] = band_words, grids_on
 
     def band_words(img, band, which, cache_path):
-        if getattr(_GRID_FIRST, "paper", None) is None or which not in PAGE_READERS:
+        if getattr(_GRID_FIRST, "paper", None) is None:
+            return _PLAIN["band_words"](img, band, which, cache_path)
+        if getattr(_GRID_FIRST, "skip_far", False) and far_title_band(img, band, sys._getframe(1)):
+            return []  # cited_first_scan: not read (nor cached)
+        if which not in PAGE_READERS:
             return _PLAIN["band_words"](img, band, which, cache_path)
         return grid_first_words(img, band, which, cache_path)
 
