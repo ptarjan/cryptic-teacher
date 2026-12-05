@@ -111,6 +111,30 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
 
 
 @functools.lru_cache(maxsize=1)
+def _frozen_attested():
+    """(pairs, usage) as _attested() gives them, but frozen: the usage readings (and their counts) present in
+    BOTH blocks.json at 35096ee8e5 and the live one on 12-05 (tools/data/lexicons/frozen_usage/*.json,
+    never rebuilt), and the table pairs those allow: the SYSTEMATIC families, the corpus pairs and the
+    dictionary senses a frozen reading uses. The daily rebuild feeds our own hints into blocks.json, so a
+    rule that reads the live lexicon learns from the hints it judges (bear -> BRUIN, Duke -> WELLINGTON);
+    a rule that must not loosen itself reads this. A subset of _attested(), never more. Empty when the
+    files are missing, so a rule stands down."""
+    usage = {}
+    try:
+        import build_abbreviations as ba
+        for f in sorted((ROOT / "tools" / "data" / "lexicons" / "frozen_usage").glob("*.json")):
+            usage.update(json.loads(f.read_text()))
+        if not usage:
+            return set(), {}
+        pairs = {(ba.letters_of(w), k) for name, ms in ba.parsed() if name in ba.SYSTEMATIC for w, k in ms}
+        pairs |= {(ba.letters_of(w), k) for w, k in ba.corpus()}
+        pairs |= {(ba.letters_of(w), k) for w, k in ba.dictionary() if usage.get(ba.letters_of(w), {}).get(k, 0) > 0}
+    except (OSError, ValueError, ImportError):
+        return set(), {}
+    return pairs, usage
+
+
+@functools.lru_cache(maxsize=1)
 def _frozen_readings():
     """{WORD: LETTERS} one-letter readings of the usage lexicon as it stood before the daily rebuild
     fed our own hints back into it (blocks.json at 35096ee8e5, committed as
@@ -126,8 +150,12 @@ def _known_pair(words, gives, usage_ok=True):
     """Whether (clue words, letters) is an abbreviation the table holds or a reading the
     usage lexicon has seen 3+ times (blocks.json keeps no rarer ones). `usage_ok=False` reads the
     frozen readings instead of the live usage lexicon, so new hints cannot add to it."""
-    pairs, usage = _attested()
-    frozen = None if usage_ok else _frozen_readings()
+    if usage_ok:
+        pairs, usage = _frozen_attested()
+        frozen = None
+    else:  # bare_initial_leaves: the one-letter readings as of 35096ee8e5 (a superset of the frozen usage's)
+        pairs, usage = _attested()[0], {}
+        frozen = _frozen_readings()
     # "volume's" (V) and "uranium's" (U): the possessive is the clue's, not part of the word
     bare = re.sub(r"['’]s\b", "", str(words), flags=re.I)
     for text in (str(words), bare):
