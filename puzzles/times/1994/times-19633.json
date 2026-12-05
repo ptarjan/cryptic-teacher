@@ -15,8 +15,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "MOBILE",
+   "1-down": "MACHINATE",
+   "2-down": "BOOKEND",
+   "3-down": "LABORATORY",
+   "4-across": "SHORTCUT",
+   "5-down": "HORTENSIA",
+   "6-down": "RODE",
+   "7-down": "CLUTTER",
+   "8-down": "TOTEM",
+   "9-down": "ARIA",
+   "10-across": "CLOBBER",
+   "11-across": "REDOUBT",
+   "12-across": "INEBRIATED",
+   "13-across": "STEM",
+   "14-down": "WINCHELSEA",
+   "15-across": "AUDITOR",
+   "16-down": "READINESS",
+   "17-across": "STIRRUP",
+   "18-down": "PACKDRILL",
+   "19-across": "EMPORIA",
+   "21-across": "ASCETIC",
+   "22-down": "TESTING",
+   "23-across": "DROP",
+   "24-across": "DISTRESSED",
+   "25-down": "TARN",
+   "26-down": "FUSE",
+   "28-across": "ROSSINI",
+   "30-across": "MANGEL"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +66,29 @@
     "text": "Locomotive in the USA",
     "enumeration": "6"
    },
-   "solution": "MOBILE"
+   "solution": "MOBILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Locomotive",
+      "at": 0,
+      "meaning": "as an adjective, locomotive means able to move about"
+     },
+     {
+      "text": "in the USA",
+      "at": 11,
+      "meaning": "points to a port city in Alabama"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Locomotive as an adjective describes something able to move, and the American place is a port in Alabama."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Locomotive"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +102,61 @@
     "text": "Organisation to contain Army uprising in plot",
     "enumeration": "9"
    },
-   "solution": "MACHINATE"
+   "solution": "MACHINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plot",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to contain",
+       "at": 13,
+       "note": "to contain something is to hold it inside, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Organisation",
+       "at": 0,
+       "gives": "MACHINE",
+       "note": "a political organisation can be called a machine, as in 'the party machine'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uprising",
+         "at": 29,
+         "note": "in a down entry, rising means the letters run upwards, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Army",
+         "at": 24,
+         "gives": "TA",
+         "note": "TA stands for the Territorial Army, Britain's volunteer reserve force"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret body tries to hold back a military revolt planned by conspirators.",
+     "walkthrough": "'uprising' reads as the rebellion itself, but it only says which way the soldiers' letters run in a down entry, and 'to contain' then encloses them.",
+     "definitionFit": "Both verbs mean to scheme in secret, usually to do harm."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "uprising"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +176,34 @@
      }
     ]
    },
-   "solution": "BOOKEND"
+   "solution": "BOOKEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A supporter of literature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A supporter of literature",
+       "at": 0,
+       "note": "the support is physical, keeping volumes upright on a shelf, not a patron's money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It props up a row of volumes on a shelf, so it holds literature up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +217,49 @@
     "text": "Choice of politician for research centre",
     "enumeration": "10"
    },
-   "solution": "LABORATORY"
+   "solution": "LABORATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "research centre",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "politician",
+       "at": 10,
+       "gives": "LAB",
+       "note": "LAB is the abbreviation for Labour, one of Britain's two traditional main parties"
+      },
+      {
+       "words": "Choice of",
+       "at": 0,
+       "gives": "OR",
+       "note": "a choice is offered with the word 'or' between the options"
+      },
+      {
+       "words": "politician",
+       "at": 10,
+       "gives": "ATORY",
+       "note": "the other option is a Tory, a member of the Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minister picks the site where scientists will work.",
+     "walkthrough": "One politician is not enough for a choice, so the word gives two: one from each of Britain's traditional main parties.",
+     "definitionFit": "It is a place where scientists carry out experiments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Choice"
+    }
+   }
   },
   {
    "number": 4,
@@ -98,7 +279,60 @@
      }
     ]
    },
-   "solution": "SHORTCUT"
+   "solution": "SHORTCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quicker way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 24,
+         "note": "in tells you that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "attempt",
+         "at": 27,
+         "gives": "SHOT",
+         "note": "an attempt is a shot, as in 'have a shot at it'"
+        },
+        {
+         "words": "runs",
+         "at": 19,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for runs"
+        }
+       ]
+      },
+      {
+       "words": "score",
+       "at": 38,
+       "gives": "CUT",
+       "note": "to score a surface is to cut a line into it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batter looks for a faster method of adding to the total.",
+     "walkthrough": "The cricket is a disguise: 'score' here means to scratch a line in something. 'in' puts R inside SHOT.",
+     "definitionFit": "A route that saves time by leaving out part of the normal journey gets you there faster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,7 +346,47 @@
     "text": "One bloomer — and another is brewing",
     "enumeration": "9"
    },
-   "solution": "HORTENSIA"
+   "solution": "HORTENSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "brewing",
+       "at": 29,
+       "note": "brewing means stirring and fermenting, so the letters are mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "is",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has made an embarrassing mistake and is about to make a second.",
+     "walkthrough": "A bloomer is British slang for a blunder, but here it is something that blooms. 'brewing' rearranges ANOTHER IS.",
+     "definitionFit": "It is a kind of hydrangea, a shrub with large heads of flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,7 +400,44 @@
     "text": "Travelled over land and water, it is said",
     "enumeration": "4"
    },
-   "solution": "RODE"
+   "solution": "RODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Travelled over land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RODE",
+     "indicators": [
+      {
+       "text": "it is said",
+       "at": 31,
+       "note": "it is said tells you to go by how a word sounds, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water",
+       "at": 24,
+       "gives": "ROWED",
+       "note": "'Travelled over' carries on to this word too, and to have crossed water by oar is to have rowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "According to rumour, someone made a long journey by land and sea.",
+     "walkthrough": "'Travelled over' serves both 'land' and 'water'. 'it is said' gives the spelling that sounds like ROWED.",
+     "definitionFit": "Someone who went on horseback or by bicycle made the journey on the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 7,
@@ -140,7 +451,64 @@
     "text": "Vessel in which admiral finally is received in mess",
     "enumeration": "7"
    },
-   "solution": "CLUTTER"
+   "solution": "CLUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mess",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 7,
+       "note": "in which says that the piece just named holds another inside it"
+      },
+      {
+       "text": "is received",
+       "at": 32,
+       "note": "to be received is to be let in, so this piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vessel",
+       "at": 0,
+       "gives": "CUTTER",
+       "note": "a cutter is a small, fast boat"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 24,
+         "note": "finally picks out the letter that comes at the end of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "admiral",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval commander is at last welcomed into the dining room on board a ship.",
+     "walkthrough": "A mess is where naval officers eat, but here it is untidiness. 'finally' takes L from 'admiral', and 'in which' and 'is received' put it inside CUTTER.",
+     "definitionFit": "Both are an untidy collection of things lying about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,7 +522,43 @@
     "text": "Motet composed for the brave",
     "enumeration": "5"
    },
-   "solution": "TOTEM"
+   "solution": "TOTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the brave",
+      "at": 15,
+      "note": "the clue's phrase says who it belongs to, while the answer is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed",
+       "at": 6,
+       "note": "composed means put together, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Motet",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of church music has been written in honour of heroes.",
+     "walkthrough": "'the brave' is an old word for a Native American warrior, not courageous people. 'composed' rearranges MOTET.",
+     "definitionFit": "It is an emblem, often an animal, revered by a Native American warrior's clan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brave"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +572,42 @@
     "text": "Song forming part of Enigma Variations",
     "enumeration": "4"
    },
-   "solution": "ARIA"
+   "solution": "ARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "forming part of",
+       "at": 5,
+       "note": "forming part of says the letters are a section of a longer run of text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enigma Variations",
+       "at": 21,
+       "gives": "ARIA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocal number is included in Elgar's famous orchestral work.",
+     "walkthrough": "Enigma Variations is an orchestral work by Elgar with no singing in it. 'forming part of' points to letters inside its title.",
+     "definitionFit": "It is a piece for solo voice, usually in an opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Variations"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +621,29 @@
     "text": "Make a hit in common clothing",
     "enumeration": "7"
    },
-   "solution": "CLOBBER"
+   "solution": "CLOBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a hit",
+      "at": 0,
+      "meaning": "to strike someone or something hard"
+     },
+     {
+      "text": "common clothing",
+      "at": 14,
+      "meaning": "'common' marks an informal British word for clothes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is to strike hard; the other is British slang for clothes or gear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,7 +657,41 @@
     "text": "Soldiers question defensive position",
     "enumeration": "7"
    },
-   "solution": "REDOUBT"
+   "solution": "REDOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defensive position",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "question",
+       "at": 9,
+       "gives": "DOUBT",
+       "note": "to question something is to doubt it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are unsure about the place they have been told to hold.",
+     "definitionFit": "It is a small fort or stronghold, built for troops to hold against attack."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "question"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +705,64 @@
     "text": "Got merry from one beer — and it's free!",
     "enumeration": "10"
    },
-   "solution": "INEBRIATED"
+   "solution": "INEBRIATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got merry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "free",
+         "at": 35,
+         "note": "free suggests letters released from their fixed order, so they can settle in a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer",
+         "at": 19,
+         "note": "taken as written"
+        },
+        {
+         "words": "and",
+         "at": 26,
+         "note": "taken as written"
+        },
+        {
+         "words": "it's",
+         "at": 30,
+         "gives": "IT",
+         "note": "the 's is short for 'is' and adds no letter, leaving IT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker gets tipsy on a single pint that cost nothing.",
+     "walkthrough": "'and' looks like a joining word, but its letters are needed for the anagram that 'free' signals.",
+     "definitionFit": "Merry is a polite word for drunk, so someone who got merry became intoxicated."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +776,29 @@
     "text": "Staunch supporter",
     "enumeration": "4"
    },
-   "solution": "STEM"
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Staunch",
+      "at": 0,
+      "meaning": "as a verb, to stop a flow, especially of blood"
+     },
+     {
+      "text": "supporter",
+      "at": 8,
+      "meaning": "the part of a plant that holds up its flower"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To staunch bleeding is to stop its flow, and a flower is held up by its stalk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Staunch"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +812,50 @@
     "text": "Triumph over footballers in Sussex",
     "enumeration": "10"
    },
-   "solution": "WINCHELSEA"
+   "solution": "WINCHELSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Sussex",
+      "at": 25,
+      "note": "the clue gives only the location, and the answer is a place found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 8,
+       "note": "in a down entry, over says that one piece stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Triumph",
+       "at": 0,
+       "gives": "WIN",
+       "note": "a triumph is a win"
+      },
+      {
+       "words": "footballers",
+       "at": 13,
+       "gives": "CHELSEA",
+       "note": "Chelsea are a London football club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team from the south coast of England is beaten at football.",
+     "walkthrough": "Sussex is a historic county on the south coast of England. 'over' puts WIN above CHELSEA.",
+     "definitionFit": "It is a small old town near Rye, on England's south coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +869,34 @@
     "text": "An examiner at the day of reckoning",
     "enumeration": "7"
    },
-   "solution": "AUDITOR"
+   "solution": "AUDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An examiner at the day of reckoning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An examiner at the day of reckoning",
+       "at": 0,
+       "note": "reckoning here is the adding up of accounts, not the Last Judgment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This person inspects a company's accounts when the sums are due to be checked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reckoning"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +910,48 @@
     "text": "In this preparations have been made to germinate seeds with rain",
     "enumeration": "9"
    },
-   "solution": "READINESS"
+   "solution": "READINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this preparations have been made",
+      "at": 0,
+      "note": "'this' stands for the answer, a state in which everything has been prepared"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to germinate",
+       "at": 36,
+       "note": "to germinate is to sprout and change form, so the letters grow into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seeds",
+       "at": 49,
+       "note": "taken as written"
+      },
+      {
+       "words": "rain",
+       "at": 60,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has prepared a plot where showers will make the plants sprout.",
+     "walkthrough": "'to germinate' rearranges SEEDS and RAIN.",
+     "definitionFit": "When you are in this state, everything has been set up beforehand and you can begin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "germinate"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,7 +965,48 @@
     "text": "Agitate to introduce right riding equipment",
     "enumeration": "7"
    },
-   "solution": "STIRRUP"
+   "solution": "STIRRUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "riding equipment",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to introduce",
+       "at": 8,
+       "note": "to introduce something is to bring it in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agitate",
+       "at": 0,
+       "gives": "STIRUP",
+       "note": "to agitate people is to stir up trouble among them"
+      },
+      {
+       "words": "right",
+       "at": 21,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone campaigns for the proper tack to be brought in at the stables.",
+     "walkthrough": "'right' reads as 'correct', describing the equipment, but it is only an abbreviation. 'to introduce' puts R inside STIR UP.",
+     "definitionFit": "It is the metal loop that holds a rider's foot, hanging from the saddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 18,
@@ -294,7 +1020,34 @@
     "text": "Heavy exercise not for the anonymous",
     "enumeration": "9"
    },
-   "solution": "PACKDRILL"
+   "solution": "PACKDRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy exercise not for the anonymous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heavy exercise not for the anonymous",
+       "at": 0,
+       "note": "a British Army saying promises that if no names are given, nobody will suffer this punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Soldiers were punished by marching in full kit; 'no names, no pack-drill' means unnamed culprits escape it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "exercise"
+    }
+   }
   },
   {
    "number": 19,
@@ -305,10 +1058,76 @@
    },
    "length": 7,
    "clue": {
-    "text": "First class capital return with 9 minimal investment in large shopping development",
+    "text": "First class capital return with a minimal investment in large shopping development",
     "enumeration": "7"
    },
-   "solution": "EMPORIA"
+   "solution": "EMPORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "large shopping development",
+      "at": 56,
+      "note": "the clue's phrase is singular, but the answer is a plural used for a group of shops"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 53,
+       "note": "in tells you that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 20,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "First class",
+           "at": 0,
+           "gives": "AI",
+           "note": "AI looks like A1, meaning first class or excellent"
+          },
+          {
+           "words": "capital",
+           "at": 12,
+           "gives": "ROME",
+           "note": "Rome is the capital of Italy"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a minimal investment",
+       "at": 32,
+       "gives": "P",
+       "note": "P is the abbreviation for a penny, the smallest sum you could put in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor makes an excellent profit from putting a little money into a huge mall.",
+     "walkthrough": "'capital' and 'return' sound like finance, but the capital is a city and 'return' turns the first two pieces round together before 'in' adds the third.",
+     "definitionFit": "These are big stores or trading centres, the kind of thing a retail scheme contains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 20,
@@ -321,6 +1140,48 @@
    "clue": {
     "text": "Appropriate environment for Society to make progress",
     "enumeration": "7"
+   },
+   "solution": "PROSPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make progress",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "environment for",
+       "at": 12,
+       "note": "an environment is what surrounds something, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Appropriate",
+       "at": 0,
+       "gives": "PROPER",
+       "note": "appropriate behaviour is proper behaviour"
+      },
+      {
+       "words": "Society",
+       "at": 28,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People need the right surroundings if their community is to advance.",
+     "walkthrough": "'environment for' puts S inside PROPER.",
+     "definitionFit": "Both mean to do well and get on in life."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "environment"
+    }
    }
   },
   {
@@ -335,7 +1196,48 @@
     "text": "Like the church, an unstoppable movement that is puritanical",
     "enumeration": "7"
    },
-   "solution": "ASCETIC"
+   "solution": "ASCETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "puritanical",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like and as both make comparisons"
+      },
+      {
+       "words": "the church",
+       "at": 5,
+       "gives": "CE",
+       "note": "CE stands for the Church of England"
+      },
+      {
+       "words": "an unstoppable movement",
+       "at": 17,
+       "gives": "TIC",
+       "note": "a tic is a muscle twitch that a person cannot control"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict moral crusade is compared with the church because nothing can halt it.",
+     "walkthrough": "The 'movement' sounds like a religious campaign, but it is a twitch of the body.",
+     "definitionFit": "Both describe a strict way of life that rejects pleasure and luxury."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 22,
@@ -349,7 +1251,29 @@
     "text": "Liable to tax as revealed in examination",
     "enumeration": "7"
    },
-   "solution": "TESTING"
+   "solution": "TESTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liable to tax",
+      "at": 0,
+      "meaning": "likely to put a strain on someone's powers, not subject to a payment"
+     },
+     {
+      "text": "examination",
+      "at": 29,
+      "meaning": "the process of trying something out to see how good it is"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something likely to tax you is demanding, and examination is the process of assessing or checking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tax"
+    }
+   }
   },
   {
    "number": 23,
@@ -363,7 +1287,40 @@
     "text": "Leave doctor to take surgery",
     "enumeration": "4"
    },
-   "solution": "DROP"
+   "solution": "DROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 6,
+       "gives": "DR"
+      },
+      {
+       "words": "surgery",
+       "at": 21,
+       "gives": "OP",
+       "note": "op is short for operation, a piece of surgery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Let the medic get on with seeing patients.",
+     "definitionFit": "To leave a subject alone is to abandon it or let it go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
+   }
   },
   {
    "number": 23,
@@ -376,6 +1333,42 @@
    "clue": {
     "text": "Claud turned out to have bearing of a nobleman",
     "enumeration": "5"
+   },
+   "solution": "DUCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a nobleman",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned out",
+       "at": 6,
+       "note": "turned out suggests letters tipped from their places and landing in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Claud",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Claud proved to carry himself like an aristocrat.",
+     "walkthrough": "'turned out' rearranges CLAUD.",
+     "definitionFit": "It describes anything belonging to a duke, the highest rank of British peer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -390,7 +1383,30 @@
     "text": "Upset as Samson was by Delilah? .",
     "enumeration": "10"
    },
-   "solution": "DISTRESSED"
+   "solution": "DISTRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upset",
+      "at": 0,
+      "meaning": "in a troubled or unhappy state"
+     },
+     {
+      "text": "as Samson was by Delilah?",
+      "at": 6,
+      "meaning": "in the Bible, Delilah has Samson's hair cut off, so he loses his locks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone upset is suffering emotionally; Samson had his tresses removed, as a pun on the prefix 'dis-' suggests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Upset"
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1420,48 @@
     "text": "Sailor on new water",
     "enumeration": "4"
    },
-   "solution": "TARN"
+   "solution": "TARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down entry, on says that one piece sits on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is an old word for a sailor"
+      },
+      {
+       "words": "new",
+       "at": 10,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman crosses a sea he has never visited before.",
+     "walkthrough": "'on' puts TAR above N.",
+     "definitionFit": "It is a small mountain lake, as found in England's Lake District."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 26,
@@ -418,7 +1475,34 @@
     "text": "Security arrangement in the network sometimes blown",
     "enumeration": "4"
    },
-   "solution": "FUSE"
+   "solution": "FUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Security arrangement in the network sometimes blown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Security arrangement in the network sometimes blown",
+       "at": 0,
+       "note": "the network is electrical wiring, not a ring of spies, and the safety device burns out when overloaded"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It protects an electrical circuit by melting, or blowing, when the current is too strong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "network"
+    }
+   }
   },
   {
    "number": 27,
@@ -429,8 +1513,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Get bold of suitable ingredient for pickle",
+    "text": "Get hold of suitable ingredient for pickle",
     "enumeration": "7"
+   },
+   "solution": "CAPTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get hold of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "ingredient for",
+       "at": 21,
+       "note": "an ingredient goes into a mixture, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pickle",
+       "at": 36,
+       "gives": "CURE",
+       "note": "to pickle food is to cure it, preserving it with salt or vinegar"
+      },
+      {
+       "words": "suitable",
+       "at": 12,
+       "gives": "APT",
+       "note": "something suitable is apt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook tries to find the right thing to put in a jar of chutney.",
+     "walkthrough": "'pickle' is a noun in the kitchen scene but a verb in the wordplay, where 'ingredient for' shows which piece goes inside.",
+     "definitionFit": "Both mean to seize something or someone and keep them in your power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pickle"
+    }
    }
   },
   {
@@ -445,7 +1572,48 @@
     "text": "The composer is Lawrence — popular Roman one",
     "enumeration": "7"
    },
-   "solution": "ROSSINI"
+   "solution": "ROSSINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lawrence",
+       "at": 16,
+       "gives": "ROSS",
+       "note": "T. E. Lawrence (of Arabia) joined the RAF under the name Ross"
+      },
+      {
+       "words": "popular",
+       "at": 27,
+       "gives": "IN",
+       "note": "something popular is in, or fashionable"
+      },
+      {
+       "words": "Roman one",
+       "at": 35,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-liked man from Rome called Lawrence writes music.",
+     "walkthrough": "Lawrence of Arabia enlisted under a false name to escape his fame, and Terence Rattigan's play about him takes that name as its title.",
+     "definitionFit": "He was the Italian who wrote the operas The Barber of Seville and William Tell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Roman"
+    }
+   }
   },
   {
    "number": 29,
@@ -458,6 +1626,45 @@
    "clue": {
     "text": "Generosity in the opening of Scotch, say",
     "enumeration": "8"
+   },
+   "solution": "LARGESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generosity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LARGESSE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 37,
+       "note": "say tells you to speak something out loud and write down what you hear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the opening of Scotch",
+       "at": 14,
+       "gives": "LARGES",
+       "note": "Scotch opens with a capital letter, which can be described as a large S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind host opens a bottle of whisky for the guests.",
+     "walkthrough": "'say' asks you to speak the description 'large S', naming the letter as 'ess'.",
+     "definitionFit": "It is the giving of money or gifts freely to other people."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -472,7 +1679,41 @@
     "text": "Vegetable served by many with spirit",
     "enumeration": "6"
    },
-   "solution": "MANGEL"
+   "solution": "MANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 20,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, which is a great many"
+      },
+      {
+       "words": "spirit",
+       "at": 30,
+       "gives": "ANGEL",
+       "note": "an angel is a heavenly spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people put a certain vegetable on the table alongside strong drink.",
+     "definitionFit": "It is a large kind of beet, also called mangel-wurzel, grown mainly to feed cattle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   }
  ]
 }
