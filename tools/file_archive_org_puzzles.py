@@ -38343,6 +38343,7 @@ def keep_held_clues(puzzle, old):
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
     swapped, glued = run_on_lights(old, puzzle), glue_mended(old, puzzle)
+    spliced = neighbour_words_dropped(old, puzzle)
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
@@ -38361,7 +38362,7 @@ def keep_held_clues(puzzle, old):
         glue = lid in glued
         runon = lid in swapped and not count_slipped(held, now, h.get("solution") or e.get("solution"))
         slipped = count_slipped(held, now, h.get("solution") or e.get("solution")) \
-            or (rewritten(held["text"], now.get("text")) and not glue and not runon)
+            or (rewritten(held["text"], now.get("text")) and not glue and not runon and lid not in spliced)
         # A reread that reads no count where the held clue has one never drops it (4642's "9", 10-24): that is
         # no change of the print's count, so the words are gated as any held clue's are.
         dropped = bool(held.get("enumeration")) and not now.get("enumeration")
@@ -38372,7 +38373,7 @@ def keep_held_clues(puzzle, old):
                 and (corrects(held["text"], now["text"], now.get("asPrinted") or ())
                      or ft_cut_restored(publisher, held["text"], now["text"], now.get("asPrinted") or ())
                      or ft_fragments_mended(publisher, held["text"], now["text"], now.get("asPrinted") or ())
-                     or glue or runon):
+                     or glue or runon or lid in spliced):
             if dropped:
                 e["clue"] = held_count(now, held)
                 kept.append(lid)
@@ -38861,6 +38862,53 @@ def glue_counted(old, puzzle):
     # Either count shows the file was read through a joined window, which cut its line ends too (end_completed).
     return joined | glued | tails | {lid for lid, was in held.items()
                             if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
+
+
+def neighbour_words_dropped(old, now):
+    """[lights] of the held file `old` whose clue the reread's `now` (a reading, or {light: clue}) replaces because the held
+    clue is the reread's with words added that stand in another clue of the file (NEIGHBOUR_WORDS): the reread clue passes
+    reread_clean and its words are the held clue's with some taken out (nothing gained, nothing reordered), every content word taken out
+    stands in another clue of the held file or of the reread (and there is one: a function word, a figure or a fragment goes with its run). The
+    held words were then the print's other columns' lines laid in this clue, which the reread, with the columns apart, lacks. A
+    reread that loses words no other clue has (a clue read short) is no evidence and leaves the held clue, as one whose count it
+    lost, one with an annotation (written against the held words) or one a source_clue_wrong / setter_error row names."""
+    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
+    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
+    if "entries" in now:
+        now = {entry_id(e): e["clue"] for e in now.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    entries = {entry_id(e): e for e in old.get("entries") or ()}
+    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
+    texts = {k: c["text"] for k, c in now.items()}
+    held_texts = {k: (e.get("clue") or {}).get("text") or "" for k, e in entries.items()}
+    out = set()
+    for lid, e in entries.items():
+        was, c = held_texts[lid], now.get(lid)
+        if c is None or not was or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows:
+            continue
+        if (e.get("clue") or {}).get("enumeration") and not c.get("enumeration"):
+            continue
+        a, b = toks(was), toks(c["text"])
+        if not b or len(b) >= len(a):
+            continue
+        gone, ok = [], True
+        for op, i0, i1, j0, j1 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+            if op == "delete":
+                gone.extend(a[i0:i1])
+            elif op != "equal":
+                ok = False
+                break
+        if not ok or not gone:
+            continue
+        pool = {w for k, t in {**held_texts, **texts}.items() if k != lid for w in toks(t)}
+        # A function word, a figure or a fragment no word list knows goes with its run; each content word has to stand in another clue.
+        lost = content_words(" ".join(gone))
+        if not lost or not lost <= pool:
+            continue
+        cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
+        others = {k: t for k, t in texts.items() if k != lid}
+        if reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()):
+            out.add(lid)
+    return out
 
 
 def glue_mended(old, puzzle, level=None):
@@ -39477,6 +39525,7 @@ def corrected_clues(puzzle, old, skip=()):
     now = {entry_id(e): e["clue"] for e in puzzle["entries"] if (e.get("clue") or {}).get("text")}
     fixed, lights = {}, {e["number"] for e in old["entries"]}
     swapped, glued = run_on_lights(old, puzzle), glue_mended(old, puzzle)
+    spliced = neighbour_words_dropped(old, puzzle)
     held_lights, new_entries = by_light(old), by_light(puzzle)
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("clue") or {}
@@ -39490,7 +39539,7 @@ def corrected_clues(puzzle, old, skip=()):
         # COLUMN_GLUE_DROPPED: so does one whose neighbours' lines the reread leaves out (glue_mended).
         runon = lid in glued or lid in swapped and not count_slipped(was, now[lid], e.get("solution"))
         if lid in skip or lid not in now or (e.get("annotation") and not runon) or (old.get("id"), lid) in rows \
-                or not (runon or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
+                or not (runon or lid in spliced or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
                         or ft_cut_restored((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
                                            now[lid].get("asPrinted") or ())
                         or ft_fragments_mended((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
