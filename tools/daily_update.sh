@@ -468,7 +468,7 @@ $graded
 Every miss listed above has had its annotation dropped, so those clues are back
 in the queue and will be rewritten against the real answer."
     else
-      ALERT_ICON="✅" alert "a puzzle we solved ourselves graded CLEAN against
+      echo "a puzzle we solved ourselves graded CLEAN against
 published answers (the paper's key, or a solver's write-up):
 
 $graded
