@@ -1176,6 +1176,8 @@ def _asked_now():
             elif req["filer"] == "trove":
                 asked.setdefault("trove", set()).add(req["source"])
                 why.setdefault(("trove", req["source"]), []).append(_ask_detail(req))
+        # A Jumbo page asked to be read again (gale_jumbo_read.request_page) leads with the hintRedo pages.
+        redo.update(("listener", rel) for rel in gale_jumbo_read.asked_units())
     except (OSError, ValueError) as e:
         log(f"the annotation re-read requests did not load ({type(e).__name__}: {e}); planned without them")
     _REDO.clear()

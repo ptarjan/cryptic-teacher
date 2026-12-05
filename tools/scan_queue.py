@@ -1204,7 +1204,10 @@ def request_reread(puzzle, clues, why, one=False):
         return None
     found = source_of(puzzle["id"]) if one else sources().get(puzzle["id"])
     if found is None:
-        return None
+        # A Jumbo's page is in no filer ledger: its side ledger (gale_jumbo/ledger.jsonl) takes the request. By name,
+        # so the filers' static reach does not take the Jumbo reader in.
+        number = puzzle["id"].partition("timesjumbo-")[2] if puzzle["id"].startswith("timesjumbo-") else ""
+        return importlib.import_module("gale_jumbo_read").request_page(int(number), why) if number.isdigit() else None
     key = clue_key(clues)
     if any(r["id"] == puzzle["id"] and r["clues"] == key for r in requests()):
         return None

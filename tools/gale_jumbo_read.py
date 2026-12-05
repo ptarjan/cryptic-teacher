@@ -572,9 +572,36 @@ STAMP_REREAD = "refused clues-short before its fix"
 def due_reason(row):
     """Why plan_pages reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a
     crash's; STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
+    if row and row.get("asked"):
+        return ASKED_REASON  # a re-read asked for (request_page): not the low-yield Gale-fetch reason, and read first
     if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX or down_row(row)):
         return STAMP_REREAD
     return "never read (Gale fetch)"
+
+
+#: The reason of a page a re-read was asked of (fa's "annotation asked": evidence, rank 1, not low-yield).
+ASKED_REASON = "annotation asked"
+
+
+def request_page(number, why, store=STORE):
+    """Ask for the Jumbo page of puzzle `number` to be read again: the page's newest ledger row is appended once more,
+    unread (version None) and marked "asked" (due_reason, asked_units: the page is planned as "annotation asked" and
+    leads the reads, as a hintRedo does for the archive's editions). The next read's row has no mark, so it closes the
+    request. Returns the request ({"id", "filer": "jumbo", "source": the page's name, "why"}), or None when no page was
+    read for the number or it is already asked and not read since."""
+    rows = [r for r in load_ledger(store).values() if r.get("number") == number and r.get("date")]
+    if not rows:
+        return None
+    row = max(rows, key=lambda r: bool(r.get("whole")))
+    if row.get("asked") and not read_done(row):
+        return None
+    append_row({**row, "asked": sorted(set(why)), "version": None}, store)
+    return {"id": f"timesjumbo-{number}", "filer": "jumbo", "source": row["file"], "why": sorted(set(why))}
+
+
+def asked_units(store=STORE):
+    """The units (PREFIX + page name) of the pages whose newest row is a request not read since."""
+    return [PREFIX + n for n, r in load_ledger(store).items() if r.get("asked") and not read_done(r)]
 
 
 def plan_pages(saved=SAVED, store=STORE):
