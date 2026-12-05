@@ -13,7 +13,7 @@ Due: a Gale Telegraph row read before the fix that wrote a puzzle unfiled with a
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose right-hand clue sub-columns have numbers boxed alone, the four columns cut left of those numbers since"
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-05T16:35:00+00:00"
 COLUMN = 5  # lights: the fewest clues a sub-column of these lists prints
 
 

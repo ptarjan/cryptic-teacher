@@ -10,7 +10,7 @@ Due: a row read before the cutoff with a verdict pending for no grid whose image
 from fix_reasons import Reason
 
 TEXT = "grid crop cut a cell short of its frame, cut wider and read since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T16:35:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
