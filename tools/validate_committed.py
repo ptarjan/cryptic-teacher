@@ -404,7 +404,10 @@ def scan_read(pid, eid):
     try:
         scan_crop.crop(pid)
     except scan_crop.NoCrop:
-        return False
+        try:  # no clue window was read (a Gale page): the cached page itself shows the print
+            scan_crop.page_leaf(pid)
+        except scan_crop.NoCrop:
+            return False
     return True
 
 

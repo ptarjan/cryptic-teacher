@@ -297,6 +297,21 @@ def crop(pid, cache=None, crops=None):
     return out
 
 
+def page_leaf(pid, cache=None):
+    """The path of the cached page image (the whole leaf) the filer's ledger says `pid` was filed from, for a
+    puzzle whose clue window was never read (no RapidOCR reading: the 1930s Times and other Gale pages, whose
+    clues were read another way), so crop() has no box to cut. The page is the print itself: a clue can be read
+    off it and a correction cites it, but it is no crop and the annotator is not shown it. NoCrop says why not
+    (no verdict filed the id, the leaf is no longer cached)."""
+    if (read_puzzle_file(resolve_puzzle(pid)).get("source") or {}).get("acquiredBy") != filer.TOOL:
+        raise NoCrop(f"{pid} was not filed off an archive.org scan")
+    d, v = verdict(pid, cache or filer.CACHE)
+    leaf = d / f"leaf_{v['leaf']:04d}.jpg"
+    if not leaf.exists():
+        raise NoCrop(f"{leaf} is no longer cached")
+    return leaf
+
+
 def main(argv):
     if len(argv) != 1 or argv[0].startswith("-"):
         print(__doc__.strip())

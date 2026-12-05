@@ -76,6 +76,28 @@ check("a row read off the scan passes", V.scan_read(*key))
 V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", "OCR misread: a letter")
 check("a misread row is not a scan read", not V.scan_read(*key))
 V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", V.SCAN_READ + "the page prints it whole")
+# A page whose clue window was never read (a Gale page) has no crop, but its cached leaf shows the print.
+reading.rename(reading.with_name("held-aside.json"))
+scan_crop._LISTINGS.clear()
+check("no reading, no crop", "no RapidOCR reading" in (refused("times-18826") or ""))
+check("the page leaf is shown instead", scan_crop.page_leaf("times-18826", cache) == d / "leaf_0015.jpg")
+check("a row read off a page with no reading passes", V.scan_read(*key))
+V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", "OCR misread: a letter")
+check("a misread row is still no scan read there", not V.scan_read(*key))
+V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", V.SCAN_READ + "the page prints it whole")
+try:
+    scan_crop.page_leaf("cryptic-29000", cache)
+    check("a puzzle not filed off a scan has no page", False)
+except scan_crop.NoCrop as why:
+    check("a puzzle not filed off a scan has no page", "not filed off" in str(why))
+try:
+    scan_crop.page_leaf("times-18844", cache)
+    check("a puzzle the ledger never filed has no page", False)
+except scan_crop.NoCrop as why:
+    check("a puzzle the ledger never filed has no page", "no verdict" in str(why))
+(d / "leaf_0015.jpg").rename(d / "leaf_gone.jpg")
+check("a page no longer cached fails the scan read", not V.scan_read(*key))
+(d / "leaf_gone.jpg").rename(d / "leaf_0015.jpg")
 filer.CACHE = tmp / "nowhere"
 check("a scan read with no scan to show fails", not V.scan_read(*key))
 # The id index: indexed lookups give what streaming the ledger gives, also after an append.
