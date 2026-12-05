@@ -71,7 +71,13 @@ SOLUTIONS = downloads.TIMES_JUMBO_SOLUTIONS
 DOCS = Path(os.path.expanduser("~/.cache/gale_inbox/docs.json"))
 SOLVED = "solved.jsonl"
 #: Bumped when the solution reading changes, so every filed puzzle is tried again.
-SOLVED_VERSION = 3
+#: SOLVED_VERSION 4: the solution grid is read with the cell classifier and the clues' counts (read_crop), as the Times and
+#: Gale grids are everywhere else (fa.CELLS_CLASSIFIED). Read without it, a word recogniser's whole-light reading stood
+#: whenever the word list knew it, and no light's cells were checked: timesjumbo-445's 2-down was filed CATER where the
+#: grid prints CHILL (cells C-H-I-L-L, every crossing agreeing), and 21 of its 72 lights stayed blank (long phrases,
+#: BICYCLE). A puzzle solved at an older version is read again once, its held answers (but not a hand-read one) taken
+#: over by the classified reading where that answers the light (solve_puzzle replace).
+SOLVED_VERSION = 4
 SOLUTION_PREFIX = PREFIX + "solution:"
 #: "Solution to Bank Holiday Jumbo 168", "Jumbo Corssword 169": the number after the word Jumbo.
 SOLUTION_REF = re.compile(r"\bjumbo\b\D{0,30}?(\d[\d,. ]{0,5})", re.IGNORECASE)
@@ -862,16 +868,18 @@ def told_apart(tied, pages):
     return cryptic if len(cryptic) == 1 else []
 
 
-def read_crop(path, index, box, crop, grid):
-    """{light id: answer} read off the solution grid at `box` of page `index` of `path`, saved as `crop`."""
+def read_crop(path, index, box, crop, grid, enums=None):
+    """{light id: answer} read off the solution grid at `box` of page `index` of `path`, saved as `crop`: the cells
+    classified (the print is the Times'), the clues' counts `enums` ({(number, direction): enumeration}) fitting what
+    it then leaves unread."""
     import trove_solution_ocr
     crop.parent.mkdir(parents=True, exist_ok=True)
     gi.images(Path(path))[index][0].crop(tuple(box)).save(crop)
-    answers, _ = trove_solution_ocr.read_answers(crop, grid, tight=True)
+    answers, _ = trove_solution_ocr.read_answers(crop, grid, tight=True, classify=True, enums=enums)
     return {f"{n}-{d}": w for (n, d), w in answers.items()}
 
 
-def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, reader=None, tool=TOOL, retake=False):
+def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, reader=None, tool=TOOL, retake=False, replace=False):
     """(verdict, new puzzle or None): `old`, the held puzzle this tool filed, with the answers of the
     solution page among `names` whose grid has its blocks. Only a blank light takes an answer that
     fits (merge_answers keep: blog and hand answers stand); refused when the reading does not fit the
@@ -892,7 +900,9 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
     (fit, index, box), name = best
     verdict.update(solutionFrom=name, fit=round(fit, 3))
     crop = Path(store) / "solutions" / f"{Path(name).stem}_{old['id']}.png"
-    answers = {k: v for k, v in reader(Path(solutions) / name, index, box, crop, grid).items() if v}
+    kw = {"enums": {(e["number"], e["direction"]): (e.get("clue") or {}).get("enumeration") for e in old["entries"]}} \
+        if reader is read_crop else {}
+    answers = {k: v for k, v in reader(Path(solutions) / name, index, box, crop, grid, **kw).items() if v}
     if not answers:
         verdict["refused"] = "no answer read off the solution grid"
         return verdict, None
@@ -911,7 +921,9 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
         verdict["retaken"] = True
         for e in new["entries"]:
             e["solution"] = None
-    changed = fa.merge_answers(new, reading, tool=tool, keep=True)
+    # `replace`: a puzzle solved by the unclassified reader (older SOLVED_VERSION) takes the classified reading's answers over its
+    # own where they differ; merge_answers still leaves a hand-read light (solutions.hand) and a held answer its crossings back.
+    changed = fa.merge_answers(new, reading, tool=tool, keep=not (replace or verdict.get("retaken")))
     verdict["read"] = len(answers)
     verdict["filled"] = len(changed)
     return verdict, (new if changed else None)
@@ -938,7 +950,7 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
         verdict.update(tried=names, refused="the puzzle is not held as this tool filed it")
     else:
         try:
-            found, new = solve_puzzle(old, todo, solutions, store, retake=retake)
+            found, new = solve_puzzle(old, todo, solutions, store, retake=retake, replace=0 < last.get("version", 0) < SOLVED_VERSION)
         except Exception as e:  # any raise: a bad page is a verdict
             found, new = {"tried": todo, "refused": f"crashed: {type(e).__name__}: {e}"}, None
             print(found["refused"], file=sys.stderr)
