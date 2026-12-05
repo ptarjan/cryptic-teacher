@@ -10,7 +10,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "answers no other answer crosses, off a solution grid no cell classifier checked, read again"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T22:12:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 IDS = Path(__file__).resolve().parent.parent / "data" / "lone_unvetted.json"
 
 
