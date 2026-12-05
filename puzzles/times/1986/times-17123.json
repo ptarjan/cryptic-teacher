@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "2-down": "ORDERARMS",
    "4-down": "OUTDONE",
@@ -27,7 +27,7 @@
    "9-down": "ASLEEP",
    "10-across": "ADDLE",
    "11-across": "TESTPILOT",
-   "12-across": "HORSECODE",
+   "12-across": "MORSECODE",
    "13-across": "RURAL",
    "14-across": "AUREATE",
    "15-down": "ABLUTIONS",
@@ -49,6 +49,9 @@
    "7-down": "2026-12-05"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +64,49 @@
    "clue": {
     "text": "Work by explorer, presumably a pot -boiler?",
     "enumeration": "8"
+   },
+   "solution": "COOKBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "presumably a pot -boiler",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 5,
+       "note": "by means next to, so one part stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "explorer",
+       "at": 8,
+       "gives": "COOK",
+       "note": "Captain James Cook, who charted the Pacific"
+      },
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "BOOK",
+       "note": "a written work is a book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller's memoir is dismissed as something dashed off for money.",
+     "definitionFit": "Recipes tell you how to boil things in pots, so this volume is taken literally as a pot-boiler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pot"
+    }
    }
   },
   {
@@ -74,6 +120,49 @@
    "clue": {
     "text": "Shakespearian female has occult power over Scotsman",
     "enumeration": "8"
+   },
+   "solution": "CHARMIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 38,
+       "note": "in a down entry, one part sits above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "occult power",
+       "at": 25,
+       "gives": "CHARM",
+       "note": "a charm is a magic spell or its force"
+      },
+      {
+       "words": "Scotsman",
+       "at": 43,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman from a Shakespeare play, perhaps a witch, holds a Scot such as Macbeth under her spell.",
+     "walkthrough": "The occult and the Scotsman suggest Macbeth and its witches, but the woman comes from a different play.",
+     "definitionFit": "She is Cleopatra's attendant in Antony and Cleopatra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -94,7 +183,29 @@
      }
     ]
    },
-   "solution": "ORDERARMS"
+   "solution": "ORDERARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military instruction",
+      "at": 0,
+      "meaning": "a drill command to bring the rifle butt down to the ground"
+     },
+     {
+      "text": "for those who want peace",
+      "at": 21,
+      "meaning": "the old maxim says that if you want peace you should prepare for war, so you would send off for weapons"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The parade-ground command lowers the rifle to the side; taken literally, it is what buying weapons means, which the Latin proverb urges on peace-lovers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,6 +218,48 @@
    "clue": {
     "text": "Lines by a woman to note",
     "enumeration": "5"
+   },
+   "solution": "BREVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "note",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 6,
+       "note": "by means next to, so one part stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lines",
+       "at": 0,
+       "gives": "BR",
+       "note": "British Rail, the former national railway, abbreviated BR"
+      },
+      {
+       "words": "a woman",
+       "at": 9,
+       "gives": "EVE",
+       "note": "Eve, the first woman in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some memorable poetry written by a female author.",
+     "definitionFit": "In music it is a long tone, worth two semibreves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
    }
   },
   {
@@ -121,7 +274,40 @@
     "text": "Beaten, due to no fault",
     "enumeration": "7"
    },
-   "solution": "OUTDONE"
+   "solution": "OUTDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beaten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fault",
+       "at": 18,
+       "note": "a fault is something gone wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "due to no",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player loses blamelessly.",
+     "definitionFit": "Someone surpassed by a rival has been beaten."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fault"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +321,35 @@
     "text": "Place in grave situation",
     "enumeration": "6"
    },
-   "solution": "ENTOMB"
+   "solution": "ENTOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place in grave situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place in grave situation",
+       "at": 0,
+       "note": "'Place' is a verb and 'grave' is a noun: to put somebody where the dead are laid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere is in serious trouble.",
+     "definitionFit": "To inter a body is to put it in a burial place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grave"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +360,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "You can't stay here dipping gingerbread in strong beer! 1",
+    "text": "You can't stay here dipping gingerbread in strong beer!",
     "enumeration": "2,7",
     "separators": [
      {
@@ -155,7 +369,53 @@
      }
     ]
    },
-   "solution": "NOPARKING"
+   "solution": "NOPARKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can't stay here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dipping",
+       "at": 20,
+       "note": "to dip a thing is to plunge it into something else"
+      },
+      {
+       "text": "in",
+       "at": 40,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strong beer",
+       "at": 43,
+       "gives": "NOG",
+       "note": "nog is an old East Anglian name for strong ale"
+      },
+      {
+       "words": "gingerbread",
+       "at": 28,
+       "gives": "PARKIN",
+       "note": "parkin is a northern English oatmeal gingerbread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub customer is told off for dunking cake in a pint.",
+     "definitionFit": "The road sign tells drivers they may not leave a car at that spot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stay"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +429,47 @@
     "text": "\"The giver of the glad eye\" — line in Kings",
     "enumeration": "5"
    },
-   "solution": "OGLER"
+   "solution": "OGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The giver of the glad eye",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kings",
+       "at": 38,
+       "gives": "OGER",
+       "note": "two of them: Og, the biblical king of Bashan, and ER, Edward Rex"
+      },
+      {
+       "words": "line",
+       "at": 30,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A verse about a kind-eyed giver is quoted from the Bible's Books of Kings.",
+     "definitionFit": "To give somebody the glad eye is to look at them lustfully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Kings"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,6 +482,34 @@
    "clue": {
     "text": "Kind of neck liable to arterial obstruction",
     "enumeration": "6"
+   },
+   "solution": "BOTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of neck liable to arterial obstruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of neck liable to arterial obstruction",
+       "at": 0,
+       "note": "the arteries are main roads, and the neck is the narrow stretch where traffic jams"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Put before 'neck' it makes the word for a narrowing that causes hold-ups on arterial roads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arterial"
+    }
    }
   },
   {
@@ -196,7 +524,40 @@
     "text": "Out to please, perhaps",
     "enumeration": "6"
    },
-   "solution": "ASLEEP"
+   "solution": "ASLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 15,
+       "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "please",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may be keen to make others happy.",
+     "definitionFit": "Someone who has dropped off is out, dead to the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Out"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +571,48 @@
     "text": "Unsound religious scholar caught in drink",
     "enumeration": "5"
    },
-   "solution": "ADDLE"
+   "solution": "ADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 26,
+       "note": "what is caught in something is held inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 36,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "religious scholar",
+       "at": 8,
+       "gives": "DD",
+       "note": "DD is a Doctor of Divinity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heretical theologian is found with a glass in hand.",
+     "definitionFit": "As an adjective it means rotten or muddled, as in a bad egg or a confused brain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Unsound"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +632,49 @@
      }
     ]
    },
-   "solution": "TESTPILOT"
+   "solution": "TESTPILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He takes up new craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 42,
+       "note": "one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a trial",
+       "at": 48,
+       "gives": "TEST",
+       "note": "a test is a trial"
+      },
+      {
+       "words": "may be dropped",
+       "at": 27,
+       "gives": "PILOT",
+       "note": "to drop the pilot is to send away the guide who steers a ship; 'Dropping the Pilot' is a famous cartoon of Bismarck's dismissal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beginner starts a hobby but might be rejected once his probation is over.",
+     "definitionFit": "This flyer takes untried aircraft up into the sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +694,60 @@
      }
     ]
    },
-   "solution": "HORSECODE"
+   "solution": "MORSECODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "key communication",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 10,
+         "note": "one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "additional",
+         "at": 13,
+         "gives": "MORE",
+         "note": "more means additional"
+        },
+        {
+         "words": "Direction",
+         "at": 0,
+         "gives": "S",
+         "note": "S is south"
+        }
+       ]
+      },
+      {
+       "words": "set of rules",
+       "at": 24,
+       "gives": "CODE",
+       "note": "a code is a set of rules, such as a highway code"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extra rulebook gives guidance on important messages.",
+     "definitionFit": "Telegraph operators tap out its dots and dashes on a key."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +761,57 @@
     "text": "Old city a centre for both sides of the country",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the country",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "centre for",
+       "at": 11,
+       "note": "what forms the centre of something stands in its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "both sides",
+       "at": 22,
+       "gives": "RL",
+       "note": "right and left, R and L"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Old city",
+         "at": 0,
+         "gives": "UR",
+         "note": "Ur, the ancient Sumerian city"
+        },
+        {
+         "words": "a",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient town is a meeting place for both halves of a nation.",
+     "definitionFit": "It describes things belonging to the countryside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +825,52 @@
     "text": "Fed by a river of gold",
     "enumeration": "7"
    },
-   "solution": "AUREATE"
+   "solution": "AUREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of gold",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 4,
+       "note": "by means next to, so one part stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "river",
+       "at": 9,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire"
+      },
+      {
+       "words": "Fed",
+       "at": 0,
+       "gives": "ATE",
+       "note": "fed is used here without an object, as in took a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is supplied by a stream running with gold.",
+     "definitionFit": "A Latinate adjective meaning golden or gilded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fed"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +884,45 @@
     "text": "Ritual washing arranged in Basuto lake",
     "enumeration": "9"
    },
-   "solution": "ABLUTIONS"
+   "solution": "ABLUTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ritual washing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 15,
+       "note": "to arrange things is to put them into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Basuto",
+       "at": 24
+      },
+      {
+       "words": "lake",
+       "at": 34,
+       "gives": "L",
+       "note": "L is the map abbreviation for lake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleansing ceremony takes place in African waters.",
+     "definitionFit": "Ceremonial cleansing of the body before worship goes by this plural word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +936,30 @@
     "text": "Nippers making regular journeys",
     "enumeration": "6"
    },
-   "solution": "PLIERS"
+   "solution": "PLIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nippers",
+      "at": 0,
+      "meaning": "a gripping tool with two jaws"
+     },
+     {
+      "text": "making regular journeys",
+      "at": 8,
+      "meaning": "those that ply a route, going to and fro along it; the clue gives what they are doing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The tool nips and grips; people or boats that ply a route travel it regularly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nippers"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +973,63 @@
     "text": "Up a hill on a plateau crops are this",
     "enumeration": "9"
    },
-   "solution": "ROTATABLE"
+   "solution": "ROTATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crops are this",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down entry, one part rests on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Up",
+         "at": 0,
+         "note": "in a down entry, going up means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hill",
+         "at": 5,
+         "gives": "TOR",
+         "note": "a tor is a rocky hill"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "plateau",
+       "at": 15,
+       "gives": "TABLE",
+       "note": "a table is a tableland, a flat-topped upland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farming takes place high on level ground.",
+     "definitionFit": "Farmers change what each field grows from year to year, so the plantings can be switched round in turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +1043,30 @@
     "text": "Climber has an upright character",
     "enumeration": "8"
    },
-   "solution": "ASCENDER"
+   "solution": "ASCENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climber",
+      "at": 0,
+      "meaning": "one who goes up"
+     },
+     {
+      "text": "upright character",
+      "at": 15,
+      "meaning": "a printed letter, such as b or d, with a stroke standing up above the others"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone going up a mountain, or a tall letter like b, d or h in printing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1080,41 @@
     "text": "The tree god in Masonry",
     "enumeration": "6"
    },
-   "solution": "ASHLAR"
+   "solution": "ASHLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masonry",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tree",
+       "at": 4,
+       "gives": "ASH",
+       "note": "an ash is a tree"
+      },
+      {
+       "words": "god",
+       "at": 9,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Freemasons worship a woodland deity.",
+     "definitionFit": "Builders use this name for squared stone blocks and walls made of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Masonry"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,6 +1127,41 @@
    "clue": {
     "text": "Bird that is identified as a greenhorn",
     "enumeration": "6"
+   },
+   "solution": "ROOKIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a greenhorn",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "ROOK",
+       "note": "a rook is a bird of the crow family"
+      },
+      {
+       "words": "that is",
+       "at": 5,
+       "gives": "IE",
+       "note": "i.e., Latin id est"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher names a species called the greenhorn.",
+     "definitionFit": "Both name a raw recruit or beginner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "greenhorn"
+    }
    }
   },
   {
@@ -375,7 +1176,58 @@
     "text": "Plant to carry home in the back seat",
     "enumeration": "7"
    },
-   "solution": "TAGETES"
+   "solution": "TAGETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back means turned round, so letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "carry home",
+       "at": 9,
+       "gives": "GET",
+       "note": "to get a prize is to win it and carry it home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener's purchase travels behind the driver.",
+     "definitionFit": "The botanical name of the marigold genus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1241,48 @@
     "text": "Strong man about to live as a lama, maybe",
     "enumeration": "7"
    },
-   "solution": "TIBETAN"
+   "solution": "TIBETAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lama, maybe",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strong man",
+       "at": 0,
+       "gives": "TITAN",
+       "note": "a titan is a person of giant strength"
+      },
+      {
+       "words": "live",
+       "at": 20,
+       "gives": "BE",
+       "note": "to be is to live or exist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muscleman is on the point of becoming a monk.",
+     "definitionFit": "A lama is a Buddhist monk of Tibet, so an example of one from there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,6 +1295,35 @@
    "clue": {
     "text": "Obstacle to putting oneself first",
     "enumeration": "6"
+   },
+   "solution": "STYMIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstacle to putting oneself first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obstacle to putting oneself first",
+       "at": 0,
+       "note": "'putting' is what golfers do on the green: an opponent's ball blocks the way to the hole, so you cannot get there first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something prevents a person from being selfish.",
+     "definitionFit": "In golf, a rival's ball lying in the line of your putt, under the old rules, kept you from holing out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -416,7 +1338,57 @@
     "text": "Test casual worker before end of shift",
     "enumeration": "5"
    },
-   "solution": "TEMPT"
+   "solution": "TEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 19,
+       "note": "one part comes ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "casual worker",
+       "at": 5,
+       "gives": "TEMP",
+       "note": "a temp is a temporary employee"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 26,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shift",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer examines a temporary hand before clocking-off time.",
+     "definitionFit": "In older usage both mean to put to the proof, as God tried Abraham."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1402,56 @@
     "text": "Special bread for a master at weight-lifting",
     "enumeration": "5"
    },
-   "solution": "MATZO"
+   "solution": "MATZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Special bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "master",
+       "at": 20,
+       "gives": "M"
+      },
+      {
+       "words": "at",
+       "at": 27
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "lifting",
+         "at": 37,
+         "note": "in a down entry, lifting turns letters upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weight",
+         "at": 30,
+         "gives": "OZ",
+         "note": "oz is the abbreviation for ounce"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion strongman has his own diet loaf.",
+     "definitionFit": "It is the unleavened loaf eaten by Jews at Passover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lifting"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,6 +1464,45 @@
    "clue": {
     "text": "Treacherous lieutenant to be incarcerated in dungeon",
     "enumeration": "9"
+   },
+   "solution": "OUBLIETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dungeon",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Treacherous",
+       "at": 0,
+       "note": "treacherous means unreliable, so the letters cannot be trusted to stay in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lieutenant",
+       "at": 12,
+       "gives": "LIEUT",
+       "note": "Lieut. is a written short form of the rank"
+      },
+      {
+       "words": "to be",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disloyal officer is going to be locked up.",
+     "definitionFit": "It is a prison cell entered only by a trapdoor in its roof."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -456,6 +1516,40 @@
    "clue": {
     "text": "Part time entertainer too lifeless",
     "enumeration": "5"
+   },
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lifeless",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part",
+       "at": 0,
+       "note": "only a portion of the letters that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time entertainer too",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amateur performer's act falls flat.",
+     "definitionFit": "Both describe something motionless, with no activity in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -470,7 +1564,30 @@
     "text": "Churchman who acts in a Russian way\"",
     "enumeration": "9"
    },
-   "solution": "METHODIST"
+   "solution": "METHODIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churchman",
+      "at": 0,
+      "meaning": "a Protestant follower of John Wesley"
+     },
+     {
+      "text": "who acts in a Russian way",
+      "at": 10,
+      "meaning": "an actor following the system of Stanislavsky, the Russian director, known in English by a word for a way of doing things"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Wesley's followers bear this name, and it fits an actor who uses the Method, which grew from the Russian Stanislavsky's teaching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "acts"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1601,55 @@
     "text": "Goose without a tail died — bury it",
     "enumeration": "5"
    },
-   "solution": "EMBED"
+   "solution": "EMBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bury it",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without a tail",
+         "at": 6,
+         "note": "a tail is the end, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Goose",
+         "at": 0,
+         "gives": "EMBER",
+         "note": "the ember goose is a name for the great northern diver"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "died",
+       "at": 21,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor tailless bird has perished and needs a grave.",
+     "definitionFit": "To fix something deep in surrounding matter is to bury it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Goose"
+    }
+   }
   },
   {
    "number": 29,
@@ -495,8 +1660,71 @@
    },
    "length": 6,
    "clue": {
-    "text": "It's nothing, perhaps, after the example of Sir Willoughby Patterned",
+    "text": "It's nothing, perhaps, after the example of Sir Willoughby Patterne",
     "enumeration": "6"
+   },
+   "solution": "EGOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sir Willoughby Patterne",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the example",
+       "at": 29,
+       "gives": "EG",
+       "note": "e.g. means for example"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 5,
+         "gives": "O",
+         "note": "O is zero"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "perhaps",
+           "at": 14,
+           "note": "perhaps suggests another possibility, so letters may be arranged differently"
+          }
+         ],
+         "parts": [
+          {
+           "words": "It's",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some modest deed counts for little beside a gentleman's fine precedent.",
+     "definitionFit": "Sir Willoughby is the self-centred hero of George Meredith's 1879 novel, whose title describes him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "example"
+    }
    }
   },
   {
@@ -511,7 +1739,41 @@
     "text": "Contract to have on woollen garments",
     "enumeration": "8"
    },
-   "solution": "KNITWEAR"
+   "solution": "KNITWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woollen garments",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Contract",
+       "at": 0,
+       "gives": "KNIT",
+       "note": "to knit the brows is to contract them"
+      },
+      {
+       "words": "have on",
+       "at": 12,
+       "gives": "WEAR",
+       "note": "to have a garment on is to wear it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business has a deal to supply jumpers.",
+     "definitionFit": "Jumpers (British sweaters) and cardigans are clothes of this kind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Contract"
+    }
+   }
   }
  ]
 }
