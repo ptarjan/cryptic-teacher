@@ -20001,23 +20001,66 @@ def window_cut(readings, edge):
                >= crop_window.CUT for r in readings)
 
 
+#: RING_LIFT_ROWS: a window whose top cuts the heading row (the scan's title box lies under the heading) is raised a line at a
+#: time, this many lines at most, until its words hold the ACROSS heading. RING_MIN_STARTS: the fewest words whose left edges
+#: make a column's own (a heading or a lone word is not one).
+RING_LIFT_ROWS, RING_MIN_STARTS = 3, 3
+#: An ACROSS heading however the reader joined it to the puzzle number or a stray mark ("No.4.801 ACR0SS", "3ACROSS").
+_RING_ACROSS = re.compile(r"\W*(ACR[O0U]SS|AC\w{1,2}\W{0,2}SS\W*$)", re.I)
+
+
+_RING_LEAD = re.compile(r"\d{1,2}(?:\W|[A-Za-z])")
+
+
+def ring_heading(text):
+    """Whether a word's text is an ACROSS heading (case-exact when the number is glued before it)."""
+    return bool(_RING_ACROSS.match(text) or clue_text.numbered_heading(text) == "ACROSS"
+                or re.search(r"(?<![A-Za-z])ACR[O0U]SS\W*$", text))
+
+
+def ring_start_columns(words, x0, reach):
+    """[(left, right)] clue columns of `words` found from the clusters of their left edges (justified columns start every clue at
+    one x, so merged lines that hide the gutters still show them): the starts are split at gaps over half the widest gap, clusters
+    under RING_MIN_STARTS words dropped, each column running from its leftmost start to the next one's less RING_FOOT."""
+    xs = sorted(w[0] for w in words if _RING_LEAD.match(w[4]))  # a clue's number opens its line: the column's own left edge
+    if len(xs) < 2:
+        return []
+    gaps = [b - a for a, b in zip(xs, xs[1:])]
+    cut = max(gaps) / 2
+    groups = [[xs[0]]]
+    for gap, x in zip(gaps, xs[1:]):
+        if gap > cut:
+            groups.append([x])
+        else:
+            groups[-1].append(x)
+    lefts = [g[0] for g in groups if len(g) >= RING_MIN_STARTS]
+    return [(max(x0, a), (b - RING_FOOT if b is not None else reach)) for a, b in zip(lefts, lefts[1:] + [None])]
+
+
 def ringed_columns(img, gbox, title, key, paper):
     """The BandLeft of a clues-above page whose clue columns stand over the grid and run on right of it (RINGED_COLUMNS), or
-    None: its edges are the columns' gutters, its crop the block from the title down to the grid's foot, the grid blanked."""
+    None: its edges are the columns' gutters (else the clusters of their left edges), its crop the block from the title down to
+    the grid's foot, the grid blanked."""
     gx0, gy0, gx1, gy1 = gbox
     gw = gx1 - gx0
     if not 0 <= gy0 - title[3] <= gw:
         return None
-    top = max(0, int(title[1]) - 10)
     x0 = max(0, int(gx0 - paper.margin))
     reach = min(img.width, int(gx1 + RING_REACH * gw))
-    crop = BandCrop((x0, int(gy1 + RING_FOOT), reach))
-    crop.top = top
-    probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.{reader_key('ch')}.json", None, paper.margin, None,
-                        crop, None, None, None)
-    words = [w for ws in probe for w in ws]
-    across = [w for w in words if w[1] < gy0 - 5 and w[0] < gx0 + 0.5 * gw
-              and (re.match(r"\W*(ACR[O0U]SS|AC\w{1,2}\W{0,2}SS\W*$)", w[4], re.I) or clue_text.numbered_heading(w[4]) == "ACROSS")]
+    top0 = max(0, int(title[1]) - 10)
+    lift = 0
+    for _ in range(RING_LIFT_ROWS + 1):
+        top = max(0, top0 - lift)
+        crop = BandCrop((x0, int(gy1 + RING_FOOT), reach))
+        crop.top = top
+        probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.{reader_key('ch')}.json", None, paper.margin, None,
+                            crop, None, None, None)
+        words = [w for ws in probe for w in ws]
+        across = [w for w in words if w[1] < gy0 - 5 and w[0] < gx0 + 0.5 * gw and ring_heading(w[4])]
+        if across or not words:
+            break
+        heights = sorted(w[3] - w[1] for w in words)
+        lift += max(1, int(heights[len(heights) // 2]))
     downs = [w for w in words if top <= w[1] <= gy1 and w[0] >= gx1 - RING_DOWN_AT * gw and re.match(r"\W*D[O0]WN\W*$", w[4], re.I)]
     if not across or not downs:
         return None
@@ -20034,22 +20077,30 @@ def ringed_columns(img, gbox, title, key, paper):
             runs.append((x0 + start, x0 + k))
             start = None
     inked = [(a, b) for a, b in zip([x0] + [r[1] for r in runs], [r[0] for r in runs] + [reach]) if b > a]
-    if not inked:
-        return None
-    widths = sorted(b - a for a, b in inked)
-    median = widths[len(widths) // 2]
-    spans, last = [], None
-    for a, b in inked:
-        if b - a < median / 2:
-            continue
-        if last is not None and a - last > median / 2:
-            break
-        spans.append((a, b))
-        last = b
-    if len(spans) < RING_MIN_COLUMNS or spans[-1][0] < gx1 - RING_BESIDE * gw:
-        return None
-    if not any(a - RING_FOOT <= w[0] < b + RING_FOOT for w in downs for a, b in spans[-1:]):
-        return None
+
+    def column_spans(inked):
+        if not inked:
+            return []
+        widths = sorted(b - a for a, b in inked)
+        median = widths[len(widths) // 2]
+        spans, last = [], None
+        for a, b in inked:
+            if b - a < median / 2:
+                continue
+            if last is not None and a - last > median / 2:
+                break
+            spans.append((a, b))
+            last = b
+        return spans
+
+    def beside(spans):
+        return len(spans) >= RING_MIN_COLUMNS and spans[-1][0] >= gx1 - RING_BESIDE * gw \
+            and any(a - RING_FOOT <= w[0] < b + RING_FOOT for w in downs for a, b in spans[-1:])
+    spans = column_spans(inked)
+    if not beside(spans):
+        spans = ring_start_columns([w for w in words if top <= w[1] < gy1], x0, reach)
+        if not beside(spans):
+            return None
     edges = [x0, *[(a[1] + b[0]) // 2 for a, b in zip(spans, spans[1:])], spans[-1][1] + RING_FOOT]
     out = BandLeft((x0, None, crop[1]))
     out.edges, out.top, out.crop = tuple(edges), top, crop
