@@ -998,13 +998,13 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
             continue
         if last is None:
             # No number read in the Down list (a print whose list lost them
-            # all): the page's own numbered clues are taken when they are what
+            # all; with no list read there is nothing to continue): the page's own numbered clues are taken when they are what
             # the list lacked, by the count test the unnumbered page gets.
             numbered = numbered_clues(lines)
             import clues_only
             def lengths(items):
                 return [clue_text.count_total(c["enumeration"]) or None for c in items]
-            if (numbered and all(c["enumeration"] for c in numbered)
+            if (down and numbered and all(c["enumeration"] for c in numbered)
                     and clues_only.implausible_lengths([], lengths(down + found + numbered)) is None):
                 found += numbered
             continue
