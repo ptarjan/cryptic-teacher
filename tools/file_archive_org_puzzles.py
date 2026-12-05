@@ -9679,8 +9679,9 @@ def indy_titled(d, found):
         if votes:
             n = min(votes, key=lambda n: (-len(votes[n]), abs(n - want)))
             return {**found, "puzzles": [{"number": n, "leaf": leaf, "box": boxes[n], "titleReadBy": sorted(votes[n])}],
-                    INDY_TITLE_READ: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True}
-    return {**found, INDY_LOOKED: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True}
+                    INDY_TITLE_READ: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True,
+                    INDY_STACKED_LOOKED: True}
+    return {**found, INDY_LOOKED: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True, INDY_STACKED_LOOKED: True}
 
 
 #: The key of a Gale Independent scan indy_titled read after INDY_TWO_LINE's rule (titled or not): its rescan is done.
@@ -9688,6 +9689,8 @@ INDY_TWO_LINE_LOOKED = "indyTwoLine"
 #: The key of a Gale Independent scan indy_titled read after INDY_HEAD_POOLED's rules (the banner's fuzzy spelling, one reader's whole
 #: heading, the page readers pooled): its rescan is done.
 INDY_HEAD_POOLED_LOOKED = "indyPooled"
+#: The key of a Gale Independent scan indy_titled read with the stacked banner and the 1-3 figure number (indy_stacked_banners): its rescan is done.
+INDY_STACKED_LOOKED = "indyStacked"
 
 
 #: The Independent's 1993-94 heading, split over lines: "THE INDEPENDENT Crossword" in big capitals, and apart from it (under it,
@@ -9696,8 +9699,10 @@ INDY_HEAD_POOLED_LOOKED = "indyPooled"
 #: readers also running the neighbouring column's words onto the banner's line (r314 11-27: 186 of 188 pages 1993-12..1994-12, a
 #: crossword on each). INDY_TWO_LINE_TITLE opens the banner, INDY_TWO_LINE_NUMBER the number line.
 INDY_TWO_LINE_TITLE = re.compile(r"INDEP", re.IGNORECASE)
-INDY_TWO_LINE_NUMBER = re.compile(r"^\W{0,3}(?:[Nn]|\[|\()?[A-Za-z0]?[.,:;]?\s*(\d{4})(?!\d)(.*)$")
-INDY_TWO_LINE_STRICT = re.compile(r"^\W{0,3}[Nn][oO0][.,:;]?\s*(\d{4})(?!\d)(.*)$")
+#: The number's figures are any count up to four (INDY_NUMBER_FIGURES): the paper numbered 1-999 in its first three years (1986-89),
+#: and the paper's slack round the date's number is what keeps a stray figure out.
+INDY_TWO_LINE_NUMBER = re.compile(r"^\W{0,3}(?:[Nn]|\[|\()?[A-Za-z0]?[.,:;]?\s*(\d{1,4})(?!\d)(.*)$")
+INDY_TWO_LINE_STRICT = re.compile(r"^\W{0,3}[Nn][oO0][.,:;]?\s*(\d{1,4})(?!\d)(.*)$")
 #: The setter's "by": a word of its own or glued to a capitalised name ("byPhi", the run-together reader).
 INDY_BY = re.compile(r"\W*[bB][yY](?:\b|(?=[A-Z]))")
 #: How far under its banner's top, in banner heights, the number line may stand (the Saturday coupon between them: 5 heights).
@@ -9728,6 +9733,27 @@ def edit_distance_within(a, b, limit):
     return prev[-1] <= limit
 
 
+def indy_stacked_banners(lines):
+    """[box] of each banner printed on two lines, "THE INDEPENDENT" over "CROSSWORD" (the 1987-88 heading: the readers give a line
+    each): a line with the INDEP stem (INDY_TWO_LINE_TITLE) and, starting under it within its own height and no further left than
+    half its width before it, no further right than its right edge, a line of nine letters at most two edits from CROSSWORD."""
+    def box(ws):
+        return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
+    out = []
+    for top in lines:
+        if not INDY_TWO_LINE_TITLE.search(re.sub(r"\W", "", " ".join(str(w[4]) for w in top))):
+            continue
+        tx0, ty0, tx1, ty1 = box(top)
+        for low in lines:
+            letters = re.sub(r"\W", "", " ".join(str(w[4]) for w in low)).upper()
+            lx0, ly0, lx1, ly1 = box(low)
+            if low is not top and 8 <= len(letters) <= 10 and edit_distance_within(letters, "CROSSWORD", 2) \
+                    and 0 <= ly0 - ty0 <= 2 * (ty1 - ty0) and tx0 - (tx1 - tx0) / 2 <= lx0 and lx1 <= tx1 + (tx1 - tx0) / 2:
+                out.append((min(tx0, lx0), ty0, max(tx1, lx1), ly1))
+                break
+    return out
+
+
 def indy_two_line(lines, want, whole=None):
     """[(number, box)] of the split Independent headings in `lines`: a line opening "No. NNNN" (any misread of "No", or none),
     NNNN within the paper's slack of `want`, with "by <setter>" after it on the line or beside it on the same row, under a
@@ -9739,7 +9765,7 @@ def indy_two_line(lines, want, whole=None):
 
     def box(ws):
         return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
-    banners = [box(ws) for ws in lines if indy_banner_text(text(ws))]
+    banners = [box(ws) for ws in lines if indy_banner_text(text(ws))] + indy_stacked_banners(lines)
     found = []
     for ws in lines:
         for k in range(len(ws)):
