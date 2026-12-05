@@ -53,12 +53,14 @@ RESET_AT=0 LANDING_FILE="$tree/landing"   # the script sets them at its top leve
 eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
 declare -A SHAPE_RULE_OF=()  # pool_what reads the rule that listed a puzzle; the script declares it at top level
-ROUND_LAUNCHED=0            # pool_launch counts into it; the script sets it at top level
+declare -A FILL_DEFERRED=()  # pool_fill_kept keeps the ids whose fill waits for the media disk; the script declares it
+FILL_RETRY_SECS=1800
+ROUND_LAUNCHED=0           # pool_launch counts into it; the script sets it at top level
 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets these at top level; run_pool and REEXEC_VARS read them
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
           pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_adopted_done pool_nothing_due \
-          needs_solve solve_applied resumed_first reload_due; do
+          needs_solve solve_applied pool_fill_kept resumed_first reload_due; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
   eval "$block"
@@ -185,7 +187,9 @@ python3() {
     tools/failed_inputs.py) : ;;
     # `running daily annotate:<id>`: the nightly's unit for DAILY_HELD holds its lock
     tools/unit_queue.py) [ "$2 $3 $4" = "running daily annotate:${DAILY_HELD:-none}" ] ;;
-    tools/apply_solution.py) echo "applied $2 $*" >>"$EVENTS" ;;
+    tools/apply_solution.py) echo "applied $2 $*" >>"$EVENTS"
+      [ "${APPLY_RC:-0}" = 75 ] && echo "deferred: media disk not mounted (/Volumes/Media)"
+      return "${APPLY_RC:-0}" ;;
     tools/provenance.py) echo "Trailer: x" ;;
     tools/solve_misses.py) [ "$2" = keep-log ] ;;
     tools/annotate_check.py)
@@ -297,6 +301,37 @@ stage_puzzle "$HELD_ID"
 check "a clues-only solve stages its grid and its clues-only file's removal" \
   "staged -- puzzles/${HELD_ID%-*}/*/$HELD_ID.json clues_only/*/$HELD_ID.json" \
   "$(grep '^staged' "$EVENTS")"
+
+# A finished fill kept because the media disk was away (worker_apply's 4) is applied at the
+# next launch of its puzzle, before any model call; while the disk is still away it is kept
+# and asked about once, not at every re-plan.
+KEPT="pooltest-$$-kept"
+mkdir -p "$tree/tools"
+keep_fill() {
+  echo "sid-kept solve" >"$RUNS/$KEPT.sid"; echo '{}' >"$RUNS/$KEPT.fill"; : >"$RUNS/$KEPT.deferred"
+  echo opus >"$RUNS/$KEPT.model"; echo medium >"$RUNS/$KEPT.effort"   # kept with the fill (run_claude wrote them)
+  echo '{}' >"$tree/tools/_ann_$KEPT.json"
+  : >"$EVENTS"
+}
+launch_kept() { WAVE_WHAT=Annotate; pushd "$tree" >/dev/null; pool_launch "$KEPT" >/dev/null 2>&1; popd >/dev/null; }
+keep_fill
+launch_kept
+check "a kept fill is applied, its hints put back and the puzzle committed, with no run" \
+  "applied hints ok" \
+  "$(awk -v id="$KEPT" '$1 == "applied" && $2 == id { printf "applied " } $1 == "hints" && $2 == id { printf "hints " }
+                       $1 == "ok" && $2 == id { printf "ok" } $1 == "start" && $2 == id { printf "START" }' "$EVENTS")"
+check "and its fill is gone once applied" "gone" "$([ -e "$RUNS/$KEPT.fill" ] && echo kept || echo gone)"
+keep_fill
+APPLY_RC=75
+launch_kept
+check "with the disk still away it is tried, kept and marked, with no run and nothing committed" \
+  "applied kept deferred" \
+  "$(awk -v id="$KEPT" '$1 == "applied" && $2 == id { printf "applied " } ($1 == "ok" || $1 == "start") && $2 == id { printf "WRONG" }' "$EVENTS")$([ -s "$RUNS/$KEPT.fill" ] && echo kept) $([ -e "$RUNS/$KEPT.deferred" ] && echo deferred)"
+launch_kept
+check "and is not tried again within the retry window" "1" "$(grep -c "^applied $KEPT" "$EVENTS")"
+APPLY_RC=0
+rm -f "$RUNS/$KEPT".* "$tree/tools/_ann_$KEPT.json"
+: >"$EVENTS"
 # The re-plan blocks the shell for minutes on a loaded machine, so a reordering
 # pool re-plans once per POOL_SYNC_SECS, not at each checkpoint.
 : >"$EVENTS"
@@ -468,6 +503,7 @@ wave_width() { echo 3; }
 past_deadline() { false; }
 pool_pressed() { false; }   # the machine's own memory pressure is not the test's
 needs_solve() { false; }
+pool_fill_kept() { return 1; }   # no kept fill here (tested above)
 worker_put_back() { :; }
 worker_kind() { echo; }
 worker_implausible() { false; }

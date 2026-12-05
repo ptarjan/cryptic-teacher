@@ -593,6 +593,26 @@ run_claude() {
 # Whether pool_launch should have the run solve the puzzle before annotating it.
 needs_solve() { python3 tools/prereset_plan.py --unsolved "$1"; }
 
+declare -A FILL_DEFERRED=()  # id -> $SECONDS when its fill's check was deferred (media disk away)
+FILL_RETRY_SECS="${FILL_RETRY_SECS:-1800}"
+# Before a model call for id $1: a finished fill kept by a deferral (worker_apply's 4) is applied
+# and its puzzle committed, with no run. 0 when the id is handled here (applied, refused, or still
+# deferred, in which case it waits FILL_RETRY_SECS); 1 when it needs a launch as usual. Needs its
+# annotation file in this tree: without it the conversation is resumed to write it again.
+pool_fill_kept() {
+  local id="$1" at_s="${FILL_DEFERRED[$id]:-}"
+  [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && worker_fill_deferred "$RUNS/$id.sid" || return 1
+  if [ -n "$at_s" ] && [ $((SECONDS - at_s)) -lt "$FILL_RETRY_SECS" ]; then
+    echo "  [$id] skipped: its finished fill waits for the media disk"
+    return 0
+  fi
+  [ -s "tools/_ann_$id.json" ] || return 1
+  rm -f "$RUNS/$id.deferred"
+  echo "  [$id] applying its kept fill, no model call"
+  if solve_applied "$id"; then commit_puzzle "$id" "$(pool_what "$id")"; fi
+  return 0
+}
+
 # A finished solving run: tools/puzzle_worker.sh checks its fill again from the
 # committed puzzle and puts the run's annotations back on it. A rejected one
 # ships nothing and is recorded in the solve ledger, which keeps it out of the
@@ -611,6 +631,12 @@ solve_applied() {
       3) # Mendable (worker_mendable): resumed next, its note and fill kept.
          rm -f "$verdict"
          queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at}")
+         return 1 ;;
+      4) # The media disk is away: the fill, its conversation and its annotation file are kept,
+         # nothing is recorded, and pool_launch applies the fill before any model call, but not
+         # again for FILL_RETRY_SECS, so an outage is not asked about at every re-plan.
+         FILL_DEFERRED[$id]=$SECONDS
+         rm -f "$verdict"
          return 1 ;;
       *) echo "  [$id] solve rejected, nothing it wrote ships: $(worker_verdict_line "$verdict" | cut -c1-200)"
          rm -f "$verdict"
@@ -770,6 +796,8 @@ pool_launch() {
   # A Gale Telegraph page's Quick clue list filed as the cryptic's: recorded and held for the reread, no session.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
     worker_quickset "$id" && return 1
+  # A finished fill the media disk's absence kept (worker_apply's 4) is applied now, before any model call.
+  pool_fill_kept "$id" && return 1
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches

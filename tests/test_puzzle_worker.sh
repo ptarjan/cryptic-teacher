@@ -114,6 +114,7 @@ flow() (   # mode: accepted | refused | nofill | nohints | badhints | mend-nofil
     echo "python3 $*" >>"$EVENTS"
     case "$1" in
       tools/apply_solution.py)
+        [ "$MODE" = deferred ] && { echo "deferred: media disk not mounted (/Volumes/Media)"; return 75; }
         [ "$MODE" = refused ] && { echo "REJECTED — 1 problem(s), nothing written:"; echo "  1-across: crossing disagrees"; return 1; }
         # azed-2578 and listener-4 as the burn's check printed them (12-03, 10-09)
         [ "$MODE" = mend-noans ] && { echo "REJECTED — 3 problem(s), nothing written:"; echo "  27-down: no answer given"; echo "  31-down: 'HYA' is 3 letters, grid wants 4"; echo "  27-down: no definition given"; return 1; }
@@ -142,6 +143,9 @@ flow() (   # mode: accepted | refused | nofill | nohints | badhints | mend-nofil
   echo "applied=$?"
   echo "note=$(head -1 "$stub/note" 2>/dev/null | cut -c1-40)"
   echo "ann=$([ -e "tools/_ann_$id.json" ] && echo kept || echo gone)"
+  echo "fill=$([ -s "$fill" ] && echo kept || echo gone)"
+  # (this sid file has no .sid suffix, so its marker is beside it as <sidfile>.deferred)
+  echo "deferred=$([ -e "$sidfile.deferred" ] && echo yes || echo no)"
 )
 got() { sed -n "s/^$1=//p" <<<"$out"; }
 
@@ -170,6 +174,17 @@ check "and recorded in the solve ledger as judged, with the applier's reason" \
 check "its puzzle and rows discarded" "$(grep -c '^discard pw-test' <<<"$events")" "1"
 check "its hints never applied" "$(grep -c 'tools/annotate_check.py' <<<"$events")" "0"
 check "and its annotation file gone, so no later run builds on it" "$(got ann)" "gone"
+
+out=$(flow deferred)
+events=$(cat "$stub/events")
+check "a fill the applier could not check for the media disk is deferred" "$(got applied)" "4"
+check "its fill is kept, for the next launch to apply" "$(got fill)" "kept"
+check "marked as deferred, so the next launch applies it before a model call" "$(got deferred)" "yes"
+check "its annotation file is kept" "$(got ann)" "kept"
+check "nothing is recorded, discarded or alerted" "$(grep -c 'failed_inputs\|^discard\|^alert' <<<"$events")" "0"
+check "and its hints are not put back yet" "$(grep -c 'tools/annotate_check.py' <<<"$events")" "0"
+out=$(flow accepted)
+check "an applied fill is not marked deferred" "$(got deferred)" "no"
 
 out=$(flow nohints)
 events=$(cat "$stub/events")

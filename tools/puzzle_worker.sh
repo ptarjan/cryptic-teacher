@@ -76,7 +76,13 @@ worker_runs() {   # job -> its record directory, made if missing
 }
 worker_forget() {   # sidfile
   local rec="${1%.sid}"
-  rm -rf "$rec.sid" "$rec.tree" "$rec.fill" "$rec.aside" "$rec.mended" "$rec.bag" "$rec.turns"
+  rm -rf "$rec.sid" "$rec.tree" "$rec.fill" "$rec.aside" "$rec.mended" "$rec.bag" "$rec.turns" "$rec.deferred"
+}
+# Whether sid file $1's record holds a finished fill that worker_apply could not
+# check because the media disk was away (it returned 4): the fill is applied
+# again, with its .model/.effort, before the puzzle is given a model call.
+worker_fill_deferred() {   # sidfile
+  [ -e "${1%.sid}.deferred" ] && [ -s "${1%.sid}.fill" ]
 }
 # The puzzles conversation $1 (a sid file) is working: the ones its bag still
 # lists, or just its own id when it is not a bag.
@@ -380,7 +386,9 @@ worker_verdict_line() {   # file
 # back on top by tools/annotate_check.py. So what ships is a fill the applier
 # accepted with the hints built on it. The verdict goes to $4; $5 is the run's
 # sid file. 0 when the fill and its hints went in. Otherwise the puzzle, its
-# rows and the run's annotation files are discarded, and the return is 2 when
+# rows and the run's annotation files are discarded, and the return is 4, nothing
+# discarded or recorded, when the media disk is away: the fill is kept for the
+# next launch (worker_fill_deferred). The return is 2 when
 # the hints did not land (alerted, and recorded against the puzzle's inputs
 # when the validator refused them); for a refused fill the solve ledger
 # (tools/failed_inputs.py) records the rejection so the puzzle is not tried
@@ -403,7 +411,19 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   restore_puzzle "$id"
   if [ -s "$fill" ]; then
     # --no-reindex: the index is the caller's to rebuild when its run ends.
-    if python3 tools/apply_solution.py "$id" --fill "$fill" --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-}" --no-reindex >"$verdict" 2>&1; then
+    python3 tools/apply_solution.py "$id" --fill "$fill" --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-}" --no-reindex >"$verdict" 2>&1
+    rc=$?
+    # The media disk is away (downloads.py: "deferred: media disk not mounted", 75):
+    # the applier never judged the fill, so it is no verdict on the puzzle. The fill
+    # (and its .model/.effort), the conversation and the annotation file are kept,
+    # nothing is recorded, and the next launch applies the fill before any model call
+    # (worker_fill_deferred).
+    if [ "$rc" -eq 75 ]; then
+      echo "  [$id] the media disk is away, so the fill is kept and applied at the next launch: $(worker_verdict_line "$verdict" | cut -c1-200)"
+      : >"${sidfile%.sid}.deferred"
+      return 4
+    fi
+    if [ "$rc" -eq 0 ]; then
       # The solver's own account outlives the run, for the miss diagnosis to
       # read when the paper's key grades it.
       python3 tools/solve_misses.py keep-log "$id" "$log"

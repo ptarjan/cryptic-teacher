@@ -689,6 +689,12 @@ unit_annotate() {  # id [solve]
         worker_apply "$num" "$fill" "$run_log" "$verdict" "$sidfile"
         applied=$?
         cat "$verdict"
+        # 4: the media disk is away. The fill and the conversation are kept for the next unit
+        # given this puzzle (worker_put_back resumes it); no alert, nothing recorded.
+        if [ "$applied" -eq 4 ]; then
+          echo "solve of $num kept: the media disk is away, so its fill is checked at the next run"
+          continue
+        fi
         if [ "$applied" -ne 0 ]; then
           echo "solve of $num rejected — nothing the run wrote ships"
           worker_forget "$sidfile"
