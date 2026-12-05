@@ -25,7 +25,7 @@ import functools
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page unfiled with lights no reading laid a clue on, its columns read again with a box across a column's number edge cut there"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T20:44:00+00:00"  # placeholder land_batch.sh stamps with the push time
 EDITIONS = frozenset(
     f"GaleTelegraph{d[:4]}UKEnglish/{d}" for d in (
         "1932-10-12", "1932-10-13", "1932-10-29", "1932-10-31", "1932-11-01", "1934-10-30", "1936-12-02", "1941-03-25", "1941-03-26",

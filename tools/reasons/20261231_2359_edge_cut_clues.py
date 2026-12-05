@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "clues cut at a clue window's right edge, read again with the longer cached reading of the same clue (edge_extended)"
-REREAD = "2026-11-19T23:59:00+00:00"  # the placeholder the lander stamps with the push time
+REREAD = "2026-12-05T20:44:00+00:00"  # the placeholder the lander stamps with the push time
 LIST = Path(__file__).resolve().parent.parent / "data" / "edge_cut_clues.json"
 
 
