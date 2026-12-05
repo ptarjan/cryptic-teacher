@@ -43,5 +43,27 @@ class BareInitialDictionary(unittest.TestCase):
         self.assertEqual(V.bare_initials(leaf_tree("damnedest", "D")), 1)
 
 
+class UsageLexiconCannotLoosen(unittest.TestCase):
+    """The daily rebuild feeds our own hints into blocks.json (runner R: 12, damned D: 3 on 12-05); a
+    pair only the live usage lexicon holds must not switch the refusal off."""
+
+    def test_usage_only_pairs_do_not_pass(self):
+        import validate_shape_base as base
+        import validate_shape_inside as inside
+        pairs, usage = base._attested()
+        grown = {**usage, "RUNNER": {"R": 12}, "DAMNED": {"D": 3}}
+        saved = base._attested, inside._attested
+        base._attested = inside._attested = lambda: (pairs, grown)
+        try:
+            for w, k in (("runner", "R"), ("damned", "D")):
+                self.assertEqual(V.bare_initials(leaf_tree(w, k)), 1, (w, k))
+        finally:
+            base._attested, inside._attested = saved
+
+    def test_frozen_readings_still_pass(self):
+        for w, k in (("whiskey", "W"), ("cocaine", "C"), ("kilometres", "K")):
+            self.assertEqual(V.bare_initials(leaf_tree(w, k)), 0, (w, k))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,7 +9,7 @@ import re
 import wordplay
 
 from validate_shape_folds import _lexicon_letters
-from validate_shape_base import _walk, _attested, _dictionary_pairs, _EXTRA_PAIRS, _known_pair, _POSITION_WORD
+from validate_shape_base import _walk, _attested, _dictionary_pairs, _frozen_readings, _EXTRA_PAIRS, _known_pair, _POSITION_WORD
 from validate_shape_ops import (
     NEEDS_INDICATOR, _repeated_copies, _moved_letter_ops, _self_signed_ops, _self_holding_containers,
     _lone_implicit_op, _lone_bare_sound, _lone_bare_first, _paired_ends, _picks_with_indicator,
@@ -118,14 +118,15 @@ def bare_initials(tree):
 def bare_initial_leaves(tree):
     """Leaves of one clue word of BARE_INITIAL_MIN_LETTERS+ letters that give its first
     letter, where no selection op is above the leaf and the word has no one-letter
-    reading in the abbreviation table or the usage lexicon. The initial was picked by a
+    reading in the abbreviation table or the frozen usage readings (not the live lexicon). The initial was picked by a
     clue word elsewhere ("primarily") that no op carries, or by none (ZOCCO).
     Measured 10-18 over 506k trees: with shorter words, or two letters, a third to a
     half of the hits were abbreviations the tables lack (CO company, L little, E Earl's);
     this form was 23 of 25 real."""
-    pairs, usage = _attested()
-    if not usage:
-        return  # no usage lexicon here: stand down
+    pairs, _ = _attested()
+    frozen = _frozen_readings()  # the pre-rebuild usage readings, never the live lexicon (our hints must not loosen us)
+    if not pairs or not frozen:
+        return  # no tables here: stand down
     listed = _dictionary_pairs()  # the dictionary's own senses, used by a clue yet or not
     for leaf, anc in _word_leaves(tree):
         gives = wordplay.letters(leaf["gives"])
@@ -149,7 +150,7 @@ def bare_initial_leaves(tree):
         # kilograms -> K as kilos are: the unit's long form is its prefix's word plus "gram(s)"
         forms = {words, bare, re.sub(r"GRAMS?$", "", bare)}
         forms |= {wordplay.letters(h) for h in re.split(r"[-‐-―]", str(leaf["words"]))}  # gravity-force -> G
-        if not any(len(k) == 1 for w in forms for k in usage.get(w, {})) and not _known_pair(leaf["words"], gives) \
+        if not any(w in frozen for w in forms) and not _known_pair(leaf["words"], gives, usage_ok=False) \
                 and not any((w, gives) in pairs or (w, gives) in listed for w in forms):
             yield leaf
 

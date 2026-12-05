@@ -110,10 +110,24 @@ _EXTRA_PAIRS = frozenset({("PLAYED", "P"), ("ELECTRONICALLY", "E"), ("ELECTRONIC
                           ("EVIL", "VILE")})
 
 
-def _known_pair(words, gives):
+@functools.lru_cache(maxsize=1)
+def _frozen_readings():
+    """{WORD: LETTERS} one-letter readings of the usage lexicon as it stood before the daily rebuild
+    fed our own hints back into it (blocks.json at 35096ee8e5, committed as
+    tools/data/lexicons/frozen_one_letter_readings.json). Never rebuilt: a rule that must not loosen
+    itself from our hints reads this, not the live usage lexicon. Empty when the file is missing."""
+    try:
+        return json.loads((ROOT / "tools" / "data" / "lexicons" / "frozen_one_letter_readings.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _known_pair(words, gives, usage_ok=True):
     """Whether (clue words, letters) is an abbreviation the table holds or a reading the
-    usage lexicon has seen 3+ times (blocks.json keeps no rarer ones)."""
+    usage lexicon has seen 3+ times (blocks.json keeps no rarer ones). `usage_ok=False` reads the
+    frozen readings instead of the live usage lexicon, so new hints cannot add to it."""
     pairs, usage = _attested()
+    frozen = None if usage_ok else _frozen_readings()
     # "volume's" (V) and "uranium's" (U): the possessive is the clue's, not part of the word
     bare = re.sub(r"['’]s\b", "", str(words), flags=re.I)
     for text in (str(words), bare):
@@ -121,7 +135,8 @@ def _known_pair(words, gives):
             return True
     for text in (str(words), bare):
         key = re.sub(r"[^A-Z0-9]", "", text.upper())
-        if (key, gives) in pairs or usage.get(key, {}).get(gives, 0) > 0:
+        seen = gives in frozen.get(key, "") if frozen is not None else usage.get(key, {}).get(gives, 0) > 0
+        if (key, gives) in pairs or seen:
             return True
     return False
 
