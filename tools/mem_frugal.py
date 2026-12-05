@@ -36,6 +36,35 @@ def trim():
         return False
 
 
+#: Bytes a file held open read-only must be for the sweep (drop_open_reads) to drop its cached pages: a whole Gale PDF
+#: (hundreds of MB, read through by pypdf for the length of a unit) is, a ledger tail or a log is not.
+OPEN_DROP_MIN = 8 << 20
+
+
+def drop_open_reads():
+    """posix_fadvise(DONTNEED) on every big file this process holds open read-only (clean pages only; pages
+    a mapping holds stay): a unit reading a 300 MB Gale PDF through a file object moved ~330 MB a minute through the
+    VM's page cache (12-05 /proc/<pid>/io), which WSL2 never hands back to Windows by itself, so Windows free memory
+    fell by GBs a minute until the ceiling controller dropped the cache. What pypdf reads again is read again."""
+    import stat
+    try:
+        fds = os.listdir("/proc/self/fd")
+    except OSError:
+        return
+    for name in fds:
+        try:
+            fd = int(name)
+            st = os.fstat(fd)
+            if not stat.S_ISREG(st.st_mode) or st.st_size < OPEN_DROP_MIN:
+                continue
+            with open(f"/proc/self/fdinfo/{fd}") as f:
+                flags = int(next(l for l in f if l.startswith("flags:")).split()[1], 8)
+            if flags & os.O_ACCMODE == os.O_RDONLY:
+                os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+        except (OSError, ValueError, StopIteration, AttributeError):
+            continue
+
+
 def give_back_every(seconds=None):
     """Start (once per process) the daemon thread that trims every `seconds`; None without glibc or when off."""
     try:
@@ -49,6 +78,7 @@ def give_back_every(seconds=None):
         while True:
             time.sleep(every)
             trim()
+            drop_open_reads()
     t = threading.Thread(target=loop, name="malloc-trim", daemon=True)
     t.start()
     _STARTED.append(t)

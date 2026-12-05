@@ -144,6 +144,7 @@ class Log:
         self.said = {}                    # throttled one-line notices -> when last
         self.status_at = None
         self.git_cache = (None, None)
+        self.git_memo = None  # (HEAD, when the hour's commits next change, counts) of the last walk
 
     # -- clock -----------------------------------------------------------
     def set_clock(self, h, m, s):
@@ -225,6 +226,18 @@ class Log:
             return None
         if self.git_cache[0] is not None and abs(t - self.git_cache[0]) < 60:
             return self.git_cache[1]
+        # The two walks below read the packs (~300 MB resident for git, tens of MB off the disk, every minute): they
+        # are made again only once HEAD moved or a commit of the hour entered or left it, else their answer stands.
+        try:
+            head = subprocess.run(["git", "-C", self.repo, "rev-parse", "HEAD"], capture_output=True, text=True,
+                                  timeout=30, check=True).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            head = None
+        kept = self.git_memo
+        if head and kept and kept[0] == head and t < kept[1]:
+            self.git_cache = (t, kept[2])
+            return kept[2]
+        edges = []
         try:
             # Filter by commit time here, not with --since: git stops walking at the first commit older
             # than --since, so a back-dated or rebased tip hides every commit behind it.
@@ -237,6 +250,7 @@ class Log:
             inside = False
             for row in res.stdout.splitlines():
                 if row.startswith("\x01"):
+                    edges.append(int(row[1:]) + 3600 if int(row[1:]) <= t else int(row[1:]))
                     inside = t - 3600 <= int(row[1:]) <= t
                     continue
                 m = re.match(r"^puzzles/([^/]+)/(?:.+/)?[^/]+\.json$", row)
@@ -246,6 +260,7 @@ class Log:
                                  capture_output=True, text=True, timeout=30, check=True)
             for row in res.stdout.splitlines():
                 when, _, subject = row.partition(" ")
+                edges.append(int(when) + 3600 if int(when) <= t else int(when))
                 if not t - 3600 <= int(when) <= t:
                     continue
                 m = re.match(r"^Update (\d+) puzzles", subject)
@@ -254,6 +269,10 @@ class Log:
                 elif re.match(r"^Update [a-z]+-\d+$", subject):
                     updated += 1        # the queue's single-puzzle commit, "Update times-727"
             counts = (filed, updated)
+            # The next moment an hour's membership changes: a commit entering (its time, when ahead of t) or
+            # leaving it (its time + 1 h; the oldest ones of the walks are long out, so only later edges count).
+            later = [e for e in edges if e > t]
+            self.git_memo = (head, min(later, default=float("inf")), counts) if head else None
         except (OSError, ValueError, subprocess.SubprocessError):
             counts = None
         self.git_cache = (t, counts)
