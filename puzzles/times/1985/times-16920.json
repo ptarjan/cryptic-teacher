@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CATCHING",
    "2-down": "ALAMODE",
@@ -48,6 +48,9 @@
    "27-across": "EIGHTIES"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,29 @@
     "text": "Contracting, so making dismissals",
     "enumeration": "8"
    },
-   "solution": "CATCHING"
+   "solution": "CATCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contracting",
+      "at": 0,
+      "meaning": "to contract an illness is to come down with it"
+     },
+     {
+      "text": "making dismissals",
+      "at": 16,
+      "meaning": "in cricket, a fielder who takes the ball before it bounces gets the batsman out"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Contracting a cold is picking it up, and a cricketer who holds the ball before it lands gets the batsman out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Contracting"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +100,41 @@
     "text": "Historic mission of French to get silk",
     "enumeration": "7"
    },
-   "solution": "ALAMODE"
+   "solution": "ALAMODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silk",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Historic mission",
+       "at": 0,
+       "gives": "ALAMO",
+       "note": "the Alamo in San Antonio, Texas, was a mission, besieged in 1836"
+      },
+      {
+       "words": "of French",
+       "at": 17,
+       "gives": "DE",
+       "note": "the French word for 'of' is de"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French envoys once set out on a great journey to bring back fine cloth.",
+     "definitionFit": "A thin, glossy black fabric of this kind, once used for hoods and scarves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mission"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +148,35 @@
     "text": "No volunteer to prepare for film role",
     "enumeration": "9"
    },
-   "solution": "CONSCRIPT"
+   "solution": "CONSCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No volunteer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CON SCRIPT",
+     "parts": [
+      {
+       "words": "prepare for film role",
+       "at": 16,
+       "note": "an actor getting ready for a part would study, or con, the text of the screenplay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody comes forward to get ready for a part in a movie.",
+     "definitionFit": "Someone called up for compulsory military service did not choose to join."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "volunteer"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +196,62 @@
      }
     ]
    },
-   "solution": "INTRAY"
+   "solution": "INTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to put mail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 25,
+         "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "train",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 47,
+         "note": "the end of something is its final part, so take a closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "journey's",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Railway staff wonder where to park the postal train after its run.",
+     "definitionFit": "Incoming post is left on a desk in this container until it is dealt with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +271,30 @@
      }
     ]
    },
-   "solution": "GOLDENHANDSHAKE"
+   "solution": "GOLDENHANDSHAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compensation",
+      "at": 0,
+      "meaning": "a large payment made to someone leaving a job"
+     },
+     {
+      "text": "with which Phrygian king clinched deal?",
+      "at": 13,
+      "meaning": "Midas, king of Phrygia, turned all he touched to precious metal, so think how he would seal a bargain"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A large payoff on leaving a job; and Midas, whose touch turned everything to gold, would seal a bargain with one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clinched"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +314,41 @@
      }
     ]
    },
-   "solution": "PASSUP"
+   "solution": "PASSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to satisfy examiners",
+       "at": 7,
+       "gives": "PASS",
+       "note": "to satisfy examiners is to pass the test"
+      },
+      {
+       "words": "at university",
+       "at": 28,
+       "gives": "UP",
+       "note": "in British usage a student in residence at Oxford or Cambridge is 'up'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebellious student will not give the examiners what they want.",
+     "definitionFit": "Declining an offer or chance means letting it go by, which is turning it down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "university"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +368,33 @@
      }
     ]
    },
-   "solution": "PENNAMES"
+   "solution": "PENNAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "France and London, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "France and London, for example",
+       "at": 0,
+       "note": "not places but writers, Anatole and Jack, neither of whom was born with that surname"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anatole France was born Thibault and Jack London was born Chaney, so both surnames were ones adopted by authors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 7,
@@ -189,7 +414,41 @@
      }
     ]
    },
-   "solution": "SANREMO"
+   "solution": "SANREMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resort",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "move",
+       "at": 8,
+       "note": "to move is to change position, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oarsmen",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rowing crew relocates to a seaside town.",
+     "definitionFit": "A seaside holiday town on the Italian Riviera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "move"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +462,42 @@
     "text": "Bird in sort of song and sort of tree",
     "enumeration": "9"
    },
-   "solution": "PARTRIDGE"
+   "solution": "PARTRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sort of song",
+       "at": 8,
+       "gives": "PART",
+       "note": "a part-song is a piece for several unaccompanied voices"
+      },
+      {
+       "words": "sort of tree",
+       "at": 25,
+       "gives": "RIDGE",
+       "note": "a ridge-tree is the beam along the top of a roof"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature from a carol perches among the branches.",
+     "walkthrough": "The surface points to the pear tree of 'The Twelve Days of Christmas', but the wordplay wants words that can stand before 'song' and 'tree'.",
+     "definitionFit": "A plump game fowl shot for sport and for the table."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +511,41 @@
     "text": "Two aspects of goal in Yorkist win",
     "enumeration": "6"
    },
-   "solution": "BARNET"
+   "solution": "BARNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yorkist win",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two aspects of goal",
+       "at": 0,
+       "gives": "BAR",
+       "note": "the crossbar of a football goal is called the bar"
+      },
+      {
+       "words": "Two aspects of goal",
+       "at": 0,
+       "gives": "NET",
+       "note": "the mesh at the back of a football goal is the net"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A match report picks out two features of a goal in a Yorkshire victory.",
+     "definitionFit": "The 1471 battle there, north of London, was a victory for Edward IV's side in the Wars of the Roses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "goal"
+    }
+   }
   },
   {
    "number": 10,
@@ -231,7 +559,34 @@
     "text": "Does pride in his city make one blooming cross?",
     "enumeration": "8"
    },
-   "solution": "LONDONER"
+   "solution": "LONDONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does pride in his city make one blooming cross?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does pride in his city make one blooming cross?",
+       "at": 0,
+       "note": "a garden plant, a hybrid saxifrage, has a name made of a capital city and 'pride', so 'blooming cross' is a flowering hybrid as well as 'very angry'; who comes from that city?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "London pride is a flowering hybrid plant, and the person whose city is named in it lives in the English capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +600,64 @@
     "text": "Conservative on guard outside Liberal meeting",
     "enumeration": "8"
    },
-   "solution": "CONCLAVE"
+   "solution": "CONCLAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meeting",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for the Conservative party"
+      },
+      {
+       "words": "on",
+       "at": 13,
+       "gives": "ON"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 22,
+         "note": "being outside something means surrounding it, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guard",
+         "at": 16,
+         "gives": "CAVE",
+         "note": "keeping cave is old British school slang for standing lookout, from the Latin for 'beware'"
+        },
+        {
+         "words": "Liberal",
+         "at": 30,
+         "gives": "L",
+         "note": "L is the abbreviation for the Liberal party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory stands watch at the door while a rival party gathers.",
+     "definitionFit": "A private gathering, such as the cardinals' session to elect a pope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "guard"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +671,59 @@
     "text": "Article in a paper is put near the end to be published",
     "enumeration": "6"
    },
-   "solution": "APPEAR"
+   "solution": "APPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be published",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      },
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "is put near the end",
+         "at": 19,
+         "note": "something is shifted from its place to a later one, just short of the finish"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paper",
+         "at": 13,
+         "gives": "PAPER",
+         "note": "taken as written"
+        },
+        {
+         "words": "Article",
+         "at": 0,
+         "gives": "A",
+         "note": "the indefinite article is the word a"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper tucks a piece into its back pages.",
+     "walkthrough": "The article is the A already in 'paper': 'is put near the end' shifts it to the last place but one, leaving PPEAR.",
+     "definitionFit": "When a book or story comes out in print, it is said to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +737,29 @@
     "text": "Prepare food in special way for apprentice",
     "enumeration": "5"
    },
-   "solution": "DEVIL"
+   "solution": "DEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepare food in special way",
+      "at": 0,
+      "meaning": "to cook something, such as eggs or kidneys, with hot spices"
+     },
+     {
+      "text": "apprentice",
+      "at": 32,
+      "meaning": "a printer's junior or errand boy was known by this name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To cook with fiery seasoning, as with eggs; also the traditional name for a printer's errand boy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "apprentice"
+    }
+   }
   },
   {
    "number": 13,
@@ -287,7 +773,41 @@
     "text": "Not qualified for county side",
     "enumeration": "9"
    },
-   "solution": "DOWNRIGHT"
+   "solution": "DOWNRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not qualified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "county",
+       "at": 18,
+       "gives": "DOWN",
+       "note": "Down is a county in Northern Ireland"
+      },
+      {
+       "words": "side",
+       "at": 25,
+       "gives": "RIGHT",
+       "note": "right is one of two sides, the other being left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer is ineligible to play for a county team.",
+     "definitionFit": "A statement with no qualification or reservation is absolute or outright, as in a lie of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "qualified"
+    }
+   }
   },
   {
    "number": 14,
@@ -301,7 +821,48 @@
     "text": "Strike in front of former entrance",
     "enumeration": "9"
    },
-   "solution": "THRESHOLD"
+   "solution": "THRESHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 7,
+       "note": "being before something places one piece ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strike",
+       "at": 0,
+       "gives": "THRESH",
+       "note": "to strike corn repeatedly with a flail is to thresh it"
+      },
+      {
+       "words": "former",
+       "at": 19,
+       "gives": "OLD",
+       "note": "former means old, as in an old school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers picket a doorway that is no longer used.",
+     "definitionFit": "The sill of a doorway, and so the point where one goes into a building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 15,
@@ -321,7 +882,41 @@
      }
     ]
    },
-   "solution": "HEADSTART"
+   "solution": "HEADSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Initial advantage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "minds",
+       "at": 24,
+       "gives": "HEADS",
+       "note": "heads are minds, as in two heads are better than one"
+      },
+      {
+       "words": "sharp",
+       "at": 30,
+       "gives": "TART",
+       "note": "something sharp in taste is tart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having an early lead keeps people's wits keen.",
+     "definitionFit": "A lead given or gained at the beginning of a race or contest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 16,
@@ -334,6 +929,47 @@
    "clue": {
     "text": "Island settlement South Africa invades",
     "enumeration": "8"
+   },
+   "solution": "COLONSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invades",
+       "at": 31,
+       "note": "to invade is to enter a place, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "settlement",
+       "at": 7,
+       "gives": "COLONY",
+       "note": "a colony is a settlement in a new land"
+      },
+      {
+       "words": "South Africa",
+       "at": 18,
+       "gives": "SA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pretoria's troops seize an offshore community.",
+     "definitionFit": "It lies in the Inner Hebrides, off the west coast of Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
    }
   },
   {
@@ -354,7 +990,41 @@
      }
     ]
    },
-   "solution": "WESTPOINT"
+   "solution": "WESTPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military academy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "direction",
+       "at": 19,
+       "gives": "WEST",
+       "note": "west is a compass direction"
+      },
+      {
+       "words": "location",
+       "at": 33,
+       "gives": "POINT",
+       "note": "a point is a particular place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how to find an officers' training college.",
+     "definitionFit": "The United States Army trains its officers at this college in New York State."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 18,
@@ -368,7 +1038,41 @@
     "text": "Second defeat for Pretender",
     "enumeration": "7"
    },
-   "solution": "SHAMMER"
+   "solution": "SHAMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretender",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "defeat",
+       "at": 7,
+       "gives": "HAMMER",
+       "note": "to hammer opponents is to beat them heavily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A claimant to the throne, like Bonnie Prince Charlie, loses another battle.",
+     "definitionFit": "Someone who feigns or fakes things is putting on a false show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pretender"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,6 +1085,34 @@
    "clue": {
     "text": "Synonym for first or second half in football",
     "enumeration": "5"
+   },
+   "solution": "DANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synonym for first or second half in football",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Synonym for first or second half in football",
+       "at": 0,
+       "note": "take 'football' as a word and cut it in two: each four-letter half, one as in 'to foot it' and one a formal social event, shares a meaning"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To foot it is to step to music, and a ball is a party for doing so, so both halves of the word share this meaning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -395,7 +1127,48 @@
     "text": "Shift for scientist reaching different conclusion",
     "enumeration": "7"
    },
-   "solution": "CHEMISE"
+   "solution": "CHEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "reaching different conclusion",
+       "at": 20,
+       "note": "a conclusion is an ending, so a final letter is changed for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scientist",
+       "at": 10,
+       "gives": "CHEMIST",
+       "note": "a chemist is a kind of scientist"
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher changes position after getting an unexpected result.",
+     "definitionFit": "A loose, straight undergarment or dress for a woman goes by either name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shift"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,7 +1182,29 @@
     "text": "Irksome activity in court",
     "enumeration": "6"
    },
-   "solution": "TRYING"
+   "solution": "TRYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irksome",
+      "at": 0,
+      "meaning": "testing one's patience, as a difficult day does"
+     },
+     {
+      "text": "activity in court",
+      "at": 8,
+      "meaning": "what a judge is doing when hearing a case"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something that tests one's patience is annoying, and hearing a case is what a judge does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 22,
@@ -423,7 +1218,40 @@
     "text": "Money from Iran to exchange",
     "enumeration": "6"
    },
-   "solution": "RIALTO"
+   "solution": "RIALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exchange",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money from Iran",
+       "at": 0,
+       "gives": "RIAL",
+       "note": "the rial is the Iranian currency"
+      },
+      {
+       "words": "to",
+       "at": 16,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller home from Tehran wants to change some banknotes.",
+     "definitionFit": "Venice's old commercial centre, where merchants met to trade, as in The Merchant of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exchange"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1265,42 @@
     "text": "Return\" of courses caused anxiety",
     "enumeration": "8"
    },
-   "solution": "STRESSED"
+   "solution": "STRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caused anxiety",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "a return is a journey back, so what it applies to is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "courses",
+       "at": 11,
+       "gives": "DESSERTS",
+       "note": "desserts are sweet courses of a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reintroduction of some classes had people worried.",
+     "definitionFit": "To put someone under mental pressure or strain is to make them anxious, here in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +1314,41 @@
     "text": "Where people work out my gain as arranged",
     "enumeration": "8"
    },
-   "solution": "GYMNASIA"
+   "solution": "GYMNASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where people work out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 33,
+       "note": "to arrange things is to set them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my gain as",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office calculates the profit someone makes, as agreed.",
+     "definitionFit": "Halls equipped for physical training, where people go to exercise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +1362,40 @@
     "text": "I demonstrated material used in making dyes",
     "enumeration": "6"
    },
-   "solution": "ISATIN"
+   "solution": "ISATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material used in making dyes",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      },
+      {
+       "words": "demonstrated",
+       "at": 2,
+       "gives": "SATIN",
+       "note": "someone who occupied a place in protest, by staying seated there, sat in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lecturer showed an audience some stuff from the dyeworks.",
+     "definitionFit": "An orange-red chemical compound got by oxidising indigo and used in dye manufacture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "demonstrated"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1409,29 @@
     "text": "Birds land in Europe and Asia",
     "enumeration": "6"
    },
-   "solution": "TURKEY"
+   "solution": "TURKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0,
+      "meaning": "the name of a farmyard fowl eaten at Christmas, taken as a collective singular, as in a flock of them"
+     },
+     {
+      "text": "land in Europe and Asia",
+      "at": 6,
+      "meaning": "a country lying on both sides of the Bosporus"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The fowl's name can stand for several of them, as game names do, and the country straddles two continents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 27,
@@ -493,7 +1445,48 @@
     "text": "We are in the middle of them ie, surrounded by crews",
     "enumeration": "8"
    },
-   "solution": "EIGHTIES"
+   "solution": "EIGHTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We are in the middle of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 33,
+       "note": "to be surrounded is to have something on both sides, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crews",
+       "at": 47,
+       "gives": "EIGHTS",
+       "note": "eights are rowing crews, named for their number of oarsmen"
+      },
+      {
+       "words": "ie",
+       "at": 29,
+       "gives": "IE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at a regatta finds rowing teams on every side.",
+     "walkthrough": "The puzzle was printed in 1985, so its 'we' were living halfway through that decade.",
+     "definitionFit": "In 1985, when this clue appeared, solvers were living midway through that decade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "crews"
+    }
+   }
   }
  ]
 }
