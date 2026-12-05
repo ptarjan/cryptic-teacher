@@ -127,6 +127,7 @@ from pathlib import Path
 import groups
 import downloads
 import http_fetch
+import json_merge
 import media_manifest
 import provenance
 import row_cache
@@ -324,8 +325,7 @@ class Guardian(Adapter):
                 path.with_suffix(".404").write_text(str(err.code))
                 return True
             raise
-        path.write_text(json.dumps(fp.extract_crossword_data(page), ensure_ascii=False),
-                        encoding="utf-8")
+        json_merge.write_atomic(path, json.dumps(fp.extract_crossword_data(page), ensure_ascii=False))
         return True
 
     def puzzle(self, url):
@@ -629,7 +629,7 @@ class Globe(Adapter):
             path.with_suffix(".404").write_text(str(err))
             self._saved(path.with_suffix(".404"))
             return True
-        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        json_merge.write_atomic(path, json.dumps(data, ensure_ascii=False))
         self._saved(path)
         return True
 
@@ -1386,8 +1386,7 @@ def run(adapter, only=None):
                 puzzles[cls] += 1
             tally.update(m["class"] for m in found)
     if not only and reports:
-        report.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
-                          encoding="utf-8")
+        json_merge.write_atomic(report, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
         print(f"report: {report}")
     print(f"compared {tally.pop('compared', 0)}; skipped {dict(skipped)}")
     for cls in CLASSES:
@@ -2011,10 +2010,11 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
                 row = json.loads(line)
                 kept[row["id"]] = row["leads"]
         kept.update(leads)
-        LEADS.write_text("".join(json.dumps({"id": p, "leads": r}, ensure_ascii=False) + "\n"
-                                 for p, r in sorted(kept.items()) if r), encoding="utf-8")
+        json_merge.write_atomic(LEADS, "".join(
+            json.dumps({"id": p, "leads": r}, ensure_ascii=False) + "\n"
+            for p, r in sorted(kept.items()) if r))
         if write and not (new or model) and todo:
-            CURSOR.write_text(json.dumps({"after": todo[-1]}))
+            json_merge.write_atomic(CURSOR, json.dumps({"after": todo[-1]}))
     print(f"visited {len(todo)}; copies per puzzle {dict(sorted(copies_seen.items()))}")
     print("mismatches by pair (ours against each copy):")
     names = sorted({n for n, _ in pair})
