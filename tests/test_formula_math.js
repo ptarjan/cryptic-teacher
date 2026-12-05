@@ -42,12 +42,11 @@ const appFormula = new Function("esc", "escClue", "LIST_SEP", [
   region("function wholeWord", "\n  const senseBlocks = "),
   region("const WP_FUNCTION_WORDS", "\n  // \"Entered as SAPIR"),
   region("function formulaOf", "\n  // Build the rungs this particular clue deserves."),
-  "return { formulaOf, buildingBlocks, letterCount };",
+  "return { formulaOf, buildingBlocks, letterCount, builtLetters };",
 ].join("\n"))((s) => String(s), (s) => String(s), " · ");
 
-// The answer a clue's tree builds: alteration.from where the grid holds an altered
-// entry (annOf in app.js merges `alteration` and `entered` in), else the answer.
-const built = (ann) => (ann.alteration && ann.alteration.from) || ann.answer;
+// The answer a clue's tree builds: the app's own rule (builtLetters in app-teach.js).
+const built = (ann) => appFormula.builtLetters(ann);
 const INF = Infinity;
 // What an operation word does to the letter count [lo, hi] of what follows it.
 const KEEP = new Set(["anagram of", "reversal of", "cycled", "moved letters of", "palindrome of"]);
@@ -249,6 +248,15 @@ function fixtures() {
   // The /learn/ and puzzle-page bug: SAN + C + DAL spelt SANCDAL, not SCANDAL.
   if (piecesAddUp(["SAN", "C", "DAL"], "SCANDAL") || !piecesAddUp(["S", "C", "ANDAL"], "SCANDAL")) bad.push("piecesAddUp is wrong");
   if (appFormula.letterCount("MAÑANA") !== 6) bad.push("MAÑANA counts " + appFormula.letterCount("MAÑANA"));
+  // listener-2415 38-down: LNER with A for E builds the entered LNAR; the grid holds
+  // LNAR already, so the line counts four letters and has no "then deletion" tail.
+  const lnar = { answer: "LNAR", type: ["charade"], definitions: [{ text: "Old silver" }],
+    wordplay: { op: "substitution", parts: [{ words: "railway" }, { words: "afore" }] },
+    blocks: [{ clueFragment: "railway", gives: "LNER" }, { clueFragment: "afore", gives: "A" }],
+    alteration: { from: "LUNAR", steps: [{ op: "deletion" }], builds: "entered" }, entered: "LNAR" };
+  const lf = appFormula.formulaOf(lnar, appFormula.buildingBlocks(lnar));
+  if (appFormula.builtLetters(lnar) !== "LNAR" || !lf.lead.startsWith("grid entry (4) =") || lf.after) bad.push("builds-entered clue reads: " + formulaText(lf) + " / " + lf.after);
+  if (appFormula.builtLetters({ ...lnar, alteration: { from: "LUNAR", steps: [] } }) !== "LUNAR") bad.push("builtLetters ignores alteration.from");
   return bad;
 }
 

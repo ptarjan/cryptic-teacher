@@ -791,7 +791,8 @@
   function formulaOf(ann, blocks) {
     // The pieces total what the clue itself solves to: where the grid holds an
     // altered entry (alteration), that is alteration.from, not the entered letters.
-    const built = (ann.alteration && ann.alteration.from) || ann.answer;
+    const built = builtLetters(ann);
+    const entered = builtEntered(ann);
     const shuffled = ((ann.assembly || {}).anagrams || []).map((a) => wholeWord(a.gives));
     // A block carries no role field: what it IS is read off its fields and its
     // note. The anagram's own fodder, a sound, the clue words as written (the
@@ -978,7 +979,9 @@
       : !sums ? ["made from"].concat(join(all, "and"))
       : head && all.length > 1 ? [head, "("].concat(join(all, "+"), ")")
       : (head ? [head] : []).concat(join(all, "+"));
-    const lead = ((ann.definitions || []).length && !ann.definedByPreamble ? "definition" : "answer")
+    // A wordplay that builds the entered form counts the grid entry's letters, which are
+    // not the length of the word the definition defines.
+    const lead = (entered ? "grid entry" : (ann.definitions || []).length && !ann.definedByPreamble ? "definition" : "answer")
       + ` (${letterCount(built)}) =`;
     // What a chip reads once its piece is out: the letters the piece gives
     // (blockLetters, so withheld ones stay withheld), else the clue words.
@@ -988,7 +991,7 @@
       ? wholeWord(b.gives) : "");
     const fills = blocks.map((b, i) => (treeParts && fillOf[i]) || blockLetters(ann, b) || own(b) || b.clueFragment || "?");
     // The step from the built answer to the grid entry, said by its length only.
-    const after = ann.alteration && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
+    const after = ann.alteration && !entered && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
       ? `then ${(ann.alteration.steps || []).map((x) => x.op).join(", ") || "altered"} \u2192 grid entry (${letterCount(ann.entered)})` : "";
     return { after, lead: maskAnswer(lead, built), parts: parts.map((p) => (typeof p === "string" ? maskAnswer(p, built)
       : typeof p === "object" ? { ...p, show: maskAnswer(p.show, built), hide: maskAnswer(p.hide, built) } : p)), chips, fills };
@@ -1038,6 +1041,17 @@
         Solving ${where} as well will confirm it.</p>`
     });
     return steps;
+  }
+
+  // The letters the clue's wordplay builds (the same rule as wordplay_letters in
+  // tools/annotation.py): `alteration.from` where the preamble alters answers before
+  // entry, unless the alteration says it `builds: "entered"`, then the answer.
+  function builtEntered(ann) {
+    return !!(ann.alteration && ann.alteration.builds === "entered");
+  }
+  function builtLetters(ann) {
+    const alt = ann.alteration;
+    return (alt && alt.from && !builtEntered(ann) && alt.from) || ann.answer;
   }
 
   // Build the rungs this particular clue deserves. Each rung: {key, label, html}.
