@@ -2283,6 +2283,14 @@ def reread_waiting_self_test():
         print(f"FAIL reread_waiting {sorted(got)} (want only {a}: {b} is a hand request, nobody-* unlisted or unread)",
               file=sys.stderr)
         bad += 1
+    # the re-plan's own cut: queued ids waiting on a reread leave, a pin and a request stay
+    got = waiting_ids([a, b, a, "nobody-1"], (a,), (), held)
+    if got != [b]:
+        print(f"FAIL waiting_ids {got} (want [{b}]: {a} is a pinned cut-off, a duplicate counts once)", file=sys.stderr)
+        bad += 1
+    if waiting_ids([a, b], (), (b,), held) != [a]:
+        print("FAIL waiting_ids took a hand request off the queue", file=sys.stderr)
+        bad += 1
     held[a] = ("archive", "e1", new)
     if reread_waiting(rows, (), held) != {b}:
         print(f"FAIL reread_waiting after {a}'s edition was read: {sorted(reread_waiting(rows, (), held))} (want [{b}])",
@@ -4060,6 +4068,16 @@ def cover_first(pinned):
     return 0
 
 
+def waiting_ids(given, pinned=(), asked=None, sources=None):
+    """The ids of `given` (in order, once each) the burn's re-plan takes off its queue: still waiting on a solution
+    reread (reread_waiting). The lockout cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else
+    requested()) stay. They return through --backlog once their edition has been read."""
+    given = list(dict.fromkeys(given))
+    asked = set(requested([]) if asked is None else asked) | set(pinned)
+    gone = reread_waiting([{"id": i} for i in given], asked, sources)
+    return [i for i in given if i in gone]
+
+
 def media_held(pid):
     """Whether filing `pid`'s answers needs the media disk's blog posts while the disk is
     missing or its share does not answer: the burn takes other work and picks the puzzle up
@@ -4074,6 +4092,11 @@ def main():
         # one plan lists the corpus once: each row map asks the same listing
         import puzzle_paths
         puzzle_paths.hold_snapshot()
+    if "--waiting" in sys.argv:  # ids on stdin -> those waiting on a reread; argv after it: ids that stay (pins)
+        pins = sys.argv[sys.argv.index("--waiting") + 1:]
+        for pid in waiting_ids(sys.stdin.read().split(), " ".join(pins).split()):
+            print(pid)
+        return 0
     if "--cover-first" in sys.argv:
         at = sys.argv.index("--cover-first")
         return cover_first(" ".join(sys.argv[at + 1:]).split())

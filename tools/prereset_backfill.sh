@@ -1128,6 +1128,16 @@ pool_replan() {
       done >"$f.new"
       cat "$f.new" >>"$f.in"
     fi
+    # Queued ids still waiting on a solution reread leave the queue here (they come back through --backlog once
+    # their edition is read); the lockout's requeued/resumed runs and the hand requests stay. If the check fails,
+    # nothing is dropped and the queue keeps what it had.
+    if timeout -k 5 "$(plan_left)" python3 tools/prereset_plan.py --waiting "$requeued$resumed" <"$f.in" >"$f.wait" 2>/dev/null; then
+      grep -vxFf "$f.wait" "$f.in" >"$f.in2" || true
+      [ -s "$f.wait" ] && mv "$f.in2" "$f.in"
+    else
+      : >"$f.wait"
+    fi
+    rm -f "$f.in2"
     timeout -k 5 "$(plan_left)" python3 tools/prereset_plan.py --cover-first "$requeued$resumed" <"$f.in" >"$f.out"
     echo "$?" >"$f.rc"
     # The planner's own time, apart from the commits this shell made while it
@@ -1182,16 +1192,18 @@ pool_replan() {
         [ -n "$id" ] && [ -n "${pending[$id]:-}" ] && [ -z "${placed[$id]:-}" ] &&
           { placed[$id]=1; rest+=("$id"); }
       done <"$f.out"
+      # Ids waiting on a reread are not put back after the order: they leave the queue.
+      while read -r id; do [ -n "$id" ] && placed[$id]=1; done <"$f.wait"
       for id in "${queue[@]:$at}"; do
         [ -n "${placed[$id]:-}" ] || { placed[$id]=1; rest+=("$id"); }
       done
       queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
-      echo "--- re-plan done in ${waited}s (planner ${planner_s}s): order taken, next ${queue[*]:$at:5} ---"
+      echo "--- re-plan done in ${waited}s (planner ${planner_s}s): order taken, $(grep -c . "$f.wait" 2>/dev/null || true) waiting on a reread left the queue, next ${queue[*]:$at:5} ---"
     else
       echo "--- re-plan done in ${waited}s (planner ${planner_s}s) but discarded, the queue keeps its order: $why ---"
     fi
   fi
-  rm -f "$f" "$f.in" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs"
+  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs"
   POOL_PLAN_BUSY=""
 }
 # Why a re-plan's output cannot replace the queue, or nothing when it can:
