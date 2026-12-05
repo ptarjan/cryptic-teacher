@@ -137,6 +137,11 @@ got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (37)"))["entri
 check("it invents no enumeration from misread digits", got, {"text": "Poet moving unhurriedly"})
 got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (7)"))["entries"][0]["clue"]
 check("a count that fills the light becomes the enumeration", got, {"text": "Poet moving unhurriedly", "enumeration": "7"})
+twice = scan("Penman penned (4)", enumeration="7")
+twice["entries"].append({"number": 2, "direction": "across", "length": 4, "clue": {"text": "Penman penned", "enumeration": "4"}})
+check("a clue read onto a second light stays on the one its count fills",
+      [e["clue"] for e in fetch_puzzle.mend_left_counts(twice)["entries"]],
+      [{"enumeration": "7", "missing": True}, {"text": "Penman penned", "enumeration": "4"}])
 blog = scan("Poet moving unhurriedly (37)", enumeration="7")
 blog["source"]["retrievedFrom"] = "blog"
 check("a blog's second count is left alone", fetch_puzzle.mend_left_counts(blog), blog)

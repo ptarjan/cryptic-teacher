@@ -2606,12 +2606,15 @@ def mend_left_counts(puzzle):
     misreading (a comma lost: "(74)" for "7,4"; a digit: "(37)"; its tail: "(6,2,7,5,2,)"; nothing: "()"), it is
     not the clue's words. The clue's `enumeration` stays as it is; a clue with none gets the cut bracket's
     figures only where they fill its light (enumeration.split), never a misread count invented. An annotation
-    quoting words the cut took goes, as drop_stale_annotations drops one. Run on every write, any filer; the
-    same rule puzzle_integrity's SHAPE check refuses by."""
+    quoting words the cut took goes, as drop_stale_annotations drops one. A clue the cut leaves the same as
+    another of its list is the other's, read onto this light with the other's count ("Penman penned (4)" on a
+    light of eight): it is filed missing, to be read again. Run on every write, any filer; the same rule
+    puzzle_integrity's SHAPE check refuses by."""
     if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return puzzle
     entries = puzzle.get("entries") or []
     out = None
+    misfit = {}  # light id: index, of each light whose cut count is not its own
     for i, e in enumerate(entries):
         clue = e.get("clue")
         if not isinstance(clue, dict) or clue.get("pairedCount"):
@@ -2632,6 +2635,17 @@ def mend_left_counts(puzzle):
         if out is None:
             out = list(entries)
         out[i] = entry
+        figures = enumeration.counts(text[len(words):])
+        if figures and sum(figures) not in totals:
+            misfit[entry_id(e)] = i
+    for ids in duplicated_clues(out or (), one_list=True):
+        strays = [lid for lid in ids if lid in misfit]
+        if len(strays) == len(ids):
+            continue  # no light of them holds it by its count: none to keep
+        for lid in strays:
+            e = {k: v for k, v in out[misfit[lid]].items() if k != "annotation"}
+            e["clue"] = {**{k: e["clue"][k] for k in ("enumeration", "separators") if k in e["clue"]}, "missing": True}
+            out[misfit[lid]] = e
     return puzzle if out is None else {**puzzle, "entries": out}
 
 
