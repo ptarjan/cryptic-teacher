@@ -1,11 +1,11 @@
 """FOREIGN_OWNER (fa.foreign_owner, in wrong_grid and in the full read before its answers are taken): a solution grid whose
 answers a filed puzzle of the series already owns at the same lights (puzzle_integrity.foreign_answers: a number within its
 span, or one digit from this one's, a misread heading) is not this puzzle's, whatever number its heading was read as.
-39 filed puzzles (ftcryptic-3203 held 5203's, 4471 4171's, sundaytimes-3914 3911's, times-22187 22186's) held such
+39 filed puzzles, and 4 of one-digit-off pairs (ftcryptic-3203 held 5203's, 4471 4171's, sundaytimes-3914 3911's, times-22187 22186's) held such
 answers, blanked in a12a68baa2; they are read again, the grid whose heading fits (fits_lag) standing for each.
 Outside scan(), read_solution and solved(): no scan or solution key moves (code_reach keys compared), so the saved solution
 readings stay kept: a kept reading that gives the foreign answers again is refused at foreign_owner, not read afresh.
-Due: a row read before the fix with a verdict of one of the 39."""
+Due: a row read before the fix with a verdict of one of IDS."""
 import edition_commit  # noqa: F401  (full_row: the last full read behind an answers-only row)
 from fix_reasons import Reason
 
@@ -16,7 +16,7 @@ ftcryptic-4486 ftcryptic-5085 ftcryptic-5447 ftcryptic-5537 ftcryptic-5991 ftcry
 ftcryptic-8357 ftcryptic-8494 independent-3876 independent-4401 sundaytel-113 sundaytel-1178 sundaytel-142 sundaytel-732
 sundaytimes-3364 sundaytimes-3512 sundaytimes-3666 sundaytimes-3672 sundaytimes-3907 sundaytimes-3914 sundaytimes-3957
 sundaytimes-3970 telegraph-18318 telegraph-20669 telegraph-22686 telegraph-22783 times-20109 times-20341 times-21707
-times-22152 times-22187""".split())
+times-22152 times-22187 ftcryptic-3413 ftcryptic-5549 ftcryptic-7625 ftcryptic-7636""".split())
 
 
 def due(row):
