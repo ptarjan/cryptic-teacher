@@ -12,6 +12,13 @@
    "words": "a jumble of the letters of the solution. The jumble always starts at the start or ends at the end of a word in the clue"
   }
  ],
+ "messages": [
+  {
+   "text": "EGGHEAD",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 15,
   "rows": 15
@@ -25,8 +32,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 50 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,6 +52,11 @@
    "clue": {
     "text": "Who allegedly planted the oak tree outside Ampleforth College?",
     "enumeration": "4"
+   },
+   "solution": "PALM",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"tree\", wordplay ana(hid([Ampleforth]AMPL)). The preamble makes each clue running text, so \"Who allegedly planted the oak\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "Who allegedly planted the oak tree outside Ampleforth College?"
    }
   },
   {
@@ -52,6 +70,11 @@
    "clue": {
     "text": "Which scientific paradigm has an intellectual origin in the Arts?",
     "enumeration": "6"
+   },
+   "solution": "ASHMAN",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"intellectual\", wordplay ana(del(hid([paradigm has an]GMHASAN), G)). The preamble makes each clue running text, so \"origin in the Arts\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "Which scientific paradigm has an intellectual origin in the Arts?"
    }
   },
   {
@@ -65,6 +88,42 @@
    "clue": {
     "text": "Which one of the Doctor's arch-enemies comes from the planet Mars?",
     "enumeration": "6"
+   },
+   "solution": "MASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the Doctor's arch-enemies",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "planet Mars",
+         "at": 54,
+         "gives": "ETMARS",
+         "note": "the run ends at the end of the second word and reaches back six letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Doctor Who question asks which villain is a Martian.",
+     "walkthrough": "The Doctor is the hero of the BBC science fiction series Doctor Who. The Martians there are the Ice Warriors, a false trail.",
+     "definitionFit": "In Doctor Who this renegade Time Lord is a recurring villain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -84,6 +143,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KIDNEYBEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable of the genus Phaseolus",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "described in Kenya",
+         "at": 49,
+         "gives": "BEDINKENYA",
+         "note": "the run ends at the end of the country's name and reaches back ten letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A botany question about a plant discovered in East Africa.",
+     "definitionFit": "Phaseolus vulgaris is the species grown for these red, curved seeds, familiar from chilli con carne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -97,6 +191,54 @@
    "clue": {
     "text": "Which rich woman, the first of her kind, studied seaweeds, eg kelp, proving their richness in iodine?",
     "enumeration": "6"
+   },
+   "solution": "KEPPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rich woman, the first of her kind",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "eg kelp, proving",
+           "at": 59,
+           "gives": "EGKELPP",
+           "note": "the run starts at the start of the first word and takes seven letters"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "G",
+         "note": "the G is superfluous, as the instructions allow"
+        }
+       ]
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A wealthy pioneer researched the mineral content of marine plants.",
+     "definitionFit": "Judith won the top prize on the British Who Wants to Be a Millionaire? in 2000, before anyone else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -110,6 +252,42 @@
    "clue": {
     "text": "According to the COED, what is a female deer or rabbit called?",
     "enumeration": "3"
+   },
+   "solution": "DOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "female deer or rabbit",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "COED",
+         "at": 17,
+         "gives": "OED",
+         "note": "the run ends at the end of this word and reaches back three letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A question about what a dictionary calls certain female animals.",
+     "walkthrough": "COED is the Concise Oxford English Dictionary.",
+     "definitionFit": "The mate of a buck, in either species, has this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -123,6 +301,41 @@
    "clue": {
     "text": "What is the largest land animal on the planet?",
     "enumeration": "8"
+   },
+   "solution": "ELEPHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "largest land animal",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "the planet",
+         "at": 35,
+         "gives": "THEPLANE",
+         "note": "the run starts at the start of the first word and takes eight letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A simple natural history question about the biggest creature on land.",
+     "definitionFit": "The African species, with its trunk and tusks, outweighs every other creature that walks on land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -136,6 +349,11 @@
    "clue": {
     "text": "What will (a) the Quebecers do and (b) the rest of the Canadian nation not do in the next election?",
     "enumeration": "8"
+   },
+   "solution": "BEQUEATH",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"will\", wordplay ana(hid([a) the Quebecers]ATHEQUEB)). The preamble makes each clue running text, so \"do and (b) the rest of the Canadian nation not do in the next election\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "What will (a) the Quebecers do and (b) the rest of the Canadian nation not do in the next election?"
    }
   },
   {
@@ -149,6 +367,43 @@
    "clue": {
     "text": "The Panorama intro takes its name from which National Park?",
     "enumeration": "8"
+   },
+   "solution": "ANIMATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Park",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Panorama intro",
+         "at": 4,
+         "gives": "AMAINTRO",
+         "note": "the run ends at the end of the second word and reaches back eight letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A question about which beauty spot gave its name to a current affairs programme's opening.",
+     "walkthrough": "Panorama is a BBC current affairs programme. The definition is a surname, so its capital letter is doing real work.",
+     "definitionFit": "Nick, the British creator of Wallace and Gromit, makes films with clay models moved frame by frame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Park"
+    }
    }
   },
   {
@@ -162,6 +417,11 @@
    "clue": {
     "text": "The King's Speech is celebratory of the life of which king?",
     "enumeration": "10"
+   },
+   "solution": "CHESSPIECE",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"king\", wordplay ana(hid([Speech is celebratory]SPEECHISCE)). The preamble makes each clue running text, so \"of the life of which\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "The King's Speech is celebratory of the life of which king?"
    }
   },
   {
@@ -175,6 +435,11 @@
    "clue": {
     "text": "See special instructions",
     "enumeration": "4"
+   },
+   "solution": "QUIZ",
+   "annotationWithheld": {
+    "why": "\"See special instructions\" has no definition of its own: the preamble defines the answer (\"presented in the form of a 10\"), but preambleGrants does not give noDefinition for 10-across.",
+    "clue": "See special instructions"
    }
   },
   {
@@ -188,6 +453,11 @@
    "clue": {
     "text": "Who plays the title role in the 2007 Peter Spears film Hairdresser Alec?",
     "enumeration": "8"
+   },
+   "solution": "CARELESS",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"2007 Peter Spears film\", wordplay ana(hid([Hairdresser Alec]SSERALEC)). The preamble makes each clue running text, so \"Who plays the title role in the\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "Who plays the title role in the 2007 Peter Spears film Hairdresser Alec?"
    }
   },
   {
@@ -201,6 +471,54 @@
    "clue": {
     "text": "The NHS is momentarily sponsoring which Israeli-American singer?",
     "enumeration": "7"
+   },
+   "solution": "SIMMONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Israeli-American singer",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "NHS is momentarily",
+           "at": 4,
+           "gives": "NHSISMOM",
+           "note": "the run starts at the start of the first word and takes eight letters"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "H",
+         "note": "the H is superfluous, as the instructions allow"
+        }
+       ]
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Britain's health service is briefly funding a pop star.",
+     "definitionFit": "Gene, the bassist and vocalist of the rock band Kiss, was born in Haifa and raised in New York."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -214,6 +532,43 @@
    "clue": {
     "text": "They may be laughing at Melvyn Hayes in which TV series set in India?",
     "enumeration": "6"
+   },
+   "solution": "HYENAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be laughing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Melvyn Hayes",
+         "at": 24,
+         "gives": "NHAYES",
+         "note": "the run ends at the end of the surname and reaches back six letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A television question about a sitcom in which viewers laugh at a British comic actor.",
+     "walkthrough": "Melvyn Hayes was in It Ain't Half Hot Mum, a British sitcom set in wartime India, so the surface wants a programme title.",
+     "definitionFit": "The spotted kind of this African scavenger is nicknamed for its giggling call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "They"
+    }
    }
   },
   {
@@ -227,6 +582,43 @@
    "clue": {
     "text": "Which Old Etonian masterminded the first issue of Beano?",
     "enumeration": "9"
+   },
+   "solution": "EMANATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "issue",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Etonian masterminded",
+         "at": 10,
+         "gives": "ETONIANMA",
+         "note": "the run starts at the start of the first word and takes nine letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A question about the public schoolboy behind the launch of a children's comic.",
+     "walkthrough": "The Beano is a British children's comic, which makes 'issue' look like a magazine number.",
+     "definitionFit": "Both can be something that flows out or is given off from a source."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -240,6 +632,11 @@
    "clue": {
     "text": "Why is Aurora, beluga superstar, controversial in this week's news?",
     "enumeration": "8"
+   },
+   "solution": "ARGUABLE",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"controversial\", wordplay ana(hid([Aurora, beluga]RABELUGA)). The preamble makes each clue running text, so \"superstar\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "Why is Aurora, beluga superstar, controversial in this week's news?"
    }
   },
   {
@@ -253,6 +650,41 @@
    "clue": {
     "text": "Dermot Vine appears in which TV show as Ed Heggarty?",
     "enumeration": "8"
+   },
+   "solution": "EGGHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "TV show",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "as Ed Heggarty",
+         "at": 37,
+         "gives": "ASEDHEGG",
+         "note": "the run starts at the start of the first word and takes eight letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A question about which drama an actor plays a character called Ed in.",
+     "definitionFit": "In this BBC quiz programme, teams of challengers take on a panel of champion quizzers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -266,6 +698,41 @@
    "clue": {
     "text": "At their most basic almonds provide the flavouring for which type of vinegar?",
     "enumeration": "8"
+   },
+   "solution": "BALSAMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of vinegar",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "basic almonds",
+         "at": 14,
+         "gives": "BASICALM",
+         "note": "the run starts at the start of the first word and takes eight letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A cookery question about a nut-flavoured salad dressing ingredient.",
+     "definitionFit": "The dark, sweet Italian kind from Modena is made from grape juice and aged in wooden barrels."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -285,6 +752,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRUGBARON",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"Kingpin\", wordplay ana(hid([brand/group]BRANDGROU)). The preamble makes each clue running text, so \"is a member of which pharmaceutical\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "\"The Kingpin\" is a member of which pharmaceutical brand/group?"
    }
   },
   {
@@ -304,6 +776,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEMOOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "model",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Io, Oedema",
+           "at": 0,
+           "gives": "IOOEDEM",
+           "note": "the run starts at the start of the first word and takes seven letters"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "E",
+         "note": "one E is superfluous, as the instructions allow"
+        }
+       ]
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Three crossword setters with odd pseudonyms produce exemplary puzzles for a daily paper.",
+     "walkthrough": "The definition looks like an adjective praising the crosswords, but it is a noun for a person's job.",
+     "definitionFit": "CJ, a British television quizzer, worked in fashion photography and on catwalks earlier in his career."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -317,6 +839,54 @@
    "clue": {
     "text": "Which notorious practitioner of law was also a literary style guru?",
     "enumeration": "6"
+   },
+   "solution": "FOWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "literary style guru",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "practitioner of law",
+           "at": 16,
+           "gives": "EROFLAW",
+           "note": "the run ends at the end of the last word and reaches back seven letters"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "A",
+         "note": "the A is superfluous, as the instructions allow"
+        }
+       ]
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A question about an infamous lawyer who also advised people on how to write.",
+     "definitionFit": "Henry wrote A Dictionary of Modern English Usage, the 1926 British guide to writing well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -330,6 +900,55 @@
    "clue": {
     "text": "Which Man U player is Bond girl Vesper Lynd currently dating?",
     "enumeration": "6"
+   },
+   "solution": "GIBSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man U player",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "is Bond girl",
+           "at": 19,
+           "gives": "ISBONDG",
+           "note": "the run starts at the start of the first word and takes seven letters"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "D",
+         "note": "the D is superfluous, as the instructions allow"
+        }
+       ]
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A gossip question about which footballer is going out with a character from Casino Royale.",
+     "walkthrough": "Man U is Manchester United, the English football club. The clue dates from 2011.",
+     "definitionFit": "Darron, an Irish midfielder, was at Manchester United when this puzzle appeared in 2011."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -343,6 +962,55 @@
    "clue": {
     "text": "Siouxsie and the Banshees hug which aviator at the end of Hong Kong Garden?",
     "enumeration": "6"
+   },
+   "solution": "HUGHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aviator",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Banshees hug",
+           "at": 17,
+           "gives": "HEESHUG",
+           "note": "the run ends at the end of the second word and reaches back seven letters"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "E",
+         "note": "one E is superfluous, as the instructions allow"
+        }
+       ]
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A punk band embraces a pilot as its hit single finishes.",
+     "walkthrough": "Hong Kong Garden was a 1978 hit for the British band Siouxsie and the Banshees.",
+     "definitionFit": "Howard, the American tycoon, set air speed records and built the giant Spruce Goose flying boat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -356,6 +1024,41 @@
    "clue": {
     "text": "The constriction of what led to a top 10 UK Rolling Stones single of 1969?",
     "enumeration": "8"
+   },
+   "solution": "STENOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "constriction",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Stones single",
+         "at": 52,
+         "gives": "STONESSI",
+         "note": "the run starts at the start of the first word and takes eight letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A pop question about what lay behind a 1969 chart hit.",
+     "definitionFit": "Doctors use this term for the abnormal narrowing of a passage in the body, such as an artery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -369,6 +1072,11 @@
    "clue": {
     "text": "Who were the actor members of the fatherly group in Three Men and a Baby?",
     "enumeration": "4"
+   },
+   "solution": "ABBA",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"group\", wordplay ana(hid([a Baby]ABAB)). The preamble makes each clue running text, so \"Who were the actor members of the fatherly\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "Who were the actor members of the fatherly group in Three Men and a Baby?"
    }
   },
   {
@@ -392,6 +1100,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MOREORLESS",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"about\", wordplay ana(hid([Morse so relaxed]MORSESOREL)). The preamble makes each clue running text, so \"his \"Strange\" relationship\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "Why was John Thaw as Inspector Morse so relaxed about his \"Strange\" relationship?"
    }
   },
   {
@@ -405,6 +1118,11 @@
    "clue": {
     "text": "Raymond Burr played which role in the robotic science fiction play that debuted on Broadway in 1922?",
     "enumeration": "3"
+   },
+   "solution": "RUR",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"robotic science fiction play that debuted on Broadway in 1922\", wordplay ana(hid([Burr]URR)). The preamble makes each clue running text, so \"which role in the\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "Raymond Burr played which role in the robotic science fiction play that debuted on Broadway in 1922?"
    }
   },
   {
@@ -424,6 +1142,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELSHCORGI",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"Barker\", wordplay ana(hid([showgirl eclipsed]SHOWGIRLEC)). The preamble makes each clue running text, so \"On A Question of Sport recently which\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "On A Question of Sport recently which showgirl eclipsed Sue Barker?"
    }
   },
   {
@@ -437,6 +1160,11 @@
    "clue": {
     "text": "If one were a shotgun bride to which city in Nevada would one run?",
     "enumeration": "4"
+   },
+   "solution": "RENO",
+   "annotationWithheld": {
+    "why": "The clue is sound: definition \"city in Nevada\", wordplay ana(hid([one run]ONER)). The preamble makes each clue running text, so \"If one were a shotgun bride to which\" is filler with no job; linkVocab exempts that only for definitions.running_text_device, which does not match this preamble.",
+    "clue": "If one were a shotgun bride to which city in Nevada would one run?"
    }
   }
  ]
