@@ -11,6 +11,7 @@ read by any checker; profile `evidence` fields cite its numbers.
   python3 tools/style_evidence.py --series times --years 1930-1969 --per year --no-write
   python3 tools/style_evidence.py --list-flag wordplayOnly      # every clue carrying a per-clue flag
   python3 tools/style_evidence.py --list-flag wordplayOnly --series times --years 1950-1979
+  python3 tools/style_evidence.py --gaps                        # also the three refused-kind tables (style_evidence_gaps.py)
 
 Columns (shares of ANNOTATED clues unless said):
   label    clues whose text carries "(anag" / "(rev" / "(hid" / "(&lit" (share of ALL clues; labA = of annotated)
@@ -120,8 +121,41 @@ def in_years(date, years):
     return years[0] <= int(date[:4]) <= years[1]
 
 
-def measure(files, years=None, per="decade", list_flag=None, out=sys.stdout):
-    """{series: {band: {count name: n, "puzzles": n}}}; with `list_flag`, prints each clue carrying it."""
+def _gap_cell(cell, collect, p, e, series, bnd, queue):
+    """Add the style_evidence_gaps counts for one entry to `cell`; examples and pair recurrences go to `collect`."""
+    import style_evidence_gaps as G
+    ann = e.get("annotation")
+    text = (e.get("clue") or {}).get("text") or ""
+    got = {}
+    if isinstance(ann, dict):
+        got.update(G.gap_facts(ann, text))
+        got.update(G.link_phrase_facts(ann, text))
+        for words, letter in G.bare_initial_pairs(ann):
+            got["bareInitial"] = 1
+            c = collect["pairs"].setdefault((words, letter), collections.Counter())
+            c["total"] += 1
+            c["s:" + series] += 1
+            c["b:" + bnd] += 1
+            if len(collect["pairEx"].setdefault((words, letter), [])) < 3:
+                collect["pairEx"][(words, letter)].append(f"{p.get('id')} {e.get('number')}: {text}")
+    key = f"{p.get('id')}#{e.get('number')}{'a' if e.get('direction') == 'across' else 'd'}"
+    for kind in ("link", "noInd", "bareInitial"):
+        if (key, kind) in queue:
+            got["refused:" + kind] = 1
+    for k, v in got.items():
+        cell[k] += v
+        ex = collect["examples"].setdefault(k, {}).setdefault(series, {}).setdefault(bnd, [])
+        if v and len(ex) < 2:
+            ex.append({"id": p.get("id"), "no": e.get("number"), "clue": text, "answer": e.get("solution") or ""})
+
+
+def measure(files, years=None, per="decade", list_flag=None, out=sys.stdout, collect=None):
+    """{series: {band: {count name: n, "puzzles": n}}}; with `list_flag`, prints each clue carrying it.
+    With `collect` (a dict from new_collect), also the style_evidence_gaps counts."""
+    queue = None
+    if collect is not None:
+        import style_evidence_gaps as G
+        queue = G.refusal_rows()
     table = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     for f in files:
         try:
@@ -142,7 +176,75 @@ def measure(files, years=None, per="decade", list_flag=None, out=sys.stdout):
                           f"\t{(e.get('clue') or {}).get('text')}\t{(e.get('solution') or '')}", file=out)
                 continue
             cell.update(clue_facts(e))
+            if collect is not None:
+                _gap_cell(cell, collect, p, e, series, band(p.get("date"), per), queue)
     return {s: {b: dict(c) for b, c in sorted(bs.items())} for s, bs in sorted(table.items())}
+
+
+def new_collect():
+    return {"pairs": {}, "pairEx": {}, "examples": {}}
+
+
+KIND_NAMES = ("anagram", "homophone", "hidden")
+SHAPES = ("to+verb", "modal+verb", "worth", "in..of", "other")
+
+
+def _table(rows):
+    w = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
+    return "\n".join("  ".join(v.rjust(w[i]) if i > 1 else v.ljust(w[i]) for i, v in enumerate(r)) for r in rows)
+
+
+def render_gaps(result, collect, top=60):
+    """Three tables: (1) no-indicator by kind, (2) link phrases, (3) bare initials; shares of annotated clues, and
+    for table 1 also of the clues of that kind."""
+    lines = ["", "== 1. no indicator, per kind: clues of the kind : none (% of kind) : mark-only (% of kind) =="]
+    rows = [("series", "band", "annot") + KIND_NAMES]
+    for s, bs in result.items():
+        for b, c in bs.items():
+            a = c.get("annotated", 0)
+            cols = []
+            for k in KIND_NAMES:
+                n, none = c.get(k + "Clues", 0), c.get(k + "None", 0)
+                mark = c.get(k + "Mark", 0) + c.get(k + "MarkNf", 0)
+                cols.append(f"{n}:{none}({pct(none, n)}):{mark}({pct(mark, n)})")
+            if any(c.get(k + "Clues", 0) for k in KIND_NAMES):
+                rows.append((s, b, str(a)) + tuple(cols))
+    lines.append(_table(rows))
+    lines += ["", "== 2. link phrase: linkRun (stored), filedOther (stored, upper bound), refused (queued, never stored); % of annotated =="]
+    rows = [("series", "band", "annot", "linkRun", "%", "filedOther", "%", "refused", "%") + tuple("run:" + x for x in SHAPES)
+            + tuple("oth:" + x for x in SHAPES[:3])]
+    for s, bs in result.items():
+        for b, c in bs.items():
+            a = c.get("annotated", 0)
+            if c.get("linkRun") or c.get("filedOther") or c.get("refused:link"):
+                rows.append((s, b, str(a), str(c.get("linkRun", 0)), pct(c.get("linkRun", 0), a),
+                             str(c.get("filedOther", 0)), pct(c.get("filedOther", 0), a),
+                             str(c.get("refused:link", 0)), pct(c.get("refused:link", 0), a))
+                            + tuple(str(c.get("linkRun:" + x, 0)) for x in SHAPES)
+                            + tuple(str(c.get("filedOther:" + x, 0)) for x in SHAPES[:3]))
+    lines.append(_table(rows))
+    lines += ["", "== 3. bare one-letter initials: stored per series/band, queued refusals =="]
+    rows = [("series", "band", "annot", "bareInitial", "%", "refused", "refusedNoInd")]
+    for s, bs in result.items():
+        for b, c in bs.items():
+            if c.get("bareInitial") or c.get("refused:bareInitial") or c.get("refused:noInd"):
+                a = c.get("annotated", 0)
+                rows.append((s, b, str(a), str(c.get("bareInitial", 0)), pct(c.get("bareInitial", 0), a),
+                             str(c.get("refused:bareInitial", 0)), str(c.get("refused:noInd", 0))))
+    lines.append(_table(rows))
+    lines += ["", f"== 3b. the {top} most repeated (clue words -> letter), stored =="]
+    for (w, l), c in sorted(collect["pairs"].items(), key=lambda kv: -kv[1]["total"])[:top]:
+        sers = ", ".join(f"{k[2:]} {v}" for k, v in c.most_common() if k.startswith("s:"))[:100]
+        lines.append(f"{c['total']:5d}  {w!r} -> {l}   [{sers}]   e.g. {collect['pairEx'][(w, l)][0]}")
+    return "\n".join(lines)
+
+
+def gaps_json(collect, top=300):
+    pairs = sorted(collect["pairs"].items(), key=lambda kv: -kv[1]["total"])[:top]
+    return {"pairs": [{"words": w, "letter": l, "total": c["total"], "series": {k[2:]: v for k, v in c.items() if k.startswith("s:")},
+                       "bands": {k[2:]: v for k, v in c.items() if k.startswith("b:")}, "examples": collect["pairEx"][(w, l)]}
+                      for (w, l), c in pairs],
+            "examples": collect["examples"]}
 
 
 def pct(n, d):
@@ -182,15 +284,22 @@ def main(argv=None):
     ap.add_argument("--per", choices=("decade", "year"), default="decade")
     ap.add_argument("--list-flag", choices=FLAGS, help="print every annotated clue carrying this per-clue flag")
     ap.add_argument("--out", default=str(OUT), help="the JSON to write (default docs/style_evidence.json)")
+    ap.add_argument("--gaps", action="store_true", help="also the indicator-less / link-phrase / bare-initial tables")
     ap.add_argument("--no-write", action="store_true", help="print only")
     args = ap.parse_args(argv)
     years = parse_years(args.years)
-    result = measure(series_files(args.series), years, args.per, args.list_flag)
+    collect = new_collect() if args.gaps else None
+    result = measure(series_files(args.series), years, args.per, args.list_flag, collect=collect)
     if args.list_flag:
         return 0
     print(render(result))
+    if collect is not None:
+        print(render_gaps(result, collect))
     if not args.no_write and not args.series and not years:
-        Path(args.out).write_text(json.dumps({"per": args.per, "series": result}, indent=1, sort_keys=True) + "\n",
+        doc = {"per": args.per, "series": result}
+        if collect is not None:
+            doc["gaps"] = gaps_json(collect)
+        Path(args.out).write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
                                   encoding="utf-8")
         print(f"wrote {args.out}", file=sys.stderr)
     return 0

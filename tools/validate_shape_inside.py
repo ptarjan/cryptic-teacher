@@ -110,6 +110,11 @@ def _split_word_leaf(leaf, anc):
 
 
 def bare_initials(tree):
+    """How many bare_initial_leaves `tree` holds (the count the validator's ratchet uses)."""
+    return sum(1 for _ in bare_initial_leaves(tree))
+
+
+def bare_initial_leaves(tree):
     """Leaves of one clue word of BARE_INITIAL_MIN_LETTERS+ letters that give its first
     letter, where no selection op is above the leaf and the word has no one-letter
     reading in the abbreviation table or the usage lexicon. The initial was picked by a
@@ -119,9 +124,8 @@ def bare_initials(tree):
     this form was 23 of 25 real."""
     pairs, usage = _attested()
     if not usage:
-        return 0  # no usage lexicon here: stand down
+        return  # no usage lexicon here: stand down
     listed = _dictionary_pairs()  # the dictionary's own senses, used by a clue yet or not
-    n = 0
     for leaf, anc in _word_leaves(tree):
         gives = wordplay.letters(leaf["gives"])
         words = wordplay.letters(leaf["words"])
@@ -144,8 +148,7 @@ def bare_initials(tree):
         forms |= {wordplay.letters(h) for h in re.split(r"[-‐-―]", str(leaf["words"]))}  # gravity-force -> G
         if not any(len(k) == 1 for w in forms for k in usage.get(w, {})) and not _known_pair(leaf["words"], gives) \
                 and not any((w, gives) in pairs or (w, gives) in listed for w in forms):
-            n += 1
-    return n
+            yield leaf
 
 
 _DEL_END = re.compile(

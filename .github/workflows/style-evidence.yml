@@ -16,6 +16,9 @@ on:
       per:
         description: decade or year
         default: decade
+      gaps:
+        description: also the indicator-less / link-phrase / bare-initial tables (true or false)
+        default: "true"
 
 permissions:
   contents: read
@@ -34,8 +37,10 @@ jobs:
           SERIES: ${{ inputs.series }}
           YEARS: ${{ inputs.years }}
           PER: ${{ inputs.per }}
+          GAPS: ${{ inputs.gaps }}
         run: |
           args=(--per "${PER:-decade}")
+          [ "${GAPS:-true}" = "true" ] && args+=(--gaps)
           [ -n "$SERIES" ] && args+=(--series "$SERIES")
           [ -n "$YEARS" ] && args+=(--years "$YEARS")
           python3 tools/style_evidence.py "${args[@]}" --out style_evidence.json | tee style_evidence.txt
