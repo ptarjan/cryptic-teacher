@@ -33,7 +33,11 @@ _NOTE_TORN = r"\bThe\??\s+(?-i:chambers)\s+dictionary,?\s*$"
 _FORM = (r",?\s*\bto\s+Me\w{4,8}\s+\d{3,4}[.,]?\s+The\s+S\w{2,6}\s+Times,?"
          r"(?:\s*(?:correct\s+)?solutions?[\s-]+opened)?(?:\s+win)?(?:\s+£\d+\.?)?")
 
-SMALL_PRINT = re.compile("|".join([_FOOTER, _DECISION, _CHAMBERS, _WORDS_USED, _NOTE_TORN, _FORM]), re.IGNORECASE)
+#: The heading of the solution panel under the column ("Mephisto Crossword No 594"), run on at a clue's end.
+_PANEL = r"\s*\bMephisto\s+Crossword\s+No\.?(?:\s*\d+)?\s*$"
+
+SMALL_PRINT = re.compile("|".join([_FOOTER, _DECISION, _CHAMBERS, _WORDS_USED, _NOTE_TORN, _FORM, _PANEL]),
+                         re.IGNORECASE)
 
 
 def find(text):

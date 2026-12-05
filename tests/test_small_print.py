@@ -49,6 +49,7 @@ CUT = [
     ("torn note", "Further very boring acceleration The chambers dictionary,", "Further very boring acceleration"),
     ("page footer", "Short train winding to US city displays cowcatcher? The editor's decision is final in all cases. Compt",
      "Short train winding to US city displays cowcatcher?"),
+    ("solution panel heading", "What a pity this isn't quite true! Mephisto Crossword No", "What a pity this isn't quite true!"),
     ("print in the middle", "Cockney tricks in famous The editor's decision is final in all cases, horse race",
      "Cockney tricks in famous horse race"),
 ]
