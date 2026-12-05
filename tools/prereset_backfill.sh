@@ -767,6 +767,9 @@ pool_launch() {
   # A scan-read grid that is not half-turn symmetric: recorded and held for the scan fix, no session.
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
     worker_gridcut "$id" && return 1
+  # A Gale Telegraph page's Quick clue list filed as the cryptic's: recorded and held for the reread, no session.
+  [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
+    worker_quickset "$id" && return 1
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches

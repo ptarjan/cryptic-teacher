@@ -225,6 +225,20 @@ worker_gridcut() {   # id
   return 0
 }
 
+# Before an annotate session for id $1 is paid for: a Gale Telegraph or Sunday Telegraph file whose
+# stored clue list is the Quick's (the page prints the Quick beside the cryptic; tools/quick_set_held.py asks
+# file_archive_org_puzzles.concise_gale of the stored clues, no id list) is recorded against its inputs, held for
+# #cryptic-desktop's reread. --judged: the corrected clues change the puzzle's hash and release it.
+# 0 when it was recorded and must not be launched.
+worker_quickset() {   # id
+  local why
+  why=$(python3 tools/quick_set_held.py check "$1") && return 1
+  [ -n "$why" ] || return 1
+  echo "  [$1] not annotating: $why"
+  python3 tools/failed_inputs.py record annotate "$1" --judged --reason "$why" >/dev/null || true
+  return 0
+}
+
 # Read what the preambles of these puzzles let their clues leave out, where none
 # is read yet (tools/read_preamble.py: a model run of its own), and commit that
 # before the hint run starts: a hint run may not change what is committed, so it
