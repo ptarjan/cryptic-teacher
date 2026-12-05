@@ -526,7 +526,8 @@ def run_unit(unit, cache, puzzles, reread):
     if unit["kind"] == "scan":
         # A solution host is wanted for the solutions it prints: its solution bands alone are read.
         # (A unit process never imports fa: it exits before the queue's own imports.)
-        return m.scan_unit(paper, unit["rel"], cache, host=unit.get("reason") in getattr(m, "HOST_REASONS", ()))
+        return m.scan_unit(paper, unit["rel"], cache, host=unit.get("reason") in getattr(m, "HOST_REASONS", ()),
+                           shed=shed_ledgers)
     return m.read_unit(paper, unit["rel"], cache, puzzles=puzzles, reread=reread, force=unit.get("force"),
                        also=unit.get("batch") or (), shed=shed_ledgers)
 

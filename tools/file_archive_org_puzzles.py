@@ -38486,13 +38486,15 @@ def scan_of(row, paper, fh=None):
     return scan
 
 
-def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False):
+def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False, shed=None):
     """Scan one edition and add its row to the ledger (scan_queue.append),
     unless another unit holds it or its scan stands: "scanned", "busy",
     "current" or "held" (a run holds the ledger throughout). With `host` (a
     HOST_SCAN unit, wanted for the solutions it prints) a Gale page is read in
     its solution bands alone (solutions_only) and kept in the row's "solOnly",
-    its "scan" left as it was: the edition's own scan, if due, still runs."""
+    its "scan" left as it was: the edition's own scan, if due, still runs. `shed` (a unit's own process:
+    edition_queue.shed_ledgers) is called once the edition's row is copied out of the ledger's fold, which the
+    scan itself never reads: the fold is ~220 MB resident, held for the whole OCR (a scan unit sat at 540-570 MB)."""
     ledger = ledger_of(cache, paper, ledger)
     if scan_queue.held(ledger, scan_queue.UNIT_HOLD_WAIT):
         return "held"
@@ -38504,6 +38506,8 @@ def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False):
         # The one row from the kept fold (only lines appended since parsed), not the whole ~283 MB
         # ledger streamed per unit; a copy, as the fold's rows are shared and this unit may change its own.
         row = copy.deepcopy(_planned_known(ledger).get(rel)) or {}
+        if shed is not None:
+            shed()
         # A host due its solutions-only read once more (HOST_RESCAN) is read so whether its scan stands or not.
         due = host and host_rescan_due(paper_of(d), row)
         current = scan_current(row, fh, rel)
