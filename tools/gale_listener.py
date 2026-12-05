@@ -692,8 +692,12 @@ def rule_clues(lst, lo, hi):
 #: So too one set inside another unreversed, "(12 in 3) Really a kind"
 #: (No 242); a plural's, "(8-s) Proverbs", "(3-s)"; and an anagram's
 #: opening on it, "(Anag. 28B) With 39A" (No 273, 1935).
-PARA_MARK = re.compile(r"(?<![\w(])(?:\([*†‡]*(?:Anag\.\s?)?)?(\d{1,2})([A-Z]?)(?:(?:,\s?|-)\d{1,2}[A-Z]?)*(?:-s)?"
-                       r"(?:\s?(?:anag|rev)\.?\s?)?(?:\s?in\s\d{1,2}\s?)?\)([*†‡!¥]*)(?![a-z\d_)])")
+#: A light a clue shares with others, or set reversed, in the bracket as the 1940 lists print it: "(5 and 15) An emperor's
+#: cartwheel" (the second light's own clue says "See 5"), "(23, rev.) Castled if English" (No 530: the first clue's words took
+#: the next clue's number run on, and both lights lost their clues). The lights are joined by ",", "-", "and" or "&"; "rev."
+#: or "anag." follows with or without a comma.
+PARA_MARK = re.compile(r"(?<![\w(])(?:\([*†‡]*(?:Anag\.\s?)?)?(\d{1,2})([A-Z]?)(?:(?:,\s?|-|\s(?:and|&)\s)\d{1,2}[A-Z]?)*(?:-s)?"
+                       r"(?:,?\s?(?:anag|rev)\.?\s?)?(?:\s?in\s\d{1,2}\s?)?\)([*†‡!¥]*)(?![a-z\d_)])")
 #: A clue's number in its bracket with a figure read as a letter: "(Is)"
 #: for (15), "(3o)", "(z1)", "(i7)", "(1g rev.)", "(Io rev.)", "(s rev.)"
 #: (No 261, 1935: 9 of its 29 numbers so read by one reader or another).
@@ -701,7 +705,7 @@ PARA_MARK = re.compile(r"(?<![\w(])(?:\([*†‡]*(?:Anag\.\s?)?)?(\d{1,2})([A-Z
 #: it is two letters opening on I or l ("(II)", "(Io)"): "(I)", "(so)" and
 #: "(is)" are words. So too the first of lights clued together, a figure
 #: following: "(II, 40) Leads 'proof'" (No 254, 1935).
-MARK_LIKE = re.compile(r"(?<![\w(])\([*†‡]*([\dIlioOzZsSg]{1,2})(?=[A-Z]?\)|(\s?(?:anag|rev)\b)|(,\s?\d{1,2}[A-Z]?[,)]))")
+MARK_LIKE = re.compile(r"(?<![\w(])\([*†‡]*([\dIlioOzZsSg]{1,2})(?=[A-Z]?\)|(,?\s?(?:anag|rev)\b)|(,\s?\d{1,2}[A-Z]?[,)]))")
 #: A clue's number whose closing bracket a reading lost, its capital after
 #: a space: "(1 Protects the arm", "(33 Dukedom of London" (No 245, 1934);
 #: not a light a clue cites by its direction, "(43 Ac.)", "(32 Down)".
