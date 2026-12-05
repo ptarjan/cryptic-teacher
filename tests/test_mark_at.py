@@ -62,11 +62,11 @@ check("20166 8D validator agrees", ("ind", "for", 40) in lit(clue, v) and ("ind"
       lit(clue, v))
 
 # The same word as indicator (first copy) and link (last copy), the 25A shape: "in" three times.
-clue = "Mess in a nap in bed"
+clue = "Mess in Spanish in bed"
 v = view(clue, "PAN", {
-    "definitions": [{"text": "bed", "at": 17}],
+    "definitions": [{"text": "bed", "at": 19}],
     "wordplay": {"op": "hidden", "indicators": [{"text": "in", "at": 5, "pick": 1}],
-                 "parts": [{"words": "a nap", "at": 8}]}})
+                 "parts": [{"words": "Spanish", "at": 8}]}})
 check("a first-copy indicator keeps its copy, the link word is the other", v.get("markAt", {}).get("indicators") == [5],
       v.get("markAt"))
 
