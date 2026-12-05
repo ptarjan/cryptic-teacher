@@ -103,4 +103,45 @@ check("a count the entry cannot have is refused", len(shape(bad)), 1)
 bad = copy.deepcopy(puzzle)
 bad["entries"][0]["clue"]["text"] += " (3);"
 check("the first of two counts is kept", shape(bad), [])
+# A scan's clue ends at its own count: what the reader left of it (a comma or a digit lost, the tail, nothing)
+# is cut, wherever the writer or a repair meets it (enumeration.left_count, fetch_puzzle.mend_left_counts).
+import fetch_puzzle
+for name, text, totals, want in [
+        ("a comma lost", "Place to study, round at the museum (74)", {11}, "Place to study, round at the museum"),
+        ("a digit misread", "An Italian poet, moving unhurriedly (37)", {7}, "An Italian poet, moving unhurriedly"),
+        ("spaces and a comma in the count", "Evidence tested when it's taken (3, 2,3,7)", {20}, "Evidence tested when it's taken"),
+        ("a count run together with a space", "Score almost doubled in the phases of a thriller (3,6 45)", {18},
+         "Score almost doubled in the phases of a thriller"),
+        ("the count's tail lost", "Punch-line about upcoming match (6,2,7,5,2,)", {27}, "Punch-line about upcoming match"),
+        ("a count lost altogether", "Very tense, seeing revolting drunk ()", {7}, "Very tense, seeing revolting drunk"),
+        ("commas lost in a long run of digits", "Cut thing from the others (910)", {19}, "Cut thing from the others"),
+        ("a year is the clue's words", "The Miller's Tale (1953)", {6}, None),
+        ("a span of years too", "English statesman (1729-97)", {11}, None),
+        ("a bracket of words stays", "Group of players (2 words)", {8}, None),
+        ("a cross-reference stays", "Opening of play (see 4)", {8}, None),
+        ("a printed question mark stays", "What bad actors may make for TV (?)", {9}, None),
+        ("dashes alone are the print's", "Lady into Fox (--)", {7}, None),
+        ("a reference to a verse stays", "Come down and redeem us (6:7)", {6}, None),
+        ("a count with no words before it is no clue's", "(5)", {5}, None)]:
+    check(name, enumeration.left_count(text, totals), want)
+
+
+def scan(text, **clue):
+    return {"id": "x-1", "source": {"retrievedFrom": "newspaper"}, "entries": [
+        {"number": 1, "direction": "across", "length": 7, "clue": {"text": text, **clue}}]}
+
+
+got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (37)", enumeration="7"))["entries"][0]["clue"]
+check("the writer cuts it and keeps the enumeration", got, {"text": "Poet moving unhurriedly", "enumeration": "7"})
+got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (37)"))["entries"][0]["clue"]
+check("it invents no enumeration from misread digits", got, {"text": "Poet moving unhurriedly"})
+got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (7)"))["entries"][0]["clue"]
+check("a count that fills the light becomes the enumeration", got, {"text": "Poet moving unhurriedly", "enumeration": "7"})
+blog = scan("Poet moving unhurriedly (37)", enumeration="7")
+blog["source"]["retrievedFrom"] = "blog"
+check("a blog's second count is left alone", fetch_puzzle.mend_left_counts(blog), blog)
+left = copy.deepcopy(puzzle)
+left["source"] = {**left.get("source", {}), "retrievedFrom": "newspaper"}
+left["entries"][0]["clue"]["text"] += " (3)"
+check("the write gate flags a count left on a scan's clue", len(shape(left)) >= 1, True)
 sys.exit(1 if fails else 0)

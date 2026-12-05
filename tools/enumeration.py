@@ -428,3 +428,47 @@ def unsplit(clue, totals=()):
     if "enumeration" not in clue:
         return True
     return sum(counts(enum)) in {*totals, sum(counts(clue["enumeration"]))}
+
+
+#: A bracket at a clue's end holding figures and the marks between them and nothing else, or nothing at all
+#: ("(37)", "(3, 2,3,7)", "(3,6 45)", "(4, )", "()"), with the specks a scan leaves after it.
+_LEFT = re.compile(r"\s*\(\s*([\d\s,.;\-\u2013\u2014'\u2019/]*)\)\W{0,2}$")
+#: The most digits one part of a printed count can have: a part is a word's length.
+COUNT_PART_DIGITS = 2
+
+
+def _sums(figure):
+    """The totals a run of digits makes when each part is one or two of them (a comma lost between the parts):
+    "910" is 9,10 (19) or 9,1,0 (10) or 91,0 (91)."""
+    reach = {0: {0}}
+    for i in range(1, len(figure) + 1):
+        reach[i] = {r + int(figure[j:i]) for j in range(max(0, i - COUNT_PART_DIGITS), i) for r in reach[j]}
+    return reach[len(figure)]
+
+
+def left_count(text, totals=()):
+    """`text` cut of the count a scan reader left on it, or None when it holds none. A scanned clue ends at its
+    own printed count, and the count has its own key, so a trailing bracket of figures (or of nothing: a count
+    lost to "()") is that count, whether the reader lost a comma ("(74)" for "7,4"), a digit ("(37)") or the
+    count's tail ("(6,2,7,5,2,)"): it fits no light, yet it is no part of the words. A bracket holding words is
+    the clue's and stays ("(2 words)", "(see 4)", "(?)"), and so does one of dashes alone. A figure of more
+    digits than a word has letters (a year, a quantity: "(1917)", "(500)", "(1888-1976)") stays unless its digits,
+    cut into parts of one or two with the commas lost, fill one of `totals` (the light's, its group's) together:
+    "(910)" is 9,10 over nineteen squares. Text with no letter before the bracket is no clue's words and is
+    left to the caller."""
+    m = _LEFT.search(text or "")
+    if not m:
+        return None
+    words = text[:m.start()].rstrip()
+    if not re.search(r"[^\W\d_]", words):
+        return None
+    figures = re.findall(r"\d+", m.group(1))
+    if not figures and re.search(r"[\u2013\u2014-]", m.group(1)):
+        return None
+    if any(len(f) > COUNT_PART_DIGITS for f in figures):
+        reach = {0}
+        for f in figures:
+            reach = {a + b for a in reach for b in _sums(f)}
+        if not reach & set(totals):
+            return None
+    return words

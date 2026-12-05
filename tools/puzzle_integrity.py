@@ -603,6 +603,13 @@ def check_shape(puzzle, today, flags):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} has stray "
                           f"marks after its enumeration; enumeration.split() "
                           f"it into clue.enumeration"))
+        # A scan's clue ends at its own count, which has its own key: a bracket of figures (or of nothing)
+        # left on the words is that count misread, whatever it reads (enumeration.left_count; the writer cuts it).
+        elif ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+              and not e["clue"].get("pairedCount")
+              and enumeration.left_count(clue, {e.get("length"), group_total}) is not None):
+            flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in a count the scan's reader "
+                          f"left on its words; cut it (fetch_puzzle.mend_left_counts)"))
         # A count the source printed that this entry cannot have: the text is
         # another entry's or the count was misread. It is the evidence of
         # which, so it is never cut; the clue is re-read from its source.

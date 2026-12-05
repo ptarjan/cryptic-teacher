@@ -1170,6 +1170,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # with an apostrophe (cryptic-30140, stripped and re-annotated in a loop).
     puzzle = quotes.straighten(puzzle)
     puzzle = drop_stale_annotations(puzzle, *written)
+    # The count a scan reader left on a clue's words goes; no filer's reading keeps it (enumeration.left_count).
+    puzzle = mend_left_counts(puzzle)
     # A puzzle built fresh from a page names only its url; the file's own
     # source says when it was acquired, and re-fetching it does not change
     # that. The old answers' origin is carried under whatever solutions the
@@ -2589,6 +2591,48 @@ def clue_rivals(entries, skip):
     return [(e["number"], e["clue"]["text"]) for e in entries
             if e is not skip and isinstance(e.get("number"), int)
             and isinstance(e.get("clue"), dict) and e["clue"].get("text")]
+
+
+def left_count_totals(puzzle, e):
+    """The totals a light's printed count may have: its own length, and its linked group's together."""
+    by_id = {entry_id(x): x for x in puzzle.get("entries") or ()}
+    group = sum(by_id[g]["length"] for g in e.get("group") or () if g in by_id)
+    return {t for t in (e.get("length"), group) if t}
+
+
+def mend_left_counts(puzzle):
+    """`puzzle` with the count a scan reader left on a clue's words taken off (enumeration.left_count), for
+    an OCR channel's clue only: a scan's clue ends at its own count, which has its own key. Whatever the count's
+    misreading (a comma lost: "(74)" for "7,4"; a digit: "(37)"; its tail: "(6,2,7,5,2,)"; nothing: "()"), it is
+    not the clue's words. The clue's `enumeration` stays as it is; a clue with none gets the cut bracket's
+    figures only where they fill its light (enumeration.split), never a misread count invented. An annotation
+    quoting words the cut took goes, as drop_stale_annotations drops one. Run on every write, any filer; the
+    same rule puzzle_integrity's SHAPE check refuses by."""
+    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+        return puzzle
+    entries = puzzle.get("entries") or []
+    out = None
+    for i, e in enumerate(entries):
+        clue = e.get("clue")
+        if not isinstance(clue, dict) or clue.get("pairedCount"):
+            continue
+        totals = left_count_totals(puzzle, e)
+        text = clue.get("text") or ""
+        words = enumeration.left_count(text, totals)
+        if words is None:
+            continue
+        entry = json.loads(json.dumps(e))
+        # what points into the words (italics, an annotation's offsets and quotes) moves with the cut
+        enumeration.rewrite_entry(entry, lambda t: (words, [min(i, len(words)) for i in range(len(t) + 1)])
+                                  if t == text else (t, list(range(len(t) + 1))))
+        if "enumeration" not in clue and (tail := enumeration.split(text)[1]) and sum(enumeration.counts(tail)) in totals:
+            entry["clue"]["enumeration"] = tail
+        if isinstance(e.get("annotation"), dict) and not all(q in words for q in quoted(e["annotation"])):
+            entry.pop("annotation")
+        if out is None:
+            out = list(entries)
+        out[i] = entry
+    return puzzle if out is None else {**puzzle, "entries": out}
 
 
 def mend_spliced_clues(puzzle):
