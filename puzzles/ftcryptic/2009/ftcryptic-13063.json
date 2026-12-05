@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "FACEBOOK",
+   "1-down": "FLOPPY",
+   "2-down": "CHEESE",
+   "3-down": "BOILER",
+   "4-down": "OVERBURDEN",
+   "5-across": "TWITCH",
+   "6-down": "WARDROBE",
+   "7-down": "TAPWATER",
+   "8-down": "HANDMADE",
+   "9-across": "ONESIDED",
+   "10-across": "DROPIN",
+   "11-across": "PASSERBY",
+   "12-across": "ORGASM",
+   "13-down": "SWINEFEVER",
+   "14-across": "BROWNBREAD",
+   "15-down": "STOPOVER",
+   "17-down": "SEDITION",
+   "18-across": "THREEPENNY",
+   "19-down": "ABACUS",
+   "20-down": "GEMINI",
+   "21-down": "SKINNY",
+   "22-across": "PATOIS",
+   "23-across": "OFFBREAK",
+   "24-across": "VICTIM",
+   "25-across": "EVICTION",
+   "26-across": "RELENT",
+   "27-across": "FRISKILY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +66,85 @@
     "text": "Knockout of round, because useless, backed by social network",
     "enumeration": "8"
    },
-   "solution": "FACEBOOK"
+   "solution": "FACEBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "social network",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backed by",
+       "at": 36,
+       "note": "backed means put into reverse, so what has been built is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Knockout",
+         "at": 0,
+         "gives": "KO",
+         "note": "KO is the boxing abbreviation for a knockout"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "round",
+           "at": 12,
+           "note": "round means surrounding, so one piece is wrapped about another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "of",
+           "at": 9,
+           "note": "taken as written"
+          },
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "useless",
+             "at": 27,
+             "note": "split as 'use-less': a word is to lose the letters U, S, E"
+            }
+           ],
+           "parts": [
+            {
+             "words": "because",
+             "at": 19,
+             "note": "the word as written, before it loses letters"
+            },
+            {
+             "gives": "USE"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer fails early in a fight and is supported online.",
+     "walkthrough": "'useless' reads 'use-less', cutting BECAUSE to BECA; 'round' puts OF outside it, and 'backed by' turns the whole run KO + OBECAF backwards.",
+     "definitionFit": "It is the best-known website for sharing posts with friends, founded by Mark Zuckerberg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "useless"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +158,59 @@
     "text": "Run away, keeping hold of some opponents on disc",
     "enumeration": "6"
    },
-   "solution": "FLOPPY"
+   "solution": "FLOPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disc",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeping hold of",
+       "at": 10,
+       "note": "keeping hold of means gripping, so one piece has another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run away",
+       "at": 0,
+       "gives": "FLY",
+       "note": "to fly is to run away, or flee"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 26,
+         "note": "only some of a word's letters are needed, from its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "opponents",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flees with a few of their enemies captured on a recording.",
+     "walkthrough": "'some' takes OPP from the front of 'opponents', and 'keeping hold of' puts it inside FLY.",
+     "definitionFit": "An old flexible computer storage disk is known informally by this adjective alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disc"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +224,29 @@
     "text": "Food could be hard, with luck",
     "enumeration": "6"
    },
-   "solution": "CHEESE"
+   "solution": "CHEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "a dairy product such as Cheddar or Brie"
+     },
+     {
+      "text": "could be hard, with luck",
+      "at": 5,
+      "meaning": "put after 'hard', it makes a British phrase meaning 'bad luck'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cheddar is a food; 'hard cheese' is a British way of saying 'hard luck'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +260,28 @@
     "text": "Tough old bird is greenest if condensing",
     "enumeration": "6"
    },
-   "solution": "BOILER"
+   "solution": "BOILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tough old bird",
+      "at": 0,
+      "meaning": "an old hen fit only for slow cooking in water"
+     },
+     {
+      "text": "greenest if condensing",
+      "at": 18,
+      "meaning": "a home heating appliance whose condensing type wastes the least energy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tough old hen needs boiling to be eaten; a condensing heater is the most energy-efficient, so the greenest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +295,35 @@
     "text": "Put too much on the descant?",
     "enumeration": "10"
    },
-   "solution": "OVERBURDEN"
+   "solution": "OVERBURDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put too much on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER BURDEN",
+     "parts": [
+      {
+       "words": "the descant?",
+       "at": 16,
+       "note": "a descant is sung above the main tune or refrain, for which 'burden' is an old word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choir lavishes too much effort on the high part.",
+     "definitionFit": "To load someone or something excessively is to put too much weight on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +337,34 @@
     "text": "A spasm of bird-watchers?",
     "enumeration": "6"
    },
-   "solution": "TWITCH"
+   "solution": "TWITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spasm of bird-watchers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A spasm of bird-watchers?",
+       "at": 0,
+       "note": "a sudden muscular jerk, also imagined as the collective noun for keen birders, whose British nickname comes from the same word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of birders suddenly convulses.",
+     "definitionFit": "A sudden muscle jerk; British birders who chase rarities are called twitchers, so it could be their group name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +378,46 @@
     "text": "Fighting doctor with decoration for clothing",
     "enumeration": "8"
    },
-   "solution": "WARDROBE"
+   "solution": "WARDROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clothing",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fighting",
+       "at": 0,
+       "gives": "WAR",
+       "note": "war is fighting between nations"
+      },
+      {
+       "words": "doctor",
+       "at": 9,
+       "gives": "DR",
+       "note": "Dr is the title of a doctor"
+      },
+      {
+       "words": "decoration",
+       "at": 21,
+       "gives": "OBE",
+       "note": "OBE, Officer of the Order of the British Empire, is a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A combative medic wears a medal on their clothes.",
+     "definitionFit": "Someone's whole collection of clothes is called this, as well as the cupboard that holds it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -135,7 +437,57 @@
      }
     ]
    },
-   "solution": "TAPWATER"
+   "solution": "TAPWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheap drink",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thank you",
+       "at": 0,
+       "gives": "TA",
+       "note": "ta is informal British English for thank you"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "keeping",
+         "at": 19,
+         "note": "keeping means holding on to, so one piece has another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "father",
+         "at": 11,
+         "gives": "PATER",
+         "note": "pater is Latin, and old British school slang, for father"
+        },
+        {
+         "words": "wife",
+         "at": 27,
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is thanked for stopping his spouse having inexpensive booze.",
+     "definitionFit": "What comes from the kitchen faucet costs almost nothing to drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -149,7 +501,43 @@
     "text": "Report of former domestic that doesn't emanate from factory",
     "enumeration": "8"
    },
-   "solution": "HANDMADE"
+   "solution": "HANDMADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that doesn't emanate from factory",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HANDMADE",
+     "indicators": [
+      {
+       "text": "Report of",
+       "at": 0,
+       "note": "a report is something told, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former domestic",
+       "at": 10,
+       "gives": "HANDMAID",
+       "note": "a handmaid was a female servant in former times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News about an ex-servant did not come from the works.",
+     "definitionFit": "Craft goods produced without machines are not mass-manufactured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +557,58 @@
      }
     ]
    },
-   "solution": "ONESIDED"
+   "solution": "ONESIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biased",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "keeping",
+         "at": 19,
+         "note": "keeping means holding on to, so one piece holds another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "necessity",
+         "at": 9,
+         "gives": "NEED",
+         "note": "a necessity is a need"
+        },
+        {
+         "words": "little boy",
+         "at": 27,
+         "gives": "SID",
+         "note": "Sid is a short form of the name Sidney"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent's affection and hardship leave a small son prejudiced.",
+     "definitionFit": "Favouring a single party in a dispute is being partial or unfair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -189,7 +628,29 @@
      }
     ]
    },
-   "solution": "DROPIN"
+   "solution": "DROPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visit",
+      "at": 0,
+      "meaning": "to call on someone casually"
+     },
+     {
+      "text": "ocean — or bucket?",
+      "at": 9,
+      "meaning": "the words that go before 'the ocean' or 'the bucket' in the idiom for a tiny contribution"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To call casually on someone is to visit; a tiny contribution is a drop in the ocean, or in the bucket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +670,57 @@
      }
     ]
    },
-   "solution": "PASSERBY"
+   "solution": "PASSERBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm not involved",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Step",
+       "at": 0,
+       "gives": "PAS",
+       "note": "a pas is a step in ballet"
+      },
+      {
+       "words": "former",
+       "at": 9,
+       "gives": "SERB",
+       "note": "Serbia was part of Yugoslavia, so a Serb is a former Yugoslav"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 29,
+         "note": "the leader is the one in front, so an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yugoslav",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies any part in a move on behalf of an ex-Yugoslav and a politician.",
+     "walkthrough": "'Yugoslav' works twice: it helps name the national, and 'leader' then takes its own first letter, Y.",
+     "definitionFit": "A person who merely happens to be going past could say they had no part in events."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +734,40 @@
     "text": "Climax has some looking for gas masks",
     "enumeration": "6"
    },
-   "solution": "ORGASM"
+   "solution": "ORGASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has some",
+       "at": 7,
+       "note": "having only some of a phrase means a run of its letters is all that is needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looking for gas masks",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the film's height, people hunt for protection against poison gas.",
+     "definitionFit": "The peak of sexual excitement is a climax."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Climax"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +787,52 @@
      }
     ]
    },
-   "solution": "SWINEFEVER"
+   "solution": "SWINEFEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Problem in the sty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 20,
+         "note": "bad suggests something gone wrong, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "news if",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "for good",
+       "at": 32,
+       "gives": "EVER",
+       "note": "for good means permanently, for ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pigs are in trouble, and it is grim if it lasts.",
+     "definitionFit": "It is a serious viral disease of pigs, which live in a sty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +852,41 @@
      }
     ]
    },
-   "solution": "BROWNBREAD"
+   "solution": "BROWNBREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toast, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gordon",
+       "at": 19,
+       "gives": "BROWN",
+       "note": "Gordon Brown was British Prime Minister from 2007 to 2010"
+      },
+      {
+       "words": "money",
+       "at": 31,
+       "gives": "BREAD",
+       "note": "bread is slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Glasses are raised to a wealthy man called Gordon.",
+     "definitionFit": "A wholemeal loaf is often sliced for toasting; it is also rhyming slang for dead, as 'toast' can be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Toast"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +900,61 @@
     "text": "50% of monarchs keep dominating position by taking a break",
     "enumeration": "8"
    },
-   "solution": "STOPOVER"
+   "solution": "STOPOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taking a break",
+      "at": 44,
+      "note": "a phrase for the act of pausing on a journey, though the solution is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keep",
+       "at": 16,
+       "note": "to keep is to hold, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "50% of",
+         "at": 0,
+         "note": "50% is a half, so only the first half of a word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "monarchs",
+         "at": 7,
+         "gives": "SOVEREIGNS",
+         "note": "sovereigns are monarchs"
+        }
+       ]
+      },
+      {
+       "words": "dominating position",
+       "at": 21,
+       "gives": "TOP",
+       "note": "the top is the dominating position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half of all kings and queens stay in power by having a rest.",
+     "walkthrough": "'50% of' SOVEREIGNS is SOVER, and 'keep' has it hold TOP.",
+     "definitionFit": "Pausing overnight part-way through a long journey is having a rest from travelling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -290,6 +967,28 @@
    "clue": {
     "text": "Making adverse comments could be decisive",
     "enumeration": "8"
+   },
+   "solution": "CRITICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making adverse comments",
+      "at": 0,
+      "meaning": "finding fault, as a harsh reviewer does"
+     },
+     {
+      "text": "could be decisive",
+      "at": 24,
+      "meaning": "of a moment or factor, crucial to how things turn out"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fault-finding person is critical; so is a crucial moment on which the outcome turns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -304,7 +1003,41 @@
     "text": "Second issue of books displays anti-establishment behaviour",
     "enumeration": "8"
    },
-   "solution": "SEDITION"
+   "solution": "SEDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anti-establishment behaviour",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "issue of books",
+       "at": 7,
+       "gives": "EDITION",
+       "note": "an edition is all the copies of a book issued at one time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reprinted set of volumes shows rebellious conduct.",
+     "definitionFit": "Stirring up rebellion against the state is acting against those in power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +1051,35 @@
     "text": "A bit of opera?",
     "enumeration": "10"
    },
-   "solution": "THREEPENNY"
+   "solution": "THREEPENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of opera?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of opera?",
+       "at": 0,
+       "note": "one word goes before both 'bit', an old British coin, and 'Opera', in the title of a Brecht and Weill work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short extract from a work by Verdi or Puccini.",
+     "definitionFit": "The old British coin worth 3d was the threepenny bit; Brecht and Weill wrote The Threepenny Opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1093,56 @@
     "text": "Counter a god without church",
     "enumeration": "6"
    },
-   "solution": "ABACUS"
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 14,
+         "note": "without means lacking, so some letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "god",
+         "at": 10,
+         "gives": "BACCHUS",
+         "note": "Bacchus is the Roman god of wine"
+        },
+        {
+         "gives": "CH"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oppose a deity who has no place of worship.",
+     "walkthrough": "'Counter' looks like a verb but is a thing that counts. 'without' takes CH out of BACCHUS to leave BACUS.",
+     "definitionFit": "A frame of sliding beads is a device for counting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Counter"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1156,53 @@
     "text": "Sign, say, coming up small",
     "enumeration": "6"
    },
-   "solution": "GEMINI"
+   "solution": "GEMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 11,
+         "note": "in a down entry, coming up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "say",
+         "at": 6,
+         "gives": "EG",
+         "note": "e.g. means for example, or say"
+        }
+       ]
+      },
+      {
+       "words": "small",
+       "at": 21,
+       "gives": "MINI",
+       "note": "mini means small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little notice is about to appear.",
+     "definitionFit": "The Twins are one of the twelve divisions of the zodiac."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1216,49 @@
     "text": "Tavern in heaven lacking in flesh",
     "enumeration": "6"
    },
-   "solution": "SKINNY"
+   "solution": "SKINNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking in flesh",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "pick": 1,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heaven",
+       "at": 10,
+       "gives": "SKY",
+       "note": "heaven can mean the sky"
+      },
+      {
+       "words": "Tavern",
+       "at": 0,
+       "gives": "INN",
+       "note": "an inn is a tavern"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub in paradise serves no meat.",
+     "definitionFit": "A very thin person has little meat on the bones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flesh"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1272,49 @@
     "text": "One sort of French not including you?",
     "enumeration": "6"
    },
-   "solution": "PATOIS"
+   "solution": "PATOIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 23,
+       "note": "including means taking in, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not",
+       "at": 19,
+       "gives": "PAS",
+       "note": "pas is the French for not"
+      },
+      {
+       "words": "you",
+       "at": 33,
+       "gives": "TOI",
+       "note": "toi is a French word for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A variety of the French people to which you do not belong.",
+     "walkthrough": "The mention of French in the definition also tells you to translate 'not' and 'you'.",
+     "definitionFit": "A regional dialect, originally one spoken in France, differs from the standard language."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1328,41 @@
     "text": "Delivery unavailable on holiday",
     "enumeration": "8"
    },
-   "solution": "OFFBREAK"
+   "solution": "OFFBREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delivery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unavailable",
+       "at": 9,
+       "gives": "OFF",
+       "note": "a dish that is off the menu is unavailable"
+      },
+      {
+       "words": "holiday",
+       "at": 24,
+       "gives": "BREAK",
+       "note": "a break is a holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing will be brought to your door while people are away.",
+     "definitionFit": "In cricket it is a spinner's ball that turns from the off side towards a right-handed batter's legs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Delivery"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1376,40 @@
     "text": "Two little boys — one must suffer…",
     "enumeration": "6"
    },
-   "solution": "VICTIM"
+   "solution": "VICTIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one must suffer",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two little boys",
+       "at": 0,
+       "gives": "VIC",
+       "note": "Vic, short for Victor, is the first shortened boy's name"
+      },
+      {
+       "words": "Two little boys",
+       "at": 0,
+       "gives": "TIM",
+       "note": "Tim, short for Timothy, is the second shortened boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of a pair of small lads, one is bound to be hurt.",
+     "definitionFit": "The person harmed by a crime or accident is the one who suffers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1423,76 @@
     "text": "… most of him in one suffering from turnout?",
     "enumeration": "8"
    },
-   "solution": "EVICTION"
+   "solution": "EVICTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turnout?",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "suffering",
+         "at": 21,
+         "note": "suffering suggests being in a distressed state, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 2,
+         "note": "most of something is not all of it, so a letter is lost at the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "him",
+         "at": 10,
+         "gives": "VICTIM",
+         "note": "'him' points back to the sufferer who is the solution of the previous clue"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is largely absorbed in somebody hurt by poor attendance.",
+     "walkthrough": "The dots link to 24 across. 'most of' cuts VICTIM to VICTI, 'suffering' rearranges ONE to EON, and 'in' puts the first inside the second.",
+     "definitionFit": "Turning a tenant out of a home is expelling them; the question mark excuses the pun on 'turnout'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turnout"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1506,59 @@
     "text": "Decide not to enforce payment over the last half mile",
     "enumeration": "6"
    },
-   "solution": "RELENT"
+   "solution": "RELENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decide not to enforce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 30,
+       "note": "over can mean covering, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "payment",
+       "at": 22,
+       "gives": "RENT",
+       "note": "rent is the payment a tenant makes"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last half",
+         "at": 39,
+         "note": "only the second half of a word's letters is needed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mile",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials let drivers off the toll for the end of the road.",
+     "walkthrough": "'enforce payment' reads as one phrase, but the definition stops before 'payment'. 'over' wraps it round LE, the 'last half' of 'mile'.",
+     "definitionFit": "To soften and abandon a harsh intention is to choose not to carry it through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1572,59 @@
     "text": "Danger — one may be eaten by insect in a playful manner",
     "enumeration": "8"
    },
-   "solution": "FRISKILY"
+   "solution": "FRISKILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a playful manner",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "may be eaten by",
+       "at": 13,
+       "note": "what is eaten ends up inside the eater, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insect",
+       "at": 29,
+       "gives": "FLY",
+       "note": "a fly is an insect"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Danger",
+         "at": 0,
+         "gives": "RISK",
+         "note": "a risk is a danger"
+        },
+        {
+         "words": "one",
+         "at": 9,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch out for a bug that might devour you for fun.",
+     "definitionFit": "To frisk is to skip about like a lamb, so this adverb describes frolicsome behaviour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   }
  ]
 }
