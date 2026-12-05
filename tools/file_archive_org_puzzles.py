@@ -3152,6 +3152,69 @@ def under_unglued(ws, gutters, height=None):
     return out
 
 
+#: STRADDLE_OPENS, STRADDLE_NUMBER: a row's own opening clue number, and a later clue number (one or two digits after a space, a
+#: dash, a stop or a quote mark, not inside a count's bracket) followed by a space and a word of any case.
+STRADDLE_OPENS = re.compile(r"\W{0,2}\d{1,2}\s+\S")
+STRADDLE_NUMBER = re.compile(r"(?:(?<=[\s\-.])|(?<=[\"'\u2018\u2019\u201c\u201d]))(\d{1,2})(?=\s+[A-Za-z\"'\u2018\u201c])")
+
+
+def measured_columns(words):
+    """[(x0, x1, [words top to bottom])] of the print `words` (x0, y0, x1, y1, text) hold: a column is a run of words whose x extents
+    overlap with no gap between them over the whole window (the white a gutter leaves), so the page's own gutters set its columns."""
+    spans = []
+    for w in sorted(words, key=lambda w: w[0]):
+        if spans and w[0] <= spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], w[2])
+        else:
+            spans.append([w[0], w[2]])
+    return [(a, b, sorted((w for w in words if a <= w[0] and w[2] <= b), key=lambda w: w[1])) for a, b in spans]
+
+
+def clipped_top_strips(words, box):
+    """[(x0, y0, x1, y1)] strips of the page, one for each column of `words` (read in `box`) whose first line the box's top edge cuts:
+    a column's first line stands closer under the edge than its own lines are apart (the median step between its line tops), at
+    most half as far as any other column's first line, and opens mid-clue (no clue number, no heading), so the clue's lead lines lie above the edge. The strip is the column's x extent,
+    from as far above the edge as the column is tall to one step under it (the first line is read again in it, to anchor the lines
+    above). A column of fewer than three lines is no measure and gives none."""
+    out = []
+    every = measured_columns(words)
+    for x0, x1, col in every:
+        if len(col) < 3:
+            continue
+        tops = [w[1] for w in col]
+        step = sorted(b - a for a, b in zip(tops, tops[1:]))[(len(tops) - 2) // 2]
+        first = col[0]
+        # The edge cuts the line that touches it: no other column of the page stands so close under the edge (a column set
+        # after its heading, or after the clue above it in the last column, stands a margin under it; a cut one has none).
+        near = first[1] - box[1]
+        if step <= 0 or near >= step or STRADDLE_OPENS.match(first[4]) or clue_text.heading_of(first[4]) \
+                or re.match(r"\W{0,3}\d{1,2}\b", first[4]) \
+                or any(c[2] is not col and c[2] and 2 * near > c[2][0][1] - box[1] for c in every):
+            continue
+        out.append((x0, max(0, int(box[1] - (col[-1][3] - first[1]))), x1, int(box[1] + step)))
+    return out
+
+
+def lifted_words(words, found, box):
+    """`words` with the lead lines `found` (the words read in a clipped_top_strips strip) that run on above the column's first line:
+    going up from it, each line of `found` in the column's x extent that ends no more than one line height above the line under it
+    and is no heading, until the first that does not. Words of `found` over a word already read are dropped."""
+    out = list(words)
+    cut = {(s[0], s[2]) for s in clipped_top_strips(words, box)}
+    for x0, x1, col in measured_columns(words):
+        if (x0, x1) not in cut:
+            continue
+        height = sorted(w[3] - w[1] for w in col)[len(col) // 2]
+        top = col[0][1]
+        for w in sorted((w for w in found if x0 - height <= w[0] and w[2] <= x1 + height and w[3] <= top + height // 2),
+                        key=lambda w: -w[3]):
+            if top - w[3] > height or clue_text.heading_of(w[4]) or any(_overlap(w, o) > 0.5 for o in out):
+                break
+            out.append(w)
+            top = w[1]
+    return out
+
+
 def split_across(ws, gutters, height=None):
     """`ws` with each word read across a gutter (RapidOCR reads two
     columns' rows as one line where the gutter is narrow: "11 Scandinavian
@@ -3190,6 +3253,13 @@ def split_across(ws, gutters, height=None):
                     starts.append(s)
             at = [(abs(w[0] + width * s / len(text) - x), s) for s in starts]
             near = min((a for a in at if a[0] <= slack), default=None)
+            if near is None and w[0] < x - gutter and STRADDLE_OPENS.match(text):
+                # A row that opens on its own clue number and holds, at the gutter, a second number and a word (any case, a mark
+                # before it) is two columns' first lines read as one: NEXT_CLUE wants a capital after the number and a space
+                # before it, so "4 Done by turnspits ? 22 i.e., three ells" and "in-\"'22 Joseph" were left whole, the left
+                # clue lost to its neighbour (times-9843 4 down, times-10283 6 down).
+                near = min(((abs(w[0] + width * m.start(1) / len(text) - x), m.start(1)) for m in STRADDLE_NUMBER.finditer(text)
+                            if text[:m.start(1)].strip() and abs(w[0] + width * m.start(1) / len(text) - x) <= slack), default=None)
             if near is None and w[0] < x - gutter and w[2] - x <= SPLIT_SPILL * (x - w[0]) and " " in text:
                 # A row's end that spilled over a narrow gutter ("(25 and part back (4,3,4) up!",
                 # the next column's "Shut up! (4,4)" ending), not a notice printed across both
@@ -22492,6 +22562,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # The slips one clue's own text shows (its count left after its words,
         # a drop capital, a word broken by a space): tools/clue_repair.mend_text.
         laid = {lid: (clue_repair.mend_text(t, e) if t else t, e, g) for lid, (t, e, g) in laid.items()}
+        # The repeat that only differed by the count left in its text ("... dust" and "... dust (5)", times-9843 3 and 4 down):
+        # one_light_each ran before mend_text cut the count off, so it saw two clues.
+        laid, blank = one_light_each(laid, blank, fits | order_placed(read, laid, fits, parse))
         quoted = set()
         if paper.key in ("times", "gale") and not paper.four:
             # A lost space before an opening quote put back (DOWN_HALF: quote_spaced).
