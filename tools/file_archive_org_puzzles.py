@@ -3231,13 +3231,17 @@ def top_lifted(img, lines, wins, key, which):
     held = read_cache(path)
     held = held if isinstance(held, dict) else {}
     found = []
-    for st in strips:
-        name = ",".join(str(int(v)) for v in st)
-        if name not in held:
-            crop = img.crop(tuple(int(v) for v in st))
-            held[name] = [(x0 + st[0], y0 + st[1], x1 + st[0], y1 + st[1], t) for x0, y0, x1, y1, t in read_words(crop, which)]
-            write_cache(path, held)
-        found += [tuple(w) for w in held[name]]
+    try:
+        for st in strips:
+            name = ",".join(str(int(v)) for v in st)
+            if name not in held:
+                crop = img.crop(tuple(int(v) for v in st))
+                held[name] = [(x0 + st[0], y0 + st[1], x1 + st[0], y1 + st[1], t) for x0, y0, x1, y1, t in read_words(crop, which)]
+                write_cache(path, held)
+            found += [tuple(w) for w in held[name]]
+    except (OSError, ValueError, RuntimeError, MemoryError) as e:  # the lift only adds lines: a failed strip read leaves them as read
+        print(f"top_lifted: {key}: {type(e).__name__}: {e}", file=sys.stderr)
+        return lines
     new = lifted_words(words, found, box)
     return [[w] for w in new[len(words):]] + lines if len(new) > len(words) else lines
 
