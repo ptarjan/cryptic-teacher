@@ -178,8 +178,19 @@ Question (owner): if a refused kind is common, support it; is it confined to som
 validator rule changed. Tool: `python3 tools/style_evidence.py --gaps` (module `tools/style_evidence_gaps.py`),
 run in CI through the `style-evidence.yml` workflow_dispatch (input `gaps`, default true); the artifact
 `style_evidence.txt` holds the three tables and `style_evidence.json` (key `gaps`) the counts, examples and
-the 300 most repeated bare initials. **Results: not yet recorded here** (the run was not started by the worker that
-built the tool: hand-started CI is refused on the build box; start it, read the artifact, fill this table).
+the 300 most repeated bare initials.
+
+**Results (run 47482246026, 2026-12-05): none is common in any paper, so the checker stays as it is.**
+
+- No indicator: stored hints have none on 0.0-0.1% of anagrams, homophones and hidden words in every daily paper.
+  Genius reaches 1.9% (its preambles excuse more). The Canberra Times has the most: 51 clues queued for it out
+  of about 6,100 hinted (0.8%), 18 of them in two puzzles (canberra-840215, canberra-900512).
+- Link phrase outside the list: stored plus refused is at most 0.2% (Times 1930s), 0.0% in most papers; Genius
+  2010s reaches 0.6%. `filedOther` (1-3%) is the ceiling only: it also matches genuine leaves and indicators.
+- One-letter abbreviations in no dictionary: at most 0.1% (Azed; one Listener clue). Only "damned" for D and
+  "concerning" for C occur twice; every other pair occurs once.
+
+Limit: a hint refused before the queue existed left no row, so these are floors.
 
 What each table counts (shares of annotated clues; table 1 also of the clues of that kind):
 
