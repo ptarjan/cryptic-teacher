@@ -2067,6 +2067,8 @@ def _read_answers(image, grid, tight, bounded, classify, lean, enums, framing, n
 
 
 _WORDS = None
+_LEMMAS = None
+_LEXICON = None
 #: The only words under four letters a run-together answer may contain:
 #: WordNet's others are mostly abbreviations (RU + GE would pass RUGE).
 SHORT_WORDS = {"a", "i", "am", "an", "as", "at", "be", "by", "do", "go", "he", "if",
@@ -2079,9 +2081,9 @@ SHORT_WORDS = {"a", "i", "am", "an", "as", "at", "be", "by", "do", "go", "he", "
 
 #: The regular inflections known() adds to a lemma, by the part of speech WordNet gives it
 #: (tools/data/wordnet_pos.json.gz, tools/build_wordnet_pos.py): a noun takes a plural, a verb -s -ed -ing -er,
-#: an adjective or adverb -er -est, an adjective used as a noun its plural too (AUGUSTANS, ELIGIBLES). Every ending on every lemma made BULLBAT (a noun) BULLBATER, a word a
+#: an adjective or adverb -er -est (no plural: it made ADORNEDS and LAIDS words). Every ending on every lemma made BULLBAT (a noun) BULLBATER, a word a
 #: recogniser misread of PULLBAKER passed on.
-ENDINGS = {"n": ("s",), "v": ("s", "ed", "ing", "er"), "a": ("s", "er", "est"), "r": ("er", "est")}
+ENDINGS = {"n": ("s",), "v": ("s", "ed", "ing", "er"), "a": ("er", "est"), "r": ("er", "est")}
 #: The endings that inflect only a lemma ending in e (wise: wised, wiser,
 #: wisest), by part of speech. On any other lemma they make a misread a word: WOOF + R passed
 #: WOOER read as WOOFR.
@@ -2092,7 +2094,7 @@ ES_AFTER = ("s", "x", "z", "ch", "sh", "o")
 
 def inflected(lemma, pos):
     """The regular inflections of `lemma` (letters only) for the parts of speech `pos` (letters of "nvar"):
-    a noun's (or an adjective's, used as one) plural, a verb's -s -ed -ing -er, an adjective's or adverb's -er -est, with the spelling rules
+    a noun's plural, a verb's -s -ed -ing -er, an adjective's or adverb's -er -est, with the spelling rules
     of e, -es and y."""
     out = set()
     for p in pos:
@@ -2130,13 +2132,14 @@ def answer(word, reads):
 def wordnet():
     """The words known() builds on: WordNet's lemmas, their regular
     inflections and SHORT_WORDS, loaded on first use."""
-    global _WORDS
+    global _WORDS, _LEMMAS
     if _WORDS is None:
         with gzip.open(TOOLS / "data" / "wordnet.json.gz", "rt", encoding="utf-8") as f:
             lemmas = {re.sub(r"[^a-z]", "", w.lower()) for w in json.load(f)["words"]}
         with gzip.open(TOOLS / "data" / "wordnet_pos.json.gz", "rt", encoding="utf-8") as f:
             parts = json.load(f)
-        _WORDS = lemmas | SHORT_WORDS
+        _LEMMAS = lemmas | SHORT_WORDS
+        _WORDS = set(_LEMMAS)
         for raw, pos in parts.items():
             w = re.sub(r"[^a-z]", "", raw.lower())
             if len(w) > 2:
@@ -2146,19 +2149,44 @@ def wordnet():
 
 def known(word):
     """Whether an answer is WordNet's (a lemma or a regular inflection of one),
-    or up to four such words run together, each of four letters or more
-    unless it is one of SHORT_WORDS. A misread letter rarely leaves a
+    or up to four words run together, each of four letters or more unless it
+    is one of SHORT_WORDS, and each a lemma or an inflection lexicon() lists:
+    BATER, a regular one of "bate" no dictionary has, made BULLBATER two words. A misread letter rarely leaves a
     word: RUSE read as RUGE is caught here."""
     words = wordnet()
     w = word.lower()
+    if w in words:
+        return True
+    joins = joinable()
     parts = {0: 0}   # prefix length -> fewest words that spell it
     for i in range(1, len(w) + 1):
-        best = min((parts[j] + 1 for j in parts if j < i and w[j:i] in words
-                    and (i - j > 3 or w[j:i] in SHORT_WORDS or (j, i) == (0, len(w)))),
+        best = min((parts[j] + 1 for j in parts if j < i and w[j:i] in joins
+                    and (i - j > 3 or w[j:i] in SHORT_WORDS)),
                    default=None)
         if best is not None and best <= 4:
             parts[i] = best
     return len(w) in parts
+
+
+_JOINS = None
+
+
+def joinable():
+    """The words known() runs together: WordNet's lemmas and SHORT_WORDS, and the inflections lexicon() lists."""
+    global _JOINS
+    if _JOINS is None:
+        words, have = wordnet(), lexicon()
+        _JOINS = {w for w in words if w in _LEMMAS or w.upper() in have}
+    return _JOINS
+
+
+def lexicon():
+    """tools/data/lexicon.tsv's words, upper case."""
+    global _LEXICON
+    if _LEXICON is None:
+        with open(TOOLS / "data" / "lexicon.tsv", encoding="utf-8") as f:
+            _LEXICON = {line.split("\t", 1)[0] for line in f if not line.startswith("#")}
+    return _LEXICON
 
 
 _LISTED = None
@@ -2179,17 +2207,12 @@ def listed(word):
     """Whether `word` is one listed word, no run-together: WordNet's (a lemma
     or a regular inflection), tools/data/lexicon.tsv's, cmudict's or
     corpus_words()'."""
-    global _LISTED, _LEXICON
+    global _LISTED
     if _LISTED is None:
-        with open(TOOLS / "data" / "lexicon.tsv", encoding="utf-8") as f:
-            _LEXICON = {line.split("\t", 1)[0] for line in f if not line.startswith("#")}
         with gzip.open(TOOLS / "data" / "cmudict.txt.gz", "rt", encoding="utf-8") as f:
-            _LISTED = _LEXICON | {line.split("\t", 1)[0].upper() for line in f if not line.startswith("#")}
+            _LISTED = lexicon() | {line.split("\t", 1)[0].upper() for line in f if not line.startswith("#")}
     known("A")
     return word.lower() in wordnet() or word.upper() in _LISTED or word.upper() in corpus_words()
-
-
-_LEXICON = None
 
 
 def name_only(word):

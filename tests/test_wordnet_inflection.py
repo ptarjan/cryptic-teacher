@@ -23,7 +23,7 @@ def check(name, want, got):
 check("a noun takes a plural only", {"bullbats"}, t.inflected("bullbat", "n"))
 check("a verb takes -s -ed -ing -er", {"strolls", "strolled", "strolling", "stroller"}, t.inflected("stroll", "v"))
 check("an adjective in e takes -r -st", {"wiser", "wisest"}, {"wiser", "wisest"} & t.inflected("wise", "a"))
-check("an adjective used as a noun takes a plural", True, "augustans" in t.inflected("augustan", "a"))
+check("an adjective takes no plural", False, "adorneds" in t.inflected("adorned", "a"))
 check("a verb in e drops it before -ing", True, "dancing" in t.inflected("dance", "v"))
 check("a noun in y takes -ies", True, "bullies" in t.inflected("bully", "n"))
 check("BULLBATER is no word", False, t.known("BULLBATER"))

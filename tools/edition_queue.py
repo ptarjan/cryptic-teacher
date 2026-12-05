@@ -1143,6 +1143,7 @@ def shed_words():
     tso._PRINTED_FIT.clear()
     tso._SYNSETS.clear()
     tso._WORDS = None
+    tso._JOINS = None
     try:
         ctypes.CDLL("libc.so.6").malloc_trim(0)
     except (OSError, AttributeError):

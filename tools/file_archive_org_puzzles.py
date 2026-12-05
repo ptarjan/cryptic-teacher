@@ -24336,6 +24336,7 @@ _SOLUTION_KEY = []
 #: only takes fewer lights: a row read before it reads no more for it.
 _SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
                   "9ff3ed21e28ff949": "432a5818529a9b11",
+                  "662de021abadb2c7": "432a5818529a9b11",
                   "8e4b770296908774": "432a5818529a9b11",  # zeros_read moved into clue_text: the same read
                   # clue_text.own_number_mended / ocr_clues (TELEGRAPH_OWN): clue text only, no solution grid's reading moves.
                   "edce9031f340db29": "432a5818529a9b11",
@@ -24530,15 +24531,16 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
-                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "inflected": True}))
+                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True}))
     tmp.replace(path)
     return answers, stats
 
 
 def guessed_stale(kept):
     """Whether solved()'s kept reading `kept` took an answer guessed_keys lists as a misread's word (BULLBATER) before
-    wordnet() inflected by part of speech (no "inflected" mark): read again once, the kept code key the same."""
-    return not kept.get("inflected") and any(
+    wordnet() inflected by part of speech and known() ran only listed words together (no "joined" mark): read again
+    once, the kept code key the same."""
+    return not kept.get("joined") and any(
         a == (kept.get("answers") or {}).get(light) for wrong in guessed_keys().values() for light, a in wrong.items())
 
 
@@ -24595,6 +24597,7 @@ _SOLVED_CODE = []
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
                 "c4d86f683a55f4db": "26cc0e7582bbd31f",
+                "13e61e312da6602a": "26cc0e7582bbd31f",
                 "113156e3aaee30b5": "050e93ff674ff62c",  # zeros_read moved into clue_text: the same read
                 "5310567b45418049": "050e93ff674ff62c",  # SUNDAY_TIMES_TITLE refuses a winners entry: the same read
                 "3b6d1b1294812f64": "07caaedc892a5b03",

@@ -327,7 +327,7 @@ check "solution pairing and light numbering" "True False True False
 got=$(cd "$REPO/tools" && python3 -c "
 import trove_solution_ocr as O
 print(*[O.known(w) for w in ('WOOFR', 'WOOFST', 'WOOFD', 'WOOFES', 'RUGE')],
-      *[O.known(w) for w in ('WOOER', 'WISER', 'WISEST', 'BAKED', 'BOXES', 'WOOFED')])")
+      *[O.known(w) for w in ('WOOER', 'WISER', 'WISEST', 'BAKED', 'BOXES', 'STROLLED')])")
 check "a misread on an inflection is no word" "False False False False False True True True True True True" "$got"
 
 # whole_reads() as a process's first word lookup (no known() call before it)

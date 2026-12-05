@@ -4,11 +4,12 @@ noun bullbat made BULLBATER (a misread of PULLBAKER, times-3390 16-down) a word,
 FREEBIE for THESPIS. wordnet() now inflects by part of speech, and fa.guessed_cleared blanks each such held answer, so
 the key is read again without it. Measured on every paper's filed keys: 305 such answers, 218 of them wrong for their
 clues (tools/data/guessed_key.json), in 211 puzzles. Due: a row read before the fix with a verdict of a listed id
-that read a solution key (solutionFrom)."""
+that read a solution key (solutionFrom). Again for a row read before known() ran only listed words together (BULLBATER as
+BULL + BATER; 14 of the 218 wrong answers still passed): solved() marks a reading "joined"."""
 from fix_reasons import Reason
 
 TEXT = "answers of a published solution key that were a word only through every ending on every WordNet lemma (BULLBATER, a misread of PULLBAKER) blanked and the key read again"
-REREAD = "2026-12-05T00:13:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
