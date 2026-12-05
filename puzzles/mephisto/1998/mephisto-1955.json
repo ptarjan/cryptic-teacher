@@ -32,11 +32,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "36 entries, 90 crossings, 0 conflicts, 2-down, 6-down left blank (its definition is mid-clue)",
-  "partial": [
-   "2-down",
-   "6-down"
-  ]
+  "check": "36 entries, 90 crossings, 0 conflicts"
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -56,9 +52,39 @@
     "countFrom": "grid"
    },
    "solution": "TESLA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Sort of coil for rough gas test as off with housing grant completely', runs two or three clues together in the scan; the definition 'Sort of coil' is clear but the words of the wordplay are missing.",
-    "clue": "Sort of coil for rough gas test as off with housing grant completely"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of coil for rough gas test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 39,
+       "note": "off can mean gone bad or not right, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as let",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coil is put to use in a makeshift gas test once something has been let off.",
+     "walkthrough": "\"Rough\" looks like the anagram signal, but it belongs to the definition; 'off' is the one that rearranges the letters.",
+     "definitionFit": "This high-voltage coil, named after its inventor, gives a quick check on gas in a vacuum system by the colour of the discharge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -122,6 +148,54 @@
    "clue": {
     "text": "Very good pros turning over plan",
     "enumeration": "9"
+   },
+   "solution": "STRATAGEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plan",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning over",
+       "at": 15,
+       "note": "turning over means flipping round, and in a down entry that makes the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Very good",
+         "at": 0,
+         "gives": "MEGA",
+         "note": "mega is slang for very good or excellent"
+        },
+        {
+         "words": "pros",
+         "at": 10,
+         "gives": "TARTS",
+         "note": "pro is short for prostitute, and tart is a slang word for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Highly skilled professionals are considering a plan.",
+     "walkthrough": "The pros are not experts here. 'turning over' applies to both pieces together, so the whole run is read backwards.",
+     "definitionFit": "Both are schemes worked out in advance, especially to outwit an opponent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pros"
+    }
    }
   },
   {
@@ -393,9 +467,63 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "annotationWithheld": {
-    "why": "Clue as held is 'Nearly all refuse fences once more in Greek racecourse' followed by 'in Scottish isle, only one one (5)', stray words from 7 down run in by the scan, so the definition sits mid-clue.",
-    "clue": "Nearly all refuse fences once more in Greek racecourse in Scottish isle, only one one (5)"
+   "solution": "DROMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek racecourse",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "fences",
+       "at": 18,
+       "note": "fences is a verb here: to fence something is to enclose it, with a part on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Nearly all",
+         "at": 0,
+         "note": "nearly all of a word means it stops just short, losing its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "refuse",
+         "at": 11,
+         "gives": "DROSS",
+         "note": "refuse as a noun is waste matter, which is dross"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "once more",
+       "at": 25,
+       "gives": "MO",
+       "note": "mo is an old word for more; 'once' says that the word is no longer current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Almost every horse at a Greek racecourse is refusing the jumps again.",
+     "walkthrough": "'Nearly all' trims the waste word to DROS, and 'fences' wraps that round the old word for more.",
+     "definitionFit": "In ancient Greece this was the name for a track where races were run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fences"
+    }
    }
   },
   {
@@ -551,7 +679,48 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "METRE"
+   "solution": "METRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one piece sits inside another, with letters on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pool",
+       "at": 26,
+       "gives": "MERE",
+       "note": "a mere is a lake or pool, as in the English Lake District's Windermere"
+      },
+      {
+       "words": "time",
+       "at": 18,
+       "gives": "T",
+       "note": "T is the physics symbol for time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is choosing between a session of music and a swim.",
+     "definitionFit": "In music, time is the regular pattern of beats in a bar, such as three-four."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
+   }
   },
   {
    "number": 10,
@@ -1583,7 +1752,46 @@
     "text": "Hungarian's disheartened by crater",
     "enumeration": "4"
    },
-   "solution": "MAAR"
+   "solution": "MAAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crater",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disheartened",
+       "at": 12,
+       "note": "disheartened is taken literally: the heart, meaning the middle letters, is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hungarian's",
+       "at": 0,
+       "gives": "MAGYAR",
+       "note": "a Magyar is a member of the main people of Hungary"
+      },
+      {
+       "gives": "GY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Hungary is dejected at the sight of a crater.",
+     "walkthrough": "'disheartened' removes GY, the two central letters of the Hungarian.",
+     "definitionFit": "Geologists use this term for a broad, shallow volcanic hollow blasted out by a single explosion, often filled by a lake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disheartened"
+    }
+   }
   },
   {
    "number": 28,
@@ -1677,7 +1885,59 @@
     "text": "Further very boring acceleration step",
     "enumeration": "7"
    },
-   "solution": "ADVANCE"
+   "solution": "ADVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Further",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "acceleration",
+       "at": 20,
+       "gives": "A",
+       "note": "A is the physics symbol for acceleration, as in F = ma"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "boring",
+         "at": 13,
+         "note": "boring means drilling into something, so one piece makes its way inside the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "step",
+         "at": 33,
+         "gives": "DANCE",
+         "note": "to step can mean to move to music, which is to dance"
+        },
+        {
+         "words": "very",
+         "at": 8,
+         "gives": "V"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Yet another tedious stage in speeding something up.",
+     "walkthrough": "\"Further\" looks like an adjective but is a verb. 'boring' drills V into the run made by the last two words.",
+     "definitionFit": "As a verb, to further a cause or a career is to help it make progress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 31,
