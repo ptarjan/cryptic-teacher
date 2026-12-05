@@ -1461,7 +1461,43 @@ def down_left(words, across, down):
         else:
             runs.append([x])
     runs = [r for r in runs if len(r) >= COLUMN_MIN]
-    return min(runs[-1][0], down[0]) - 5 if runs else None
+    if not runs:
+        return None
+    edge = min(runs[-1][0], down[0])
+    return min(hanging_left(words, across, down, edge), edge) - 5
+
+
+def hanging_left(words, across, down, edge):
+    """The left edge of the DOWN column's own lines when they hang left of its clue numbers (a Jumbo's numbers are set in
+    from the column's edge: "1  Member of Christian ..." over "upsetting auntie (6)" at the edge), else `edge`: where at
+    least COLUMN_MIN lines start (a gutter to their left, no word within GUTTER before the first) at the same x, between
+    the ACROSS heading and `edge`, and run on unbroken (no gap over GUTTER) to `edge`, so that they cross the cut at the
+    numbers. The fullest such run: a cut at the numbers would take those lines for titles over both
+    columns and drop them, and the column's second lines would join the lines beside them."""
+    rows = [w for w in words_only(words) if w[1] > down[1] and re.search(r"\w", w[4])]
+    starts = []
+    for w in rows:
+        if not across[2] < w[0] < edge:
+            continue
+        mid, half = (w[1] + w[3]) / 2, (w[3] - w[1]) / 2
+        row = [o for o in rows if abs((o[1] + o[3]) / 2 - mid) < half]
+        if any(o[2] <= w[0] and w[0] - o[2] <= GUTTER for o in row if o is not w):
+            continue
+        reach = w[2]
+        for o in sorted((o for o in row if o[0] >= w[0] and o is not w), key=lambda o: o[0]):
+            if o[0] - reach > GUTTER:
+                break
+            reach = max(reach, o[2])
+        if reach >= edge:
+            starts.append(w[0])
+    runs = []
+    for x in sorted(starts):
+        if runs and x - runs[-1][-1] <= COLUMN_STEP // 4:
+            runs[-1].append(x)
+        else:
+            runs.append([x])
+    runs = [r for r in runs if len(r) >= COLUMN_MIN]
+    return max(runs, key=len)[0] if runs else edge
 
 
 def column_lefts(words):
