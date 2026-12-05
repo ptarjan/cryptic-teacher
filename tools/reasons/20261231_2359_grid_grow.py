@@ -15,10 +15,12 @@ REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push 
 
 def due(row):
     import file_archive_org_puzzles as fa
+    import grid_grow as gg
     if not fa.scan_queue.read_before(row or {}, fa.scan_queue.when(REREAD)) or fa.specific_fix_reason(row):
         return False
     return any(str(v.get("pending") or "").startswith("no grid")
-               and str(v.get("imageUnread") or "").startswith("the white cells span")
+               and (str(v.get("imageUnread") or "").startswith("the white cells span")
+                    or gg.LARGER.match(str(v.get("imageUnread") or "")))
                for v in (row or {}).get("verdicts") or ())
 
 

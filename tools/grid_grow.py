@@ -14,6 +14,8 @@ conventions and the half-turn symmetry trove_grid checks reject a margin read as
 import io
 import re
 
+#: trove_grid's other short-frame reason: a lattice of n cells a side measured, but the frame is less than n cells wide or high.
+LARGER = re.compile(r"a (\d+)x\1 lattice at (\d+)px a cell is larger than the (\d+)x(\d+)px frame")
 SPAN = re.compile(r"the white cells span (\d+) rows and (\d+) columns")
 #: Most cells an axis may lack: past it the lattice is some other print, not a crop an edge short.
 MOST_MISSING = 2
@@ -32,6 +34,9 @@ def missing(count, sizes):
 def boxes(box, why, sizes, limit=None):
     """The boxes `box` may be cut again as, from the lattice reason `why`: [] when it is no span reason, or no axis lacks cells.
     Each axis that lacks cells grows on its low side or its high side; the boxes are every combination."""
+    lm = LARGER.fullmatch(str(why or ""))
+    if lm:
+        return _larger(box, int(lm[1]), int(lm[2]), int(lm[3]), int(lm[4]), sizes, limit)
     m = SPAN.fullmatch(str(why or ""))
     if not m:
         return []
@@ -44,6 +49,28 @@ def boxes(box, why, sizes, limit=None):
     xs = [(x0, x1)] if not need_x else [(x0 - round(px * need_x), x1), (x0, x1 + round(px * need_x))]
     ys = [(y0, y1)] if not need_y else [(y0 - round(py * need_y), y1), (y0, y1 + round(py * need_y))]
     out = [(a, c, b, d) for a, b in xs for c, d in ys]
+    if limit is not None:
+        out = [(max(0, a), max(0, c), min(limit[0], b), min(limit[1], d)) for a, c, b, d in out]
+        out = [b for b in out if b != tuple(box) and b[2] > b[0] and b[3] > b[1]]
+    return list(dict.fromkeys(out))
+
+
+def _cuts(lo, hi, extra, ok):
+    """The (lo, hi) spans an axis grows to by `extra` pixels: low side or high side, or as it is."""
+    return [(lo, hi)] if not ok else [(lo - extra, hi), (lo, hi + extra)]
+
+
+def _larger(box, n, cell, w, h, sizes, limit):
+    """boxes() for "a nxn lattice at `cell`px a cell is larger than the wxh px frame": an axis whose frame holds less than n cells
+    (by over half a cell) lacks the rest, on its low or its high side."""
+    if n not in sizes or cell <= 0:
+        return []
+    ex, ey = n * cell - w, n * cell - h
+    ok_x, ok_y = ex > cell / 2, ey > cell / 2
+    if not (ok_x or ok_y) or max(ex, ey) > MOST_MISSING * cell:
+        return []
+    x0, y0, x1, y1 = box
+    out = [(a, c, b, d) for a, b in _cuts(x0, x1, round(max(ex, 0)), ok_x) for c, d in _cuts(y0, y1, round(max(ey, 0)), ok_y)]
     if limit is not None:
         out = [(max(0, a), max(0, c), min(limit[0], b), min(limit[1], d)) for a, c, b, d in out]
         out = [b for b in out if b != tuple(box) and b[2] > b[0] and b[3] > b[1]]

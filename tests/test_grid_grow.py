@@ -39,4 +39,8 @@ def read_two(f):
 
 assert gg.grow(img, (100, 100, 800, 700), "the white cells span 15 rows and 14 columns", read_two, SIZES) is None
 assert gg.grow(img, (100, 100, 800, 700), "the white cells span 15 rows and 14 columns", lambda f: (None, "no"), SIZES) is None
+lg = gg.boxes((0, 0, 716, 654), "a 15x15 lattice at 47px a cell is larger than the 716x654px frame", SIZES, limit=(1000, 1000))
+assert lg == [(0, 0, 716, 705)], lg
+assert gg.boxes((0, 0, 716, 700), "a 15x15 lattice at 47px a cell is larger than the 716x700px frame", SIZES) == []
+assert gg.boxes((0, 0, 700, 700), "a 14x14 lattice at 47px a cell is larger than the 700x700px frame", (13, 15)) == []
 print("ok")
