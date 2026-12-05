@@ -9440,7 +9440,11 @@ def bracket_stale(row):
         return False
     d = CACHE / rel
     try:
-        return cited_settled(d, datetime.date.fromisoformat(d.name), paper)[1] == "bracketed"
+        day = datetime.date.fromisoformat(d.name)
+        # The count first: it is arithmetic on held days, where the citation is a file read per row.
+        if gale_citation.bracketed(day, *series_issues(paper)) is None:
+            return False
+        return cited_settled(d, day, paper)[1] == "bracketed"
     except (OSError, ValueError):
         return False
 
