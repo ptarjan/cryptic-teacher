@@ -9,7 +9,7 @@ BULL + BATER; 14 of the 218 wrong answers still passed): solved() marks a readin
 from fix_reasons import Reason
 
 TEXT = "answers of a published solution key that were a word only through every ending on every WordNet lemma (BULLBATER, a misread of PULLBAKER) blanked and the key read again"
-REREAD = "2026-12-05T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T00:39:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def due(row):
