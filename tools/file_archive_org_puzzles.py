@@ -3908,11 +3908,13 @@ def block_try(img, grid, lead, margin):
 
 #: JOINED_ROWS (columns() of a window under the grid, any page): a window's lines that hold a second clue's number after
 #: other text are two print columns' rows read as one line (1935-09-28's "Pledge the confes- (5,.10). 17 It sounds like
-#: the"): the window holds two columns' worth of print. At least JOINED_LINES such lines in every RapidOCR reading, in at
-#: least JOINED_SHARE of the lines that open on a number, and the four columns the words' own gutters cut (under_quarters)
-#: each of the first two holding at least JOINED_OPENS numbered lines: then that cut is the page's default window and the
-#: two-column one its first alternative (read, scored and kept only if better).
-JOINED_LINES, JOINED_SHARE, JOINED_OPENS = 4, 0.2, 2
+#: the"): the window holds two columns' worth of print. At least JOINED_LINES such lines in every RapidOCR reading, and the
+#: four columns the words' own gutters cut (under_quarters) each of the first two holding at least JOINED_OPENS numbered
+#: lines: then that cut is the page's default window and the two-column one its first alternative (read, scored and kept
+#: only if better). No share of the numbered lines is asked: a joined row shows a second number only where both columns
+#: start a clue on one row, so the share sat at 0.16-0.23 on pages whose every other row joined too (times-1725 23a, 2848 19d,
+#: whose lines "16 The nippers are 19 Aim at eminence in" gave the one column's second line to the other); the lines are scored.
+JOINED_LINES, JOINED_OPENS = 4, 2
 
 
 def joined_window(readings, gbox, cut, every):
@@ -3922,8 +3924,7 @@ def joined_window(readings, gbox, cut, every):
     def joined(lines):
         rows = [ln[4] for col in cut(lines) for ln in col]
         both = [t for t in rows if any(m.start() > 0 for m in NEXT_CLUE.finditer(t))]
-        opens = [t for t in rows if re.match(r"\W*\d{1,2}\b", t)]
-        return len(both) >= JOINED_LINES and len(both) >= JOINED_SHARE * max(len(opens), 1)
+        return len(both) >= JOINED_LINES
     if not readings or not all(joined(r) for r in readings):
         return False
     four = cut(readings[0], under_quarters(every, gbox))
