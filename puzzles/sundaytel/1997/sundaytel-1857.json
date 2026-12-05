@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 45 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-down": "SERVE",
+   "2-down": "STONEAGE",
+   "3-down": "LEGEND",
+   "4-down": "MERE",
+   "5-down": "COMMIT",
+   "6-down": "GETTINGON",
+   "7-across": "WEATHERED",
+   "8-across": "COMES",
+   "9-down": "STRIPS",
+   "10-across": "AVENUE",
+   "11-across": "ESTIMATE",
+   "12-across": "LADDER",
+   "13-down": "RUNUP",
+   "14-across": "INTENT",
+   "15-down": "CHEAPLINE",
+   "16-across": "THEE",
+   "17-across": "SANDS",
+   "17-down": "STRAIN",
+   "18-across": "SHOT",
+   "18-down": "SPORTING",
+   "19-across": "CALLER",
+   "20-down": "LIONEL",
+   "21-across": "PATRON",
+   "22-down": "TRUSTS",
+   "23-down": "SEVEN",
+   "24-across": "ALLOWING",
+   "26-across": "UNTIED",
+   "27-across": "ANGER",
+   "28-across": "BARTENDER"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +67,28 @@
     "text": "Will do to start the game",
     "enumeration": "5"
    },
-   "solution": "SERVE"
+   "solution": "SERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will do",
+      "at": 0,
+      "meaning": "will do means will be good enough for the purpose, as in 'this box will do as a table'"
+     },
+     {
+      "text": "start the game",
+      "at": 11,
+      "meaning": "in tennis, one player starts each game by hitting the first ball"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something that is good enough for a purpose will do, and a tennis player puts the first ball in play to begin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +108,53 @@
      }
     ]
    },
-   "solution": "STONEAGE"
+   "solution": "STONEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bygone era",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 4,
+       "note": "being in something means sitting inside it, so one part goes within another"
+      },
+      {
+       "text": "setting",
+       "at": 18,
+       "note": "a setting surrounds whatever is placed in it, as a ring's setting holds a jewel"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stage",
+       "at": 12,
+       "gives": "STAGE",
+       "note": "taken as written"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "ONE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor stands among theatrical scenery that recreates the distant past.",
+     "definitionFit": "This was the prehistoric period before people made metal tools."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "setting"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +168,40 @@
     "text": "Support to the last the story",
     "enumeration": "6"
    },
-   "solution": "LEGEND"
+   "solution": "LEGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "story",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "LEG",
+       "note": "a leg is a support, as on a table or chair"
+      },
+      {
+       "words": "the last",
+       "at": 11,
+       "gives": "END",
+       "note": "the end is the last part of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loyally backs a tale right to its finish.",
+     "definitionFit": "A traditional tale handed down over generations, such as that of Robin Hood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +215,46 @@
     "text": "Only me here. He has gone",
     "enumeration": "4"
    },
-   "solution": "MERE"
+   "solution": "MERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has gone",
+       "at": 17,
+       "note": "someone who has gone is no longer there, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me here",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "He",
+       "at": 14,
+       "gives": "HE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person left behind says that their companion has departed.",
+     "definitionFit": "Both words play something down as nothing more than it is: 'only a child' is 'a mere child'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +268,28 @@
     "text": "Do it and they'll lock you up!",
     "enumeration": "6"
    },
-   "solution": "COMMIT"
+   "solution": "COMMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do it",
+      "at": 0,
+      "meaning": "to do a crime is to carry it out"
+     },
+     {
+      "text": "lock you up",
+      "at": 18,
+      "meaning": "a court can send a person to prison or to a secure hospital"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Criminals carry out an offence, and a court then sends them to prison: one verb covers both acts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -112,7 +309,28 @@
      }
     ]
    },
-   "solution": "GETTINGON"
+   "solution": "GETTINGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not fighting",
+      "at": 0,
+      "meaning": "people who are not fighting are on friendly terms"
+     },
+     {
+      "text": "growing old",
+      "at": 13,
+      "meaning": "growing old means advancing in years"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Friends who live in harmony are doing this together, and so is anyone advancing in years."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +344,60 @@
     "text": "Dicing with death we again entered but got through safely",
     "enumeration": "9"
    },
-   "solution": "WEATHERED"
+   "solution": "WEATHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got through safely",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entered",
+       "at": 27,
+       "note": "something that has entered is now inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Dicing with",
+         "at": 0,
+         "note": "dicing is chopping into small cubes, so the letters are cut up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "death we",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "again",
+       "at": 21,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again, as in 'rewrite'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Daredevils took a deadly risk for a second time and survived.",
+     "walkthrough": "'Dicing with' turns DEATH WE into WEATHED, and 'entered' puts RE inside it.",
+     "definitionFit": "A ship that survived a storm came out of it unharmed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dicing"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +411,52 @@
     "text": "Arrives at the figure with some difficulty",
     "enumeration": "5"
    },
-   "solution": "COMES"
+   "solution": "COMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "figure",
+       "at": 15,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a figure"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficulty",
+         "at": 32,
+         "note": "difficulty suggests trouble or disorder, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone struggles with a sum before reaching the total.",
+     "definitionFit": "A guest who reaches the party turns up there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +470,28 @@
     "text": "Denudes of its cartoons?",
     "enumeration": "6"
    },
-   "solution": "STRIPS"
+   "solution": "STRIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denudes",
+      "at": 0,
+      "meaning": "to denude is to lay bare by removing the covering"
+     },
+     {
+      "text": "cartoons",
+      "at": 15,
+      "meaning": "newspaper cartoons are often told in a row of pictures"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb means lays bare, and the noun means comic drawings in a row of panels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +505,52 @@
     "text": "Straightened out even a bend in the road",
     "enumeration": "6"
    },
-   "solution": "AVENUE"
+   "solution": "AVENUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "road",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Straightened out",
+       "at": 0,
+       "note": "straightening something out puts it into proper order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "even",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "bend",
+       "at": 24,
+       "gives": "U",
+       "note": "a U-bend is a bend in the shape of the letter U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engineers have removed even a curve from a highway.",
+     "definitionFit": "A broad street, often lined with trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +564,52 @@
     "text": "Guess it's ties formed with a friend",
     "enumeration": "8"
    },
-   "solution": "ESTIMATE"
+   "solution": "ESTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "formed",
+         "at": 16,
+         "note": "something formed has been given a shape, so the letters are made into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ties",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "friend",
+       "at": 30,
+       "gives": "MATE",
+       "note": "mate is an informal British word for a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone supposes that a bond has developed with a companion.",
+     "definitionFit": "A rough calculation made without exact figures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ties"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +623,34 @@
     "text": "It helps one get to the top as a painter",
     "enumeration": "6"
    },
-   "solution": "LADDER"
+   "solution": "LADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It helps one get to the top as a painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It helps one get to the top as a painter",
+       "at": 0,
+       "note": "the top is not fame in the art world but the high part of a wall, which a house painter must climb to reach"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A decorator climbs its rungs to reach the upper part of a wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 13,
@@ -216,7 +670,28 @@
      }
     ]
    },
-   "solution": "RUNUP"
+   "solution": "RUNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quickly stitch together",
+      "at": 0,
+      "meaning": "to make a garment fast on a sewing machine"
+     },
+     {
+      "text": "hoist",
+      "at": 28,
+      "meaning": "to hoist a flag is to raise it on its pole"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dressmaker does this to a simple frock in an evening, and a sailor does it to a flag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -230,7 +705,35 @@
     "text": "Determined to find where the scouts are sleeping",
     "enumeration": "6"
    },
-   "solution": "INTENT"
+   "solution": "INTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TENT",
+     "parts": [
+      {
+       "words": "where the scouts are sleeping",
+       "at": 19,
+       "note": "scouts at camp sleep under canvas, and the two words said together say so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is resolved to track down the camp of some young people.",
+     "definitionFit": "Someone resolved on a goal is bent on reaching it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Determined"
+    }
+   }
   },
   {
    "number": 15,
@@ -250,7 +753,28 @@
      }
     ]
    },
-   "solution": "CHEAPLINE"
+   "solution": "CHEAPLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loss leader",
+      "at": 0,
+      "meaning": "a loss leader is a product sold at a very low price to draw customers in"
+     },
+     {
+      "text": "the shop's selling to anglers?",
+      "at": 12,
+      "meaning": "anglers fish with a rod, and a tackle shop might sell them an inexpensive cord for it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A range of goods sold at a bargain price, or an inexpensive length of fishing cord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -264,7 +788,41 @@
     "text": "That's the fifth letter for you",
     "enumeration": "4"
    },
-   "solution": "THEE"
+   "solution": "THEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 7,
+       "gives": "THE",
+       "note": "taken as written"
+      },
+      {
+       "words": "fifth letter",
+       "at": 11,
+       "gives": "E",
+       "note": "E is the fifth letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands over yet another piece of post.",
+     "definitionFit": "An old form of the pronoun, used for one person as the object of a verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 17,
@@ -278,7 +836,47 @@
     "text": "In a ship and on the beach you find them",
     "enumeration": "5"
    },
-   "solution": "SANDS"
+   "solution": "SANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the beach you find them",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship",
+       "at": 5,
+       "gives": "SS",
+       "note": "SS, for steamship, comes before a ship's name"
+      },
+      {
+       "words": "and",
+       "at": 10,
+       "gives": "AND",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people or things turn up both aboard a vessel and at the seaside.",
+     "definitionFit": "These stretches of fine grains lie along the seashore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -292,7 +890,28 @@
     "text": "Family pressure",
     "enumeration": "6"
    },
-   "solution": "STRAIN"
+   "solution": "STRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Family",
+      "at": 0,
+      "meaning": "a family here is a line of descent or a breed, as of plants or animals"
+     },
+     {
+      "text": "pressure",
+      "at": 7,
+      "meaning": "pressure is the stress of heavy demands"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The noun can mean a line of descent or breed, and also stress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -306,7 +925,28 @@
     "text": "Go for the marksman",
     "enumeration": "4"
    },
-   "solution": "SHOT"
+   "solution": "SHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go",
+      "at": 0,
+      "meaning": "a go is an attempt, as in 'have a go'"
+     },
+     {
+      "text": "marksman",
+      "at": 11,
+      "meaning": "a marksman is a person who fires a gun accurately"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An attempt at something, and a person judged by their skill with a gun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +960,28 @@
     "text": "Being a good loser is wearing!",
     "enumeration": "8"
    },
-   "solution": "SPORTING"
+   "solution": "SPORTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being a good loser",
+      "at": 0,
+      "meaning": "a good loser accepts defeat with fairness and good humour"
+     },
+     {
+      "text": "wearing",
+      "at": 22,
+      "meaning": "wearing clothes, especially something showy that others will notice"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes someone gracious in defeat, and it is what a person does with a showy new hat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +995,32 @@
     "text": "He awakens one-by knocking on the door?",
     "enumeration": "6"
    },
-   "solution": "CALLER"
+   "solution": "CALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He awakens one-by knocking on the door?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He awakens one-by knocking on the door?",
+       "at": 0,
+       "note": "the person could be a visitor whose knock gets a sleeper out of bed, or someone paid to rouse people for work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A visitor who turns up at the house may wake the person inside by knocking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1034,65 @@
     "text": "He's the one in the ill-cut jacket",
     "enumeration": "6"
    },
-   "solution": "LIONEL"
+   "solution": "LIONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means inside, so one part is placed within another"
+      },
+      {
+       "text": "jacket",
+       "at": 28,
+       "note": "a jacket goes round its wearer, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 24,
+         "note": "cutting something up leaves it in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ill",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "ONE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is picked out by his badly tailored coat.",
+     "walkthrough": "'ill-cut' reads as one tailoring word, but 'cut' is the instruction to make LIL, while 'in' and 'jacket' both describe the container. The definition asks only for a man's name.",
+     "definitionFit": "It is a man's first name, as of the footballer Messi."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jacket"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1106,60 @@
     "text": "When the rot sets in, criticise the benefactor",
     "enumeration": "6"
    },
-   "solution": "PATRON"
+   "solution": "PATRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "benefactor",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "criticise",
+       "at": 22,
+       "gives": "PAN",
+       "note": "to pan a film or play is to criticise it harshly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sets",
+         "at": 13,
+         "note": "to set things is to arrange them, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rot",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once things start to go wrong, people should blame whoever supplied the money.",
+     "walkthrough": "'sets in' reads as one phrase meaning begins, but its words do separate jobs: 'sets' makes TRO and 'in' marks the container.",
+     "definitionFit": "Someone who gives money to support an artist or a charity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sets"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,10 +1170,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hopes it's the Tin \"tie\"",
+    "text": "Hopes it's the T in \"tie\"",
     "enumeration": "6"
    },
-   "solution": "TRUSTS"
+   "solution": "TRUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hopes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tie",
+       "at": 21,
+       "gives": "TRUSS",
+       "note": "to truss is to tie up, as a cook does with a chicken"
+      },
+      {
+       "words": "T",
+       "at": 15,
+       "gives": "T",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is guessing at a letter in a short word.",
+     "definitionFit": "In formal letters, a writer who expects something confidently says 'I trust you are well'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1227,40 @@
     "text": "The time is one second flat",
     "enumeration": "5"
    },
-   "solution": "SEVEN"
+   "solution": "SEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 16,
+       "gives": "S"
+      },
+      {
+       "words": "flat",
+       "at": 23,
+       "gives": "EVEN",
+       "note": "an even surface is flat and level"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner is clocked at exactly one second.",
+     "definitionFit": "It is an hour on the clock, an hour after six."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1274,40 @@
     "text": "Not stopping everybody being in the red",
     "enumeration": "8"
    },
-   "solution": "ALLOWING"
+   "solution": "ALLOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not stopping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "everybody",
+       "at": 13,
+       "gives": "ALL",
+       "note": "all can mean everybody, as in 'all were welcome'"
+      },
+      {
+       "words": "being in the red",
+       "at": 23,
+       "gives": "OWING",
+       "note": "in the red means in debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing is being done to prevent the whole population from falling into debt.",
+     "definitionFit": "A person who does not stop something permits it to happen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -417,6 +1320,61 @@
    "clue": {
     "text": "Aim to capture a record in the comeback",
     "enumeration": "4"
+   },
+   "solution": "GOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to capture",
+       "at": 4,
+       "note": "to capture something is to take it and hold it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in the comeback",
+         "at": 24,
+         "note": "coming back means returning the way it came, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 17,
+         "gives": "LOG",
+         "note": "a log is a written record, as kept on a ship"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A returning athlete hopes to set a new best.",
+     "walkthrough": "'in the comeback' turns LOG into GOL, and 'to capture' puts A inside it.",
+     "definitionFit": "Both nouns name the target or purpose someone is working towards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -431,7 +1389,28 @@
     "text": "Open-not drawn",
     "enumeration": "6"
    },
-   "solution": "UNTIED"
+   "solution": "UNTIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open",
+      "at": 0,
+      "meaning": "a shoelace or parcel string that is open has had its knot undone"
+     },
+     {
+      "text": "not drawn",
+      "at": 5,
+      "meaning": "a drawn match ends with the scores level, so this one did not"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Laces left open have no knot, and a match that is not drawn has no level score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -445,7 +1424,60 @@
     "text": "Orange squash, nothing less, is the rage!",
     "enumeration": "5"
    },
-   "solution": "ANGER"
+   "solution": "ANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rage",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "squash",
+       "at": 7,
+       "note": "squashing something crushes it out of shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less",
+         "at": 23,
+         "note": "less means minus, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Orange",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "nothing",
+         "at": 15,
+         "gives": "O",
+         "note": "O looks like a zero, which is nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plain fruit drink is the latest fashion.",
+     "walkthrough": "'less' takes O from ORANGE to leave RANGE, and 'squash' rearranges that. Orange squash is a British fruit drink made from concentrate.",
+     "definitionFit": "Both are words for fury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rage"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1491,48 @@
     "text": "Soft soap, first, the attendant",
     "enumeration": "9"
    },
-   "solution": "BARTENDER"
+   "solution": "BARTENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attendant",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 11,
+       "note": "first says which part goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soap",
+       "at": 5,
+       "gives": "BAR",
+       "note": "a bar is a block of soap"
+      },
+      {
+       "words": "Soft",
+       "at": 0,
+       "gives": "TENDER",
+       "note": "tender meat is soft and easy to chew"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A washroom worker is asked for gentle soap before anything else.",
+     "definitionFit": "This worker serves drinks to customers in a pub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   }
  ]
 }
