@@ -741,6 +741,41 @@ def container_split(outer, inner, whole):
     return next(k for k in range(1, len(outer)) if outer[:k] + inner + outer[k:] == whole)
 
 
+def scatter_positions(outer, inner, whole):
+    """The offsets in `whole` (ascending, never an end) where the letters of
+    `inner` sit one by one so that the rest spells `outer`: the scattered
+    inner of a container (BOULDER with L and Z in is BULLDOZER). The first
+    such set, or None."""
+    if len(outer) + len(inner) != len(whole) or len(inner) < 2:
+        return None
+
+    def walk(w, o, i, acc):
+        if i == len(inner):
+            return acc if "".join(whole[j] for j in range(len(whole)) if j not in acc) == outer else None
+        for j in range(w, len(whole) - 1):
+            if whole[j] == inner[i]:
+                got = walk(j + 1, o, i + 1, acc + [j])
+                if got is not None:
+                    return got
+        return None
+    return walk(1, outer, 0, [])
+
+
+def _scattered_pieces(outer_pieces, outer, inner, whole):
+    """The outer's pieces with each letter of a scattered inner between them,
+    where scatter_positions puts it."""
+    pos = scatter_positions(outer, inner, whole)
+    if pos is None:
+        raise StopIteration
+    out, rest = [], outer_pieces
+    used = 0
+    for j, at in enumerate(pos):
+        head, rest = _cut(rest, at - j - used)
+        out += head + [whole[at]]
+        used = at - j
+    return out + rest
+
+
 def _pieces(node, got):
     """The answer in the chunks the tree builds, in answer order."""
     import wordplay
@@ -760,7 +795,10 @@ def _pieces(node, got):
     if op == "container":
         outer, inner = _parts(node)
         o, i, r = got[id(outer)], got[id(inner)], got[id(node)]
-        k = container_split(o, i, r)
+        try:
+            k = container_split(o, i, r)
+        except StopIteration:
+            return _scattered_pieces(_pieces(outer, got), o, i, r)
         head, tail = _cut(_pieces(outer, got), k)
         return head + _pieces(inner, got) + tail
     return [got[id(node)]]
