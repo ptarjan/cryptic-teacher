@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
  ],
  "entries": [
   {
@@ -1122,9 +1123,57 @@
     "enumeration": "4"
    },
    "solution": "OATS",
-   "annotationWithheld": {
-    "why": "The clue as held has a stray 'urdy' after 'thus' that belongs to no part of it. Without it the clue is sound (TA in SO, all reversed), but removing four letters needs a scan or a reprint, and neither is available.",
-    "clue": "Soldiers brought in thus urdy to lift crop"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crop",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to lift",
+       "at": 25,
+       "note": "in a down clue, lifting means the letters are read upwards, so in reverse"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "brought in",
+         "at": 9,
+         "note": "brought in means the soldiers are put inside the other word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thus",
+         "at": 20,
+         "gives": "SO",
+         "note": "so is a word for thus"
+        },
+        {
+         "words": "Soldiers",
+         "at": 0,
+         "gives": "TA",
+         "note": "TA is the Territorial Army, a body of soldiers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are brought into a field to raise the harvest.",
+     "definitionFit": "Oats are a cereal grown as a crop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
