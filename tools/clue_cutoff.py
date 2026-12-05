@@ -23,6 +23,9 @@ counts. The signals:
                25-across); "See N" pointers never count, nor does a puzzle
                from the publisher's own feed, an answer held by every light
                of the repeat, or "Unclued" (repeated_lights)
+  concise      (scanned Times Jumbos) CONCISE_RUN clues in a row of one direction
+               average under CONCISE_WORDS words: the concise crossword printed
+               beside the Jumbo on the same grid (timesjumbo-798's 30 downs)
   blog         the puzzle's .blog file quotes a clue fragment ("clueFragment")
                with a word the held clue does not contain: the blog saw words
                the file lost (toughie-144's "cad")
@@ -159,6 +162,36 @@ def repeated_lights(puzzle):
     return out
 
 
+#: The series concise_lights was measured on, and its run: over the 231 Jumbos tools/gale_jumbo_read.py
+#: filed and 150 hinted ones, the 29 holding the concise's clues have a run of ten averaging 2.0 to 3.6
+#: words, every other 4.5 or more.
+CONCISE_SERIES = "timesjumbo"
+CONCISE_RUN, CONCISE_WORDS = 10, 4.0
+
+
+def concise_lights(puzzle):
+    """[entry id] of the lights of a scanned Times Jumbo that hold the clues of the concise crossword on its
+    page: the reader laid a column of one list on the other's lights. A pointer ("See 4") and a blank are no
+    evidence, and a short cryptic clue among long ones ("Union paper") is no run."""
+    import provenance
+    import series
+    from groups import entry_id
+    if series.of(puzzle) != CONCISE_SERIES or (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+        return []
+    out = set()
+    for way in ("across", "down"):
+        sized = []
+        for e in sorted((e for e in puzzle.get("entries", ()) if e["direction"] == way), key=lambda e: e["number"]):
+            text = ((e.get("clue") or {}).get("text") or "").strip()
+            if text and not re.search(r"\bsee\s+\d", text, re.IGNORECASE):
+                sized.append((entry_id(e), len(text.split())))
+        for i in range(len(sized) - CONCISE_RUN + 1):
+            run = sized[i:i + CONCISE_RUN]
+            if sum(n for _, n in run) < CONCISE_WORDS * CONCISE_RUN:
+                out.update(eid for eid, _ in run)
+    return sorted(out)
+
+
 def raw_suspects(puzzle):
     """{entry id: why} for the lights of `puzzle` whose clue looks cut short,
     exempt lights included: suspects() drops those after, so a change to the
@@ -181,6 +214,8 @@ def raw_suspects(puzzle):
     for ids in repeated_lights(puzzle):
         for eid in ids:
             out.setdefault(eid, f"its clue repeats {', '.join(i for i in ids if i != eid)}'s")
+    for eid in concise_lights(puzzle):
+        out.setdefault(eid, "it stands in a run of the concise crossword's clues")
     return out
 
 
