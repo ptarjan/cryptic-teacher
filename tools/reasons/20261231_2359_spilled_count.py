@@ -17,4 +17,4 @@ def due(row):
     return fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
 
 
-REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, kept=True, due=due)
+REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)
