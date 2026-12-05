@@ -764,6 +764,9 @@ pool_launch() {
   [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ ! -s "/tmp/ct-prereset-$id.resume" ] &&
     [ "$DRY_RUN" != 1 ] && pool_nothing_due "$id" &&
     { echo "  [$id] skipped: already fully hinted and nothing is due on it"; return 1; }
+  # A scan-read grid that is not half-turn symmetric: recorded and held for the scan fix, no session.
+  [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.sid" ] && [ "$DRY_RUN" != 1 ] &&
+    worker_gridcut "$id" && return 1
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches

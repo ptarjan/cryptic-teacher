@@ -211,6 +211,20 @@ worker_misfiled() {   # id
   return 0
 }
 
+# Before an annotate session for id $1 is paid for: a scan-read puzzle whose grid is not half-turn
+# symmetric (a white cell read as black at an edge, so a light is short; 12-05 about 33 sessions
+# withdrew with "the stored grid is wrong") is recorded against its inputs, held for #cryptic-desktop's
+# scan fix (tools/grid_halfturn.py). --judged: the correction of the grid (tools/grid_halfturn.py mend,
+# or the reread) changes the puzzle's hash and releases it. 0 when it was recorded and must not be launched.
+worker_gridcut() {   # id
+  local why
+  why=$(python3 tools/grid_halfturn.py check "$1") && return 1
+  [ -n "$why" ] || return 1
+  echo "  [$1] not annotating: $why"
+  python3 tools/failed_inputs.py record annotate "$1" --judged --reason "$why" >/dev/null || true
+  return 0
+}
+
 # Read what the preambles of these puzzles let their clues leave out, where none
 # is read yet (tools/read_preamble.py: a model run of its own), and commit that
 # before the hint run starts: a hint run may not change what is committed, so it
