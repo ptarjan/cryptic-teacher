@@ -8,7 +8,7 @@ Due: a ledger row with a verdict refused "crashed: ... Image too large", read be
 from fix_reasons import Reason
 
 TEXT = "page whose Tesseract read crashed 'Image too large' (an upscaled strip past 32,767 px), its strip read at a smaller upscale since"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T06:56:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 
 
 def due(row):
