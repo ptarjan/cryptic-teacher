@@ -13951,7 +13951,15 @@ def _filed_number(d, found, hit):
         if why:
             return None, edition, why
         edition = dated
-    day = issue_day(edition, n, [h["number"] for h in found["puzzles"]], found.get("item"))
+    # A leaf prints one puzzle's title: a lower number read on the leaf itself is a stray (the day before's "Solution to
+    # Puzzle No 5,329" under No 5,330, which dated the 31 Jan 1984 page 1 Feb and filed it as 5331), not an earlier paper
+    # the item binds, so only the other leaves' numbers show the item running on past `edition`. Nor does a number a puzzle is
+    # already filed for on an earlier day: that page repeats a paper the corpus holds (1977-01-15's page 7 reprinting Friday's
+    # No 14,505 beside Saturday's own 14,506, which it dated Monday the 17th), it binds none.
+    held = held_dates(filing_series(paper))
+    day = issue_day(edition, n, [n] + [h["number"] for h in found["puzzles"]
+                                       if h.get("leaf") != hit["leaf"] and held.get(h["number"], edition) >= edition],
+                    found.get("item"))
     if paper in (TIMES, GALE) and day.weekday() == 6:
         return None, day, f"{day} is a Sunday and the Times prints no daily cryptic on it: a Sunday paper's puzzle"
     held = held_dates(filing_series(paper))
