@@ -15,9 +15,27 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 11 answers the paper printed",
+  "printed": {
+   "1-across": "DEPRESSION",
+   "2-down": "ECARTE",
+   "3-down": "RATCHETS",
+   "4-down": "STOCKSTILL",
+   "5-down": "INSPECT",
+   "6-down": "NEAR",
+   "7-down": "DEBONAIR",
+   "9-across": "ESTEEM",
+   "10-across": "CAPTIOUS",
+   "11-across": "PARAMOUR",
+   "13-across": "SECONDHAND"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +49,28 @@
     "text": "Slump causing gloom",
     "enumeration": "10"
    },
-   "solution": "DEPRESSION"
+   "solution": "DEPRESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slump",
+      "at": 0,
+      "meaning": "a long downturn in trade, as in the 1930s"
+     },
+     {
+      "text": "gloom",
+      "at": 14,
+      "meaning": "a low, melancholy state of mind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One word covers both a collapse in the economy and a spell of very low spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +84,40 @@
     "text": "A game of cards in the car tends to keep children quiet",
     "enumeration": "6"
    },
-   "solution": "ECARTE"
+   "solution": "ECARTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game of cards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that the word lies inside the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the car tends to keep children quiet",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parents keep the young ones peaceful on a drive by dealing out some cards.",
+     "definitionFit": "This is an old French game for two players, in which cards can be discarded and replaced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +131,41 @@
     "text": "The cart's odd wheels limiting movement",
     "enumeration": "8"
    },
-   "solution": "RATCHETS"
+   "solution": "RATCHETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wheels limiting movement",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd",
+       "at": 11,
+       "note": "odd means strange or irregular, so the letters are not in their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The cart's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cart cannot move freely because its wheels do not match.",
+     "walkthrough": "'odd' seems to describe the wheels, but it belongs with the words before it.",
+     "definitionFit": "These toothed devices have a catch that lets them turn one way only."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 4,
@@ -79,7 +185,41 @@
      }
     ]
    },
-   "solution": "STOCKSTILL"
+   "solution": "STOCKSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "completely motionless",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Holds",
+       "at": 0,
+       "gives": "STOCKS",
+       "note": "a shop that holds certain goods for sale stocks them"
+      },
+      {
+       "words": "until",
+       "at": 6,
+       "gives": "TILL",
+       "note": "till is another word for until"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps a grip on a thing until it no longer moves at all.",
+     "definitionFit": "Someone in this state does not stir at all, like a post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Holds"
+    }
+   }
   },
   {
    "number": 5,
@@ -93,7 +233,59 @@
     "text": "Vet gets bug out of parrot's head",
     "enumeration": "7"
    },
-   "solution": "INSPECT"
+   "solution": "INSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 13,
+       "note": "out of is read as outside of, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bug",
+       "at": 9,
+       "gives": "INSECT",
+       "note": "a bug is an insect"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 29,
+         "note": "the head of a word is its front, so only the first letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parrot's",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal doctor removes an insect from a pet bird.",
+     "walkthrough": "'Vet' is a verb here, not the animal doctor. 'out of' puts INSECT around P, the 'head' of PARROT.",
+     "definitionFit": "To vet something is to examine it carefully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vet"
+    }
+   }
   },
   {
    "number": 6,
@@ -107,7 +299,28 @@
     "text": "Well-nigh miserly",
     "enumeration": "4"
    },
-   "solution": "NEAR"
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-nigh",
+      "at": 0,
+      "meaning": "an old-fashioned way of saying almost"
+     },
+     {
+      "text": "miserly",
+      "at": 10,
+      "meaning": "mean with money, in an old-fashioned or dialect sense"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adverb it means almost; as an old-fashioned adjective it means stingy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -121,7 +334,58 @@
     "text": "Jaunty dunderhead getting black look",
     "enumeration": "8"
    },
-   "solution": "DEBONAIR"
+   "solution": "DEBONAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jaunty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 13,
+         "note": "split as dunder-head, it is the head, or first letter, of 'dunder'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dunder",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "black",
+       "at": 26,
+       "gives": "EBON",
+       "note": "ebon is a poetic word for black, from the dark wood"
+      },
+      {
+       "words": "look",
+       "at": 32,
+       "gives": "AIR",
+       "note": "a person's air is their look or manner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful fool is being glared at.",
+     "walkthrough": "'dunderhead' is to be cut in two: the 'head' of 'dunder'. 'black look' is likewise two separate pieces.",
+     "definitionFit": "Both describe a carefree, stylish and self-assured manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dunderhead"
+    }
+   }
   },
   {
    "number": 8,
@@ -134,6 +398,48 @@
    "clue": {
     "text": "Face outside right, showing a lack of discretion",
     "enumeration": "10"
+   },
+   "solution": "IMPRUDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lack of discretion",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 5,
+       "note": "outside says that one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Face",
+       "at": 0,
+       "gives": "IMPUDENCE",
+       "note": "face is cheek or nerve, as in 'having the face to ask'"
+      },
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's face is visible out of doors on the right, which is careless.",
+     "walkthrough": "'Face' is not part of the body but boldness. 'outside' puts IMPUDENCE around R.",
+     "definitionFit": "Someone who acts rashly, without caution or judgement, shows this failing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Face"
+    }
    }
   },
   {
@@ -148,7 +454,60 @@
     "text": "English second XI we hear, earns respect",
     "enumeration": "6"
    },
-   "solution": "ESTEEM"
+   "solution": "ESTEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "respect",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "second",
+       "at": 8,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "op": "homophone",
+       "spelt": "TEEM",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 18,
+         "note": "what reaches our ears is the sound of a word, so its spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "XI",
+         "at": 15,
+         "gives": "TEAM",
+         "note": "eleven players make a cricket or football side, a team"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "England's reserve side is said to be winning admiration.",
+     "walkthrough": "A 'second XI' is a British club's reserve cricket side, but here the two words do separate jobs. 'we hear' turns TEAM into TEEM.",
+     "definitionFit": "Both words mean high regard or admiration for someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 10,
@@ -162,7 +521,48 @@
     "text": "Critical of the skipper with unpaid debts",
     "enumeration": "8"
    },
-   "solution": "CAPTIOUS"
+   "solution": "CAPTIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Critical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 24,
+       "note": "with sets one part beside another, so the parts are joined in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skipper",
+       "at": 16,
+       "gives": "CAPT",
+       "note": "a skipper is a captain, abbreviated to Capt"
+      },
+      {
+       "words": "unpaid debts",
+       "at": 29,
+       "gives": "IOUS",
+       "note": "an IOU is a written promise to pay, so several of them are sums still owing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disapproves of a captain who has not settled what is owed.",
+     "definitionFit": "A person who is always finding petty faults is critical in this carping way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Critical"
+    }
+   }
   },
   {
    "number": 11,
@@ -176,7 +576,58 @@
     "text": "He loves making a sheepish creature run around",
     "enumeration": "8"
    },
-   "solution": "PARAMOUR"
+   "solution": "PARAMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He loves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 40,
+       "note": "something around another thing surrounds it, so one part goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "run",
+       "at": 36,
+       "gives": "POUR",
+       "note": "to run, of a liquid, is to pour"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 16
+        },
+        {
+         "words": "sheepish creature",
+         "at": 18,
+         "gives": "RAM",
+         "note": "a ram is a male sheep, so 'sheepish' is taken literally"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man enjoys sending a timid animal scurrying about.",
+     "walkthrough": "'He loves making' reads as one phrase, but the definition stops after 'loves'. 'around' puts A and RAM inside POUR.",
+     "definitionFit": "The man in an illicit affair is a lover, so he is one who loves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sheepish"
+    }
+   }
   },
   {
    "number": 12,
@@ -189,6 +640,35 @@
    "clue": {
     "text": "A divine waitress!",
     "enumeration": "4"
+   },
+   "solution": "HEBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A divine waitress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A divine waitress",
+       "at": 0,
+       "note": "divine is meant literally: she is a goddess, and she served drinks to the other gods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Divine' sounds like praise for the service in a restaurant, but the customers here are the gods of Olympus.",
+     "definitionFit": "In Greek myth this goddess of youth was cupbearer on Olympus, pouring the nectar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "divine"
+    }
    }
   },
   {
@@ -202,6 +682,35 @@
    "clue": {
     "text": "Executing the will of another without giving it a thought",
     "enumeration": "10"
+   },
+   "solution": "HYPNOTISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Executing the will of another without giving it a thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Executing the will of another without giving it a thought",
+       "at": 0,
+       "note": "no lawyer or legacy is involved: the will is another person's wishes, carried out in a trance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Executing the will' suggests an executor dealing with a dead person's estate.",
+     "definitionFit": "A person put into a trance obeys someone else's suggestions without conscious thought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
    }
   },
   {
@@ -222,7 +731,42 @@
      }
     ]
    },
-   "solution": "SECONDHAND"
+   "solution": "SECONDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "SECOND",
+       "note": "a second is a short unit of time"
+      },
+      {
+       "words": "factory-worker",
+       "at": 9,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a mill hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is to put a stopwatch on an elderly factory employee.",
+     "walkthrough": "'Time' looks like an instruction to use a stopwatch, but it is a noun.",
+     "definitionFit": "Goods that have had a previous owner are old rather than new."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,6 +779,45 @@
    "clue": {
     "text": "Scan one and nod off for a short time",
     "enumeration": "10"
+   },
+   "solution": "NANOSECOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a short time",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 17,
+       "note": "something off has gone wrong or turned bad, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scan one",
+       "at": 0
+      },
+      {
+       "words": "nod",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader glances at something and then dozes briefly.",
+     "walkthrough": "'nod off' reads as falling asleep, but 'off' is the anagram signal for everything before it.",
+     "definitionFit": "It is a thousand-millionth of the basic unit on a clock, very brief indeed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -248,6 +831,35 @@
    "clue": {
     "text": "Employment with a catch to it?",
     "enumeration": "7"
+   },
+   "solution": "PURSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employment with a catch to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Employment with a catch to it",
+       "at": 0,
+       "note": "the catch is not a snag but the thing a chaser hopes to seize, while employment is how someone spends their time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A catch' suggests a job with a hidden drawback; it is the capture that ends a chase.",
+     "definitionFit": "The word means an occupation, and also a chase that aims to capture someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -261,6 +873,61 @@
    "clue": {
     "text": "Gather around helper returning from the centre",
     "enumeration": "8"
+   },
+   "solution": "RADIALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the centre",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 7,
+       "note": "around says that one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gather",
+       "at": 0,
+       "gives": "RALLY",
+       "note": "to rally is to gather together, as troops do"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 21,
+         "note": "returning means coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "helper",
+         "at": 14,
+         "gives": "AID",
+         "note": "an aid is a person or thing that helps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People crowd about an assistant who has come back from the middle of things.",
+     "walkthrough": "'returning' turns AID into DIA, and 'around' puts RALLY outside it.",
+     "definitionFit": "Things arranged this way spread outwards from a middle point, like the spokes of a wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -274,6 +941,28 @@
    "clue": {
     "text": "Essential vitamin for a Welshman",
     "enumeration": "7"
+   },
+   "solution": "ANEURIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential vitamin",
+      "at": 0,
+      "meaning": "an older name for thiamine, vitamin B1"
+     },
+     {
+      "text": "a Welshman",
+      "at": 22,
+      "meaning": "a Welsh first name, borne by the politician Bevan who founded Britain's National Health Service"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old name for thiamine (B1) and the first name of the Welsh politician Bevan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -287,6 +976,48 @@
    "clue": {
     "text": "A Parisian quarter is expected to, though it's not looked for",
     "enumeration": "8"
+   },
+   "solution": "UNSOUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not looked for",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A Parisian",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French for 'a', as someone in Paris would say it"
+      },
+      {
+       "words": "quarter",
+       "at": 11,
+       "gives": "S",
+       "note": "S is south, one of the four quarters of the compass"
+      },
+      {
+       "words": "is expected to",
+       "at": 19,
+       "gives": "OUGHT",
+       "note": "someone who ought to do a thing is expected to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A district of Paris is likely to do something nobody is seeking.",
+     "walkthrough": "'Parisian quarter' suggests a district such as the Latin Quarter, but the two words belong to different pieces.",
+     "definitionFit": "Something nobody searched or asked for has come without being requested."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -300,6 +1031,42 @@
    "clue": {
     "text": "Note the infallible guide's craft",
     "enumeration": "7"
+   },
+   "solution": "CORACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craft",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "C",
+       "note": "C is a musical note"
+      },
+      {
+       "words": "infallible guide's",
+       "at": 9,
+       "gives": "ORACLE",
+       "note": "an oracle is a source of advice that is thought never to be wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe the skill of a guide who never makes a mistake.",
+     "walkthrough": "'craft' looks like skill, but it is a boat.",
+     "definitionFit": "It is a small, round boat of skins or canvas on a wicker frame, used in Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -313,6 +1080,49 @@
    "clue": {
     "text": "College authorities after rum for a fraternal association",
     "enumeration": "10"
+   },
+   "solution": "ODDFELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fraternal association",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "after says that one part follows another, so the part named first in the clue comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rum",
+       "at": 26,
+       "gives": "ODD",
+       "note": "rum is old-fashioned British slang for strange"
+      },
+      {
+       "words": "College authorities",
+       "at": 0,
+       "gives": "FELLOWS",
+       "note": "fellows are the senior members who govern an Oxford or Cambridge college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dons want a drink of spirits for their brotherly club.",
+     "walkthrough": "'rum' is not the drink but a British word for peculiar, and 'after' puts it in front of FELLOWS.",
+     "definitionFit": "This is a friendly society, founded in Britain, whose members meet in lodges and help one another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
@@ -326,6 +1136,29 @@
    "clue": {
     "text": "A swimmer — the only one to be seen",
     "enumeration": "4"
+   },
+   "solution": "SOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A swimmer",
+      "at": 0,
+      "meaning": "a fish, here a flat one that is good to eat"
+     },
+     {
+      "text": "the only one to be seen",
+      "at": 12,
+      "meaning": "describes something with no others of its kind about; the clue uses a noun phrase for an adjective"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names an edible flatfish, and as an adjective it means single, with no others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "swimmer"
+    }
    }
   },
   {
@@ -345,6 +1178,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LEANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have a hankering for",
+      "at": 0,
+      "meaning": "to be inclined towards something, to favour it"
+     },
+     {
+      "text": "a penthouse",
+      "at": 21,
+      "meaning": "in its older sense, a shed with a sloping roof built against a wall, not a luxury flat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb phrase it means be inclined towards; as a noun, a shed built against a wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "penthouse"
+    }
    }
   },
   {
@@ -358,6 +1214,44 @@
    "clue": {
     "text": "She is a beautiful Italian",
     "enumeration": "8"
+   },
+   "solution": "ISABELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 4
+      },
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "beautiful Italian",
+       "at": 9,
+       "gives": "BELLA",
+       "note": "bella is the Italian word for beautiful, in its feminine form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovely woman from Italy is being pointed out.",
+     "walkthrough": "'Italian' is the language here, not the woman's nationality.",
+     "definitionFit": "It is a woman's first name, so the clue need only refer to a female person."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -371,6 +1265,29 @@
    "clue": {
     "text": "Dead slow",
     "enumeration": "4"
+   },
+   "solution": "LATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dead",
+      "at": 0,
+      "meaning": "said of someone who has died, as in 'my ... uncle'"
+     },
+     {
+      "text": "slow",
+      "at": 5,
+      "meaning": "behind time, as a train or a clock may be"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes a person who has died, and also somebody or something behind time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dead"
+    }
    }
   },
   {
@@ -384,6 +1301,41 @@
    "clue": {
     "text": "Stopping many a recording",
     "enumeration": "8"
+   },
+   "solution": "CLOGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many a",
+       "at": 9,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which stands for a large number"
+      },
+      {
+       "words": "recording",
+       "at": 16,
+       "gives": "LOGGING",
+       "note": "to log something is to record it, as in a ship's log"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps bringing taping sessions to a halt.",
+     "definitionFit": "Stopping is meant as in stopping up a pipe: blocking it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stopping"
+    }
    }
   },
   {
@@ -397,6 +1349,49 @@
    "clue": {
     "text": "Recruit given directions by heel",
     "enumeration": "6"
+   },
+   "solution": "ENLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 25,
+       "note": "by means next to, so one part stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directions",
+       "at": 14,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      },
+      {
+       "words": "heel",
+       "at": 28,
+       "gives": "LIST",
+       "note": "a ship that heels leans over to one side, or lists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new soldier is told where to go by a thoroughly unpleasant person.",
+     "walkthrough": "'Recruit' looks like a noun, a new soldier, but it is a verb.",
+     "definitionFit": "Both verbs mean to sign someone up, especially for the armed forces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heel"
+    }
    }
   },
   {
@@ -410,6 +1405,41 @@
    "clue": {
     "text": "Main need to create improvement",
     "enumeration": "10"
+   },
+   "solution": "EMENDATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improvement",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "create",
+       "at": 13,
+       "note": "to create is to make something new, so the letters are made into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Main need to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief requirement is to bring about something better.",
+     "walkthrough": "'to' looks like part of 'to create', but its two letters are needed, and 'create' alone signals the anagram.",
+     "definitionFit": "Correcting the errors in a text makes it better, so each such change improves it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "create"
+    }
    }
   }
  ]
