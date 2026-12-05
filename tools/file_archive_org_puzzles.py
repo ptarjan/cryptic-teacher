@@ -13933,6 +13933,39 @@ def gale_cited_number(d, day, paper):
     return nums.pop() if len(nums) == 1 else None
 
 
+#: A page's printed dateline ("Monday October 1 1973", "SATURDAY JANUARY 15.1977"): weekday, month, day, year.
+DATELINE = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\W+(january|february|march|april|may|june|"
+                      r"july|august|september|october|november|december)\W+(\d{1,2})\W+(\d{4})\b", re.IGNORECASE)
+_DAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+@functools.lru_cache(maxsize=512)
+def _dateline(path, leaf, stamp):
+    lines = leaf_lines(path, {leaf}).get(leaf, [])
+    found = []
+    for ws in lines:
+        m = DATELINE.search(" ".join(w[4] for w in ws))
+        if not m:
+            continue
+        try:
+            day = datetime.date(int(m[4]), _INDY_MONTHS.index(m[2].lower()) + 1, int(m[3]))
+        except ValueError:
+            continue
+        if _DAY_NAMES[day.weekday()] == m[1].lower():  # a misread date seldom names its own weekday
+            found.append((min(w[1] for w in ws), day))
+    return min(found)[1] if found else None
+
+
+def printed_dateline(d, leaf):
+    """The date leaf `leaf` of archive.org edition dir `d` prints (the topmost line of its cached words holding a full
+    dateline whose weekday is the date's own), or None: no text (a Gale page, dated by its own directory), none read."""
+    xml = Path(d) / "djvu.xml.gz"
+    try:
+        return _dateline(str(xml), leaf, xml.stat().st_mtime_ns)
+    except OSError:
+        return None
+
+
 def filed_number(d, found, hit):
     """(number, day, None) that a title files as, or (None, day, why) it is
     refused. A Gale Independent on Sunday Prize Crossword no held file holds is placed among the Prizes held
@@ -13957,9 +13990,17 @@ def _filed_number(d, found, hit):
     # already filed for on an earlier day: that page repeats a paper the corpus holds (1977-01-15's page 7 reprinting Friday's
     # No 14,505 beside Saturday's own 14,506, which it dated Monday the 17th), it binds none.
     held = held_dates(filing_series(paper))
-    day = issue_day(edition, n, [n] + [h["number"] for h in found["puzzles"]
-                                       if h.get("leaf") != hit["leaf"] and held.get(h["number"], edition) >= edition],
-                    found.get("item"))
+    # PRINTED_DATELINE: an item that holds titles on several leaves can hold several issues (the item titled Sep 29 1973 binds
+    # the Monday Oct 1 page, which prints No. 2,288): the leaf's own printed dateline dates it, not the item's title or a count of
+    # the other leaves' numbers. A single-title item keeps its title's date.
+    printed = printed_dateline(d, hit["leaf"]) if len(found["puzzles"]) > 1 else None
+    if printed is not None:
+        day = printed
+        sure = sure and printed == edition
+    else:
+        day = issue_day(edition, n, [n] + [h["number"] for h in found["puzzles"]
+                                           if h.get("leaf") != hit["leaf"] and held.get(h["number"], edition) >= edition],
+                        found.get("item"))
     if paper in (TIMES, GALE) and day.weekday() == 6:
         return None, day, f"{day} is a Sunday and the Times prints no daily cryptic on it: a Sunday paper's puzzle"
     held = held_dates(filing_series(paper))
