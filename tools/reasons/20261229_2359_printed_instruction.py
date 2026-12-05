@@ -9,7 +9,7 @@ Due: a row read before the cutoff whose cached clue-window words (CROPS/rapid, e
 from fix_reasons import Reason
 
 TEXT = "newspaper crossword printing an instruction over its ACROSS list and stars after clue numbers, read with them since"
-REREAD = "2026-11-19T23:59:00+00:00"  # cutoff placeholder: the lander stamps the real minute
+REREAD = "2026-12-05T20:21:00+00:00"  # cutoff placeholder: the lander stamps the real minute
 
 
 _PAGES = []

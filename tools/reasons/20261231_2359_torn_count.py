@@ -16,7 +16,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page with a clue whose bracketed count was torn at the line end and refused for its unpaired bracket, kept since as the print's"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T20:21:00+00:00"  # placeholder land_batch.sh stamps with the push time
 TORN = re.compile(r"\(\s*(?:two|three|four|five|six|seven|eight|nine|ten)\b[\s\w—–,.\-]*['\"]?$", re.IGNORECASE)
 
 

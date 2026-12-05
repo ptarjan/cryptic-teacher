@@ -20,7 +20,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "answers filed from an unsure few-light or misnumbered solution grid, read again off the grid that fits"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T20:21:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 IDS = Path(__file__).resolve().parent.parent / "data" / "wrong_answers_unsure.json"
 
 
