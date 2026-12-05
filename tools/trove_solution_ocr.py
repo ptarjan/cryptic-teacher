@@ -1083,7 +1083,8 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
 
     def take(key, word):
         cells = lts[key]
-        if key not in accepted and not unsettled(word, [every.get(rc) for rc in cells]) and all(
+        if key not in accepted and not unsettled(word, [every.get(rc) for rc in cells]) \
+                and sure_clashes(word, [every.get(rc) for rc in cells]) < CLASH_MAX and all(
                 taken.get(rc, ch) == ch for rc, ch in zip(cells, word)):
             accepted[key] = word
             taken.update(zip(cells, word))
@@ -1395,6 +1396,19 @@ def unsettled(word, sure):
     PROVISO, NEWL?QK for NEWLOOK) are misreads that lattice's own cut made."""
     mine = "".join(ch or w for ch, w in zip(sure, word))
     return mine != word and bool(listed(mine))
+
+
+#: A word another lattice reads for a light is refused where the lead lattice's sure letters (every cell it reads at
+#: SURE_READS, none surely otherwise) differ from it in this many cells: two readers' sure letters against one
+#: (telegraph-12890's 28-down: the lead lattice, blocks 1.0, read S, T, V, E surely; a lattice at blocks 0.8 read
+#: PULE whole once, and unsettled() let it in because STVE is no word, its Y read V).
+CLASH_MAX = 2
+
+
+def sure_clashes(word, sure):
+    """How many cells of `word` the lead lattice's `sure` letters (one per cell, None where unsure) read as another
+    letter: a letter read surely there at least SURE_READS times."""
+    return sum(1 for ch, w in zip(sure, word) if ch and ch != w)
 
 
 def crossed_reads(lts, accepted, every):
@@ -1782,6 +1796,38 @@ def decoded(cells, probs, held):
     return ws[idx[order[0]]], float(sc[order[0]] - second)
 
 
+def decode_gap(cells, probs, held, word):
+    """The log odds by which the classifier's likeliest letter in each cell of `word` (the cells `held` does not
+    hold) beats the letter `word` has there: how far the word is from what the classifier reads."""
+    return float(sum(np.log(max(float(probs[rc].max()), 1e-12)) - np.log(max(float(probs[rc][AZ.index(ch)]), 1e-12))
+                     for rc, ch in zip(cells, word) if rc not in held))
+
+
+def unbacked_decode(cells, probs, held, word):
+    """Whether a word decoded() takes is no reading of the classifier's: its cells' letters lie VETO_MARGIN (the
+    margin vetoed() asks of a light's own cells) or more under the classifier's likeliest ones. decoded() wins over
+    other listed words only, so a grid whose cells read weakly is completed from the list: times-2700's DEARDEAR
+    (REAPPEAR; its D at 0.01, the floor), times-581's SECERNENT (LODGEMENT; its R at 0.04, N at 0.03), times-3073's
+    ISADORE. On 80 cached Times readings 2,233 lights are ones the classifier decodes alike, 9 (0.4%) over the margin."""
+    return decode_gap(cells, probs, held, word) >= VETO_MARGIN
+
+
+def unbacked_lights(lts, answers, probs):
+    """The lights of `answers` ({key: word}, a reading's) whose letters lie unbacked_decode's margin under the
+    classifier's likeliest ones, the other lights' letters held: the ones classified_reads, now, would not decode (a
+    reading kept before the rule that holds one is read again, file_archive_org_puzzles.decode_stale). Pure on
+    cached probabilities."""
+    out = set()
+    for key, word in answers.items():
+        cells = lts[key]
+        if any(rc not in probs for rc in cells):
+            continue
+        held = {rc: ch for k, w in answers.items() if k != key for rc, ch in zip(lts[k], w)}
+        if unbacked_decode(cells, probs, held, word):
+            out.add(key)
+    return out
+
+
 def classified_reads(lts, accepted, probs):
     """{key: word} for lights not `accepted` the classifier's `probs`
     ({cell: 26 probabilities}) decode by CLASS_MARGIN, each letter at least
@@ -1808,6 +1854,9 @@ def classified_reads(lts, accepted, probs):
                 continue
             # A surname cmudict alone lists (TROEGER for TRIGGER) is no word to win a margin.
             if name_only(word) and not cells_sure(word, cells, probs, held):
+                continue
+            # The margin is over other listed words only: the word must also be what the classifier reads.
+            if unbacked_decode(cells, probs, held, word):
                 continue
             if best is None or margin > best[0]:
                 best = (margin, key, word)

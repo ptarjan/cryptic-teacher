@@ -24800,6 +24800,10 @@ _SOLUTION_KEY = []
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
 _SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
+                # unbacked_decode and sure_clashes: a word decoded from classifier probabilities it does not follow, and a
+                # weaker lattice's word against the lead's sure letters, are no longer taken: a few lights read otherwise,
+                # due once as DECODE_UNBACKED (a kept reading with such a light is read again, decode_stale).
+                "d242e227cbb6977d": "432a5818529a9b11",
                   "9ff3ed21e28ff949": "432a5818529a9b11",
                   "662de021abadb2c7": "432a5818529a9b11",
                   "8e4b770296908774": "432a5818529a9b11",  # zeros_read moved into clue_text: the same read
@@ -24990,13 +24994,14 @@ def solved(sol, grid, above=False, lean=False, enums=None):
             kept = {}  # an empty/torn kept read (a write cut short): read again, the write below replaces it
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
-                and not printed_stale(kept, d) and not guessed_stale(kept)):
+                and not printed_stale(kept, d) and not guessed_stale(kept) and not decode_stale(kept, d, sol["number"], grid)):
             return kept["answers"], kept["stats"]
     answers, stats = read_solution(page(d, leaf), sol, grid, above=above, lean=lean, enums=enums)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
-                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True}))
+                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True,
+                               "backed": True}))
     tmp.replace(path)
     return answers, stats
 
@@ -25007,6 +25012,26 @@ def guessed_stale(kept):
     once, the kept code key the same."""
     return not kept.get("joined") and any(
         a == (kept.get("answers") or {}).get(light) for wrong in guessed_keys().values() for light, a in wrong.items())
+
+
+def decode_stale(kept, d, number, grid):
+    """Whether solved()'s kept reading `kept` of edition dir `d`'s solution grid `number` was read before
+    classified_reads wanted the classifier's own letters behind a word it decodes (no "backed" mark) and holds a
+    light the rule now refuses (trove_solution_ocr.unbacked_lights, on the crop's cell probabilities): read again
+    once, the kept code key the same (_SOLVED_PINS). Only a reading with a cell classified (stats "classified")
+    can hold one; the probabilities are the disk-kept ones of a read already made."""
+    st = kept.get("stats") or {}
+    if kept.get("backed") or not st.get("classified"):
+        return False
+    crop = CROPS / "solutions" / f"{d.name}_{number}.png"
+    if not crop.exists():
+        return False
+    probs = trove_solution_ocr.cell_probs(crop, grid)
+    if not probs:
+        return False
+    lts = trove_solution_ocr.lights(grid)
+    answers = {_light_key(k): w for k, w in (kept.get("answers") or {}).items()}
+    return bool(trove_solution_ocr.unbacked_lights(lts, {k: w for k, w in answers.items() if k in lts}, probs))
 
 
 def ranked_stale(kept, d, number, grid):
@@ -25061,6 +25086,9 @@ _SOLVED_CODE = []
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
+                # unbacked_decode and sure_clashes: a kept reading with a decoded light the classifier does not back is read
+                # again (decode_stale), the rest stand.
+                "90372a92a7ca4570": "26cc0e7582bbd31f",
                 "c4d86f683a55f4db": "26cc0e7582bbd31f",
                 "13e61e312da6602a": "26cc0e7582bbd31f",
                 "113156e3aaee30b5": "050e93ff674ff62c",  # zeros_read moved into clue_text: the same read
