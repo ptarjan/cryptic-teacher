@@ -146,7 +146,7 @@ finally:
 import copy
 tmp = Path(tempfile.mkdtemp())
 keep_fns = {n: getattr(F, n) for n in ("_deployed_index", "_deployed_usable", "_changed_ids",
-                                       "_queue_moved_ids", "_sibling_shim_dirs", "_shim_sig_file")}
+                                       "_queue_moved_ids", "_sibling_shim_dirs", "_shim_sig_file", "SIG_RACY_NS")}
 try:
     (tmp / "times" / "2008").mkdir(parents=True)
     for f in src[:4]:
@@ -181,7 +181,9 @@ try:
     check("lazy: a stale shim the record knows is left", old_text, shim_of(ids[1]).read_text(encoding="utf-8"))
     check("lazy: a missing shim is made", good[ids[2]], shim_of(ids[2]).read_text(encoding="utf-8"))
     check("lazy: the untouched shim is as it was", good[ids[3]], shim_of(ids[3]).read_text(encoding="utf-8"))
-    check("lazy: says some were left", True, mark.exists() and "left 2 unchecked" in line)
+    # the two stale ones, and the untouched one no record vouches for
+    check("lazy: says some were left", True, mark.exists() and "left 3 unchecked" in line)
+    F.SIG_RACY_NS = -1  # the shims made here are seconds old: record them all the same
     check("lazy: no row re-made", True, "re-made 0 row(s)" in line)
     line = F.reindex_from_deploy(lazy=False)
     check("with shims: every shim is the row's", good, {i: shim_of(i).read_text(encoding="utf-8") for i in ids})
