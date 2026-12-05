@@ -220,6 +220,19 @@ check(len(sent_p), 2, "and only once per six hours")
 parker.feed("  [azed-1] not annotating: its clue list cannot fit the grid: 40 clues for 30 entries", T + 101)
 check(len(sent_p), 3, "a different class wakes at once")
 
+# A clues-only puzzle parked by worker_implausible ("not solving") is the guard working: logged, never a wake.
+guard = B.Log()
+sent_g = []
+guard.notify = sent_g.append
+junk = "clue 8 of down holds a clue number and text: an OCR misread, the solve would be refused"
+out_g = guard.feed(f"  [book-40001] not solving: {junk}", T)
+check([x for x in bare(out_g) if x.startswith("✗")], [f"✗ book-40001 not solving: {B.clip(junk)} — skipped until the puzzle changes"],
+      "a solve-guard park is still a log line with its reason")
+guard.feed("  [book-40002] not solving: no grid can hold this clue list: its across lengths are not symmetric", T + 1)
+check(len(sent_g), 0, "a solve-guard park never wakes the room")
+guard.feed(f"  [times-10] not annotating: {why}", T + 2)
+check(len(sent_g), 1, "an annotate park still wakes")
+
 # Cost per clue doubled: needs the ledger's own tokens per clue to double, held 30 minutes; the shared meter alone never warns.
 def cost_log(meter, ledger_recent_tok):
     lg = B.Log()

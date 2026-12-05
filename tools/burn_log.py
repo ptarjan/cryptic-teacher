@@ -62,6 +62,10 @@ COST_HOLD_S = 30 * 60      # the cost alert must hold this long: the shared mete
 COST_FACTOR = 2.0          # ⚠️ when meter points per clue written pass this x the trailing average
 WAKE_EVERY_S = 3600        # one wake per kind of warning per hour; the rest are counted
 PARKED_BURST = 20          # puzzles of one failure class parked in an hour: a burst, woken again (once per 6 hours)
+# What a park was refused before: "solving" is only puzzle_worker.sh worker_implausible (a clues-only
+# puzzle's cold solve, refused by clues_only.not_solvable_why before any run). The guard working, and
+# the scan room's repair list reads the same check, so it is a log line and a failed_inputs row, no wake.
+LOG_ONLY_PARKS = ("solving",)
 PARKED = re.compile(r"^  \[" + PUZZLE + r"\] not (annotating|solving): (.*)$")
 WAKE_ROOM = os.environ.get("BURN_WAKE_ROOM", "cryptic-crosswords")
 GAVE_UP = re.compile(r"^  \[" + PUZZLE + r"\] (.*(?:solve rejected|rejected|(?<!rather than )discard|held|gave up|cannot be|could not be).*)$")
@@ -337,6 +341,8 @@ class Log:
             cls = failed_inputs.reason_class(reason)
         except Exception:
             cls = re.sub(r"\d+", "N", reason)[:90]
+        if what in LOG_ONLY_PARKS:
+            return [self.out(now, "✗", f"{pid} not {what}: {clip(reason)} — skipped until the puzzle changes")]
         first = cls not in self.parked
         times = self.parked.setdefault(cls, collections.deque())
         times.append(now)
