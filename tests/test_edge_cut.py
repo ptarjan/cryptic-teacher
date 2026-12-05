@@ -36,6 +36,33 @@ assert any(w[4] == "accepted" for w in flat) and any(w[4] == "33 Choose" for w i
 one = rows[:3]
 assert fa.tidied_lines(one, wins) is one
 
+# RULE_RESIDUE: the column rule read as a letter glued to the half's last word.
+assert fa.rule_residue("18 Behind to the last twoL") == "18 Behind to the last two"
+assert fa.rule_residue("2 Not the kind of peoplei") == "2 Not the kind of people"
+assert fa.rule_residue("18 Behind to the last two|") == "18 Behind to the last two"
+assert fa.rule_residue("5 Take a will") == "5 Take a will"  # a word with its l is the word
+
+# RING_LOOSE: four columns of numbered lines, the last right of the grid, the DOWN heading in the third column: still a ring.
+gbox = (300, 600, 1000, 1300)
+words = [(300, 100, 380, 130, "ACROSS"), (830, 400, 900, 430, "DOWN")]
+for x in (300, 560, 820, 1080):
+    words += [(x, 150 + 70 * k, x + 230, 175 + 70 * k, f"{k + 1} Foo bar baz") for k in range(4)]
+real_rapid = fa.rapid_lines
+fa.rapid_lines = lambda *a, **k: [[w] for w in words]
+
+
+class Img:
+    width, height = 3000, 3000
+
+
+class Paper:
+    margin = 15
+
+
+ring = fa.ringed_columns(Img(), gbox, (300, 100, 900, 140), "x_1", Paper())
+fa.rapid_lines = real_rapid
+assert ring is not None and tuple(ring.edges) == (285, 557, 817, 1077, 1340), ring and ring.edges
+
 blank = {"18-across": "no reading laid a clue on it"}
 row = {"edition": "GaleTelegraph1943UKEnglish/1943-06-28", "inputs": "x", "readAt": "2020-01-01T00:00:00+00:00",
        "verdicts": [{"unfiled": 1, "blank": blank}]}

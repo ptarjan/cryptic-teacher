@@ -10,7 +10,15 @@ Rule (general, measured, no paper or year gate): the left edge shared by 3 or mo
 a gutter left of it and ending a gutter right of it is cut there (at the number near the edge, a number glued to the word before it behind a space, or,
 for a box that opens a clue, the space at its share of the width); a notice that opens no clue is left whole. Tried after a poor read, kept only if
 _read_best scores it better.
-Due: the Gale Telegraph editions listed below (the pages the cause was measured on), read before the cutoff, last verdict not refused, unfiled, every
+RING_LOOSE (second cause, whole lists lost; fa.ringed_columns): on 1946-05-24, 1944-06-28 and 1944-06-30 the DOWN column stands right of the grid
+(x 3951-4195 of a grid ending 3948) and only ch's probe of the "ringed" window (the whole block) holds it: the windows every reader read end at the
+grid's edge, so ch alone has 50 lines of it and the vote lays none. The ring was refused because its evidence wanted an ACROSS heading over the grid and
+a DOWN heading at or right of the grid's right edge in the last column: 1946's DOWN heading stands in the third column (x 3777), 1944-06-28's was not
+read, 1944-06-30's ACROSS was not. Now one list's heading anywhere in the block is enough where the probe's own columns show four columns of numbered
+lines (ring_start_columns), the last right of the grid; the old test passes as before. Read as a further window by every reader, kept only if better.
+rule_residue: the column rule cut with the left half of a box reads as a letter glued to its last word ("twoL", "peoplei"): dropped when the lexicon
+lacks the word with it and has it without.
+Due: the Gale Telegraph editions listed below (the pages the causes were measured on), read before the cutoff, last verdict not refused, unfiled, a
 blank light "no reading laid a clue on it"; the live result decides whether the rest of the 4,140 follow."""
 import functools
 
@@ -44,7 +52,7 @@ def due(row):
     if v.get("refused") or v.get("skip") or not v.get("unfiled"):
         return False
     blank = v.get("blank") if isinstance(v.get("blank"), dict) else {}
-    return bool(blank) and all("no reading laid a clue" in str(w) for w in blank.values())
+    return any("no reading laid a clue" in str(w) for w in blank.values())
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)

@@ -6233,11 +6233,28 @@ GLUED_SPACED = re.compile(r"(?<=[A-Za-z?!.,;|¦)])(\d{1,2})(?=\s[A-Z\"'‘“])"
 EDGE_RULE = "|¦ "
 
 
+#: A line that opens on a clue's number and a capital, a reader's space after the number lost or not ("27The last of").
+NUMBERED_EDGE = re.compile(r"\d{1,2}\s*[A-Z\"'‘“]")
+#: RULE_RESIDUE: the print's column rule, cut with the half before it, reads as a letter a vertical stroke looks like, glued to that
+#: half's last word ("two|" by one reader, "twoL" by the other; "peoplei"): the word without it is the lexicon's, and with it is not.
+RULE_GLYPHS = "iIlL1"
+
+
+def rule_residue(text):
+    """`text`, the half of a box before a column edge it was cut at, without the rule's marks at its end: EDGE_RULE, and a last
+    word of three or more letters ending in one of RULE_GLYPHS that the lexicon lacks and has without it."""
+    text = text.rstrip(EDGE_RULE)
+    m = re.search(r"[A-Za-z]{3,}$", text)
+    if m and m.group()[-1] in RULE_GLYPHS and not ocr_clues.is_word(m.group()) and ocr_clues.is_word(m.group()[:-1]):
+        return text[:-1].rstrip(EDGE_RULE)
+    return text
+
+
 def number_edges(lines, height):
     """[x] the left edge of each print column of `lines` (rows of (x0, y0, x1, y1, text)): the median left edge of each run of at
-    least TIDIED_NUMBERED_MIN boxes that open a clue (NUMBERED_LINE), the run's edges within at_line(ACROSS_GUTTER) of each other."""
+    least TIDIED_NUMBERED_MIN boxes that open a clue (NUMBERED_EDGE), the run's edges within at_line(ACROSS_GUTTER) of each other."""
     reach = at_line(ACROSS_GUTTER, height)
-    starts = sorted(w[0] for ws in lines for w in ws if NUMBERED_LINE.match(str(w[4])))
+    starts = sorted(w[0] for ws in lines for w in ws if NUMBERED_EDGE.match(str(w[4])))
     edges, run = [], []
     for x in [*starts, None]:
         if run and (x is None or x - run[-1] > reach):
@@ -6268,7 +6285,7 @@ def edge_cut(ws, edges, height):
                 # ("2. Archaic; 3. Door; 4. Retinue") holds numbers at every edge and is no clue's line.
                 pieces = split_across([v], [x], height) if NUMBERED_LINE.match(text) else [v]
                 if len(pieces) > 1:
-                    nxt.extend(pieces)
+                    nxt.extend([(*p[:4], rule_residue(str(p[4])), *p[5:]) for p in pieces[:-1]] + pieces[-1:])
                     changed = True
                     continue
                 width = v[2] - v[0]
@@ -6283,7 +6300,7 @@ def edge_cut(ws, edges, height):
                 else:
                     nxt.append(v)
                     continue
-                nxt.append((v[0], v[1], x - 1, v[3], text[:at].rstrip(EDGE_RULE), *v[5:]))
+                nxt.append((v[0], v[1], x - 1, v[3], rule_residue(text[:at]), *v[5:]))
                 nxt.append((x, v[1], v[2], v[3], text[at:].lstrip(), *v[5:]))
                 changed = True
             rest = nxt
@@ -21089,7 +21106,10 @@ def ringed_columns(img, gbox, title, key, paper):
         heights = sorted(w[3] - w[1] for w in words)
         lift += max(1, int(heights[len(heights) // 2]))
     downs = [w for w in words if top <= w[1] <= gy1 and w[0] >= gx1 - RING_DOWN_AT * gw and re.match(r"\W*D[O0]WN\W*$", w[4], re.I)]
-    if not across or not downs:
+    # RING_LOOSE: one list's heading read (an ACROSS over the grid, or a DOWN anywhere in the block) is enough where the page's own
+    # columns show the layout (below); the DOWN heading is not always in the column right of the grid, and a reader misses one.
+    anydown = [w for w in words if top <= w[1] <= gy1 and re.match(r"\W*D[O0]WN\W*$", w[4], re.I)]
+    if not across and not anydown:
         return None
     cover = [0] * (reach - x0)
     for w in words:
@@ -21120,9 +21140,9 @@ def ringed_columns(img, gbox, title, key, paper):
             last = b
         return spans
 
-    def beside(spans):
+    def beside(spans, loose=False):
         return len(spans) >= RING_MIN_COLUMNS and spans[-1][0] >= gx1 - RING_BESIDE * gw \
-            and any(a - RING_FOOT <= w[0] < b + RING_FOOT for w in downs for a, b in spans[-1:])
+            and (loose or (across and any(a - RING_FOOT <= w[0] < b + RING_FOOT for w in downs for a, b in spans[-1:])))
     spans = column_spans(inked)
     # RING_STARTS_FIRST: a word box that spans a gutter ("1 With this support 13 Material", a line the reader joined across two
     # columns) hides it from the ink runs, so two columns read as one (Gale Telegraph 1941-03-11 and -14: four columns of numbered
@@ -21137,7 +21157,13 @@ def ringed_columns(img, gbox, title, key, paper):
     elif not beside(spans):
         spans = starts
         if not beside(spans):
-            return None
+            # RING_LOOSE: three or more columns of numbered lines, the last right of the grid (ring_start_columns' clusters of
+            # clue-opening lines), whichever heading was read: the last column is one column's width, as above.
+            if not beside(starts, True):
+                return None
+            widths = sorted(b - a for a, b in starts[:-1])
+            starts[-1] = (starts[-1][0], min(starts[-1][1], starts[-1][0] + widths[len(widths) // 2]))
+            spans = starts
     edges = [x0, *[(a[1] + b[0]) // 2 for a, b in zip(spans, spans[1:])], spans[-1][1] + RING_FOOT]
     out = BandLeft((x0, None, crop[1]))
     out.edges, out.top, out.crop = tuple(edges), top, crop
