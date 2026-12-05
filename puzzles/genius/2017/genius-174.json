@@ -12,6 +12,13 @@
    "words": "In each clue the wordplay indicates an extra letter, not required for its solution"
   }
  ],
+ "messages": [
+  {
+   "text": "ENTER HOMOPHONE FOR SIX LETTERS OR LESS",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 15,
   "rows": 15
@@ -25,8 +32,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "33 entries, 56 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,6 +52,68 @@
    "clue": {
     "text": "Dressed in iron, rower making passage",
     "enumeration": "4"
+   },
+   "solution": "FAIR",
+   "alteration": {
+    "from": "FARE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "passage",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Dressed in",
+       "at": 0,
+       "note": "being dressed in something means having it all round you, so one piece is wrapped by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron",
+       "at": 11,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "rower",
+         "at": 17,
+         "gives": "OAR",
+         "note": "an oar can mean a person who rows; its O is the spare letter"
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oarsman in armour is making a voyage.",
+     "definitionFit": "Each can mean the money paid for a journey, as in working your passage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -52,6 +127,90 @@
    "clue": {
     "text": "Nationalist in Genoese surroundings not a one for pasta",
     "enumeration": "8"
+   },
+   "solution": "LINGUINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pasta",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 12,
+           "note": "in says that one piece is placed inside another"
+          },
+          {
+           "text": "surroundings",
+           "at": 23,
+           "note": "surroundings are what lies on every side, so one piece encloses another"
+          }
+         ],
+         "parts": [
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "not a",
+             "at": 36,
+             "note": "not a tells you to leave out a letter A"
+            }
+           ],
+           "parts": [
+            {
+             "words": "Genoese",
+             "at": 15,
+             "gives": "LIGURIAN",
+             "note": "Genoa is the capital of Liguria in Italy, so its people are Ligurian; the R is the spare letter"
+            },
+            {
+             "gives": "A"
+            }
+           ]
+          },
+          {
+           "words": "Nationalist",
+           "at": 0,
+           "gives": "N"
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 42,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A patriot visiting Genoa does not care for the local food.",
+     "definitionFit": "These long, flat strands are like narrow ribbons of spaghetti."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -65,6 +224,60 @@
    "clue": {
     "text": "Desire Eastern instrument",
     "enumeration": "4"
+   },
+   "solution": "LOOT",
+   "alteration": {
+    "from": "LUTE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instrument",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Desire",
+         "at": 0,
+         "gives": "LUST",
+         "note": "lust is strong desire; its S is the spare letter"
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "Eastern",
+       "at": 7,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs to own a sitar or something similar from Asia.",
+     "definitionFit": "It is plucked like a guitar and has a rounded, pear-shaped back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -78,6 +291,61 @@
    "clue": {
     "text": "Seal ignites explosion",
     "enumeration": "6"
+   },
+   "solution": "CYGNET",
+   "alteration": {
+    "from": "SIGNET",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "explosion",
+       "at": 13,
+       "note": "an explosion blows things apart, so letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "ignites",
+         "at": 5
+        },
+        {
+         "gives": "I"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faulty gasket sets off a blast.",
+     "definitionFit": "It is a small stamp, often set in a ring, pressed into wax on a document."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Seal"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -97,6 +365,82 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEDGEFLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a short-lived animal",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "It",
+         "at": 0,
+         "gives": "SEX",
+         "note": "it is a euphemism for sex, as in 'doing it'; the X is the spare letter"
+        },
+        {
+         "gives": "X"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "by the grace of God",
+       "at": 4,
+       "gives": "DG",
+       "note": "DG stands for Dei gratia, the Latin for this phrase, which appears on British coins"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts to",
+         "at": 25,
+         "note": "starts are beginnings, so each word gives only its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "emerge",
+         "at": 35
+        },
+        {
+         "words": "for",
+         "at": 42
+        },
+        {
+         "words": "like",
+         "at": 47
+        },
+        {
+         "words": "you",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With divine help a creature is being born, and like us it will not live long.",
+     "definitionFit": "This waterside insect, also called a caddis, lives only briefly as an adult."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "It"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "X"
+    }
    }
   },
   {
@@ -116,6 +460,86 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MELTINGPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a heat-resistant container",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 17,
+         "note": "breaking means splitting apart, so one piece goes in between others"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "honey",
+           "at": 26,
+           "gives": "MEL",
+           "note": "mel is honey, a word used in pharmacy and taken from Latin"
+          },
+          {
+           "words": "jar",
+           "at": 32,
+           "gives": "POT",
+           "note": "a pot is a jar, as for jam"
+          }
+         ]
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Almost",
+           "at": 0,
+           "note": "almost means not completely, so the last letter is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "be stung",
+           "at": 7,
+           "gives": "TINGLE",
+           "note": "to tingle is to feel a prickling or stinging; the L is the spare letter"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A clumsy person narrowly escapes the bees after smashing a pot of their honey.",
+     "definitionFit": "Metals are heated in this vessel until they become liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -129,6 +553,61 @@
    "clue": {
     "text": "Coat with wax, beer, barley, wheat, or oats",
     "enumeration": "6"
+   },
+   "solution": "SERIAL",
+   "alteration": {
+    "from": "CEREAL",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barley, wheat, or oats",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Coat with wax",
+       "at": 0,
+       "gives": "CERE",
+       "note": "to cere is to cover or wrap in wax, as was done with burial cloths"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "beer",
+         "at": 15,
+         "gives": "ALE",
+         "note": "ale is a kind of beer; its E is the spare letter"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list of odd things, from drink to grain, is to be given a layer of wax.",
+     "definitionFit": "All three are examples of grasses grown for their edible grain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -142,6 +621,51 @@
    "clue": {
     "text": "Try compassion",
     "enumeration": "4"
+   },
+   "solution": "HERE",
+   "alteration": {
+    "from": "HEAR",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "compassion",
+       "at": 4,
+       "gives": "HEART",
+       "note": "heart can mean kindness or pity, as in 'have a heart'; its T is the spare letter"
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is advised to give kindness a go.",
+     "definitionFit": "A judge who tries a case listens to the evidence in court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Try"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -154,6 +678,74 @@
    "length": 7,
    "clue": {
     "text": "Support a fruit on top of you"
+   },
+   "solution": "ALIMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "fruit",
+         "at": 10,
+         "gives": "LIME",
+         "note": "a lime is a green citrus fruit; its E is the spare letter"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "on",
+       "at": 16,
+       "gives": "ON"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 19,
+         "note": "the top of something is where it begins, so only an opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being asked to hold up a piece of fruit balanced on your head.",
+     "definitionFit": "It is money paid to keep a former spouse after a divorce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -167,6 +759,59 @@
    "clue": {
     "text": "Interpreter: river bloke on point",
     "enumeration": "7"
+   },
+   "solution": "EXEGETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interpreter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 13,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "bloke",
+         "at": 19,
+         "gives": "GENT",
+         "note": "bloke and gent are both informal British words for a man; the N is the spare letter"
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "point",
+       "at": 28,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A translator is a man of the river standing on a headland.",
+     "definitionFit": "This scholar explains the meaning of difficult texts, especially scripture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -180,6 +825,68 @@
    "clue": {
     "text": "Record slowdown in moisture",
     "enumeration": "5"
+   },
+   "solution": "RIGHT",
+   "alteration": {
+    "from": "WRITE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "moisture",
+         "at": 19,
+         "gives": "WET",
+         "note": "wet can be a noun for dampness or rain; its T is the spare letter"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "slowdown",
+       "at": 7,
+       "gives": "RIT",
+       "note": "rit. is short for ritardando, a musical instruction to play gradually slower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notes down that the humidity is dropping less quickly than before.",
+     "definitionFit": "To record something is to put it down on paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -193,6 +900,53 @@
    "clue": {
     "text": "Evening of beano in GB hotel — big, free evening's entertainment",
     "enumeration": "9"
+   },
+   "solution": "NIGHTLIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evening's entertainment",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "Evening of",
+         "at": 0,
+         "note": "evening can be read as picking out the evens, so every second letter is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beano in GB hotel — big, free",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A British hotel is throwing a large party with no entry charge.",
+     "definitionFit": "Bars, clubs and shows are what people go out to after dark."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Evening"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -206,6 +960,53 @@
    "clue": {
     "text": "Beat cheeky dog",
     "enumeration": "7"
+   },
+   "solution": "WHIPPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beat",
+       "at": 0,
+       "gives": "WHIP",
+       "note": "to whip is to beat, with a lash or in cookery"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "cheeky",
+         "at": 5,
+         "gives": "PERT",
+         "note": "pert means impudent or saucy; its R is the spare letter"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to hit an insolent hound.",
+     "definitionFit": "This slender breed resembles a small greyhound and is used for racing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -219,6 +1020,71 @@
    "clue": {
     "text": "Narrowing in the middle, remains fat on the bottom",
     "enumeration": "5"
+   },
+   "solution": "WASTE",
+   "alteration": {
+    "from": "WAIST",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrowing in the middle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "remains",
+         "at": 25,
+         "gives": "WAITS",
+         "note": "to wait is to remain where you are; the first T is the spare letter"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "on the bottom",
+           "at": 37,
+           "note": "in a down clue the bottom of a word is its end, so only a closing letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fat",
+           "at": 33
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A slimmer is losing inches round the stomach but still has a large behind.",
+     "definitionFit": "It is the slim part of the body between the ribs and the hips."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -232,6 +1098,65 @@
    "clue": {
     "text": "Able to grab penis, leer — he is shocked",
     "enumeration": "10"
+   },
+   "solution": "PREHENSILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Able to grab",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shocked",
+       "at": 33,
+       "note": "something shocked is shaken up, so letters are jolted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "penis",
+           "at": 13
+          },
+          {
+           "words": "leer",
+           "at": 20
+          },
+          {
+           "words": "he",
+           "at": 27
+          }
+         ]
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is startled by a chance to grope and ogle.",
+     "definitionFit": "A monkey's tail that can grip branches is described in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -251,6 +1176,72 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FANCLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Devotees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "welcoming",
+       "at": 24,
+       "note": "welcoming means letting in, so one piece takes others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "make a mistake",
+       "at": 9,
+       "gives": "FLUB",
+       "note": "to flub is to botch something, a chiefly American word"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "African politicians'",
+           "at": 34,
+           "gives": "ANC",
+           "note": "the ANC is the African National Congress, a South African political party"
+          },
+          {
+           "words": "husband",
+           "at": 55,
+           "gives": "H",
+           "note": "h is the genealogical abbreviation for husband; this H is the spare letter"
+          }
+         ]
+        },
+        {
+         "gives": "H"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Admirers blunder while greeting the spouse of some African ministers.",
+     "definitionFit": "An organised group of admirers follows a star or a team."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "husband"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -264,6 +1255,60 @@
    "clue": {
     "text": "Beat breast, stricken",
     "enumeration": "5"
+   },
+   "solution": "BASED",
+   "alteration": {
+    "from": "BASTE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stricken",
+       "at": 13,
+       "note": "stricken means badly afflicted or hit, so letters are knocked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "breast",
+         "at": 5
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grieving person pounds their chest.",
+     "definitionFit": "An old verb, separate from the cookery one, means to thrash somebody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -277,6 +1322,69 @@
    "clue": {
     "text": "It supports a stigma — sign with pen at the top",
     "enumeration": "5"
+   },
+   "solution": "STILE",
+   "alteration": {
+    "from": "STYLE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It supports a stigma",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the top",
+       "at": 37,
+       "note": "at the top means coming first, so one piece leads the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pen",
+       "at": 33,
+       "gives": "STY",
+       "note": "a sty is a pen for pigs"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "sign",
+         "at": 23,
+         "gives": "LEO",
+         "note": "Leo is a sign of the zodiac; its O is the spare letter"
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice with a pen fixed above it helps to keep some disgrace alive.",
+     "definitionFit": "In a flower, this stalk holds up the stigma, the part that receives pollen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stigma"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -290,6 +1398,69 @@
    "clue": {
     "text": "Man you once followed for 7's answer",
     "enumeration": "3"
+   },
+   "solution": "WRY",
+   "alteration": {
+    "from": "RYE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "7's answer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed",
+       "at": 13,
+       "note": "followed says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Man",
+         "at": 0,
+         "gives": "MR",
+         "note": "Mr is the title of a man; its M is the spare letter"
+        },
+        {
+         "gives": "M"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "you once",
+       "at": 4,
+       "gives": "YE",
+       "note": "ye is an old word for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody you used to trail holds the solution to another clue.",
+     "definitionFit": "The clue at 7 down leads to a kind of grain, and this is an example, used for bread and whiskey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -303,6 +1474,77 @@
    "clue": {
     "text": "Second Green elevated to the peerage — they cause bloodshed",
     "enumeration": "8"
+   },
+   "solution": "WARLORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they cause bloodshed",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "elevated",
+           "at": 13,
+           "note": "elevated means raised, so in a down clue letters are read upwards"
+          }
+         ],
+         "parts": [
+          {
+           "op": "charade",
+           "parts": [
+            {
+             "words": "Second",
+             "at": 0,
+             "gives": "S",
+             "note": "S is the abbreviation for second; this S is the spare letter"
+            },
+            {
+             "words": "Green",
+             "at": 7,
+             "gives": "RAW",
+             "note": "raw and green can both mean inexperienced"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "the peerage",
+       "at": 25,
+       "gives": "LORDS",
+       "note": "peers are members of the British nobility, who are lords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another Green Party politician gets a seat in the House of Lords, and these people are violent.",
+     "definitionFit": "These military chiefs hold a region by force, using private armies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -316,6 +1558,68 @@
    "clue": {
     "text": "Treasured author eating Camargue rice",
     "enumeration": "5"
+   },
+   "solution": "PRIES",
+   "alteration": {
+    "from": "PRIZE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treasured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 17,
+       "note": "eating means taking in, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "author",
+         "at": 10,
+         "gives": "POE",
+         "note": "Edgar Allan Poe was an American author; his O is the spare letter"
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "Camargue rice",
+       "at": 24,
+       "gives": "RIZ",
+       "note": "the Camargue is a region of southern France, and riz is French for rice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A much-loved writer is dining on rice from the south of France.",
+     "definitionFit": "A prize possession is one that its owner values highly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -329,6 +1633,71 @@
    "clue": {
     "text": "Not slipping on entering rough terrain",
     "enumeration": "8"
+   },
+   "solution": "INERRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not slipping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 16,
+       "note": "entering means going inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 25,
+         "note": "rough means uneven or disordered, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "terrain",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "on",
+         "at": 13,
+         "gives": "ON",
+         "note": "taken as written; its O is the spare letter"
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker keeps a firm footing as the ground becomes uneven.",
+     "definitionFit": "To slip is to make a mistake, and this describes someone who never makes one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slipping"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -342,6 +1711,72 @@
    "clue": {
     "text": "VP with hard heart expresses hesitation to comfort",
     "enumeration": "7"
+   },
+   "solution": "ENCHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to comfort",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 13,
+         "note": "the heart is the inside of a thing, so one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "VP",
+           "at": 0,
+           "gives": "PENCE",
+           "note": "Mike Pence was US vice president from 2017 to 2021; his first letter P is the spare one"
+          },
+          {
+           "gives": "P"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "hard",
+         "at": 8,
+         "gives": "H",
+         "note": "H is the abbreviation for hard, as marked on pencils"
+        }
+       ]
+      },
+      {
+       "words": "expresses hesitation",
+       "at": 19,
+       "gives": "ER",
+       "note": "er is the sound of someone pausing for thought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cold-hearted vice president is reluctant to console anyone.",
+     "definitionFit": "This archaic verb means to console or gladden someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -354,6 +1789,79 @@
    "length": 6,
    "clue": {
     "text": "I ignored rich worker's slogans"
+   },
+   "solution": "CHANCE",
+   "alteration": {
+    "from": "CHANTS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slogans",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "ignored",
+           "at": 2,
+           "note": "what is ignored is left out, so a letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rich",
+           "at": 10,
+           "gives": "RICH",
+           "note": "taken as written; its R is the spare letter"
+          },
+          {
+           "words": "I",
+           "at": 0,
+           "gives": "I",
+           "note": "taken as written: the letter that is dropped"
+          }
+         ]
+        },
+        {
+         "words": "worker's",
+         "at": 15,
+         "gives": "ANTS",
+         "note": "an ant is a worker insect, and the 's adds an S"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A speaker paid no attention to the catchphrases of a wealthy employee.",
+     "definitionFit": "Protesters or football crowds shout these phrases over and over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -373,6 +1881,72 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTDEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse to recognise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing of",
+         "at": 20,
+         "note": "backing can mean going backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unionists'",
+         "at": 31,
+         "gives": "TUC",
+         "note": "the TUC is the Trades Union Congress, the federation of British trade unions"
+        }
+       ]
+      },
+      {
+       "words": "democratic",
+       "at": 42,
+       "gives": "D",
+       "note": "D is the abbreviation for Democratic in US politics"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "leader",
+         "at": 53,
+         "gives": "HEAD",
+         "note": "a head is a leader, as of a school; its H is the spare letter"
+        },
+        {
+         "gives": "H"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not acknowledge that trade unions support the head of a democratic party.",
+     "definitionFit": "It is to snub an acquaintance by pretending not to see them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -386,6 +1960,69 @@
    "clue": {
     "text": "Boss follows with emblem",
     "enumeration": "6"
+   },
+   "solution": "CYMBAL",
+   "alteration": {
+    "from": "SYMBOL",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "emblem",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 5,
+       "note": "follows says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "with",
+       "at": 13,
+       "gives": "SYM",
+       "note": "sym- is a prefix from Greek meaning with or together, as in sympathy"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Boss",
+         "at": 0,
+         "gives": "BOLL",
+         "note": "a boss is a rounded knob, and boll is an old word for one; an L is the spare letter"
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The manager comes along behind, carrying the company badge.",
+     "definitionFit": "Each is an object or picture that stands for an idea, as a dove does for peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -399,6 +2036,79 @@
    "clue": {
     "text": "Where learners are found caught by loop, fasten back",
     "enumeration": "9"
+   },
+   "solution": "CLASSROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where learners are found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 32,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caught",
+       "at": 25,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "loop",
+         "at": 35,
+         "gives": "LASSO",
+         "note": "a lasso is a rope with a running loop; its O is the spare letter"
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 48,
+         "note": "back means going backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fasten",
+         "at": 41,
+         "gives": "MOOR",
+         "note": "to moor a boat is to tie it up"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trainees are discovered snared in a noose, which must be tied up again.",
+     "definitionFit": "Pupils sit in this part of a school for lessons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -411,6 +2121,61 @@
    "length": 4,
    "clue": {
     "text": "Position essential to classes I teach"
+   },
+   "solution": "CITE",
+   "alteration": {
+    "from": "SITE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "essential to",
+         "at": 9,
+         "note": "essential can mean forming the inner part, so a run of letters is found within the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "classes I teach",
+         "at": 22,
+         "gives": "ESITE"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A teacher says that how people stand matters greatly in lessons.",
+     "definitionFit": "Each is a place where something stands or is built."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -424,6 +2189,60 @@
    "clue": {
     "text": "Brando performing for panel",
     "enumeration": "5"
+   },
+   "solution": "BORED",
+   "alteration": {
+    "from": "BOARD",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "panel",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "performing",
+       "at": 7,
+       "note": "performing suggests being in action, so letters move about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Brando",
+         "at": 0
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The actor Marlon Brando does a turn in front of some judges.",
+     "definitionFit": "Each is a group of people appointed to make decisions, such as a company's directors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -437,6 +2256,73 @@
    "clue": {
     "text": "Clean-up left blubber",
     "enumeration": "4"
+   },
+   "solution": "BALL",
+   "alteration": {
+    "from": "BAWL",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blubber",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 6,
+           "note": "in a down clue, up means the letters are read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Clean",
+           "at": 0,
+           "gives": "SWAB",
+           "note": "to swab is to mop or wipe clean; its S is the spare letter"
+          }
+         ]
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "left",
+       "at": 9,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After an operation to tidy a beach, some whale fat was still there.",
+     "definitionFit": "To blubber is to weep noisily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blubber"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -450,6 +2336,60 @@
    "clue": {
     "text": "Azed's puzzle causes shock",
     "enumeration": "4"
+   },
+   "solution": "DAYS",
+   "alteration": {
+    "from": "DAZE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shock",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "puzzle",
+       "at": 7,
+       "note": "to puzzle is to confuse, so letters are muddled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Azed's",
+         "at": 0
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Observer's famously hard crossword leaves its solvers stunned.",
+     "definitionFit": "Each can mean to stun or bewilder someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -463,6 +2403,77 @@
    "clue": {
     "text": "Perplexed, Mark installed earth in electronic component",
     "enumeration": "7"
+   },
+   "solution": "TICKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perplexed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 11,
+       "gives": "TICK",
+       "note": "a tick is the mark that shows an answer is correct (a check mark in the US)"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "installed",
+           "at": 16,
+           "note": "installed means fitted inside, so one piece is put within another"
+          },
+          {
+           "text": "in",
+           "at": 32,
+           "note": "in names the piece that does the holding"
+          }
+         ],
+         "parts": [
+          {
+           "words": "electronic component",
+           "at": 35,
+           "gives": "LED",
+           "note": "an LED is a light-emitting diode"
+          },
+          {
+           "words": "earth",
+           "at": 26,
+           "gives": "E",
+           "note": "E is the abbreviation for earth in electrical wiring; this E is the spare letter"
+          }
+         ]
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzled man called Mark fitted a ground wire to a piece of circuitry.",
+     "definitionFit": "Some dictionaries give the verb an old sense of puzzling somebody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -476,6 +2487,77 @@
    "clue": {
     "text": "Lots of pressmen meet socialist around noon",
     "enumeration": "7"
+   },
+   "solution": "APLENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meet",
+       "at": 17,
+       "note": "to meet is to come together, so one piece runs up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pressmen",
+       "at": 8,
+       "gives": "AP",
+       "note": "AP is the Associated Press, the American news agency"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 32,
+         "note": "around means on both sides of, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "socialist",
+           "at": 22,
+           "gives": "LEFTY",
+           "note": "a lefty is someone with left-wing politics; the F is the spare letter"
+          },
+          {
+           "gives": "F"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "noon",
+         "at": 39,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of journalists has a midday appointment with a left-wing politician.",
+     "definitionFit": "Set after its noun, it says there is an abundance: food in great quantity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "F"
+    }
    }
   }
  ]
