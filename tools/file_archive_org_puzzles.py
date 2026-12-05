@@ -24800,10 +24800,9 @@ _SOLUTION_KEY = []
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
 _SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
-                # unbacked_decode and sure_clashes: a word decoded from classifier probabilities it does not follow, and a
-                # weaker lattice's word against the lead's sure letters, are no longer taken: a few lights read otherwise,
-                # due once as DECODE_UNBACKED (a kept reading with such a light is read again, decode_stale).
-                "d242e227cbb6977d": "432a5818529a9b11",
+                # sure_clashes (take() refuses another lattice's word against the lead's sure letters): a few lights read
+                # otherwise, due once as CLASH_STALE (a kept reading with a light clash_lights finds is read again).
+                "3fadfaf574ae7eef": "432a5818529a9b11",
                   "9ff3ed21e28ff949": "432a5818529a9b11",
                   "662de021abadb2c7": "432a5818529a9b11",
                   "8e4b770296908774": "432a5818529a9b11",  # zeros_read moved into clue_text: the same read
@@ -24994,14 +24993,14 @@ def solved(sol, grid, above=False, lean=False, enums=None):
             kept = {}  # an empty/torn kept read (a write cut short): read again, the write below replaces it
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
-                and not printed_stale(kept, d) and not guessed_stale(kept) and not decode_stale(kept, d, sol["number"], grid)):
+                and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)):
             return kept["answers"], kept["stats"]
     answers, stats = read_solution(page(d, leaf), sol, grid, above=above, lean=lean, enums=enums)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True,
-                               "backed": True}))
+                               "clashed": True}))
     tmp.replace(path)
     return answers, stats
 
@@ -25014,24 +25013,50 @@ def guessed_stale(kept):
         a == (kept.get("answers") or {}).get(light) for wrong in guessed_keys().values() for light, a in wrong.items())
 
 
-def decode_stale(kept, d, number, grid):
-    """Whether solved()'s kept reading `kept` of edition dir `d`'s solution grid `number` was read before
-    classified_reads wanted the classifier's own letters behind a word it decodes (no "backed" mark) and holds a
-    light the rule now refuses (trove_solution_ocr.unbacked_lights, on the crop's cell probabilities): read again
-    once, the kept code key the same (_SOLVED_PINS). Only a reading with a cell classified (stats "classified")
-    can hold one; the probabilities are the disk-kept ones of a read already made."""
-    st = kept.get("stats") or {}
-    if kept.get("backed") or not st.get("classified"):
+def clash_lights(lts, answers, probs):
+    """The lights of `answers` ({(number, direction): word}, a reading's) the classifier (`probs`, the crop's cell
+    probabilities) reads otherwise in CLASH_MAX or more cells: its likeliest letter there at RIVAL_P or over, and over the
+    answer's own. The rule read_framed's take() applies to another lattice's word, with the classifier as the lead reader:
+    telegraph-12890's PULE (its S, T, V at .93, .95, .59 where P, U, L stand at 0). The classifier reads a light only where
+    it reads the light's checked cells (those another answer crosses) as the answers there: on a crop it misreads
+    (framed off, blurred) it clashes with right words by the dozen (1,164 of 4,453 kept readings did), and a light with a
+    checked cell it reads otherwise is no clash. Pure on cached probabilities."""
+    t = trove_solution_ocr
+    held = collections.Counter(rc for k, w in answers.items() for rc in lts.get(k, ())[:len(w)])
+
+    def top(rc):
+        p = probs[rc]
+        return int(max(range(len(t.AZ)), key=lambda j: float(p[j])))
+    out = set()
+    for key, word in answers.items():
+        cells = lts.get(key)
+        if not cells or any(rc not in probs for rc in cells) or any(ch not in t.AZ for ch in word):
+            continue
+        if any(held[rc] > 1 and t.AZ[top(rc)] != ch for rc, ch in zip(cells, word)):
+            continue
+        n = sum(1 for rc, ch in zip(cells, word) if held[rc] == 1 and t.AZ[top(rc)] != ch
+                and float(probs[rc][top(rc)]) >= RIVAL_P)
+        if n >= t.CLASH_MAX:
+            out.add(key)
+    return out
+
+
+def clash_stale(kept, d, number, grid):
+    """Whether solved()'s kept reading `kept` of edition dir `d`'s solution grid `number` was read before take() refused
+    a lattice's word against the lead's sure letters (no "clashed" mark) and holds a light clash_lights finds on the
+    crop's disk-kept cell probabilities: read again once, the kept code key the same (_SOLVED_PINS). The probabilities
+    are looked up, never worked out (trove_solution_ocr.kept_probs)."""
+    if kept.get("clashed"):
         return False
     crop = CROPS / "solutions" / f"{d.name}_{number}.png"
     if not crop.exists():
         return False
-    probs = trove_solution_ocr.cell_probs(crop, grid)
+    probs = trove_solution_ocr.grid_ocr_cache.kept_probs(trove_solution_ocr.grid_ocr_cache.framed_paths(crop, grid))
     if not probs:
         return False
     lts = trove_solution_ocr.lights(grid)
     answers = {_light_key(k): w for k, w in (kept.get("answers") or {}).items()}
-    return bool(trove_solution_ocr.unbacked_lights(lts, {k: w for k, w in answers.items() if k in lts}, probs))
+    return bool(clash_lights(lts, answers, probs))
 
 
 def ranked_stale(kept, d, number, grid):
@@ -25086,9 +25111,8 @@ _SOLVED_CODE = []
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
-                # unbacked_decode and sure_clashes: a kept reading with a decoded light the classifier does not back is read
-                # again (decode_stale), the rest stand.
-                "90372a92a7ca4570": "26cc0e7582bbd31f",
+                # sure_clashes: a kept reading with a light clash_lights finds is read again (clash_stale), the rest stand.
+                "a55954f034861b34": "26cc0e7582bbd31f",
                 "c4d86f683a55f4db": "26cc0e7582bbd31f",
                 "13e61e312da6602a": "26cc0e7582bbd31f",
                 "113156e3aaee30b5": "050e93ff674ff62c",  # zeros_read moved into clue_text: the same read

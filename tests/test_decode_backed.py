@@ -1,11 +1,12 @@
-"""classified_reads takes a listed word only where the classifier's own letters back it (unbacked_decode), and
-read_framed refuses a weaker lattice's word against the lead lattice's sure letters (sure_clashes).
-times-2700's DEARDEAR (print REAPPEAR), times-581's SECERNENT (LODGEMENT), telegraph-12890's PULE (STYE)."""
+"""read_framed refuses another lattice's word against the lead lattice's sure letters (sure_clashes, CLASH_MAX), and
+clash_lights names the kept lights the classifier reads otherwise the same way (telegraph-12890's PULE for STYE, whose S, T, V the
+lead lattice read surely)."""
 import unittest
 
 import numpy as np
 
 import _path  # puts tools/ on sys.path
+import file_archive_org_puzzles as fa
 import trove_solution_ocr as t
 
 
@@ -22,34 +23,7 @@ def probs_for(rows):
 
 CELLS = [(0, i) for i in range(4)]
 LIGHTS = {(1, "across"): CELLS}
-
-
-class DecodeBacked(unittest.TestCase):
-    def test_word_the_classifier_reads_is_taken(self):
-        # STYE, its Y read V at .59 over Y's .28: the classifier's own letters nearly spell it
-        probs = probs_for([{"S": .93}, {"T": .95}, {"V": .59, "Y": .28}, {"E": 1.0}])
-        got = t.classified_reads(LIGHTS, {}, probs)
-        self.assertEqual(got, {(1, "across"): "STYE"})
-        self.assertLess(t.decode_gap(CELLS, probs, {}, "STYE"), t.VETO_MARGIN)
-
-    def test_word_the_classifier_does_not_read_is_left_blank(self):
-        # TALE wins every listed rival by far, but its T, A, L sit at .02 under the classifier's X, Q, Z at .6
-        probs = probs_for([{"X": .6, "T": .02}, {"Q": .6, "A": .02}, {"Z": .6, "L": .02}, {"E": .6}])
-        self.assertEqual(t.decoded(CELLS, probs, {})[0], "TALE")
-        self.assertGreaterEqual(t.decode_gap(CELLS, probs, {}, "TALE"), t.VETO_MARGIN)
-        self.assertTrue(t.unbacked_decode(CELLS, probs, {}, "TALE"))
-        self.assertEqual(t.classified_reads(LIGHTS, {}, probs), {})
-
-    def test_held_cells_count_for_nothing(self):
-        probs = probs_for([{"X": .6, "T": .02}, {"Q": .6, "A": .02}, {"Z": .6, "L": .02}, {"E": .6}])
-        held = {(0, 0): "T", (0, 1): "A", (0, 2): "L"}
-        self.assertFalse(t.unbacked_decode(CELLS, probs, held, "TALE"))
-
-    def test_unbacked_lights_names_the_light(self):
-        probs = probs_for([{"X": .6, "T": .02}, {"Q": .6, "A": .02}, {"Z": .6, "L": .02}, {"E": .6}])
-        self.assertEqual(t.unbacked_lights(LIGHTS, {(1, "across"): "TALE"}, probs), {(1, "across")})
-        good = probs_for([{"T": .9}, {"A": .9}, {"L": .9}, {"E": .9}])
-        self.assertEqual(t.unbacked_lights(LIGHTS, {(1, "across"): "TALE"}, good), set())
+STYE = probs_for([{"S": .93}, {"T": .95}, {"V": .59, "Y": .28}, {"E": 1.0}])
 
 
 class SureClashes(unittest.TestCase):
@@ -61,6 +35,19 @@ class SureClashes(unittest.TestCase):
     def test_two_are_refused(self):
         self.assertGreaterEqual(t.sure_clashes("PULE", ["S", "T", None, None]), t.CLASH_MAX)
         self.assertLess(t.sure_clashes("PULE", ["S", None, None, None]), t.CLASH_MAX)
+
+
+class ClashLights(unittest.TestCase):
+    def test_a_word_the_classifier_reads_otherwise_in_two_cells(self):
+        self.assertEqual(fa.clash_lights(LIGHTS, {(1, "across"): "PULE"}, STYE), {(1, "across")})
+
+    def test_one_misread_cell_is_no_clash(self):
+        # STYE read STVE: only the Y is another letter, as the lead lattice's sure V is one cell
+        self.assertEqual(fa.clash_lights(LIGHTS, {(1, "across"): "STYE"}, STYE), set())
+
+    def test_a_weak_classifier_clashes_with_nothing(self):
+        weak = probs_for([{"X": .3, "P": .2}, {"Q": .3, "U": .2}, {"Z": .3, "L": .2}, {"E": .4}])
+        self.assertEqual(fa.clash_lights(LIGHTS, {(1, "across"): "PULE"}, weak), set())
 
 
 if __name__ == "__main__":
