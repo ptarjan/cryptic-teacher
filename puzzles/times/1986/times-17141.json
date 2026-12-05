@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FLUSH",
    "1-down": "FULLHOUSE",
@@ -52,6 +52,9 @@
    "28-across": "LITERALLY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,31 @@
     "text": "Browning dog's reddening",
     "enumeration": "5"
    },
-   "solution": "FLUSH"
+   "solution": "FLUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Browning dog",
+      "at": 0,
+      "meaning": "the spaniel owned by the poet Elizabeth Barrett Browning, whose life Virginia Woolf wrote"
+     },
+     {
+      "text": "reddening",
+      "at": 15,
+      "meaning": "a rush of colour to the face, as in a blush"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Browning' looks like a colour change to match 'reddening', but it is the poet Elizabeth Barrett Browning.",
+     "definitionFit": "Elizabeth Barrett Browning's spaniel was named Flush, and a face that colours up is said to flush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Browning"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +112,29 @@
      }
     ]
    },
-   "solution": "FULLHOUSE"
+   "solution": "FULLHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The good hand",
+      "at": 0,
+      "meaning": "in poker, three of a kind together with a pair"
+     },
+     {
+      "text": "a good play deserves",
+      "at": 14,
+      "meaning": "a theatre with every seat sold, which is what a fine drama merits"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In poker it is three of a kind plus a pair; in the theatre it means every seat is taken."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +148,30 @@
     "text": "Brown, alias Izaak Walton's grayling",
     "enumeration": "5"
    },
-   "solution": "UMBER"
+   "solution": "UMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown",
+      "at": 0,
+      "meaning": "an earthy pigment used by painters"
+     },
+     {
+      "text": "Izaak Walton's grayling",
+      "at": 13,
+      "meaning": "an old name for the freshwater fish, found in Walton's The Compleat Angler"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Izaak Walton wrote The Compleat Angler, the famous 17th-century English book on fishing.",
+     "definitionFit": "Umber is a brown earth pigment, and also the old name Walton's fishing book gives to the grayling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +185,33 @@
     "text": "Its boast, inter alia, awaiting",
     "enumeration": "8"
    },
-   "solution": "HERALDRY"
+   "solution": "HERALDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its boast, inter alia, awaiting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its boast, inter alia, awaiting",
+       "at": 0,
+       "note": "a nod to Gray's Elegy, where one thing's boast, along with pomp, beauty and wealth, 'awaits alike the inevitable hour'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Gray's Elegy Written in a Country Churchyard lists 'the boast of' this, 'the pomp of power' and more, all of which await 'the inevitable hour'.",
+     "definitionFit": "Gray's line 'The boast of heraldry, the pomp of power' begins the list of things that await the hour of death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +231,48 @@
      }
     ]
    },
-   "solution": "TOPHAMPER"
+   "solution": "TOPHAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encumbrance on board",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece sits within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silk hat",
+       "at": 14,
+       "gives": "TOPPER",
+       "note": "a topper is a tall silk hat"
+      },
+      {
+       "words": "Poor actor",
+       "at": 0,
+       "gives": "HAM",
+       "note": "a ham is an actor who overacts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A third-rate performer wearing a fancy hat is getting in everyone's way.",
+     "definitionFit": "On a ship, top-hamper is the weight of rigging and gear carried aloft, which can be a hindrance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 4,
@@ -147,7 +286,42 @@
     "text": "Story we hear with this ending",
     "enumeration": "4"
    },
-   "solution": "TAIL"
+   "solution": "TAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ending",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TAIL",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 6,
+       "note": "what reaches our ears counts, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Story",
+       "at": 0,
+       "gives": "TALE",
+       "note": "a tale is a story"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are being told a tale that finishes in a particular way.",
+     "definitionFit": "The tail is the last or rear part of something, where it finishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -161,7 +335,59 @@
     "text": "Grasping note to birds' coming into lots of money",
     "enumeration": "10"
    },
-   "solution": "PREHENSILE"
+   "solution": "PREHENSILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grasping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming into",
+       "at": 24,
+       "note": "entering something, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lots of money",
+       "at": 36,
+       "gives": "PILE",
+       "note": "a pile is a fortune, as in 'made a pile'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "note",
+         "at": 9,
+         "gives": "RE",
+         "note": "re is a note of the sol-fa scale"
+        },
+        {
+         "words": "birds'",
+         "at": 17,
+         "gives": "HENS",
+         "note": "hens are female birds"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy message is sent to some women who are about to inherit a fortune.",
+     "definitionFit": "A monkey's prehensile tail is one able to grip and hold things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "birds'"
+    }
+   }
   },
   {
    "number": 6,
@@ -175,7 +401,55 @@
     "text": "Rodent a soldier catches out",
     "enumeration": "6"
    },
-   "solution": "AGOUTI"
+   "solution": "AGOUTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rodent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "catches",
+         "at": 17,
+         "note": "seizing something means closing around it, so one part holds another within"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldier",
+         "at": 9,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        },
+        {
+         "words": "out",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rat or mouse is caught unawares by a trooper.",
+     "definitionFit": "The agouti is a South American animal related to the guinea pig."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 7,
@@ -189,7 +463,42 @@
     "text": "Horse power in this event involves us in space",
     "enumeration": "9"
    },
-   "solution": "PUISSANCE"
+   "solution": "PUISSANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse power in this event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 26,
+       "note": "in its old sense of coiling or entangling, to involve is to twist things up into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us in space",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engine-powered occasion takes us up among the stars.",
+     "walkthrough": "'Horse power' suggests engines, but it is the strength of a showjumper. 'involves' in its sense of tangling signals the anagram.",
+     "definitionFit": "The puissance is the showjumping contest that tests a horse's strength over very high fences; the word itself means might."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +512,29 @@
     "text": "The classic type of French novel",
     "enumeration": "5"
    },
-   "solution": "ROMAN"
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The classic type",
+      "at": 0,
+      "meaning": "the ordinary upright printing style, as opposed to italic; also a person of classical times"
+     },
+     {
+      "text": "French novel",
+      "at": 20,
+      "meaning": "the word used in France for a long work of fiction"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Roman is the standard upright style of printing type, and it is the French word for a novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,10 +545,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rebel has it in anyhow for: lothario",
+    "text": "Rebel has it in anyhow for lothario",
     "enumeration": "9"
    },
-   "solution": "LIBERTINE"
+   "solution": "LIBERTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lothario",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyhow",
+       "at": 16,
+       "note": "in any manner at all, so the letters fall in a haphazard order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rebel",
+       "at": 0
+      },
+      {
+       "words": "it in",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insurgent bears a grudge against a seducer.",
+     "definitionFit": "Lothario was a seducer in Rowe's play The Fair Penitent, so the name means a man of loose morals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -231,7 +598,34 @@
     "text": "Popular Marxist religion.",
     "enumeration": "5"
    },
-   "solution": "OPIUM"
+   "solution": "OPIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Popular Marxist religion.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Popular Marxist religion.",
+       "at": 0,
+       "note": "'popular' means 'of the people': think of the drug Marx famously said religion was for them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Popular' here means 'of the people', completing the phrase by which Marx described religion.",
+     "definitionFit": "Karl Marx called religion 'the opium of the people'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Popular"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +639,49 @@
     "text": "Jump where 500, if misplaced, would be thrown",
     "enumeration": "6"
    },
-   "solution": "HURDLE"
+   "solution": "HURDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jump",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "misplaced",
+       "at": 19,
+       "note": "something put in the wrong position, so one part is taken out and set down elsewhere"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thrown",
+       "at": 39,
+       "gives": "HURLED",
+       "note": "hurled means thrown"
+      },
+      {
+       "words": "500",
+       "at": 11,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five hundred riders might be unseated at a badly sited fence.",
+     "walkthrough": "'if misplaced' tells you to shift the D of HURLED two places left; the clue puts it the other way round, from the answer to 'thrown'.",
+     "definitionFit": "To hurdle is to leap over an obstacle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "thrown"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,10 +692,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "What chuckers-out do French-style and in disorderly joints'",
+    "text": "What chuckers-out do French-style and in disorderly joints",
     "enumeration": "8"
    },
-   "solution": "JETTISON"
+   "solution": "JETTISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What chuckers-out do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "one piece is placed within another, which splits to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorderly",
+         "at": 41,
+         "note": "out of order, so the letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "joints",
+         "at": 52
+        }
+       ]
+      },
+      {
+       "words": "French-style and",
+       "at": 21,
+       "gives": "ET",
+       "note": "et is the French for 'and'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bouncers do their work with Gallic flair in rowdy nightclubs.",
+     "walkthrough": "'disorderly' makes JTISON, an anagram of JOINTS, and 'in' puts ET inside it.",
+     "definitionFit": "People who chuck things out discard them, and to jettison is to discard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joints"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +761,29 @@
     "text": "A surd is so absurd",
     "enumeration": "10"
    },
-   "solution": "IRRATIONAL"
+   "solution": "IRRATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A surd is so",
+      "at": 0,
+      "meaning": "in mathematics, like the square root of two: unable to be written as a fraction"
+     },
+     {
+      "text": "absurd",
+      "at": 13,
+      "meaning": "contrary to reason or sense"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A surd is a mathematical root, such as the square root of two, that cannot be written as a fraction.",
+     "definitionFit": "A surd is a number that cannot be expressed as a ratio; absurd behaviour is contrary to reason."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +803,31 @@
      }
     ]
    },
-   "solution": "UPPERCRUST"
+   "solution": "UPPERCRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aristocracy",
+      "at": 0,
+      "meaning": "the highest social class"
+     },
+     {
+      "text": "cover for certain blackbirds",
+      "at": 22,
+      "meaning": "the pastry lid over the four and twenty birds baked in a pie in the nursery rhyme"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In the nursery rhyme Sing a Song of Sixpence, 'four and twenty blackbirds' are baked in a pie.",
+     "definitionFit": "The upper crust is high society, and it is literally the top pastry of a pie such as the one holding the rhyme's blackbirds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +841,48 @@
     "text": "Frugal supply has National Trust support",
     "enumeration": "9"
    },
-   "solution": "PROVIDENT"
+   "solution": "PROVIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frugal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "support",
+       "at": 33,
+       "note": "in a down answer, what supports something stands beneath it, so one part goes below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supply",
+       "at": 7,
+       "gives": "PROVIDE",
+       "note": "to provide is to supply"
+      },
+      {
+       "words": "National Trust",
+       "at": 18,
+       "gives": "NT",
+       "note": "NT stands for the National Trust, the British charity that preserves historic houses and land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Meagre provisions are being backed by a heritage charity.",
+     "definitionFit": "A provident person is thrifty, saving for the future."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supply"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +896,49 @@
     "text": "Appropriate having no kiss for her",
     "enumeration": "4"
    },
-   "solution": "ANNE"
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "having no",
+       "at": 12,
+       "note": "lacking something, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Appropriate",
+       "at": 0,
+       "gives": "ANNEX",
+       "note": "as a verb, to annex is to take possession of"
+      },
+      {
+       "words": "kiss",
+       "at": 22,
+       "gives": "X",
+       "note": "X is the sign for a kiss at the end of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is only proper that she should not be kissed.",
+     "walkthrough": "'Appropriate' reads as an adjective, but it is the verb meaning to seize. 'having no' removes the X.",
+     "definitionFit": "The pronoun points to a female, and Anne is a woman's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Appropriate"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,10 +949,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Get rid of it, part damaged. in the river",
+    "text": "Get rid of it, part damaged in the river",
     "enumeration": "9"
    },
-   "solution": "EXTIRPATE"
+   "solution": "EXTIRPATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece lies within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 31,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 20,
+         "note": "knocked out of shape, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it, part",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to dump a broken component in the water.",
+     "walkthrough": "'damaged' turns IT PART into TIRPAT, and 'in' places that inside EXE.",
+     "definitionFit": "To extirpate something is to root it out and destroy it completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +1018,49 @@
     "text": "Pipe-maker Jack seen in old lady's headgear",
     "enumeration": "8"
    },
-   "solution": "CALABASH"
+   "solution": "CALABASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipe-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one piece is found within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old lady's headgear",
+       "at": 24,
+       "gives": "CALASH",
+       "note": "a calash was a hooped, folding hood worn by women in the 18th century"
+      },
+      {
+       "words": "Jack",
+       "at": 11,
+       "gives": "AB",
+       "note": "Jack is a sailor, and AB is an able seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman called Jack has been spotted wearing a granny's bonnet.",
+     "walkthrough": "It is the headgear that is old, not the lady.",
+     "definitionFit": "The calabash is a gourd whose hard shell is made into tobacco pipes, like Sherlock Holmes's on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,6 +1073,41 @@
    "clue": {
     "text": "So black the wood in which the Bong-tree grows",
     "enumeration": "4"
+   },
+   "solution": "EBON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So black the wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 18,
+       "note": "points to something lying inside a run of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Bong-tree",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dark forest is where the strange tree of The Owl and the Pussycat grows.",
+     "walkthrough": "Lear's Bong-tree, from The Owl and the Pussycat, makes 'wood' look like a forest; it is timber.",
+     "definitionFit": "Ebon is a poetic word for ebony, a timber famous for its darkness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -376,7 +1122,48 @@
     "text": "Irish boy confined by father perhaps for talking shop?",
     "enumeration": "10"
    },
-   "solution": "PARLIAMENT"
+   "solution": "PARLIAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talking shop",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "confined by",
+       "at": 10,
+       "note": "shut in by something, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father perhaps",
+       "at": 22,
+       "gives": "PARENT",
+       "note": "a father is one example of a parent, as 'perhaps' warns"
+      },
+      {
+       "words": "Irish boy",
+       "at": 0,
+       "gives": "LIAM",
+       "note": "Liam is an Irish boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad from Dublin may have been grounded by his dad for discussing work.",
+     "definitionFit": "A talking shop is a place of debate with little action, a dismissive name for a legislature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "shop"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,10 +1174,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Good man in unusual role 5 \"as inn servant",
+    "text": "Good man in unusual role as inn servant",
     "enumeration": "6"
    },
-   "solution": "OSTLER"
+   "solution": "OSTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inn servant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "one piece is placed within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 12,
+         "note": "out of the ordinary, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "role",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "Good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "a good man is a saint, abbreviated St"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine fellow finds himself with the odd job of working at a tavern.",
+     "walkthrough": "'unusual' makes OLER, an anagram of ROLE, and 'in' puts ST inside it.",
+     "definitionFit": "An ostler looked after the horses of guests staying at a tavern."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1239,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Brown-admits one silly slip may-lead to a prang",
+    "text": "Brown admits one silly slip may lead to a prang",
     "enumeration": "4-4",
     "separators": [
      {
@@ -410,7 +1248,71 @@
      }
     ]
    },
-   "solution": "TAILSPIN"
+   "solution": "TAILSPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may lead to a prang",
+      "at": 28,
+      "note": "describes a thing by what it can cause: a prang is RAF slang for a crash"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 6,
+       "note": "to admit is to let in, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "silly",
+           "at": 17,
+           "note": "behaving foolishly, so the letters go astray into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "slip",
+           "at": 23
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Brown confesses that one foolish mistake could cause a car crash.",
+     "walkthrough": "'silly' turns SLIP into LSPI, and 'admits' puts I and LSPI inside TAN. 'Prang' is RAF slang for a crash.",
+     "definitionFit": "A tailspin is an aircraft's spiralling dive, which can well end in a crash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 22,
@@ -424,7 +1326,57 @@
     "text": "Shortly it is going to appear material",
     "enumeration": "5"
    },
-   "solution": "TWILL"
+   "solution": "TWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Shortly",
+         "at": 0,
+         "note": "in a shortened form, so a word loses a letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 8,
+         "gives": "IT",
+         "note": "the pronoun, as contracted in old verse"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      },
+      {
+       "words": "is going to",
+       "at": 11,
+       "gives": "WILL",
+       "note": "will marks the future, like 'is going to'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before long it will turn out to be relevant.",
+     "walkthrough": "'Shortly' clips 'it' to 'T, as in the poetic contraction for 'it is going to'.",
+     "definitionFit": "Twill is a fabric woven with diagonal ridges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shortly"
+    }
+   }
   },
   {
    "number": 23,
@@ -435,10 +1387,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Churchman's-old gold",
+    "text": "Churchman's old gold",
     "enumeration": "6"
    },
-   "solution": "PASTOR"
+   "solution": "PASTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 12,
+       "gives": "PAST",
+       "note": "something old belongs to the past"
+      },
+      {
+       "words": "gold",
+       "at": 16,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pastor is a minister in charge of a congregation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -449,10 +1433,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Paper one-found to be no such formidable opponent",
+    "text": "Paper one found to be no such formidable opponent",
     "enumeration": "5"
    },
-   "solution": "TIGER"
+   "solution": "TIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper one found to be no such formidable opponent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paper one found to be no such formidable opponent",
+       "at": 0,
+       "note": "a fierce beast, or a fierce rival; put 'paper' before it and it is a threat that turns out to be harmless"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tiger is a fierce adversary, whereas a paper tiger only looks threatening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -463,10 +1472,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "A 'cast that is pale grey",
+    "text": "A cast that is pale grey",
     "enumeration": "4"
    },
-   "solution": "ASHY"
+   "solution": "ASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pale grey",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "cast",
+       "at": 2,
+       "gives": "SHY",
+       "note": "a shy is a throw, as at a fairground coconut stall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a plaster model of a drab colour.",
+     "definitionFit": "The powdery remains of a fire are a light grey, so something of that colour is ashy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 26,
@@ -477,10 +1518,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "One sort of wood that 5. couldn't be better",
+    "text": "One sort of wood that couldn't be better",
     "enumeration": "5"
    },
-   "solution": "IDEAL"
+   "solution": "IDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "couldn't be better",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "sort of wood",
+       "at": 4,
+       "gives": "DEAL",
+       "note": "deal is fir or pine timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter recommends a particularly fine timber.",
+     "definitionFit": "Something perfect leaves no room for improvement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -494,7 +1568,40 @@
     "text": "Lost again, sadly — wanting to get back",
     "enumeration": "9"
    },
-   "solution": "NOSTALGIA"
+   "solution": "NOSTALGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wanting to get back",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sadly",
+       "at": 12,
+       "note": "in a sorry state, so the letters are disturbed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lost again",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller who has gone astray once more is miserable and longs to return.",
+     "definitionFit": "Nostalgia is a longing for home or for the past, a desire to return."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1615,60 @@
     "text": "The beauty of Jersey includes later development, not in tropical style",
     "enumeration": "9"
    },
-   "solution": "LITERALLY"
+   "solution": "LITERALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in tropical style",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 21,
+       "note": "to include is to contain, so one part holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The beauty of Jersey",
+       "at": 0,
+       "gives": "LILY",
+       "note": "the actress Lillie Langtry, born in Jersey in the Channel Islands, was called the Jersey Lily"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "development",
+         "at": 36,
+         "note": "growth into something different, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "later",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The charm of the island takes in recent building that avoids a palm-tree look.",
+     "walkthrough": "'development' turns LATER into TERAL, and 'includes' puts it in LILY. 'Tropical' comes from 'trope', a figure of speech.",
+     "definitionFit": "Tropical can mean 'using tropes', or figuratively, so the opposite is taking words at face value."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tropical"
+    }
+   }
   },
   {
    "number": 29,
@@ -519,10 +1679,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tartar troop's hidden treasure we-hear.",
+    "text": "Tartar troop's hidden treasure we hear",
     "enumeration": "5"
    },
-   "solution": "HORDE"
+   "solution": "HORDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tartar troop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HORDE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 31,
+       "note": "what reaches our ears counts, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hidden treasure",
+       "at": 15,
+       "gives": "HOARD",
+       "note": "a hoard is a secret store of valuables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a rumour that Mongol warriors have buried their loot.",
+     "definitionFit": "A horde was originally a band of Tartar nomads or warriors, as in the Golden Horde."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
+   }
   }
  ]
 }
