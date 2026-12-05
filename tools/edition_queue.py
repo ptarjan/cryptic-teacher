@@ -4861,6 +4861,10 @@ class _Poller:
             running = sum(1 for _, (u, _) in self.units_running() if u["kind"] != "fetch")
             for line in self.ceiling_ctl.poll(running=running, kinds={pid: mem_kind(u) for pid, (u, _) in self.units_running() if u["kind"] != "fetch"}):
                 log(line)
+            n, why = self.ceiling_ctl.take_ends()
+            if n:
+                self.end_for_owner(n, why)
+        self.owner_escalate()
         for b in self.beside:
             b.poll(self.may_start() and not self.game_now[0], None if self.seconds is None else self.seconds - (time.monotonic() - self.begun))
 
@@ -5047,6 +5051,39 @@ class _Children:
                         os.killpg(pid, signal.SIGKILL)
                     except ProcessLookupError:
                         pass
+
+    def end_for_owner(self, n, why=""):
+        """The owner is back at the desktop and Windows is short of RAM (mem_gate.CeilingController, away
+        mode): TERM the `n` newest unit children (not fetches), KILL after STOP_GRACE. As in a game's yield,
+        yield_termed makes reap count each one deferred, never a failure: it is left for the next plan and
+        runs again once the ceiling has room. Returns how many were ended."""
+        live = [(t0, pid, u) for pid, (u, t0) in self.units_running()
+                if u["kind"] != "fetch" and pid not in self.yield_termed]
+        pids = mem_gate.newest_units([(pid, t0) for t0, pid, _ in live], n)
+        now = time.monotonic()
+        for pid in pids:
+            self.owner_shed[pid] = now
+            self.yield_termed.add(pid)
+            try:
+                os.killpg(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        if pids:
+            kinds = sorted({u["kind"] for _, pid, u in live if pid in pids})
+            log(f"owner back: ended {len(pids)} {'/'.join(kinds)} unit(s) to give Windows its game room ({why}); left for the next plan")
+        return len(pids)
+
+    def owner_escalate(self):
+        """KILL the units end_for_owner TERMed that are still running STOP_GRACE later."""
+        now = time.monotonic()
+        for pid, at in list(self.owner_shed.items()):
+            if pid not in self.running and pid not in self.adopted:
+                del self.owner_shed[pid]
+            elif now - at >= STOP_GRACE:
+                try:
+                    os.killpg(pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
 
     def drop_cache(self, now):
         cmd = os.environ.get("CT_GAME_DROP_CACHE", "").strip()
@@ -6325,6 +6362,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         # (a long batch, costly to lose) are SIGSTOPped instead, their --seconds clock stopped with them (resume
         # credits the time), and SIGCONTed when the game ends, on a TERM, or before a hand-over.
         self.shed = {}  # pid: when its TERM went
+        self.owner_shed = {}  # pid: when its TERM went, units ended for the owner's return (end_for_owner)
         self.game_now = [False]
 
         # A game also wants the RAM the WSL VM holds: Linux's page cache stays in the VM (Windows sees it

@@ -42,6 +42,7 @@ import functools
 import json
 import os
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -103,6 +104,12 @@ def unit_ceiling():
 #: paused -> CPU 97 -> 67%, asks 3.1 -> 5.8/min), so it steps down above CPU_HI, up only below CPU_LO.
 #: It writes the same file unit_ceiling() reads, so a manual pin holds until the next step moves it.
 CEILING_EVERY = 120
+#: A return of the owner (away mode, below) ends the newest units for up to RETURN_ROUNDS rounds, each
+#: waiting up to RETURN_WAIT seconds for them to exit before the cold-cache drop. While away, UNSURE_HOLD
+#: probes in a row that cannot say (ssh down) count as back; one holds the state.
+RETURN_ROUNDS = 2
+RETURN_WAIT = 25
+UNSURE_HOLD = 2
 #: The most the controller steps the ceiling up to (11-14: 24 bound while Windows CPU sat at 34-75%,
 #: free RAM 4-7 GB, the VLM at half its asks); the step-down on low free RAM / high CPU is unchanged.
 CEILING_HI = 32
@@ -148,28 +155,113 @@ CEILING_START = int(os.environ.get("CT_CEILING_START") or 12)
 IDLE_SLACK = 2
 
 
+#: Windows free RAM lines for the ceiling (MB): under DOWN_FREE_MB it steps -2, over UP_FREE_MB it may step +2.
+#: They keep room for a game to launch (no Windows pagefile: a game that finds the VM holding the RAM crashes).
+DOWN_FREE_MB = 2000
+UP_FREE_MB = 4500
+#: Away mode: the owner is not at the desktop (console idle AWAY_IDLE_MIN minutes or more, no game, video
+#: or 3D), so Windows needs only the reserve that keeps itself healthy, not room for a game. The step-down
+#: line is the old severe line (1000 MB), the halving line half of it, the step-up line a modest 2000 MB (the
+#: normal line is 4500) and the cold-cache drop runs under 2300 (the normal 4800 sits 300 over its step-up
+#: line, the same gap). The moment he is back, return_plan() restores the normal lines at once.
+#: CT_AWAY_IDLE_MIN / CT_AWAY_DOWN_FREE / CT_AWAY_SEVERE_FREE / CT_AWAY_UP_FREE / CT_AWAY_DROP_BELOW override;
+#: CT_AWAY=0 turns away mode off; CT_AWAY_WATCH_EVERY is the seconds between quser probes while away.
+AWAY_IDLE_MIN = int(os.environ.get("CT_AWAY_IDLE_MIN") or 10)
+AWAY_DOWN_FREE_MB = int(os.environ.get("CT_AWAY_DOWN_FREE") or SEVERE_FREE_MB)
+AWAY_SEVERE_FREE_MB = int(os.environ.get("CT_AWAY_SEVERE_FREE") or SEVERE_FREE_MB // 2)
+AWAY_UP_FREE_MB = int(os.environ.get("CT_AWAY_UP_FREE") or 2000)
+AWAY_DROP_BELOW_MB = int(os.environ.get("CT_AWAY_DROP_BELOW") or AWAY_UP_FREE_MB + 300)
+AWAY_WATCH_EVERY = int(os.environ.get("CT_AWAY_WATCH_EVERY") or 25)
+AWAY_ON = os.environ.get("CT_AWAY", "1") != "0"
+
+
+def drop_below_mb(away=False):
+    """The Windows free RAM (MB) under which the cold-cache drop runs."""
+    return AWAY_DROP_BELOW_MB if away else DROP_BELOW_MB
+
+
 def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_mb=None, faults=None,
-                 low_mb=None, running=None):
+                 low_mb=None, running=None, away=False):
     """The new ceiling: halved (toward lo) under severe pressure (VM swap over SEVERE_SWAP_MB a minute,
     Windows free under SEVERE_FREE_MB, faults over 2 x FAULTS_DOWN); else -2 when Windows has under 2000 MB
     free (free_mb, or low_mb, the reading before a cache drop), CPU is over cpu_hi, the VM swaps over
     SWAP_DOWN_MB a minute or Windows hard-faults over FAULTS_DOWN pages a second; +2 when over 4500 MB
     free, CPU (unknown counts as busy) under cpu_lo, swap still (under SWAP_HOLD_MB a minute) and faults
     under FAULTS_HOLD (unknown counts as still), and the `running` units (None: unknown) are not more than
-    IDLE_SLACK under the ceiling; clamped to lo..hi. No RAM figure: unchanged."""
+    IDLE_SLACK under the ceiling; clamped to lo..hi. No RAM figure: unchanged.
+    `away` (the owner is off the desktop): the Windows free lines are AWAY_SEVERE_FREE_MB (halve),
+    AWAY_DOWN_FREE_MB (-2) and AWAY_UP_FREE_MB (+2) in place of SEVERE_FREE_MB, 2000 and 4500; every other
+    rule is the same. away=False is the rule as it always was."""
     if free_mb is None:
         return ceiling
     new = ceiling
     swap = swap_mb or 0
     low = free_mb if low_mb is None else min(free_mb, low_mb)
-    if low < SEVERE_FREE_MB or swap > SEVERE_SWAP_MB or (faults or 0) > FAULTS_DOWN * 2:
+    severe, down, up = ((AWAY_SEVERE_FREE_MB, AWAY_DOWN_FREE_MB, AWAY_UP_FREE_MB) if away
+                        else (SEVERE_FREE_MB, DOWN_FREE_MB, UP_FREE_MB))
+    if low < severe or swap > SEVERE_SWAP_MB or (faults or 0) > FAULTS_DOWN * 2:
         new = min(ceiling - 2, ceiling // 2)
-    elif low < 2000 or (cpu or 0) > cpu_hi or swap > SWAP_DOWN_MB or (faults or 0) > FAULTS_DOWN:
+    elif low < down or (cpu or 0) > cpu_hi or swap > SWAP_DOWN_MB or (faults or 0) > FAULTS_DOWN:
         new = ceiling - 2
-    elif free_mb > 4500 and (100 if cpu is None else cpu) < cpu_lo and swap <= SWAP_HOLD_MB \
+    elif free_mb > up and (100 if cpu is None else cpu) < cpu_lo and swap <= SWAP_HOLD_MB \
             and (faults or 0) <= FAULTS_HOLD and (running is None or running >= ceiling - IDLE_SLACK):
         new = ceiling + 2
     return max(lo, min(hi, new))
+
+
+def idle_minutes(text):
+    """quser's IDLE TIME column as minutes, or None when it is not one: "none" and "." are 0 (input within
+    the minute), "5" is 5 minutes, "1:05" is 1 h 5 min, "2+03:00" is 2 days 3 h."""
+    t = (text or "").strip()
+    if t in ("none", "."):
+        return 0
+    import re
+    m = re.fullmatch(r"(?:(\d+)\+)?(?:(\d+):)?(\d+)", t)
+    if not m:
+        return None
+    days, hours, mins = (int(x or 0) for x in m.groups())
+    if m.group(1) is not None and m.group(2) is None:
+        return None  # "2+05" is no quser form
+    return days * 1440 + hours * 60 + mins
+
+
+def console_idle_minutes(quser_out):
+    """The idle minutes of the active console session in `quser` output, or None (no console session, one
+    disconnected, or a line that does not parse). Columns: USERNAME SESSIONNAME ID STATE IDLE-TIME LOGON-TIME,
+    the username marked ">" for the asking session."""
+    for line in (quser_out or "").splitlines():
+        parts = line.lstrip(" >").split()
+        if len(parts) >= 5 and parts[1].lower() == "console" and parts[3].lower() == "active":
+            return idle_minutes(parts[4])
+    return None
+
+
+def is_away(idle_min, busy_why, threshold=None):
+    """Whether the owner is away: the console idle `threshold` (AWAY_IDLE_MIN) minutes or more and the
+    desktop not busy (`busy_why` None: no game, pending game, video or 3D). An unknown reading is not away."""
+    threshold = AWAY_IDLE_MIN if threshold is None else threshold
+    return idle_min is not None and idle_min >= threshold and busy_why is None
+
+
+def return_plan(free_mb, running, ceiling, each_mb, lo=8, down_mb=None):
+    """(new ceiling, units to end) when the owner is back, Windows has `free_mb` free and `running` unit
+    children run under `ceiling`, each holding about `each_mb`. The normal step-down line (DOWN_FREE_MB) is
+    the reserve: the units that fit are the running ones plus the (negative: minus) whole units of `each_mb`
+    that free_mb is over it. The ceiling goes there at once (never over `ceiling`, never under `lo`); the
+    units beyond it are ended. No figure for free or running: ceiling unchanged, none ended."""
+    if free_mb is None:
+        return ceiling, 0
+    down = DOWN_FREE_MB if down_mb is None else down_mb
+    spare = int((free_mb - down) // max(1, each_mb))
+    if running is None:
+        return max(lo, min(ceiling, ceiling + spare)), 0
+    fit = running + spare
+    return max(lo, min(ceiling, fit)), max(0, running - max(0, fit))
+
+
+def newest_units(units, n):
+    """The pids of the `n` newest of `units` [(pid, started)]."""
+    return [pid for _, pid in sorted(((t, pid) for pid, t in units), reverse=True)[:max(0, n)]]
 
 
 #: After VM swap steps the ceiling down it does not step up again for SWAP_COOL seconds, and never while
@@ -599,6 +691,30 @@ def _win_free(host):
         return None
 
 
+def _win_quser(host):
+    """`quser` output of the desktop (the console session's idle time is in it), or None."""
+    try:
+        res = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", host, "quser"],
+                             capture_output=True, text=True, timeout=20)
+        return res.stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+#: A desktop_busy verdict that says nothing of the owner: the desktop did not answer (or the probe raised).
+UNSURE_WHY = ("desktop: not answering", "unknown (")
+
+
+def _desktop_busy_why(host):
+    """Why the desktop is busy (desktop_busy.busy: game, pending game, video, 3D, not answering), or None.
+    A probe that raises reads as unsure, never as idle."""
+    try:
+        import desktop_busy
+        return desktop_busy.busy([host])
+    except Exception as e:  # any raise: unknown
+        return f"unknown ({type(e).__name__})"
+
+
 def _win_faults(host):
     """Windows hard page faults a second (Pages Input/sec, one 2 s sample), or None."""
     import re
@@ -640,6 +756,13 @@ class CeilingController:
         self.kinds = {}  # {pid: slot} of the unit children running, given to poll() (their sizes are the reserve's growth)
         self.running = None  # unit children running, given to poll() by the queue (None: unknown)
         self.seen = collections.deque()  # (monotonic, MemAvailable, ceiling) of the probes of the last DROP_SPAN (note_avail)
+        self.away = False  # the owner is off the desktop: the Windows free lines are the small away ones (ceiling_step)
+        self.away_lock = threading.Lock()
+        self.unsure = 0  # probes in a row that could not say whether he is away (quser or the desktop did not answer)
+        self.back = ""  # why the owner counts as back, for the log
+        self.watch_last = None
+        self.watch_thread = None
+        self.ends = []  # (units to end, why) the queue takes with take_ends(): the newest unit children, for a game's room
 
     def _swap_rate(self):
         """MB a minute swapped in+out since the last probe (None on the first)."""
@@ -662,11 +785,14 @@ class CeilingController:
         for p, r in (tree_rss(list(self.kinds)) if self.kinds else {}).items():
             record_steady(self.kinds.get(p, ""), r)
         swap = self._swap_rate()
+        away, returned = self._check_away()
+        if returned:  # (the owner is back: units ended and the cache dropped before this step reads Windows)
+            self._return()
         free = _win_free(self.host)
         low = free
         faults = _win_faults(self.host)
         cpu = _win_cpu(self.metrics) if self.metrics else None
-        if free is not None and free < DROP_BELOW_MB and self.drop_cmd:
+        if free is not None and free < drop_below_mb(away) and self.drop_cmd and not returned:
             try:
                 subprocess.run(["sh", "-c", self.drop_cmd], stdin=subprocess.DEVNULL, capture_output=True, timeout=40)
             except (OSError, subprocess.SubprocessError):
@@ -699,7 +825,7 @@ class CeilingController:
             lo = min(lo, max(1, (limits[0] - nonunit) // each))
         new = ceiling_step(cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                            int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), swap,
-                           faults, low, self.running)
+                           faults, low, self.running, away)
         # Step down: the VM under FLOOR, or the room over memory.high (throttling). The room is not held to FLOOR.
         if new >= cur and ((vm is not None and vm < FLOOR) or (room_hr is not None and room_hr[0] is not None and room_hr[0] < 0)):
             new = max(lo, cur - 2)
@@ -722,7 +848,7 @@ class CeilingController:
         held = step_up_held(cur, new, now, self.cool_until, vm, reserve, room_hr)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
-                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, low, self.running) > cur:
+                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, faults, low, self.running, away) > cur:
             held = f"VM swap traffic {swap} MB/min, over {SWAP_HOLD_MB}"
         bound = f", room headroom {room_hr[0] >> 20} MB under high" if room_bound and room_hr and room_hr[0] is not None else ""
         if held:
@@ -739,12 +865,95 @@ class CeilingController:
                 self.lines.append(f"ceiling: cannot write {path}: {e}")
                 return
             self.lines.append(f"ceiling: win free {free} MB (low {low}) cpu {cpu}% swap {swap} MB/min "
-                              f"faults {faults}/s{bound}: {cur} -> {new}")
+                              f"faults {faults}/s{bound}{' (owner away)' if away else ''}: {cur} -> {new}")
+
+    def _check_away(self):
+        """(away now, the owner just came back). Reads the console idle time (quser) and, once that is long
+        enough, the desktop's verdict, and moves self.away under the lock, so the probe thread and the watcher
+        never both act on one return. While away, one probe that cannot say (an ssh blip) holds the state;
+        UNSURE_HOLD of them in a row count as back."""
+        if not AWAY_ON:
+            return False, False
+        idle = console_idle_minutes(_win_quser(self.host))
+        why = _desktop_busy_why(self.host) if idle is not None and idle >= AWAY_IDLE_MIN else None
+        unsure = idle is None or bool(why and why.startswith(UNSURE_WHY))
+        away = is_away(idle, why)
+        with self.away_lock:
+            was = self.away
+            if unsure and was and self.unsure < UNSURE_HOLD - 1:
+                self.unsure += 1
+                return True, False
+            self.unsure = self.unsure + 1 if unsure else 0
+            self.away = away
+        if away and not was:
+            self.lines.append(f"owner away ({idle} min idle, no game): Windows keeps {AWAY_DOWN_FREE_MB} MB free, "
+                              f"not {DOWN_FREE_MB}")
+        elif was and not away:
+            self.back = "no answer from the desktop" if unsure else (why or "keyboard or mouse used")
+            return False, True
+        return away, False
+
+    def _return(self):
+        """The owner is back: the normal ceiling at once, the newest units ended until the running ones fit
+        the normal reserve (the queue ends them: take_ends), then the cold-cache drop. Up to RETURN_ROUNDS
+        times while Windows is still under its step-down line."""
+        self.lines.append(f"owner back ({self.back}): Windows gets its game room again")
+        for _ in range(RETURN_ROUNDS):
+            free = _win_free(self.host)
+            cur = unit_ceiling()
+            try:
+                each = (steady_size(None) or UNIT) >> 20
+            except ZeroDivisionError:
+                each = UNIT >> 20
+            lo = int(os.environ.get("CT_CEILING_LO") or 8)
+            new, n_end = return_plan(free, self.running, cur, each, lo)
+            if new != cur:
+                path = os.path.expanduser(os.environ.get("CT_UNIT_CEILING_FILE") or CEILING_FILE)
+                try:
+                    with open(path, "w") as f:
+                        f.write(f"{new}\n")
+                    self.lines.append(f"owner back: ceiling {cur} -> {new} at once (win free {free} MB)")
+                except OSError as e:
+                    self.lines.append(f"ceiling: cannot write {path}: {e}")
+            if n_end:
+                target = max(0, (self.running or 0) - n_end)
+                self.ends.append((n_end, f"win free {free} MB, units hold ~{each} MB each"))
+                until = time.monotonic() + RETURN_WAIT
+                while time.monotonic() < until and (self.running is None or self.running > target):
+                    time.sleep(1)  # (the queue's TERM, then the units' exit: seconds)
+            if self.drop_cmd:
+                try:
+                    subprocess.run(["sh", "-c", self.drop_cmd], stdin=subprocess.DEVNULL, capture_output=True, timeout=40)
+                except (OSError, subprocess.SubprocessError):
+                    pass
+                time.sleep(DROP_SETTLE)
+            again = _win_free(self.host)
+            self.lines.append(f"owner back: win free {free} -> {again} MB after "
+                              f"{'ending ' + str(n_end) + ' units and ' if n_end else ''}the cache drop")
+            if again is None or again >= DOWN_FREE_MB or not n_end:
+                return
+
+    def take_ends(self):
+        """(n, why): the unit children to end now for the owner's return, summed; (0, "") when none."""
+        out, self.ends = self.ends, []
+        return sum(n for n, _ in out), "; ".join(w for _, w in out)
+
+    def _watch(self):
+        away, returned = self._check_away()
+        if returned:
+            self._return()
 
     def poll(self, now=None, running=None, kinds=None):
         now = time.monotonic() if now is None else now
         self.running = running
         self.kinds = dict(kinds or {})
+        # While away, quser is read every AWAY_WATCH_EVERY seconds (one cheap ssh), not every `every`: a return
+        # must reach the units in under a minute, not two.
+        if self.away and AWAY_ON and (self.watch_thread is None or not self.watch_thread.is_alive()) \
+                and (self.watch_last is None or now - self.watch_last >= AWAY_WATCH_EVERY):
+            self.watch_last = now
+            self.watch_thread = threading.Thread(target=self._watch, daemon=True)
+            self.watch_thread.start()
         if (self.thread is None or not self.thread.is_alive()) and (self.last is None or now - self.last >= self.every):
             import threading
             self.last = now
