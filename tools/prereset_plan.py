@@ -2566,8 +2566,40 @@ def redo_pin_self_test():
     return bad
 
 
+def unsolved_copies_self_test():
+    """An unsolved puzzle of puzzles/ whose clues are a held puzzle's is not queued
+    (book-19039, solved cold and refused as a copy of book-23195); of two unsolved
+    copies the smaller id stays queued, and a copy of an unsolved puzzle nothing
+    will solve (not cold-solvable) stays too."""
+    from clue_index import ClueIndex
+
+    def clues(tag):
+        return [f"Clue {n} of the {tag} puzzle" for n in range(8)]
+
+    puzzles = {"times-1": clues("a"), "book-2": clues("a"),        # book-2 copies a solved puzzle
+               "book-10": clues("b"), "book-11": clues("b"),       # two unsolved copies
+               "book-20": clues("c"), "book-21": clues("c"),       # book-20 is not cold-solvable
+               "book-30": clues("d")}                              # no copy
+    index = ClueIndex()
+    for pid, texts in puzzles.items():
+        index.add(pid, {"entries": [{"clue": t} for t in texts]})
+    rows = [_row("times-1", "2001-01-01", annotated=True)] + [
+        _row(pid, "2002-01-01", solved=False,
+             **({"clues": {"present": 1, "total": 8}} if pid == "book-20" else {}))
+        for pid in puzzles if pid != "times-1"]
+    read = lambda pid: {"id": pid, "entries": [{"clue": {"text": t}} for t in puzzles[pid]]}
+    todo = backlog(rows)
+    got = sorted(p["id"] for p in without_copies(todo, rows, index, read))
+    want = ["book-10", "book-21", "book-30"]
+    if got != want:
+        print(f"FAIL without_copies = {got} (want {want}): a copy of a held puzzle is paid "
+              "for and refused, or two unsolved copies skip each other", file=sys.stderr)
+        return 1
+    return 0
+
+
 def backlog_self_test():
-    bad = clues_only_self_test()
+    bad = clues_only_self_test() + unsolved_copies_self_test()
     for rows, annotate, solve, only, want in BACKLOG_CASES:
         got = [p["id"] for p in backlog(rows, annotate, solve, only)]
         if got != want:
@@ -2843,7 +2875,7 @@ BY_DEMAND = ["everyman", "indysunday", "quiptic", "cryptic", "independent"]
 LAST = ["canberra"]
 
 
-def backlog(rows, annotate_blocked=(), solve_blocked=(), only=()):
+def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None):
     """The burn's queue: every un-annotated row, round-robin across the series,
     newest first inside each one.
 
@@ -2871,7 +2903,8 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=()):
     A book puzzle holds a `year` rather than a `date`, and a cyclops puzzle not
     yet dated off its neighbours holds neither, so puzzle_day() makes the key a
     day; undated sorts last inside its lane and never raises. only, when given,
-    narrows the queue to those series keys."""
+    narrows the queue to those series keys. With the clue `index`, a row to be
+    solved cold whose clues are a held puzzle's is left out (without_copies)."""
     from fetch_puzzle import cold_solvable
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
     todo = [p for p in rows
@@ -2881,7 +2914,56 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=()):
             and (p.get("hasSolutions") or p.get("modelPartial")
                  or (cold_solvable(p) and p["id"] not in solve_blocked))
             and (not only or p["series"] in only)]
+    todo = without_copies(todo, rows, index)
     return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
+
+
+def without_copies(todo, rows, index=None, read=None):
+    """`todo` less the puzzles of puzzles/ whose cold solve would be paid for and
+    then refused: they have no answers and their clues are a held puzzle's
+    (clues_only.copy_of, as clues_only_rows leaves out a clues-only record).
+    book-19039 (26 of 32 clues are book-23195's) was solved cold, then refused
+    at filing as a near-duplicate. The file stays.
+    A match counts as the original when it holds answers or hints (or is not an
+    index row), or is itself a cold solve in `todo` that sorts first (a newspaper id before a book's, which
+    fetch_puzzle.unsolved_book_yields lets give way; then the smaller id): of two
+    unsolved copies one is solved, the other then refused as the copy. A match
+    that is unsolved and not queued (blocked, unreadable) holds no original.
+    No `index`, no check. `read(id)` is the puzzle of an id, None where it has
+    no file (a clues-only row, already judged by clues_only_rows)."""
+    if index is None:
+        return todo
+    import clues_only
+    read = read or read_listed
+    by_id = {r["id"]: r for r in rows}
+    cold = {p["id"] for p in todo if not p.get("hasSolutions") and not p.get("modelPartial")}
+    kept = []
+    for p in todo:
+        pid = p["id"]
+        puzzle = read(pid) if pid in cold else None
+        if puzzle is None:
+            kept.append(p)
+            continue
+
+        def original(other, pid=pid):
+            row = by_id.get(other)
+            if row is None or row.get("hasSolutions") or row.get("annotated") or row.get("modelPartial"):
+                return True
+            return other in cold and (other.startswith("book-"), other) < (pid.startswith("book-"), pid)
+        if not clues_only.copy_of(puzzle, index, original):
+            kept.append(p)
+    return kept
+
+
+def read_listed(pid):
+    """The puzzle file of `pid` read, None when it is not held or not readable."""
+    from fetch_puzzle import read_puzzle_file
+    from puzzle_paths import find_listed
+    path = find_listed(pid)
+    try:
+        return read_puzzle_file(path) if path else None
+    except (OSError, SystemExit):
+        return None
 
 
 def reannotate_tier(rows, annotate_blocked=(), only=(), taken=()):
@@ -3433,9 +3515,10 @@ def print_backlog(annotate_blocked, solve_blocked):
     del index  # ~130 MB of objects, not needed again
     _progress(f"{len(rows)} rows, those written since the index re-read", began)
     from fetch_puzzle import clue_index
-    held = clues_only_rows({r["id"] for r in rows}, index=clue_index())
+    held_index = clue_index()
+    held = clues_only_rows({r["id"] for r in rows}, index=held_index)
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
-                   os.environ.get("CT_SERIES", "").split())
+                   os.environ.get("CT_SERIES", "").split(), index=held_index)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
     for p in todo[:5]:
         when = (f"{p['year']:<10}" if "year" in p
