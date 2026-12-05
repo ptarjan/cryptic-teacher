@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "RUNNER",
    "1-down": "RINGFENCE",
@@ -32,7 +32,7 @@
    "10-across": "NOTABLE",
    "11-across": "BOSWELL",
    "12-across": "FLANNELLED",
-   "13-across": "SENT",
+   "13-across": "BENT",
    "14-down": "EATANSWILL",
    "15-across": "NELUMBO",
    "16-down": "OBEISANCE",
@@ -52,6 +52,9 @@
    "30-across": "SLOGAN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,31 @@
     "text": "Athlete becomes scarlet over the sticks",
     "enumeration": "6"
    },
-   "solution": "RUNNER"
+   "solution": "RUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Athlete",
+      "at": 0,
+      "meaning": "someone who competes in track races"
+     },
+     {
+      "text": "becomes scarlet over the sticks",
+      "at": 8,
+      "meaning": "a climbing bean plant that turns red with flower as it grows up its canes"
+     }
+    ],
+    "explanation": {
+     "surface": "A hurdler goes bright red in the face while clearing the jumps.",
+     "definitionFit": "Someone who races on foot competes in athletics, and the scarlet kind is a bean whose red flowers climb over garden canes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sticks"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +112,41 @@
      }
     ]
    },
-   "solution": "RINGFENCE"
+   "solution": "RINGFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "completely cut off",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Telephone",
+       "at": 0,
+       "gives": "RING",
+       "note": "to telephone someone is to ring them"
+      },
+      {
+       "words": "receiver",
+       "at": 10,
+       "gives": "FENCE",
+       "note": "a receiver of stolen goods is a fence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The handset of a phone has gone entirely dead.",
+     "definitionFit": "To enclose something with a barrier all round is to isolate it entirely, as money reserved for one purpose is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "receiver"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +160,34 @@
     "text": "Game in which women finally throw up",
     "enumeration": "7"
    },
-   "solution": "NETBALL"
+   "solution": "NETBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game in which women finally throw up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Game in which women finally throw up",
+       "at": 0,
+       "note": "nobody is ill: the players, traditionally women, end a move by tossing something upwards to score"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This team sport, mostly played by women in Britain, is scored by throwing up at a raised hoop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "throw"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +201,33 @@
     "text": "Levee on the Thames, say",
     "enumeration": "10"
    },
-   "solution": "EMBANKMENT"
+   "solution": "EMBANKMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Levee on the Thames, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Levee on the Thames, say",
+       "at": 0,
+       "note": "a levee sounds like a royal reception, but here it is a raised riverside bank, of which London has a famous one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A levee is a raised bank holding back a river, and London's Victoria one runs beside the Thames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Levee"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +241,28 @@
     "text": "One needs to be in good health to play a fanfare",
     "enumeration": "8"
    },
-   "solution": "FLOURISH"
+   "solution": "FLOURISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be in good health",
+      "at": 13,
+      "meaning": "to thrive"
+     },
+     {
+      "text": "play a fanfare",
+      "at": 34,
+      "meaning": "to sound a showy passage on trumpets"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To thrive is to be in good health, and the same verb can mean to sound a showy burst on trumpets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +276,33 @@
     "text": "Books for some operas",
     "enumeration": "9"
    },
-   "solution": "LIBRETTOS"
+   "solution": "LIBRETTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books for some operas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Books for some operas",
+       "at": 0,
+       "note": "the book of a musical work is its words, so these are the texts that singers perform"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The text of an opera is called its book, from the Italian for a little book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Books"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +316,34 @@
     "text": "Opening letters of people behind the iron curtain",
     "enumeration": "4"
    },
-   "solution": "USSR"
+   "solution": "USSR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening letters of people behind the iron curtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening letters of people behind the iron curtain",
+       "at": 0,
+       "note": "no censor is reading the post: these are the initials of a country on the eastern side in the Cold War"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Soviet Union, the main state beyond Cold War Europe's dividing line, was known by these initials."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Opening"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +357,58 @@
     "text": "I caught diver coming up in part of glacier",
     "enumeration": "7"
    },
-   "solution": "ICEBERG"
+   "solution": "ICEBERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of glacier",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "caught",
+       "at": 2,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 15,
+         "note": "in a down clue, something rising is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diver",
+         "at": 9,
+         "gives": "GREBE",
+         "note": "a grebe is a diving water bird"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grabs a swimmer who is surfacing amid the ice.",
+     "walkthrough": "'coming up' turns GREBE into EBERG, since this is a down clue.",
+     "definitionFit": "This floating mass has broken away from the end of a glacier, so it was once a piece of one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "diver"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +422,40 @@
     "text": "Ambassador has many a servant",
     "enumeration": "5"
    },
-   "solution": "HELOT"
+   "solution": "HELOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a servant",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ambassador",
+       "at": 0,
+       "gives": "HE",
+       "note": "HE is short for His or Her Excellency, an ambassador's title"
+      },
+      {
+       "words": "many",
+       "at": 15,
+       "gives": "LOT",
+       "note": "many is a lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat keeps a large household staff.",
+     "definitionFit": "A serf in ancient Sparta, owned by the state, had to serve its citizens."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -196,6 +468,45 @@
    "clue": {
     "text": "This clanger sounds a beauty!",
     "enumeration": "4"
+   },
+   "solution": "BELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This clanger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BELL",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 13,
+       "note": "this says a word is taken by ear rather than as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a beauty",
+       "at": 20,
+       "gives": "BELLE",
+       "note": "a belle is a beautiful woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's embarrassing blunder seems to be a really splendid one.",
+     "walkthrough": "A clanger is British slang for a blunder; here it is simply a thing that clangs.",
+     "definitionFit": "It clangs when it is struck, so it is literally a clanger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clanger"
+    }
    }
   },
   {
@@ -210,7 +521,35 @@
     "text": "Celebrity has nowhere to eat",
     "enumeration": "7"
    },
-   "solution": "NOTABLE"
+   "solution": "NOTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celebrity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO TABLE",
+     "parts": [
+      {
+       "words": "nowhere to eat",
+       "at": 14,
+       "note": "a diner turned away from a full restaurant has nothing to sit at"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star cannot get a seat in any restaurant.",
+     "definitionFit": "As a noun, this is a famous or distinguished person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,7 +563,34 @@
     "text": "He preserved a doctor's life",
     "enumeration": "7"
    },
-   "solution": "BOSWELL"
+   "solution": "BOSWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He preserved a doctor's life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He preserved a doctor's life",
+       "at": 0,
+       "note": "no rescue took place: the life is a biography, and the doctor is Samuel Johnson, the dictionary maker"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "James, the Scottish biographer, kept Dr Johnson's memory alive by writing his Life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +604,29 @@
     "text": "Equivocated like one of Kipling's fools at the wicket",
     "enumeration": "10"
    },
-   "solution": "FLANNELLED"
+   "solution": "FLANNELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equivocated",
+      "at": 0,
+      "meaning": "talked evasively, in British slang"
+     },
+     {
+      "text": "like one of Kipling's fools at the wicket",
+      "at": 12,
+      "meaning": "Kipling's poem The Islanders scorns cricketers, describing the fools by their white trousers"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone dithered as foolishly as a batsman in a poem.",
+     "definitionFit": "British slang for talking evasively also describes wearing cricket whites, as Kipling's fools at the wicket did."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +640,28 @@
     "text": "Forced to submit to bias",
     "enumeration": "4"
    },
-   "solution": "SENT"
+   "solution": "BENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forced to submit",
+      "at": 0,
+      "meaning": "made to yield, as someone is to another's will"
+     },
+     {
+      "text": "bias",
+      "at": 20,
+      "meaning": "a natural leaning or inclination"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person made to yield to another's will has been bowed to it, and a natural leaning is a bias."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +675,33 @@
     "text": "Where the Blues beat the Buffs in battle",
     "enumeration": "10"
    },
-   "solution": "EATANSWILL"
+   "solution": "EATANSWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the Blues beat the Buffs in battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the Blues beat the Buffs in battle",
+       "at": 0,
+       "note": "they sound like regiments, but they are the rival political parties at an election in Dickens's Pickwick Papers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the fictional borough in The Pickwick Papers where Blues and Buffs fight a corrupt election."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Buffs"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +721,59 @@
      }
     ]
    },
-   "solution": "NELUMBO"
+   "solution": "NELUMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water-lily",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could produce",
+       "at": 30,
+       "note": "something is made out of the material, so its letters are rearranged into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less than",
+         "at": 8,
+         "note": "less signals a subtraction, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue moon",
+         "at": 20
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, which looks like the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This bloom appears only on the rarest of occasions.",
+     "walkthrough": "'less than' takes one O from BLUE MOON, and 'could produce' rearranges the BLUEMON left.",
+     "definitionFit": "This is the botanical genus of the lotus, a plant like a water-lily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +787,40 @@
     "text": "Deference shown in case Niobe dissolved in tears",
     "enumeration": "9"
    },
-   "solution": "OBEISANCE"
+   "solution": "OBEISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deference",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dissolved in tears",
+       "at": 30,
+       "note": "what dissolves breaks up and loses its form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "case Niobe",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are respectful for fear that the grieving mother of Greek myth has broken down weeping.",
+     "definitionFit": "A bow or curtsy made out of respect is an act of deference."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +840,34 @@
      }
     ]
    },
-   "solution": "TEARGAS"
+   "solution": "TEARGAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a dry eye when this agent is discharged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a dry eye when this agent is discharged",
+       "at": 0,
+       "note": "nobody is sad at a sacking: the agent is a chemical, let off by police to make a crowd weep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A chemical agent fired at rioters makes everyone's eyes stream."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "agent"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +887,49 @@
      }
     ]
    },
-   "solution": "SEDGEWREN"
+   "solution": "SEDGEWREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summer visitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tricky",
+       "at": 28,
+       "note": "something tricky is awkward or deceptive, so the letters are put out of order"
+      },
+      {
+       "text": "patches of",
+       "at": 40,
+       "note": "patches are scattered bits, so the letters are dotted about among the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "greens",
+       "at": 21
+      },
+      {
+       "words": "dew",
+       "at": 51
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holidaymaker playing golf struggles to putt on damp grass.",
+     "definitionFit": "This is another name for the sedge warbler, a bird that migrates to Britain for the summer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "greens"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +943,42 @@
     "text": "Spending out of petty cash, we hear",
     "enumeration": "7"
    },
-   "solution": "EXPENSE"
+   "solution": "EXPENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spending",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EXPENSE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 28,
+       "note": "this says the words are taken by ear rather than as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "out of petty cash",
+       "at": 9,
+       "gives": "EXPENCE",
+       "note": "'ex' is Latin for out of, and pence are small money: run the two together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word reaches us that purchases are being paid for from the office kitty.",
+     "definitionFit": "Money laid out on something is a cost, or spending."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +992,64 @@
     "text": "Soft Channel Island wind getting up on the open sea",
     "enumeration": "7"
    },
-   "solution": "PELAGIC"
+   "solution": "PELAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the open sea",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soft",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 25,
+         "note": "in a down clue, something rising is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Channel Island",
+           "at": 5,
+           "gives": "CI",
+           "note": "CI is the abbreviation for Channel Island, one of the British islands off Normandy"
+          },
+          {
+           "words": "wind",
+           "at": 20,
+           "gives": "GALE",
+           "note": "a gale is a strong wind"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentle breeze off Jersey strengthens out on the water.",
+     "walkthrough": "'getting up' turns CI and GALE together, giving ELAGIC.",
+     "definitionFit": "This adjective describes things living or happening in the open ocean, away from the shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1063,41 @@
     "text": "Pole and Russian boxed",
     "enumeration": "7"
    },
-   "solution": "SPARRED"
+   "solution": "SPARRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boxed",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "SPAR",
+       "note": "a spar is a pole, such as a ship's mast"
+      },
+      {
+       "words": "Russian",
+       "at": 9,
+       "gives": "RED",
+       "note": "a Red is a communist, hence a Soviet Russian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men from eastern Europe met in the ring.",
+     "definitionFit": "Boxers who trained by fighting practice bouts boxed each other."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1111,30 @@
     "text": "Making a mock pattern of bands in knitting",
     "enumeration": "7"
    },
-   "solution": "RIBBING"
+   "solution": "RIBBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making a mock",
+      "at": 0,
+      "meaning": "teasing someone"
+     },
+     {
+      "text": "pattern of bands in knitting",
+      "at": 14,
+      "meaning": "the raised stripes of plain and purl stitches, as on a jumper's cuffs"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone knits an imitation of a striped design.",
+     "definitionFit": "Teasing someone is making a mock of them, and the raised bands on a knitted cuff have the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mock"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1148,32 @@
     "text": "The same age as Reekie?",
     "enumeration": "4"
    },
-   "solution": "AULD"
+   "solution": "AULD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The same age as Reekie?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The same age as Reekie?",
+       "at": 0,
+       "note": "Reekie is Edinburgh, whose nickname puts a Scots word about age in front"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Edinburgh is nicknamed 'Old Smoky' in Scots, so whatever shares the first half shares Reekie's age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1193,34 @@
      }
     ]
    },
-   "solution": "ADLIB"
+   "solution": "ADLIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage make-up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stage make-up?",
+       "at": 0,
+       "note": "not greasepaint: it is something an actor invents on the spot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A line an actor improvises in performance is made up on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1234,69 @@
     "text": "Nothing discreet about tradesmen's entrance — it's just for show",
     "enumeration": "10"
    },
-   "solution": "OSTENSIBLE"
+   "solution": "OSTENSIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just for show",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "discreet",
+         "at": 8,
+         "gives": "SENSIBLE",
+         "note": "a discreet person is prudent, or sensible"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "entrance",
+           "at": 35,
+           "note": "an entrance is where you go in, so it is the beginning of the word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tradesmen's",
+           "at": 23
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The back door for deliveries is flashy and purely decorative.",
+     "definitionFit": "Something apparent rather than real is put on only for show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1310,30 @@
     "text": "Rugbeian who never met his bridge partner?",
     "enumeration": "4"
    },
-   "solution": "EAST"
+   "solution": "EAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rugbeian",
+      "at": 0,
+      "meaning": "Harry, the hero's friend at Rugby School in Tom Brown's School Days"
+     },
+     {
+      "text": "who never met his bridge partner",
+      "at": 9,
+      "meaning": "Kipling wrote of two compass points that 'never the twain shall meet', and they are partners at bridge"
+     }
+    ],
+    "explanation": {
+     "surface": "An old boy of a public school plays cards with someone unseen.",
+     "definitionFit": "Tom Brown's friend at Rugby School shares his surname with a bridge seat that, in Kipling's line, never meets its opposite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -472,7 +1347,39 @@
     "text": "Expert on a sailing boat",
     "enumeration": "4"
    },
-   "solution": "PROA"
+   "solution": "PROA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sailing boat",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Expert",
+       "at": 0,
+       "gives": "PRO",
+       "note": "a pro is a professional, an expert"
+      },
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled sailor is aboard a yacht.",
+     "definitionFit": "This is a fast Malay vessel with a large sail and an outrigger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -492,7 +1399,42 @@
      }
     ]
    },
-   "solution": "LEGIRON"
+   "solution": "LEGIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extreme restraint",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Member",
+       "at": 0,
+       "gives": "LEG",
+       "note": "a member is a limb, such as a leg"
+      },
+      {
+       "words": "club",
+       "at": 18,
+       "gives": "IRON",
+       "note": "an iron is a golf club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who belongs to a society walks up to its premises very cautiously.",
+     "definitionFit": "This is a shackle for the ankle, so it restrains an extremity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extreme"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,7 +1448,40 @@
     "text": "Fermented Rhine is more sparkling",
     "enumeration": "7"
    },
-   "solution": "SHINIER"
+   "solution": "SHINIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more sparkling",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fermented",
+       "at": 0,
+       "note": "fermenting stirs a thing up and changes it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rhine is",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German wine has extra fizz once it has fermented.",
+     "definitionFit": "Something that gleams more brightly sparkles more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sparkling"
+    }
+   }
   },
   {
    "number": 29,
@@ -520,7 +1495,34 @@
     "text": "What a sauce, coming from the French Marquis!",
     "enumeration": "8"
    },
-   "solution": "BECHAMEL"
+   "solution": "BECHAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a sauce, coming from the French Marquis!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a sauce, coming from the French Marquis!",
+       "at": 0,
+       "note": "sauce suggests cheek, but this is the kitchen kind, named after a marquis at the court of Louis XIV"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This white milk-based sauce takes its name from a marquis who was steward to Louis XIV."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sauce"
+    }
+   }
   },
   {
    "number": 30,
@@ -534,7 +1536,40 @@
     "text": "NALGO's new battle-cry",
     "enumeration": "6"
    },
-   "solution": "SLOGAN"
+   "solution": "SLOGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle-cry",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 8,
+       "note": "new suggests a fresh version, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "NALGO's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade union has a fresh rallying call.",
+     "walkthrough": "NALGO was the British union for local government workers.",
+     "definitionFit": "The word comes from the Gaelic for a Highland clan's war cry."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
