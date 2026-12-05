@@ -39,14 +39,15 @@ FORM = re.compile(r"\d+(?:(?:[,\-.;:/']| | and )\d+)*")
 #: ", hyphenated", and Genius 236's "*" (its preamble asterisks the counts of
 #: multi-word and hyphenated answers). ft_pdf_puzzles reads it as a clue's
 #: closing count.
-SPLIT_UNSAID = r"(?:\s*\*|\s*,\s*(?:(?:two|three|four|five|six|seven|eight)\s+words|hyphenated))"
+SPLIT_UNSAID = r"(?:\s*\*|\s*,\s*(?:(?:two|three|four|five|six|seven|eight|[2-8])\s+words|hyphenated))"
 #: Such a count at a clue's end, "(11, two words)", "(8, hyphenated)",
 #: "(11*)". It stays in the clue's text as printed, since `enumeration` holds
 #: counts and marks alone; the breaks come from the answer when one is known
 #: (file_blog_puzzles.worded).
-WORDED = re.compile(r"\(\s*(\d{1,2})(?:\s*\*|\s*,\s*(?:(two|three|four|five|six|seven|eight)\s+words|(hyphenated)))"
+WORDED = re.compile(r"\(\s*(\d{1,2})(?:\s*\*|\s*,\s*(?:(two|three|four|five|six|seven|eight|[2-8])\s+words|(hyphenated)))"
                     r"\s*\)\s*$", re.IGNORECASE)
-NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
+NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}   # "(7, 2 words)" too
 
 
 def worded(text):

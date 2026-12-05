@@ -1540,7 +1540,7 @@
   // are always cut at the same places.
   function clueTokens(clue, cuts) {
     const body = String(clue || "")
-      .replace(/\(\s*\d{1,2}\s*,\s*(two|three|four|five|six|seven|eight)\s+words\s*\)\s*$/i, "");
+      .replace(/\(\s*\d{1,2}\s*,\s*(two|three|four|five|six|seven|eight|[2-8])\s+words\s*\)\s*$/i, "");
     const out = [];
     const re = /\S+/g;
     let m;

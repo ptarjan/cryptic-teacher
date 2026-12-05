@@ -118,5 +118,14 @@ except ValueError as e:
     refused = str(e)
 check("the write gate refuses it", "APOSTROPHE 10-across" in refused, True)
 
+# A count of words in a figure, "(7, 2 words)", reads like the spelled-out one.
+check("worded reads a figure for the word count",
+      (enumeration.worded("Beast (7, 2 words)"), enumeration.worded("Beast (6, 3 words)"),
+       enumeration.worded("Beast (7, two words)"), enumeration.worded("Beast (7, 9 words)")),
+      ((7, 2), (6, 3), (7, 2), None))
+check("a figure count fits the answer's words",
+      (enumeration.fits_worded((7, 2), [(3, ","), (4, "")]), enumeration.fits_worded((6, 3), [(3, ","), (3, "")])),
+      (True, False))
+
 print(f"FAILED: {fails}" if fails else "all ok")
 sys.exit(1 if fails else 0)

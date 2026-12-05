@@ -56,7 +56,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   // The worded count "(7, two words)" stays in the text and is not a box
   // (app.js clueTokens).
   const wordCount = (clue) =>
-    (clue.replace(/\(\s*\d{1,2}\s*,\s*(two|three|four|five|six|seven|eight)\s+words\s*\)\s*$/i, "")
+    (clue.replace(/\(\s*\d{1,2}\s*,\s*(two|three|four|five|six|seven|eight|[2-8])\s+words\s*\)\s*$/i, "")
       .match(/\S+/g) || []).length;
   const boxCount = (html) => (html.match(/class="gw/g) || []).length;
   const restingHTML = registry["hint-clue"].innerHTML;

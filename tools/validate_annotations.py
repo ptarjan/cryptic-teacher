@@ -788,7 +788,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             # paper prints the gimmick in a clue: nation-3337's 30-across).
             if not frag and not (b.get("gives") and theme_source(puzzle)):
                 what = f" giving {b['gives']!r}" if b.get("gives") else ""
-                left = clue_words_no_block_covers(wann, wc)
+                left = clue_words_no_block_covers(wann, wc, ignore=WORDED_HINT)
                 what += (f" (clue words nothing covers yet: {', '.join(map(repr, left))}; "
                          f"one of them gives these letters)" if left else
                          " (every clue word is already covered, so these letters come from "
