@@ -361,7 +361,8 @@ rcheck() { python3 -c '
 import sys
 sys.path.insert(0, sys.argv[1] + "/tools")
 import json_merge as J
-def pz(clue2="Two", **ann):
+def pz(ann=None, clue2="Two"):
+    ann = ann or {}
     es = [{"number": n, "direction": "down", "solution": s, "clue": {"text": t}}
           for n, s, t in ((1, "AB", "One"), (2, "CD", clue2), (3, "EF", "Three"))]
     for e in es:
@@ -371,15 +372,15 @@ def pz(clue2="Two", **ann):
 def by(p): return [(e.get("annotation") or {}).get("by") for e in p["entries"]]
 o = pz()
 # both annotated everything; origin fixed 2-down'"'"'s clue words, so the replay conflicts there
-merged, notes = J.reapply(o, pz(clue2="Two fixed", **{1: "o", 2: "o", 3: "o"}), pz(**{1: "r", 2: "r", 3: "r"}))
+merged, notes = J.reapply(o, pz({1: "o", 2: "o", 3: "o"}, clue2="Two fixed"), pz({1: "r", 2: "r", 3: "r"}))
 print("concurrent copies, origin stands:", by(merged), merged["entries"][1]["clue"]["text"])
 print("concurrent copies, annotated lights:", sum(1 for x in by(merged) if x))
 # the replay annotated a light origin has not: it lands beside origin'"'"'s
-merged, _ = J.reapply(o, pz(**{1: "o"}), pz(**{1: "r", 3: "r"}))
+merged, _ = J.reapply(o, pz({1: "o"}), pz({1: "r", 3: "r"}))
 print("replay adds a light:", by(merged))
 # a redo of a light origin left as it was lands
-base = pz(**{1: "old", 2: "old"})
-merged, _ = J.reapply(base, pz(**{1: "old", 2: "old", 3: "o"}), pz(**{1: "old", 2: "redo"}))
+base = pz({1: "old", 2: "old"})
+merged, _ = J.reapply(base, pz({1: "old", 2: "old", 3: "o"}), pz({1: "old", 2: "redo"}))
 print("redo lands:", by(merged))
 # a replay that wrote nothing origin lacks still refuses when origin has none of it
 try:
