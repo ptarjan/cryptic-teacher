@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 26-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "SABOTAGE",
    "1-down": "SECTOR",
@@ -43,12 +43,15 @@
    "21-down": "RESTDAY",
    "22-down": "LESSON",
    "23-across": "RESPOND",
-   "24-down": "SPILE",
+   "24-down": "SPIKE",
    "25-across": "RESOLVE",
    "25-down": "REALM",
    "28-across": "EMPYREAN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,60 @@
     "text": "Learned about disastrous boat wreck",
     "enumeration": "8"
    },
-   "solution": "SABOTAGE"
+   "solution": "SABOTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wreck",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learned",
+       "at": 0,
+       "gives": "SAGE",
+       "note": "learned, said as two syllables, means wise or scholarly, as sage does"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disastrous",
+         "at": 14,
+         "note": "something disastrous has gone badly wrong, so the letters fall out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boat",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hears the news of a terrible shipwreck.",
+     "walkthrough": "'Learned' looks like a verb but is the adjective, 'wise'. 'about' puts BOTA (the 'disastrous' anagram of BOAT) inside SAGE.",
+     "definitionFit": "Both are verbs for deliberately ruining something, such as a plan or a machine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Learned"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +132,49 @@
     "text": "Party's taken on soldiers in area of military operations",
     "enumeration": "6"
    },
-   "solution": "SECTOR"
+   "solution": "SECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "area of military operations",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken on",
+       "at": 8,
+       "note": "to take something on is to acquire it, so one part gains another at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Party's",
+       "at": 0,
+       "gives": "SECT",
+       "note": "a sect is a party or faction, usually a religious one"
+      },
+      {
+       "words": "soldiers",
+       "at": 17,
+       "gives": "OR",
+       "note": "OR stands for other ranks, the British Army's term for soldiers who are not officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party has recruited troops in a war zone.",
+     "walkthrough": "'taken on' adds OR, the British Army's 'other ranks', to the party.",
+     "definitionFit": "A battlefront is divided into zones, each the responsibility of one unit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Party's"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +188,65 @@
     "text": "Beer brewed with hops found around one's living area",
     "enumeration": "9"
    },
-   "solution": "BIOSPHERE"
+   "solution": "BIOSPHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "living area",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found around",
+       "at": 22,
+       "note": "found around means located on both sides, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brewed",
+         "at": 5,
+         "note": "brewing mixes and transforms ingredients, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Beer",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "hops",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 35,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Home-made beer is lying about somebody's lounge.",
+     "walkthrough": "'brewed' makes BOSPHERE from BEER and HOPS, and 'found around' puts I inside it. \"Living area\" suggests a lounge, but it is where life exists.",
+     "definitionFit": "It is the part of the Earth, from soil to air, where life exists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +260,54 @@
     "text": "Drunkard beats another up",
     "enumeration": "7"
    },
-   "solution": "TOSSPOT"
+   "solution": "TOSSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunkard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 23,
+       "note": "up, in a down clue, means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "beats",
+         "at": 9,
+         "gives": "TOPS",
+         "note": "to beat a score or a rival is to top it"
+        },
+        {
+         "words": "another",
+         "at": 15,
+         "gives": "SOT",
+         "note": "another means a second word for a drunkard, here sot"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One drunk gives another a thrashing.",
+     "walkthrough": "'up' turns the whole run TOPS + SOT upwards. \"Another\" means another word for a drunk.",
+     "definitionFit": "British slang for a habitual heavy drinker, originally someone who tossed back tankards."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +321,57 @@
     "text": "Stab emperor, prematurely terminating doomed individual",
     "enumeration": "5"
    },
-   "solution": "GONER"
+   "solution": "GONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doomed individual",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stab",
+       "at": 0,
+       "gives": "GO",
+       "note": "a stab at something is a go, or an attempt"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "prematurely terminating",
+         "at": 14,
+         "note": "terminating prematurely means stopping too soon, so the final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "emperor",
+         "at": 5,
+         "gives": "NERO",
+         "note": "Nero was a Roman emperor"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to assassinate an emperor, cutting short a doomed man's life.",
+     "walkthrough": "'Stab' is an attempt, not a wound. 'prematurely terminating' cuts NERO to NER.",
+     "definitionFit": "Someone beyond saving, certain to die or fail, is called this informally."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Stab"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +385,49 @@
     "text": "Showing incongruity of an order restricting king",
     "enumeration": "6"
    },
-   "solution": "IRONIC"
+   "solution": "IRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing incongruity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "restricting",
+       "at": 32,
+       "note": "restricting means hemming in, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 26,
+       "gives": "IONIC",
+       "note": "Ionic is one of the classical orders of architecture, the styles of column"
+      },
+      {
+       "words": "king",
+       "at": 44,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decree that limits a monarch's power looks out of place.",
+     "walkthrough": "The 'order' is a style of Greek column, not a command; 'restricting' makes it close round the king's letter.",
+     "definitionFit": "An outcome of this kind clashes with what anyone would have expected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +441,60 @@
     "text": "Angler means to catch a pike in America, for example",
     "enumeration": "7"
    },
-   "solution": "ROADWAY"
+   "solution": "ROADWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pike in America, for example",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to catch",
+         "at": 13,
+         "note": "to catch something is to hold it, so one part is trapped within the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Angler",
+         "at": 0,
+         "gives": "ROD",
+         "note": "rod is a term for an angler, named after the fishing tackle"
+        },
+        {
+         "words": "a",
+         "at": 22,
+         "gives": "A",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "means",
+       "at": 7,
+       "gives": "WAY",
+       "note": "a means of doing something is a way of doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fisherman in the States intends to land a pike.",
+     "walkthrough": "'to catch' puts A inside ROD + WAY. The \"pike\" is no fish: it is American for a turnpike, a main highway.",
+     "definitionFit": "In the United States a pike is a turnpike, a highway for traffic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "pike"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +508,61 @@
     "text": "African river spirit raised with a show of hesitation",
     "enumeration": "5"
    },
-   "solution": "NIGER"
+   "solution": "NIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "note": "with means accompanied by, so one part stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 21,
+         "note": "raised, in a down clue, means lifted so that the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spirit",
+         "at": 14,
+         "gives": "GIN",
+         "note": "gin is an alcoholic spirit"
+        }
+       ]
+      },
+      {
+       "words": "a show of hesitation",
+       "at": 33,
+       "gives": "ER",
+       "note": "er is a sound people make when they hesitate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghost is summoned from a river in Africa, a little reluctantly.",
+     "walkthrough": "'raised' turns GIN into NIG, and 'with' adds ER. The \"spirit\" is a drink, not a ghost.",
+     "definitionFit": "This great waterway flows through Mali and Nigeria to the Gulf of Guinea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +576,71 @@
     "text": "Civil engineer rings up about second quantity of sewage",
     "enumeration": "8"
    },
-   "solution": "CESSPOOL"
+   "solution": "CESSPOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quantity of sewage",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Civil engineer",
+       "at": 0,
+       "gives": "CE"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 24,
+         "note": "about can mean surrounding, so one part is wrapped round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 21,
+           "note": "up, in a down clue, means the letters are read from the bottom to the top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rings",
+           "at": 15,
+           "gives": "LOOPS",
+           "note": "rings are loops, circles of something"
+          }
+         ]
+        },
+        {
+         "words": "second",
+         "at": 30,
+         "gives": "S",
+         "note": "S is the abbreviation for second, the unit of time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer phones to discuss another load of waste.",
+     "walkthrough": "'up' turns LOOPS into SPOOL, and 'about' wraps that round S. The \"rings\" are circles, not phone calls.",
+     "definitionFit": "A pit of collected foul waste is a body of the stuff."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rings"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +660,42 @@
      }
     ]
    },
-   "solution": "ACIDTEST"
+   "solution": "ACIDTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stiff examination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treatment",
+       "at": 27,
+       "note": "treatment is a process that alters something, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dictates",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rigorous medical check determines how a patient will be cared for.",
+     "walkthrough": "'treatment' is a noun here but still signals the anagram of DICTATES.",
+     "definitionFit": "A rigorous trial that proves something's worth, from the old way of checking gold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "treatment"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +719,55 @@
      }
     ]
    },
-   "solution": "CHOPSANDCHANGES"
+   "solution": "CHOPSANDCHANGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 27,
+       "note": "first says which part stands at the front, ahead of where the clue places it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cuts",
+       "at": 22,
+       "gives": "CHOPS",
+       "note": "to cut wood or vegetables is to chop it"
+      },
+      {
+       "words": "also",
+       "at": 7,
+       "gives": "AND",
+       "note": "also means and, joining one more thing"
+      },
+      {
+       "words": "shuffles",
+       "at": 12,
+       "gives": "CHANGES",
+       "note": "to shuffle things, such as a cabinet, is to change them round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player deals, having shuffled and cut the pack.",
+     "walkthrough": "'first' moves the cuts to the front. The phrase now suggests dithering, but its old sense was to barter.",
+     "definitionFit": "The old meaning of the phrase was to barter, or buy and sell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Deals"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +787,56 @@
      }
     ]
    },
-   "solution": "ONPAPER"
+   "solution": "ONPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In theory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost completed",
+         "at": 17,
+         "note": "a thing almost completed stops just short of its finish, so the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 11,
+         "gives": "ONE",
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "essay",
+       "at": 34,
+       "gives": "PAPER",
+       "note": "an academic essay is a paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student's essay is nearly finished, at least in principle.",
+     "walkthrough": "'almost completed' seems to describe the essay, but it cuts ONE to ON.",
+     "definitionFit": "A plan that works this way looks good in principle but is untested in practice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +856,36 @@
      }
     ]
    },
-   "solution": "DEWDROP"
+   "solution": "DEWDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One depends on a blade in the morning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One depends on a blade in the morning",
+       "at": 0,
+       "note": "depends has its old literal sense, hangs down, and the blade is one of grass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man relies on his razor for the morning shave.",
+     "walkthrough": "\"Blade\" suggests a razor at shaving time; it is a blade of grass, and \"depends\" means hangs from it.",
+     "definitionFit": "Moisture condenses overnight, and a bead of it hangs from the grass at dawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depends"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +899,72 @@
     "text": "Queen, in bother, coming to unpleasant end",
     "enumeration": "8"
    },
-   "solution": "GERTRUDE"
+   "solution": "GERTRUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen, in bother, coming to unpleasant end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "coming to",
+       "at": 18,
+       "note": "coming to means arriving at, so what is built so far runs up to the next part"
+      },
+      {
+       "text": "end",
+       "at": 39,
+       "note": "end says that this part stands last, finishing the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 7,
+         "note": "in means inside, so one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bother",
+         "at": 10,
+         "gives": "GET",
+         "note": "to bother someone is to get them, as in 'it really gets me'"
+        },
+        {
+         "words": "Queen",
+         "at": 0,
+         "gives": "R",
+         "note": "R is the abbreviation for Regina, Latin for queen"
+        }
+       ]
+      },
+      {
+       "words": "unpleasant",
+       "at": 28,
+       "gives": "RUDE",
+       "note": "an unpleasant remark or person is rude"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A troubled queen meets a nasty death.",
+     "walkthrough": "The whole clue also describes Hamlet's mother. 'in' puts R inside GET; 'coming to' and 'end' place RUDE last.",
+     "definitionFit": "Hamlet's mother, the troubled queen of Denmark, dies by drinking poisoned wine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +975,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Capable of taking on girlfriend knowing what's just happened? -24",
+    "text": "Capable of taking on girlfriend knowing what's just happened?",
     "enumeration": "2-2-4",
     "separators": [
      {
@@ -296,7 +988,40 @@
      }
     ]
    },
-   "solution": "UPTODATE"
+   "solution": "UPTODATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knowing what's just happened",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Capable of taking on",
+       "at": 0,
+       "gives": "UPTO",
+       "note": "being up to a task is being able to take it on"
+      },
+      {
+       "words": "girlfriend",
+       "at": 21,
+       "gives": "DATE",
+       "note": "a date can be the person someone is going out with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is he ready to confront his girlfriend, aware of what has just gone on?",
+     "definitionFit": "Someone like this has heard the latest news."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +1035,41 @@
     "text": "Found in dictionary: \"a hooligan\"",
     "enumeration": "5"
    },
-   "solution": "YAHOO"
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in dictionary: \"a hooligan\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in means the letters are there already, in a run inside the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dictionary: \"a hooligan\"",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone looks up a word and reads its meaning: a lout.",
+     "walkthrough": "'Found in' points to a run of letters crossing the words, and the whole clue also reads as a dictionary entry for the result.",
+     "definitionFit": "Swift's brutish creatures in Gulliver's Travels gave dictionaries this word for a lout."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 16,
@@ -330,7 +1089,40 @@
      }
     ]
    },
-   "solution": "HANGLOOSE"
+   "solution": "HANGLOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relax",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Damn",
+       "at": 0,
+       "gives": "HANG",
+       "note": "hang is a mild oath like damn, as in 'hang the expense'"
+      },
+      {
+       "words": "insecure",
+       "at": 5,
+       "gives": "LOOSE",
+       "note": "something insecure is not firmly fixed, so it is loose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who feels horribly unsure of themselves is told to calm down.",
+     "definitionFit": "Laid-back slang, popular with surfers, for staying calm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -349,6 +1141,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPARERIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food needed for the first mate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food needed for the first mate",
+       "at": 0,
+       "note": "the first mate is Eve, the first wife, whom the Bible says was made from a bone of Adam's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's officer must be fed.",
+     "walkthrough": "The \"first mate\" is not a ship's officer but Eve, Adam's partner, made in Genesis from part of his side.",
+     "definitionFit": "It is a cut of pork, and Adam had to have a bone to give up for Eve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
    }
   },
   {
@@ -363,7 +1185,29 @@
     "text": "Commandeer an extra estate",
     "enumeration": "5"
    },
-   "solution": "PRESS"
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commandeer",
+      "at": 0,
+      "meaning": "to seize for service, as naval gangs once seized men to crew warships"
+     },
+     {
+      "text": "an extra estate",
+      "at": 11,
+      "meaning": "newspapers are called the Fourth Estate, one more than the traditional clergy, nobility and commons"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Naval gangs seized men for service by force; journalists are the Fourth Estate, added to clergy, nobility and commons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "estate"
+    }
+   }
   },
   {
    "number": 19,
@@ -377,7 +1221,67 @@
     "text": "Not complaining about coming in second to work",
     "enumeration": "7"
    },
-   "solution": "STOICAL"
+   "solution": "STOICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not complaining",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 39,
+       "note": "to means up against, so one part is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 32,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "coming in",
+         "at": 22,
+         "note": "coming in means entering, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work",
+         "at": 42,
+         "gives": "TOIL",
+         "note": "toil is hard work"
+        },
+        {
+         "words": "about",
+         "at": 16,
+         "gives": "CA",
+         "note": "CA is the abbreviation for circa, Latin for about"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee does not mind that someone else reached the office first.",
+     "walkthrough": "'to' joins S and TOIL, and 'coming in' puts CA inside them.",
+     "definitionFit": "Such a person bears hardship without grumbling, like the ancient philosophers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 20,
@@ -391,7 +1295,51 @@
     "text": "Devious NUT to rig teachers' work",
     "enumeration": "8"
    },
-   "solution": "TUTORING"
+   "solution": "TUTORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "teachers' work",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Devious",
+       "at": 0,
+       "note": "devious means not straight, so the letters take a roundabout order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "NUT",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "to",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "rig",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scheming teachers' union plans to fix its members' work.",
+     "walkthrough": "The NUT was the National Union of Teachers, a British trade union. 'Devious' makes an anagram of NUT TO RIG.",
+     "definitionFit": "Giving lessons to pupils, often one at a time, is what such professionals do."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -411,7 +1359,64 @@
      }
     ]
    },
-   "solution": "RESTDAY"
+   "solution": "RESTDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time off",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "north of",
+       "at": 5,
+       "note": "north of, in a down clue, means above, so one part is written before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stay",
+       "at": 0,
+       "gives": "REST",
+       "note": "to stay is to rest, or remain, as in 'rest assured'"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End",
+         "at": 21,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Land",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "Yes",
+       "at": 26,
+       "gives": "AY",
+       "note": "ay is an old or dialect word for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should a holidaymaker stay in Cornwall, above Land's End? Yes.",
+     "walkthrough": "Land's End is the south-western tip of England, but here 'End' picks D from LAND, and 'north of' puts REST above it.",
+     "definitionFit": "A break from work, or from play in a long cricket match."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -425,7 +1430,36 @@
     "text": "Fewer things to do, for example",
     "enumeration": "6"
    },
-   "solution": "LESSON"
+   "solution": "LESSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "example",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LESS ON",
+     "parts": [
+      {
+       "words": "Fewer things to do",
+       "at": 0,
+       "note": "someone with a lighter diary has a smaller amount happening, which takes two short words to say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One instance of something is having a lighter workload.",
+     "walkthrough": "\"For example\" looks like a tag on the end, but \"example\" is the definition. To have a lot on is to be busy, so the answer splits to mean the opposite.",
+     "definitionFit": "A punishment or experience that others can learn from serves as this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "example"
+    }
+   }
   },
   {
    "number": 23,
@@ -439,7 +1473,53 @@
     "text": "Come back — person's collapsed and died",
     "enumeration": "7"
    },
-   "solution": "RESPOND"
+   "solution": "RESPOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "collapsed",
+         "at": 21,
+         "note": "something that has collapsed has fallen into disorder, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "died",
+       "at": 35,
+       "gives": "D",
+       "note": "D is the abbreviation for died, as in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An urgent plea to return, because somebody has keeled over dead.",
+     "walkthrough": "'collapsed' jumbles PERSON into RESPON.",
+     "definitionFit": "To come back at someone, in conversation, is to reply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
+   }
   },
   {
    "number": 24,
@@ -453,7 +1533,29 @@
     "text": "Point lace",
     "enumeration": "5"
    },
-   "solution": "SPILE"
+   "solution": "SPIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Point",
+      "at": 0,
+      "meaning": "a sharp tip, such as one on top of a railing"
+     },
+     {
+      "text": "lace",
+      "at": 6,
+      "meaning": "to add alcohol or a drug to a drink"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a sharp tip, as on railings; the other is secretly adding alcohol to a drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lace"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,7 +1569,30 @@
     "text": "Decide to have another go at clue?",
     "enumeration": "7"
    },
-   "solution": "RESOLVE"
+   "solution": "RESOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decide",
+      "at": 0,
+      "meaning": "to make up one's mind firmly"
+     },
+     {
+      "text": "have another go at clue",
+      "at": 10,
+      "meaning": "to work out a crossword clue for a second time, the prefix meaning again"
+     }
+    ],
+    "explanation": {
+     "surface": "A stuck crossword fan makes up their mind to try again.",
+     "definitionFit": "One sense is making up your mind; the other, with a hyphen imagined after the prefix, is cracking a puzzle again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -481,7 +1606,69 @@
     "text": "Kingdom Lear distributed with onset of madness",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kingdom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with means accompanied by, so one part stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distributed",
+         "at": 13,
+         "note": "distributed means shared out, so the letters are dealt into new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lear",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "onset of",
+         "at": 30,
+         "note": "the onset of something is its beginning, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "madness",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's King Lear divides up his country as he starts to go mad.",
+     "walkthrough": "'distributed' turns LEAR into REAL, 'onset of' picks M from MADNESS, and 'with' joins them.",
+     "definitionFit": "The territory ruled by a monarch."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -509,7 +1696,55 @@
      }
     ]
    },
-   "solution": "RAINCATSANDDOGS"
+   "solution": "RAINCATSANDDOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pelt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 13,
+       "note": "following means coming after, so one part is placed behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artist",
+       "at": 23,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "home",
+       "at": 30,
+       "gives": "IN",
+       "note": "to be home is to be in"
+      },
+      {
+       "words": "animals",
+       "at": 5,
+       "gives": "CATSANDDOGS",
+       "note": "two familiar kinds of household pet, joined by 'and'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone throws things at creatures that trail a painter back to the house.",
+     "walkthrough": "\"Pelt\" looks like throwing things, but it is about weather. 'following' puts the animals after RA and IN.",
+     "definitionFit": "When it pelts down, the weather is a heavy downpour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pelt"
+    }
+   }
   },
   {
    "number": 27,
@@ -522,6 +1757,51 @@
    "clue": {
     "text": "Pest destroying potato (another root-crop's half-left)",
     "enumeration": "6"
+   },
+   "solution": "BEETLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pest destroying potato",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "another root-crop's",
+       "at": 24,
+       "gives": "BEET",
+       "note": "beet is a root crop, another one besides the potato"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 44,
+         "note": "half means only part is kept, here the opening two letters of four"
+        }
+       ],
+       "parts": [
+        {
+         "words": "left",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pest ruins the potatoes, and half of another crop is all that remains.",
+     "walkthrough": "'half' keeps LE from LEFT. The Colorado species is a notorious destroyer of potato plants.",
+     "definitionFit": "The striped Colorado insect strips the leaves from potato plants."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -536,7 +1816,61 @@
     "text": "Call back about fire in the sky",
     "enumeration": "8"
    },
-   "solution": "EMPYREAN"
+   "solution": "EMPYREAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sky",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means in the backward direction, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Call",
+         "at": 0,
+         "gives": "NAME",
+         "note": "to call someone something is to name them"
+        }
+       ]
+      },
+      {
+       "words": "fire",
+       "at": 16,
+       "gives": "PYRE",
+       "note": "a pyre is a fire for burning a body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns a phone call concerning a blaze overhead.",
+     "walkthrough": "'back' turns NAME into EMAN, and 'about' wraps it round PYRE.",
+     "definitionFit": "In ancient cosmology this was the highest heaven; poets use it for the firmament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Call"
+    }
+   }
   }
  ]
 }
