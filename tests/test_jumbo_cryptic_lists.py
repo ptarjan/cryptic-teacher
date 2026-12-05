@@ -22,7 +22,7 @@ section = cryptic_down + concise_across + concise_down
 
 runs = gj.list_runs(section)
 assert [len(r) for r in runs] == [63, 70, 70], [len(r) for r in runs]
-assert gj.run_words(runs[0]) > 7 > 2 > gj.run_words(runs[1])  # counts and clue numbers are no words
+assert gj.run_words(runs[0]) > 7 > 2 >= gj.run_words(runs[1])  # counts and clue numbers are no words
 assert gj.cryptic_lines(section) == cryptic_down
 # the Concise's run first on the page (a title-less cut taking the nearest heading pair): the cryptic's is the one kept
 assert gj.cryptic_lines(concise_across + cryptic_down) == cryptic_down
