@@ -50,6 +50,11 @@ CUT = [
     ("page footer", "Short train winding to US city displays cowcatcher? The editor's decision is final in all cases. Compt",
      "Short train winding to US city displays cowcatcher?"),
     ("solution panel heading", "What a pity this isn't quite true! Mephisto Crossword No", "What a pity this isn't quite true!"),
+    ("last week's solution heading", "Hotel servant misdirected Solution to No 3318 way to lifts", "Hotel servant misdirected way to lifts"),
+    ("solution heading in capitals", "settled in novel fashion by SOLUTION TO CROSSWORD128 Frank Wellborn", "settled in novel fashion by Frank Wellborn"),
+    ("saturday's prize note", "Letter left in European skiing The solution to Saturday's Prize area", "Letter left in European skiing area"),
+    ("running head", "Earl's blood left in upturned bath CROSSWORD No", "Earl's blood left in upturned bath"),
+    ("subscription coupon", "A small hollow novelist I would like to subscribe to the TLS saving of 26% on the UK cover price.", "A small hollow novelist"),
     ("print in the middle", "Cockney tricks in famous The editor's decision is final in all cases, horse race",
      "Cockney tricks in famous horse race"),
 ]
@@ -60,7 +65,8 @@ for name, text, want in CUT:
 print("a clue's own words stand")
 for text in ["Birds seen in tropical America (also seen in Chambers)", "Partner in lawsuits strengthened chambers",
              "Illicit whiskey (term for it even in Chambers)", "Closing date for journalist's dull column",
-             "Drink editor decisively finished off", "Chambers English work affected person"]:
+             "Drink editor decisively finished off", "Chambers English work affected person", "There may be a dramatic solution to such riddles.",
+             "Simple solution to this Christie title?"]:
     check(text, small_print.cut(text), text)
 
 print("an annotation's offsets move with the cut")

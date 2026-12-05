@@ -36,8 +36,14 @@ _FORM = (r",?\s*\bto\s+Me\w{4,8}\s+\d{3,4}[.,]?\s+The\s+S\w{2,6}\s+Times,?"
 #: The heading of the solution panel under the column ("Mephisto Crossword No 594"), run on at a clue's end.
 _PANEL = r"\s*\bMephisto\s+Crossword\s+No\.?(?:\s*\d+)?\s*$"
 
-SMALL_PRINT = re.compile("|".join([_FOOTER, _DECISION, _CHAMBERS, _WORDS_USED, _NOTE_TORN, _FORM, _PANEL]),
-                         re.IGNORECASE)
+#: The heading over last week's solution grid ("Solution to No 3318", "SOLUTION TO CROSSWORD128"), and a Times
+#: page's "The solution to Saturday's Prize" note, set beside a clue.
+_SOLUTION_HEAD = (r"\bSolution\s+to\s+(?:No\.?\s*|Crossword\s*)?\d{3,5}\b|\bThe\s+solution\s+to\s+Saturday.s\s+Prize\b")
+#: A Listener page's "CROSSWORD No" running head and a TLS page's subscription coupon, run on at a clue's end.
+_PAGE_END = (r"\s*(?-i:CROSSWORD)\s+No\.?\s*$|\s*\bI\s+would\s+like\s+to\s+subscribe\s+to\s+the\s+TLS\b.*$")
+
+SMALL_PRINT = re.compile("|".join([_FOOTER, _DECISION, _CHAMBERS, _WORDS_USED, _NOTE_TORN, _FORM, _PANEL,
+                                   _SOLUTION_HEAD, _PAGE_END]), re.IGNORECASE)
 
 
 def find(text):
