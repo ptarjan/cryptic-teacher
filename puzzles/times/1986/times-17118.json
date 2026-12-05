@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "2-down": "ENVELOP",
    "3-down": "BEAUMONDE",
@@ -42,6 +42,9 @@
    "19-across": "2026-12-05"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +57,52 @@
    "clue": {
     "text": "Word for word a sort of brave chap",
     "enumeration": "8"
+   },
+   "solution": "VERBATIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Word for word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 14,
+         "note": "a sort of something is a variety of it, so the letters appear in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brave",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "chap",
+       "at": 30,
+       "gives": "TIM",
+       "note": "Tim is a man's name, so it stands for a chap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Each word describes a rather courageous fellow.",
+     "definitionFit": "A verbatim report repeats speech exactly as it was uttered, changing nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -68,7 +117,72 @@
     "text": "Cover up European plant — one got lost",
     "enumeration": "7"
    },
-   "solution": "ENVELOP"
+   "solution": "ENVELOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down clue, up means the letters climb the grid"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "European",
+         "at": 9,
+         "gives": "POLE",
+         "note": "a Pole is a European, from Poland"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "got lost",
+           "at": 30,
+           "note": "something that got lost has gone missing, so it is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "plant",
+           "at": 18,
+           "gives": "VINE",
+           "note": "a vine is a climbing plant"
+          },
+          {
+           "words": "one",
+           "at": 26,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hush up the fact that a specimen of continental flora has gone astray.",
+     "walkthrough": "'Cover up' reads as one phrase but must be split: 'got lost' takes I from VINE, leaving VNE, and 'up' turns POLEVNE round.",
+     "definitionFit": "To envelop something is to wrap it or shroud it completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +193,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bemoaned changes involving film certificate for \"High",
+    "text": "Bemoaned changes involving film certificate for \"High Society\"",
     "enumeration": "4,5",
     "separators": [
      {
@@ -88,7 +202,59 @@
      }
     ]
    },
-   "solution": "BEAUMONDE"
+   "solution": "BEAUMONDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High Society",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 17,
+       "note": "involving means including, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 9,
+         "note": "changes says the letters are altered in their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bemoaned",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "film certificate",
+       "at": 27,
+       "gives": "U",
+       "note": "U (universal) is the British film rating for all ages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People complained when the censor's rating of the Grace Kelly musical was altered.",
+     "definitionFit": "The French phrase means 'fine world': the fashionable, aristocratic set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "High"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +268,28 @@
     "text": "Distressing job for a judge",
     "enumeration": "6"
    },
-   "solution": "TRYING"
+   "solution": "TRYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distressing",
+      "at": 0,
+      "meaning": "hard to bear, as a difficult day can be"
+     },
+     {
+      "text": "job for a judge",
+      "at": 12,
+      "meaning": "hearing cases in court"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A trying time is upsetting and hard to endure; trying cases is what a judge does in court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -129,6 +316,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MUCHOFAMUCHNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very like",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 46,
+       "note": "to accept something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposed",
+         "at": 37,
+         "note": "disposed can mean set out or arranged, so the letters are placed in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "such famous men",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "an honour",
+       "at": 56,
+       "gives": "CH",
+       "note": "CH is Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Celebrities typically say yes when offered a knighthood or medal.",
+     "definitionFit": "Things that are much of a muchness are almost the same as each other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
    }
   },
   {
@@ -148,6 +388,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CALLUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Phone",
+      "at": 0,
+      "meaning": "to telephone somebody"
+     },
+     {
+      "text": "raise spirits",
+      "at": 10,
+      "meaning": "to summon ghosts, as a medium does at a seance"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Telephoning someone is calling them up, and a medium who summons ghosts calls them up too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
    }
   },
   {
@@ -159,10 +423,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Vault where 2l. perhaps, has a sweet store",
+    "text": "Vault where 21, perhaps, has a sweet store",
     "enumeration": "8"
    },
-   "solution": "CATACOMB"
+   "solution": "CATACOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vault",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "21, perhaps",
+       "at": 12,
+       "gives": "CAT",
+       "note": "the answer at 21 can name a long-haired breed of cat, among other animals"
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "words": "sweet store",
+       "at": 31,
+       "gives": "COMB",
+       "note": "a comb is where bees store their honey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody keeps a confectionery shop in an underground chamber.",
+     "definitionFit": "A catacomb is an underground burial chamber, like those beneath Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +479,58 @@
     "text": "One coming to grief in the profession of a pope",
     "enumeration": "7"
    },
-   "solution": "LEONINE"
+   "solution": "LEONINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a pope",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the profession",
+       "at": 23,
+       "gives": "LINE",
+       "note": "a line is a trade or occupation, as in 'line of work'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "coming to grief",
+         "at": 4,
+         "note": "coming to grief means ending in a wreck, so the letters are broken up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody fails badly in the job of pontiff.",
+     "definitionFit": "Thirteen popes by 1986 had been called Leo, and this adjective describes anything belonging to one of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +550,53 @@
      }
     ]
    },
-   "solution": "PITCHEDIN"
+   "solution": "PITCHEDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "began energetically",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "At",
+       "at": 0,
+       "note": "at means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wicket",
+       "at": 7,
+       "gives": "PITCH",
+       "note": "in cricket, wicket can mean the pitch, the strip between the stumps"
+      },
+      {
+       "words": "the chap",
+       "at": 15,
+       "gives": "ED",
+       "note": "Ed is a man's name, so it stands for a chap"
+      },
+      {
+       "words": "batting",
+       "at": 24,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is said to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer at the crease started his innings with great vigour.",
+     "definitionFit": "Those who pitched in set to work with a will."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +610,63 @@
     "text": "It makes a change, putting one in a cage",
     "enumeration": "6"
    },
-   "solution": "AVIARY"
+   "solution": "AVIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cage",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "putting",
+         "at": 19,
+         "note": "putting something somewhere signals that one piece is to be placed within another"
+        },
+        {
+         "text": "in",
+         "at": 31,
+         "note": "shows that one piece goes to the inside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "change",
+         "at": 11,
+         "gives": "VARY",
+         "note": "to change is to vary"
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Locking somebody up behind bars offers some variety.",
+     "definitionFit": "An aviary is a large enclosure with bars or wire for keeping birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 10,
@@ -234,7 +690,62 @@
      }
     ]
    },
-   "solution": "CUTITOUT"
+   "solution": "CUTITOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going with",
+       "at": 27,
+       "note": "going with means keeping company, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 17,
+         "note": "endlessly means without an end, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pretty girl",
+         "at": 5,
+         "gives": "CUTIE",
+         "note": "a cutie is an attractive young woman"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "low character at the races",
+       "at": 38,
+       "gives": "TOUT",
+       "note": "a tout hangs around racecourses selling tips or tickets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must prevent an attractive young woman from forever dating a shady racecourse type.",
+     "definitionFit": "Said to someone annoying, it is an order to cease what they are doing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -248,7 +759,41 @@
     "text": "Dance beloved by junior officer?",
     "enumeration": "8"
    },
-   "solution": "FLAMENCO"
+   "solution": "FLAMENCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beloved",
+       "at": 6,
+       "gives": "FLAME",
+       "note": "a flame is a sweetheart, as in 'an old flame'"
+      },
+      {
+       "words": "junior officer",
+       "at": 17,
+       "gives": "NCO",
+       "note": "NCO is short for non-commissioned officer, such as a corporal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lieutenant is especially fond of some ballroom number.",
+     "definitionFit": "Flamenco is the fiery Spanish style performed to guitar with stamping and clapping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beloved"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +807,60 @@
     "text": "Leader of small state is pressed hard, initially",
     "enumeration": "6"
    },
-   "solution": "CALIPH"
+   "solution": "CALIPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small state",
+       "at": 10,
+       "gives": "CAL",
+       "note": "Cal is a shortened form of California, so a state made small"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 39,
+         "note": "initially points to the opening letter of each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 22
+        },
+        {
+         "words": "pressed",
+         "at": 25
+        },
+        {
+         "words": "hard",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ruler of a tiny country comes under heavy pressure at first.",
+     "walkthrough": "The 'small state' is not a tiny country but a big one abbreviated.",
+     "definitionFit": "A caliph was the chief civil and religious ruler of the Muslim world."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 13,
@@ -275,6 +873,47 @@
    "clue": {
     "text": "Ecstatic about money paid out",
     "enumeration": "5"
+   },
+   "solution": "SPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paid out",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ecstatic",
+       "at": 0,
+       "gives": "SENT",
+       "note": "sent is old slang for thrilled or carried away, as by music"
+      },
+      {
+       "words": "money",
+       "at": 15,
+       "gives": "P",
+       "note": "P is short for penny or pence, British small change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is overjoyed at the cash they have been given.",
+     "definitionFit": "Cash that has been laid out on purchases has been spent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -294,6 +933,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOFTTOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pat",
+      "at": 0,
+      "meaning": "a gentle tap of the hand"
+     },
+     {
+      "text": "easily conned",
+      "at": 7,
+      "meaning": "describes a person who can readily be cheated; the clue gives the description for the person"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pat is a gentle contact of the hand, and a person who is readily tricked out of money is a soft touch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pat"
+    }
    }
   },
   {
@@ -308,7 +971,40 @@
     "text": "Agricultural property after dam's rebuilt",
     "enumeration": "9"
    },
-   "solution": "FARMSTEAD"
+   "solution": "FARMSTEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agricultural property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rebuilt",
+       "at": 34,
+       "note": "something rebuilt is put together afresh, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "after dam's",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farmland becomes available once a reservoir wall has been repaired.",
+     "definitionFit": "A farmstead is the house and buildings at the centre of a working farm."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -328,7 +1024,31 @@
      }
     ]
    },
-   "solution": "TURKSHEAD"
+   "solution": "TURKSHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One knot",
+      "at": 0,
+      "meaning": "a sailor's ornamental knot shaped rather like a turban"
+     },
+     {
+      "text": "12",
+      "at": 12,
+      "meaning": "the answer at 12 across was a title of the Ottoman sultan, so the ruler of that people"
+     }
+    ],
+    "spelling": "TURK'S HEAD",
+    "explanation": {
+     "definitionFit": "The Turk's head is an ornamental sailor's knot, and the Ottoman ruler was caliph and so the head of the Turks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knot"
+    }
+   }
   },
   {
    "number": 16,
@@ -348,7 +1068,42 @@
      }
     ]
    },
-   "solution": "FIRSTAID"
+   "solution": "FIRSTAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emergency treatment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FIRSTAID",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 42,
+       "note": "we hear means the words are taken as they sound, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hair discontinued",
+       "at": 23,
+       "gives": "FURSTAYED",
+       "note": "an animal's hair is fur, and something discontinued has been stayed, or halted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A salon has reportedly stopped offering its urgent remedy for bad hair.",
+     "definitionFit": "First aid is the immediate help given to a casualty before a doctor arrives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -362,7 +1117,42 @@
     "text": "Side given financial acknowledgments? Must be joking!",
     "enumeration": "9"
    },
-   "solution": "FACETIOUS"
+   "solution": "FACETIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Must be joking",
+      "at": 38,
+      "note": "the phrase describes someone who cannot be serious, so it stands for an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Side",
+       "at": 0,
+       "gives": "FACET",
+       "note": "a facet is one side of a many-sided thing"
+      },
+      {
+       "words": "financial acknowledgments",
+       "at": 11,
+       "gives": "IOUS",
+       "note": "IOUs are signed notes admitting a debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team is offered mere promises of payment, and can hardly believe it.",
+     "definitionFit": "Someone facetious is being flippant and cannot be meant seriously."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Side"
+    }
+   }
   },
   {
    "number": 18,
@@ -376,7 +1166,40 @@
     "text": "Careless talk could upset the cart",
     "enumeration": "7"
    },
-   "solution": "CHATTER"
+   "solution": "CHATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careless talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could upset",
+       "at": 14,
+       "note": "to upset things is to tip them into disorder, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cart",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loose tongues may ruin everyone's plans, like overturning the apple cart.",
+     "definitionFit": "Chatter is idle talk, spoken quickly and without much thought."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -390,7 +1213,34 @@
     "text": "One father in work as a detective…",
     "enumeration": "5"
    },
-   "solution": "BROWN"
+   "solution": "BROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One father in work as a detective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One father in work as a detective",
+       "at": 0,
+       "note": "the father is a Catholic priest, the crime-solver in G. K. Chesterton's stories"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Father Brown is the priest who solves crimes in G. K. Chesterton's short stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 20,
@@ -403,6 +1253,30 @@
    "clue": {
     "text": "Food for rabbits …",
     "enumeration": "7"
+   },
+   "solution": "WAFFLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "batter cakes cooked in a patterned iron"
+     },
+     {
+      "text": "rabbits",
+      "at": 9,
+      "meaning": "a verb here: in British slang, talks on and on, from the rhyming slang 'rabbit and pork' for talk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Waffles are crisp batter cakes, and someone who waffles rabbits on, British slang for talking at length."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rabbits"
+    }
    }
   },
   {
@@ -416,6 +1290,44 @@
    "clue": {
     "text": "… One's in some gang or another",
     "enumeration": "6"
+   },
+   "solution": "ANGORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 2,
+      "note": "'one' refers back to the rabbits that end the clue before"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in some",
+       "at": 8,
+       "note": "in some says a run of letters is to be found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gang or another",
+       "at": 16,
+       "gives": "ANGORA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody always belongs to a band of hoodlums.",
+     "walkthrough": "The dots link this to the clue before, so 'One' is one of its rabbits. The draft's \"One's\" cannot be a noun: the 's is 'is', and 'in some' is the whole hidden-word signal.",
+     "definitionFit": "An Angora is a breed of rabbit kept for its long soft wool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -430,7 +1342,34 @@
     "text": "… and another kept going to sea",
     "enumeration": "6"
    },
-   "solution": "THAMES"
+   "solution": "THAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and another kept going to sea",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and another kept going to sea",
+       "at": 2,
+       "note": "another father, after the one in the clue before: the 'Old Father' of a British song, who 'keeps rolling along, down to the mighty sea'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Old Father Thames is London's river personified, forever flowing to the coast in the popular song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 23,
@@ -449,6 +1388,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HANDSOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't interfere",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The work-force",
+       "at": 0,
+       "gives": "HANDS",
+       "note": "hands are manual workers, as in a factory or on a ship"
+      },
+      {
+       "words": "on holiday",
+       "at": 18,
+       "gives": "OFF",
+       "note": "someone off is away from work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The staff are away on their break, so leave them in peace.",
+     "definitionFit": "It is a sharp warning not to touch or meddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -472,6 +1445,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "UPTODATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with it",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "until",
+       "at": 11,
+       "gives": "UPTO",
+       "note": "up to a time means until it"
+      },
+      {
+       "words": "today",
+       "at": 17,
+       "gives": "DATE",
+       "note": "the date is the present day, as in 'What is the date?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has carried on with a thing right up to the present.",
+     "definitionFit": "Both describe someone abreast of current fashion; 'with it' is slang for trendy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -485,6 +1493,48 @@
    "clue": {
     "text": "Without a cover, too",
     "enumeration": "6"
+   },
+   "solution": "OVERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 10,
+       "gives": "OVERLAY",
+       "note": "to cover something with a layer is to overlay it"
+      },
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone also has no lid or blanket.",
+     "definitionFit": "Both mean excessively, as in 'too cautious'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "too"
+    }
    }
   },
   {
@@ -498,6 +1548,69 @@
    "clue": {
     "text": "A king, in brief time of yore",
     "enumeration": "6"
+   },
+   "solution": "HAROLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A king, in brief time of yore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "brief time",
+         "at": 11,
+         "gives": "H",
+         "note": "H is the abbreviation for hour, a time made brief"
+        },
+        {
+         "words": "of yore",
+         "at": 22,
+         "gives": "OLD",
+         "note": "of yore means belonging to long ago, or old"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "king",
+         "at": 2,
+         "gives": "R",
+         "note": "R stands for Rex, Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A monarch of long ago had only a short reign.",
+     "definitionFit": "Harold II ruled England for only months in 1066 before dying at Hastings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -512,7 +1625,40 @@
     "text": "Recklessly hit and run",
     "enumeration": "8"
    },
-   "solution": "SLAPDASH"
+   "solution": "SLAPDASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recklessly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hit",
+       "at": 11,
+       "gives": "SLAP",
+       "note": "to slap is to hit with the open hand"
+      },
+      {
+       "words": "run",
+       "at": 19,
+       "gives": "DASH",
+       "note": "to dash is to run fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerous driver knocks somebody down and flees the scene.",
+     "definitionFit": "As an adverb, it means in a careless, hasty way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
