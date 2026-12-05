@@ -6417,11 +6417,11 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
                 continue
             self.reexec_on_new_code()
             self.poll_fresh()
+            self.poll_plan()
+            self.drop_stopped_fetches()
             self.count_slots()
             self.gate_vlm()
             self.gate_host()
-            self.poll_plan()  # past gate_host: a game's plan waits (game_waits)
-            self.drop_stopped_fetches()
             self.load_queue()
             self.count_reasons()  # cap_listener asks which Times reads their reason's cap holds
             self.cap_listener()
