@@ -33,8 +33,29 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "52 entries, 110 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
+  "printed": {
+   "10-across": "ODIUM",
+   "12-across": "RED",
+   "14-across": "ALL",
+   "15-across": "MONTAGE",
+   "19-across": "MODERN",
+   "22-across": "FOOT",
+   "24-across": "ASININE",
+   "26-across": "TUNNY",
+   "34-across": "THOMAS",
+   "41-across": "MARSALA",
+   "44-across": "SAG",
+   "47-across": "REREADS",
+   "41-down": "MAR"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +68,43 @@
    "clue": {
     "text": "A four-wheeled cab for when abroad",
     "enumeration": "7"
+   },
+   "solution": "COLSTON",
+   "alteration": {
+    "from": "CAR",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "CARCOLSTON"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A four-wheeled cab",
+      "at": 0,
+      "meaning": "a taxi is a motor vehicle running on four wheels"
+     },
+     {
+      "text": "for when abroad",
+      "at": 19,
+      "meaning": "the French conjunction meaning 'for' or 'because'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone recommends a sturdy taxi for foreign holidays.",
+     "walkthrough": "Car Colston is a village in Nottinghamshire, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "A taxi is a motor vehicle, and French speakers use the same three letters as a conjunction meaning 'because'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -60,6 +118,41 @@
    "clue": {
     "text": "Overcoat for graduate seaman in the Middle East?",
     "enumeration": "4"
+   },
+   "solution": "ABBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overcoat for graduate seaman in the Middle East?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seaman",
+       "at": 22,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman, a naval rank"
+      },
+      {
+       "words": "graduate",
+       "at": 13,
+       "gives": "BA",
+       "note": "BA is a Bachelor of Arts"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sailor with a degree needs something warm to wear while posted to Arabia.",
+     "definitionFit": "This is a loose outer garment worn by Arabs, also spelt aba."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -74,7 +167,64 @@
     "text": "Love light for all to see within? The reverse-hatred",
     "enumeration": "5"
    },
-   "solution": "ODIUM"
+   "solution": "ODIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hatred",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as a round figure"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "within",
+         "at": 26,
+         "note": "within places one part inside another"
+        },
+        {
+         "text": "The reverse",
+         "at": 34,
+         "note": "the reverse asks for the opposite of what has just been said, not the thing itself"
+        }
+       ],
+       "parts": [
+        {
+         "words": "light",
+         "at": 5,
+         "gives": "DIM",
+         "note": "dim is the opposite of light"
+        },
+        {
+         "words": "for all to see",
+         "at": 11,
+         "gives": "U",
+         "note": "U is the British film certificate meaning suitable for all ages"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Love is imagined as a lamp shining inside everyone, and hatred as its opposite.",
+     "definitionFit": "Both words name intense dislike or loathing, as felt towards a person widely despised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 12,
@@ -88,7 +238,42 @@
     "text": "Registered, we hear, as potential republican",
     "enumeration": "3"
    },
-   "solution": "RED"
+   "solution": "RED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "potential republican",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RED",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 12,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Registered",
+       "at": 0,
+       "gives": "READ",
+       "note": "an instrument that registered a value read that value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has reportedly been put on a list as a possible opponent of the monarchy.",
+     "definitionFit": "A left-winger or communist would probably want to abolish the monarchy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -102,7 +287,58 @@
     "text": "Just friend who has left behind the first flush of youth",
     "enumeration": "3"
    },
-   "solution": "ALL"
+   "solution": "ALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who has left behind",
+       "at": 12,
+       "note": "leaving something behind means going on without it, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 5,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first flush of",
+         "at": 32,
+         "note": "the first flush is the very beginning, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker has a fair-minded friend who is no longer very young.",
+     "definitionFit": "Both can mean 'only' or 'nothing but', as in being just smiles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 15,
@@ -116,7 +352,47 @@
     "text": "There's silver in the forest, as shown by these film-shots",
     "enumeration": "7"
    },
-   "solution": "MONTAGE"
+   "solution": "MONTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these film-shots",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forest",
+       "at": 22,
+       "gives": "MONTE",
+       "note": "monte is a Spanish word for a wooded tract or forest"
+      },
+      {
+       "words": "silver",
+       "at": 8,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Footage proves that precious metal lies among the trees.",
+     "definitionFit": "Film editors join a run of short pictures together into one sequence of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -129,6 +405,46 @@
    "clue": {
     "text": "Besides, Doris's sister will be satisfied if I come in",
     "enumeration": "4"
+   },
+   "solution": "ELSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Besides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "will be satisfied if I come in",
+       "at": 24,
+       "note": "the name is complete only once the letter I has come in, so here that letter is still missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doris's sister",
+       "at": 9,
+       "gives": "ELSIE",
+       "note": "Elsie and Doris Waters were sisters and a British radio comedy act"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker thinks a visit would please Doris's sister too.",
+     "walkthrough": "'will be satisfied if I come in' works backwards: the sister's name needs an I added, so the entry is her name before it arrives.",
+     "definitionFit": "Both mean 'in addition' or 'other', as in asking who besides was there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -142,6 +458,61 @@
    "clue": {
     "text": "Waldensian teacher to the king is something of a dresser",
     "enumeration": "5"
+   },
+   "solution": "BOOTH",
+   "alteration": {
+    "from": "BARBER",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "BARBERBOOTH"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something of a dresser",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 19,
+       "note": "to sets one part right up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Waldensian teacher",
+       "at": 0,
+       "gives": "BARBE",
+       "note": "barbe is the title of a teacher among the Waldensians, a Protestant sect of the Alps"
+      },
+      {
+       "words": "king",
+       "at": 26,
+       "gives": "R",
+       "note": "R stands for rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal tutor from an Alpine sect takes trouble over his clothes.",
+     "walkthrough": "Barber Booth is a hamlet in Derbyshire, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "A man who cuts hair for a living is a hairdresser."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dresser"
+    }
    }
   },
   {
@@ -155,6 +526,58 @@
    "clue": {
     "text": "Fireproof material made of autunite with lithium instead of nickel",
     "enumeration": "7"
+   },
+   "solution": "URALITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fireproof material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 36,
+       "note": "with brings in the new letters that the word is to have"
+      },
+      {
+       "text": "instead of",
+       "at": 49,
+       "note": "instead of means one thing takes another's place, so letters are swapped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "autunite",
+       "at": 27,
+       "gives": "URANITE",
+       "note": "uranite is another name for the mineral autunite"
+      },
+      {
+       "words": "nickel",
+       "at": 60,
+       "gives": "NI",
+       "note": "Ni is the chemical symbol for nickel"
+      },
+      {
+       "words": "lithium",
+       "at": 41,
+       "gives": "LI",
+       "note": "Li is the chemical symbol for lithium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist alters a mineral's metals to make something that will not burn.",
+     "definitionFit": "This asbestos-based building board was made to resist flames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -169,7 +592,48 @@
     "text": "Eric the Rocker? On the contrary, quite up to date",
     "enumeration": "6"
    },
-   "solution": "MODERN"
+   "solution": "MODERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite up to date",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On the contrary",
+       "at": 17,
+       "note": "on the contrary asks for the opposite throughout: each one's opposite number, and the opposite order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rocker",
+       "at": 9,
+       "gives": "MOD",
+       "note": "Mods were the opponents of Rockers, the rival British youth gangs of the 1960s"
+      },
+      {
+       "words": "Eric",
+       "at": 0,
+       "gives": "ERN",
+       "note": "Ern was the partner of Eric in Morecambe and Wise, a British comedy double act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks Eric is an old-fashioned rock fan, but he is actually very current.",
+     "definitionFit": "Both describe something belonging to the present day, not the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rocker"
+    }
+   }
   },
   {
    "number": 22,
@@ -183,7 +647,70 @@
     "text": "Nod unaltered by return of negative reply",
     "enumeration": "4"
    },
-   "solution": "FOOT"
+   "solution": "FOOT",
+   "alteration": {
+    "from": "BECK",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nod unaltered by return of negative reply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unaltered by",
+       "at": 4,
+       "note": "unaltered by means the sense is the same with or without some letters, so they can go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nod",
+       "at": 0,
+       "gives": "BECKON",
+       "note": "to beckon is to make a summoning sign, such as a nod"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 17,
+         "note": "return means coming back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "negative reply",
+         "at": 27,
+         "gives": "NO",
+         "note": "no is a negative reply"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone keeps nodding even though the answer comes back as a refusal.",
+     "walkthrough": "Beckfoot is a place name in Cumbria, England: the clue gives its first half and the grid takes the second. 'unaltered by' and 'return of' say that adding ON to the first half leaves its meaning the same.",
+     "definitionFit": "A beck is a sign made with the head, and it means the same as beckon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 24,
@@ -197,7 +724,59 @@
     "text": "Dull offence one found in a Scot",
     "enumeration": "7"
    },
-   "solution": "ASININE"
+   "solution": "ASININE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 17,
+       "note": "found in means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Scot",
+       "at": 26,
+       "gives": "ANE",
+       "note": "ane is the Scots form of 'a' or 'one'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "offence",
+         "at": 5,
+         "gives": "SIN",
+         "note": "a sin is an offence against moral law"
+        },
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman turns out to have committed a boring crime.",
+     "definitionFit": "Both describe a slow-witted person, as stupid as a donkey is said to be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dull"
+    }
+   }
   },
   {
    "number": 26,
@@ -211,7 +790,29 @@
     "text": "A very large fish-built like a barrel?",
     "enumeration": "5"
    },
-   "solution": "TUNNY"
+   "solution": "TUNNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very large fish",
+      "at": 0,
+      "meaning": "a big ocean swimmer caught for food"
+     },
+     {
+      "text": "built like a barrel?",
+      "at": 18,
+      "meaning": "a tun is a large cask, and adding -ny makes a playful adjective from it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The big sea creature is a kind of mackerel, and a tun is a large cask, so something shaped like one might be described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -224,6 +825,43 @@
    "clue": {
     "text": "Tackle Richard-the Welsh half of a once famous pair",
     "enumeration": "5"
+   },
+   "solution": "AGNES",
+   "alteration": {
+    "from": "BURTON",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "BURTONAGNES"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tackle",
+      "at": 0,
+      "meaning": "lifting gear made of ropes and pulley blocks on a ship"
+     },
+     {
+      "text": "Richard-the Welsh half of a once famous pair",
+      "at": 7,
+      "meaning": "the Welsh actor who was married to Elizabeth Taylor"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to confront a Welshman who used to be in a well-known double act.",
+     "walkthrough": "Burton Agnes is a village in Yorkshire, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "Sailors hoist loads with a light pulley of this name, and the Welsh actor was Elizabeth Taylor's husband."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tackle"
+    }
    }
   },
   {
@@ -237,6 +875,58 @@
    "clue": {
     "text": "Though well off, I'm nothing to the French in a gamble",
     "enumeration": "7"
+   },
+   "solution": "OPULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well off",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 21,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 43,
+         "note": "in puts one part inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a gamble",
+         "at": 46,
+         "gives": "PUNT",
+         "note": "a punt is a bet, in British slang"
+        },
+        {
+         "words": "the French",
+         "at": 32,
+         "gives": "LE",
+         "note": "le is a French word for 'the'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich person finds that French gamblers are not impressed.",
+     "definitionFit": "Both describe someone with a great deal of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,6 +940,44 @@
    "clue": {
     "text": "The roofing slab is dull grey, not English",
     "enumeration": "4"
+   },
+   "solution": "SLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The roofing slab",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 31,
+       "note": "not rules something out, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dull grey",
+       "at": 20,
+       "gives": "SLATE",
+       "note": "slate is a dull bluish-grey colour"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tile for the roof is drab and comes from abroad.",
+     "definitionFit": "In older and dialect use this is a thin flat stone laid as a tile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -264,7 +992,66 @@
     "text": "God has departed from the stone remains",
     "enumeration": "6"
    },
-   "solution": "THOMAS"
+   "solution": "THOMAS",
+   "alteration": {
+    "from": "ST",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "STTHOMAS"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God has departed from the stone remains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has departed from",
+       "at": 4,
+       "note": "departing means leaving, so some letters go away"
+      },
+      {
+       "text": "remains",
+       "at": 32,
+       "note": "remains points to whatever is left once the rest has gone"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stone",
+       "at": 22,
+       "gives": "BASALT",
+       "note": "basalt is a dark volcanic rock"
+      },
+      {
+       "words": "God",
+       "at": 0,
+       "gives": "BAAL",
+       "note": "Baal was a god of the ancient Phoenicians and Canaanites"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A holy rock has lost the deity who once lived in it.",
+     "walkthrough": "St Thomas is a district of Exeter in Devon, England. 'has departed from' takes scattered letters out, and what 'remains' is the first part of the name; the grid takes the second.",
+     "definitionFit": "A stone is a British unit of 14 pounds, abbreviated to these two letters, so a stone is still what is left."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 37,
@@ -277,6 +1064,61 @@
    "clue": {
     "text": "Breaks cue and most of rests into pieces",
     "enumeration": "7"
+   },
+   "solution": "CESURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into pieces",
+       "at": 29,
+       "note": "something in pieces has been broken up, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cue",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 15,
+         "note": "most of means not quite all, so one letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rests",
+         "at": 23,
+         "note": "taken as written"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry snooker player smashes the equipment.",
+     "definitionFit": "These are pauses in lines of verse, more often spelt caesuras."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Breaks"
+    }
    }
   },
   {
@@ -290,6 +1132,42 @@
    "clue": {
     "text": "Rules clerical dignitaries",
     "enumeration": "5"
+   },
+   "solution": "ASHBY",
+   "alteration": {
+    "from": "CANONS",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "CANONSASHBY"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rules",
+      "at": 0,
+      "meaning": "general laws or principles, especially of the Church"
+     },
+     {
+      "text": "clerical dignitaries",
+      "at": 6,
+      "meaning": "members of the clergy attached to a cathedral"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Canons Ashby is a village in Northamptonshire, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "Church laws share their name with the senior priests who serve a cathedral."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rules"
+    }
    }
   },
   {
@@ -303,6 +1181,47 @@
    "clue": {
     "text": "Hearing or allowing in the old",
     "enumeration": "4"
+   },
+   "solution": "OYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "allowing in",
+       "at": 11,
+       "note": "allowing something in means letting it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "the old",
+       "at": 23,
+       "gives": "YE",
+       "note": "ye is an old way of writing 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people are either being listened to or being admitted.",
+     "definitionFit": "In old English law this was a court's trial of a case, as in 'oyer and terminer'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hearing"
+    }
    }
   },
   {
@@ -317,7 +1236,53 @@
     "text": "A light wine to go with hare (don't forget to put salt in)",
     "enumeration": "7"
    },
-   "solution": "MARSALA"
+   "solution": "MARSALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A light wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 46,
+       "note": "put tells you to place one part somewhere"
+      },
+      {
+       "text": "in",
+       "at": 55,
+       "note": "in puts one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hare",
+       "at": 24,
+       "gives": "MARA",
+       "note": "a mara is the Patagonian hare, a long-legged South American rodent"
+      },
+      {
+       "words": "salt",
+       "at": 50,
+       "gives": "SAL",
+       "note": "sal is the pharmacist's word for salt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook recommends a drink to serve with game and gives a reminder about seasoning.",
+     "definitionFit": "This is a drink from Sicily, resembling sherry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hare"
+    }
+   }
   },
   {
    "number": 43,
@@ -330,6 +1295,33 @@
    "clue": {
     "text": "Retrieve sheep.",
     "enumeration": "3"
+   },
+   "solution": "TEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheep",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "parts": [
+      {
+       "words": "Retrieve",
+       "at": 0,
+       "gives": "GET",
+       "note": "to retrieve is to get back, and 'back' tells you which way to read 'get'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Farmers use this name for an animal in its second year."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -344,7 +1336,42 @@
     "text": "Give way, upset by boastful talk",
     "enumeration": "3"
    },
-   "solution": "SAG"
+   "solution": "SAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset by",
+       "at": 10,
+       "note": "upset means turned over, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boastful talk",
+       "at": 19,
+       "gives": "GAS",
+       "note": "gas is empty or boastful talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone backs down, distressed by another person's bragging.",
+     "definitionFit": "A shelf or roof that does this sinks in the middle under a load."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 45,
@@ -357,6 +1384,43 @@
    "clue": {
     "text": "This dress is hot stuff",
     "enumeration": "5"
+   },
+   "solution": "RIVEL",
+   "alteration": {
+    "from": "CURRY",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "CURRYRIVEL"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dress",
+      "at": 5,
+      "meaning": "to treat tanned leather, or to groom a horse"
+     },
+     {
+      "text": "hot stuff",
+      "at": 14,
+      "meaning": "spicy food of Indian origin"
+     }
+    ],
+    "explanation": {
+     "surface": "An outfit is considered very sexy.",
+     "walkthrough": "Curry Rivel is a village in Somerset, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "Tanners treat leather by this process, and the same word names a spicy Indian dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
    }
   },
   {
@@ -370,6 +1434,30 @@
    "clue": {
     "text": "Clips in a fit of ill-humour",
     "enumeration": "4"
+   },
+   "solution": "DODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clips",
+      "at": 0,
+      "meaning": "cuts or trims, in dialect"
+     },
+     {
+      "text": "a fit of ill-humour",
+      "at": 9,
+      "meaning": "the sulks, in Scots"
+     }
+    ],
+    "explanation": {
+     "surface": "A bad-tempered person cuts something.",
+     "definitionFit": "A dialect verb for trimming matches a Scots noun for the sulks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Clips"
+    }
    }
   },
   {
@@ -384,7 +1472,40 @@
     "text": "Concerned with the sayings of Spenser, goes over notes again",
     "enumeration": "7"
    },
-   "solution": "REREADS"
+   "solution": "REREADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goes over notes again",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerned with",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, or concerning"
+      },
+      {
+       "words": "the sayings of Spenser",
+       "at": 15,
+       "gives": "READS",
+       "note": "a read is a saying or piece of advice in the poet Edmund Spenser's archaic English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student of an Elizabethan poet's remarks revises for an exam.",
+     "definitionFit": "A student revising looks through the same text a second time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -397,6 +1518,75 @@
    "clue": {
     "text": "Cloaks without breadth almost cast down",
     "enumeration": "5"
+   },
+   "solution": "COMBE",
+   "alteration": {
+    "from": "ABBAS",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "ABBASCOMBE"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 7,
+       "note": "the garments lack this letter in the wordplay, so it has to be put back inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 23,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cast down",
+         "at": 30,
+         "gives": "ABASE",
+         "note": "to abase is to cast down or humble"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "breadth",
+       "at": 15,
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Narrow garments have nearly been thrown to the floor.",
+     "walkthrough": "Abbas Combe is a village in Somerset, England. 'without' shows what the cloaks become when B is missing, and 'almost' trims the word for that. The grid takes the second word of the name.",
+     "definitionFit": "These are loose outer garments worn by Arabs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breadth"
+    }
    }
   },
   {
@@ -410,6 +1600,41 @@
    "clue": {
     "text": "Nothing comes up this deep ravine",
     "enumeration": "3"
+   },
+   "solution": "LIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this deep ravine",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes up",
+       "at": 8,
+       "note": "in a down clue, coming up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "NIL",
+       "note": "nil means nothing, as in a football score"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorge is so deep that whatever falls in never returns.",
+     "definitionFit": "This is a Scots word for a waterfall, its pool or the gorge around it, usually spelt linn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -423,6 +1648,60 @@
    "clue": {
     "text": "Map of China put together with skill",
     "enumeration": "6"
+   },
+   "solution": "SUTTON",
+   "alteration": {
+    "from": "CHART",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "CHARTSUTTON"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Map",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put together with",
+       "at": 13,
+       "note": "put together with means one part is joined on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "China",
+       "at": 7,
+       "gives": "CH",
+       "note": "Ch is an abbreviation for China or Chinese"
+      },
+      {
+       "words": "skill",
+       "at": 31,
+       "gives": "ART",
+       "note": "art is skill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert has drawn a plan of a large Asian country.",
+     "walkthrough": "Chart Sutton is a village in Kent, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "Sailors navigate by a plan of the sea of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -436,6 +1715,52 @@
    "clue": {
     "text": "Persuade by reasoning? O for a weapon, albeit an old one",
     "enumeration": "5"
+   },
+   "solution": "ORGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapon, albeit an old one",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 25,
+       "note": "for means in exchange for, so one letter is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Persuade by reasoning",
+       "at": 0,
+       "gives": "ARGUE",
+       "note": "to argue someone into a thing is to persuade by reasoning"
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "words": "O",
+       "at": 23,
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frustrated debater wishes for an antique gun.",
+     "definitionFit": "This was an early gun with several barrels set in a row, like organ pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -449,6 +1774,45 @@
    "clue": {
     "text": "Born in a state requiring help, endlessly",
     "enumeration": "3"
+   },
+   "solution": "NEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Born",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 32,
+       "note": "endlessly means without an end, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a state requiring help",
+       "at": 8,
+       "gives": "NEED",
+       "note": "need is the state of requiring help"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person has been helpless since birth.",
+     "definitionFit": "This French word introduces a married woman's maiden name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -462,6 +1826,41 @@
    "clue": {
     "text": "Playing with a dim aunt in the ferns",
     "enumeration": "8"
+   },
+   "solution": "ADIANTUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ferns",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Playing with",
+       "at": 0,
+       "note": "playing with things moves them about, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dim aunt",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child has fun among the greenery with a slow-witted relative.",
+     "definitionFit": "This is the botanical genus that includes the maidenhair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Playing"
+    }
    }
   },
   {
@@ -475,6 +1874,35 @@
    "clue": {
     "text": "Hope's destination in the South Seas",
     "enumeration": "4"
+   },
+   "solution": "BALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hope's destination in the South Seas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hope's destination in the South Seas",
+       "at": 0,
+       "note": "Hope is the comedian Bob Hope, whose 'Road to' films with Bing Crosby each named a place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hope looks like a feeling or a ship, but it is Bob Hope, who starred in the 1952 film comedy Road to Bali.",
+     "definitionFit": "Bob Hope and Bing Crosby headed for this Indonesian island in a 1952 film comedy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hope's"
+    }
    }
   },
   {
@@ -488,6 +1916,11 @@
    "clue": {
     "text": "A brew of bree gives beer",
     "enumeration": "4"
+   },
+   "solution": "ALST",
+   "annotationWithheld": {
+    "why": "The stored grid is wrong here: 8-down is 6 cells, not 4. 'A brew of bree' gives BERE, whose village is Bere Alston, so the light is ALSTON, running on through the O of FOOT and the N of TUNNY. The bars below rows 4 and 5 in column 11 are misread (they break the grid's 180-degree symmetry with 28-down), so ALST is a cut-off answer.",
+    "clue": "A brew of bree gives beer"
    }
   },
   {
@@ -501,6 +1934,34 @@
    "clue": {
     "text": "Ships that pass in the night?",
     "enumeration": "5"
+   },
+   "solution": "FLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ships that pass in the night?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ships that pass in the night?",
+       "at": 0,
+       "note": "one word is both a group of ships and an old verb meaning to pass swiftly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A navy is a group of vessels, and the same word as a verb means to flit by quickly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -512,8 +1973,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Scots ducks a. e alright in feasts",
+    "text": "Scots ducks are alright in feasts",
     "enumeration": "5"
+   },
+   "solution": "DOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots ducks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one part inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feasts",
+       "at": 27,
+       "gives": "DOS",
+       "note": "dos are parties or feasts"
+      },
+      {
+       "words": "alright",
+       "at": 16,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wildfowl from Scotland make acceptable food at banquets.",
+     "definitionFit": "In Scotland this verb means plunges into water or bathes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ducks"
+    }
    }
   },
   {
@@ -527,6 +2030,46 @@
    "clue": {
     "text": "Disappeared down the drain? The reverse",
     "enumeration": "4"
+   },
+   "solution": "DELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the drain",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "down",
+       "at": 12,
+       "note": "down gives the direction of reading, which the question then turns round"
+      },
+      {
+       "text": "The reverse",
+       "at": 28,
+       "note": "the reverse means the opposite direction, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Disappeared",
+       "at": 0,
+       "gives": "FLED",
+       "note": "someone who fled ran away and disappeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seems to have been lost through the plughole, but has actually come up it.",
+     "definitionFit": "A delf is something dug out, such as a ditch that carries water away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -538,8 +2081,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "A staring's main fault",
+    "text": "A starling's main fault",
     "enumeration": "4"
+   },
+   "solution": "MINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A starling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fault",
+       "at": 18,
+       "note": "a fault means something has gone wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "main",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone names the worst thing about a common bird.",
+     "definitionFit": "This Asian bird, also spelt mynah, belongs to that family and can mimic speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -553,6 +2131,30 @@
    "clue": {
     "text": "Misfortune leading to alopecia?",
     "enumeration": "8"
+   },
+   "solution": "DISTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misfortune",
+      "at": 0,
+      "meaning": "trouble or suffering"
+     },
+     {
+      "text": "leading to alopecia?",
+      "at": 11,
+      "meaning": "a tress is a lock of hair, so removing it could be described with a dis- in front"
+     }
+    ],
+    "explanation": {
+     "surface": "Bad luck may make a person's hair fall out.",
+     "definitionFit": "The word for suffering could also, as a pun, mean removing someone's locks of hair."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -566,6 +2168,30 @@
    "clue": {
     "text": "Brief fame in a provincial theatre",
     "enumeration": "3"
+   },
+   "solution": "REP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief fame",
+      "at": 0,
+      "meaning": "a short form of 'reputation'"
+     },
+     {
+      "text": "a provincial theatre",
+      "at": 14,
+      "meaning": "a short form of 'repertory', a theatre with a resident company"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor is celebrated for a short time outside London.",
+     "definitionFit": "Both 'reputation' and 'repertory' are shortened to the same three letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -579,6 +2205,48 @@
    "clue": {
     "text": "Zero followed by three cardinals (numbers)",
     "enumeration": "4"
+   },
+   "solution": "ONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "numbers",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 5,
+       "note": "followed by means the next part comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zero",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "words": "three cardinals",
+       "at": 17,
+       "gives": "NES",
+       "note": "north, east and south are three of the cardinal points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mathematician lists nought and then three more whole numbers.",
+     "definitionFit": "These are the units in arithmetic, written to the right of the tens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cardinals"
+    }
    }
   },
   {
@@ -592,6 +2260,41 @@
    "clue": {
     "text": "Exotic drama gives uplift to unpaid",
     "enumeration": "3"
+   },
+   "solution": "NOH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exotic drama",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gives uplift to",
+       "at": 13,
+       "note": "in a down clue, an uplift means letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unpaid",
+       "at": 29,
+       "gives": "HON",
+       "note": "hon. is short for honorary, describing a post held without pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Amateur actors are cheered by staging a colourful foreign play.",
+     "definitionFit": "This is a traditional Japanese form of theatre with masks, dance and song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -605,6 +2308,68 @@
    "clue": {
     "text": "Having a squint, gives glad eye without taking one in",
     "enumeration": "6"
+   },
+   "solution": "GLEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having a squint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 40,
+       "note": "taking starts the phrase 'taking in', which means surrounding"
+      },
+      {
+       "text": "in",
+       "at": 51,
+       "note": "in finishes the phrase 'taking in', which means surrounding"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 32,
+         "note": "without means lacking, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glad",
+         "at": 23,
+         "note": "taken as written"
+        },
+        {
+         "words": "one",
+         "at": 47,
+         "gives": "A",
+         "note": "a means one"
+        }
+       ]
+      },
+      {
+       "words": "eye",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cross-eyed flirt winks at people but fools nobody.",
+     "definitionFit": "In Scots and northern English this describes a person who is cross-eyed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -618,6 +2383,31 @@
    "clue": {
     "text": "An ordinary Scottish girl-what a bitch!",
     "enumeration": "6"
+   },
+   "solution": "LASSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ordinary Scottish girl",
+      "at": 0,
+      "meaning": "a young woman, in everyday Scots speech"
+     },
+     {
+      "text": "what a bitch!",
+      "at": 26,
+      "meaning": "the female collie who is the heroine of many films"
+     }
+    ],
+    "explanation": {
+     "surface": "A rude speaker insults a young woman from Scotland.",
+     "definitionFit": "Scots use this for a young woman, and it is the name of the heroic collie in films."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bitch"
+    }
    }
   },
   {
@@ -631,6 +2421,29 @@
    "clue": {
     "text": "Gold, for example, as a metal is excellent",
     "enumeration": "5"
+   },
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold, for example, as a metal",
+      "at": 0,
+      "meaning": "describes metals that do not corrode or tarnish easily"
+     },
+     {
+      "text": "excellent",
+      "at": 33,
+      "meaning": "admirable or splendid"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone praises gold as a material.",
+     "definitionFit": "Metals that resist corrosion are described this way, and so are admirable deeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -644,6 +2457,54 @@
    "clue": {
     "text": "A padded jacket no cat would be seen out in",
     "enumeration": "5"
+   },
+   "solution": "SCOTT",
+   "alteration": {
+    "from": "ACTON",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "ACTONSCOTT"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A padded jacket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 37,
+       "note": "out can mean wrong or dislocated, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no cat",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quilted coat is so ugly that even a pet would be ashamed to wear it.",
+     "walkthrough": "Acton Scott is a village in Shropshire, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "Medieval soldiers wore this quilted garment under their chain mail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -655,8 +2516,62 @@
    },
    "length": 4,
    "clue": {
-    "text": "Farm-ard proves a hindrance to people of fashion",
+    "text": "Farmyard proves a hindrance to people of fashion",
     "enumeration": "4"
+   },
+   "solution": "TURF",
+   "alteration": {
+    "from": "BARTON",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "BARTONTURF"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farmyard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 28,
+       "note": "to sets one part right up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hindrance",
+       "at": 16,
+       "gives": "BAR",
+       "note": "a bar is an obstacle or hindrance"
+      },
+      {
+       "words": "people of fashion",
+       "at": 31,
+       "gives": "TON",
+       "note": "the ton were the fashionable people of society in Regency Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elegant visitors cannot get past the mud and the animals.",
+     "walkthrough": "Barton Turf is a village in Norfolk, England. The clue gives the first word of its name and the grid takes the second.",
+     "definitionFit": "This old word, common in English place names, means the buildings and yard of a farm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -670,6 +2585,59 @@
    "clue": {
     "text": "Coming from Oklahoma, I must eat that up",
     "enumeration": "5"
+   },
+   "solution": "OSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming from Oklahoma",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 38,
+       "note": "in a down clue, up means letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "must eat",
+         "at": 24,
+         "note": "eating something takes it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 22,
+         "gives": "EGO",
+         "note": "ego is Latin for I, and the self in psychology"
+        },
+        {
+         "words": "that",
+         "at": 33,
+         "gives": "AS",
+         "note": "as can stand for 'that', as in 'the same as I saw'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry visitor from the American Midwest feels obliged to clear the plate.",
+     "definitionFit": "This Native American people has its reservation in that state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -683,6 +2651,39 @@
    "clue": {
     "text": "The Treasury also has a section for obsolete coins",
     "enumeration": "5"
+   },
+   "solution": "RYALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obsolete coins",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has a section for",
+       "at": 18,
+       "note": "a section is a continuous part, so a run of letters is taken from the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Treasury also",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government finance department looks after old money.",
+     "definitionFit": "These were gold pieces issued in England and Scotland centuries ago."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -696,6 +2697,47 @@
    "clue": {
     "text": "Showy plant is nothing after rustic Carex",
     "enumeration": "4"
+   },
+   "solution": "SEGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showy plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after says which part comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rustic Carex",
+       "at": 29,
+       "gives": "SEG",
+       "note": "Carex is the sedge genus, and seg is a dialect word for sedge"
+      },
+      {
+       "words": "nothing",
+       "at": 15,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bright garden flower is disappointing beside a wild grass.",
+     "definitionFit": "This is a lily of the western United States, the state flower of Utah."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -710,7 +2752,47 @@
     "text": "Disfigure German nobleman without calling for anxiety",
     "enumeration": "3"
    },
-   "solution": "MAR"
+   "solution": "MAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disfigure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 26,
+       "note": "without means lacking, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "German nobleman",
+       "at": 10,
+       "gives": "MARGRAVE",
+       "note": "a margrave was a German nobleman"
+      },
+      {
+       "words": "calling for anxiety",
+       "at": 34,
+       "gives": "GRAVE",
+       "note": "a grave situation is one calling for anxiety"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to injure an aristocrat and not to worry about it.",
+     "definitionFit": "To scar a face or spoil its beauty is to do this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 42,
@@ -723,6 +2805,44 @@
    "clue": {
     "text": "Kava has no head at all",
     "enumeration": "3"
+   },
+   "solution": "AVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at all",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no head",
+       "at": 5,
+       "note": "the head is the front of a word, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kava",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "gives": "K"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Pacific island drink is served without any froth.",
+     "definitionFit": "This old Scots and Northern form of 'of all' adds emphasis, as in 'none at all'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   }
  ]
