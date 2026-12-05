@@ -5508,7 +5508,9 @@ class _SlotBalancer:
         tf_pending = times_scans_pending(self.scan_keys[2], self.tried, self.busy, self.scanned) if named_now else []
         tf_ready = sum(1 for u, k in self.read_cands if u["paper"] in named_now and k not in self.tried and k not in self.busy
                        and not self.waits(u)) if named_now else 0
-        reads_due = not self.vlm_full and not self.yielding and (
+        # (Nor while the VLM is down: no read that asks it starts, so slots kept for them stand empty. 12-05: a chat
+        # room's model held the card and 4 of 8 slots idled.)
+        reads_due = not self.vlm_full and not self.yielding and not self.vlm_off and (
             tf_ready > 0 or (not tf_pending and any(k not in self.tried and not self.waits(u) for u, k in self.read_cands)))
         ready_first = sum(1 for u, k in self.read_cands if (u.get("reason") == "never read" or (u["paper"], u["rel"]) in _REDO)
                           and k not in self.tried and k not in self.busy and not self.waits(u)) if reads_due else 0
@@ -5578,7 +5580,7 @@ class _SlotBalancer:
         self.reserve_hit = False
         # While the GPU is underfed the CPU-only units (stale scans, answer-linked rereads) share at most a
         # third of the ceiling, so the rest goes to reads that ask the VLM.
-        self.cpu_cap = mem_gate.unit_ceiling() // 3 if len(self.queued) < vlm_feed_target() else None
+        self.cpu_cap = mem_gate.unit_ceiling() // 3 if len(self.queued) < vlm_feed_target() and not self.vlm_off else None
         self.cpu_live = sum(1 for _, (v, _at) in self.units_running() if cpu_only_unit(v)) if self.cpu_cap is not None else 0
         self.cpu_capped = False
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
@@ -5729,6 +5731,9 @@ class _RankPicker:
     """Which units start, in what order: the queue by rank, the urgent ones first, the GPU-fill reads, and
     the walk that starts what the slots and gates leave room for."""
 
+    #: Whether the last look found the VLM down (vlm_waits).
+    vlm_off = False
+
     def vlm_waits(self, u):
         """Whether read `u` waits for the VLM: it needs it (needs_vlm,
         or it ended deferred for it) and it is down."""
@@ -5758,6 +5763,7 @@ class _RankPicker:
             return True  # deferred again and again for its asks: backed off (DEFER_BACKOFF)
         if not self.vlm_now:
             self.vlm_now.append(time.monotonic() - self.vlm_lost_at[0] >= VLM_RECHECK and vlm_up())
+            self.vlm_off = not self.vlm_now[0]
             if self.vlm_now[0] and self.vlm_held:
                 log(f"VLM back: {len(self.vlm_held)} read(s) deferred for it start again")
                 self.vlm_held.clear()
