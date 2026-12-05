@@ -166,8 +166,9 @@ def list_senses(wikitext, words=frozenset()):
 
 def lexicon_words():
     # Asked `in` only: text per first letters (tools/lean_tables.py), not a ~20 MB set.
-    return lean_tables.WordBuckets(line.split("\t", 1)[0] for line in LEXICON.read_text(encoding="utf-8")
-                                   .splitlines() if line and not line.startswith("#"))
+    return lean_tables.cached("lexicon_words", [LEXICON, Path(__file__)], lambda: lean_tables.WordBuckets(
+        line.split("\t", 1)[0] for line in LEXICON.read_text(encoding="utf-8")
+        .splitlines() if line and not line.startswith("#")))
 
 
 def get_json(url):

@@ -385,6 +385,10 @@ def cache_dir():
     return _Path(_os.environ.get("CT_LEAN_CACHE") or _Path.home() / ".cache" / "cryptic-lean")
 
 
+#: How many built tables of one name stay in the cache folder (the newest, by time last used).
+KEEP_CACHED = 4
+
+
 def cached(name, files, build):
     """build(), kept in cache_dir()/<name>.pickle keyed on the bytes of `files` (every file the value is
     computed from, this module and the caller's own file included, so an edited input or reader can never
@@ -397,11 +401,17 @@ def cached(name, files, build):
         h.update(f.read_bytes() if f.exists() else b"-")
         h.update(b"\0")
     key = h.hexdigest()
-    path = cache_dir() / f"{name}.pickle"
+    # The key is in the file name: trees on different revisions each keep their own file, so they never
+    # rebuild each other's. The newest KEEP_CACHED of a name are kept (a hit refreshes its time).
+    path = cache_dir() / f"{name}-{key[:24]}.pickle"
     try:
         with open(path, "rb") as fh:
             held = _pickle.load(fh)
         if held[0] == key:
+            try:
+                _os.utime(path)
+            except OSError:
+                pass
             return held[1]
     except Exception:  # a torn, foreign or stale file is no reason to stop: build it
         pass
@@ -412,6 +422,12 @@ def cached(name, files, build):
         with _os.fdopen(fd, "wb") as fh:
             _pickle.dump((key, value), fh, protocol=_pickle.HIGHEST_PROTOCOL)
         _os.replace(tmp, path)
+        old = sorted(path.parent.glob(f"{name}-*.pickle"), key=lambda q: q.stat().st_mtime, reverse=True)
+        for q in old[KEEP_CACHED:]:
+            try:
+                q.unlink()
+            except OSError:
+                pass
     except OSError:
         pass
     return value

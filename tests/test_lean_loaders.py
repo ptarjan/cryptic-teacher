@@ -123,7 +123,7 @@ with tempfile.TemporaryDirectory() as d:
         tm = lean_tables.TextMap(lean_tables.json_rows(path, raw=True))
         check(f"TextMap of {os.path.basename(path)} answers as the dict", all(tm.get(k) == v for k, v in want.items())
               and tm.get("nothing", 7) == 7 and ("AB" in tm) == ("AB" in want) and bool(tm) and set(tm) == set(want)
-              and dict(tm.items()) == want and tm["G" if "G" in want else "AB"] == want["G" if "G" in want else "AB"])
+              and dict(tm.items()) == want and all(tm[k] == v for k, v in want.items()))
     check("TextMap: no rows is false, a key with a tab is kept", not lean_tables.TextMap([])
           and lean_tables.TextMap([("a\tb", {"x": 1})]).get("a\tb") == {"x": 1})
     pairs = [("AB", "X"), ("AB", "Y"), ("CD", "Z"), ("", "Q"), ("T\tB", "W")]
@@ -145,6 +145,12 @@ with tempfile.TemporaryDirectory() as d:
         f.write(" ")
     lean_tables.cached("t", [one], build)
     check("an edited input rebuilds it", len(built) == 2)
+    for i in range(6):
+        with open(one, "a", encoding="utf-8") as f:
+            f.write(" ")
+        lean_tables.cached("t", [one], build)
+    kept = [p for p in os.listdir(os.environ["CT_LEAN_CACHE"]) if p.startswith("t-")]
+    check("only the newest few built tables stay, each in a file named by its key", len(kept) == lean_tables.KEEP_CACHED)
     del os.environ["CT_LEAN_CACHE"]
 
 sys.exit(1 if fails else 0)
