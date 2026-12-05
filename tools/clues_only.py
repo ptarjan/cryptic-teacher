@@ -143,7 +143,24 @@ def corrects(record, across, down):
     clues, problems = lights_from_spec(across, down)
     new = {"id": record["id"], "clues": clues}
     return (not problems and same_puzzle(record, clues)
-            and implausible(new) is None and junk_in_clue(new) is None)
+            and implausible(new) is None and junk_in_clue(new) is None
+            and not words_lost(record, clues))
+
+
+def _words(clues):
+    """Counter of the words of four letters or more over a clues dict's clue
+    texts, lower-cased."""
+    from collections import Counter
+    return Counter(w for lights in (clues or {}).values() for l in lights
+                   for w in re.findall(r"[a-z]{4,}", ((l.get("clue") or {}).get("text") or "").lower()))
+
+
+def words_lost(record, clues):
+    """How many words the held `record` has that `clues` (a re-read) does not:
+    a correction is made only where the list gets plainly better, and a clue
+    word dropped is not (a clue number or a run-in clue only adds words)."""
+    new = _words(clues)
+    return sum(max(0, n - new[w]) for w, n in _words(record.get("clues")).items())
 
 
 def _squash(text):

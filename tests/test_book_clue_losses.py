@@ -102,6 +102,18 @@ check("broken tail", ppb.broken_tail("Ready, in many places, to take part in ama
       ("Ready, in many places, to take part in amateur operatics", ""))
 check("see tail", ppb.broken_tail("See 5)"), None)
 
+# A correction that drops a held clue's words is no correction.
+check("words lost", clues_only.words_lost(held_good, {"across": [light(1, 5, "clue 1 across")], "down": []}) > 0, True)
+check("no words lost", clues_only.words_lost(held_good, clues_only.lights_from_spec(across_ok, down_ok)[0]), 0)
+
+# A mark of the page's edge before a clue number, and a count whose close was lost.
+check("edge mark", ppb.restore_edges("| 12 Retired sailor who deserted ship (3)"), "12 Retired sailor who deserted ship (3)")
+check("edge bracket", ppb.restore_edges("(11 Field Marshal able to slip out of tight"), "11 Field Marshal able to slip out of tight")
+check("whole bracket kept", ppb.restore_edges("(4,2) Fine words"), "(4,2) Fine words")
+check("lost close", ppb.restore_edges("Abundance of ropes for making things fast (8"), "Abundance of ropes for making things fast (8)")
+check("linked and", ppb.parse_clue_chunk("14 and 21 Airy chatterer? (6)")["number"], "14,21")
+check("count with a gap", ppb.parse_clue_chunk("Freight has a late redistribution of little weight (5,2,,7)")["enumeration"], None)
+
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)

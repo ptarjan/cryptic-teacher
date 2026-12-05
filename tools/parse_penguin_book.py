@@ -173,9 +173,9 @@ SEE_REFERENCE_RE = re.compile(
 # number ("1,000 request face-covering (4)") is left alone rather than being
 # renumbered into nonsense.
 LEADING_NUMBER_RE = re.compile(
-    r"^(\d{1,2}(?:\s*[,&]\s*\d{1,2})*)"
+    r"^(\d{1,2}(?:\s*(?:[,&]|\band\b)\s*\d{1,2})*)"
     r"(?:\s*(?:Across|Down|Ac|Dn)\b\.?)?"
-    r"\s*\.?\s+(?=[A-Za-z(\"'‘])")
+    r"\s*\.?\s+(?=[A-Za-z(\"'‘]|\.{3}|…)")
 
 # A dotted number whose digits the OCR lost outright, leaving the printed dot
 # behind (". Partly open a container (4)"). The number is gone and is never
@@ -198,6 +198,30 @@ def restore_count(line: str) -> str:
     return line[:m.start()] + "(" + m.group(1) + ")" + line[m.end():]
 
 
+# A clue number with a mark of the page's edge or the grid's rules before it
+# ("{11 Field Marshal ...", "| 12 Retired sailor", "_ 8 Robe"): not a word of
+# the clue. Only a one- or two-mark prefix before a number and a capitalised
+# word, so a clue whose text opens with a quote or a bracket is left alone.
+EDGE_MARK_NUMBER_RE = re.compile(r"^[^\w\s(\"\u201c\u2018.]{1,2}\s*(?=\d{1,2}\s+[A-Z])")
+# A count whose closing bracket the OCR lost ("... (8", "... (4,2"): the line
+# ends on the open count, and its digits are the print's own.
+LOST_CLOSE_COUNT_RE = re.compile(r"\((\d{1,2}(?:\s?[,\-]\s?\d{1,2})*)\s*$")
+
+
+def restore_edges(line: str) -> str:
+    """`line` without the edge mark before its clue number, and with a count
+    that lost its closing bracket written back as "(n)"."""
+    line = EDGE_MARK_NUMBER_RE.sub("", line)
+    # tidy_ocr_clues turns a "{" into "(": a bracket that opens before a clue
+    # number and is never closed on its line is the same edge mark.
+    if line.startswith("(") and line.count("(") > line.count(")"):
+        line = re.sub(r"^\(\s*(?=\d{1,2}\s+[A-Z])", "", line)
+    m = LOST_CLOSE_COUNT_RE.search(line)
+    if m and line.count("(") > line.count(")"):
+        line = line[:m.start()] + "(" + m.group(1) + ")"
+    return line
+
+
 def tidy_leaf(leaf: str) -> str:
     """A clue leaf through clue_text.tidy_ocr_clues, the pipeline every OCR
     reader shares: running_head, because a book's leaf is known to hold its
@@ -206,7 +230,7 @@ def tidy_leaf(leaf: str) -> str:
     # Its "? " marks a clue whose number the print lost: here no number, not a
     # word, and off the line so a lone "See 19" still reads as a cross-reference.
     tidied = re.sub(r"(?m)^\?\s+", "", tidied)
-    return "\n".join(restore_count(ln) for ln in tidied.split("\n"))
+    return "\n".join(restore_edges(restore_count(ln)) for ln in tidied.split("\n"))
 
 
 def load_leaves(path: Path) -> list[str]:
@@ -702,7 +726,7 @@ def parse_clue_chunk(chunk: str) -> dict:
     text = re.sub(r"^(\d) (\d)(?=\s+[A-Z‘“\"'])", r"\1\2", text)
     m = LEADING_NUMBER_RE.match(text)
     if m:
-        number = m.group(1).replace(" ", "").replace("&", ",")
+        number = re.sub(r"\s*(?:&|\band\b)\s*", ",", m.group(1)).replace(" ", "")
         text = text[m.end():]
     else:
         text = ORPHAN_NUMBER_DOT_RE.sub("", text)
