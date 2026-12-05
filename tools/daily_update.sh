@@ -1273,6 +1273,7 @@ if readable:
 import clues_only
 from pathlib import Path
 from prereset_plan import small_series
+from fetch_puzzle import clue_index
 small = small_series()
 cutoff = datetime.date.today() - datetime.timedelta(days=2)
 # A puzzle that is not a cryptic (`style`, tools/puzzle_style.py) goes last.
@@ -1285,7 +1286,7 @@ todo = sorted([key(p.get("series"), puzzle_day(p) or datetime.date.min, p["id"])
                if p["id"] in unsolved_ids and p["id"] not in unsolvable
                and not p.get("awaitsPreamble")
                and p["id"] not in tried]
-              + [key(r.get("series"), datetime.date.min, r["id"]) for r in clues_only.solvable(Path("clues_only"))
+              + [key(r.get("series"), datetime.date.min, r["id"]) for r in clues_only.solvable(Path("clues_only"), index=clue_index())
                  if r["id"] not in tried], reverse=True)
 print(" ".join(t[-1] for t in todo[:limit]))
 EOF

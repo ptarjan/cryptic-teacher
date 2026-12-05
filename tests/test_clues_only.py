@@ -193,6 +193,16 @@ for across, down, bad, what in (
 if clues_only.implausible({"clues": {"unplaced": [{"length": 5}]}, "cluesUnplaced": True}) is not None:
     fails.append("implausible() judged a jigsaw, which has no grid to argue from")
 
+for text, length, count, scrap in (("mortahwn-=", None, None, True), ("won =", None, None, True),
+                                   ("m ONAN", None, None, True), ("See 22", None, None, False),
+                                   ("Quiet place", None, None, False), ("mortahwn-=", 6, None, False),
+                                   ("m ONAN", None, "5", False)):
+    if clues_only.is_scrap(text, length, count) is not scrap:
+        fails.append(f"is_scrap({text!r}, {length}, {count}) is not {scrap}")
+spec = [[1, 5, "x", {"clue": "Quiet place", "enumeration": "5"}], [None, None, "x", {"clue": "m ONAN"}]]
+if len(clues_only.lights_from_spec(spec, spec)[0]["down"]) != 1:
+    fails.append("lights_from_spec kept an OCR scrap as the last light of a direction")
+
 if fails:
     print("FAIL test_clues_only:\n  " + "\n  ".join(fails))
     sys.exit(1)

@@ -2615,6 +2615,22 @@ def clues_only_self_test():
             if got != ["book-6039", "book-1001"]:
                 print(f"FAIL newest_first with a clues-only row = {got}", file=sys.stderr)
                 bad += 1
+            # A held puzzle whose clues another puzzle holds is a copy: not queued, file kept.
+            from clue_index import ClueIndex
+            texts = [f"Clue number {n} of the reprinted puzzle" for n in range(8)]
+            (Path(tmp) / "clues_only" / "book" / "book-6040.json").write_text(json.dumps(
+                {"id": "book-6040", "number": 6040, "series": "book", "year": 2004,
+                 "source": {"acquiredBy": "tools/acquire_book.py"},
+                 "clues": {"across": [{"clue": {"text": t}} for t in texts[:4]],
+                           "down": [{"clue": {"text": t}} for t in texts[4:]]}}))
+            held = ClueIndex()
+            held.add("times-1", {"entries": [{"clue": t} for t in texts]})
+            ids = [r["id"] for r in clues_only_rows(index=held)]
+            if ids != ["book-6039"] or len(clues_only_rows()) != 2:
+                print(f"FAIL clues_only_rows(index) = {ids}: a copy of a held puzzle "
+                      "(times-1) is queued, and its solve would be refused at filing",
+                      file=sys.stderr)
+                bad += 1
         finally:
             INDEX = real
     return bad
@@ -2958,16 +2974,25 @@ def held_rows_cached(root, cache_path=None):
     return rows
 
 
-def clues_only_rows(filed=(), cache_path=None):
+def clues_only_rows(filed=(), cache_path=None, index=None):
     """An index-shaped row for each puzzle held as its clues alone that a
     builder can promote and a model may solve cold (clues_only.cold_solvable): unannotated, no answers, every
     clue readable, dated by its `year` or `date`. The index lists puzzles/
     alone, so without these the queue never sees them. An id in `filed` (the
     rows already read from puzzles/) is skipped: its puzzle file is the row,
     and a second row would queue it twice. Files are read through
-    held_rows_cached(), so only those changed since the last call are parsed."""
+    held_rows_cached(), so only those changed since the last call are parsed.
+    With the clue `index` (fetch_puzzle.clue_index(), which the real queues
+    pass), a puzzle whose clues are a held puzzle's is left out (clues_only.copy_of):
+    its solve would be paid for and then refused at filing as a copy (book-11052
+    and times-23059). It is judged here, not in the row cache: a puzzle filed
+    since makes a copy of one that was not. The record stays in clues_only/."""
     filed = set(filed)
-    return [r for r in held_rows_cached(held_dir(), cache_path) if r["id"] not in filed]
+    rows = [r for r in held_rows_cached(held_dir(), cache_path) if r["id"] not in filed]
+    if index is None:
+        return rows
+    import clues_only
+    return [r for r in rows if not clues_only.copy_of(clues_only.read(r["id"], held_dir()), index)]
 
 
 PUZZLE_NAME = re.compile(r"-[0-9].*\.json\Z")
@@ -3370,7 +3395,8 @@ def print_backlog(annotate_blocked, solve_blocked):
     rows = fresh_rows(index["puzzles"])
     del index  # ~130 MB of objects, not needed again
     _progress(f"{len(rows)} rows, those written since the index re-read", began)
-    held = clues_only_rows({r["id"] for r in rows})
+    from fetch_puzzle import clue_index
+    held = clues_only_rows({r["id"] for r in rows}, index=clue_index())
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
                    os.environ.get("CT_SERIES", "").split())
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
@@ -3790,7 +3816,8 @@ def cover_first(pinned):
     # fresh_rows, as --backlog's: off the run-start index a puzzle that gained
     # answers since reads as cold and is deferred
     rows = fresh_rows(index_rows())
-    rows = rows + clues_only_rows({r["id"] for r in rows})
+    from fetch_puzzle import clue_index
+    rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
     wanted = best_effort("showcase", showcase_wanted, set(), 0.4)
     given = list(dict.fromkeys(sys.stdin.read().split()))
     if not given:

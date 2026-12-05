@@ -70,6 +70,29 @@ def files(root=None):
     return sorted((root or DIR).glob("*/*.json"))
 
 
+def is_scrap(text, length, count):
+    """Whether a light is an OCR scrap and not a clue: no length, no
+    enumeration, and no word of four letters the lexicon knows ("mortahwn-=",
+    "won =", "m ONAN", the numbers of a column read as letters). A cross
+    reference ("See 22") is a clue. The scrap at the foot of a clue list is
+    the page's rule or the next column's edge; kept, the list has a light more
+    than any grid holds ("no single grid holds these answers: 14 down answers
+    for 15 down clues": book-11015, 11028, 12040)."""
+    import ocr_clues
+    if length or count or re.match(r"\s*see\b", text or "", re.I):
+        return False
+    return not any(len(w) >= 4 and ocr_clues.is_word(w)
+                   for w in re.findall(r"[A-Za-z']+", text or ""))
+
+
+def is_trailing_scrap(light):
+    """is_scrap for a light_spec light ([number, length, source, printed]);
+    a light with no text at all is not one, it is a problem (lights_from_spec)."""
+    printed = (light[3] if len(light) > 3 else None) or {}
+    text = printed.get("clue")
+    return bool(text) and is_scrap(text, light[1], printed.get("enumeration"))
+
+
 def lights_from_spec(across, down):
     """({"across": [...], "down": [...]}, problems) from light_spec lights
     ([number, length, source, printed]). A light with no clue text is a problem:
@@ -83,6 +106,9 @@ def lights_from_spec(across, down):
                             f"that list or its heading, so these are not the "
                             f"puzzle's clues")
         out = []
+        spec = list(spec or ())
+        while spec and is_trailing_scrap(spec[-1]):
+            spec.pop()
         for i, light in enumerate(spec, 1):
             printed = light[3] if len(light) > 3 else None
             text = (printed or {}).get("clue")
@@ -507,14 +533,17 @@ def cold_solvable(record):
     return bool(builder(record)) and not provenance.held_writeup_keyed(record)
 
 
-def solvable(root=None):
+def solvable(root=None, index=None):
     """[record] of every puzzle held under `root` (default DIR) a model may
     solve cold (cold_solvable): the only ones a solve queue may take. The rest
     stay held as data.
     A queue passes the clues_only/ beside the index it reads, so a queue run
-    against another tree's index never takes this checkout's puzzles."""
+    against another tree's index never takes this checkout's puzzles. A queue
+    also passes the clue `index` (fetch_puzzle.clue_index()), and a record whose
+    clues are a held puzzle's (copy_of) is left out: its solve would be refused
+    at filing. The file stays."""
     records = (json.loads(path.read_text(encoding="utf-8")) for path in files(root))
-    return [r for r in records if cold_solvable(r)]
+    return [r for r in records if cold_solvable(r) and not (index is not None and copy_of(r, index))]
 
 
 def promote(record, answers):
@@ -582,12 +611,41 @@ def implausible(record):
     return None
 
 
+def copy_of(record, index=None):
+    """(held id, shared, of) when the clues of `record` are another held
+    puzzle's, else None: the comparison that refuses the puzzle once solved
+    (fetch_puzzle.check_not_copy: clue_index matches, a listed reprint pair
+    not counting), run on the clue list so a copy is not paid for first.
+    book-11052's answers were bought, then refused: "the page served the
+    clues of times-23059 (28 of 28 clues)". Many books reprint Times and
+    Telegraph puzzles, and the Canberra Times ones. `index` is the clue index
+    (default fetch_puzzle.clue_index(), one per process); a queue passes it."""
+    import clue_index
+    from fetch_puzzle import clue_index as held_index
+    texts = [(light.get("clue") or {}).get("text")
+             for lights in (record.get("clues") or {}).values() for light in lights]
+    hits = (index or held_index()).matches(
+        record["id"], clue_index.clue_keys({"entries": [{"clue": t} for t in texts if t]}))
+    return (hits[0][0], hits[0][1], hits[0][2]) if hits else None
+
+
+def not_solvable_why(record, index=None):
+    """Why a model's cold solve of `record` would be wasted before it starts:
+    implausible(), else copy_of(). None when it may be solved."""
+    if why := implausible(record):
+        return f"no grid can hold this clue list: {why}"
+    if copy := copy_of(record, index):
+        return (f"its clues are {copy[0]}'s ({copy[1]} of {copy[2]} clues), a copy "
+                f"filing would refuse; the record stays, unsolved")
+    return None
+
+
 def main(argv):
     if argv[:1] == ["implausible"] and len(argv) == 2:
         record = read(argv[1])
-        why = implausible(record) if record else None
+        why = not_solvable_why(record) if record else None
         if why:
-            print(f"{argv[1]}: no grid can hold this clue list: {why}")
+            print(f"{argv[1]}: {why}")
             return 1
         return 0
     if argv[:1] == ["list"]:
