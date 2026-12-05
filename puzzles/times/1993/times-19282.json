@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 26-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "BULLETIN",
    "1-down": "BUCKLE",
@@ -48,6 +48,9 @@
    "28-across": "PLATYPUS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,37 @@
     "text": "Report gun requires this to produce one",
     "enumeration": "8"
    },
-   "solution": "BULLETIN"
+   "solution": "BULLETIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Report",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BULLET IN",
+     "parts": [
+      {
+       "words": "gun requires this to produce one",
+       "at": 7,
+       "note": "a report is also the bang of a shot, and a gun gives one only when it is loaded with a round of ammunition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weapon has to have something before it can fire with a bang.",
+     "walkthrough": "'one' points back to 'Report', which there means the bang of a gun; the definition takes its other sense, a piece of news.",
+     "definitionFit": "Both are short official statements of news, such as a broadcaster gives on the hour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Report"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +108,42 @@
     "text": "Money the French make fast",
     "enumeration": "6"
    },
-   "solution": "BUCKLE"
+   "solution": "BUCKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make fast",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "BUCK",
+       "note": "a buck is a dollar, and 'a quick buck' is money in general"
+      },
+      {
+       "words": "the French",
+       "at": 6,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France get rich quickly.",
+     "walkthrough": "'fast' means firmly fixed, not quickly, and 'the French' is a word, not a people.",
+     "definitionFit": "Both mean to fasten, as with a belt or a strap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +157,36 @@
     "text": "Most ignorant in America, however",
     "enumeration": "9"
    },
-   "solution": "LEASTWISE"
+   "solution": "LEASTWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in America, however",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LEAST WISE",
+     "parts": [
+      {
+       "words": "Most ignorant",
+       "at": 0,
+       "note": "the most ignorant person has less wisdom than anyone else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is the worst informed, though only in the United States.",
+     "walkthrough": "'in America' belongs to the definition, marking a word that is chiefly used in the United States.",
+     "definitionFit": "It is a chiefly US adverb meaning 'at any rate', used to qualify what has just been said."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "America"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +200,39 @@
     "text": "Re-designed a slicer for cakes",
     "enumeration": "7"
    },
-   "solution": "ECLAIRS"
+   "solution": "ECLAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cakes",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Re-designed",
+       "at": 0,
+       "note": "something re-designed is given a new layout, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a slicer",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody improved a kitchen gadget that cuts up sponges and gateaux.",
+     "definitionFit": "They are fingers of choux pastry filled with cream and topped with chocolate icing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +246,42 @@
     "text": "Children in one's charge",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one's",
+       "at": 12,
+       "gives": "IS",
+       "note": "one is I, and the 's is kept"
+      },
+      {
+       "words": "charge",
+       "at": 18,
+       "gives": "SUE",
+       "note": "to charge someone is to bring a case against them, or sue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is responsible for looking after youngsters.",
+     "walkthrough": "'charge' is a legal action here, not care or custody.",
+     "definitionFit": "In legal language the word means a person's offspring, as in 'died without' any."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +295,57 @@
     "text": "Sack for Cockney and foreign bird",
     "enumeration": "6"
    },
-   "solution": "AVOCET"
+   "solution": "AVOCET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "for Cockney",
+         "at": 5,
+         "note": "a Cockney, a working-class Londoner, traditionally drops the H at the start of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sack",
+         "at": 0,
+         "gives": "HAVOC",
+         "note": "sack is the plundering of a captured town, the widespread destruction called havoc"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "and foreign",
+       "at": 17,
+       "gives": "ET",
+       "note": "et is the French (and Latin) word for and"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner gets a bag, along with an exotic bird.",
+     "walkthrough": "'for Cockney' drops the H. 'Sack' is plunder, not a bag, and 'foreign' describes the word 'and', not the bird.",
+     "definitionFit": "It is a black and white wader with a long upturned bill, the emblem of Britain's RSPB."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foreign"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +359,41 @@
     "text": "State handout for a tramp",
     "enumeration": "7"
    },
-   "solution": "VAGRANT"
+   "solution": "VAGRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tramp",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "State",
+       "at": 0,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state of Virginia"
+      },
+      {
+       "words": "handout",
+       "at": 6,
+       "gives": "GRANT",
+       "note": "a grant is money given out, often by a government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homeless person is given a government benefit.",
+     "definitionFit": "Both are people with no settled home who wander from place to place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +407,57 @@
     "text": "Starts to correspond; in the end, serves summons",
     "enumeration": "5"
    },
-   "solution": "CITES"
+   "solution": "CITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "summons",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Starts to",
+       "at": 0,
+       "note": "the starts of words are their opening letters, one from each"
+      }
+     ],
+     "parts": [
+      {
+       "words": "correspond",
+       "at": 10
+      },
+      {
+       "words": "in",
+       "at": 22
+      },
+      {
+       "words": "the",
+       "at": 25
+      },
+      {
+       "words": "end",
+       "at": 29
+      },
+      {
+       "words": "serves",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begins by writing letters and finally delivers a court order.",
+     "walkthrough": "'summons' looks like a noun after 'serves', but it is a verb: 'he summons a witness'.",
+     "definitionFit": "Both are verbs for ordering someone to appear in a court of law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "summons"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +471,49 @@
     "text": "Building a belief about people",
     "enumeration": "8"
    },
-   "solution": "TENEMENT"
+   "solution": "TENEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "belief",
+       "at": 11,
+       "gives": "TENET",
+       "note": "a tenet is a belief or principle"
+      },
+      {
+       "words": "people",
+       "at": 24,
+       "gives": "MEN",
+       "note": "men is an old general word for people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is forming an opinion of the human race.",
+     "walkthrough": "'about' puts the belief around the people. 'Building' looks like a verb, but it is a noun.",
+     "definitionFit": "It is a large block divided into flats, familiar in Glasgow and New York."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Building"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +527,49 @@
     "text": "Rejected players before a match",
     "enumeration": "8"
    },
-   "solution": "CASTAWAY"
+   "solution": "CASTAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rejected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 17,
+       "note": "before means ahead of, so one part stands in front of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "players",
+       "at": 9,
+       "gives": "CAST",
+       "note": "players are actors, and the actors in a play are its cast"
+      },
+      {
+       "words": "a match",
+       "at": 24,
+       "gives": "AWAY",
+       "note": "a match on the opponents' ground is called an away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some team members were dropped ahead of a game.",
+     "walkthrough": "'before' sets the order. The players are on a stage, not a pitch.",
+     "definitionFit": "Used as an adjective, it means thrown aside as worthless or unwanted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +589,47 @@
      }
     ]
    },
-   "solution": "CHARLESLAUGHTON"
+   "solution": "CHARLESLAUGHTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 27,
+       "note": "during means in the course of, so one part comes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dance",
+       "at": 34,
+       "gives": "CHARLESTON",
+       "note": "the Charleston is a lively dance of the 1920s"
+      },
+      {
+       "words": "merriment",
+       "at": 17,
+       "gives": "LAUGH",
+       "note": "merriment is fun, as in 'we did it for a laugh'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer acts cheerful while people are dancing.",
+     "definitionFit": "He was the English-born film star who played Quasimodo and won an Oscar as Henry VIII."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +643,70 @@
     "text": "Non-professional race held Englishman's first in the grid -",
     "enumeration": "7"
    },
-   "solution": "LATTICE"
+   "solution": "LATTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grid",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "held",
+         "at": 22,
+         "note": "held means kept in its grasp, so one part keeps another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Non-professional",
+         "at": 0,
+         "gives": "LAIC",
+         "note": "laic means lay, not belonging to a profession or to the clergy"
+        },
+        {
+         "words": "race",
+         "at": 17,
+         "gives": "TT",
+         "note": "TT is the Tourist Trophy, the motorcycle races on the Isle of Man"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 40,
+         "note": "first asks for the opening letter of the word it goes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Englishman's",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In an amateur motor race, the English driver starts at the front.",
+     "walkthrough": "'held' puts the race inside the non-professional word, and 'first' takes an opening letter. 'Grid' suggests the starting positions in motor racing, but here it is a criss-cross pattern.",
+     "definitionFit": "Each is a framework of crossed strips or lines with regular gaps between them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grid"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +720,61 @@
     "text": "…raced through the majority on the way back, crossing bar",
     "enumeration": "7"
    },
-   "solution": "TRANSOM"
+   "solution": "TRANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crossing bar",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "through",
+       "at": 7,
+       "note": "through means passing in among something, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on the way back",
+         "at": 28,
+         "note": "on the way back means travelling in the return direction, so the letters run from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the majority",
+         "at": 15,
+         "gives": "MOST",
+         "note": "the majority is the greater part, or most"
+        }
+       ]
+      },
+      {
+       "words": "raced",
+       "at": 1,
+       "gives": "RAN",
+       "note": "someone who raced ran"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor overtakes most of the field on the return leg, passing a bar.",
+     "walkthrough": "'on the way back' turns MOST into TSOM, and 'through' puts the racing word inside it. 'Crossing' describes the bar.",
+     "definitionFit": "It is a horizontal beam set across a window or the top of a door."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crossing"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +788,57 @@
     "text": "Propeller beginning to spin, plane's personnel go round it",
     "enumeration": "8"
    },
-   "solution": "AIRSCREW"
+   "solution": "AIRSCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Propeller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go round it",
+       "at": 47,
+       "note": "to go round something is to surround it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plane's personnel",
+       "at": 29,
+       "gives": "AIRCREW",
+       "note": "the people who work on board a plane are its aircrew"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 10,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spin",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As the propeller starts turning, the plane's staff walk round it.",
+     "definitionFit": "It is a chiefly British name for the rotating blades that drive an aircraft forward."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -260,10 +849,64 @@
    },
    "length": 8,
    "clue": {
-    "text": "Holding family tree up to light ' again",
+    "text": "Holding family tree up to light again",
     "enumeration": "8"
    },
-   "solution": "REKINDLE"
+   "solution": "REKINDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light again",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Holding",
+       "at": 0,
+       "note": "holding means having in its grasp, so one part has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 20,
+         "note": "in a down clue, up means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 15,
+         "gives": "ELDER",
+         "note": "an elder is a small tree with white flowers and dark berries"
+        }
+       ]
+      },
+      {
+       "words": "family",
+       "at": 8,
+       "gives": "KIN",
+       "note": "kin are family, one's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises a chart of their ancestors to the window for another look.",
+     "walkthrough": "'family tree' splits in two: 'up' turns ELDER into REDLE, and 'Holding' puts the family inside it.",
+     "definitionFit": "Both mean to set a fire burning once more after it has gone out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +920,41 @@
     "text": "Old letter representing North",
     "enumeration": "5"
    },
-   "solution": "THORN"
+   "solution": "THORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "representing",
+       "at": 11,
+       "note": "re-presenting is presenting again in a new form, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "North",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient character stands for the direction at the top of a map.",
+     "walkthrough": "'representing' is read as 're-presenting' and marks an anagram. 'North' wants to be N; here all its letters are used.",
+     "definitionFit": "It is the Old English character for the 'th' sound, no longer in the alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "representing"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +968,41 @@
     "text": "Title: \"No whisper must get out\"",
     "enumeration": "9"
    },
-   "solution": "OWNERSHIP"
+   "solution": "OWNERSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "must get out",
+       "at": 19,
+       "note": "getting out is escaping from a fixed position, so the letters leave their places and form a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No whisper",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book or film is named after a strict demand for secrecy.",
+     "walkthrough": "'must get out' marks an anagram. 'Title' is the legal term, not the name of a work.",
+     "definitionFit": "In law, both mean the right to possess a property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Title"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,6 +1015,49 @@
    "clue": {
     "text": "David is briefly taken in by a fortune-teller",
     "enumeration": "8"
+   },
+   "solution": "PSALMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "David",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 17,
+       "note": "what is taken in by something goes inside it, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fortune-teller",
+       "at": 31,
+       "gives": "PALMIST",
+       "note": "a palmist tells fortunes by reading the lines on a hand"
+      },
+      {
+       "words": "is briefly",
+       "at": 6,
+       "gives": "S",
+       "note": "is shortens to 's, as in 'he's'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is fooled for a moment by somebody who claims to see the future.",
+     "walkthrough": "'taken in by' means put inside, not fooled, and 'briefly' shortens the word 'is'.",
+     "definitionFit": "The biblical king is traditionally credited with writing many of the sacred songs in the Old Testament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
    }
   },
   {
@@ -318,7 +1072,43 @@
     "text": "The P.M.'s about to nap",
     "enumeration": "5"
    },
-   "solution": "SLEEP"
+   "solution": "SLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nap",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean facing the other way, as in 'about turn', so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The P.M.'s",
+       "at": 0,
+       "gives": "PEELS",
+       "note": "Sir Robert Peel was a British prime minister of the 1830s and 1840s, and the 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the government is on the point of dozing off.",
+     "walkthrough": "'about' looks like part of 'about to', but it marks a reversal. Any prime minister might be meant; this one, Peel, held office in Victorian Britain.",
+     "definitionFit": "Both mean to be in a state of slumber, a nap being a short one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1122,40 @@
     "text": "Bill needs new back door",
     "enumeration": "7"
    },
-   "solution": "POSTERN"
+   "solution": "POSTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "back door",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "POSTER",
+       "note": "a bill is a printed notice stuck on a wall, as in 'Post no bills'"
+      },
+      {
+       "words": "new",
+       "at": 11,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill has to replace the rear entrance to his house.",
+     "definitionFit": "It is a small rear or side entrance, especially in a castle or fort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1169,41 @@
     "text": "From disc-jockeys to newsreaders, all depends on this",
     "enumeration": "8"
    },
-   "solution": "KEYSTONE"
+   "solution": "KEYSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all depends on this",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "From",
+       "at": 0,
+       "note": "from says the letters are to be taken out of the text that follows, as one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disc-jockeys to newsreaders",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone on the radio, whether playing records or reading the news, relies on one thing.",
+     "walkthrough": "'From' looks like the start of a range of people ('from A to B'), but it marks a hidden word.",
+     "definitionFit": "It is the central wedge at the top of an arch, locking the other blocks in place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "From"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1217,49 @@
     "text": "Folk in the wrong worry, excessively",
     "enumeration": "7"
    },
-   "solution": "TORMENT"
+   "solution": "TORMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worry, excessively",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wrong",
+       "at": 8,
+       "gives": "TORT",
+       "note": "a tort is a civil wrong in law, one for which a person can be sued"
+      },
+      {
+       "words": "Folk",
+       "at": 0,
+       "gives": "MEN",
+       "note": "folk are people, or men in the old general sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who are to blame fret far too much.",
+     "walkthrough": "'in' puts the folk inside the wrong, which is a legal one.",
+     "definitionFit": "To pester or distress someone to an extreme degree is to cause them anguish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1273,42 @@
     "text": "Conifer spoken of in island",
     "enumeration": "6"
    },
-   "solution": "CYPRUS"
+   "solution": "CYPRUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CYPRUS",
+     "indicators": [
+      {
+       "text": "spoken of",
+       "at": 8,
+       "note": "something spoken is heard, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Conifer",
+       "at": 0,
+       "gives": "CYPRESS",
+       "note": "a cypress is a tall, dark evergreen conifer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People on an island talk about an evergreen tree.",
+     "definitionFit": "It lies in the eastern Mediterranean, south of Turkey, with Nicosia as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1322,60 @@
     "text": "Cat dosed with vitamin is thickening",
     "enumeration": "7"
    },
-   "solution": "LIAISON"
+   "solution": "LIAISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thickening",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dosed with",
+       "at": 4,
+       "note": "to be dosed with something is to have it put inside you, so one part takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cat",
+       "at": 0,
+       "gives": "LION",
+       "note": "a lion is a big cat"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "vitamin",
+         "at": 15,
+         "gives": "A",
+         "note": "A is one of the vitamins"
+        },
+        {
+         "words": "is",
+         "at": 23,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet given a food supplement is putting on weight.",
+     "walkthrough": "'dosed with' puts the vitamin and 'is' inside the cat. The definition is a cookery term.",
+     "definitionFit": "In cookery it is the binding of a sauce, often with egg yolks and cream."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thickening"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,6 +1388,11 @@
    "clue": {
     "text": "Player-manager has no following Hang Ireland",
     "enumeration": "5"
+   },
+   "solution": "ACTOR",
+   "annotationWithheld": {
+    "why": "Held as 'Player-manager has no following Hang Ireland': 'Hang Ireland' looks like text run on from elsewhere on the page, and no scan is available here to confirm the printed clue. Without it the clue parses: Player = ACTOR, FACTOR (manager) less F (following).",
+    "clue": "Player-manager has no following Hang Ireland"
    }
   },
   {
@@ -415,7 +1407,40 @@
     "text": "Graphically describe harbour-light",
     "enumeration": "7"
    },
-   "solution": "PORTRAY"
+   "solution": "PORTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graphically describe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "harbour",
+       "at": 21,
+       "gives": "PORT",
+       "note": "a port is a harbour"
+      },
+      {
+       "words": "light",
+       "at": 29,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a vivid account of the beacon that guides ships in.",
+     "definitionFit": "Both mean to depict someone or something vividly, in words or in a picture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1454,57 @@
     "text": "Search for victims for each heartless bird of prey",
     "enumeration": "5"
    },
-   "solution": "PROWL"
+   "solution": "PROWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search for victims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 28,
+         "note": "heartless means without a heart, so the middle letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for each",
+         "at": 19,
+         "gives": "PER",
+         "note": "per means for each, as in 'ten pounds per person'"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "bird of prey",
+       "at": 38,
+       "gives": "OWL",
+       "note": "an owl is a bird of prey that hunts at night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cruel hawks must all be supplied with something to hunt.",
+     "walkthrough": "'heartless' seems to describe the bird, but it removes the middle letter of PER.",
+     "definitionFit": "Both mean to move about stealthily looking for prey, as a burglar or a tiger does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1528,41 @@
      }
     ]
    },
-   "solution": "INTHEALTOGETHER"
+   "solution": "INTHEALTOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get to work",
+       "at": 24,
+       "note": "to get to work is to become active and start moving, so the letters shift into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earth, letting hoe",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener clears the soil so that a tool can be used on it.",
+     "walkthrough": "'get to work' marks an anagram. 'Bare' seems to describe the soil, but it stands alone as the definition.",
+     "definitionFit": "The phrase is a humorous British way of saying naked, wearing no clothes at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bare"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,6 +1575,29 @@
    "clue": {
     "text": "Power for a section of Ireland",
     "enumeration": "6"
+   },
+   "solution": "TYRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Power",
+      "at": 0,
+      "meaning": "a film star with the surname Power, who played Zorro in 1940"
+     },
+     {
+      "text": "a section of Ireland",
+      "at": 10,
+      "meaning": "one of the six counties of Northern Ireland, west of Lough Neagh"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The first names the Hollywood star of The Mark of Zorro by his surname; the second is a county in Ulster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Power"
+    }
    }
   },
   {
@@ -480,7 +1612,40 @@
     "text": "Antipodean egg-producer provides supply at random",
     "enumeration": "8"
    },
-   "solution": "PLATYPUS"
+   "solution": "PLATYPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antipodean egg-producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "random",
+       "at": 43,
+       "note": "at random means in no fixed order, so the letters may fall anywhere"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supply at",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian poultry farmer delivers eggs at irregular times.",
+     "definitionFit": "It is an Australian mammal, one of the very few that lay eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "egg-producer"
+    }
+   }
   }
  ]
 }
