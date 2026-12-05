@@ -30,4 +30,16 @@ words += [(4005 + k % 2 * 12, 4158 + 21 * k, 4043, 4178 + 21 * k, "SO") for k in
 check("widened to the fourth column", fa.widen_right(words, 4044, 4147, 4502), 4244)
 check("no slivers, no widening", fa.widen_right(words[:-8], 4044, 4147, 4502), None)
 check("one number column only", fa.widen_right([w for w in words if w[0] != 3245 and w[0] != 3495], 4044, 4147, 4502), None)
+# 1943-06-24: the second column's lines run their glued numbers and words ("13Equipmentmadefrom24") to the edge with the
+# third column's number slivers; the wide line is no sliver, so the heads left of the slivers are still the two columns.
+glued = []
+for col, x in enumerate((3511, 3877)):
+    for k in range(5):
+        y = 4640 + 50 * k
+        glued.append((x, y, x + 150, y + 22, f"{k + 1 + 5 * col}Clue words"))
+glued.append((3875, 4638, 4269, 4666, "13Equipmentmadefrom24"))
+glued += [(4240, 4681 + 25 * k, 4269, 4708 + 25 * k, str(25 + k)) for k in range(5)]
+check("glued run-on line is no sliver", fa.widen_right(glued, 4270, 4633, 4990), 4605)
+moved = [(w[0] + 120,) + w[1:] if w[4].isdigit() else w for w in glued]
+check("slivers not the next column of the pitch", fa.widen_right(moved, 4270, 4633, 4990), None)
 sys.exit(1 if BAD else 0)

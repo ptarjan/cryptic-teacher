@@ -6225,7 +6225,14 @@ def widen_right(words, x1, top, bottom):
     cut = [w for w in words if w[2] >= x1 - edge and w[0] < x1 - edge and top <= w[1] <= bottom]
     if len(cut) < crop_window.CUT:
         return None
-    start = min(w[0] for w in cut)
+    # The slivers are the boxes that began in the column the edge cut: a box begun further left that runs to the edge is a
+    # line of the column before it, its number glued to its words and a clue's reference run on past the edge
+    # ("13Equipmentmadefrom24", 1943-06-24 x 3875-4269), which would hide that column's numbers from the heads.
+    last = max(w[0] for w in cut)
+    slivers = [w for w in cut if last - w[0] <= INDY_COLUMN_SNAP]
+    if len(slivers) < crop_window.CUT:
+        return None
+    start = min(w[0] for w in slivers)
     groups = [g for g in indy_starts(words, 0, start - INDY_COLUMN_SNAP, top, bottom) if len(g) >= INDY_COLUMN_MIN]
     heads = [g[len(g) // 2] for g in groups]
     if len(heads) < WIDEN_HEADS or any(b - a < 150 for a, b in zip(heads, heads[1:])):
@@ -6234,8 +6241,11 @@ def widen_right(words, x1, top, bottom):
     pitch = pitch[len(pitch) // 2]
     if any(abs((b - a) - pitch) > 0.25 * pitch for a, b in zip(heads, heads[1:])):
         return None
+    if abs(start - (heads[-1] + pitch)) > 0.25 * pitch:
+        return None  # the slivers are not the next column of the pitch
     right = heads[-1] + 2 * pitch - INDY_UNDER_GAP
-    return right if x1 < right <= x1 + pitch else None
+    # A column the edge cut leaves most of itself past it: a gain under half a pitch is the same window read again.
+    return right if x1 + pitch / 2 <= right <= x1 + pitch else None
 
 
 def unread_numbers(grid, cols):
