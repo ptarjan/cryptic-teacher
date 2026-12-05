@@ -129,14 +129,19 @@ def heading_of(line):
 
 #: What a clue's count may hold, OCR'd: digits, S for 5, I or l for 1.
 COUNT_BODY = r"[\dSIl,.\- ]"
+#: What a count may say after its total about the answer's words, as the print
+#: spells it ("(11, 2 words)", "(10, two words)", "(8, hyphenated)"): the clue
+#: is closed by it, and enumeration.worded() reads it as such, so its figure is
+#: never a second part of the count. Its text keeps it as printed.
+COUNT_WORDS = r"(?:\s*,\s*(?:\d|two|three|four|five|six|seven|eight)\s+words|\s*,\s*hyphenated)"
 #: A closed count ending a line ("(8)", "(3,7)."), the bracket's body read badly.
-_COUNT_CLOSED_END = re.compile(rf"\(\s*{COUNT_BODY}{{1,9}}\)\W{{0,2}}$")
+_COUNT_CLOSED_END = re.compile(rf"\(\s*{COUNT_BODY}{{1,9}}(?:{COUNT_WORDS})?\)\W{{0,2}}$")
 #: A line that is only the tail of a count the line before opened ("3, 5)." under
 #: "took second innings (5, 2,": Gale 1952-10-03's 5 down): the clue ends there, so
 #: the next line with no number is a clue whose number was lost, as after "(7).".
 COUNT_TAIL_LINE = re.compile(r"^\d[\d,.\- ]{0,8}\)\W{0,2}$")
 #: A count closing a line, its bracket maybe torn: "(8)", "(8", "(3,7)".
-COUNT_END = re.compile(rf"\(\s*{COUNT_BODY}{{1,9}}\)?\W{{0,2}}$")
+COUNT_END = re.compile(rf"\(\s*{COUNT_BODY}{{1,9}}(?:{COUNT_WORDS})?\)?\W{{0,2}}$")
 #: A closed count with text after it: the next clue ran on.
 COUNT_INSIDE = re.compile(rf"\(\s*{COUNT_BODY}*\)\s*\S")
 

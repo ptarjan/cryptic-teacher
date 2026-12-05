@@ -20121,6 +20121,51 @@ INDY_SUNDAY_BARRED_END = "2000"
 IOS_WORDS_COUNT = re.compile(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*[,.]\s*\d\s+w[a-z]{3,4}\s*\)")
 
 
+#: Letters of the words before a printed words count that name its clue ("surplus cart" in "carried off by a surplus
+#: cart (11, 2 words)").
+WORDED_TAIL = 14
+
+
+def worded_counts(texts):
+    """{tail: "(11, 2 words)"}: each printed count of words (IOS_WORDS_COUNT) in the readings `texts` (name -> list text),
+    keyed by the last WORDED_TAIL letters of the words before it. A tail the readings print with two different counts
+    is left out, and so is one too short to name a clue."""
+    found, clash = {}, set()
+    for t in texts.values():
+        for m in IOS_WORDS_COUNT.finditer(t or ""):
+            tail = re.sub(r"[^a-z0-9]", "", re.sub(r"\s+", "", (t[:m.start()] or "").lower()))[-WORDED_TAIL:]
+            shown = re.sub(r"\s+", " ", m.group(0)).replace("( ", "(").replace(" )", ")")
+            shown = re.sub(r"\s*,\s*", ", ", shown)
+            if len(tail) < WORDED_TAIL // 2:
+                continue
+            if found.setdefault(tail, shown) != shown:
+                clash.add(tail)
+    return {k: v for k, v in found.items() if k not in clash}
+
+
+def restore_worded(puzzle, worded):
+    """`puzzle` with the printed count of words put back on the clues whose words end as `worded` (worded_counts) says:
+    the print's "(11, 2 words)" stays in the clue's text and the bare total the reading was given is not an
+    enumeration (enumeration.WORDED; 1,403 of the 1,407 filed Azeds and Beelzebubs that have one). A clue that names
+    two tails, or whose text already ends in a count of words, is left as it is."""
+    for e in puzzle["entries"]:
+        clue = e["clue"]
+        text = clue.get("text") or ""
+        if not text or enumeration.worded(text):
+            continue
+        letters = re.sub(r"[^a-z0-9]", "", text.lower())
+        hits = [v for k, v in worded.items() if letters.endswith(k)]
+        if len(hits) != 1:
+            continue
+        total = re.match(r"\(\s*(\d+)", hits[0]).group(1)
+        if clue.get("enumeration") not in (None, total):
+            continue
+        clue["text"] = f"{text} {hits[0]}"
+        clue.pop("enumeration", None)
+        clue.pop("countFrom", None)
+    return puzzle
+
+
 def ios_fitted(gpath, grid, texts, frame=False):
     """The Beelzebub grid at `gpath` with its unsure bars decided by the clue lists of `texts` (the reading that
     lists the most clues, ios_barred.fit_rows), when that moves `grid`; else None. `frame`: the crop is the grid's
@@ -22486,8 +22531,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     if paper.key == "galeindependent":
         texts = {k: banner_cut(t) for k, t in texts.items()}
     # A Beelzebub's bars read from the lists too: the bar set whose lights lie on the listed numbers and lengths.
+    worded = {}
     if four or indy_sunday_beside(paper, d, gbox, kind) or paper.key == "galeindysunday":
-        # "(12, 2 words)": the count of words, in a digit, is the print's (clue_text.WORDS_COUNT's "two words").
+        # "(12, 2 words)": the count of words, in a digit, is the print's (clue_text.WORDS_COUNT's "two words"). The
+        # readings are parsed with the bare total, and the count of words goes back on the filed clue (restore_worded).
+        worded = worded_counts(texts)
         texts = {k: IOS_WORDS_COUNT.sub(r"(\1)", t) for k, t in texts.items()}
     if g and (four or indy_sunday_beside(paper, d, gbox, kind) or kind == "iosframe"):
         fitted = ios_fitted(gpath, g, texts, kind == "iosframe")
@@ -22847,6 +22895,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         verdict["blank"] = blank
     puzzle = build(n, day, grid, how, laid, edition_of(d, found), leaf, series=filing_series(paper),
                    name=paper.name.format(n), url=page_url(d, found, leaf), printed=alike)
+    if worded:
+        restore_worded(puzzle, worded)
     setter = byline(img, hit, filing_series(paper), day)
     if setter:
         puzzle["setter"] = setter
