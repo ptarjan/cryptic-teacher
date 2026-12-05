@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 26-across",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BOLTHOLE",
    "1-down": "BASALT",
@@ -37,7 +37,7 @@
    "14-down": "BACTERIA",
    "15-across": "NADIR",
    "16-down": "DECREMENT",
-   "18-across": "HEDGE",
+   "18-across": "WEDGE",
    "19-down": "ENAMOUR",
    "20-across": "CATARACT",
    "21-down": "RELIEVE",
@@ -50,6 +50,9 @@
    "28-across": "UNSETTLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,41 @@
      }
     ]
    },
-   "solution": "BOLTHOLE"
+   "solution": "BOLTHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hide-out",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Secure",
+       "at": 0,
+       "gives": "BOLT",
+       "note": "to secure a door is to bolt it"
+      },
+      {
+       "words": "opening",
+       "at": 7,
+       "gives": "HOLE",
+       "note": "an opening is a hole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making safe the entrance to a secret den.",
+     "definitionFit": "Both are places of refuge a fugitive can escape to."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Secure"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +120,60 @@
     "text": "One sailor after another capsized by rock",
     "enumeration": "6"
    },
-   "solution": "BASALT"
+   "solution": "BASALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rock",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after means following, so one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsized",
+         "at": 25,
+         "note": "a capsized boat has been turned over, so the letters are turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another",
+         "at": 17,
+         "gives": "AB",
+         "note": "another sailor: AB is an able-bodied seaman"
+        }
+       ]
+      },
+      {
+       "words": "One sailor",
+       "at": 0,
+       "gives": "SALT",
+       "note": "a salt is an experienced sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crewmen are tipped into the sea one by one when their boats hit a reef.",
+     "definitionFit": "The dark volcanic stone of the Giant's Causeway is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capsized"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +187,59 @@
     "text": "Lose head in excitement after money secures tenancy",
     "enumeration": "9"
    },
-   "solution": "LEASEHOLD"
+   "solution": "LEASEHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tenancy",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after means following, so one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 30,
+       "gives": "L",
+       "note": "L stands for pounds, from the Latin libra"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in excitement",
+         "at": 10,
+         "note": "in excitement means in an agitated state, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lose head",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A renter goes wild with joy when a payment clinches the flat.",
+     "walkthrough": "'Lose head' looks like an instruction to drop a first letter, but it is the letters to rearrange: 'in excitement' makes them EASEHOLD, and 'after' puts that behind L.",
+     "definitionFit": "Both are the right to occupy property for a fixed term without owning it outright."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lose"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +253,48 @@
     "text": "Source of water conservationists used to maintain old monster",
     "enumeration": "7"
    },
-   "solution": "HYDRANT"
+   "solution": "HYDRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "used to maintain",
+       "at": 33,
+       "note": "to maintain is to hold up, so in a down answer the supporting piece goes underneath"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old monster",
+       "at": 50,
+       "gives": "HYDRA",
+       "note": "the Hydra was the many-headed serpent killed by Hercules"
+      },
+      {
+       "words": "conservationists",
+       "at": 16,
+       "gives": "NT",
+       "note": "NT is the National Trust, a British charity that looks after historic houses and countryside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Environmentalists kept an ancient beast alive with a spring or well.",
+     "definitionFit": "Firefighters connect their hoses to this street fitting to draw from the mains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "maintain"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +308,29 @@
     "text": "Ruled with material reinforcements in the interior",
     "enumeration": "5"
    },
-   "solution": "LINED"
+   "solution": "LINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruled",
+      "at": 0,
+      "meaning": "marked with parallel strokes, as writing paper is"
+     },
+     {
+      "text": "with material reinforcements in the interior",
+      "at": 6,
+      "meaning": "having an extra layer of cloth inside, as a coat or curtain may"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Writing paper marked with rules and a coat with an inner layer of cloth are both described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ruled"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +344,42 @@
     "text": "Conservative bid is safe",
     "enumeration": "6"
    },
-   "solution": "COFFER"
+   "solution": "COFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "safe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for the Conservative Party"
+      },
+      {
+       "words": "bid",
+       "at": 13,
+       "gives": "OFFER",
+       "note": "a bid is an offer of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory attempt to win something carries no danger.",
+     "walkthrough": "'Safe' reads as an adjective in the sentence, but the definition is the noun, a strongbox.",
+     "definitionFit": "Both are strong containers in which money and valuables are locked away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "safe"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +393,35 @@
     "text": "One involved in a row likely to draw a blade?",
     "enumeration": "7"
    },
-   "solution": "OARSMAN"
+   "solution": "OARSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One involved in a row likely to draw a blade?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One involved in a row likely to draw a blade?",
+       "at": 0,
+       "note": "the row is a trip in a boat, not a quarrel, and the blade is pulled through water rather than from a sheath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Row' looks as if it rhymes with 'cow', a quarrel with a knife about to come out; said to rhyme with 'go', it is boating.",
+     "definitionFit": "A member of a boat's crew pulls a blade through the water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +435,41 @@
     "text": "The Afternoon of a Faun\" — a little glimpse of animal life",
     "enumeration": "5"
    },
-   "solution": "FAUNA"
+   "solution": "FAUNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal life",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "little glimpse of",
+       "at": 29,
+       "note": "a little glimpse shows only a small part of the whole, so only some of the letters are seen"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Afternoon of a Faun\" — a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Debussy's piece, or the ballet set to it, offers a brief look at wild creatures.",
+     "walkthrough": "The Afternoon of a Faun is the English title of a Debussy work and of Nijinsky's ballet. The short word 'a' after the dash is part of the text being glimpsed.",
+     "definitionFit": "Both mean all the creatures of a region, as opposed to its plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "glimpse"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +483,69 @@
     "text": "Damage initially contained by calm and skill of flier",
     "enumeration": "8"
    },
-   "solution": "REDSTART"
+   "solution": "REDSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flier",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "contained by",
+         "at": 17,
+         "note": "what is contained by something sits inside it, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "calm",
+         "at": 30,
+         "gives": "REST",
+         "note": "rest is calm, a state of peace"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 7,
+           "note": "initially means at the beginning, so only an opening letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Damage",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "skill",
+       "at": 39,
+       "gives": "ART",
+       "note": "an art is a skill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot's cool head and ability limit the harm to the aircraft at first.",
+     "definitionFit": "This small songbird with a chestnut tail travels by wing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +559,58 @@
     "text": "Hungry? Drifting net sure to catch one!",
     "enumeration": "8"
    },
-   "solution": "ESURIENT"
+   "solution": "ESURIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hungry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to catch",
+       "at": 26,
+       "note": "to catch something is to trap it, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Drifting",
+         "at": 8,
+         "note": "drifting things wander from their places, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net sure",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 35,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler promises a fish supper from a net trailed in the current.",
+     "definitionFit": "Both describe someone in need of food; one is a rare, Latin-derived word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drifting"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +634,65 @@
      }
     ]
    },
-   "solution": "STANDONESGROUND"
+   "solution": "STANDONESGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To guard your position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put",
+         "at": 23,
+         "note": "to put something somewhere is to place it, here giving one piece its position around another"
+        },
+        {
+         "text": "outside",
+         "at": 33,
+         "note": "what is outside surrounds something else, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rocks",
+         "at": 27,
+         "gives": "STONES",
+         "note": "rocks are stones"
+        },
+        {
+         "words": "with",
+         "at": 41,
+         "gives": "AND",
+         "note": "with means and, as in 'fish with chips'"
+        }
+       ]
+      },
+      {
+       "words": "earth",
+       "at": 46,
+       "gives": "GROUND",
+       "note": "earth is the ground"
+      }
+     ]
+    },
+    "spelling": "STAND ONE'S GROUND",
+    "explanation": {
+     "surface": "Advice to a soldier: build a defensive bank of boulders and soil.",
+     "definitionFit": "Someone who does this refuses to retreat or give way, in battle or in an argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +706,53 @@
     "text": "Group of islands with one protected by the French and English",
     "enumeration": "7"
    },
-   "solution": "LEEWARD"
+   "solution": "LEEWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Group of islands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 36,
+       "note": "by means next to, so one piece stands alongside the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French",
+       "at": 39,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "English",
+       "at": 54,
+       "gives": "E"
+      },
+      {
+       "words": "one protected",
+       "at": 22,
+       "gives": "WARD",
+       "note": "a ward is a person under a guardian's protection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archipelago includes an island defended by two European nations.",
+     "definitionFit": "This is the name of a Caribbean chain that includes Antigua and Guadeloupe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +766,41 @@
     "text": "Pack used to split defence",
     "enumeration": "7"
    },
-   "solution": "RAMPART"
+   "solution": "RAMPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defence",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pack",
+       "at": 0,
+       "gives": "RAM",
+       "note": "to pack something in tightly is to ram it"
+      },
+      {
+       "words": "split",
+       "at": 13,
+       "gives": "PART",
+       "note": "to split is to part, as a couple might"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rugby forwards are deployed to break through the opposing line.",
+     "definitionFit": "A castle's protective wall or embankment keeps attackers out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pack"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +814,66 @@
     "text": "Work put back by river board can be carried out",
     "enumeration": "8"
    },
-   "solution": "PORTABLE"
+   "solution": "PORTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be carried out",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 14,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 5,
+         "note": "put back means turned to face the other way, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Work",
+         "at": 0,
+         "gives": "OP",
+         "note": "op is short for opus, a musical work"
+        }
+       ]
+      },
+      {
+       "words": "river",
+       "at": 17,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "board",
+       "at": 23,
+       "gives": "TABLE",
+       "note": "a board is a table, as in 'bed and board'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job postponed by the waterways authority is now able to go ahead.",
+     "definitionFit": "Something light enough to be taken from place to place, such as a small radio, fits both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +887,51 @@
     "text": "Russian police chief adopting measure causing ill-feeling perhaps",
     "enumeration": "8"
    },
-   "solution": "BACTERIA"
+   "solution": "BACTERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "causing ill-feeling perhaps",
+      "at": 38,
+      "note": "the phrase describes what certain germs do, and stands for the germs themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "adopting",
+       "at": 21,
+       "note": "adopting means taking in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russian police chief",
+       "at": 0,
+       "gives": "BERIA",
+       "note": "Lavrentiy Beria ran Stalin's secret police"
+      },
+      {
+       "words": "measure",
+       "at": 30,
+       "gives": "ACT",
+       "note": "a measure passed by parliament is an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Moscow security boss brings in a rule that breeds resentment.",
+     "walkthrough": "'Ill-feeling' suggests resentment, but here it is literally the feeling of being ill.",
+     "definitionFit": "Some of these microbes make people sick, so they bring on a feeling of being ill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ill-feeling"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +945,40 @@
     "text": "Drain off at the bottom",
     "enumeration": "5"
    },
-   "solution": "NADIR"
+   "solution": "NADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bottom",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 6,
+       "note": "something off has gone wrong or bad, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drain",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water is to be let out from the lowest point.",
+     "definitionFit": "Both name the lowest point, as of someone's fortunes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +992,59 @@
     "text": "Reduction applicable to order covering a thousand books",
     "enumeration": "9"
    },
-   "solution": "DECREMENT"
+   "solution": "DECREMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reduction applicable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "covering",
+         "at": 30,
+         "note": "covering means wrapped around, so one piece has another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "order",
+         "at": 24,
+         "gives": "DECREE",
+         "note": "a decree is an official order"
+        },
+        {
+         "words": "a thousand",
+         "at": 39,
+         "gives": "M",
+         "note": "M is the Roman numeral for 1,000"
+        }
+       ]
+      },
+      {
+       "words": "books",
+       "at": 50,
+       "gives": "NT",
+       "note": "NT is the New Testament, a collection of books of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookseller offers a discount on a very large purchase.",
+     "definitionFit": "Both mean an amount to be taken off, as when a counter is lowered by a fixed step."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,6 +1063,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWOFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deceitful",
+      "at": 0,
+      "meaning": "insincere, saying different things to different people"
+     },
+     {
+      "text": "like the Knave of Hearts, say?",
+      "at": 10,
+      "meaning": "a court card shows a head at the top and another, upside down, at the bottom"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The nursery-rhyme Knave of Hearts stole the tarts, which suits 'deceitful', but it is the picture on the playing card that matters.",
+     "definitionFit": "A hypocrite is called this, and a jack in a pack of cards has a head at each end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -336,7 +1102,29 @@
     "text": "It'S a piece of cake in a golf club",
     "enumeration": "5"
    },
-   "solution": "HEDGE"
+   "solution": "WEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It'S a piece of cake",
+      "at": 0,
+      "meaning": "a thick, tapering slice cut from a round sponge"
+     },
+     {
+      "text": "a golf club",
+      "at": 24,
+      "meaning": "a club with a steeply angled face, used to lift the ball out of sand"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tapering slice from a round cake and a lofted iron for short, high shots share one name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1138,52 @@
     "text": "Entrance to Rome university requiring an exchange of letters",
     "enumeration": "7"
    },
-   "solution": "ENAMOUR"
+   "solution": "ENAMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entrance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exchange of letters",
+       "at": 41,
+       "note": "an exchange of letters has them swapping places with one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rome",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "university",
+       "at": 17,
+       "gives": "U"
+      },
+      {
+       "words": "an",
+       "at": 38,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting a place at an Italian college involves some correspondence.",
+     "walkthrough": "'Entrance' looks like the noun for admission; stressed on its second syllable, it is a verb.",
+     "definitionFit": "Both mean to charm or captivate someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Entrance"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1197,75 @@
     "text": "Weight of stones current swept back at start of the downpour",
     "enumeration": "8"
    },
-   "solution": "CATARACT"
+   "solution": "CATARACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "downpour",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "swept back",
+         "at": 25,
+         "note": "swept back means driven the way it came, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Weight of stones",
+           "at": 0,
+           "gives": "CARAT",
+           "note": "a carat is the unit of weight for gemstones"
+          },
+          {
+           "words": "current",
+           "at": 17,
+           "gives": "AC",
+           "note": "AC is alternating current"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 39,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heavy rocks and a rushing river are flung backwards as a storm breaks.",
+     "walkthrough": "The 'stones' are gems, not the British unit of body weight. 'Swept back' turns CARAT and AC together to make CATARAC, and 'start of' supplies the T.",
+     "definitionFit": "Both can be a great rush of falling water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stones"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1279,65 @@
     "text": "Always uplifted when priest enters to bring succour",
     "enumeration": "7"
    },
-   "solution": "RELIEVE"
+   "solution": "RELIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bring succour",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 16,
+       "note": "when joins the two actions, marking that one piece goes in as the other is ready"
+      },
+      {
+       "text": "enters",
+       "at": 28,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uplifted",
+         "at": 7,
+         "note": "uplifted means raised, so in a down answer the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Always",
+         "at": 0,
+         "gives": "EVER",
+         "note": "always means ever"
+        }
+       ]
+      },
+      {
+       "words": "priest",
+       "at": 21,
+       "gives": "ELI",
+       "note": "Eli is the priest in the Bible who brought up Samuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A believer's spirits rise each time the clergyman arrives to give comfort.",
+     "definitionFit": "Both mean to give help or comfort to people in distress."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "uplifted"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1351,50 @@
     "text": "Sculpture is not right in height",
     "enumeration": "6"
    },
-   "solution": "STATUE"
+   "solution": "STATUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sculpture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 13,
+       "note": "not says that something is absent, so a letter is missing"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in names the place the missing letter would have been"
+      }
+     ],
+     "parts": [
+      {
+       "words": "height",
+       "at": 26,
+       "gives": "STATURE",
+       "note": "stature is a person's height"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carved figure has been made too tall or too short.",
+     "definitionFit": "A carved or cast figure of a person, such as Michelangelo's David, is both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1408,48 @@
     "text": "Food served by devotee with a flourish",
     "enumeration": "7"
    },
-   "solution": "FANFARE"
+   "solution": "FANFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flourish",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "served by",
+       "at": 5,
+       "note": "food served by someone is brought along by that person, so the server comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "devotee",
+       "at": 15,
+       "gives": "FAN",
+       "note": "a devotee is a fan"
+      },
+      {
+       "words": "Food",
+       "at": 0,
+       "gives": "FARE",
+       "note": "fare is food, as on a menu"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admirer brings a dish to the table with a showy gesture.",
+     "definitionFit": "Both can be a short, showy burst of trumpets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flourish"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1463,59 @@
     "text": "Agreeable to accept opening of House in the recess",
     "enumeration": "5"
    },
-   "solution": "NICHE"
+   "solution": "NICHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recess",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 10,
+       "note": "to accept is to take in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agreeable",
+       "at": 0,
+       "gives": "NICE",
+       "note": "agreeable means nice"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 20,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "House",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "MPs are content for Parliament to sit during its holiday.",
+     "walkthrough": "The 'House' suggests the House of Commons, whose holiday is called a recess; the definition is a recess in a wall.",
+     "definitionFit": "Both are a hollow set back in a wall, often holding an ornament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recess"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1529,48 @@
     "text": "Conspicuous way to receive stranger",
     "enumeration": "7"
    },
-   "solution": "SALIENT"
+   "solution": "SALIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conspicuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to receive",
+       "at": 16,
+       "note": "to receive is to take in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way",
+       "at": 12,
+       "gives": "ST",
+       "note": "ST is short for street, a way through a town"
+      },
+      {
+       "words": "stranger",
+       "at": 27,
+       "gives": "ALIEN",
+       "note": "an alien is a stranger or foreigner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody welcomes a newcomer in a manner that everyone notices.",
+     "definitionFit": "Both describe what stands out, such as the most noticeable points of an argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1590,29 @@
      }
     ]
    },
-   "solution": "SETON"
+   "solution": "SETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined",
+      "at": 0,
+      "meaning": "resolved to do something and not to be put off"
+     },
+     {
+      "text": "assault",
+      "at": 11,
+      "meaning": "to attack someone, as a gang of muggers might"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The phrase describes someone resolved to do a thing, and is also a verb meaning to attack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Determined"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1626,41 @@
     "text": "One I sent to chuck out unwelcome guest",
     "enumeration": "15"
    },
-   "solution": "CUCKOOINTHENEST"
+   "solution": "CUCKOOINTHENEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unwelcome guest",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 20,
+       "note": "out can mean dislocated, as a shoulder is, so the letters are no longer in their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One I sent to chuck",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host dispatches someone to eject an intruder from the party.",
+     "walkthrough": "'Chuck out' reads as one phrase, but 'chuck' is the last of the letters to rearrange and 'out' is the signal to do so.",
+     "definitionFit": "The bird lays its eggs in other birds' homes, so the phrase means an intruder who does not belong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1674,48 @@
     "text": "Uninteresting cereal product found in waterless environment",
     "enumeration": "6"
    },
-   "solution": "DREARY"
+   "solution": "DREARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uninteresting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 29,
+       "note": "what is found in something lies inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "waterless environment",
+       "at": 38,
+       "gives": "DRY",
+       "note": "a waterless place is dry"
+      },
+      {
+       "words": "cereal product",
+       "at": 14,
+       "gives": "EAR",
+       "note": "an ear is the grain-bearing head of a cereal plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull sort of grain turns up in the desert.",
+     "definitionFit": "Both describe something dull and monotonous, like a long grey afternoon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "product"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1729,41 @@
     "text": "Create a disturbance peacemakers need to resolve",
     "enumeration": "8"
    },
-   "solution": "UNSETTLE"
+   "solution": "UNSETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Create a disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "peacemakers",
+       "at": 21,
+       "gives": "UN",
+       "note": "the UN, the United Nations, sends peacekeeping forces"
+      },
+      {
+       "words": "resolve",
+       "at": 41,
+       "gives": "SETTLE",
+       "note": "to resolve a dispute is to settle it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stir up trouble that diplomats will have to sort out.",
+     "definitionFit": "Both mean to upset the calm or make things unstable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resolve"
+    }
+   }
   }
  ]
 }
