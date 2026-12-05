@@ -16,8 +16,42 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "GIVEUP",
+   "2-down": "ICE",
+   "5-across": "THEGHOST",
+   "5-down": "THEWEIRDSISTERS",
+   "6-down": "EID",
+   "7-down": "HOLLANDER",
+   "8-down": "SQUEEZEHOME",
+   "9-across": "LEMURINE",
+   "10-across": "DOLLUP",
+   "11-across": "OFLAGS",
+   "12-down": "FIFTYSHADES",
+   "13-across": "EBRIATED",
+   "14-down": "RAITHROVERS",
+   "15-across": "FORBEAR",
+   "16-down": "REAGANITE",
+   "17-across": "INDEED",
+   "18-across": "TYRANT",
+   "19-across": "SCHERZO",
+   "20-across": "THEATRES",
+   "21-across": "OFGREY",
+   "23-across": "ADVICE",
+   "24-down": "ELS",
+   "25-across": "EYESORES",
+   "26-down": "EAT",
+   "27-across": "ASPERSES",
+   "28-across": "SLEUTH"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,7 +79,30 @@
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become dispirited",
+      "at": 0,
+      "meaning": "taken literally, dis-spirited means parted from one's spirit, as a dying person is"
+     },
+     {
+      "text": "stop working",
+      "at": 22,
+      "meaning": "an old machine that breaks down for good is said to do this, as if it had died"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An idiom for dying or for a machine breaking down, which taken literally means parting with one's spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dispirited"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +116,48 @@
     "text": "Cocaine that is about to kill",
     "enumeration": "3"
    },
-   "solution": "ICE"
+   "solution": "ICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kill",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 8,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      },
+      {
+       "words": "Cocaine",
+       "at": 0,
+       "gives": "C",
+       "note": "C is a slang abbreviation for cocaine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batch of the drug is on the point of claiming a life.",
+     "definitionFit": "In American gangster slang, both verbs mean to murder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,6 +170,64 @@
    "clue": {
     "text": "Herb remedy upset head of Addenbrooke's",
     "enumeration": "5"
+   },
+   "solution": "ERUCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 12,
+         "note": "upset means turned upside down, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "remedy",
+         "at": 5,
+         "gives": "CURE",
+         "note": "a cure is a remedy"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 18,
+         "note": "the head is the part at the top, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Addenbrooke's",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant-based treatment annoyed the boss of Addenbrooke's, a hospital in Cambridge.",
+     "walkthrough": "Addenbrooke's is a Cambridge hospital. 'Upset' turns CURE into ERUC, and 'head of' picks the A.",
+     "definitionFit": "This is the botanical genus of the salad plant called rocket or arugula."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -91,6 +247,73 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PHILSPECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music producer",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 21,
+       "note": "involved can mean complicated or tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not feasible",
+         "at": 0,
+         "note": "something not feasible is a 'no go', which can be read as an order for NO to go"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Elton's",
+           "at": 13,
+           "note": "taken as written"
+          },
+          {
+           "words": "rich",
+           "at": 35,
+           "note": "taken as written"
+          },
+          {
+           "words": "pop",
+           "at": 40,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "gives": "NO",
+         "note": "the word that must go, according to the phrase 'no go'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It cannot be true that Elton John is having an affair with a wealthy record producer.",
+     "walkthrough": "'Not feasible' means 'no go', so N and O go from ELTON'S RICH POP, and 'involved' rearranges the eleven letters left.",
+     "definitionFit": "He was the American behind the 'Wall of Sound' recordings of the 1960s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -134,7 +357,69 @@
      }
     ]
    },
-   "solution": "THEWEIRDSISTERS"
+   "solution": "THEWEIRDSISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which figures of speech",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "potential",
+       "at": 33,
+       "note": "potential means capable of becoming something else, so the letters can form new words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "slightly",
+         "at": 6,
+         "note": "slightly means only to a small extent, so just the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dull",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "writer",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "sees",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rather boring author wonders which metaphors or similes might be promising.",
+     "walkthrough": "'Slightly' takes D from 'dull', and 'potential' rearranges it with THIS, WRITER and SEES. 'Of speech' tells you to hear 'which' as 'witch'.",
+     "definitionFit": "In speech 'which figures' sounds like 'witch figures', and these are the three witches in Macbeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "which"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +433,43 @@
     "text": "Religious festival (Passover) coming up",
     "enumeration": "3"
    },
-   "solution": "EID"
+   "solution": "EID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religious festival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 30,
+       "note": "coming up means rising, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Passover",
+       "at": 20,
+       "gives": "DIE",
+       "note": "split as 'pass over', it is a gentle way of saying die"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Jewish holiday of Passover will soon be here.",
+     "walkthrough": "Passover is not the festival wanted: split it into 'pass over', meaning DIE, which 'coming up' turns round.",
+     "definitionFit": "Muslims celebrate this at the end of Ramadan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Passover"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +483,49 @@
     "text": "Dutchman and old Palestinian forgetting why?",
     "enumeration": "9"
    },
-   "solution": "HOLLANDER"
+   "solution": "HOLLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dutchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "forgetting",
+       "at": 29,
+       "note": "forgetting something means leaving it out, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old Palestinian",
+       "at": 13,
+       "gives": "HOLYLANDER",
+       "note": "Palestine was long known as the Holy Land, so a person from there might be called a Holy Lander"
+      },
+      {
+       "words": "why",
+       "at": 40,
+       "gives": "Y",
+       "note": "Y stands for why in text messages, since the letter's name sounds like it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the Netherlands and an elderly Palestinian cannot remember the reason for something.",
+     "walkthrough": "'Holy Lander' is an invented name for someone from the Holy Land, and 'forgetting' drops its Y.",
+     "definitionFit": "Both name a native of the Netherlands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "why"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +545,60 @@
      }
     ]
    },
-   "solution": "SQUEEZEHOME"
+   "solution": "SQUEEZEHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come first but only just",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 60,
+       "note": "in a down entry, on means sitting above, so one piece comes before another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girlfriend's",
+       "at": 27,
+       "gives": "SQUEEZE",
+       "note": "squeeze is slang for a girlfriend or boyfriend"
+      },
+      {
+       "words": "husband",
+       "at": 40,
+       "gives": "H",
+       "note": "H is the genealogical abbreviation for husband"
+      },
+      {
+       "words": "nothing",
+       "at": 52,
+       "gives": "O",
+       "note": "O looks like a zero, meaning nothing"
+      },
+      {
+       "words": "me",
+       "at": 63,
+       "gives": "ME",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover is barely preferred to his girlfriend's husband, who he boasts is no match for him.",
+     "definitionFit": "It means to win a race by a very narrow margin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +612,53 @@
     "text": "Ellie speaking like Jerry, a native of Madagascar",
     "enumeration": "8"
    },
-   "solution": "LEMURINE"
+   "solution": "LEMURINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a native of Madagascar",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "LE",
+       "indicators": [
+        {
+         "text": "speaking",
+         "at": 6,
+         "note": "speaking means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ellie",
+         "at": 0,
+         "note": "the name sounds like two letters of the alphabet named one after the other, L and E"
+        }
+       ]
+      },
+      {
+       "words": "like Jerry",
+       "at": 15,
+       "gives": "MURINE",
+       "note": "Jerry is the mouse in the Tom and Jerry cartoons, and murine means like a mouse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ellie, who comes from Madagascar, talks just as Jerry does.",
+     "definitionFit": "Lemurs live wild only on that island, and this is a rarer name for one of those primates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jerry"
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +678,54 @@
      }
     ]
    },
-   "solution": "DOLLUP"
+   "solution": "DOLLUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress smartly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "suit",
+       "at": 17,
+       "gives": "DO",
+       "note": "suit means be acceptable, as in 'that will do'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 32,
+         "note": "over means turned over, so what it acts on is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pull",
+         "at": 28,
+         "gives": "PULL",
+         "note": "taken as written, once the garment's name is split in two"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fashion advice suggests looking smart in a suit, perhaps with a jumper too.",
+     "walkthrough": "A pullover is a British word for a sweater, but here it must be split in two: 'over' is an instruction about 'pull'.",
+     "definitionFit": "Both mean putting on one's best clothes and make-up for an occasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +739,39 @@
     "text": "Prisoners' camps",
     "enumeration": "6"
    },
-   "solution": "OFLAGS"
+   "solution": "OFLAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "camps",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prisoners'",
+       "at": 0,
+       "gives": "OF",
+       "note": "the apostrophe marks possession, which can be put as a separate word meaning belonging to"
+      },
+      {
+       "words": "Prisoners'",
+       "at": 0,
+       "gives": "LAGS",
+       "note": "lag is British slang for a convict"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These were the German prison compounds for captured officers in the Second World War."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +799,52 @@
    "group": [
     "12-down",
     "21-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "romance with Christian",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Working",
+       "at": 0,
+       "note": "working can mean manipulating or kneading, so the letters are shaped into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "day",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "shifts",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "Geoffrey",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Geoffrey, employed in the daytime, falls in love with a churchgoer.",
+     "walkthrough": "'Working' is the anagram signal, so 'shifts' is not one here: it belongs to the letters being rearranged.",
+     "definitionFit": "Christian is the billionaire hero of E. L. James's erotic bestseller."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Christian"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +858,71 @@
     "text": "Unusually tight, Beatrice not about to splash out on daughter",
     "enumeration": "8"
    },
-   "solution": "EBRIATED"
+   "solution": "EBRIATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unusually tight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to splash out",
+         "at": 36,
+         "note": "splashing sends things flying in all directions, so the letters land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not",
+           "at": 26,
+           "note": "not says that something is absent, so it is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Beatrice",
+           "at": 17,
+           "note": "taken as written"
+          },
+          {
+           "words": "about",
+           "at": 30,
+           "gives": "C",
+           "note": "C is short for circa, meaning about"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "daughter",
+       "at": 53,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beatrice is being uncharacteristically mean and will not spend money on her daughter.",
+     "walkthrough": "'Not' takes C out of BEATRICE, and 'to splash out' rearranges the rest into EBRIATE. 'Unusually' hints that the word is a rare one.",
+     "definitionFit": "Tight is slang for drunk, and this is a seldom-seen relative of 'inebriated'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tight"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +942,46 @@
      }
     ]
    },
-   "solution": "RAITHROVERS"
+   "solution": "RAITHROVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for replay",
+       "at": 18,
+       "note": "a replay means playing again, so the letters are to be played out in a different way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arrive",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "short",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A side turns up with too few players for a rematch.",
+     "definitionFit": "They are a Scottish football club, based in Kirkcaldy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +995,71 @@
     "text": "Refrain from turning back to collect book",
     "enumeration": "7"
    },
-   "solution": "FORBEAR"
+   "solution": "FORBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refrain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 13,
+         "note": "turning means going the other way, so what it acts on is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "from",
+         "at": 8,
+         "gives": "OF",
+         "note": "from can mean of, as in 'a man of Kent'"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to collect",
+         "at": 26,
+         "note": "to collect something is to take it in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "back",
+         "at": 21,
+         "gives": "REAR",
+         "note": "the rear is the back part of something"
+        },
+        {
+         "words": "book",
+         "at": 37,
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told not to go back for a book they left behind.",
+     "walkthrough": "'Turning back' looks like one instruction, but the two words do separate jobs.",
+     "definitionFit": "Both verbs mean to hold oneself back from doing something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +1073,60 @@
     "text": "Right denigrate a non- Democrat supporter of president",
     "enumeration": "9"
    },
-   "solution": "REAGANITE"
+   "solution": "REAGANITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supporter of president",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Right",
+       "at": 0,
+       "note": "as a verb, right means to put in proper order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "non",
+         "at": 18,
+         "note": "non means without or not, so something is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "denigrate a",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "Democrat",
+         "at": 23,
+         "gives": "D",
+         "note": "D is the abbreviation for Democrat in American politics"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Right-wingers disparage someone who backs the president but is not a Democrat.",
+     "walkthrough": "'Non' takes the D out of DENIGRATE A, and 'Right', read as a verb, rearranges what is left.",
+     "definitionFit": "This person backed the Republican who was in the White House from 1981 to 1989."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +1140,41 @@
     "text": "Act out? The opposite really",
     "enumeration": "6"
    },
-   "solution": "INDEED"
+   "solution": "INDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "really",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out? The opposite",
+       "at": 4,
+       "gives": "IN",
+       "note": "the opposite of out is in"
+      },
+      {
+       "words": "Act",
+       "at": 0,
+       "gives": "DEED",
+       "note": "an act is a deed, a thing done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked whether they misbehave, and replies that they do quite the reverse.",
+     "definitionFit": "Both are adverbs meaning truly or in fact, used to stress a statement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +1188,60 @@
     "text": "Bullying boss: \"I must sack useless worker\"",
     "enumeration": "6"
    },
-   "solution": "TYRANT"
+   "solution": "TYRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bullying boss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "must sack",
+         "at": 18,
+         "note": "to sack is to dismiss, so some letters have to go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 16,
+         "gives": "TYRUS",
+         "note": "the clue's speaker is its setter, who signs these puzzles Tyrus"
+        },
+        {
+         "words": "useless",
+         "at": 28,
+         "gives": "US",
+         "note": "U/S is an abbreviation for unserviceable, meaning useless"
+        }
+       ]
+      },
+      {
+       "words": "worker",
+       "at": 36,
+       "gives": "ANT",
+       "note": "many ants in a colony are workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domineering manager announces that an incompetent employee has to be fired.",
+     "walkthrough": "'I' is the setter, Tyrus, and 'must sack' takes US away from that name to leave TYR.",
+     "definitionFit": "Each is someone who wields power over others in a cruel, oppressive way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +1255,66 @@
     "text": "Singer down under reflected on second movement",
     "enumeration": "7"
    },
-   "solution": "SCHERZO"
+   "solution": "SCHERZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "movement",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "on can mean following, so one part is placed after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 31,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "Singer",
+       "at": 0,
+       "gives": "CHER",
+       "note": "Cher is the American singer of Believe"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reflected",
+         "at": 18,
+         "note": "a reflection shows things the other way round, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "down under",
+         "at": 7,
+         "gives": "OZ",
+         "note": "Down Under and Oz are both informal names for Australia"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist in Australia thinks back over the second part of a musical work.",
+     "definitionFit": "It is a lively section of a symphony or sonata, often the third."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reflected"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1328,55 @@
     "text": "That man still cycling in play areas",
     "enumeration": "8"
    },
-   "solution": "THEATRES"
+   "solution": "THEATRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play areas",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "cycling",
+       "at": 15,
+       "note": "cycling means going round in a loop, so a letter leaves one end and rejoins at the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "That man",
+         "at": 0,
+         "gives": "HE",
+         "note": "that man is he"
+        },
+        {
+         "words": "still",
+         "at": 9,
+         "gives": "ATREST",
+         "note": "something still is at rest, not moving"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man goes on riding his bike where children have their swings and slides.",
+     "walkthrough": "'Cycling' moves the final T of HEATREST round to the front.",
+     "definitionFit": "Dramas are staged in them, so they are areas for plays rather than for playing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,6 +1408,49 @@
    "clue": {
     "text": "Personal generator, one of two I lost in port",
     "enumeration": "5"
+   },
+   "solution": "GOOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost",
+       "at": 33,
+       "note": "something lost is no longer there, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Personal generator, one of two",
+       "at": 0,
+       "gives": "GOOLIE",
+       "note": "goolie is British slang for a testicle, one of a pair that generates sperm"
+      },
+      {
+       "words": "I",
+       "at": 31,
+       "gives": "I",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller mislaid one of a pair of portable power units at the docks.",
+     "definitionFit": "It is an inland harbour town on the River Ouse in Yorkshire, in northern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "generator"
+    }
    }
   },
   {
@@ -422,7 +1465,45 @@
     "text": "A suggestion one department's at fault",
     "enumeration": "6"
    },
-   "solution": "ADVICE"
+   "solution": "ADVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suggestion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "A",
+       "note": "the article a means one"
+      },
+      {
+       "words": "department",
+       "at": 17,
+       "gives": "D"
+      },
+      {
+       "words": "fault",
+       "at": 33,
+       "gives": "VICE",
+       "note": "a vice is a fault or failing in someone's character"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody proposes that a single section of the organisation is to blame.",
+     "definitionFit": "Both are a recommendation offered to someone about what to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1517,41 @@
     "text": "Successful owner of several clubs in Chelsea",
     "enumeration": "3"
    },
-   "solution": "ELS"
+   "solution": "ELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Successful owner of several clubs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that what is wanted lies inside the text, as a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chelsea",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thriving entrepreneur runs a string of nightspots in a smart part of London.",
+     "definitionFit": "Ernie, the South African golfer, won four majors with the clubs in his bag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clubs"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1565,72 @@
     "text": "Sure soldiers understand about facing horrors",
     "enumeration": "8"
    },
-   "solution": "EYESORES"
+   "solution": "EYESORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horrors",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "facing",
+       "at": 31,
+       "note": "facing a wall or garment means covering it, so one part goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 25,
+         "note": "about can mean turned round, as in 'about face', so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "understand",
+         "at": 14,
+         "gives": "SEE",
+         "note": "to see a point is to understand it"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sure",
+         "at": 0,
+         "gives": "YES",
+         "note": "sure and yes both express agreement"
+        },
+        {
+         "words": "soldiers",
+         "at": 5,
+         "gives": "OR",
+         "note": "OR stands for other ranks, British soldiers who are not officers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certainly troops know what it is like to confront terrible things.",
+     "walkthrough": "'Facing' is used in the builder's or tailor's sense, a layer that covers something.",
+     "definitionFit": "Ugly buildings, for instance, are horrors to look at."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "facing"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1644,48 @@
     "text": "Scoff at force from above",
     "enumeration": "3"
    },
-   "solution": "EAT"
+   "solution": "EAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scoff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from above",
+       "at": 15,
+       "note": "in a down entry, a piece that is above comes earlier than its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "words": "force",
+       "at": 9,
+       "gives": "E",
+       "note": "E is the physics symbol for electromotive force"
+      },
+      {
+       "words": "at",
+       "at": 6,
+       "gives": "AT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sneers at power imposed by those higher up.",
+     "definitionFit": "In British slang, to scoff food is to wolf it down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scoff"
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1699,48 @@
     "text": "Smears on outside of blue mug",
     "enumeration": "8"
    },
-   "solution": "ASPERSES"
+   "solution": "ASPERSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on outside of",
+       "at": 7,
+       "note": "being on the outside of something means surrounding it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mug",
+       "at": 26,
+       "gives": "ASS",
+       "note": "a mug is British slang for a fool, and so is an ass"
+      },
+      {
+       "words": "blue",
+       "at": 21,
+       "gives": "PERSE",
+       "note": "perse is an old word for a dark blue or bluish-grey colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are dirty marks on the exterior of a blue cup.",
+     "definitionFit": "As a verb, it means damages someone's reputation with false charges, as in 'casting aspersions'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mug"
+    }
+   }
   },
   {
    "number": 28,
@@ -492,7 +1754,59 @@
     "text": "Follow 'easy 'woman to hotel (taking tablet)",
     "enumeration": "6"
    },
-   "solution": "SLEUTH"
+   "solution": "SLEUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 30,
+         "note": "taking something, as with a pill, means having it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "easy 'woman",
+         "at": 8,
+         "gives": "SLUT",
+         "note": "'easy' is a disparaging word for promiscuous, and slut is an insult for a woman so described"
+        },
+        {
+         "words": "tablet",
+         "at": 37,
+         "gives": "E",
+         "note": "E is slang for an ecstasy tablet"
+        }
+       ]
+      },
+      {
+       "words": "hotel",
+       "at": 23,
+       "gives": "H",
+       "note": "Hotel stands for H in the NATO phonetic alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has popped a pill trails a woman to the place where she is staying.",
+     "definitionFit": "As a verb, it means to track somebody as a detective would."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tablet"
+    }
+   }
   }
  ]
 }
