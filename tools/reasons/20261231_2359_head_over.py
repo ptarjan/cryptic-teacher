@@ -21,7 +21,7 @@ import functools
 from fix_reasons import Reason
 
 TEXT = "page unfiled with lights no reading laid a clue on and a reader whose lists did not parse, its columns read again with a heading centred over two columns kept"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-05T21:08:00+00:00"  # placeholder land_batch.sh stamps with the push time
 SHAPES = ("no ACROSS and DOWN lists", "across clues do not parse: cannot find a clue number", "down clues do not parse: cannot find a clue number")
 
 
