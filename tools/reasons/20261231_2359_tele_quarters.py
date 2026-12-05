@@ -17,12 +17,15 @@ and solo_vlm_laid/crop_laid take it as plain; (c) a citation naming a Children's
 from no neighbour and its neighbours' numbers are no longer vouched by it.
 Ruled out: 1925-27 pages (no printed number; a date id is not built for them, 12-04 landing note); 1930-12-06 and every Saturday page whose
 held page is the Children's crossword (the cryptic is on a page not held); 1932-10-19's grid.
-Due: a Gale Telegraph row read before the cutoff, no older specific reason, with a verdict refused or with a blank light or an image that
-disagrees; or (rescan) a Saturday row titled by its citation whose page no longer cites a grid (Children's)."""
+Due: the editions of tools/data/tele_quarters_editions.json (the tried 1930-32 pages of this layout) read before the cutoff; or (rescan) a Saturday row titled by its citation whose page no longer cites a grid (Children's)."""
+import json
+from pathlib import Path
+
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page whose clue lists are four count-less columns under the grid, read in four columns and laid by number since"
-REREAD = "2026-12-04T03:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-05T02:30:00+00:00"  # past the push, so the new code does the reading
+EDITIONS = Path(__file__).resolve().parent.parent / "data" / "tele_quarters_editions.json"
 
 
 def children(row):
@@ -54,10 +57,7 @@ def due(row):
         return False
     if rescan(row):
         return True
-    if not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
-        return False
-    return any(v.get("refused") or v.get("blank") or v.get("imageDisagrees") for v in row.get("verdicts") or ()
-               if isinstance(v, dict))
+    return rel in json.loads(EDITIONS.read_text(encoding="utf-8")) and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due, rescan=rescan)
