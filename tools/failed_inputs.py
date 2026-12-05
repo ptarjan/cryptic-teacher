@@ -306,6 +306,10 @@ def due(kind, pid, rec):
         return True
     if withdrawn(kind, rec):
         return False   # only its puzzle changing or `clear` (triage) releases it
+    if "grid_halfturn" in (rec.get("reason") or ""):
+        import grid_halfturn
+        if grid_halfturn.as_printed(pid):   # a lopsided grid confirmed from the scan: listed ids only, no cooldown
+            return True
     if "code" not in rec:
         return any((TOOLS / f"{m}.py").exists()
                    for m in NAMED_MODULE.findall(rec.get("reason") or ""))

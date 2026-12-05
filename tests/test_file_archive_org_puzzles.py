@@ -5497,6 +5497,19 @@ check("the Quick Crossword, a number past JOIN_REACH, a number over the word and
                   [line("CROSSWORD", 100, 100), line("20,238", 3000, 100)],
                   [line("CROSSWORD", 100, 100), line("20,238", 300, 60)],
                   [line("TELEGRAPH prize crossword", 954, 4188), line("20,238", 1400, 4188)])])
+_cryptic = [{"text": "Hot-houses, we hear, in a tangle of old coins (5)"}] * 12
+_quick = [{"text": w} for w in ("Admit", "Deep thought", "Roaming", "Dutch cheese", "Crustacean", "Periodical", "Alter greatly",
+                                "Routine", "Of the weather", "Rugby hold")]
+check("a Gale Telegraph or Sunday Telegraph page whose whole list, or one direction's list of 8+ clues (the Quick's Down "
+      "beside the cryptic's Across: sundaytel-2049), averages under 3 words a clue is refused as the Quick; a cryptic's lists "
+      "and short lists are not, nor is another paper's mixed list",
+      [True, True, True, False, False, False],
+      [f.concise_gale(f.GALE_TELEGRAPH, {"across": _quick, "down": _quick}),
+       f.concise_gale(f.GALE_SUNDAY_TELEGRAPH, {"across": _cryptic, "down": _quick}),
+       f.concise_gale(f.GALE_TELEGRAPH, {"across": _quick, "down": _cryptic}),
+       f.concise_gale(f.GALE_SUNDAY_TELEGRAPH, {"across": _cryptic, "down": _cryptic}),
+       f.concise_gale(f.GALE_TELEGRAPH, {"across": _cryptic, "down": _quick[:7]}),
+       f.concise_gale(f.GALE_FT, {"across": _cryptic, "down": _quick})])
 check("an old Telegraph \"No. 15,301 ACROSS\" title and a Saturday's PRIZE title read on one page stand together",
       [15301, 20508],
       sorted(n for n, _, _ in f.gale_telegraph_headings([line("No. 15,301 ACROSS", 237, 3247),

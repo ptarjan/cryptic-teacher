@@ -65,5 +65,31 @@ bare = [entry(1, "across", 0, 0, 5), entry(4, "across", 0, 2, 5), entry(5, "acro
         entry(1, "down", 0, 0, 4), entry(2, "down", 2, 0, 5), entry(3, "down", 4, 0, 5)]
 check("no counts: 3-down would lose its first cell", None, g.mend(puzzle(bare))[1])
 
+# tools/data/asymmetric_as_printed.json: ids whose lopsided grid the scan confirms are not held; absent = empty list.
+import json
+import tempfile
+
+import failed_inputs
+
+tmp = Path(tempfile.mkdtemp())
+real = g.AS_PRINTED_FILE
+try:
+    g.AS_PRINTED_FILE = tmp / "absent.json"
+    check("absent file is an empty list", frozenset(), g.as_printed())
+    check("absent file: still held", True, bool(g.held(puzzle(CUT, pid="telegraph-7"))))
+    listed = tmp / "asymmetric_as_printed.json"
+    listed.write_text(json.dumps(["telegraph-7"]))
+    g.AS_PRINTED_FILE = listed
+    check("a listed id is not held", None, g.held(puzzle(CUT, pid="telegraph-7")))
+    check("an unlisted id is still held", True, bool(g.held(puzzle(CUT, pid="telegraph-8"))))
+    # the held record of a listed id is due at once, an unlisted one's is not (same reason, same puzzle hash)
+    held_rec = {"puzzle": failed_inputs.input_hash("telegraph-7"), "reason": g.HELD.format(n=1, x=0, y=4), "judged": True,
+                "date": "2999-01-01T00:00:00+00:00", "retries": 0, "code": "x"}
+    check("listed id's record is released", True, failed_inputs.due("annotate", "telegraph-7", held_rec))
+    held_rec["puzzle"] = failed_inputs.input_hash("telegraph-8")
+    check("another id's record stays held", False, failed_inputs.due("annotate", "telegraph-8", held_rec))
+finally:
+    g.AS_PRINTED_FILE = real
+
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

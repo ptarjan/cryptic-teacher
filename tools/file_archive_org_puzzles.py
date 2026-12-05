@@ -1759,15 +1759,33 @@ def quick_set(parsed):
 
 #: Papers whose Gale reader has filed Concise sets as cryptics (Independent on Sunday 2011-1130, 2012-1149, ...): the
 #: write-time guard concise_gale refuses a list averaging under QUICK_WORDS over QUICK_CLUES non-blank clues.
-CONCISE_GUARDED = frozenset({"galeindependent", "galeindysunday"})
+CONCISE_GUARDED = frozenset({"galeindependent", "galeindysunday", "galetelegraph", "galesundaytelegraph"})
+
+#: Papers whose page prints the Quick beside the cryptic, so the reader may lay ONE of the two lists of the Quick (Telegraph
+#: 2000: the whole Quick under the cryptic's grid, 46 files of 15566; Sunday Telegraph 1995-2000: the cryptic's Across with
+#: the Quickie's Down, 39 of 2029, sundaytel-2049): a list of one direction with QUICK_DIRECTION_CLUES or more clues
+#: averaging under QUICK_WORDS words is refused too, whatever the other direction holds. Measured on every filed file of the
+#: two series: 47 Telegraph and 40 Sunday Telegraph files have a list under 3 words a clue, none of the 35058 other lists of 8+
+#: clues does (the nearest, 3.1, are quick-like halves: telegraph-12824/12853 Down, sundaytel-1940 Down); other papers are not measured.
+DIRECTION_GUARDED = frozenset({"galetelegraph", "galesundaytelegraph"})
+QUICK_DIRECTION_CLUES = 8
 
 
 def concise_gale(paper, parsed):
-    """Whether `parsed` is a Concise clue set read for a CONCISE_GUARDED paper (blank clues not counted)."""
+    """Whether `parsed` is a Concise clue set read for a CONCISE_GUARDED paper (blank clues not counted), or, for a
+    DIRECTION_GUARDED paper, has one direction's list that is (a Quick's Down laid beside the cryptic's Across)."""
     if paper.key not in CONCISE_GUARDED:
         return False
     texts = [t for v in parsed.values() for c in v if (t := c.get("text") or "").strip()]
-    return len(texts) >= QUICK_CLUES and sum(len(t.split()) for t in texts) < QUICK_WORDS * len(texts)
+    if len(texts) >= QUICK_CLUES and sum(len(t.split()) for t in texts) < QUICK_WORDS * len(texts):
+        return True
+    if paper.key not in DIRECTION_GUARDED:
+        return False
+    for v in parsed.values():
+        words = [len(t.split()) for c in v if (t := c.get("text") or "").strip()]
+        if len(words) >= QUICK_DIRECTION_CLUES and sum(words) < QUICK_WORDS * len(words):
+            return True
+    return False
 
 
 #: A line that is the capitals ACROSS and at most three short words more, no digit or count: a heading with a
