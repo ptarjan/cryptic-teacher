@@ -922,8 +922,9 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
         for e in new["entries"]:
             e["solution"] = None
     # `replace`: a puzzle solved by the unclassified reader (older SOLVED_VERSION) takes the classified reading's answers over its
-    # own where they differ; merge_answers still leaves a hand-read light (solutions.hand) and a held answer its crossings back.
-    changed = fa.merge_answers(new, reading, tool=tool, keep=not (replace or verdict.get("retaken")))
+    # own where they differ (a blog's answers, origin "writeup", stand); merge_answers still leaves a hand-read light (solutions.hand) and a held answer its crossings back.
+    replace = verdict.get("retaken") or (replace and (old.get("solutions") or {}).get("origin") == "published")
+    changed = fa.merge_answers(new, reading, tool=tool, keep=not replace)
     verdict["read"] = len(answers)
     verdict["filled"] = len(changed)
     return verdict, (new if changed else None)
