@@ -20017,7 +20017,7 @@ def ringed_columns(img, gbox, title, key, paper):
                         crop, None, None, None)
     words = [w for ws in probe for w in ws]
     across = [w for w in words if w[1] < gy0 - 5 and w[0] < gx0 + 0.5 * gw
-              and re.match(r"\W*(ACR[O0U]SS|AC\w{1,2}\W{0,2}SS\W*$)", w[4], re.I)]
+              and (re.match(r"\W*(ACR[O0U]SS|AC\w{1,2}\W{0,2}SS\W*$)", w[4], re.I) or clue_text.numbered_heading(w[4]) == "ACROSS")]
     downs = [w for w in words if top <= w[1] <= gy1 and w[0] >= gx1 - RING_DOWN_AT * gw and re.match(r"\W*D[O0]WN\W*$", w[4], re.I)]
     if not across or not downs:
         return None
