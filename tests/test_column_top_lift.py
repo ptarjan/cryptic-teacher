@@ -50,7 +50,7 @@ got = fa.split_across([a], [810], 29)
 assert [w[4] for w in got] == ["4 Done by turnspits ?", "22 i.e., three ells, with one ell finally"], got
 b = (498, 4674, 1215, 4707, "6 Riot rule might in-\"'22 Joseph,  the bottleand make it")
 got = fa.split_across([b], [775], 29)
-assert len(got) == 2 and got[1][4].startswith("22 Joseph") and got[0][4].startswith("6 Riot"), got
+assert len(got) == 2 and got[1][4].startswith("22 Joseph") and got[0][4] == "6 Riot rule might in-", got
 # A row with no second number at the gutter stays whole (a notice across both columns).
 c = (498, 4674, 1215, 4707, "5 Moussorgsky's agile little fellow had a nip at X, as the notice says in full")
 assert fa.split_across([c], [775], 29) == [c]

@@ -3215,6 +3215,33 @@ def lifted_words(words, found, box):
     return out
 
 
+def top_lifted(img, lines, wins, key, which):
+    """`lines` (rapid_lines' [[word]]) with the lead lines of each column the windows `wins` ((x0, x1, right, top) each) cut at their
+    top edge (clipped_top_strips), read from the strip above it (cached beside the reading, by strip) and laid ahead of it
+    (lifted_words). `lines` itself when no column is cut or the strip holds no continuing line."""
+    top = min((w[3] for w in wins if len(w) > 3 and w[3] is not None), default=None)
+    words = [w for ws in lines for w in ws]
+    if top is None or not words:
+        return lines
+    box = (0, top, 0, 0)
+    strips = clipped_top_strips(words, box)
+    if not strips:
+        return lines
+    path = CROPS / "rapid" / f"{key}.{reader_key(which)}.lift.json"
+    held = read_cache(path)
+    held = held if isinstance(held, dict) else {}
+    found = []
+    for st in strips:
+        name = ",".join(str(int(v)) for v in st)
+        if name not in held:
+            crop = img.crop(tuple(int(v) for v in st))
+            held[name] = [(x0 + st[0], y0 + st[1], x1 + st[0], y1 + st[1], t) for x0, y0, x1, y1, t in read_words(crop, which)]
+            write_cache(path, held)
+        found += [tuple(w) for w in held[name]]
+    new = lifted_words(words, found, box)
+    return [[w] for w in new[len(words):]] + lines if len(new) > len(words) else lines
+
+
 def split_across(ws, gutters, height=None):
     """`ws` with each word read across a gutter (RapidOCR reads two
     columns' rows as one line where the gutter is narrow: "11 Scandinavian
@@ -3253,6 +3280,7 @@ def split_across(ws, gutters, height=None):
                     starts.append(s)
             at = [(abs(w[0] + width * s / len(text) - x), s) for s in starts]
             near = min((a for a in at if a[0] <= slack), default=None)
+            straddled = False
             if near is None and w[0] < x - gutter and STRADDLE_OPENS.match(text):
                 # A row that opens on its own clue number and holds, at the gutter, a second number and a word (any case, a mark
                 # before it) is two columns' first lines read as one: NEXT_CLUE wants a capital after the number and a space
@@ -3260,6 +3288,7 @@ def split_across(ws, gutters, height=None):
                 # clue lost to its neighbour (times-9843 4 down, times-10283 6 down).
                 near = min(((abs(w[0] + width * m.start(1) / len(text) - x), m.start(1)) for m in STRADDLE_NUMBER.finditer(text)
                             if text[:m.start(1)].strip() and abs(w[0] + width * m.start(1) / len(text) - x) <= slack), default=None)
+                straddled = near is not None
             if near is None and w[0] < x - gutter and w[2] - x <= SPLIT_SPILL * (x - w[0]) and " " in text:
                 # A row's end that spilled over a narrow gutter ("(25 and part back (4,3,4) up!",
                 # the next column's "Shut up! (4,4)" ending), not a notice printed across both
@@ -3278,7 +3307,9 @@ def split_across(ws, gutters, height=None):
                     # drifted over the straight gutter.
                     w, tall = (x,) + w[1:], (x,) + tall[1:]
                 continue
-            out.append((w[0], tall[1], x - 1, tall[3], text[:marked.get(near[1], near[1])].rstrip()))
+            # The quote mark the print set between the columns stays with neither half ("in-\"'22 Joseph"); a hyphen is the word's.
+            left = text[:marked.get(near[1], near[1])].rstrip()
+            out.append((w[0], tall[1], x - 1, tall[3], left.rstrip(" \"'\u2018\u2019\u201c\u201d") if straddled else left))
             rest = text[near[1]:]
             if near[1] in glued and GLUED_I.fullmatch(rest):
                 # The row's end is the next clue's number and the "I" opening it read as a 1 ("151" for "15 I").
@@ -22259,6 +22290,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 and not isinstance(split, Beside) and not right and not third and not wide:
             # INDY_THIRD_TOP: the third column starts beside the grid, over its foot (the plain window's top).
             split, rapid = indy_third_window(img, gbox, split, over, rapid, key, d.name[:4] != "2004" and kind != "thirdtop")
+        # CLIPPED_TOP: a column whose first line the window's top edge cuts has its lead lines read from the strip above.
+        rapid = {w: top_lifted(img, ls, windows(gbox, third, m, above, left, split, lead, right, strip), key, w)
+                 if w not in ocr_clues.TESS_MODELS else ls for w, ls in rapid.items()}
         # CENTRED_WORDS: the words a column's edge cut (a head number a few pixels left of its gutter, a head line's
         # box a few pixels past the right edge) assigned to the column holding their centre, read after a poor default
         # read (alt "centred"), kept only if _read_best scores it better.
