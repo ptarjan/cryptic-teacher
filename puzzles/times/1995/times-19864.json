@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-08",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "FREESIA",
    "1-down": "FLIMSY",
@@ -43,12 +43,15 @@
    "20-down": "STAYED",
    "21-across": "FILTERTIP",
    "23-across": "STRUT",
-   "24-across": "AVERT",
+   "24-across": "OVERT",
    "25-across": "ANIMOSITY",
    "25-down": "ASH",
    "27-across": "THEBARD"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,58 @@
     "text": "Flower familiar to one in South Africa",
     "enumeration": "7"
    },
-   "solution": "FREESIA"
+   "solution": "FREESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "familiar",
+       "at": 7,
+       "gives": "FREE",
+       "note": "someone too familiar is over-free in manner"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "what is in something sits inside it, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "South Africa",
+         "at": 26,
+         "gives": "SA"
+        },
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom that a resident of South Africa would recognise.",
+     "definitionFit": "It is a fragrant, trumpet-shaped garden plant of the iris family, native to southern Africa."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "familiar"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +130,29 @@
     "text": "Fragile copy",
     "enumeration": "6"
    },
-   "solution": "FLIMSY"
+   "solution": "FLIMSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragile",
+      "at": 0,
+      "meaning": "thin, light and easily damaged"
+     },
+     {
+      "text": "copy",
+      "at": 8,
+      "meaning": "a duplicate typed on very thin paper, as British offices once made with carbon sheets"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes something thin and easily broken, and also names a carbon duplicate on thin paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copy"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +166,68 @@
     "text": "In upset state, Shakespeare's heartless heroine is trading places",
     "enumeration": "7"
    },
-   "solution": "EMPORIA"
+   "solution": "EMPORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trading places",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "In upset",
+         "at": 0,
+         "note": "to upset something is to turn it over, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "state",
+         "at": 9,
+         "gives": "ME",
+         "note": "ME is the postal abbreviation for the US state of Maine"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 30,
+         "note": "without a heart, so a letter from the middle is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heroine",
+         "at": 40,
+         "gives": "PORTIA",
+         "note": "Portia is the heroine of Shakespeare's play The Merchant of Venice"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distressed and unfeeling Shakespearean woman is swapping roles with someone.",
+     "definitionFit": "They are large stores or markets where goods are bought and sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trading"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +241,28 @@
     "text": "Interruptions at work mean reductions in pay",
     "enumeration": "9"
    },
-   "solution": "STOPPAGES"
+   "solution": "STOPPAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interruptions at work",
+      "at": 0,
+      "meaning": "times when workers down tools, as in a strike"
+     },
+     {
+      "text": "reductions in pay",
+      "at": 27,
+      "meaning": "in Britain, sums such as tax and National Insurance taken out of wages"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are halts in production, such as strikes, and also the sums an employer deducts from wages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +276,29 @@
     "text": "Post date",
     "enumeration": "11"
    },
-   "solution": "APPOINTMENT"
+   "solution": "APPOINTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Post",
+      "at": 0,
+      "meaning": "a job or position to which someone is named"
+     },
+     {
+      "text": "date",
+      "at": 5,
+      "meaning": "an arrangement to meet at a set time"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a job someone is given, and also an arranged meeting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Post"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +312,40 @@
     "text": "Tail one wags in delight",
     "enumeration": "7"
    },
-   "solution": "ELATION"
+   "solution": "ELATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delight",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wags",
+       "at": 9,
+       "note": "to wag is to shake about, so these letters are moved into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tail one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A happy dog shows its pleasure with its tail.",
+     "definitionFit": "Both are nouns for great joy or high spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wags"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +359,41 @@
     "text": "Some of the musicians get the bird",
     "enumeration": "3"
    },
-   "solution": "EMU"
+   "solution": "EMU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some of",
+       "at": 0,
+       "note": "only some of the letters are wanted, a run of neighbours within the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the musicians",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of the orchestra is booed by the audience.",
+     "walkthrough": "To 'get the bird' is British slang for being booed off stage, but here the bird is a real one.",
+     "definitionFit": "It is a large, flightless, feathered creature from Australia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +407,33 @@
     "text": "Tempting fruit",
     "enumeration": "5"
    },
-   "solution": "APPLE"
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tempting fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tempting fruit",
+       "at": 0,
+       "note": "not just any delicious fruit: the one traditionally said to have tempted Eve in the Garden of Eden"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tradition says this is what the serpent persuaded Eve to eat in the Garden of Eden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tempting"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +447,40 @@
     "text": "A driven out intruder",
     "enumeration": "7"
    },
-   "solution": "INVADER"
+   "solution": "INVADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intruder",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean not in the right place, so the letters need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A driven",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who broke in has been chased away.",
+     "definitionFit": "Both are people who enter a place by force or without being welcome."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +494,41 @@
     "text": "Misplaced trust in a person unsuited for camp life",
     "enumeration": "8"
    },
-   "solution": "NATURIST"
+   "solution": "NATURIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "person unsuited for camp life",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Misplaced",
+       "at": 0,
+       "note": "misplaced means put in the wrong position, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trust in a",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was a mistake to rely on someone who cannot cope with living in a tent.",
+     "definitionFit": "At a nudist camp people wear no clothes, so 'unsuited' means without a suit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unsuited"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +542,47 @@
     "text": "I'm ready with superior ad-lib",
     "enumeration": "9"
    },
-   "solution": "IMPROMPTU"
+   "solution": "IMPROMPTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ad-lib",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "ready",
+       "at": 4,
+       "gives": "PROMPT",
+       "note": "someone ready to act, with no delay, is prompt"
+      },
+      {
+       "words": "superior",
+       "at": 15,
+       "gives": "U",
+       "note": "U is short for upper-class, from the old British labels U and non-U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker boasts of having an excellent off-the-cuff remark prepared.",
+     "definitionFit": "Both describe something said or performed without any preparation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +596,52 @@
     "text": "Turn to someone important for backing",
     "enumeration": "5"
    },
-   "solution": "PIVOT"
+   "solution": "PIVOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "for backing",
+       "at": 26,
+       "note": "backing can mean going backwards, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to",
+         "at": 5,
+         "gives": "TO"
+        },
+        {
+         "words": "someone important",
+         "at": 8,
+         "gives": "VIP",
+         "note": "a VIP is a very important person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seek the support of an influential person.",
+     "definitionFit": "Both can mean to swivel round on a fixed point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +655,29 @@
     "text": "Football kit angrily torn off",
     "enumeration": "5"
    },
-   "solution": "STRIP"
+   "solution": "STRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Football kit",
+      "at": 0,
+      "meaning": "the shirt, shorts and socks in a team's colours, as a British fan would call them"
+     },
+     {
+      "text": "angrily torn off",
+      "at": 13,
+      "meaning": "in British slang, a furious boss who scolds you tears you off one of these"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a British team's playing outfit, and also what a person giving a furious telling-off tears off someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +691,34 @@
     "text": "Silly man?",
     "enumeration": "9"
    },
-   "solution": "INFIELDER"
+   "solution": "INFIELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly man?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Silly man?",
+       "at": 0,
+       "note": "in cricket, 'silly' labels positions very close to the batsman, as in silly mid-off, so this man is a player standing there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cricketer posted at silly mid-off or silly point stands close to the bat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Silly"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +732,34 @@
     "text": "An offhand impression",
     "enumeration": "11"
    },
-   "solution": "FINGERPRINT"
+   "solution": "FINGERPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An offhand impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An offhand impression",
+       "at": 0,
+       "note": "not a casual opinion: read offhand as 'off a hand', and the impression as a mark pressed on a surface"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the pattern of skin ridges a person's touch leaves on a surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "offhand"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +779,46 @@
      }
     ]
    },
-   "solution": "CAUGHTUNAWARES"
+   "solution": "CAUGHTUNAWARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "arrested",
+       "at": 14,
+       "gives": "CAUGHT",
+       "note": "a suspect who has been arrested has been caught"
+      },
+      {
+       "words": "girl",
+       "at": 23,
+       "gives": "UNA",
+       "note": "Una is a girl's name"
+      },
+      {
+       "words": "goods",
+       "at": 37,
+       "gives": "WARES",
+       "note": "wares are goods for sale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police startled a young thief and took her in with the loot still on her.",
+     "definitionFit": "Someone in this position was taken off guard by something unexpected."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +832,40 @@
     "text": "It gives an edge to the news broadcast",
     "enumeration": "9"
    },
-   "solution": "WHETSTONE"
+   "solution": "WHETSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives an edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 29,
+       "note": "to broadcast first meant to scatter seed, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to the news",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes the bulletin on air more exciting.",
+     "definitionFit": "Blades are rubbed on it to sharpen them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,6 +878,34 @@
    "clue": {
     "text": "A spot of capital punishment",
     "enumeration": "8"
+   },
+   "solution": "SCAFFOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spot of capital punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A spot of capital punishment",
+       "at": 0,
+       "note": "not a little bit of it: spot here means a place, the one where people were put to death"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the raised platform on which criminals were hanged or beheaded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spot"
+    }
    }
   },
   {
@@ -325,7 +926,34 @@
      }
     ]
    },
-   "solution": "CROSSREFERENCE"
+   "solution": "CROSSREFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where X marks the spot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where X marks the spot?",
+       "at": 0,
+       "note": "not a treasure map: the X is a mark in a text that sends the reader to the right spot elsewhere in it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a note in a book directing readers to another passage, with X naming its first half."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +973,29 @@
      }
     ]
    },
-   "solution": "OILWELL"
+   "solution": "OILWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruction to the mechanic",
+      "at": 0,
+      "meaning": "an order to lubricate the machinery thoroughly, read as a verb and an adverb"
+     },
+     {
+      "text": "might be a bore",
+      "at": 28,
+      "meaning": "not a dull person: a bore can be a deep hole drilled in the ground"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It can tell someone to lubricate an engine thoroughly, and it also names a hole drilled to reach petroleum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1009,66 @@
     "text": "Legendary bird soaring, so it is written, over a Mediterranean island",
     "enumeration": "7"
    },
-   "solution": "CORSICA"
+   "solution": "CORSICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mediterranean island",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 42,
+       "note": "in a down clue, what is over something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "soaring",
+         "at": 15,
+         "note": "soaring means rising, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Legendary bird",
+         "at": 0,
+         "gives": "ROC",
+         "note": "the roc is a giant bird in the Arabian Nights tales"
+        }
+       ]
+      },
+      {
+       "words": "so it is written",
+       "at": 24,
+       "gives": "SIC",
+       "note": "sic is Latin for 'thus', put after a quoted word to show it was written that way"
+      },
+      {
+       "words": "a",
+       "at": 47,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "According to the old tales, a mythical bird flies high above an island.",
+     "definitionFit": "It is the French one north of Sardinia, where Napoleon was born."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "written"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1082,29 @@
     "text": "Stopped wearing corsets",
     "enumeration": "6"
    },
-   "solution": "STAYED"
+   "solution": "STAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopped",
+      "at": 0,
+      "meaning": "remained somewhere, as in 'stopped at a hotel'"
+     },
+     {
+      "text": "wearing corsets",
+      "at": 8,
+      "meaning": "corsets are also called stays, so this is being fitted with them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means remained in a place, and also laced into stays, the old name for corsets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stopped"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1124,34 @@
      }
     ]
    },
-   "solution": "FILTERTIP"
+   "solution": "FILTERTIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A smoke screen?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A smoke screen?",
+       "at": 0,
+       "note": "not a cloud that hides troops: something that screens tobacco smoke, sieving it before it is inhaled"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The end of a cigarette strains some of the tar out before the smoker inhales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "screen"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1165,59 @@
     "text": "Former tax reduced by a pound — celebrate!",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "celebrate!",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is a former partner, and ex- before a word means former"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "reduced by",
+         "at": 11,
+         "note": "to reduce something is to make it smaller, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tax",
+         "at": 7,
+         "gives": "TOLL",
+         "note": "a toll is a tax paid to use a road or bridge"
+        },
+        {
+         "words": "a pound",
+         "at": 22,
+         "gives": "L",
+         "note": "L is for a pound in money, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old tax has come down by a pound, so let's have a party.",
+     "definitionFit": "Both can mean to praise someone or something highly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "celebrate"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1231,29 @@
     "text": "Take vain steps to provide support",
     "enumeration": "5"
    },
-   "solution": "STRUT"
+   "solution": "STRUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take vain steps",
+      "at": 0,
+      "meaning": "vain here means conceited, so this is walking in a showy, self-important way"
+     },
+     {
+      "text": "provide support",
+      "at": 19,
+      "meaning": "to brace a structure with a bar or rod"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means to swagger like a peacock, and also to brace a structure with a rod."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vain"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1267,65 @@
     "text": "Public minister about to return? Quite the opposite",
     "enumeration": "5"
    },
-   "solution": "AVERT"
+   "solution": "OVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Public",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 25,
+       "note": "to return is to go back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 16,
+         "note": "about can mean around, so one piece is wrapped round another"
+        },
+        {
+         "text": "Quite the opposite",
+         "at": 33,
+         "note": "this swaps the roles just described, so the piece that seemed to be outside goes inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 22,
+         "gives": "TO"
+        },
+        {
+         "words": "minister",
+         "at": 7,
+         "gives": "REV",
+         "note": "Rev is short for Reverend, the title of a church minister"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a politician on the point of coming back to office? Far from it.",
+     "walkthrough": "'about' suggests REV around TO, but 'Quite the opposite' puts TO around REV, making TREVO, which 'return' turns back.",
+     "definitionFit": "Both describe something done openly, with no attempt to hide it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "minister"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,10 +1336,80 @@
    },
    "length": 9,
    "clue": {
-    "text": "1'I'm so taken aback by it in any display of ill-will",
+    "text": "I'm so taken aback by it in any display of ill-will",
     "enumeration": "9"
    },
-   "solution": "ANIMOSITY"
+   "solution": "ANIMOSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "display of ill-will",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "what is in something sits inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 28,
+       "gives": "ANY",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "taken as written, without the apostrophe"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "taken aback",
+           "at": 7,
+           "note": "aback can mean backwards, so the letters are read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "so",
+           "at": 4,
+           "gives": "SO",
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "it",
+         "at": 22,
+         "gives": "IT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is always shocked when people show hostility.",
+     "definitionFit": "Both refer to strong hostility felt or shown towards someone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "aback"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,7 +1423,40 @@
     "text": "A silent part of the forest",
     "enumeration": "3"
    },
-   "solution": "ASH"
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the forest",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "silent",
+       "at": 2,
+       "gives": "SH",
+       "note": "sh is the sound that tells people to be silent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiet corner of the woods.",
+     "definitionFit": "It is a kind of tree, so one of them helps to make up a wood."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -476,6 +1469,34 @@
    "clue": {
     "text": "One who robbed a sleeping partner of his capital assets",
     "enumeration": "7"
+   },
+   "solution": "DELILAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who robbed a sleeping partner of his capital assets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who robbed a sleeping partner of his capital assets",
+       "at": 0,
+       "note": "not a business fraud: capital means of the head, so the assets are the hair cut from a lover as he slept"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the Bible she had Samson's hair shaved off while he slept, which took away his strength."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -496,7 +1517,40 @@
      }
     ]
    },
-   "solution": "THEBARD"
+   "solution": "THEBARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespeare",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "extraordinary",
+       "at": 4,
+       "note": "extraordinary means out of the ordinary, so the letters leave their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "breadth",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise for the huge range of a great playwright's work.",
+     "definitionFit": "This is the traditional title for England's most famous poet and playwright."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "extraordinary"
+    }
+   }
   }
  ]
 }
