@@ -236,26 +236,30 @@ for i, a in enumerate(["ABC", "XYZ"]):
     held_log.feed(f"  [times-{200 + i}] not annotating: " + withdrew.format(a), T + 60 + i)
 check(len(sent_h), 2, "real withdrawals still wake after holds (two classes: the answer's letters split them)")
 
-# The run's own withdrawals are one class for the hourly alarm: 5 in an hour wakes (once an hour), each id with its reason's start.
-import failed_inputs
+# The run's own withdrawals wake at most once an hour; each wake lists every one since the last, and one that
+# arrives in the quiet hour goes out with the next wake, or on the first log line after the hour is up.
 wd = B.Log()
 sent_w = []
 wd.notify = sent_w.append
-def wdr(i, t, ans):
-    return wd.feed(f"  [times-{300 + i}] not annotating: {failed_inputs.WITHDRAWN} held printed answer {ans} is wrong", T + t)
-wdr(0, 0, "ABC")
+def wdr(pid, t, why="1-down has no clean parse"):
+    return wd.feed(f"  [{pid}] the run withdrew its own work, so nothing it wrote ships — {why}", T + t)
+wdr("sundaytimes-3479", 0, "held printed answer ABC is wrong")
 check(len(sent_w), 1, "a lone withdrawal still wakes")
-for i, a in enumerate(["QRS", "XYZ", "MNO"], 1):
-    wdr(i, i, a)
-check(len(sent_w), 1 + 3, "withdrawals of new reasons still wake one by one below the burst")
-wdr(4, 4, "XYZ")
-check(len(sent_w), 5, "the fifth in an hour wakes as a burst even when its reason repeats a class")
-check("5 puzzles withdrawn by the run" in sent_w[-1] and all(f"times-{300 + i}: held printed answer" in sent_w[-1] for i in range(5)), True, "the burst lists each id with its reason's start")
-wdr(5, 5, "XYZ")
-check(len(sent_w), 5, "not again within the hour")
-wdr(6, 3700, "XYZ")
-check(len(sent_w), 5, "fewer than five in the new hour: no burst")
-check(failed_inputs.reason_class(failed_inputs.WITHDRAWN + " held printed answer ABC is wrong") != failed_inputs.reason_class(failed_inputs.WITHDRAWN + " held printed answer XYZ is wrong"), True, "reason_class itself is unchanged")
+for i in range(1, 4):
+    wdr(f"times-{i}", 600 * i, f"held printed answer Q{i} is wrong")
+check(len(sent_w), 1, "withdrawals inside the quiet hour do not wake")
+wdr("times-4", 3700, "held printed answer Z is wrong")
+check(len(sent_w), 2, "the next withdrawal after the hour wakes")
+check(all(f"times-{i}: held printed answer" in sent_w[-1] for i in (1, 2, 3, 4)) and "4 puzzles withdrew" in sent_w[-1]
+      and "sundaytimes-3479" not in sent_w[-1], True, "the wake lists every withdrawal since the last, id and the start of its reason")
+wdr("times-5", 3800)
+wd.feed("committed Annotate y-1", T + 3800 + 100)
+check(len(sent_w), 2, "one in the next quiet hour waits")
+wd.feed("committed Annotate y-2", T + 3700 + 3601)
+check(len(sent_w), 3, "and is woken once the hour is up, on any log line, with no further withdrawal")
+check("times-5: 1-down has no clean parse" in sent_w[-1], True, "listed in that wake")
+wd.feed("committed Annotate y-3", T + 3700 + 3700)
+check(len(sent_w), 3, "nothing pending, nothing sent")
 
 # A reload starts the filter afresh: a class the ledger already holds is not told again.
 reloaded = B.Log()

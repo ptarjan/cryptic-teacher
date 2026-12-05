@@ -61,7 +61,6 @@ TOKENS_MIN_CLUES = 5
 COST_HOLD_S = 30 * 60      # the cost alert must hold this long: the shared meter is noisy
 COST_FACTOR = 2.0          # ⚠️ when meter points per clue written pass this x the trailing average
 WAKE_EVERY_S = 3600        # one wake per kind of warning per hour; the rest are counted
-WITHDRAWN_BURST = 5        # the run's own withdrawals in an hour: a burst, woken again (once per hour)
 PARKED_BURST = 20          # puzzles of one failure class parked in an hour: a burst, woken again (once per 6 hours)
 # What a park was refused before: "solving" is only puzzle_worker.sh worker_implausible (a clues-only
 # puzzle's cold solve, refused by clues_only.not_solvable_why before any run). The guard working, and
@@ -203,7 +202,8 @@ class Log:
         self.wake_at = {}         # kind -> last wake time
         self.wake_more = collections.Counter()
         self.parked = {}          # failure class -> times its puzzles were parked, last hour
-        self.withdrawn_ids = collections.deque()  # (time, puzzle, start of its reason) of the run's withdrawals, last hour
+        self.wd_pending = []      # (puzzle, start of its reason) of withdrawals not yet in a wake
+        self.wd_woke = -1e18      # when the last withdrawal wake went out
         self.parked_woke = {}     # failure class -> when a burst of it last woke the room
         self.notify = None        # callable(text) that files a wake
         self.on_record = None     # callable(failure class, puzzle) -> the ledger holds another puzzle of the class
@@ -333,6 +333,20 @@ class Log:
             self.wake_more[key] += 1
         return [line]
 
+    def flush_withdrawals(self, now):
+        """The wake for withdrawals the room has not been told of: at most one an hour, listing every one
+        since the last wake (id and the start of its reason). One that arrives in the quiet hour waits here
+        and goes out with the next wake: on the next withdrawal or, with none, on the next log line of any
+        kind once the hour is up (feed calls this; burn_log has no timer of its own)."""
+        if not self.wd_pending or now - self.wd_woke < WAKE_EVERY_S:
+            return []
+        pending, self.wd_pending, self.wd_woke = self.wd_pending, [], now
+        self.wake_at.pop("withdrawal", None)
+        lead = (f"{pending[0][0]} withdrew its own work; triage it with" if len(pending) == 1
+                else f"{len(pending)} puzzles withdrew their own work since the last wake; triage them with")
+        return self.warn(now, "withdrawal", f"{lead} `failed_inputs.py triage annotate`",
+                         [f"{i}: {r}" for i, r in pending], keep=len(pending))
+
     def park(self, now, pid, what, reason):
         """A gate refused a puzzle before a session and recorded it in the failed-inputs ledger
         (12-03: 1,267 puzzles sat there unseen since 11-24, because only withdrawals woke the
@@ -343,44 +357,24 @@ class Log:
         try:
             import failed_inputs
             cls = failed_inputs.reason_class(reason)
-            prefix = failed_inputs.WITHDRAWN
         except Exception:
-            prefix = None
             cls = re.sub(r"\d+", "N", reason)[:90]
         if what in LOG_ONLY_PARKS or held_on_purpose(reason):
             return [self.out(now, "✗", f"{pid} not {what}: {clip(reason)} — skipped until the puzzle changes")]
         first = cls not in self.parked and not (self.on_record and self.on_record(cls, pid))
         self.parked.setdefault(cls, collections.deque())
-        withdrew = bool(prefix) and reason.startswith(prefix)
-        # A run's own withdrawals are one class here: the model's free-text reasons never group
-        # (reason_class keys on the first 90 characters, 67 of them the fixed prefix). reason_class itself
-        # is unchanged: the ledger's retries and clears read it.
-        key = prefix if withdrew else cls
-        times = self.parked.setdefault(key, collections.deque())
+        times = self.parked[cls]
         times.append(now)
         while times and now - times[0] > 3600:
             times.popleft()
-        if withdrew:
-            self.withdrawn_ids.append((now, pid, reason[len(prefix):].strip()[:80]))
-            while self.withdrawn_ids and now - self.withdrawn_ids[0][0] > 3600:
-                self.withdrawn_ids.popleft()
-        need, gap = (WITHDRAWN_BURST, 3600) if withdrew else (PARKED_BURST, 6 * 3600)
         out = [self.out(now, "✗", f"{pid} not {what}: {clip(reason)} — skipped until the puzzle changes")]
-        burst = len(times) >= need and now - self.parked_woke.get(key, -1e18) >= gap
+        burst = len(times) >= PARKED_BURST and now - self.parked_woke.get(cls, -1e18) >= 6 * 3600
         if first or burst:
             if burst:
-                self.parked_woke[key] = now
-            if burst and withdrew:
-                lead = f"{len(times)} puzzles withdrawn by the run in the last hour"
-                evidence = [f"{i}: {r}" for _, i, r in self.withdrawn_ids]
-                detail = ""
-            else:
-                lead = (f"{pid} was parked, not {what}" if first else f"{len(times)} puzzles parked in the last hour")
-                evidence = [f"{pid}: {reason[:200]}"]
-                detail = f": {clip(reason, 160)}"
-            out += self.warn(now, "parked", f"{lead}{detail}; every class: `failed_inputs.py triage annotate`",
-                             evidence, wake_kind=("parked-burst:" + key if burst else "parked:" + cls),
-                             keep=len(evidence))
+                self.parked_woke[cls] = now
+            lead = (f"{pid} was parked, not {what}" if first else f"{len(times)} puzzles parked in the last hour")
+            out += self.warn(now, "parked", f"{lead}: {clip(reason, 160)}; every class: `failed_inputs.py triage annotate`",
+                             [f"{pid}: {reason[:200]}"], wake_kind=("parked-burst:" if burst else "parked:") + cls)
         return out
 
     def condition(self, now, kind, bad, text, evidence, clear_text, held_for=0):
@@ -538,7 +532,7 @@ class Log:
             return self.flush_fill(now)
         self.raw.append(line)
         # Any line carries the five-minute status: the burn's width and pool lines can be far apart.
-        return (self.flush_fill(now) + self.handle(line, now) + self.idle_check(now) + self.status(now)
+        return (self.flush_fill(now) + self.handle(line, now) + self.flush_withdrawals(now) + self.idle_check(now) + self.status(now)
                 + self.checks(now))
 
     def idle_check(self, now):
@@ -709,11 +703,13 @@ class Log:
         m = re.match(r"^  \[" + PUZZLE + r"\] the run withdrew its own work, so nothing it wrote ships — (.*)$", line)
         if m:
             # Nobody read these reasons and the same puzzles were bought again and withdrawn
-            # again (11-03: ~50 retries), so each new withdrawal wakes the room to triage it
+            # again (11-03: ~50 retries), so withdrawals wake the room to triage them, once an hour, every one listed
             # (`failed_inputs.py triage annotate`; the record is held until it is cleared).
+            self.wd_pending.append((m.group(1), m.group(2)[:100]))
+            woke = self.flush_withdrawals(now)
             return [self.out(now, "✗", f"{m.group(1)} gave up: {clip(m.group(2))} — skipped until the puzzle changes")] + \
-                self.warn(now, "withdrawal", f"{m.group(1)} withdrew its own work; triage it with "
-                          f"`failed_inputs.py triage annotate`", [f"{m.group(1)}: {m.group(2)[:200]}"]) + \
+                (woke or self.warn(now, "withdrawal", f"{m.group(1)} withdrew its own work; triage it with "
+                                   f"`failed_inputs.py triage annotate`", [], wake=False)) + \
                 self.finished(now, False, m.group(1), "annotate")
         m = re.match(r"^  \[" + PUZZLE + r"\] (transient failure) — its conversation is kept", line)
         if m:
