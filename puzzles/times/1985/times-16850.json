@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "AGROUND",
    "1-down": "ADVOCATED",
@@ -44,6 +44,9 @@
    "28-across": "RIGHTEN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +60,38 @@
     "text": "High and dry — a reason for it",
     "enumeration": "7"
    },
-   "solution": "AGROUND"
+   "solution": "AGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High and dry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "reason for it",
+       "at": 17,
+       "gives": "GROUND",
+       "note": "a ground is a reason for doing or believing something, as in grounds for divorce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been left stranded, and there is an explanation for it.",
+     "definitionFit": "A ship stuck on the shore above the waterline is stranded, the literal sense of the phrase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -71,7 +105,64 @@
     "text": "Wanting a last drink, journalist made a plea",
     "enumeration": "9"
    },
-   "solution": "ADVOCATED"
+   "solution": "ADVOCATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made a plea",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Wanting",
+         "at": 0,
+         "note": "wanting can mean lacking, so something is missing"
+        },
+        {
+         "text": "last",
+         "at": 10,
+         "note": "last says which one goes: the final occurrence of the letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 15,
+         "gives": "ADVOCAAT",
+         "note": "advocaat is a Dutch liqueur made with eggs and brandy"
+        },
+        {
+         "words": "a",
+         "at": 8,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "journalist",
+       "at": 22,
+       "gives": "ED",
+       "note": "ED is short for editor, a journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter at closing time begs the barman for one more.",
+     "walkthrough": "'Wanting' here means lacking, not desiring, and 'last' says which of two As has gone.",
+     "definitionFit": "To plead for a cause is to speak publicly in its favour, as a barrister does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wanting"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +176,47 @@
     "text": "One who is sorry about long run",
     "enumeration": "7"
    },
-   "solution": "REPINER"
+   "solution": "REPINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who is sorry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "words": "long",
+       "at": 23,
+       "gives": "PINE",
+       "note": "long is a verb here: to pine is to long for something"
+      },
+      {
+       "words": "run",
+       "at": 28,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets having jogged such a distance.",
+     "definitionFit": "Such a person frets and feels discontented about how things are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +230,41 @@
     "text": "Experienced subordinate left",
     "enumeration": "9"
    },
-   "solution": "UNDERWENT"
+   "solution": "UNDERWENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Experienced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "subordinate",
+       "at": 12,
+       "gives": "UNDER",
+       "note": "under means subordinate, lower in rank"
+      },
+      {
+       "words": "left",
+       "at": 24,
+       "gives": "WENT",
+       "note": "left is the past tense of leave: departed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seasoned junior member of staff has quit.",
+     "definitionFit": "Someone who had an operation lived through it, the verb sense of the clue's word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Experienced"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,6 +277,46 @@
    "clue": {
     "text": "Call about a smear",
     "enumeration": "4"
+   },
+   "solution": "DAUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smear",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Call",
+       "at": 0,
+       "gives": "DUB",
+       "note": "to dub someone something is to call them by that name"
+      },
+      {
+       "words": "a",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones to complain of a slur.",
+     "definitionFit": "Both mean to spread something sticky, such as paint, roughly over a surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Call"
+    }
    }
   },
   {
@@ -126,7 +331,57 @@
     "text": "Had, unfortunately, one section to administer",
     "enumeration": "7"
    },
-   "solution": "ADHIBIT"
+   "solution": "ADHIBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to administer",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 5,
+         "note": "unfortunately suggests things have gone wrong, so letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Had",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      },
+      {
+       "words": "section",
+       "at": 24,
+       "gives": "BIT",
+       "note": "a section of something is a bit of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets having been left with a single department to run.",
+     "definitionFit": "This rare formal verb is used of applying or giving a medicine or remedy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "administer"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +395,68 @@
     "text": "A note left by Hope disturbed Absalom's follower",
     "enumeration": "10"
    },
-   "solution": "ACHITOPHEL"
+   "solution": "ACHITOPHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absalom's follower",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "note",
+       "at": 2,
+       "gives": "CHIT",
+       "note": "a chit is a short written note"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 20,
+         "note": "disturbed means put out of order, so letters are moved around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hope",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 7,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message from a woman called Hope upset one of Absalom's supporters.",
+     "walkthrough": "'disturbed' makes OPHE from HOPE, and 'by' sets L beside it. Dryden's satire pairs this name with Absalom's.",
+     "definitionFit": "In the Bible he was King David's adviser, who joined the rebellion of David's son."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hope"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +470,33 @@
     "text": "Oriental wives' collective",
     "enumeration": "5"
    },
-   "solution": "HAREM"
+   "solution": "HAREM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental wives' collective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oriental wives' collective",
+       "at": 0,
+       "note": "it sounds like a women's cooperative, but means the many wives of one ruler taken as a group"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the group of wives and concubines of a sultan or other polygamous ruler."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "collective"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,6 +509,49 @@
    "clue": {
     "text": "Dippy types are mad about the girl",
     "enumeration": "7"
+   },
+   "solution": "BATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dippy types",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mad",
+       "at": 16,
+       "gives": "BATS",
+       "note": "bats is slang for mad"
+      },
+      {
+       "words": "the girl",
+       "at": 26,
+       "gives": "HER",
+       "note": "the girl is referred to by a pronoun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some eccentric people are besotted with the young woman.",
+     "definitionFit": "Swimmers take a dip in the sea, so 'dippy' is a pun on that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dippy"
+    }
    }
   },
   {
@@ -181,7 +566,48 @@
     "text": "Note about fringe topic",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "topic",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "TE",
+       "note": "te is a note in the tonic sol-fa scale"
+      },
+      {
+       "words": "fringe",
+       "at": 11,
+       "gives": "HEM",
+       "note": "a hem is the edge or border of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has written a memo on a minority subject.",
+     "definitionFit": "Each is the subject of a talk or piece of writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +621,54 @@
     "text": "Weak Vice-Admiral gets the backwash",
     "enumeration": "5"
    },
-   "solution": "VAPID"
+   "solution": "VAPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vice-Admiral",
+       "at": 5,
+       "gives": "VA",
+       "note": "VA is the naval abbreviation for Vice-Admiral"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back tells you to read something from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wash",
+         "at": 31,
+         "gives": "DIP",
+         "note": "to dip something, such as a sheep, is to wash it in liquid"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeble senior naval officer is caught in the wake of a ship.",
+     "walkthrough": "'backwash' has to be split in two, with 'back' acting on 'wash'.",
+     "definitionFit": "Both describe something lacking strength or flavour, such as insipid tea or talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backwash"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +682,42 @@
     "text": "True, these letters are for the leading lady",
     "enumeration": "9"
    },
-   "solution": "USHERETTE"
+   "solution": "USHERETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the leading lady",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters are for",
+       "at": 12,
+       "note": "the clue says only that the letters are there to be used, so their order is free"
+      }
+     ],
+     "parts": [
+      {
+       "words": "True, these",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confirms that a bundle of mail belongs to the star actress.",
+     "walkthrough": "The lady is not the star of the show: 'letters are for' says to rearrange TRUE THESE.",
+     "definitionFit": "In a cinema or theatre she leads members of the audience to their seats."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +731,45 @@
     "text": "May has a way with a hoax",
     "enumeration": "6"
    },
-   "solution": "CANARD"
+   "solution": "CANARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hoax",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "May",
+       "at": 0,
+       "gives": "CAN",
+       "note": "may is the verb here, meaning is allowed to"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "way",
+       "at": 10,
+       "gives": "RD",
+       "note": "RD is short for road, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called May is good at pulling off a practical joke.",
+     "definitionFit": "It is a false report or rumour put about to deceive people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "May"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +783,39 @@
     "text": "Move made pets act unreasonably",
     "enumeration": "8"
    },
-   "solution": "STAMPEDE"
+   "solution": "STAMPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "act unreasonably",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Move",
+       "at": 0,
+       "note": "move is an instruction to shift letters about into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made pets",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moving house caused the family's animals to misbehave.",
+     "definitionFit": "A panicking crowd or herd rushes off on impulse, with no thought behind what it does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +826,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "He couldn't. stop for dinner",
+    "text": "He couldn't stop for dinner",
     "enumeration": "4,6",
     "separators": [
      {
@@ -257,7 +835,33 @@
      }
     ]
    },
-   "solution": "JOHNGILPIN"
+   "solution": "JOHNGILPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He couldn't stop for dinner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He couldn't stop for dinner",
+       "at": 0,
+       "note": "a comic hero of a Cowper ballad, whose runaway horse carries him past the inn where his family waits to dine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Cowper's ballad his horse bolts past the Bell at Edmonton, where his wife and the meal are waiting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +875,39 @@
     "text": "Great trouble with an old buckler",
     "enumeration": "5"
    },
-   "solution": "TARGE"
+   "solution": "TARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old buckler",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 6,
+       "note": "to trouble something is to disturb it, so letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is having serious problems with an ancient shield.",
+     "definitionFit": "It is an archaic word for a light round shield, which is what a buckler is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +921,32 @@
     "text": "\"For who would bear… The --'s wrong\" (Hamlet)",
     "enumeration": "9"
    },
-   "solution": "OPPRESSOR"
+   "solution": "OPPRESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"For who would bear… The --'s wrong\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"For who would bear… The --'s wrong\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation with a gap, from the 'To be, or not to be' speech: a tyrant whose injustices must be endured"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet's soliloquy lists this tyrant's wrong beside 'the proud man's contumely' among life's burdens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +960,41 @@
     "text": "Retired, sounding sad, and cracking up",
     "enumeration": "9"
    },
-   "solution": "EXTOLLING"
+   "solution": "EXTOLLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cracking up",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Retired",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as a retired person is"
+      },
+      {
+       "words": "sounding sad",
+       "at": 9,
+       "gives": "TOLLING",
+       "note": "a bell rung slowly for a death or funeral makes a mournful noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pensioner with a gloomy voice is having a breakdown.",
+     "definitionFit": "To crack something up is to praise it highly, as in 'not all it's cracked up to be'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "cracking"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,6 +1007,33 @@
    "clue": {
     "text": "Like prose — and lacking reason, perhaps?",
     "enumeration": "9"
+   },
+   "solution": "RHYMELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like prose — and lacking reason, perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like prose — and lacking reason, perhaps?",
+       "at": 0,
+       "note": "prose lacks a feature of verse, one which a stock phrase for senselessness couples with reason"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Prose, unlike much verse, has no matching line endings; 'neither rhyme nor reason' prompts the second half."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reason"
+    }
    }
   },
   {
@@ -326,7 +1048,61 @@
     "text": "Poet about to return television to society girl",
     "enumeration": "9"
    },
-   "solution": "DEBUTANTE"
+   "solution": "DEBUTANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "society girl",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poet",
+       "at": 0,
+       "gives": "DANTE",
+       "note": "Dante was the Italian poet of the Divine Comedy"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to return",
+         "at": 11,
+         "note": "to return is to come back, so a word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "television",
+         "at": 21,
+         "gives": "TUBE",
+         "note": "the tube is slang for television"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse is on the point of giving a fashionable young woman her TV set back.",
+     "walkthrough": "'about to' looks like one phrase meaning 'on the point of', but 'about' and 'to return' are separate instructions.",
+     "definitionFit": "She is an upper-class young woman making her first formal appearance at balls and parties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -340,7 +1116,48 @@
     "text": "Getting tight — result in holding the bill",
     "enumeration": "7"
    },
-   "solution": "BRACING"
+   "solution": "BRACING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting tight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 26,
+       "note": "holding something means having it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "result in",
+       "at": 16,
+       "gives": "BRING",
+       "note": "to bring something about is to result in it"
+      },
+      {
+       "words": "the bill",
+       "at": 34,
+       "gives": "AC",
+       "note": "AC is short for account, a bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who gets drunk ends up left with the tab.",
+     "definitionFit": "To brace something, such as a drum or a muscle, is to draw it taut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tight"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,6 +1170,52 @@
    "clue": {
     "text": "Stout, yet turning aside",
     "enumeration": "5"
+   },
+   "solution": "TUBBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 11,
+         "note": "turning means going round to face the other way, so a word runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yet",
+         "at": 7,
+         "gives": "BUT",
+         "note": "yet and but both introduce a contrast"
+        }
+       ]
+      },
+      {
+       "words": "aside",
+       "at": 19,
+       "gives": "BY",
+       "note": "by can mean aside, as in putting money by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fat person is nevertheless stepping out of the way.",
+     "definitionFit": "Both are ways of calling someone plump."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,6 +1229,47 @@
    "clue": {
     "text": "Old actor possesses one blessing",
     "enumeration": "7"
+   },
+   "solution": "BENISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blessing",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "possesses",
+       "at": 10,
+       "note": "to possess something is to have it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old actor",
+       "at": 0,
+       "gives": "BENSON",
+       "note": "Sir Frank Benson was a British actor-manager known for touring Shakespeare plays"
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly thespian has a single thing to be thankful for.",
+     "definitionFit": "It is an old word for a benediction, from the same Latin root."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -380,7 +1284,62 @@
     "text": "Low Herb gets a set of books in plain wrapper",
     "enumeration": "8"
    },
-   "solution": "PLANTAIN"
+   "solution": "PLANTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low Herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that something is placed inside something else"
+      },
+      {
+       "text": "wrapper",
+       "at": 38,
+       "note": "a wrapper goes round the outside of its contents"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plain",
+       "at": 32
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 14
+        },
+        {
+         "words": "set of books",
+         "at": 16,
+         "gives": "NT",
+         "note": "NT is the New Testament, a set of books in the Bible"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Disreputable Herb receives some dubious books in discreet packaging.",
+     "walkthrough": "The capital in 'Herb' suggests a man's name, but the word is the plain garden one.",
+     "definitionFit": "It is a common weed whose leaves lie flat, close to the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Herb"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1353,33 @@
     "text": "His paymaster decides the programme",
     "enumeration": "5"
    },
-   "solution": "PIPER"
+   "solution": "PIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His paymaster decides the programme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His paymaster decides the programme",
+       "at": 0,
+       "note": "a proverb says that whoever pays a certain musician calls the tune"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb 'he who pays the piper calls the tune' gives the payer the choice of music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "programme"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1393,48 @@
     "text": "Understood one to be in diplomacy",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be in",
+       "at": 15,
+       "note": "to be in something is to be placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diplomacy",
+       "at": 24,
+       "gives": "TACT",
+       "note": "tact is skill in handling people, as diplomacy is"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone realised that a certain person worked as a diplomat.",
+     "definitionFit": "A silent agreement is implied without being stated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Understood"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,6 +1447,30 @@
    "clue": {
     "text": "Gamble recklessly in a dive",
     "enumeration": "6"
+   },
+   "solution": "PLUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gamble recklessly",
+      "at": 0,
+      "meaning": "to bet heavily and rashly, a slang sense from the racetrack"
+     },
+     {
+      "text": "a dive",
+      "at": 21,
+      "meaning": "a headlong leap into water"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone bets wildly in a seedy club.",
+     "definitionFit": "The first sense is slang for betting large sums rashly; the second is a jump into a pool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dive"
+    }
    }
   },
   {
@@ -434,6 +1484,49 @@
    "clue": {
     "text": "Strong man's wife, explosive to live with",
     "enumeration": "4"
+   },
+   "solution": "HEBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong man's wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 37,
+       "note": "with means accompanied by, so the pieces are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "explosive",
+       "at": 19,
+       "gives": "HE",
+       "note": "HE is the abbreviation for high explosive"
+      },
+      {
+       "words": "to live",
+       "at": 29,
+       "gives": "BE",
+       "note": "to live is to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus strongman is married to a woman with a fiery temper.",
+     "walkthrough": "The strong man is Hercules, who after his death became a god and married this goddess.",
+     "definitionFit": "The Greek goddess of youth was married to Heracles on Olympus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "explosive"
+    }
    }
   },
   {
@@ -448,7 +1541,43 @@
     "text": "Fundamental truth is capital, we hear",
     "enumeration": "9"
    },
-   "solution": "PRINCIPLE"
+   "solution": "PRINCIPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fundamental truth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PRINCIPLE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 30,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "capital",
+       "at": 21,
+       "gives": "PRINCIPAL",
+       "note": "in finance, the principal is the capital sum on which interest is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are saying that a basic truth is a splendid thing.",
+     "definitionFit": "It is a basic law or assumption from which other reasoning follows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 27,
@@ -461,6 +1590,41 @@
    "clue": {
     "text": "Lives with a girl in spring",
     "enumeration": "5"
+   },
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spring",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lives",
+       "at": 0,
+       "gives": "IS",
+       "note": "lives means exists, or is"
+      },
+      {
+       "words": "a girl",
+       "at": 11,
+       "gives": "SUE",
+       "note": "Sue is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man moves in with his girlfriend around April.",
+     "definitionFit": "As verbs, both mean to come forth or arise from a source."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -475,7 +1639,52 @@
     "text": "Dress, then, in a way? Correct",
     "enumeration": "7"
    },
-   "solution": "RIGHTEN"
+   "solution": "RIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Correct",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dress",
+       "at": 0,
+       "gives": "RIG",
+       "note": "to rig someone out is to dress them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a way",
+         "at": 13,
+         "note": "in a way means in some manner or other, so the letters take a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "then",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to put clothes on after a fashion, and that is right.",
+     "walkthrough": "'in a way' rearranges THEN into HTEN.",
+     "definitionFit": "It is a rare verb meaning to set straight or put in order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Correct"
+    }
+   }
   },
   {
    "number": 29,
@@ -488,6 +1697,59 @@
    "clue": {
     "text": "Drivers seen smashed — full drink",
     "enumeration": "7"
+   },
+   "solution": "ENGINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drivers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "full",
+       "at": 23,
+       "note": "something full has contents inside it, so one piece is filled with another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smashed",
+         "at": 13,
+         "note": "smashed means broken up, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seen",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 28,
+       "gives": "GIN",
+       "note": "gin is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Motorists are spotted blind drunk, having had their fill of alcohol.",
+     "walkthrough": "'smashed' turns SEEN into ENES, and 'full' has it filled with GIN.",
+     "definitionFit": "These machines supply the power that drives vehicles and machinery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Drivers"
+    }
    }
   }
  ]
