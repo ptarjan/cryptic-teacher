@@ -119,6 +119,12 @@ GARBLED_THRESHOLD = 0.6
 #: prefix of the other (a cut tail) and at least GARBLED_PREFIX letters long.
 GARBLED_SIMILARITY = 0.8
 GARBLED_PREFIX = 12
+#: A grid puzzle of puzzles/ is judged on stricter ground (clues_only.copy_of): a
+#: paper reran many puzzles with clues reworded, and at GARBLED_SIMILARITY a rerun
+#: of 18 exact clues and several reworded ones reads as a misread copy. Here a
+#: clue counts as the same only at this similarity (a stray mark, not a new
+#: wording), and the puzzle must reach THRESHOLD, as an exact match does.
+REPRINT_SIMILARITY = 0.9
 
 
 def _chunks(items, n):
@@ -126,14 +132,15 @@ def _chunks(items, n):
         yield items[i:i + n]
 
 
-def _same_clue(a, b):
+def _same_clue(a, b, similarity=GARBLED_SIMILARITY):
     """Whether clue keys `a` and `b` are one clue, one of them misread."""
     if min(len(a), len(b)) >= GARBLED_PREFIX and (a.startswith(b) or b.startswith(a)):
         return True
-    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= GARBLED_SIMILARITY
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= similarity
 
 
-def _garbled(pid, keys, hits, size_of, keys_of):
+def _garbled(pid, keys, hits, size_of, keys_of, similarity=GARBLED_SIMILARITY,
+             threshold=GARBLED_THRESHOLD):
     """[(other id, matched, mine, theirs)] best first, for the puzzles in `hits`
     (id -> exact clues shared with `keys`) with at least GARBLED_MIN_SHARED
     shared whose other clues are, one for one, the same clue misread
@@ -148,11 +155,11 @@ def _garbled(pid, keys, hits, size_of, keys_of):
         matched = shared
         for k in sorted(keys - theirs):
             for i, t in enumerate(rest):
-                if _same_clue(k, t):
+                if _same_clue(k, t, similarity):
                     del rest[i]
                     matched += 1
                     break
-        if matched >= GARBLED_THRESHOLD * small:
+        if matched >= threshold * small:
             out.append((other, matched, len(keys), size_of(other)))
     return sorted(out, key=lambda m: (-m[1], m[0]))
 
@@ -207,11 +214,11 @@ class ClueIndex:
                 out.append((other, shared, len(keys), self.size[other]))
         return sorted(out, key=lambda m: -m[1])
 
-    def garbled_matches(self, pid, keys):
+    def garbled_matches(self, pid, keys, similarity=GARBLED_SIMILARITY, threshold=GARBLED_THRESHOLD):
         """matches() for a puzzle whose clues were misread: see _garbled."""
         keys = set(keys)
         hits = Counter(other for k in keys for other in self.by_clue.get(k, ()) if other != pid)
-        return _garbled(pid, keys, hits, self.size.get, self.keys.get)
+        return _garbled(pid, keys, hits, self.size.get, self.keys.get, similarity, threshold)
 
     def pairs(self):
         """Every near-duplicate pair (a, b, shared, na, nb) with a < b.
@@ -387,10 +394,10 @@ class StoredClueIndex:
                 out.append((other, shared, len(keys), self._size(other)))
         return sorted(out, key=lambda m: (-m[1], m[0]))
 
-    def garbled_matches(self, pid, keys):
+    def garbled_matches(self, pid, keys, similarity=GARBLED_SIMILARITY, threshold=GARBLED_THRESHOLD):
         """ClueIndex.garbled_matches, from the store."""
         if self.fallback:
-            return self.fallback.garbled_matches(pid, keys)
+            return self.fallback.garbled_matches(pid, keys, similarity, threshold)
         keys = set(keys)
         try:
             per_row = Counter()
@@ -413,10 +420,10 @@ class StoredClueIndex:
                     return self.mine[other]
                 return {k for (k,) in self.conn.execute(
                     "SELECT key FROM clues WHERE id=?", (self.by_pid[other][0],))}
-            return _garbled(pid, keys, hits, self._size, theirs_of)
+            return _garbled(pid, keys, hits, self._size, theirs_of, similarity, threshold)
         except sqlite3.Error as err:
             print(f"clue index store: {err!r}; building in memory", file=sys.stderr)
-            return self._memory().garbled_matches(pid, keys)
+            return self._memory().garbled_matches(pid, keys, similarity, threshold)
 
     def pairs(self):
         """ClueIndex.pairs, over every key in the store."""

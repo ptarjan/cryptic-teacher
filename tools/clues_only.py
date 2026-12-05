@@ -752,7 +752,11 @@ def copy_of(record, index=None, original=None):
     # under the filing's 80%, the solve's repairs lift it over again: so a
     # copy is also a puzzle whose other clues are these misread (garbled_matches).
     hits = [h for h in index.matches(record["id"], keys) if original is None or original(h[0])]
-    hits = hits or [h for h in index.garbled_matches(record["id"], keys) if original is None or original(h[0])]
+    # A grid puzzle's reworded rerun is not a misread copy: see REPRINT_SIMILARITY.
+    strict = ({"similarity": clue_index.REPRINT_SIMILARITY, "threshold": clue_index.THRESHOLD}
+              if "entries" in record else {})
+    hits = hits or [h for h in index.garbled_matches(record["id"], keys, **strict)
+                    if original is None or original(h[0])]
     return (hits[0][0], hits[0][1], hits[0][2]) if hits else None
 
 

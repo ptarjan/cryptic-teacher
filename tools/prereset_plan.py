@@ -2569,7 +2569,7 @@ def redo_pin_self_test():
 def unsolved_copies_self_test():
     """An unsolved puzzle of puzzles/ whose clues are a held puzzle's is not queued
     (book-19039, solved cold and refused as a copy of book-23195); of two unsolved
-    copies the smaller id stays queued, and a copy of an unsolved puzzle nothing
+    copies the smaller id stays queued, a rerun with clues reworded stays, and a copy of an unsolved puzzle nothing
     will solve (not cold-solvable) stays too."""
     from clue_index import ClueIndex
 
@@ -2579,18 +2579,20 @@ def unsolved_copies_self_test():
     puzzles = {"times-1": clues("a"), "book-2": clues("a"),        # book-2 copies a solved puzzle
                "book-10": clues("b"), "book-11": clues("b"),       # two unsolved copies
                "book-20": clues("c"), "book-21": clues("c"),       # book-20 is not cold-solvable
-               "book-30": clues("d")}                              # no copy
+               "book-30": clues("d"),                              # no copy
+               "times-5": clues("e"),                              # a rerun, three clues reworded
+               "book-40": clues("e")[:5] + [f"Quite another wording, number {n}" for n in range(3)]}
     index = ClueIndex()
     for pid, texts in puzzles.items():
         index.add(pid, {"entries": [{"clue": t} for t in texts]})
-    rows = [_row("times-1", "2001-01-01", annotated=True)] + [
+    rows = [_row(pid, "2001-01-01", annotated=True) for pid in ("times-1", "times-5")] + [
         _row(pid, "2002-01-01", solved=False,
              **({"clues": {"present": 1, "total": 8}} if pid == "book-20" else {}))
-        for pid in puzzles if pid != "times-1"]
+        for pid in puzzles if pid not in ("times-1", "times-5")]
     read = lambda pid: {"id": pid, "entries": [{"clue": {"text": t}} for t in puzzles[pid]]}
     todo = backlog(rows)
     got = sorted(p["id"] for p in without_copies(todo, rows, index, read))
-    want = ["book-10", "book-21", "book-30"]
+    want = ["book-10", "book-21", "book-30", "book-40"]
     if got != want:
         print(f"FAIL without_copies = {got} (want {want}): a copy of a held puzzle is paid "
               "for and refused, or two unsolved copies skip each other", file=sys.stderr)
