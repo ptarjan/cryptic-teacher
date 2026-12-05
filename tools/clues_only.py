@@ -128,6 +128,66 @@ def lights_from_spec(across, down):
     return clues, problems
 
 
+def corrects(record, across, down):
+    """Whether a re-read's lights (light_spec [number, length, source, printed])
+    correct the held clues-only `record`: its clue list is one no grid can hold
+    (implausible) or has a clue that is not a clue's own text (junk_in_clue: a
+    clue number or another clue run in), and the re-read's has neither fault.
+    The held list is then replaced whole; one the re-read does not better is
+    left as it is, and a count or clue the text does not give is never
+    supplied. A held record has no answers or annotations (cluesOnly carries
+    none): a puzzle that does is in puzzles/ and a re-read never reaches it
+    (acquire_book.select_unfiled)."""
+    if not record or not (implausible(record) or junk_in_clue(record)):
+        return False
+    clues, problems = lights_from_spec(across, down)
+    new = {"id": record["id"], "clues": clues}
+    return (not problems and same_puzzle(record, clues)
+            and implausible(new) is None and junk_in_clue(new) is None)
+
+
+def _squash(text):
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def same_puzzle(record, clues):
+    """Whether `clues` ({"across": [...], "down": [...]}) read the puzzle
+    `record` holds and not another: most of the new clues open with words the
+    held clues hold. A book's split can move, so the re-read at a position may
+    be the puzzle printed next to it; its clues share almost nothing."""
+    held = "|".join(_squash((l.get("clue") or {}).get("text"))
+                    for lights in (record.get("clues") or {}).values() for l in lights)
+    keys = [k[:20] for lights in clues.values() for l in lights
+            if (k := _squash((l.get("clue") or {}).get("text")))]
+    return bool(keys) and 2 * sum(k in held for k in keys) > len(keys)
+
+
+def keep_held(held, clues):
+    """`clues` ({"across": [...], "down": [...]}) with each clue the held
+    record already has put back as it is held: the same words and length (or
+    the held words are the front of the new, a tail of junk since trimmed). A
+    correction replaces the clues the text reads better and no others, so a
+    clue read the same keeps its held spelling, quotes and trimming."""
+    def key(item):
+        return re.sub(r"[^a-z0-9]", "", ((item.get("clue") or {}).get("text") or "").lower())
+    out = {}
+    for direction, items in clues.items():
+        pool = list((held.get("clues") or {}).get(direction) or [])
+        merged = []
+        for item in items:
+            k = key(item)
+            hit = next((h for h in pool if key(h) and item.get("length") == h.get("length")
+                        and re.fullmatch(r"\d+(?:[,\-.;:/' ]\d+)*", (h.get("clue") or {}).get("enumeration") or "0")
+                        and k.startswith(key(h))), None)
+            if hit is not None:
+                pool.remove(hit)
+                merged.append(hit)
+            else:
+                merged.append(item)
+        out[direction] = merged
+    return out
+
+
 def write(record, root=None):
     """Write `record` ($defs/cluesOnly) and return its path. Refused, with
     puzzle_integrity.RefusedWrite, when it breaks the schema or the id is
@@ -590,8 +650,12 @@ def implausible(record):
     clues = record["clues"]
     if "across" not in clues or "down" not in clues:
         return None   # a jigsaw (cluesUnplaced): no grid to argue from
-    across = [light.get("length") for light in clues["across"]]
-    down = [light.get("length") for light in clues["down"]]
+    return implausible_lengths([light.get("length") for light in clues["across"]],
+                               [light.get("length") for light in clues["down"]])
+
+
+def implausible_lengths(across, down):
+    """implausible() for two lists of lengths (None where unknown)."""
     for i in range(len(across) // 2):
         a, b = across[i], across[-1 - i]
         if a is not None and b is not None and a != b:

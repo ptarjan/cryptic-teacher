@@ -124,9 +124,20 @@ KNOWN_SETTERS = {
 # "(11*)", is the shared grammar's (enumeration.SPLIT_UNSAID, as
 # ft_pdf_puzzles reads it): without it such a clue closes no chunk and
 # swallows the next one. parse_clue_chunk keeps it in the clue's words.
-ENUMERATION_RE = re.compile(r"\(([\d]+(?:(?:\s*[,\-]\s*|\s)[\d]+)*"
+# The marks between a count's parts are the print's own comma and hyphen, and
+# the full stop, semicolon and long dashes OCR makes of them ("(4.3)", "(3;3)",
+# "(3—2)"); a count may also be set with a space inside the bracket ("( 1 0)").
+COUNT_MARK = r"[,\-–—.;]"
+ENUMERATION_RE = re.compile(r"\(\s*([\d]+(?:(?:\s*" + COUNT_MARK + r"\s*|\s)[\d]+)*"
                             rf"|\d{{1,2}}{enumerations.SPLIT_UNSAID})\s*\)[^\w()]{{0,4}}$",
                             re.IGNORECASE)
+# A count whose opening bracket the OCR lost or took for a letter: "6)" on a
+# line of its own, "... drifters 4,6)", "... in the field C2)". Only at the end
+# of a line that closes more brackets than it opens, so a "(see 5)" is left
+# alone; restore_count writes the bracket back before anything else reads it.
+LOST_OPEN_COUNT_RE = re.compile(
+    r"(?<![\w(])[CG¢\[{<|]?\s?(\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*)\s*\)"
+    r"(?=[^\w()]{0,4}$)")
 # Two clues OCR'd onto one line: an enumeration, then the next clue's number.
 # The line is cut after the enumeration so each clue closes its own chunk.
 RUN_ON_RE = re.compile(r"(?<=\))[.]?\s+(?=\d{1,2}\s+[A-Z‘“\"'])")
@@ -174,6 +185,19 @@ ORPHAN_NUMBER_DOT_RE = re.compile(r"^\.\s+(?=[A-Za-z(\"'‘])")
 
 
 
+def restore_count(line: str) -> str:
+    """`line` with a count that lost its opening bracket written back as
+    "(n)": the digits are the print's own, only the bracket is put back. A line
+    that already ends in a count, or opens as many brackets as it closes, is
+    returned as it was."""
+    if ENUMERATION_RE.search(line.strip()) or line.count(")") <= line.count("("):
+        return line
+    m = LOST_OPEN_COUNT_RE.search(line.rstrip())
+    if not m:
+        return line
+    return line[:m.start()] + "(" + m.group(1) + ")" + line[m.end():]
+
+
 def tidy_leaf(leaf: str) -> str:
     """A clue leaf through clue_text.tidy_ocr_clues, the pipeline every OCR
     reader shares: running_head, because a book's leaf is known to hold its
@@ -181,7 +205,8 @@ def tidy_leaf(leaf: str) -> str:
     tidied = clue_text.tidy_ocr_clues(leaf, running_head=True)
     # Its "? " marks a clue whose number the print lost: here no number, not a
     # word, and off the line so a lone "See 19" still reads as a cross-reference.
-    return re.sub(r"(?m)^\?\s+", "", tidied)
+    tidied = re.sub(r"(?m)^\?\s+", "", tidied)
+    return "\n".join(restore_count(ln) for ln in tidied.split("\n"))
 
 
 def load_leaves(path: Path) -> list[str]:
@@ -488,6 +513,141 @@ def instructions(lines: list[str]) -> str | None:
     return " ".join(paras) or None
 
 
+def clues_above_heading(lines: list[str]) -> list[str]:
+    """The lines above the Across heading that are clues: a column's first clue
+    the scan read before the heading it sits under. A block of lines (set off
+    by blank lines) that closes on a count is one; page numbers, the running
+    head and grid noise are not, and are dropped."""
+    out, block = [], []
+    for line in lines + [""]:
+        if line.strip():
+            block.append(line)
+            continue
+        if block and ENUMERATION_RE.search(block[-1].strip()):
+            # Only the block's own clues: segment_clues drops the noise lines,
+            # and a block with text left open at its end is not one.
+            chunks = segment_clues(block)
+            if all(ENUMERATION_RE.search(c) for c in chunks):
+                out += block
+        block = []
+    return out
+
+
+# Two clues held as one because the first's count was misread: its text runs
+# on past a broken count that ends in a closing bracket ("... operatics @) 21
+# Flimsy trap for fairy, in part"), then the next clue's number and words. What
+# sits in the bracket holds no word (two letters running are one), and the
+# text before it opens no bracket it leaves unclosed, so "(500 diamonds!)" and
+# "(see 5)" are not hits.
+BROKEN_COUNT_RE = re.compile(
+    r"^(?P<head>.*?\S)\s+\(?(?P<inner>(?:(?![A-Za-z]{2})[^()]){0,8})\)[.,;:!?]?\s+(?P<num>\d{1,2})\s+"
+    r"(?P<rest>[A-Za-z\u2018\u201c\"'\u2019].*)$")
+
+
+BROKEN_TAIL_RE = re.compile(
+    r"^(?P<head>.*?\S)\s+\(?(?P<inner>(?:(?![A-Za-z]{2})[^()]){0,8})\)[.,;:!?]?$")
+
+
+def broken_tail(text: str):
+    """(head, printed digits) for clue text that ends in a broken count and
+    nothing after it ("... operatics @)"), else None; split_broken's rules."""
+    m = BROKEN_TAIL_RE.match(text)
+    if not m or re.match(r"\s*see\b", text, re.I) or m["head"].count("(") != m["head"].count(")"):
+        return None
+    figures = re.findall(r"\d+", m["inner"])
+    if any(len(f) > 2 for f in figures):
+        return None
+    return m["head"], ",".join(figures)
+
+
+def split_broken(text: str):
+    """(head, printed digits, number, rest) for clue text that holds two clues
+    run together at a broken count, else None. The digits are the broken
+    count's own figures ("4,4" for "(4. 4)", "5" for "(5S)") or "" when it
+    shows none; the caller decides the head's length."""
+    m = BROKEN_COUNT_RE.match(text)
+    if not m or re.search(r"[A-Za-z]{2}", m["inner"]) or m["head"].count("(") != m["head"].count(")"):
+        return None
+    figures = re.findall(r"\d+", m["inner"])
+    if any(len(f) > 2 for f in figures):
+        return None
+    return m["head"], ",".join(figures), int(m["num"]), m["rest"]
+
+
+def split_merged(across: list[dict], down: list[dict]) -> None:
+    """Split, in place, the clues of a pair of lists that hold two clues run
+    together at a broken count (split_broken), when that is what makes each
+    direction's lengths a symmetric grid's. Only lists that are not one
+    already are touched. The head's length is the one that makes the whole a
+    symmetric grid's, and the only one that does; a printed digit must agree
+    with it; the next clue's number must fit between its neighbours'. The
+    second half keeps the held count. Any doubt leaves the lists as read."""
+    import clues_only
+    def lengths(lst):
+        return [clue_text.count_total(c["enumeration"]) or None for c in lst]
+    # A list that is a grid's already is left alone, but for a clue whose count
+    # the print lost, read as a broken bracket with the clue's own words before it.
+    holds = clues_only.implausible_lengths(lengths(across), lengths(down)) is None
+    found = []   # (list, index, split_broken parts)
+    for lst in (across, down):
+        for i, clue in enumerate(lst):
+            hit = split_broken(clue["clue"])
+            if not hit and not clue["enumeration"] and (tail := broken_tail(clue["clue"])):
+                found.append((lst, i, (tail[0], tail[1], None, None)))   # its count is the one lost
+                continue
+            if not hit or holds:
+                continue
+            numbers = [_number(c) for c in lst]
+            before = [n for n in numbers[:i] if n is not None]
+            after = [n for n in numbers[i + 1:] if n is not None]
+            own = numbers[i]
+            if (before and hit[2] <= before[-1]) or (after and hit[2] >= after[0]) \
+                    or (own is not None and hit[2] <= own):
+                continue
+            found.append((lst, i, hit))
+    if not found or len(found) > 3:
+        return
+    import itertools
+    free = [k for k, (_, _, hit) in enumerate(found) if not hit[1]]
+    fixed = {k: clue_text.count_total(hit[1]) for k, (_, _, hit) in enumerate(found) if hit[1]}
+    found_tail = {(id(lst), i): hit[2] is None for lst, i, hit in found}
+    solutions = []
+    for combo in itertools.product(range(1, 16), repeat=len(free)):
+        pick = {**fixed, **dict(zip(free, combo))}
+        heads = {}
+        for k, (lst, i, _) in enumerate(found):
+            heads[(id(lst), i)] = pick[k]
+        lists = []
+        for lst in (across, down):
+            out = []
+            for i, c in enumerate(lst):
+                if (id(lst), i) in heads:
+                    out.append(heads[(id(lst), i)])
+                if not ((id(lst), i) in heads and found_tail.get((id(lst), i))):
+                    out.append(clue_text.count_total(c["enumeration"]) or None)
+            lists.append(out)
+        if clues_only.implausible_lengths(*lists) is None:
+            solutions.append(pick)
+    if len(solutions) != 1:
+        return
+    pick = solutions[0]
+    for k, (lst, i, hit) in sorted(enumerate(found), key=lambda t: -t[1][1]):
+        clue = lst[i]
+        first = dict(clue, clue=hit[0], enumeration=hit[1] or str(pick[k]))
+        if hit[2] is None:
+            lst[i] = first
+            continue
+        second = dict(clue, clue=hit[3], number=str(hit[2]))
+        lst[i:i + 1] = [first, second]
+
+
+def _opening_number(line: str) -> int | None:
+    """The clue number a line opens with ("21 Approve of ...": 21), the first
+    of a linked group's, or None."""
+    m = LEADING_NUMBER_RE.match(line)
+    return int(re.match(r"\d+", m.group(1)).group()) if m else None
+
+
 def segment_clues(lines: list[str]) -> list[str]:
     """Join wrapped lines into one raw chunk per clue, boundary-anchored on
     the enumeration (or a "See N" cross-reference) at the END of a clue,
@@ -508,6 +668,14 @@ def segment_clues(lines: list[str]) -> list[str]:
     for line in split:
         if not line or is_garbage_line(line):
             continue
+        # A line that opens with a clue number above the open clue's own is
+        # the next clue: the open one printed no count, or the OCR lost it.
+        # It closes as read, without a count, and is never run into the next.
+        if current and (above := _opening_number(line)) is not None:
+            held = _opening_number(current[0])
+            if held is not None and above > held:
+                chunks.append(" ".join(current))
+                current = []
         current.append(line)
         if ENUMERATION_RE.search(line) or SEE_REFERENCE_RE.match(line):
             chunks.append(" ".join(current))
@@ -530,6 +698,8 @@ def parse_clue_chunk(chunk: str) -> dict:
     # tidy_leaf's "? " is a clue number the print lost: no number, not a word.
     text = re.sub(r"^\?\s+", "", text)
     number = None
+    # A two-figure clue number set with a space between its figures ("1 8  Upstart").
+    text = re.sub(r"^(\d) (\d)(?=\s+[A-Z‘“\"'])", r"\1\2", text)
     m = LEADING_NUMBER_RE.match(text)
     if m:
         number = m.group(1).replace(" ", "").replace("&", ",")
@@ -546,8 +716,11 @@ def parse_clue_chunk(chunk: str) -> dict:
         count = str(said[0])
         bracket = enum_m.group(0)
         text = text[: enum_m.start()].rstrip() + " " + bracket[: bracket.rindex(")") + 1]
+    elif enum_m and re.search(r"[,\-.;–—]\s*[,\-.;–—]", enum_m.group(1)):
+        # A part of the count is gone ("(5,2, ,7)"): no count is read, none is made up.
+        text = text[: enum_m.start()].rstrip()
     elif enum_m:
-        count = enum_m.group(1).replace(" ", "")
+        count =re.sub(r"[.;–—]", ",", enum_m.group(1).replace(" ", ""))
         text = text[: enum_m.start()].rstrip()
     elif SEE_REFERENCE_RE.match(text.strip()):
         count = None  # by design: a cross-reference clue has none
@@ -615,7 +788,8 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
 
     if mode == "across_down":
         across_lines, down_lines = split_across_down(content_lines)
-        across = [parse_clue_chunk(c) for c in segment_clues(across_lines)]
+        across = [parse_clue_chunk(c) for c in segment_clues(
+            clues_above_heading(raw_lines[:content_start - 1]) + across_lines)]
         down = [parse_clue_chunk(c) for c in segment_clues(down_lines)]
         cut = None if down else down_restart(across)
         if cut is not None:
@@ -630,6 +804,7 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
                     break
         if down:
             down += continued_down(down, rest, leaves)
+        split_merged(across, down)
         record["across"], record["down"] = across, down
         # The setter's instructions, printed above the Across heading.
         if text := instructions(raw_lines[:content_start - 1]):
@@ -664,11 +839,28 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
     page. Those clues are taken while each one's number is above the last
     one read, so the grid's own noise and the next puzzle's clues never join.
     """
-    last = max((n for n in map(_number, down) if n is not None), default=None)
-    if last is None:
-        return []
+    last = max((n for n in map(_number, down) if n is not None), default=0)
     found = []
     for i in trailing_idxs:
+        lines = tidy_leaf(leaves[i]).split("\n")
+        if not any(LEADING_NUMBER_RE.match(ln.strip()) for ln in lines):
+            # A page that prints no clue numbers at all (or has none left):
+            # nothing to tell its clues from grid noise but the count each
+            # closes on, and the page is the Down list's rest only when no
+            # heading says it is a list of its own.
+            if not any(clue_text.tolerant_heading(ln) for ln in lines):
+                more = [parse_clue_chunk(c) for c in segment_clues(lines)
+                        if ENUMERATION_RE.search(c)]
+                # Taken only when it is what the Down list lacked: a page's
+                # note or a caption that closes on a bracket is not a clue.
+                import clues_only
+                def lengths(items):
+                    return [clue_text.count_total(c["enumeration"]) or None for c in items]
+                if (more and all(c["enumeration"] for c in more)
+                        and clues_only.implausible_lengths([], lengths(down + found)) is not None
+                        and clues_only.implausible_lengths([], lengths(down + found + more)) is None):
+                    found += more
+            continue
         # A chunk opens only at a numbered line, so grid noise between
         # clues is dropped rather than glued to the front of one.
         chunks, current = [], None

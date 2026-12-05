@@ -445,7 +445,7 @@ def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir):
     return path, []
 
 
-def file_clues_only(puzzle_meta, across, down, identifier, clues_dir):
+def file_clues_only(puzzle_meta, across, down, identifier, clues_dir, held=None):
     """(path, problems): the puzzle held as its clues alone (tools/clues_only
     .py), for one whose grid the search did not settle. The nightly solve
     answers it and the answers derive the grid. The id, title and year come
@@ -464,6 +464,8 @@ def file_clues_only(puzzle_meta, across, down, identifier, clues_dir):
                                             preamble=puzzle_meta.get("preamble"))
     if problems:
         return None, problems
+    if held:   # a correction: each clue the text reads as held keeps its held form
+        record["clues"] = clues_only.keep_held(held, record["clues"])
     try:
         return clues_only.write(record, clues_dir), []
     except puzzle_integrity.RefusedWrite as err:
@@ -606,6 +608,9 @@ def build_parser():
     ap.add_argument("--text-only", action="store_true",
                     help="stop after stage 1: get the text onto disk (borrowing "
                          "if need be, the loan returned) and read nothing")
+    ap.add_argument("--corrections-only", action="store_true",
+                    help="only correct the held clues-only puzzles whose clue list "
+                         "no grid can hold (correct_held), then stop: no search, no new filing")
     ap.add_argument("--limit", type=int, help="only the first N puzzles, for a smoke run")
     ap.add_argument("--only", type=int, nargs="*",
                     help="only these book numbers, for checking a known result")
@@ -656,6 +661,44 @@ def select_unfiled(args, puzzles, puzzle_dir):
     if held:
         print(f"skip: {len(puzzles) - len(fresh)} already filed, {len(fresh)} to read")
     return fresh, rows, held
+
+
+def correct_held(args, puzzles, clues_dir):
+    """Correct this book's held clues-only puzzles from the whole split.
+
+    A held puzzle whose clue list no grid can hold, or that holds a run-in
+    clue number (clues_only.corrects), is replaced by the reading of THE SAME
+    PUZZLE: its own position's when that shares its clues, else the position
+    the split moved it to. A reading that is another puzzle's is never used.
+    Returns the number corrected."""
+    index = next((b["book_index"] for b in json.loads(
+        (TOOLS / "data" / "books.json").read_text(encoding="utf-8"))["books"]
+        if b["identifier"] == args.identifier), None)
+    if index is None:
+        return 0
+    specs = {}
+    for p in puzzles:
+        if not is_jigsaw(p):
+            specs[p["book_number"]] = (p, *build_spec(p)[:2])
+    done = 0
+    for path in clues_only.files(clues_dir):
+        number = path.stem.split("-", 1)[1]
+        if not (number.isdigit() and int(number) // book_queue.POSITIONS_PER_VOLUME == index):
+            continue
+        held = json.loads(path.read_text(encoding="utf-8"))
+        bn = int(number) % book_queue.POSITIONS_PER_VOLUME
+        for at in [bn] + [k for k in specs if k != bn]:
+            if at not in specs:
+                continue
+            p, across, down = specs[at]
+            if clues_only.corrects(held, across, down):
+                got, problems = file_clues_only({"book_number": bn, "setter": p.get("setter")},
+                                                across, down, args.identifier, clues_dir, held=held)
+                if got:
+                    done += 1
+                    print(f"  #{bn} corrected from position {at}")
+                break
+    return done
 
 
 def clues_only_dir(puzzle_dir, work):
@@ -880,6 +923,9 @@ def main(argv=None):
         book_queue.record_no_puzzles(args.identifier, str(err))
         print(f"{args.identifier}: no-puzzles — {err}", file=sys.stderr)
         return EXIT_NO_PUZZLES
+    if args.corrections_only:
+        print(f"corrected: {correct_held(args, puzzles, clues_only_dir(puzzle_dir, work))}")
+        return 0
     quality = {p["book_number"]: p for p in build_quality_report(puzzles)["puzzles"]}
     if args.only:
         puzzles = [p for p in puzzles if p["book_number"] in set(args.only)]
