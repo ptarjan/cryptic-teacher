@@ -18,8 +18,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-05",
+  "check": "29 entries, 52 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -38,6 +44,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONHORSEBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "ON + HORSE + BACK",
+     "parts": [
+      {
+       "words": "ganno",
+       "at": 3,
+       "note": "this odd string is two short words, the second meaning a worn-out mount, written right to left"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'ganno' is not a word: it is the result of following an instruction, so the solver works out what instruction would produce it.",
+     "definitionFit": "A jockey who is up is mounted and in the saddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Up"
+    }
    }
   },
   {
@@ -51,6 +86,40 @@
    "clue": {
     "text": "Originally called Jane, Elizabeth claims",
     "enumeration": "3"
+   },
+   "solution": "NEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Originally called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "claims",
+       "at": 34,
+       "note": "to claim something is to take it as your own, so these words hold the letters wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jane, Elizabeth",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elizabeth says that she started life under the name Jane.",
+     "definitionFit": "The word introduces a married woman's maiden name, the one she was born with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "claims"
+    }
    }
   },
   {
@@ -64,6 +133,98 @@
    "clue": {
     "text": "10's smuggled a large amount briefly around capital of Guerrero for a Mexican?",
     "enumeration": "7"
+   },
+   "solution": "OGLADIH",
+   "alteration": {
+    "from": "HIDALGO",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Mexican",
+      "at": 68
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "smuggled",
+       "at": 5,
+       "gives": "HID",
+       "note": "smuggled goods were concealed, so smuggled can mean hid"
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 37,
+         "note": "around means surrounding, so one piece goes on the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "briefly",
+           "at": 29,
+           "note": "briefly means cut short, so a word loses its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "large amount",
+           "at": 16,
+           "gives": "LOT",
+           "note": "a lot is a large amount"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "capital of",
+           "at": 44,
+           "note": "the capital of a word is the letter it starts with"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Guerrero",
+           "at": 55
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Contraband was moved in bulk near a Mexican state's main city for a local customer.",
+     "walkthrough": "\"10's\" gives no letters: it says the answer is turned round when written in the grid. 'briefly' leaves LO, 'capital of' picks G, and 'around' puts LO outside it.",
+     "definitionFit": "Miguel Hidalgo was the priest who began his country's war of independence from Spain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -84,10 +245,57 @@
      }
     ]
    },
+   "solution": "SUNRISE",
    "group": [
     "4-down",
     "14-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "10's",
+      "at": 0,
+      "note": "the possessive marks something made by the person at 10: one of his paintings"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "setter",
+       "at": 5,
+       "gives": "SUN",
+       "note": "the sun sets every evening, so it is a setter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "barking",
+         "at": 40,
+         "note": "barking is British slang for mad, so the letters go wild and are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish setters as women",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's dog, along with some Irish ones, is making a noise like women.",
+     "walkthrough": "The first 'setter' is no dog and no crossword compiler: it goes down in the west. 'barking' rearranges 'Irish setters as women' into RISEWITHSEAMONSTERS.",
+     "definitionFit": "This is an unfinished seascape of the 1840s by the painter at 10, now in the Tate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "setter"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,6 +318,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BANDB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lodging arrangement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAND B",
+     "parts": [
+      {
+       "words": "second group",
+       "at": 24,
+       "note": "a group of musicians, labelled with the second letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another party of travellers needs somewhere to stay.",
+     "definitionFit": "It is short for overnight accommodation with a morning meal included."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "group"
+    }
    }
   },
   {
@@ -123,6 +360,54 @@
    "clue": {
     "text": "Old instrument twitcher turned on bird",
     "enumeration": "7"
+   },
+   "solution": "CITTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 24,
+         "note": "turned means made to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twitcher",
+         "at": 15,
+         "gives": "TIC",
+         "note": "a tic is an involuntary twitch, taken here as the thing that twitches"
+        }
+       ]
+      },
+      {
+       "words": "bird",
+       "at": 34,
+       "gives": "TERN",
+       "note": "a tern is a seabird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher set an antique instrument playing at a bird.",
+     "walkthrough": "A twitcher is British slang for a keen birdwatcher, which suits the bird but is not needed here. 'turned' makes TIC into CIT.",
+     "definitionFit": "It is a wire-strung, pear-shaped relative of the lute, popular in the Renaissance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "twitcher"
+    }
    }
   },
   {
@@ -136,6 +421,68 @@
    "clue": {
     "text": "10's king of the solvers spurns posh coaches",
     "enumeration": "6"
+   },
+   "solution": "SROTUT",
+   "alteration": {
+    "from": "TUTORS",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coaches",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "king",
+       "at": 5,
+       "gives": "TUT",
+       "note": "Tut is the familiar short name of the Egyptian king Tutankhamun"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "spurns",
+         "at": 25,
+         "note": "to spurn is to reject, so something is thrown out of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of the solvers",
+         "at": 10,
+         "gives": "OURS",
+         "note": "solvers speaking of what belongs to them would say ours"
+        },
+        {
+         "words": "posh",
+         "at": 32,
+         "gives": "U",
+         "note": "U is a British label for upper-class, from the phrase 'U and non-U'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The champion solver refuses to travel on luxury buses.",
+     "walkthrough": "\"10's\" gives no letters: it says the answer is turned round when written in the grid. 'spurns' makes OURS lose its U, leaving ORS.",
+     "definitionFit": "Both are people who give private lessons, often before an exam."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coaches"
+    }
    }
   },
   {
@@ -149,6 +496,33 @@
    "clue": {
     "text": "Mammalian stamp",
     "enumeration": "4"
+   },
+   "solution": "SEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mammalian stamp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mammalian stamp",
+       "at": 0,
+       "note": "one word names both a mark pressed into wax and a sea creature that suckles its young"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The mark pressed into wax on a document shares its name with a flippered sea animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stamp"
+    }
    }
   },
   {
@@ -168,6 +542,67 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEDLINEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheets, perhaps",
+      "at": 65
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to pen",
+       "at": 25,
+       "note": "to pen is to shut in an enclosure, so one piece is fenced inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy inclined in Scotland",
+       "at": 0,
+       "gives": "BEN",
+       "note": "Ben is a boy's name, and a ben is a Scottish mountain, which slopes"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 49,
+         "note": "on means attached after here, so the piece before it in the clue comes second"
+        }
+       ],
+       "parts": [
+        {
+         "words": "five hundred",
+         "at": 52,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500"
+        },
+        {
+         "words": "a unit of poetry",
+         "at": 32,
+         "gives": "LINE",
+         "note": "a poem is built from lines"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish lad feels like writing some verse across a whole ream of paper.",
+     "walkthrough": "The sheets are not paper. 'on' puts LINE after D, and 'to pen' shuts DLINE inside BEN.",
+     "definitionFit": "Sheets are one example of it, along with pillowcases and duvet covers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sheets"
+    }
    }
   },
   {
@@ -180,7 +615,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "TURNER"
   },
   {
    "number": 11,
@@ -198,6 +634,15 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GNIDLIUB",
+   "alteration": {
+    "from": "BUILDING",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
@@ -211,6 +656,43 @@
    "clue": {
     "text": "Comment from Arab as refusal reported",
     "enumeration": "5"
+   },
+   "solution": "NEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comment from Arab",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEIGH",
+     "indicators": [
+      {
+       "text": "reported",
+       "at": 29,
+       "note": "reported means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "refusal",
+       "at": 21,
+       "gives": "NAY",
+       "note": "a nay is a no, a refusal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Arab speaker's remark, as the news of a rejection comes in.",
+     "definitionFit": "An Arab is a breed of horse, and this is the noise a horse makes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Arab"
+    }
    }
   },
   {
@@ -224,6 +706,57 @@
    "clue": {
     "text": "Henry inspired by recent 10's 10",
     "enumeration": "5"
+   },
+   "solution": "EHTAL",
+   "alteration": {
+    "from": "LATHE",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "10",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inspired by",
+       "at": 6,
+       "note": "inspired can mean breathed in, so one piece is drawn inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recent",
+       "at": 18,
+       "gives": "LATE",
+       "note": "late can mean recent, as in late news"
+      },
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the symbol for the henry, the unit of inductance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry takes his ideas from somebody's latest work.",
+     "walkthrough": "One 10 defines the answer by what it does; the other says the answer is turned round when written in the grid. 'inspired by' puts H inside LATE.",
+     "definitionFit": "It is the machine that spins wood or metal so that it can be shaped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inspired"
+    }
    }
   },
   {
@@ -246,7 +779,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "WITHSEAMONSTERS"
   },
   {
    "number": 15,
@@ -259,6 +793,29 @@
    "clue": {
     "text": "City's law enforcers crossed",
     "enumeration": "3"
+   },
+   "solution": "MET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City's law enforcers",
+      "at": 0,
+      "meaning": "London's main police force, the Metropolitan Police, is known by this short name"
+     },
+     {
+      "text": "crossed",
+      "at": 21,
+      "meaning": "two paths or lines that crossed came together at a point"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "London's Metropolitan Police go by this short name, and roads that crossed came together at a junction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crossed"
+    }
    }
   },
   {
@@ -272,6 +829,49 @@
    "clue": {
     "text": "Cook while poking crumble",
     "enumeration": "5"
+   },
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "poking",
+       "at": 11,
+       "note": "poking means pushing into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crumble",
+       "at": 18,
+       "gives": "ROT",
+       "note": "to rot is to crumble away or decay"
+      },
+      {
+       "words": "while",
+       "at": 5,
+       "gives": "AS",
+       "note": "as can mean while: 'as I was speaking'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps prodding the pudding in the oven to see if it is done.",
+     "walkthrough": "Crumble is a British baked fruit pudding in the surface, but a verb in the wordplay. 'poking' puts AS inside ROT.",
+     "definitionFit": "It is one way of preparing food, in the dry heat of an oven."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crumble"
+    }
    }
   },
   {
@@ -291,6 +891,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHICHESTERCANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "10's",
+      "at": 0,
+      "note": "the possessive marks something made by the person at 10: one of his paintings"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 5,
+       "gives": "CHIC",
+       "note": "chic means fashionable"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "horribly",
+         "at": 25,
+         "note": "horribly means in a bad way, so the letters are badly disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "etchers",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "fussy",
+       "at": 34,
+       "gives": "ANAL",
+       "note": "anal, short for anal-retentive, means excessively fussy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's trendy printmakers are dreadfully particular.",
+     "walkthrough": "'horribly' seems to describe 'fussy', but it acts on the word before it, turning ETCHERS into HESTERC.",
+     "definitionFit": "This is a view of a Sussex waterway, painted by the artist at 10 around 1828."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horribly"
+    }
    }
   },
   {
@@ -304,6 +957,43 @@
    "clue": {
     "text": "Rude way to speak",
     "enumeration": "6"
+   },
+   "solution": "COARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COARSE",
+     "indicators": [
+      {
+       "text": "to speak",
+       "at": 9,
+       "note": "to speak is to say out loud, so a word is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way",
+       "at": 5,
+       "gives": "COURSE",
+       "note": "a course is a way or route"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "That is no manner in which to address anybody.",
+     "definitionFit": "Both describe vulgar language or crude manners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -317,6 +1007,49 @@
    "clue": {
     "text": "Taking some fresh air tedious for 10's 10",
     "enumeration": "7"
+   },
+   "solution": "EDISTUO",
+   "alteration": {
+    "from": "OUTSIDE",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking some fresh air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "10's",
+       "at": 34,
+       "note": "the word at 10 is also something that turns things about, so letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tedious",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going out for a breather is a bore for somebody.",
+     "walkthrough": "One 10 rearranges the letters of 'tedious'; the other says the answer is turned round when written in the grid.",
+     "definitionFit": "Someone taking some fresh air is out of doors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tedious"
+    }
    }
   },
   {
@@ -336,6 +1069,69 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDTAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obstructive procedure",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 15,
+       "note": "over means above, and in a down entry that piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Liberal",
+         "at": 0,
+         "note": "liberal means free or loose, so the letters need not keep their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parted",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "conclusion of",
+         "at": 20,
+         "note": "the conclusion of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "legislature",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Liberal politician left when parliament ended its work in a filibuster.",
+     "walkthrough": "\"Liberal\" looks like a politician or the letter L, but it loosens 'parted' into REDTAP. 'over' sets that above E, the 'conclusion of' legislature.",
+     "definitionFit": "It means excessive official form-filling that holds everything up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Liberal"
+    }
    }
   },
   {
@@ -355,6 +1151,63 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ALLSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "featuring only the best performers",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 6,
+       "note": "covering means wrapped over, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Table",
+       "at": 0,
+       "gives": "ALTAR",
+       "note": "an altar is the table used in a religious service"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders in",
+         "at": 15,
+         "note": "the leaders in words are the letters that come first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "league",
+         "at": 26
+        },
+        {
+         "words": "say",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports chart lists just the top teams in, for example, a league.",
+     "walkthrough": "'leaders in' picks L and S, and 'covering' puts ALTAR round them.",
+     "definitionFit": "It describes a cast or team made up entirely of famous names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Table"
+    }
    }
   },
   {
@@ -368,6 +1221,57 @@
    "clue": {
     "text": "10's moon masking issue that's fully grown",
     "enumeration": "5"
+   },
+   "solution": "OGAMI",
+   "alteration": {
+    "from": "IMAGO",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's fully grown",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "masking",
+       "at": 10,
+       "note": "masking means covering up, so one piece hides another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moon",
+       "at": 5,
+       "gives": "IO",
+       "note": "Io is one of the moons of Jupiter"
+      },
+      {
+       "words": "issue",
+       "at": 18,
+       "gives": "MAG",
+       "note": "a mag, short for magazine, comes out as an issue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's bare bottom is hiding a problem that has got very big.",
+     "walkthrough": "\"10's\" gives no letters: it says the answer is turned round when written in the grid. 'masking' puts IO round MAG.",
+     "definitionFit": "It is the adult stage of an insect, after it has finished its metamorphosis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -388,11 +1292,24 @@
      }
     ]
    },
+   "solution": "ODID",
+   "alteration": {
+    "from": "DIDO",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
    "group": [
     "22-down",
     "11-across",
     "25-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The clue parses (DIDO BUILDING CARTHAGE, a Turner painting, is an anagram of 'catalogued, hiding bird', each word entered reversed), but the check compares a linked leader's wordplay only with its own alteration.from (DIDO), not with the group's three joined, so the whole answer cannot be filed.",
+    "clue": "10's 10's 10 catalogued, hiding bird"
+   }
   },
   {
    "number": 23,
@@ -405,6 +1322,78 @@
    "clue": {
     "text": "Loyalty shown by lady ultimately stuck on appropriate clothing shop",
     "enumeration": "8"
+   },
+   "solution": "FIDELITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loyalty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "stuck on",
+       "at": 33,
+       "note": "stuck on means attached, so one piece is added to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "clothing",
+         "at": 54,
+         "note": "clothing means dressing or wrapping, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "appropriate",
+         "at": 42,
+         "gives": "FIT",
+         "note": "fit can mean appropriate, as in 'fit for purpose'"
+        },
+        {
+         "words": "shop",
+         "at": 63,
+         "gives": "DELI",
+         "note": "a deli is a shop selling fine foods"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimately",
+         "at": 22,
+         "note": "ultimately means at the end, so only a word's final letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lady",
+         "at": 17,
+         "note": "taken for its final letter only"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman keeps going back to the one boutique that suits her.",
+     "walkthrough": "The 'clothing shop' splits: 'clothing' puts FIT round DELI. 'ultimately' picks Y from lady, which is 'stuck on' the end.",
+     "definitionFit": "Both mean staying faithful to a person or cause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clothing"
+    }
    }
   },
   {
@@ -418,6 +1407,29 @@
    "clue": {
     "text": "Racing ships",
     "enumeration": "5"
+   },
+   "solution": "FLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing",
+      "at": 0,
+      "meaning": "as an adjective, moving very fast"
+     },
+     {
+      "text": "ships",
+      "at": 7,
+      "meaning": "a group of vessels sailing together, such as a navy's"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means swift, and as a noun it is a navy's vessels taken together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Racing"
+    }
    }
   },
   {
@@ -431,6 +1443,50 @@
    "clue": {
     "text": "Ball inspection exists for 10",
     "enumeration": "6"
+   },
+   "solution": "SITSET",
+   "alteration": {
+    "from": "TESTIS",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "inspection",
+       "at": 5,
+       "gives": "TEST",
+       "note": "a test is an inspection or examination"
+      },
+      {
+       "words": "exists",
+       "at": 16,
+       "gives": "IS",
+       "note": "is can mean exists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has the chance to look over a ball.",
+     "walkthrough": "'for 10' gives no letters: it says the answer is turned round when written in the grid.",
+     "definitionFit": "Ball is slang for this male gland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ball"
+    }
    }
   },
   {
@@ -443,6 +1499,15 @@
    "length": 8,
    "clue": {
     "text": "See 22 down"
+   },
+   "solution": "EGAHTRAC",
+   "alteration": {
+    "from": "CARTHAGE",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
@@ -456,6 +1521,46 @@
    "clue": {
     "text": "One step, not the first",
     "enumeration": "3"
+   },
+   "solution": "ACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not the first",
+       "at": 10,
+       "note": "not the first means the opening letter is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step",
+       "at": 4,
+       "gives": "PACE",
+       "note": "a pace is a single step"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A later stage in some process, after it has begun.",
+     "walkthrough": "'One step' is split: 'not the first' removes the P of PACE.",
+     "definitionFit": "In a pack of cards it is the card with a single pip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -475,6 +1580,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SOFTHEARTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "genius of 10 — is so",
+       "at": 7,
+       "note": "write in the name at 10, and the middle of 'genius of' that name spells a word meaning gentle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a great painter's brilliance really so gentle?",
+     "walkthrough": "With the painter's name in place of 10, the phrase has a four-letter word running across its middle, so the phrase itself can be described by the answer.",
+     "definitionFit": "Both describe someone kind and easily moved to pity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tender"
+    }
    }
   }
  ]
