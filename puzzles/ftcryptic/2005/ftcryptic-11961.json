@@ -16,8 +16,42 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "SINGLE",
+   "2-down": "NIGHTIE",
+   "3-down": "LOSTATSEA",
+   "4-across": "ABSORB",
+   "6-down": "OARSMEN",
+   "7-down": "BREADLINE",
+   "8-across": "SUGGEST",
+   "9-across": "DIARIES",
+   "10-down": "STOPPRESS",
+   "12-across": "MODE",
+   "13-across": "DRESS",
+   "13-down": "DAIQUIRIS",
+   "14-across": "PARANOID",
+   "15-down": "REPERTORY",
+   "16-across": "DINOSAUR",
+   "17-down": "OVATION",
+   "18-across": "POISE",
+   "19-down": "INERTIA",
+   "20-across": "PUMA",
+   "21-across": "DISORDERED",
+   "21-down": "DREAR",
+   "22-down": "EWERS",
+   "23-across": "ARBITER",
+   "24-across": "SORTIES",
+   "25-across": "SENTRY",
+   "26-across": "BYPASS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +65,29 @@
     "text": "Pick one out, get one free",
     "enumeration": "6"
    },
-   "solution": "SINGLE"
+   "solution": "SINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick one out",
+      "at": 0,
+      "meaning": "to choose a lone person or thing from a group, a verb usually followed by 'out'"
+     },
+     {
+      "text": "one free",
+      "at": 18,
+      "meaning": "someone unattached, with no husband, wife or partner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To choose one individual from many is to isolate it, and a person who is free is unmarried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,6 +100,30 @@
    "clue": {
     "text": "Joke in cracker",
     "enumeration": "5"
+   },
+   "solution": "SQUIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joke",
+      "at": 0,
+      "meaning": "a short piece of satirical wit, a lampoon"
+     },
+     {
+      "text": "cracker",
+      "at": 8,
+      "meaning": "a small firework that hisses and then goes bang"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface recalls the British Christmas cracker, a paper tube that bangs when pulled and contains a joke on a slip of paper.",
+     "definitionFit": "The word means a brief witty lampoon and also a small exploding firework."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cracker"
+    }
    }
   },
   {
@@ -58,7 +138,43 @@
     "text": "Close match in which one retires",
     "enumeration": "7"
    },
-   "solution": "NIGHTIE"
+   "solution": "NIGHTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in which one retires",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Close",
+       "at": 0,
+       "gives": "NIGH",
+       "note": "nigh is an old word for near, or close"
+      },
+      {
+       "words": "match",
+       "at": 6,
+       "gives": "TIE",
+       "note": "in British sport a tie is a match, especially in a knockout cup"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player pulls out of a tightly fought contest.",
+     "walkthrough": "'retires' suggests a tennis player giving up through injury, but to retire is also to go to bed.",
+     "definitionFit": "To retire is to go to bed, and this is a garment worn there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retires"
+    }
+   }
   },
   {
    "number": 3,
@@ -82,7 +198,36 @@
      }
     ]
    },
-   "solution": "LOSTATSEA"
+   "solution": "LOSTATSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "missing after shipwreck",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "LOST + AT SEA",
+     "parts": [
+      {
+       "words": "Lots",
+       "at": 0,
+       "note": "this is what you get when the letters of LOST are 'at sea', meaning confused"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many passengers are unaccounted for after a ship goes down.",
+     "walkthrough": "The wordplay works backwards: 'at sea' can signal an anagram, and LOST treated that way makes 'Lots'.",
+     "definitionFit": "Sailors who vanish when their ship sinks are described with this phrase."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lots"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,7 +241,41 @@
     "text": "Assimilate the sailor's world",
     "enumeration": "6"
    },
-   "solution": "ABSORB"
+   "solution": "ABSORB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assimilate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sailor's",
+       "at": 11,
+       "gives": "ABS",
+       "note": "AB is the abbreviation for able seaman, a sailor, here with the possessive 's"
+      },
+      {
+       "words": "world",
+       "at": 24,
+       "gives": "ORB",
+       "note": "a world is a globe, an orb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newcomer takes in everything about life at sea.",
+     "definitionFit": "To take something in fully, such as knowledge or food, is to soak it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "world"
+    }
+   }
   },
   {
    "number": 5,
@@ -109,6 +288,34 @@
    "clue": {
     "text": "Put out of sight",
     "enumeration": "5"
+   },
+   "solution": "BLIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put out of sight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put out of sight",
+       "at": 0,
+       "note": "it seems to mean hidden from view, but here sight is the power of seeing, which someone is made to lose"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To deprive someone of vision is to put them out of their sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sight"
+    }
    }
   },
   {
@@ -123,7 +330,34 @@
     "text": "Stern-looking sportsmen",
     "enumeration": "7"
    },
-   "solution": "OARSMEN"
+   "solution": "OARSMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stern-looking sportsmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stern-looking sportsmen",
+       "at": 0,
+       "note": "they seem to have severe faces, but the stern is the back of a boat, which is the way they look"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rowers sit with their backs to the bow, so they look towards the stern of the boat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stern-looking"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +371,42 @@
     "text": "Money row in food queue",
     "enumeration": "9"
    },
-   "solution": "BREADLINE"
+   "solution": "BREADLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food queue",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "BREAD",
+       "note": "bread is slang for money"
+      },
+      {
+       "words": "row",
+       "at": 6,
+       "gives": "LINE",
+       "note": "things in a row form a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People waiting for something to eat quarrel over cash.",
+     "walkthrough": "'row' seems to be a quarrel, but it is a rank of things side by side.",
+     "definitionFit": "Poor people once stood waiting for free loaves and other charity meals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +420,29 @@
     "text": "Recommend advocate",
     "enumeration": "7"
    },
-   "solution": "SUGGEST"
+   "solution": "SUGGEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recommend",
+      "at": 0,
+      "meaning": "to put something forward as a good choice"
+     },
+     {
+      "text": "advocate",
+      "at": 10,
+      "meaning": "read as a verb: to propose or urge a course of action"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both words are verbs for proposing an idea or putting it forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "advocate"
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +456,54 @@
     "text": "Books of record I'd return to sign",
     "enumeration": "7"
    },
-   "solution": "DIARIES"
+   "solution": "DIARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books of record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 20,
+         "note": "to return is to go back, so what it acts on is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 16,
+         "gives": "ID",
+         "note": "the letters I and D, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "sign",
+       "at": 30,
+       "gives": "ARIES",
+       "note": "Aries, the Ram, is a sign of the zodiac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone means to come back and put a signature in the official ledgers.",
+     "walkthrough": "'return' turns ID into DI. 'sign' looks like a verb, writing one's name, but it is a sign of the zodiac.",
+     "definitionFit": "Journals in which people write down each day's events are books that keep a record."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +523,40 @@
      }
     ]
    },
-   "solution": "STOPPRESS"
+   "solution": "STOPPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the latest news",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cease",
+       "at": 0,
+       "gives": "STOP",
+       "note": "to cease is to stop"
+      },
+      {
+       "words": "to insist on",
+       "at": 6,
+       "gives": "PRESS",
+       "note": "to insist on a point is to press it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives up demanding to hear the most recent headlines.",
+     "definitionFit": "Late news was added to a newspaper after printing had begun, under this heading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -198,6 +569,41 @@
    "clue": {
     "text": "Day-dreaming, make wrong bet at cards",
     "enumeration": "10"
+   },
+   "solution": "ABSTRACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Day-dreaming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make wrong",
+       "at": 14,
+       "note": "to make something wrong is to put it out of its proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bet at cards",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler whose mind is wandering backs a losing hand.",
+     "definitionFit": "Someone lost in thought has a mind drawn away from what is going on around them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -212,7 +618,44 @@
     "text": "Cut grass, say, this way",
     "enumeration": "4"
    },
-   "solution": "MODE"
+   "solution": "MODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this way",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MODE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 11,
+       "note": "to say something is to speak it, so a word is taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cut grass",
+       "at": 0,
+       "gives": "MOWED",
+       "note": "someone who cut grass mowed it, in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shown the right direction in which to push a lawnmower.",
+     "walkthrough": "'say' looks like 'for example', but it asks for MOWED to be spoken.",
+     "definitionFit": "A way of doing something is a manner or method."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +669,29 @@
     "text": "Don to come into line",
     "enumeration": "5"
    },
-   "solution": "DRESS"
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don",
+      "at": 0,
+      "meaning": "to put on clothes"
+     },
+     {
+      "text": "to come into line",
+      "at": 4,
+      "meaning": "what soldiers on parade do when ordered to straighten their ranks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To don clothes is to get clothed; on parade, the drill command makes troops align with each other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Don"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +705,60 @@
     "text": "Girl has to change a quid before getting drinks",
     "enumeration": "9"
    },
-   "solution": "DAIQUIRIS"
+   "solution": "DAIQUIRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drinks",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "this puts one piece ahead of another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "has to change",
+         "at": 5,
+         "note": "something that has to change must take on a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a quid",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "IRIS",
+       "note": "Iris is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman needs smaller coins for her pound before she can buy a round.",
+     "walkthrough": "A quid is British slang for a pound, so 'change' suggests swapping it for coins; 'has to change' is really the anagram signal.",
+     "definitionFit": "These are cocktails of rum, lime juice and sugar."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +772,46 @@
     "text": "Soldier without papers is very suspicious",
     "enumeration": "8"
    },
-   "solution": "PARANOID"
+   "solution": "PARANOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very suspicious",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "PARA",
+       "note": "a para is a paratrooper, a soldier who drops by parachute"
+      },
+      {
+       "words": "without",
+       "at": 8,
+       "gives": "NO",
+       "note": "to be without something is to have no such thing"
+      },
+      {
+       "words": "papers",
+       "at": 16,
+       "gives": "ID",
+       "note": "ID is short for identification, the papers that prove who you are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serviceman found with no documents arouses great mistrust.",
+     "definitionFit": "Someone with an irrational distrust of everybody sees plots everywhere."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +825,29 @@
     "text": "Company stock",
     "enumeration": "9"
    },
-   "solution": "REPERTORY"
+   "solution": "REPERTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company",
+      "at": 0,
+      "meaning": "a theatre troupe that performs a range of plays in turn"
+     },
+     {
+      "text": "stock",
+      "at": 8,
+      "meaning": "a store of things ready for use, such as the works a performer knows"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A theatre troupe with a rotating set of plays goes by this name, as does any store or collection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Company"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +861,42 @@
     "text": "Extinct animal is around in changed form",
     "enumeration": "8"
    },
-   "solution": "DINOSAUR"
+   "solution": "DINOSAUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extinct animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in changed form",
+       "at": 25,
+       "note": "a changed form means the same letters take a different shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is around",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature thought to have died out still lives, having evolved into something else.",
+     "walkthrough": "'around' suggests something placed outside something else, but it is simply part of the letters to rearrange.",
+     "definitionFit": "These reptiles, such as Tyrannosaurus, died out about 66 million years ago."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +910,53 @@
     "text": "Eggs turn into cheers",
     "enumeration": "7"
    },
-   "solution": "OVATION"
+   "solution": "OVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheers",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eggs",
+       "at": 0,
+       "gives": "OVA",
+       "note": "ova is the biological plural for egg cells"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 5,
+         "note": "to turn things about is to change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hostile crowd throwing eggs ends up applauding.",
+     "walkthrough": "'turn into' looks like a joining phrase, but 'turn' rearranges INTO to make TION.",
+     "definitionFit": "Enthusiastic applause from an audience is made up of cheers and clapping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +970,49 @@
     "text": "One assumes outward attitude of assurance",
     "enumeration": "5"
    },
-   "solution": "POISE"
+   "solution": "POISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assurance",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "assumes",
+       "at": 4,
+       "note": "to assume clothing is to put it on, so what is put on goes around its wearer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outward attitude",
+       "at": 12,
+       "gives": "POSE",
+       "note": "a pose is an attitude struck for others to see"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous person puts on a show of confidence.",
+     "walkthrough": "'assumes' is used as in assuming a disguise: I wears POSE, so POSE goes outside.",
+     "definitionFit": "Calm self-confidence and composure of manner amount to assurance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "assumes"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +1026,40 @@
     "text": "Changes in it are due to inactivity",
     "enumeration": "7"
    },
-   "solution": "INERTIA"
+   "solution": "INERTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inactivity",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Changes",
+       "at": 0,
+       "note": "changes are alterations, here to the order of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in it are",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has altered simply because nobody did anything.",
+     "definitionFit": "A tendency to stay still or do nothing is a lack of action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +1073,53 @@
     "text": "Turns up with a mother cat",
     "enumeration": "4"
    },
-   "solution": "PUMA"
+   "solution": "PUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cat",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turns",
+         "at": 0,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a mother",
+       "at": 14,
+       "gives": "MA",
+       "note": "ma is an informal word for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody arrives bringing along a female cat that has had kittens.",
+     "walkthrough": "'Turns up' reads as 'arrives', but 'Turns' makes UP into PU.",
+     "definitionFit": "This big wild feline of the Americas is also called a cougar or mountain lion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turns"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,7 +1133,44 @@
     "text": "In distress, daughter is told what she must do",
     "enumeration": "10"
    },
-   "solution": "DISORDERED"
+   "solution": "DISORDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "daughter",
+       "at": 13,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      },
+      {
+       "words": "is",
+       "at": 22
+      },
+      {
+       "words": "told what she must do",
+       "at": 25,
+       "gives": "ORDERED",
+       "note": "someone told what she must do has been given a command, or ordered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An upset girl is given firm instructions by her parents.",
+     "definitionFit": "Someone in distress may be mentally upset or deranged, their thoughts in confusion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1184,41 @@
     "text": "Gloomy doctor has a listener",
     "enumeration": "5"
    },
-   "solution": "DREAR"
+   "solution": "DREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "DR",
+       "note": "Dr is the abbreviation for the title doctor"
+      },
+      {
+       "words": "a listener",
+       "at": 18,
+       "gives": "EAR",
+       "note": "an ear is an organ that listens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable medic finds somebody to hear their troubles.",
+     "definitionFit": "It is a literary form of 'dreary', meaning dismal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1232,60 @@
     "text": "Vessels were wrecked on the point",
     "enumeration": "5"
    },
-   "solution": "EWERS"
+   "solution": "EWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "this attaches one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 13,
+         "note": "something wrecked is broken up, so its parts end up in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "were",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the point",
+       "at": 24,
+       "gives": "S",
+       "note": "S is for south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ships came to grief on a headland.",
+     "walkthrough": "'Vessels' suggests ships, especially beside 'wrecked', but these ones are containers.",
+     "definitionFit": "Large wide-mouthed jugs are vessels for holding water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vessels"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +1299,43 @@
     "text": "He will try to cook rarebit",
     "enumeration": "7"
    },
-   "solution": "ARBITER"
+   "solution": "ARBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He will try",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cook",
+       "at": 15,
+       "note": "to cook something, as in cooking the books, is to tamper with it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rarebit",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has a go at making cheese on toast.",
+     "walkthrough": "'try' looks like 'attempt', but it is what a judge does to a case. Rarebit is Welsh rarebit, a dish of melted cheese on toast.",
+     "definitionFit": "Someone who tries a dispute is a judge, appointed to settle it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "try"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,7 +1349,41 @@
     "text": "Stories about raids",
     "enumeration": "7"
    },
-   "solution": "SORTIES"
+   "solution": "SORTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "raids",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "in the sense of turned about or moved around, it calls for letters to change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stories",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tales are told of sudden attacks.",
+     "definitionFit": "Attacks made by troops or aircraft going out from their base are raids on the enemy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1397,60 @@
     "text": "He may challenge you for a record after a slow start",
     "enumeration": "6"
    },
-   "solution": "SENTRY"
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may challenge you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 34,
+       "note": "this piece comes later in the answer than the other one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 47,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slow",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "a record",
+       "at": 25,
+       "gives": "ENTRY",
+       "note": "a record in a log or register is an entry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rival runner who begins badly could still compete with you for the best time.",
+     "walkthrough": "'challenge' suggests a rival athlete; here it is the guard's call of 'Who goes there?'. 'start' takes S from 'slow', and 'after' puts ENTRY second.",
+     "definitionFit": "A guard on duty calls 'Halt! Who goes there?', which is known as a challenge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "challenge"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1470,29 @@
      }
     ]
    },
-   "solution": "BYPASS"
+   "solution": "BYPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avoid",
+      "at": 0,
+      "meaning": "to go round something instead of through it"
+     },
+     {
+      "text": "surgery",
+      "at": 6,
+      "meaning": "a heart operation that gives the blood a new route past a blocked artery"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To avoid a place is to skirt round it, and a common heart operation diverts blood round a blockage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "surgery"
+    }
+   }
   }
  ]
 }
