@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "4-across": {
+    "answer": "SPINNING",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PRINCELYSUM",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "PIECRUST",
+    "sure": 92,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "FOSTER",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "TOMBSTONE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,40 @@
    "clue": {
     "text": "Trader dropped large boxes",
     "enumeration": "6"
+   },
+   "solution": "PEDLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "boxes",
+       "at": 21,
+       "note": "to box something is to enclose it, so a run of letters is held inside other words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dropped large",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merchant let some big crates fall.",
+     "definitionFit": "Someone who goes from place to place selling small goods makes a living by trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boxes"
+    }
    }
   },
   {
@@ -43,6 +110,47 @@
    "clue": {
     "text": "Drug dispensary moving quickly to limit damage",
     "enumeration": "8"
+   },
+   "solution": "PHARMACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug dispensary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to limit",
+       "at": 31,
+       "note": "limits are boundaries, so one piece is placed round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moving quickly",
+       "at": 16,
+       "gives": "PACY",
+       "note": "pacy means fast"
+      },
+      {
+       "words": "damage",
+       "at": 40,
+       "gives": "HARM",
+       "note": "harm is damage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist's shop acts fast to contain some trouble.",
+     "definitionFit": "The shop or hospital department where medicines are made up and handed out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +164,74 @@
    "clue": {
     "text": "Singer with yen to cut Penny Lane (shortened version)",
     "enumeration": "5"
+   },
+   "solution": "DYLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to cut",
+       "at": 16,
+       "note": "to cut something is to go into it, so a piece is put inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Penny",
+         "at": 23,
+         "gives": "D",
+         "note": "D, from Latin denarius, was the abbreviation for an old British penny"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "shortened version",
+           "at": 35,
+           "note": "a shortened word loses its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Lane",
+           "at": 29,
+           "gives": "LANE",
+           "note": "taken as written, before it is trimmed"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "yen",
+       "at": 12,
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist longs to record an abridged Beatles hit.",
+     "walkthrough": "The Beatles song has to be split, with Penny as old British money, and 'yen' is the Japanese currency rather than a longing.",
+     "definitionFit": "Bob, the American who wrote and sang Blowin' in the Wind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "yen"
+    }
    }
   },
   {
@@ -69,6 +245,69 @@
    "clue": {
     "text": "Communist administration seemingly halved by a Trotskyist leader",
     "enumeration": "7"
+   },
+   "solution": "APPARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Communist administration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "halved",
+         "at": 35,
+         "note": "cut in two, so only one half of a word is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seemingly",
+         "at": 25,
+         "gives": "APPARENTLY",
+         "note": "apparently means seemingly"
+        },
+        {
+         "gives": "ENTLY"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 45
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 58,
+         "note": "the leader of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Trotskyist",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A follower of Trotsky appears to have cut a Marxist government in two.",
+     "definitionFit": "The party machine of the Soviet Union and other such states, staffed by apparatchiks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -82,6 +321,30 @@
    "clue": {
     "text": "Giving a favourable interpretation of revolutionary activity?",
     "enumeration": "8"
+   },
+   "solution": "SPINNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving a favourable interpretation of",
+      "at": 0,
+      "meaning": "presenting news in the best light, as a political press officer does"
+     },
+     {
+      "text": "revolutionary activity?",
+      "at": 38,
+      "meaning": "revolutionary here means going round and round, like a top or a wheel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Spin doctors put a flattering slant on events, and anything that rotates is making revolutions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -101,6 +364,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRINCELYSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generous amount, though worth less than a sovereign?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Generous amount, though worth less than a sovereign?",
+       "at": 0,
+       "note": "a sovereign is a gold coin but also a monarch, and a large payment described by a lower royal rank ought to be worth less"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A large payment, though by royal rank a king's son comes below the monarch, hence 'less than a sovereign'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sovereign"
+    }
    }
   },
   {
@@ -112,8 +403,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Canoodling with top A N U man from exhibition centre",
+    "text": "Canoodling with top man from exhibition centre",
     "enumeration": "7"
+   },
+   "solution": "NECKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canoodling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "exhibition centre",
+       "at": 29,
+       "gives": "NEC",
+       "note": "the NEC is the National Exhibition Centre in Birmingham, England"
+      },
+      {
+       "words": "top man",
+       "at": 16,
+       "gives": "KING",
+       "note": "a king is the highest-ranking man in a realm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is kissing the boss of a conference venue.",
+     "definitionFit": "Both are informal words for kissing and cuddling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -125,8 +450,84 @@
    },
    "length": 9,
    "clue": {
-    "text": "I had worried about sister, close to tears A after floods",
+    "text": "I had worried about sister, close to tears after floods",
     "enumeration": "9"
+   },
+   "solution": "INUNDATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "floods",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 43,
+       "note": "says that the piece beside it follows what has gone before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I had",
+         "at": 0,
+         "gives": "ID",
+         "note": "I had shortens to I'd"
+        },
+        {
+         "words": "sister",
+         "at": 20,
+         "gives": "NUN",
+         "note": "a nun is addressed as Sister"
+        }
+       ]
+      },
+      {
+       "words": "worried",
+       "at": 6,
+       "gives": "ATE",
+       "note": "ate, as in 'What's eating you?', means worried"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "close to",
+         "at": 28,
+         "note": "the close is the finish, so a last letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tears",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was anxious about a weeping sibling once the waters had risen.",
+     "definitionFit": "Both verbs mean covers with water or overwhelms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sister"
+    }
    }
   },
   {
@@ -140,6 +541,58 @@
    "clue": {
     "text": "Understand articles in Greek",
     "enumeration": "6"
+   },
+   "solution": "GATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek",
+       "at": 23,
+       "gives": "GR"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "articles",
+         "at": 11,
+         "gives": "A",
+         "note": "A is the indefinite article in grammar"
+        },
+        {
+         "words": "articles",
+         "at": 11,
+         "gives": "THE",
+         "note": "the other article is the definite one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can read newspaper pieces from Athens.",
+     "definitionFit": "To infer from what you hear, as in 'I understand you are leaving'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
    }
   },
   {
@@ -153,6 +606,56 @@
    "clue": {
     "text": "Son takes part in a run, going uphill?",
     "enumeration": "6"
+   },
+   "solution": "ASLOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going uphill?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes part in",
+       "at": 4,
+       "note": "a participant is in the thing, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "words": "run",
+         "at": 20,
+         "gives": "LOPE",
+         "note": "to lope is to run with long easy strides"
+        }
+       ]
+      },
+      {
+       "words": "Son",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the genealogical abbreviation for son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy joins a race that climbs a hill.",
+     "definitionFit": "Something on an incline may be rising, with the question mark admitting it could equally be falling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -166,6 +669,28 @@
    "clue": {
     "text": "Part of dinner table, sort of",
     "enumeration": "8"
+   },
+   "solution": "PIECRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of dinner",
+      "at": 0,
+      "meaning": "the pastry top or case of a savoury or sweet dish"
+     },
+     {
+      "text": "table, sort of",
+      "at": 15,
+      "meaning": "an antique style of small table whose raised, scalloped rim looks like crimped pastry"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the pastry on a pie, and also names an antique table with a wavy moulded edge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -179,6 +704,53 @@
    "clue": {
     "text": "Ruler's refurbished manor, elegant and stylish",
     "enumeration": "9"
+   },
+   "solution": "MONARCHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruler's",
+      "at": 0,
+      "note": "the possessive acts as an adjective: belonging to a ruler"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "refurbished",
+         "at": 8,
+         "note": "something refurbished is done up anew, so letters get a fresh arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "manor",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "elegant and stylish",
+       "at": 27,
+       "gives": "CHIC",
+       "note": "chic means smart and fashionable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king's country house has been tastefully redecorated.",
+     "walkthrough": "The apostrophe hides an adjective: 'Ruler's' means 'of a ruler'. 'Refurbished' turns MANOR into MONAR.",
+     "definitionFit": "An adjective for anything belonging to a king or queen, as the possessive suggests."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Ruler's"
+    }
    }
   },
   {
@@ -198,6 +770,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HARRISTWEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "woven",
+       "at": 14,
+       "note": "threads that are woven are interlaced, so letters are worked into a new pattern"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wear this red",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to put on a scarlet fabric.",
+     "walkthrough": "'Woven' looks like a description of the cloth, but it is the anagram signal.",
+     "definitionFit": "A woollen cloth made on looms in the Outer Hebrides, islands off Scotland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -211,6 +817,39 @@
    "clue": {
     "text": "Vin Diesel's film company",
     "enumeration": "5"
+   },
+   "solution": "INDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "film company",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "'s",
+       "at": 10,
+       "note": "read as 'has', so the words before it contain the letters wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vin Diesel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Hollywood action star owns a movie studio.",
+     "definitionFit": "Short for an independent producer, one outside the big Hollywood studios."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -230,6 +869,72 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHARTERFLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plane journey",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 32,
+       "note": "being on something can mean being attached after it"
+      },
+      {
+       "text": "sitting near",
+       "at": 12,
+       "note": "pieces sitting near one another stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "daily",
+       "at": 35,
+       "gives": "CHAR",
+       "note": "a daily is an old British word for a cleaner who comes each day, also called a char"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 6,
+         "note": "about can mean turned round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Worry",
+         "at": 0,
+         "gives": "FRET",
+         "note": "to fret is to worry"
+        }
+       ]
+      },
+      {
+       "words": "window",
+       "at": 25,
+       "gives": "LIGHT",
+       "note": "a light is a window or a pane of one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous flyer dislikes the window seat on a regular commute.",
+     "walkthrough": "The 'daily' is a British cleaner, nothing to do with the timetable, and 'plane journey' alone is the definition.",
+     "definitionFit": "A trip on an aircraft hired for the purpose, often for package holidays."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
    }
   },
   {
@@ -243,6 +948,56 @@
    "clue": {
     "text": "Country bombed Tangier with support from North America",
     "enumeration": "9"
+   },
+   "solution": "ARGENTINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with support from",
+       "at": 23,
+       "note": "in a down entry a support stands underneath, so a piece follows below"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bombed",
+         "at": 8,
+         "note": "a bombed place is wrecked, so its letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tangier",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "North America",
+       "at": 41,
+       "gives": "NA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation attacked a Moroccan port with help from the US and its neighbours.",
+     "definitionFit": "The South American republic whose capital is Buenos Aires."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -256,6 +1011,48 @@
    "clue": {
     "text": "Neglected fiance starting afresh",
     "enumeration": "8"
+   },
+   "solution": "UNTENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neglected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "starting afresh",
+       "at": 17,
+       "note": "having a new start, so a first letter is replaced by a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fiance",
+       "at": 10,
+       "gives": "INTENDED",
+       "note": "an intended is the person someone is engaged to marry"
+      },
+      {
+       "gives": "I"
+      },
+      {
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jilted groom-to-be begins a new life.",
+     "walkthrough": "'Starting afresh' gives INTENDED a new first letter, I becoming U; the clue leaves you to find which letter makes a word.",
+     "definitionFit": "Not looked after, like a garden left to the weeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -275,6 +1072,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GLORIASWANSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to accompaniment of",
+       "at": 38,
+       "note": "one thing accompanied by another has it alongside, so two pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hymn",
+       "at": 58,
+       "gives": "GLORIA",
+       "note": "the Gloria is a Christian hymn of praise, sung in the Mass"
+      },
+      {
+       "words": "makes ostentatious appearance",
+       "at": 8,
+       "gives": "SWANSON",
+       "note": "to swan on is to walk on, say to a stage, in a showy manner: 'swans on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film star sweeps in grandly while church music plays.",
+     "definitionFit": "The American silent-film star who played Norma Desmond in Sunset Boulevard."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -288,6 +1126,58 @@
    "clue": {
     "text": "Bully put old journalists under pressure",
     "enumeration": "7"
+   },
+   "solution": "OPPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 6,
+       "note": "to put things is to set them in place, here one by another"
+      },
+      {
+       "text": "under",
+       "at": 26,
+       "note": "in a down entry, the piece that is under comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old",
+       "at": 10,
+       "gives": "O"
+      },
+      {
+       "words": "pressure",
+       "at": 32,
+       "gives": "P",
+       "note": "P is the physics symbol for pressure"
+      },
+      {
+       "words": "journalists",
+       "at": 14,
+       "gives": "PRESS",
+       "note": "the press is journalists as a group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug leaned on veteran reporters.",
+     "walkthrough": "'Under' places PRESS below P. 'Bully' looks like a noun but is a verb.",
+     "definitionFit": "Both verbs mean to treat someone weaker with cruelty."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -301,6 +1191,64 @@
    "clue": {
     "text": "Author briefly describes queen as severe",
     "enumeration": "7"
+   },
+   "solution": "AUSTERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "severe",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "describes",
+       "at": 15,
+       "note": "to describe a circle is to draw round, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 7,
+         "note": "in short form, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Author",
+         "at": 0,
+         "gives": "AUSTEN",
+         "note": "Jane Austen wrote Pride and Prejudice"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "queen",
+       "at": 25,
+       "gives": "ER",
+       "note": "queen gives ER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer sums up a monarch as strict.",
+     "walkthrough": "'Briefly' cuts AUSTEN to AUSTE, and 'describes', in its geometry sense of drawing round, puts that about R.",
+     "definitionFit": "Both mean stern or harshly plain in manner."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "describes"
+    }
    }
   },
   {
@@ -314,6 +1262,28 @@
    "clue": {
     "text": "Promote architect",
     "enumeration": "6"
+   },
+   "solution": "FOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promote",
+      "at": 0,
+      "meaning": "to encourage the growth of something"
+     },
+     {
+      "text": "architect",
+      "at": 8,
+      "meaning": "Norman, the British designer of London's Gherkin tower"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To nurture or encourage something; also Norman, the architect of London's Gherkin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -333,6 +1303,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OWNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confess",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 26,
+       "note": "says that the piece beside it comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Have",
+       "at": 21,
+       "gives": "OWN",
+       "note": "to have something is to own it"
+      },
+      {
+       "words": "Appearing for trial?",
+       "at": 0,
+       "gives": "UP",
+       "note": "someone brought to court is 'up', as in 'up before the judge'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defendant in court is told that an admission must come before anything else.",
+     "definitionFit": "To admit that you did something wrong."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -346,6 +1357,28 @@
    "clue": {
     "text": "Memorial to gunfight at the OK Corral?",
     "enumeration": "9"
+   },
+   "solution": "TOMBSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Memorial",
+      "at": 0,
+      "meaning": "a carved slab that marks a grave"
+     },
+     {
+      "text": "gunfight at the OK Corral?",
+      "at": 12,
+      "meaning": "the 1881 shoot-out took place in an Arizona town, whose name is also the title of a 1993 film about it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It marks a grave, and is the Arizona town, and the film, of Wyatt Earp's famous shoot-out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -359,6 +1392,39 @@
    "clue": {
     "text": "Notes fresh start",
     "enumeration": "5"
+   },
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "start",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fresh",
+       "at": 6,
+       "note": "something made fresh is renewed, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone observes a new beginning.",
+     "definitionFit": "The beginning of something, such as winter or an illness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -372,6 +1438,49 @@
    "clue": {
     "text": "Judge has police brought in line",
     "enumeration": "8"
+   },
+   "solution": "TRIMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "line",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought in",
+       "at": 17,
+       "note": "something brought in ends up inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Judge",
+       "at": 0,
+       "gives": "TRIER",
+       "note": "a judge tries cases, so is a trier"
+      },
+      {
+       "words": "police",
+       "at": 10,
+       "gives": "MET",
+       "note": "the Met is London's Metropolitan Police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magistrate has disciplined the constabulary.",
+     "walkthrough": "The phrase 'brought in line' must be split: 'brought in' is the container signal and 'line' the definition, a line of poetry.",
+     "definitionFit": "A line of verse made up of three metrical feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -385,6 +1494,48 @@
    "clue": {
     "text": "Touring America, British film director is given new work",
     "enumeration": "6"
+   },
+   "solution": "REUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given new work",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Touring",
+       "at": 0,
+       "note": "to tour is to go round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "British film director",
+       "at": 17,
+       "gives": "REED",
+       "note": "Carol Reed directed The Third Man and Oliver!"
+      },
+      {
+       "words": "America",
+       "at": 8,
+       "gives": "US",
+       "note": "US is short for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A UK movie-maker travelling the States lands another job.",
+     "definitionFit": "Something put to service a second time has been found a fresh job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Touring"
+    }
    }
   },
   {
@@ -398,6 +1549,46 @@
    "clue": {
     "text": "Attack headed off here, by the way",
     "enumeration": "8"
+   },
+   "solution": "ROADSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here, by the way",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "headed off",
+       "at": 7,
+       "note": "the head is taken off, so a first letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attack",
+       "at": 0,
+       "gives": "BROADSIDE",
+       "note": "a broadside is a fierce attack, originally all the guns on one side of a ship"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Incidentally, an assault was prevented in this place.",
+     "definitionFit": "A way is a street, so this is the place next to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -411,6 +1602,48 @@
    "clue": {
     "text": "Such as Temperance Seven, it would seem: a bit groovy at first",
     "enumeration": "6"
+   },
+   "solution": "HEPTAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such as Temperance Seven, it would seem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 54,
+       "note": "says that the piece beside it comes at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "groovy",
+       "at": 47,
+       "gives": "HEP",
+       "note": "hep is old jazz slang for hip or fashionable"
+      },
+      {
+       "words": "a bit",
+       "at": 41,
+       "gives": "TAD",
+       "note": "a tad is a small amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vintage jazz band sounded rather hip in its early days.",
+     "walkthrough": "The Temperance Seven were a British band who revived 1920s jazz; only the number in their name matters. 'At first' puts HEP in front.",
+     "definitionFit": "A group of seven; 'it would seem' because the band actually had nine members."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   }
  ]
