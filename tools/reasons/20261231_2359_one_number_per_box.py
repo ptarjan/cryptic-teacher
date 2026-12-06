@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "answers read off a solution heading box that two numbers were read at (one is wrong), read again off the heading its date sequence names"
-REREAD = "2026-12-06T22:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-06T22:15:00+00:00"  # the code landed 21:49Z (61e034b09d0): 25 min on, for the reload
 IDS = Path(__file__).resolve().parent.parent / "data" / "box_conflict_ids.json"
 
 
