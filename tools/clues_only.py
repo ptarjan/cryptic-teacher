@@ -343,10 +343,12 @@ def from_jigsaw(meta, clues, preamble, generator):
 
 # ----------------------------------------------------------- the derivation
 
-def derive_grid(record, answers):
+def derive_grid(record, answers, max_nodes=NODE_BUDGET):
     """(grid rows, None) when exactly one grid holds these answers crossing,
     else (None, why). `answers` is {"across": [...], "down": [...]} in clue
-    order. No clue number goes in: the grid numbers the lights."""
+    order. No clue number goes in: the grid numbers the lights. `max_nodes`
+    is the search's bound (tools/book_keys.py, whose answers are a book's own
+    key, spends more than a model's guess is worth)."""
     from reconstruct_grid import unique_grid
     spec, words = [], []
     for direction in DIRECTIONS:
@@ -358,13 +360,13 @@ def derive_grid(record, answers):
             spec.append((None, direction, light.get("length") or len(word)))
             words.append(word)
     dims = record["dimensions"]
-    key = grid_key(spec, dims, words)
+    key = grid_key(spec, dims, words, max_nodes)
     hit = _read_grid_cache(key)
     if hit is not None:
         return hit
     import ocr_remote  # the search runs on the desktop when one answers, here when not
     got = unique_grid(spec, cols=dims["cols"], rows=dims["rows"], words=words,
-                      max_nodes=NODE_BUDGET, search=ocr_remote.reconstruct)
+                      max_nodes=max_nodes, search=ocr_remote.reconstruct)
     _write_grid_cache(key, got)
     return got
 
@@ -376,10 +378,10 @@ def derive_grid(record, answers):
 GRID_CACHE = Path.home() / ".cache" / "clues_only_grids"
 
 
-def grid_key(spec, dims, words):
+def grid_key(spec, dims, words, max_nodes=NODE_BUDGET):
     import hashlib
     code = (Path(__file__).resolve().parent / "reconstruct_grid.py").read_bytes()
-    blob = json.dumps([spec, dims["cols"], dims["rows"], words, NODE_BUDGET], default=str)
+    blob = json.dumps([spec, dims["cols"], dims["rows"], words, max_nodes], default=str)
     return hashlib.sha256(code + b"\0" + blob.encode()).hexdigest()[:32]
 
 
@@ -468,13 +470,13 @@ def entries_from_grid(grid, across, down):
     return entries, problems
 
 
-def _book_build(record, answers):
+def _book_build(record, answers, max_nodes=NODE_BUDGET):
     """(puzzle, problems): the blocked grid `answers` cross in, as the grid
     puzzle, unsolved, through file_penguin_puzzle.build: the same builder a
     book puzzle whose grid was found at read time goes through."""
     import series
     from file_penguin_puzzle import build
-    grid, why = derive_grid(record, answers)
+    grid, why = derive_grid(record, answers, max_nodes)
     if grid is None:
         return None, [f"no single grid holds these answers: {why}"]
     index, position = divmod(record["number"], series.POSITIONS_PER_BOOK)
@@ -690,16 +692,18 @@ def solvable(root=None, index=None):
     return [r for r in records if cold_solvable(r) and not (index is not None and copy_of(r, index))]
 
 
-def promote(record, answers):
+def promote(record, answers, **bounds):
     """(puzzle, problems): the grid puzzle `record` becomes, unsolved, from
     `answers` ({"across": [...], "down": [...]}, or a jigsaw's {"unplaced":
     [...]}, letters, in clue order).
-    tools/apply_solution.py checks the answers against it and writes both."""
+    tools/apply_solution.py checks the answers against it and writes both.
+    `bounds` (max_nodes) is the book builder's search bound, for a caller whose
+    answers are a book's printed key (tools/book_keys.py)."""
     build = builder(record)
     if build is None:
         return None, [f"no builder for a {grid_kind(record)} grid filed by "
                       f"{record['source']['acquiredBy']} (clues_only.BUILDERS)"]
-    puzzle, problems = build(record, answers)
+    puzzle, problems = build(record, answers, **bounds)
     if problems:
         return None, problems
     puzzle["source"] = {**puzzle["source"], "acquiredOn": record["source"]["acquiredOn"]}

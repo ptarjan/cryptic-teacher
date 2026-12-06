@@ -4,6 +4,8 @@
     python3 tools/book_keys.py                      # measure every held book text, write nothing
     python3 tools/book_keys.py <identifier> ...     # only these books
     python3 tools/book_keys.py --write [ids ...]    # file the answers
+    python3 tools/book_keys.py --promote [--write] [ids ...]   # promote clues-only puzzles the key's words build
+    python3 tools/book_keys.py --puzzle ID          # what a worker runs after ID's cold solve (puzzle_worker.sh)
 
 Many books print their answer key as a typeset list, "ACROSS: 1 Monotony, 5 Border, ... DOWN: 1 So-so,
 ...", and the book's OCR text layer (book_queue.TEXT_DIR) holds it. A book whose solutions are grid
@@ -36,12 +38,19 @@ fill). A model solve some of whose lights the key leaves keeps its origin and li
 printed in solutions.printed, as apply_solution does around a paper's printed answers. A puzzle already
 published or written up is only compared.
 
+A puzzle held as its clues alone (clues_only/) has no numbers or positions to match by: --promote takes a
+record's key when exactly one key of the book has the record's lights, lengths and word breaks (and no filed
+puzzle owns it, no other record fits it), builds the grid the key's words cross in (clues_only.derive_grid,
+unique only, up to PROMOTE_NODES) and files the puzzle answered, only where the grid's own numbering agrees
+with every entry of the key. Anything ambiguous or imperfect stays held.
+
 The write is carry_reprint_answers.write_carried, the one path a published answer takes over a model
 fill: the key wins, the model's wrong lights are graded (fetch_puzzle.grade_model_fill: the stale
 annotation goes, tools/data/blind_misses.json records the miss), and the provenance findings of the
 file may not grow. Clue words are never touched.
 """
 import argparse
+import io
 import json
 import re
 import sys
@@ -521,7 +530,8 @@ def plan(puzzle, key, known=None):
     against them), "printed" (a model solve keeps the lights the key leaves, around the answers the book
     printed: solutions.printed) or "partial" (an unsolved grid takes the key's lights and the rest stay
     blank, listed in solutions.partial). A puzzle already published or written up is never rewritten."""
-    origin = (puzzle.get("solutions") or {}).get("origin")
+    # a puzzle just built from a clues-only record has no solutions block yet: it is unsolved
+    origin = (puzzle.get("solutions") or {}).get("origin") or ("unsolved" if not answered(puzzle) else None)
     fill, kept, notes = settle(puzzle, key, known)
     if origin not in ("unsolved", "model"):
         return None, f"already {origin}", notes
@@ -560,10 +570,23 @@ def plan(puzzle, key, known=None):
     return new, "printed", notes
 
 
-def file_book(identifier, write=False, err=sys.stderr, root=None, text=None):
+def same_answers(a, b):
+    """Whether two versions of a puzzle hold the same answers under the same solutions block."""
+    return ([e.get("solution") for e in a["entries"]] == [e.get("solution") for e in b["entries"]]
+            and a.get("solutions") == b.get("solutions"))
+
+
+def file_book(identifier, write=False, err=sys.stderr, root=None, text=None, clean=False):
     """Read the book's keys (from `text`, else the book's saved text layer) and file them on its puzzles.
     A dict of what happened:
     {"keys": N, "puzzles": N, "done": [(id, kind, differing lights)], "left": {id: why}, "agree": [n, of]}.
+
+    A puzzle the key leaves as it is (its answers and solutions block already what the key gives) is not
+    "done". `clean` is the id of the puzzle a worker has just solved (tools/puzzle_worker.sh worker_carry):
+    only it and the puzzles still unsolved are written, and not one whose model fill the key corrects: the
+    correction drops an annotation and files a row in tools/data/blind_misses.json, which a worker's commit
+    does not carry, and another worker may be mid-run on a puzzle that holds answers. A sweep
+    (this tool without --puzzle) makes those.
 
     Nothing is written unless `write`."""
     import carry_reprint_answers
@@ -591,6 +614,14 @@ def file_book(identifier, write=False, err=sys.stderr, root=None, text=None):
                 out["agree"][1] += sum(k in answers for k in fill)
             continue
         differ = sum(1 for k, w in fill.items() if answers.get(k) not in (None, w))
+        if same_answers(puzzle, new):
+            continue
+        if clean and differ:
+            out["left"][pid] = f"{differ} lights differ from the key: python3 tools/book_keys.py --write {identifier}"
+            continue
+        if clean and pid != clean and puzzle["solutions"].get("origin") != "unsolved":
+            out["left"][pid] = "a puzzle with answers may be mid-run in another worker: the sweep files it"
+            continue
         if write and not carry_reprint_answers.write_carried(pid, "its book's key", new, paths[pid], err):
             out["left"][pid] = "the write was refused"
             continue
@@ -598,13 +629,177 @@ def file_book(identifier, write=False, err=sys.stderr, root=None, text=None):
     return out
 
 
+#: The search bound for a clues-only puzzle's grid from the book's printed answers: five times the cold
+#: solve's (clues_only.NODE_BUDGET), a few minutes at most; a key that crosses finds its grid in far fewer
+#: nodes, so a search that spends it all is a key with a slip, left held.
+PROMOTE_NODES = 40_000_000
+#: Searches in flight at once.
+PROMOTE_JOBS = 8
+
+
+def book_index(identifier):
+    return next((b["book_index"] for b in json.loads((Path(__file__).parent / "data" / "books.json")
+                                                     .read_text(encoding="utf-8"))["books"]
+                 if b["identifier"] == identifier), None)
+
+
+def identifier_of(pid):
+    """The identifier of the book a puzzle id (book-23197) is in, or None."""
+    number = pid.split("-", 1)[1] if pid.startswith("book-") else ""
+    if not number.isdigit():
+        return None
+    index = int(number) // book_queue.POSITIONS_PER_VOLUME
+    return next((b["identifier"] for b in json.loads((Path(__file__).parent / "data" / "books.json")
+                                                     .read_text(encoding="utf-8"))["books"]
+                 if b["book_index"] == index), None)
+
+
+def held_records(identifier, root=None):
+    """[record] of the book's puzzles held as their clues alone (tools/clues_only.py) with a clue list a
+    grid can hold: both directions, no unplaced jigsaw clues."""
+    import clues_only
+    index = book_index(identifier)
+    out = []
+    for path in sorted((Path(root) if root else clues_only.DIR / "book").glob("book-*.json")):
+        number = path.stem.split("-", 1)[1]
+        if index is None or not number.isdigit() or int(number) // book_queue.POSITIONS_PER_VOLUME != index:
+            continue
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if all((record.get("clues") or {}).get(d) for d in ("across", "down")):
+            out.append(record)
+    return out
+
+
+def record_keys(record, keys):
+    """The indexes of the keys whose answers fit `record`'s clue list light by light, in print order: as
+    many lights in each direction, each of the length the clue gives (where it gives one) and split into
+    words as the clue's count says (where it counts)."""
+    found = []
+    for n, key in enumerate(keys):
+        ok = True
+        for d in ("across", "down"):
+            lights, items = record["clues"][d], key["list"][d]
+            if len(lights) != len(items):
+                ok = False
+                break
+            for light, (_, word, shape) in zip(lights, items):
+                count = (light.get("clue") or {}).get("enumeration") or ""
+                if (light.get("length") not in (None, len(word))
+                        or (COUNT_SHAPE.match(count) and shape is not None
+                            and tuple(int(x) for x in re.findall(r"\d+", count)) != shape)):
+                    ok = False
+                    break
+            if not ok:
+                break
+        if ok:
+            found.append(n)
+    return found
+
+
+def _search(job):
+    """(record id, grid or None, why) of one record's answers crossing: the search of clues_only.derive_grid."""
+    import clues_only
+    record, answers, nodes = job
+    grid, why = clues_only.derive_grid(record, answers, nodes)
+    return record["id"], grid, str(why) if why else None
+
+
+def promote_held(identifier, write=False, err=sys.stderr, root=None, puzzle_root=None, text=None,
+                 nodes=PROMOTE_NODES, jobs=PROMOTE_JOBS):
+    """Promote the book's clues-only puzzles to grid puzzles answered as the book prints them.
+
+    A record takes a key when exactly one key of the book fits its clue list (record_keys), no filed
+    puzzle owns that key, no other record fits it, and the key's words cross in exactly one grid
+    (clues_only.derive_grid, `nodes` bounded): then clues_only.promote builds the puzzle and the key's
+    answers go in as plan() files them, every light of it the key's own entry on the light its number says.
+    Anything ambiguous, unbuilt or imperfect stays held. {"records": N, "done": [id], "left": {id: why}}."""
+    import carry_reprint_answers
+    import clues_only
+    import puzzle_paths
+    text = text_of(identifier) if text is None else text
+    out = {"records": 0, "done": [], "left": {}}
+    if text is None:
+        return out
+    records = held_records(identifier, root)
+    out["records"] = len(records)
+    keys = list({tuple(sorted(key_lights(k).items())): k for k in keys_of(text)}.values())
+    filed = [p for _, p in book_puzzles(identifier, puzzle_root)]
+    owned = {id(k) for k in matches(keys, filed)[0].values()}
+    fits_of = {r["id"]: [n for n in record_keys(r, keys) if id(keys[n]) not in owned] for r in records}
+    users = Counter(n for ns in fits_of.values() for n in ns)
+    tasks = []
+    for r in records:
+        ns = fits_of[r["id"]]
+        if len(ns) != 1 or users[ns[0]] != 1:
+            out["left"][r["id"]] = ("no key of the book fits its clue list" if not ns else
+                                    "more than one key or record fits")
+            continue
+        key = keys[ns[0]]
+        answers = {d: [w for _, w, _ in key["list"][d]] for d in ("across", "down")}
+        tasks.append((r, key, answers))
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        found = {rid: (grid, why) for rid, grid, why in
+                 pool.map(_search, [(r, a, nodes) for r, _, a in tasks])}
+    for record, key, answers in tasks:
+        pid = record["id"]
+        grid, why = found[pid]
+        if grid is None:
+            out["left"][pid] = f"no single grid: {why}"
+            continue
+        puzzle, problems = clues_only.promote(record, answers, max_nodes=nodes)
+        if puzzle is None:
+            out["left"][pid] = "not built: " + "; ".join(problems)[:120]
+            continue
+        fit, wrong, none, gaps = compare(key, puzzle)
+        new, kind, notes = plan(puzzle, key)
+        if (wrong or none or gaps or new is None or kind != "published"
+                or notes["dropped"] or notes["repaired"] or notes["slipped"]):
+            out["left"][pid] = "the grid's numbering and the key's entries differ"
+            continue
+        refusals = io.StringIO()
+        if not carry_reprint_answers.write_carried(
+                pid, "its book's key", new, puzzle_paths.file_for(new), refusals,
+                generator=(record.get("source") or {}).get("acquiredBy"), dry_run=not write):
+            reason = refusals.getvalue().split(": ", 1)[-1].strip()
+            out["left"][pid] = "refused: " + reason[:200]
+            continue
+        out["done"].append(pid)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("identifiers", nargs="*", help="only these books (default: every registered book)")
     ap.add_argument("--write", action="store_true", help="file the answers (default: measure only)")
+    ap.add_argument("--puzzle", metavar="ID", help="one puzzle's book, as a worker leaves it after a cold solve: "
+                    "writes, never a correction of a model fill, prints 'id <- ID (kind)' per puzzle filed")
+    ap.add_argument("--promote", action="store_true",
+                    help="promote the books' clues-only puzzles whose clue list one key fits and whose "
+                         "answers cross in one grid (searches, a few minutes each at most)")
     a = ap.parse_args(argv)
+    if a.puzzle:
+        identifier = identifier_of(a.puzzle)
+        got = file_book(identifier, True, clean=a.puzzle) if identifier else {"done": []}
+        for pid, kind, _ in got["done"]:
+            print(f"{pid} <- {a.puzzle} ({kind})")
+        return 0
     books = a.identifiers or [b["identifier"] for b in
                               json.loads((Path(__file__).parent / "data" / "books.json").read_text())["books"]]
+    if a.promote:
+        total = Counter()
+        for identifier in books:
+            if not keys_of(text_of(identifier) or ""):
+                continue
+            got = promote_held(identifier, a.write)
+            print(f"{identifier}: {got['records']} clues-only, {'promoted' if a.write else 'would promote'} "
+                  f"{len(got['done'])}, left {len(got['left'])}", flush=True)
+            for pid, why in sorted(got["left"].items()):
+                print(f"    {pid}: {why}")
+            total["promoted"] += len(got["done"])
+            total["held"] += len(got["left"])
+        print(dict(total))
+        return 0
     total = Counter()
     for identifier in books:
         got = file_book(identifier, a.write)

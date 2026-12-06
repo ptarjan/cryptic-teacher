@@ -646,13 +646,24 @@ puzzle_specs() {   # id array-name
 # is about to commit and its partner's go in one commit (puzzle_specs). Never
 # fails: a carry that errors leaves the puzzle's own commit as it was, and a
 # partner it wrote is put back by discard_carried if that commit does not happen.
+#
+# A book puzzle's answers are also read against its book's printed key
+# (tools/book_keys.py --puzzle, a book that prints its key as a typeset list): the puzzle
+# itself when the key completes it, and the book's other puzzles this solve settles (a
+# puzzle that shared the grid with this one and could not be told from it until this one
+# had answers). Only answers that agree with what a puzzle holds are written here; a
+# model fill the key corrects waits for tools/book_keys.py --write, whose commit carries
+# the row in tools/data/blind_misses.json this one does not.
 worker_carry() {   # id
   local out c
   WORKER_CARRIED[$1]=""
-  out=$(python3 tools/carry_reprint_answers.py --write "$1" 2>/dev/null) || return 0
-  for c in $(awk -v id="$1" '$2 == "<-" && $1 != id { print $1 }' <<<"$out"); do
+  out=$(python3 tools/carry_reprint_answers.py --write "$1" 2>/dev/null) || out=""
+  case "$1" in
+    book-*) out+=$'\n'$(python3 tools/book_keys.py --puzzle "$1" 2>/dev/null) || true ;;
+  esac
+  for c in $(awk -v id="$1" '$2 == "<-" && $1 != id { print $1 }' <<<"$out" | sort -u); do
     WORKER_CARRIED[$1]+="${WORKER_CARRIED[$1]:+ }$c"
-    echo "  [$1] carried its answers to its reprint $c" >&2
+    echo "  [$1] carried its answers to $c" >&2
   done
   return 0
 }

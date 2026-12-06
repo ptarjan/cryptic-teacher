@@ -17,6 +17,7 @@ differ so it can be settled by hand.
 """
 import argparse
 import sys
+from pathlib import Path
 
 import clue_index
 import provenance
@@ -57,23 +58,29 @@ def plan(only=()):
     return todo, notes
 
 
-def write_carried(tid, sid, new, path, err=sys.stderr):
+def write_carried(tid, sid, new, path, err=sys.stderr, generator=None, dry_run=False):
     """Write `new`, the puzzle at `path` with the answers it takes from `sid`; False (and named on
     `err`) where the write is left: provenance findings the file did not have, or a refused write.
+    A puzzle with no file yet is written by `generator` (the tool that filed its clues), and judged as
+    write_puzzle_file will stamp it.
 
     Where a model's fill is replaced by a key (new answers published, or a model solve now
     carrying the paper's `printed` answers), the misses are graded first: the fetch_puzzle.grade_model_fill
     that records them and drops the annotation of each light the model had wrong."""
-    old = read_puzzle_file(path)
-    if (old.get("solutions") or {}).get("origin") == "model" and (
+    # A puzzle with no file yet (a clues-only record just promoted, tools/book_keys.py) has nothing to grade
+    # and no findings of its own to forgive.
+    old = read_puzzle_file(path) if Path(path).exists() else None
+    if old and (old.get("solutions") or {}).get("origin") == "model" and (
             new["solutions"].get("origin") == "published" or new["solutions"].get("printed")):
         grade_model_fill(new, provenance.model_answers(old), held=old)
-    before = set(provenance.check(old))
-    if set(provenance.check(new)) - before:
-        print(f"{tid}: provenance findings after carrying from {sid}, left", file=err)
+    before = set(provenance.check(old)) if old else set()
+    judged = new if old else provenance.stamp(new, generator)
+    if set(provenance.check(judged)) - before:
+        print(f"{tid}: provenance findings after carrying from {sid}, left: "
+              f"{sorted(set(provenance.check(judged)) - before)[:3]}", file=err)
         return False
     try:
-        write_puzzle_file(path, new)
+        write_puzzle_file(path, new, generator=generator, dry_run=dry_run)
     except puzzle_integrity.RefusedWrite as why:
         print(f"{tid}: write refused: {why}", file=err)
         return False

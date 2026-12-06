@@ -80,6 +80,35 @@ worker_commit_batch Annotate >/dev/null 2>&1
 check "a reprint given its answers is in the same commit" "p/a.json p/b.json" "$PATHS"
 check "and is forgotten once committed" "" "${WORKER_CARRIED[a]}"
 
+check "a puzzle that is no book's is never read against a key" "no" "$([ -e book_keys.calls ] && echo yes || echo no)"
+
+# A book puzzle is read against its book's printed key too (tools/book_keys.py --puzzle): the puzzles
+# the key settles for it ride in its commit.
+cat >tools/book_keys.py <<'EOF'
+import os, sys
+open("book_keys.calls", "a").write(" ".join(sys.argv[1:]) + "\n")
+if os.path.exists("p/key") and sys.argv[1:] == ["--puzzle", "book-1"]:
+    open("p/book-2.json", "w").write("keyed\n")
+    print("book-2 <- book-1 (published)")
+    print("book-1 <- book-1 (published)")
+EOF
+echo old >p/book-1.json
+echo old >p/book-2.json
+git add -A
+git commit -qm four
+touch p/key
+echo newer >p/book-1.json
+declare -gA WORKER_BATCH_POST=([book-1]="||")
+WORKER_BATCH_IDS=(book-1)
+worker_commit_batch Annotate >/dev/null 2>&1
+check "the key was asked about the book puzzle" "--puzzle book-1" "$(cat book_keys.calls)"
+check "a puzzle its key settles is in the same commit" "p/book-1.json p/book-2.json" "$PATHS"
+check "and is forgotten once committed" "" "${WORKER_CARRIED[book-1]}"
+rm -f p/key book_keys.calls
+git add -A
+git commit -qm five
+declare -gA WORKER_BATCH_POST=([a]="||" [b]="||")
+
 restore_puzzle() { git checkout -q HEAD -- "p/$1.json"; }
 worker_commit() { return 1; }
 WORKER_BATCH_IDS=(a)

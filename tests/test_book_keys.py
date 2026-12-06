@@ -114,6 +114,22 @@ fill, kept, notes = K.settle(puzzle("book-23906", A[0], A[1], fill=False), nogap
 run((
     ("a light the key lacks keeps the letters its crossings give", "".join(c or "." for c in kept[(2, "down")]), "A.E.A"),
 ))
+# A puzzle held as its clues alone takes the one key whose answers have its lengths and word breaks.
+def light(count, length=5):
+    return {"clue": {"text": "a clue", "enumeration": count}, "length": length}
+
+
+plain = {"clues": {"across": [light("5")] * 3, "down": [light("5")] * 3}}
+hyphened = {"clues": {"across": [light("5"), light("1,4"), light("5")], "down": [light("5")] * 3}}
+short = {"clues": {"across": [light("5")] * 3, "down": [light("5")] * 2}}
+run((
+    ("the clue counts pick the key whose words break as they say", K.record_keys(plain, keys), [1]),
+    ("a split word in a count picks the key that splits it", K.record_keys(hyphened, keys), [0]),
+    ("a clue list one light short fits no key", K.record_keys(short, keys), []),
+    ("a puzzle whose answers are what the key gives is left as it is",
+     K.same_answers(mine, {**mine, "entries": [dict(e) for e in mine["entries"]]}), True),
+))
+
 # Acquiring a book files its key at once (acquire_book.file_keys), and only for a whole real run.
 import argparse
 import tempfile
