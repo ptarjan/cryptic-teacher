@@ -1010,6 +1010,22 @@ def report_run(args, report_path, rows, puzzles, counts, held, split_count, save
     print(f"report -> {report_path}")
 
 
+def file_keys(args, puzzle_dir, text_path):
+    """Stage 6: the book's printed answer key, where its text layer holds one as a list.
+
+    Every filed puzzle of the book (this run's and earlier ones) the key matches takes the answers as
+    the book prints them, so no model solves a puzzle the book answers (tools/book_keys.py). A book that
+    prints its solutions as grid pictures has no list and files nothing here."""
+    if not args.file or args.max_pages is not None or args.only or args.limit:
+        return
+    import book_keys
+    got = book_keys.file_book(args.identifier, write=True, root=puzzle_dir,
+                              text=Path(text_path).read_text(encoding="utf-8", errors="replace"))
+    if got["keys"]:
+        print(f"answer keys: {got['keys']} read, {len(got['done'])} puzzles answered as the book prints them, "
+              f"{len(got['left'])} left")
+
+
 def main(argv=None):
     ap = build_parser()
     args = ap.parse_args(argv)
@@ -1060,6 +1076,7 @@ def main(argv=None):
     counts = {"filed": 0, "clues": clues_filed}
     save = search_and_file(args, report_path, rows, jobs, counts, how, split_count, clues_dir, puzzle_dir)
     report_run(args, report_path, rows, puzzles, counts, held, split_count, save)
+    file_keys(args, puzzle_dir, text_path)
     return 0
 
 

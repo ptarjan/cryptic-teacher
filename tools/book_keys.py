@@ -10,21 +10,31 @@ Many books print their answer key as a typeset list, "ACROSS: 1 Monotony, 5 Bord
 pictures gives nothing here: the letters of a picture are not in the text. This reads each list as a
 key, matches it to ONE filed puzzle of the same book, and files the answers as the book prints them.
 
-A key's own number is never the puzzle's: the key of the book's 197th page-spread is headed 220, and the
-book's own number is not ours. A key matches a puzzle by its lights, the number, direction and length of
-each answer, and by its crossings agreeing; it must match one puzzle, and the puzzle must match one key
-(two puzzles on the one grid cannot be told apart by their lights, so neither is filed).
+A key's own number is never the puzzle's: the key of the book's 197th puzzle is headed 220, and the
+book's own number is not ours. A key matches a puzzle by its lights (the number, direction and length of
+each answer), by how its multi-word answers split against the clues' counts, and then by what the puzzle
+already answers: books reuse a handful of grids, so two puzzles can have the very same lights, and a
+model fill that shares six answers and 40 percent of its lights with one key and no other is that key's.
+A puzzle holding no answers is the key's only where no other key and no other such puzzle fits; two
+unsolved puzzles on one grid cannot be told apart, so neither is filed (answer them, then run this again).
 
-The OCR slips are mended only as far as the crossings and the lexicon decide:
-  - a key entry the puzzle has no light for, or of the wrong length, is dropped (the light it was for
-    is left to its crossings);
+The OCR slips are mended only as far as the crossings, the lexicon and the file's own answer decide:
+  - an entry whose number the scan misread goes back to the light between its neighbours (aligned);
+  - an entry of the wrong length is mended by one inserted or dropped letter when the crossings and the
+    lexicon (or the answer the file holds) leave one word;
+  - a key word no lexicon lists, one letter from the file's answer, is read as that answer when a scan
+    confuses the letters or the lexicon lists the file's word (SAASENACH for SASSENACH);
   - two key words disagreeing at a crossing: a word with two disagreements is the wrong one; with one
-    disagreement the one-letter repair that makes a lexicon word of a non-word is taken, and where the
-    lexicon cannot tell the two apart both words are dropped;
-  - a light the key does not give is filled where every one of its letters is crossed by a key word;
+    the one-letter repair that is a lexicon word (or the file's answer) is taken, else both are dropped;
+  - a light the key does not give is filled where every letter of it is crossed by a key word;
   - any other such light keeps the answer the file holds if that agrees with the crossings (or differs in
-    one crossed letter, which the crossing corrects); a held answer the crossings contradict, or a light
-    never answered, is left blank and listed in solutions.partial.
+    one crossed letter, which the crossing corrects); a puzzle where a held answer is contradicted, or
+    an unsolved one where a light cannot be settled, is left as it is.
+
+A puzzle every light of which the key settles is published (previousOrigin model where it was a model
+fill). A model solve some of whose lights the key leaves keeps its origin and lists the lights the book
+printed in solutions.printed, as apply_solution does around a paper's printed answers. A puzzle already
+published or written up is only compared.
 
 The write is carry_reprint_answers.write_carried, the one path a published answer takes over a model
 fill: the key wins, the model's wrong lights are graded (fetch_puzzle.grade_model_fill: the stale
@@ -32,6 +42,7 @@ annotation goes, tools/data/blind_misses.json records the miss), and the provena
 file may not grow. Clue words are never touched.
 """
 import argparse
+import json
 import re
 import sys
 import unicodedata
@@ -316,13 +327,14 @@ def mend(puzzle, words, known=None, held_words=None):
     return words, notes
 
 
-def settle(puzzle, key):
+def settle(puzzle, key, known=None):
     """(fill, kept, notes): the answers a key gives a puzzle.
 
     `fill` is {(number, direction): ANSWER} for every light the key settles: the key's own entries once
     mended, and each light the key lacks whose every letter some key answer crosses. `kept` is the lights
     the key leaves without an answer, {light: pattern} with None for each letter no key answer crosses."""
-    held, known, answers = lights_of(puzzle), lexicon(), held_words(puzzle)
+    held, answers = lights_of(puzzle), held_words(puzzle)
+    known = lexicon() if known is None else known
     key = aligned(key, puzzle)
     given = key_lights(key)
     fit, wrong = compare(key, puzzle)[0], compare(key, puzzle)[1]
@@ -477,9 +489,15 @@ def matches(keys, puzzles):
 
 def book_puzzles(identifier, root=None):
     """[(path, puzzle)] of the filed puzzles of one book, with answers or without."""
-    base = Path(root) if root else puzzle_paths.PUZZLE_DIR
+    base = Path(root) if root else puzzle_paths.PUZZLE_DIR / "book"
+    index = next((b["book_index"] for b in json.loads((Path(__file__).parent / "data" / "books.json")
+                                                      .read_text(encoding="utf-8"))["books"]
+                  if b["identifier"] == identifier), None)
     out = []
-    for path in sorted((base / "book").glob("*/book-*.json")):
+    for path in sorted(base.rglob("book-*.json")):
+        number = path.stem.split("-", 1)[1]
+        if index is None or not number.isdigit() or int(number) // book_queue.POSITIONS_PER_VOLUME != index:
+            continue
         p = read_puzzle_file(path)
         if (((p.get("source") or {}).get("book")) or {}).get("identifier") == identifier:
             out.append((path, p))
@@ -496,7 +514,7 @@ def text_of(identifier):
 PRINTED_NOTE = ", agrees with the {} answers the paper printed"
 
 
-def plan(puzzle, key):
+def plan(puzzle, key, known=None):
     """(new puzzle, kind, notes), or (None, why, notes), for `puzzle` given the `key` matched to it.
 
     kind is "published" (the key settles every light: the answers are the book's, a model fill graded
@@ -504,7 +522,7 @@ def plan(puzzle, key):
     printed: solutions.printed) or "partial" (an unsolved grid takes the key's lights and the rest stay
     blank, listed in solutions.partial). A puzzle already published or written up is never rewritten."""
     origin = (puzzle.get("solutions") or {}).get("origin")
-    fill, kept, notes = settle(puzzle, key)
+    fill, kept, notes = settle(puzzle, key, known)
     if origin not in ("unsolved", "model"):
         return None, f"already {origin}", notes
     held = lights_of(puzzle)
@@ -542,13 +560,14 @@ def plan(puzzle, key):
     return new, "printed", notes
 
 
-def file_book(identifier, write=False, err=sys.stderr, root=None):
-    """Read the book's keys and file them on its puzzles. A dict of what happened:
+def file_book(identifier, write=False, err=sys.stderr, root=None, text=None):
+    """Read the book's keys (from `text`, else the book's saved text layer) and file them on its puzzles.
+    A dict of what happened:
     {"keys": N, "puzzles": N, "done": [(id, kind, differing lights)], "left": {id: why}, "agree": [n, of]}.
 
     Nothing is written unless `write`."""
     import carry_reprint_answers
-    text = text_of(identifier)
+    text = text_of(identifier) if text is None else text
     out = {"keys": 0, "puzzles": 0, "done": [], "left": {}, "agree": [0, 0]}
     if text is None:
         return out
@@ -580,7 +599,6 @@ def file_book(identifier, write=False, err=sys.stderr, root=None):
 
 
 def main(argv=None):
-    import json
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("identifiers", nargs="*", help="only these books (default: every registered book)")
     ap.add_argument("--write", action="store_true", help="file the answers (default: measure only)")
