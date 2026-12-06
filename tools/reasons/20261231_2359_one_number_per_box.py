@@ -4,7 +4,7 @@ ftcryptic-12096 took 12,098's answers. The number kept is the one the edition's 
 375 editions' last ledger rows have such a box (of every paper); 457 filed puzzles took answers off those editions
 (tools/data/box_conflict_ids.json: a verdict's solutionFrom date is one of them, its number one of the box's). Due: a row
 with a verdict so listed, read before the fix: its answers are read again off the heading the date sequence names, and the
-reading that comes back contradicting an answer written off the other one drops it (reread_clears).
+answers another held puzzle owns at the same lights are blanked when it is read (foreign_cleared).
 Outside scan(), read_solution and solved(): no scan key or kept reading moves."""
 import json
 from pathlib import Path
