@@ -51,4 +51,4 @@ def due(row):
     return rescan(row) and fa.specific_fix_reason(row) is None
 
 
-REASON = Reason(TEXT, rank=1, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due, rescan=rescan)
+REASON = Reason(TEXT, rank=1, unfiled_first=True, newest_landed=True, blanket=True, kept=True, solution=True, due=due, rescan=rescan)

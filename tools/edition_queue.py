@@ -2057,7 +2057,7 @@ def solution_needs(reads):
     waits on: its own and its needs. by_urgency puts the scans of these first with that work: on 10-24
     3,528 such rereads waited on their own stale scan, 3,385 of those scans past 5,000 in the scan list."""
     named = newest_first_papers()
-    return {(u["paper"], rel) for u in reads if u.get("paper") in named and times_solution_work(u)
+    return {(u["paper"], rel) for u in reads if u.get("paper") in named and (times_solution_work(u) or solution_unit(u))
             for rel in [u["rel"], *(u.get("needs") or ())]}
 
 
@@ -2930,7 +2930,7 @@ def by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()
     out = sorted(out, key=lambda u: (u.get("paper"), u.get("rel")) not in _REDO) if _REDO else out
     # The units of editions printing the solution of a filed puzzle that lacks its answers lead everything (Paul 12-06),
     # ahead of the Jumbo units, "annotation asked" and _REDO; stable, the order within each group stands.
-    return sorted(out, key=lambda u: not solution_unit(u))
+    return sorted(out, key=lambda u: not (solution_unit(u) or (u.get("paper"), u.get("rel")) in serves))
 
 
 def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()):
@@ -3833,10 +3833,35 @@ def newest_first(unit):
 
 
 def solution_unit(unit):
-    """Whether `unit` (a scan or read) is of an edition that prints the solution of a filed puzzle still lacking
-    answers (solution_serving.tag's "serves"). Paul 12-06: scan reading is for getting solutions: such a unit leads
-    the plan (by_urgency) and no cap or share holds it back (non_times_unit, fix_held, the reason cap, newest_first)."""
-    return bool(unit.get("serves"))
+    """Whether `unit` (a scan or read) can gain a filed puzzle's answers, so it leads the plan (by_urgency) and no cap or
+    share holds it back (non_times_unit, fix_held, the reason cap, reserve_held, newest_first, the VLM spool's hold).
+    Paul 12-06: scan reading is for getting solutions. By its reason (solution_reason: an answers-only solution reread, a
+    heading or winners read that links answers, a host scan, a fetched solution edition, a read a stored heading links) or,
+    for a unit with no specific fix reason, by its edition (solution_serving.tag's "serves": it prints the solution of a
+    filed puzzle lacking answers). 12-06 plan: the edition tag alone put 16,671 reads of any reason (clue-window and
+    annotation rereads of a host edition) ahead of ~2,000 held-completion and refused-grid rereads it did not tag."""
+    kind = unit.get("kind")
+    if kind not in ("scan", "read"):
+        return False
+    if solution_reason(unit.get("reason") or "") or str(unit.get("rel", "")).startswith(SOLUTION_PREFIXES):
+        return True
+    if kind == "read" and fa.LIKELY[0] in (unit.get("likely") or {}):
+        return True
+    return bool(unit.get("serves")) and reads_class(unit) != "fix"
+
+
+#: The reasons of rereads that read or link a filed puzzle's answers: the answers-only solution rereads (fa.SOLUTION_FIXES, which
+#: ends with the registry's solution_fix) and the registry's heading and winners reads (fix_reasons "solution").
+SOLUTION_REASONS = frozenset(fa.SOLUTION_FIXES) | frozenset(fix_reasons.of("solution"))
+#: The Listener pool's fetched solution editions (Jumbo, TLS): answers only, CPU.
+SOLUTION_PREFIXES = (gale_jumbo_read.SOLUTION_PREFIX, gale_tls_read.SOLUTION_PREFIX)
+
+
+@functools.lru_cache(maxsize=None)
+def solution_reason(reason):
+    """Whether a reread of `reason` reads or links a filed puzzle's answers (solution_unit): SOLUTION_REASONS, or TIMES_SOLUTION's
+    (the short-solution rereads, answers-linked and unmerged ones, the host scans)."""
+    return bool(reason) and (reason in SOLUTION_REASONS or reason.startswith(TIMES_SOLUTION))
 
 
 #: How often (seconds) the Trove articles are planned again: stat-ing
@@ -5691,7 +5716,8 @@ class _SlotBalancer:
     def reserve_held(self, v):
         """Whether the VLM-fill slot reserve refuses unit `v` now. It gives way once a walk left slots empty: the reads
         it kept them for could not start (12-05: 1-2 of 8 slots empty for 70 minutes, 37,448 units refused)."""
-        return bool(self.idle_relax < 1 and self.reserve and self.ceiling_left <= self.reserve and key_of(v) not in self.fill_keys)
+        return bool(self.idle_relax < 1 and self.reserve and self.ceiling_left <= self.reserve and key_of(v) not in self.fill_keys
+                    and not solution_unit(v))
 
     def log_walk_bounds(self):
         if not self.skip_walk:
@@ -5803,7 +5829,7 @@ class _RankPicker:
             self.full_wait.pop(key_of(u), None)
         if u["kind"] != "read" or not (key_of(u) in self.vlm_held or needs_vlm(u)):
             return False
-        if self.spool_cap_hit and key_of(u) not in self.spool_wait and key_of(u) not in self.full_wait:
+        if self.spool_cap_hit and key_of(u) not in self.spool_wait and key_of(u) not in self.full_wait and not solution_unit(u):
             # The spool is at its cap: a fresh read that may ask would OCR its pages (~25 CPU-s),
             # be refused ("VLM spool full") and start again once held, churning while the drainer
             # works. It waits here, free, until the spool is below its cap.

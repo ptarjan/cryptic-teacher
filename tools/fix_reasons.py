@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Callable, NamedTuple, Optional
 
 DIR = Path(__file__).resolve().parent / "reasons"
-FLAGS = ("unfiled_first", "newest_landed", "fix_landed", "blanket", "solution_fix", "kept")
+FLAGS = ("unfiled_first", "newest_landed", "fix_landed", "blanket", "solution_fix", "kept", "solution")
 
 
 class Reason(NamedTuple):
@@ -44,6 +44,9 @@ class Reason(NamedTuple):
     blanket: bool = False
     solution_fix: bool = False
     kept: bool = False
+    # solution: its read links or reads the answers of a filed puzzle lacking them (a solution heading or winners read, a
+    # grid read again); edition_queue.solution_unit leads the queue with such rereads and no cap holds them
+    solution: bool = False
     due: Optional[Callable] = None
     rescan: Optional[Callable] = None  # True: the row's stored scan is stale, scanned again (scan_current is False)
     # waits(pid, row): True while puzzle `pid` is listed for this reread and its source edition's ledger row (the slim

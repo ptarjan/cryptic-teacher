@@ -63,6 +63,23 @@ check("no non-Times cap", (eq.non_times_unit(served, {"gale"}), eq.non_times_uni
 check("newest_first", eq.newest_first({**served, "rank": 2}), True)
 check("order", [u["rel"] for u in eq.by_urgency([(2, 0, 0, other), (2, 1, 0, served)])], ["b/2003-05-27", "b/2003-05-26"])
 
+# The class is by reason too (12-06): a held-completion or refused-grid reread with no edition tag leads, a clue-only fix reread of a
+# tagged edition does not, and a heading read the registry marks "solution" counts.
+import fix_reasons
+import file_archive_org_puzzles as fa
+held = unit("read", "times", "c/1981-01-24", "1981-01-24", rank=2, reason="held puzzle's blank lights, solution grid read short, completed from the print and its clues since")
+refused = unit("read", "gale", "d/1981-01-10", "1981-01-10", rank=2, reason="solution grid refused for its blocks, read again on the puzzle's own lattice found in a window round its heading")
+clue = unit("read", "times", "e/1984-09-05", "1984-09-05", rank=2, reason="page whose clue window cut its own column's lines through their last words", serves=1)
+annotated = unit("read", "galeft", "f/2003-05-27", "2003-05-27", rank=2, reason="annotation asked", serves=1)
+heading = unit("read", "galeft", "g/2003-05-26", "2003-05-26", rank=2, reason=fix_reasons.of("solution")[0])
+host = unit("scan", "times", "h/1982-01-19", "1982-01-19", rank=1, reason=fa.HOST_SCAN)
+check("untagged solution rereads are solution units", [eq.solution_unit(u) for u in (held, refused, heading, host)], [True] * 4)
+check("clue and annotation rereads of a host edition are not", [eq.solution_unit(u) for u in (clue, annotated)], [False, False])
+check("registry reasons marked solution", len(fix_reasons.of("solution")) >= 7, True)
+check("no non-Times cap or fix share for them", (eq.non_times_unit(heading, {"gale"}), eq.non_times_unit(annotated, {"gale"})), (False, True))
+order = [u["rel"] for u in eq.by_urgency([(2, 0, 0, clue), (2, 1, 0, annotated), (2, 2, 0, held), (2, 3, 0, refused)])]
+check("solution rereads lead the other rereads", order[:2], ["c/1981-01-24", "d/1981-01-10"])
+
 shutil.rmtree(_home, ignore_errors=True)
 if failed:
     sys.exit(1)
