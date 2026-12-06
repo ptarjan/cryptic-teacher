@@ -16,8 +16,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-down": "CHUCK",
+   "2-down": "CUTOFF",
+   "3-down": "SIGN",
+   "4-down": "VITREOUS",
+   "5-down": "OCELOT",
+   "6-down": "HAMMERHEAD",
+   "7-down": "STARDUST",
+   "8-down": "PLAYTHING",
+   "9-across": "HOUDINI",
+   "10-across": "CHATTEL",
+   "11-across": "THE",
+   "12-across": "CROONER",
+   "13-across": "LAMPREY",
+   "14-across": "FOLLOWTHROUGH",
+   "15-down": "LARVICIDAL",
+   "16-down": "BACHARACH",
+   "17-across": "AFFORDS",
+   "18-down": "FANTASIA",
+   "19-across": "SWEETEN",
+   "19-down": "SCHUBERT",
+   "20-across": "HANGINGSHADOW",
+   "22-down": "WILSON",
+   "23-down": "HYENA",
+   "24-across": "REALISM",
+   "25-across": "BENTLEY",
+   "26-down": "NICK",
+   "27-across": "BYE",
+   "28-across": "CHICAGO",
+   "29-across": "RACCOON"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +68,28 @@
     "text": "Some meat makes you vomit",
     "enumeration": "5"
    },
-   "solution": "CHUCK"
+   "solution": "CHUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some meat",
+      "at": 0,
+      "meaning": "a cut of beef from between the neck and the shoulder"
+     },
+     {
+      "text": "vomit",
+      "at": 20,
+      "meaning": "an informal verb for being sick, often with 'up'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Chuck steak is a cut of beef, and to chuck, or chuck up, is slang for being sick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -51,7 +109,47 @@
      }
     ]
    },
-   "solution": "CUTOFF"
+   "solution": "CUTOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stop",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strike",
+       "at": 0,
+       "gives": "CUFF",
+       "note": "to cuff someone is to strike them with an open hand"
+      },
+      {
+       "words": "to",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Industrial action is nearly over.",
+     "walkthrough": "'about to' reads as 'on the point of', but 'about' wraps CUFF around TO.",
+     "definitionFit": "To halt a supply, such as gas or electricity, is to bring it to an end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 3,
@@ -65,7 +163,47 @@
     "text": "Crime to arrest good witness",
     "enumeration": "4"
    },
-   "solution": "SIGN"
+   "solution": "SIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "witness",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to arrest",
+       "at": 6,
+       "note": "to arrest is to seize and hold, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crime",
+       "at": 0,
+       "gives": "SIN",
+       "note": "a sin is an offence, a moral crime"
+      },
+      {
+       "words": "good",
+       "at": 16,
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is an outrage that the police should detain an honest observer.",
+     "definitionFit": "To witness a will is to put your name to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "witness"
+    }
+   }
   },
   {
    "number": 4,
@@ -79,7 +217,76 @@
     "text": "Soviet Union's first comic pockets roubles, having been fired?",
     "enumeration": "8"
    },
-   "solution": "VITREOUS"
+   "solution": "VITREOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having been fired?",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pockets",
+       "at": 27,
+       "note": "to pocket something is to put it inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "comic",
+         "at": 21,
+         "note": "comic means funny, so the letters are in a funny order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soviet",
+         "at": 0,
+         "note": "taken as written, as letters to rearrange"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 15,
+           "note": "first asks for an initial letter only"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Union's",
+           "at": 7
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "roubles",
+       "at": 35,
+       "gives": "R",
+       "note": "R is the abbreviation for roubles, Russian money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The USSR's original stand-up takes the money after losing the job.",
+     "walkthrough": "'comic' rearranges SOVIET and U into VITEOUS, which 'pockets' R.",
+     "definitionFit": "The word means glassy, like enamel or china that has been through the heat of a kiln."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 5,
@@ -93,7 +300,53 @@
     "text": "Part of stole could upset this wild cat",
     "enumeration": "6"
    },
-   "solution": "OCELOT"
+   "solution": "OCELOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this wild cat",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 20,
+       "note": "upset means turned over, so in a down clue the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "part of means only a run of the letters is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stole could",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fur wrap might distress an untamed animal, perhaps because it recognises a relative.",
+     "walkthrough": "'Part of' picks TOLECO out of 'stole could', and 'upset' turns it over.",
+     "definitionFit": "It is a spotted feline of Central and South America."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 6,
@@ -107,7 +360,40 @@
     "text": "Shark attack crisis",
     "enumeration": "10"
    },
-   "solution": "HAMMERHEAD"
+   "solution": "HAMMERHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "attack",
+       "at": 6,
+       "gives": "HAMMER",
+       "note": "to hammer an opponent is to attack them hard"
+      },
+      {
+       "words": "crisis",
+       "at": 13,
+       "gives": "HEAD",
+       "note": "when things come to a head, they reach a crisis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swimmers are in an emergency after being bitten.",
+     "definitionFit": "This predatory fish is named for the wide, flat shape of its skull."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -121,7 +407,64 @@
     "text": "Short sunset, cracking dawn, stuff of romance",
     "enumeration": "8"
    },
-   "solution": "STARDUST"
+   "solution": "STARDUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuff of romance",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cracking",
+       "at": 14,
+       "note": "cracking means breaking open, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dawn",
+       "at": 23,
+       "gives": "START",
+       "note": "the dawn of an era is its start"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 0,
+         "note": "short means cut down, so a last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sunset",
+         "at": 6,
+         "gives": "DUSK",
+         "note": "sunset is the time of dusk"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief evening and a splendid daybreak are what love stories are made of.",
+     "walkthrough": "'Short' trims DUSK to DUS, and 'cracking' puts that inside START.",
+     "definitionFit": "It is the imaginary sparkle said to fill the eyes or the air of people in love."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "cracking"
+    }
+   }
   },
   {
    "number": 8,
@@ -135,7 +478,60 @@
     "text": "Trifle for parents to consider? Contains plonk, diluted",
     "enumeration": "9"
    },
-   "solution": "PLAYTHING"
+   "solution": "PLAYTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Contains",
+       "at": 32,
+       "note": "contains means holds, so one piece has others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for parents to consider?",
+       "at": 7,
+       "gives": "PG",
+       "note": "PG is the film rating for parental guidance"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "plonk",
+         "at": 41,
+         "gives": "LAY",
+         "note": "to plonk something down is to lay it, if clumsily"
+        },
+        {
+         "words": "diluted",
+         "at": 48,
+         "gives": "THIN",
+         "note": "a diluted liquid is thin"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parents should think twice about a dessert with watered-down wine in it.",
+     "walkthrough": "'plonk' looks like cheap wine in a sherry trifle, but it is the verb for putting down. 'Contains' puts LAY + THIN inside PG.",
+     "definitionFit": "Both are things of little importance, taken up only for amusement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trifle"
+    }
+   }
   },
   {
    "number": 9,
@@ -149,7 +545,88 @@
     "text": "He, wearing one pair, returned on opening of handcuffs?",
     "enumeration": "7"
    },
-   "solution": "HOUDINI"
+   "solution": "HOUDINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "in an across clue, something put on another piece is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 34,
+         "note": "an opening is a beginning, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "handcuffs",
+         "at": 45
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 22,
+         "note": "returned means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "wearing",
+           "at": 4,
+           "gives": "IN",
+           "note": "if you are wearing a hat, you are in it"
+          },
+          {
+           "words": "one",
+           "at": 12,
+           "gives": "I",
+           "note": "the Roman numeral for one is I"
+          },
+          {
+           "words": "pair",
+           "at": 16,
+           "gives": "DUO",
+           "note": "a pair of performers is a duo"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in matching clothes comes back just as the handcuffs are unlocked.",
+     "walkthrough": "'returned' turns IN + I + DUO into OUDINI. 'He' is a bare definition, but the rest of the clue, with its opening handcuffs, tells you who he is.",
+     "definitionFit": "Harry the escapologist is the man the whole clue describes, famous for slipping out of handcuffs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "wearing"
+    }
+   }
   },
   {
    "number": 10,
@@ -163,7 +640,71 @@
     "text": "Thing you have that, weirdly, entering church lost",
     "enumeration": "7"
    },
-   "solution": "CHATTEL"
+   "solution": "CHATTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thing you have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering",
+         "at": 30,
+         "note": "entering means going in, so one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 39,
+         "gives": "CE",
+         "note": "CE is the Church of England"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "weirdly",
+           "at": 21,
+           "note": "weirdly means strangely, so letters take an odd new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "that",
+           "at": 15,
+           "note": "taken as written, as the letters to be rearranged"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "lost",
+       "at": 46,
+       "gives": "L",
+       "note": "L is lost in sports league tables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A possession of yours went missing, oddly, on the way into church.",
+     "walkthrough": "'entering' puts HATT (the anagram of THAT, from 'weirdly') inside CE, and L for lost follows.",
+     "definitionFit": "It is a movable possession, as in the phrase 'goods and ...s'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,7 +728,51 @@
    "group": [
     "11-across",
     "20-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1944 Robert Wallace story",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Misplaced",
+       "at": 0,
+       "note": "misplaced means put in the wrong positions, so letters need moving about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hashtag",
+       "at": 10,
+       "note": "taken as written, as letters to rearrange"
+      },
+      {
+       "words": "when",
+       "at": 18,
+       "note": "taken as written, as letters to rearrange"
+      },
+      {
+       "words": "doing",
+       "at": 23,
+       "note": "taken as written, as letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writing about an old story online put the hashtag in the wrong place.",
+     "definitionFit": "This is the title of a tale by the American author, published during the Second World War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hashtag"
+    }
+   }
   },
   {
    "number": 12,
@@ -201,7 +786,68 @@
     "text": "Wayne mostly right to follow club singer",
     "enumeration": "7"
    },
-   "solution": "CROONER"
+   "solution": "CROONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singer",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 19,
+       "note": "to follow is to come after, so one part of the word is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "club",
+       "at": 29,
+       "gives": "C"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 6,
+         "note": "mostly means not all of it, so a last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wayne",
+         "at": 0,
+         "gives": "ROONEY",
+         "note": "Wayne Rooney is the former England footballer"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wayne is generally correct to pursue a nightclub vocalist.",
+     "walkthrough": "'mostly' trims ROONEY to ROONE, and 'to follow' sets that and R after C.",
+     "definitionFit": "It is a vocalist with a smooth, sentimental style, such as Bing Crosby."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wayne"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,7 +861,41 @@
     "text": "Swimmer to beat target",
     "enumeration": "7"
    },
-   "solution": "LAMPREY"
+   "solution": "LAMPREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swimmer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to beat",
+       "at": 8,
+       "gives": "LAM",
+       "note": "to lam someone is to thrash them"
+      },
+      {
+       "words": "target",
+       "at": 16,
+       "gives": "PREY",
+       "note": "a hunter's target is its prey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitive swimmer is aiming to better a set time.",
+     "definitionFit": "It is an eel-like fish with a sucker mouth, so it lives by swimming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Swimmer"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,7 +915,41 @@
      }
     ]
    },
-   "solution": "FOLLOWTHROUGH"
+   "solution": "FOLLOWTHROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See finished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "FOLLOW",
+       "note": "to see someone's point is to follow it"
+      },
+      {
+       "words": "finished",
+       "at": 4,
+       "gives": "THROUGH",
+       "note": "if you are finished with something, you are through with it"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "The two words do both jobs: each gives one half, and together they define the whole.",
+     "definitionFit": "To carry a task on to its end is to see it finished."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -249,7 +963,46 @@
     "text": "Killing pests in caviar and dill pickle",
     "enumeration": "10"
    },
-   "solution": "LARVICIDAL"
+   "solution": "LARVICIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Killing pests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pickle",
+       "at": 33,
+       "note": "a pickle is a muddle or mess, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caviar",
+       "at": 17,
+       "note": "taken as written, as letters to rearrange"
+      },
+      {
+       "words": "dill",
+       "at": 28,
+       "note": "taken as written, as letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is getting rid of bugs in a fancy relish.",
+     "definitionFit": "It describes a chemical that destroys insects at the grub stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pickle"
+    }
+   }
   },
   {
    "number": 16,
@@ -263,7 +1016,44 @@
     "text": "Songwriter's here again, a torture to listen to",
     "enumeration": "9"
    },
-   "solution": "BACHARACH"
+   "solution": "BACHARACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songwriter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BACHARACH",
+     "indicators": [
+      {
+       "text": "to listen to",
+       "at": 35,
+       "note": "to listen to means a piece is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "here again, a torture",
+       "at": 13,
+       "gives": "BACKARACK",
+       "note": "someone here again is back, 'a' is itself, and the rack was an instrument of torture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer has returned, and the music is agony.",
+     "walkthrough": "'to listen to' asks for BACK, A, RACK said aloud.",
+     "definitionFit": "Burt was the American composer of 'Walk On By' and 'I Say a Little Prayer'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "torture"
+    }
+   }
   },
   {
    "number": 17,
@@ -277,7 +1067,71 @@
     "text": "While keeping doctor away, rejected offers",
     "enumeration": "7"
    },
-   "solution": "AFFORDS"
+   "solution": "AFFORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offers",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeping",
+       "at": 6,
+       "note": "keeping means holding, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "While",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean while: 'as I was walking'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 27,
+         "note": "rejected means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "doctor",
+           "at": 14,
+           "gives": "DR"
+          },
+          {
+           "words": "away",
+           "at": 21,
+           "gives": "OFF",
+           "note": "to be off is to be away"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fending off the doctor turned down proposals.",
+     "walkthrough": "'rejected' turns DR + OFF into FFORD, and 'keeping' puts that inside AS.",
+     "definitionFit": "Both mean provides: a window that offers a fine view gives you one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "offers"
+    }
+   }
   },
   {
    "number": 18,
@@ -291,7 +1145,53 @@
     "text": "Tango equivalent is a complicated musical piece",
     "enumeration": "8"
    },
-   "solution": "FANTASIA"
+   "solution": "FANTASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical piece",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tango equivalent",
+       "at": 0,
+       "gives": "FANTA",
+       "note": "Tango is a British fizzy orange drink, and Fanta is a rival brand"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "complicated",
+         "at": 22,
+         "note": "complicated means tangled, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is a",
+         "at": 17,
+         "note": "taken as written, as letters to rearrange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dance much like the tango is set to a tricky composition.",
+     "walkthrough": "The tango here is a soft drink, not a dance. 'complicated' rearranges IS A into SIA.",
+     "definitionFit": "It is a composition in free form, such as those by Bach and Mozart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tango"
+    }
+   }
   },
   {
    "number": 19,
@@ -305,7 +1205,49 @@
     "text": "Old shooter about to slash cushion?",
     "enumeration": "7"
    },
-   "solution": "SWEETEN"
+   "solution": "SWEETEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cushion",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old shooter",
+       "at": 0,
+       "gives": "STEN",
+       "note": "the Sten was a British submachine gun of the Second World War"
+      },
+      {
+       "words": "to slash",
+       "at": 18,
+       "gives": "WEE",
+       "note": "slash is British slang for urinate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran gunman is on the point of ripping up a pillow.",
+     "walkthrough": "'about to' reads as 'on the point of', but 'about' wraps STEN around WEE.",
+     "definitionFit": "Both can mean to make something unpleasant easier to take, as when softening a blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slash"
+    }
+   }
   },
   {
    "number": 19,
@@ -319,7 +1261,45 @@
     "text": "Composer of Beat It — 16, reportedly",
     "enumeration": "8"
    },
-   "solution": "SCHUBERT"
+   "solution": "SCHUBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SCHUBERT",
+     "indicators": [
+      {
+       "text": "reportedly",
+       "at": 26,
+       "note": "reportedly means a piece is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beat It — 16",
+       "at": 12,
+       "gives": "SHOOBURT",
+       "note": "'Beat it!' is 'Shoo!', and the songwriter at 16 down has the first name Burt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer of the Michael Jackson hit was only sixteen, so they say.",
+     "walkthrough": "'Beat It' looks like the Michael Jackson song, but it is an order to go away: 'reportedly', SHOO and BURT said aloud.",
+     "definitionFit": "Franz was the Austrian who wrote the 'Trout' Quintet and the 'Unfinished' Symphony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beat"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,6 +1331,44 @@
    "clue": {
     "text": "Good American and good French actor",
     "enumeration": "6"
+   },
+   "solution": "GAMBON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actor",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G"
+      },
+      {
+       "words": "American",
+       "at": 5,
+       "gives": "AM"
+      },
+      {
+       "words": "good French",
+       "at": 18,
+       "gives": "BON",
+       "note": "bon is the French word for good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talented performer comes from the US, and another from France.",
+     "definitionFit": "Sir Michael was the Irish-born star of 'The Singing Detective' and the later Harry Potter films."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -365,7 +1383,60 @@
     "text": "US president's victory over Liberal. Do I care?",
     "enumeration": "6"
    },
-   "solution": "WILSON"
+   "solution": "WILSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US president",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 23,
+       "note": "over means covering, so one piece wraps round others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "victory",
+       "at": 15,
+       "gives": "WIN",
+       "note": "a win is a victory"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Liberal",
+         "at": 28,
+         "gives": "L",
+         "note": "L is the abbreviation for the Liberal party"
+        },
+        {
+         "words": "Do I care?",
+         "at": 37,
+         "gives": "SO",
+         "note": "'So?' is a retort meaning 'Why should I care?'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A voter shrugs at the White House race after a liberal candidate loses.",
+     "walkthrough": "'over' wraps WIN around L and SO.",
+     "definitionFit": "Woodrow was in the White House from 1913 to 1921."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1450,67 @@
     "text": "He grabs the tail of any climbing animal",
     "enumeration": "5"
    },
-   "solution": "HYENA"
+   "solution": "HYENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "grabs the tail of",
+       "at": 3,
+       "note": "to grab a tail is to seize an end letter, which shifts to a new place in the grip"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "He",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "climbing",
+           "at": 25,
+           "note": "in a down clue, climbing means the letters run upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "any",
+           "at": 21,
+           "note": "taken as written, before it is turned"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "Y",
+       "note": "this is the tail, the last letter of 'any', and it is what gets grabbed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man seizes any creature going up a tree by its tail.",
+     "walkthrough": "'climbing' turns ANY into YNA. 'He grabs the tail of' it: the Y goes inside HE, leaving NA to follow.",
+     "definitionFit": "It is a wild scavenging beast of Africa, known for its laughing cry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +1524,67 @@
     "text": "Not 18's aim, right? Not entirely aimless, strangely",
     "enumeration": "7"
    },
-   "solution": "REALISM"
+   "solution": "REALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not 18's aim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 14,
+       "gives": "R"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strangely",
+         "at": 43,
+         "note": "strangely means oddly, so letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Not entirely",
+           "at": 21,
+           "note": "not entirely means incomplete, so a last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "aimless",
+           "at": 34,
+           "note": "taken as written, before it is shortened and rearranged"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether 18 has a purpose, and finds it oddly not quite without one.",
+     "walkthrough": "'Not entirely' cuts AIMLESS to AIMLES, which 'strangely' rearranges into EALISM. The 18 sends you to 18 down.",
+     "definitionFit": "A fantasia is a work of free fancy, so truth to life is not what it is after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 25,
@@ -407,7 +1598,47 @@
     "text": "Car's straight line ability to come first",
     "enumeration": "7"
    },
-   "solution": "BENTLEY"
+   "solution": "BENTLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to come first",
+       "at": 28,
+       "note": "to come first is to be in front, so a later piece is written before an earlier one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ability",
+       "at": 20,
+       "gives": "BENT",
+       "note": "a bent is a natural talent, as in 'a musical bent'"
+      },
+      {
+       "words": "straight line",
+       "at": 6,
+       "gives": "LEY",
+       "note": "a ley is a supposed straight line joining ancient sites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing car can win by its speed on the straight.",
+     "definitionFit": "It is a British make of luxury motor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -421,7 +1652,29 @@
     "text": "Take a cut",
     "enumeration": "4"
    },
-   "solution": "NICK"
+   "solution": "NICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take",
+      "at": 0,
+      "meaning": "to steal, in British slang"
+     },
+     {
+      "text": "a cut",
+      "at": 5,
+      "meaning": "a small notch or wound, such as from shaving"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To nick something is British slang for stealing it, and a nick is a small cut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
+   }
   },
   {
    "number": 27,
@@ -435,7 +1688,29 @@
     "text": "Pass through vale",
     "enumeration": "3"
    },
-   "solution": "BYE"
+   "solution": "BYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass through",
+      "at": 0,
+      "meaning": "in a knockout tournament, a free pass through to the next round"
+     },
+     {
+      "text": "vale",
+      "at": 13,
+      "meaning": "the Latin for farewell, a parting word"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A competitor with no opponent in a round gets a bye, and vale is Latin for farewell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vale"
+    }
+   }
   },
   {
    "number": 28,
@@ -449,7 +1724,40 @@
     "text": "City's elegant past",
     "enumeration": "7"
    },
-   "solution": "CHICAGO"
+   "solution": "CHICAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "elegant",
+       "at": 7,
+       "gives": "CHIC",
+       "note": "chic means stylish or elegant"
+      },
+      {
+       "words": "past",
+       "at": 15,
+       "gives": "AGO",
+       "note": "ago means in the past"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town looks back on its stylish history.",
+     "definitionFit": "It is the largest place in Illinois, on Lake Michigan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -463,7 +1771,84 @@
     "text": "Fur coat (50% off) available on shelf (25% off)",
     "enumeration": "7"
    },
-   "solution": "RACCOON"
+   "solution": "RACCOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 29,
+       "note": "in an across clue, something put on another piece is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 43,
+         "pick": 2,
+         "note": "off means taken away, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shelf",
+         "at": 32,
+         "gives": "RACK",
+         "note": "a rack is a shelf for storing things"
+        },
+        {
+         "words": "25%",
+         "at": 39,
+         "gives": "K",
+         "note": "a quarter of a four-letter word is one letter, here the last"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "50% off",
+         "at": 10,
+         "note": "half is taken away, so only half the letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coat",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "available",
+       "at": 19,
+       "gives": "ON",
+       "note": "something on, such as tonight's show, is available"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop is selling a half-price fur, with a further discount if you take it off the rack.",
+     "walkthrough": "The discounts in brackets come off the words, not the price, and 'on' puts the coat and what follows it after the shelf.",
+     "definitionFit": "The animal's pelt shares its name, as in the skin hats of American frontiersmen."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "available"
+    }
+   }
   }
  ]
 }
