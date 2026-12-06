@@ -695,6 +695,13 @@ unit_annotate() {  # id [solve]
           echo "solve of $num kept: the media disk is away, so its fill is checked at the next run"
           continue
         fi
+        # 5: the run withdrew over a preamble nobody had read: the fill is filed and committed with the
+        # preamble read (worker_file_unread), and the hints are the next run's. Nothing is recorded.
+        if [ "$applied" -eq 5 ]; then
+          echo "solve of $num filed with its preamble read; its hints wait for the next run"
+          worker_forget "$sidfile"
+          continue
+        fi
         if [ "$applied" -ne 0 ]; then
           echo "solve of $num rejected — nothing the run wrote ships"
           worker_forget "$sidfile"

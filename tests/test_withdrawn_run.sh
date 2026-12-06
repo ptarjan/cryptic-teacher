@@ -28,10 +28,13 @@ stage_puzzle() { echo "STAGE $1" >>"$calls"; }
 worker_commit() { echo "COMMIT $1" >>"$calls"; }
 worker_reopen() { echo "REOPEN $1" >>"$calls"; }
 index_lock() { :; }
-VALID=0
+VALID=0 UNREAD=0 APPLY=0 READ=1   # the exit of `clues_only.py unread` (0: held clues-only), of the applier, and whether a reading was made
 python3() {
   echo "python3 $*" >>"$calls"
   case "$1" in
+    tools/clues_only.py) [ "$2" = unread ] && return "$UNREAD" ;;
+    tools/apply_solution.py) return "$APPLY" ;;
+    tools/read_preamble.py) [ "$READ" = 1 ] && echo "${*: -1}"; return 0 ;;
     tools/validate_annotations.py) [ "$VALID" -ne 0 ] && echo "  ERROR 1-across: stub"; return "$VALID" ;;
     tools/puzzle_paths.py) echo "puzzles/x/2025/$2.json" ;;
   esac
@@ -121,6 +124,40 @@ echo "why" >"tools/_withdrawn_$id.txt"
 worker_apply "$id" "$d/nofill" "$d/out" "$d/verdict" "$d/$id.sid" >/dev/null
 check "no fill written: nothing to keep, no error" "$([ -e "$kept" ] && echo kept || echo none)" none
 unset CT_MAIN_CHECKOUT
+
+echo "a clues-only solve withdrawn over its unread preamble keeps its fill (book-4025, 12-06)"
+unread_run() {   # why
+  reset
+  echo "$1" >"tools/_withdrawn_$id.txt"
+  echo '{"across": [{"answer": "LISBON"}]}' >"$d/fill"
+  worker_apply "$id" "$d/fill" "$d/out" "$d/verdict" "$d/$id.sid" >/dev/null
+}
+unread_run "preambleGrants is unread: the preamble says 5 across has no definition"
+check "worker_apply returns 5, nothing recorded" "$? $(grep -c 'failed_inputs.py record' "$calls")" "5 0"
+check "the fill is applied, then the preamble read, then committed, in that order" \
+  "$(grep -o 'apply_solution.py\|read_preamble.py\|^STAGE\|^COMMIT' "$calls" | tr '\n' ' ')" \
+  "apply_solution.py read_preamble.py STAGE COMMIT "
+check "the fill is the one applied" "$(grep -c "apply_solution.py $id --fill $d/fill " "$calls")" 1
+check "the reading is of the id, by a run of its own" "$(grep -c "read_preamble.py .* $id\$" "$calls")" 1
+check "the commit names the puzzle" "$(grep -c "^COMMIT File $id: its solve, and its preamble read" "$calls")" 1
+check "the marker and annotation file go" \
+  "$([ -e "tools/_withdrawn_$id.txt" ] || [ -e "tools/_ann_$id.json" ] && echo kept || echo gone)" gone
+echo "not that case: another reason, a puzzle not held clues-only, a fill the applier refuses, no reading"
+unread_run "9A, 13A and 26A beat me"
+check "another reason is withdrawn as ever" "$? $(grep -c 'apply_solution.py' "$calls")" "2 0"
+UNREAD=1
+unread_run "preambleGrants is unread"
+check "a puzzle not held clues-only is withdrawn as ever" \
+  "$? $(grep -c 'apply_solution.py' "$calls") $(grep -c 'failed_inputs.py record annotate' "$calls")" "2 0 1"
+UNREAD=0 APPLY=1
+unread_run "preambleGrants is unread"
+check "a fill the applier refuses is withdrawn" \
+  "$? $(grep -c 'read_preamble.py' "$calls") $(grep -c 'failed_inputs.py record annotate' "$calls")" "2 0 1"
+APPLY=0 READ=0
+unread_run "preambleGrants is unread"
+check "no reading: withdrawn, nothing committed" \
+  "$? $(grep -c '^COMMIT' "$calls") $(grep -c 'failed_inputs.py record annotate' "$calls")" "2 0 1"
+READ=1
 
 echo "a stopped run that withdrew is not resumed into its edits"
 reset

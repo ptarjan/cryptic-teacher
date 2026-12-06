@@ -8,7 +8,9 @@ tool-less model run that sees only the preamble, the clues and any published ans
 phrase it quotes is in the preamble (tools/preamble_grants.py problems), and asked for again once.
 The ids written are printed, one a line, for tools/puzzle_worker.sh to commit: a hint run may not
 change what is committed (validate_committed.check_hand_filed_unchanged), so the run that writes the hints
-is never the one that says what they may leave out. Exits 1 when a reading could not be had; the
+is never the one that says what they may leave out. A puzzle held as its clues alone (clues_only/) is not found:
+a grant names clues by number and its record has none, so it is read once its solve has given the grid
+(tools/puzzle_worker.sh worker_file_unread). Exits 1 when a reading could not be had; the
 puzzle then waits for the next run.
 """
 import argparse

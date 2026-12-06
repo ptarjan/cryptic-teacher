@@ -379,6 +379,47 @@ worker_verdict_line() {   # file
     }' "$1"
 }
 
+# A puzzle held as its clues alone (tools/clues_only.py) has no clue numbers, and a preamble's
+# grants name clues by number, so worker_read_preambles cannot read its preamble before the run: the
+# reading waits for the grid the run's own solve gives. The run that solves it cold and then finds a
+# clue its preamble leaves undefined has nothing to grant it with (the hint run never grants itself
+# an exception) and withdraws, naming the preamble. Its solve was good: file the fill ($2, the
+# applier's own check), read the preamble of the puzzle it makes (tools/read_preamble.py), and commit
+# both, as worker_read_preambles does, so the next run hints a puzzle that has its grants. 0 when it
+# did; 1, with the puzzle put back, when it is not that case or any step failed, and the caller
+# withdraws as for any run. $3 is the run's reason, $4 the verdict file.
+worker_file_unread() {   # id fill why verdict
+  local id="$1" fill="$2" why="$3" verdict="$4" read
+  local -a specs
+  [ -s "$fill" ] && [[ "$why" == *[Pp]reamble* ]] || return 1
+  # The run's own apply promoted the clues-only file: HEAD's is what says it was held so.
+  discard_puzzle "$id"
+  python3 tools/clues_only.py unread "$id" >/dev/null || return 1
+  # --no-reindex: the index is the caller's to rebuild when its run ends.
+  python3 tools/apply_solution.py "$id" --fill "$fill" --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-}" --no-reindex >"$verdict" 2>&1 || {
+    discard_puzzle "$id"
+    return 1
+  }
+  read=$(python3 tools/read_preamble.py --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-medium}" "$id" 2>>"$verdict")
+  if [ -z "$read" ]; then
+    discard_puzzle "$id"
+    return 1
+  fi
+  puzzle_specs "$id" specs
+  index_lock
+  if ! stage_puzzle "$id"; then
+    index_unlock
+    discard_puzzle "$id"
+    return 1
+  fi
+  if ! worker_commit "File $id: its solve, and its preamble read" "${specs[@]}"; then
+    discard_puzzle "$id"
+    return 1
+  fi
+  rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json" "tools/_withdrawn_$id.txt"
+  echo "filed solved, preamble read, hints at the next run — the run withdrew its hints: $why" >>"$verdict"
+}
+
 # Check the cold solve a finished run (transcript $3) wrote to $2, from the
 # puzzle as committed: its file, and a clues-only file the run's own apply
 # promoted, go back to HEAD; tools/apply_solution.py writes the fill in only if
@@ -388,7 +429,9 @@ worker_verdict_line() {   # file
 # sid file. 0 when the fill and its hints went in. Otherwise the puzzle, its
 # rows and the run's annotation files are discarded, and the return is 4, nothing
 # discarded or recorded, when the media disk is away: the fill is kept for the
-# next launch (worker_fill_deferred). The return is 2 when
+# next launch (worker_fill_deferred). The return is 5, with the fill filed and
+# committed and nothing recorded or discarded, when the run withdrew over a
+# preamble nobody had read (worker_file_unread). The return is 2 when
 # the hints did not land (alerted, and recorded against the puzzle's inputs
 # when the validator refused them); for a refused fill the solve ledger
 # (tools/failed_inputs.py) records the rejection so the puzzle is not tried
@@ -404,6 +447,9 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   local id="$1" fill="$2" log="$3" verdict="$4" sidfile="$5" notefile="${6:-}" judged="" said="$3" rc error why noreason=""
   # A run that took its work back has neither its fill nor its hints applied.
   if why=$(worker_withdrawn "$id" "$log"); then
+    # Except a puzzle held as its clues alone that the run could not hint for want of its preamble's
+    # reading: its fill is filed and the preamble read, and the hints wait for the next run.
+    worker_file_unread "$id" "$fill" "$why" "$verdict" && return 5
     worker_withdraw "$id" "$why" "$fill"
     echo "withdrawn by the run — $why" >"$verdict"
     return 2

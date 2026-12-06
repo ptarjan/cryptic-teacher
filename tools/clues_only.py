@@ -5,6 +5,7 @@
     python3 tools/clues_only.py path ID         # the file holding ID
     python3 tools/clues_only.py check           # every file against the schema
     python3 tools/clues_only.py implausible ID  # 1, saying why, when no grid can hold ID
+    python3 tools/clues_only.py unread ID       # 0 when ID prints a preamble no one can read yet
 
 Only the clues are mandatory; the grid is derived. A filer that has a clue list
 but cannot place it (the search found no grid, several, or ran out of budget;
@@ -832,6 +833,11 @@ def main(argv):
             print(f"{argv[1]}: {why}")
             return 1
         return 0
+    if argv[:1] == ["unread"] and len(argv) == 2:
+        # A held record prints a preamble, and no reading of it can name clues (tools/read_preamble.py):
+        # it has no clue numbers until its solve gives the grid (tools/puzzle_worker.sh worker_file_unread).
+        record = read(argv[1])
+        return 0 if record and record.get("preamble") else 1
     if argv[:1] == ["list"]:
         for path in files():
             print(path.stem)

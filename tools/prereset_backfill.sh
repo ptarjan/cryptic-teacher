@@ -638,6 +638,13 @@ solve_applied() {
          FILL_DEFERRED[$id]=$SECONDS
          rm -f "$verdict"
          return 1 ;;
+      5) # The run withdrew over a preamble nobody had read (a clues-only puzzle has no clue numbers
+         # to read it by before the solve): the fill is filed and committed with the preamble read, and
+         # the next plan queues the hints. Nothing is recorded; its conversation is over.
+         echo "  [$id] $(worker_verdict_line "$verdict" | cut -c1-200)"
+         rm -f "$verdict"
+         worker_forget "$RUNS/$id.sid"
+         return 1 ;;
       *) echo "  [$id] solve rejected, nothing it wrote ships: $(worker_verdict_line "$verdict" | cut -c1-200)"
          rm -f "$verdict"
          worker_forget "$RUNS/$id.sid"
