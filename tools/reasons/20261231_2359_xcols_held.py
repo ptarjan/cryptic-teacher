@@ -26,7 +26,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page whose held clues hold a neighbouring column's lines at the same height that the reread's clean clue lacks, the reread's clue taken over them since, for every paper"
-REREAD = "2026-12-06T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-06T18:57:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 EDITIONS = Path(__file__).resolve().parent.parent / "data" / "crossed_cols_editions.json"
 
 
