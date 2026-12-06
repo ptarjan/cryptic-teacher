@@ -662,6 +662,15 @@ def hand_lights(puzzle):
     return listed if isinstance(listed, dict) else {}
 
 
+def restored_lights(puzzle):
+    """{entry id: answer} solutions.restored lists: lights a clearing rule (lone_cleared, guessed_cleared) blanked and a
+    reviewer put back, the word the review stood behind. Not an eye-read of the print (solutions.hand): it says only that
+    the rule's verdict was looked at and overruled for that very word, so the rule leaves it alone and a different word in
+    the light is the rule's again. {} when none."""
+    listed = (puzzle.get("solutions") or {}).get("restored")
+    return listed if isinstance(listed, dict) else {}
+
+
 def printed_answers(puzzle):
     """Entry id -> the answer its source printed. Unless a model solved the
     grid, every answer in it is the source's (the paper's, or a write-up's);
@@ -879,6 +888,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # not the publisher's, so SOLUTION_DETAIL leaves it out): kept on every write, or a reread overwrites it.
     if hand_lights(puzzle):
         solutions["hand"] = hand_lights(puzzle)
+    # A restored mark is the file's too (restored_lights): kept on every write, or the next reread's clearing rule blanks the word again.
+    if restored_lights(puzzle):
+        solutions["restored"] = restored_lights(puzzle)
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,
@@ -984,6 +996,12 @@ def check(puzzle):
             if lid not in held or not held[lid] or not isinstance(day, str) or not ISO_DATE.fullmatch(day):
                 findings.append(f"solutions.hand lists {lid!r} dated {day!r}, but it must be an answered light "
                                 f"of the file and a date (YYYY-MM-DD)")
+    if "restored" in solutions:
+        held = {entry_id(e): (e.get("solution") or "").strip() for e in puzzle.get("entries") or []}
+        for lid, word in (restored_lights(puzzle) or {"restored": None}).items():
+            if lid not in held or not isinstance(word, str) or held[lid] != word:
+                findings.append(f"solutions.restored lists {lid!r} as {word!r}, but it must be a light of the file "
+                                f"holding that very answer")
     if writeup_keyed(puzzle) and origin == "model":
         findings.append(
             "solutions.origin is 'model' on a puzzle retrieved from a blog, whose "

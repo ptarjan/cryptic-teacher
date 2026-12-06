@@ -7314,6 +7314,27 @@ check("kept_answer: the clue's anagram keeps ELEMI, crossed by a held answer tha
        f.kept_answer({"entries": [ka_ember]}, ka_ember, {"2-across"}),
        f.kept_answer({"entries": [ka_ember]}, ka_ember, {"2-across"}, ordinary=True),
        f.kept_answer({"entries": [{**ka_elemi, "solution": "ELEM"}]}, {**ka_elemi, "solution": "ELEM"}, {"1-across"}, ordinary=True)])
+# lone_cleared(): a light solutions.restored lists (a review put it back) keeps that very word, and a different word in it is the
+# rule's again (times-2636 EGGED, times-3548 EMBER: no check names them, a reread blanked them twice).
+import tempfile as rs_tempfile
+def rs_held(restored):
+    sol = {"origin": "published"}
+    if restored:
+        sol["restored"] = restored
+    return {"id": "times-1", "number": 1, "source": {"acquiredBy": f.TOOL}, "solutions": sol, "entries": [dict(ka_ember)]}
+def rs_run(held, lone):
+    with rs_tempfile.TemporaryDirectory() as rs_dir:
+        rs_path = Path(rs_dir) / "times-1.json"
+        rs_path.write_text(json.dumps(held))
+        got = f.lone_cleared({"solution": {"lone": lone}, "solutionFrom": "p 1"}, "times-1", rs_path,
+                             {"times-1": {"solutionFrom": "p 1", "answers": 3}})
+        return "kept" if got is None else "cleared"
+check("lone_cleared: a restored word is kept; an unreviewed one, another word in the light and an unlisted light are cleared",
+      ["kept", "cleared", "cleared", "cleared"],
+      [rs_run(rs_held({"2-across": "EMBER"}), {"2-across": "EMBER"}),
+       rs_run(rs_held(None), {"2-across": "EMBER"}),
+       rs_run(rs_held({"2-across": "EMBERS"}), {"2-across": "EMBER"}),
+       rs_run(rs_held({"1-across": "EMBER"}), {"2-across": "EMBER"})])
 # unenumerated_held(): a row read before REREAD_UNENUMERATED that linked a grid, whose held puzzle is short of
 # answers and has a clue with no enumeration, is read again once (fix_reason).
 import tempfile

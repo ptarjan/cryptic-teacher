@@ -40234,9 +40234,10 @@ def lone_cleared(verdict, pid, held_path, before=None):
         return None
     hand = provenance.hand_lights(old)
     vouched = vouched_held(pid, old["entries"])
+    restored = provenance.restored_lights(old)  # put back by a review (solutions.restored): that very word stands
     going = {entry_id(e) for e in old["entries"]
              if e.get("solution") and e["solution"] == lone.get(entry_id(e)) and entry_id(e) not in hand
-             and entry_id(e) not in vouched}
+             and entry_id(e) not in vouched and restored.get(entry_id(e)) != e["solution"]}
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
@@ -40272,9 +40273,10 @@ def guessed_cleared(verdict, puzzle, held_path):
         return None
     hand = provenance.hand_lights(old)
     vouched = vouched_held(puzzle["id"], old["entries"])
+    restored = provenance.restored_lights(old)
     going = {entry_id(e) for e in old["entries"]
              if e.get("solution") and e["solution"] == wrong.get(entry_id(e)) and entry_id(e) not in hand
-             and entry_id(e) not in vouched}
+             and entry_id(e) not in vouched and restored.get(entry_id(e)) != e["solution"]}
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
