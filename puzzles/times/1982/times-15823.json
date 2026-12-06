@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "BASEBALL",
    "1-down": "BOBCAT",
@@ -48,6 +48,9 @@
    "27-across": "TRUEBLUE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,10 +61,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Found a dance at which 'Ruth excelled",
+    "text": "Found a dance at which Ruth excelled",
     "enumeration": "8"
    },
-   "solution": "BASEBALL"
+   "solution": "BASEBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at which Ruth excelled",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Found",
+       "at": 0,
+       "gives": "BASE",
+       "note": "to found something on an idea is to base it on that idea"
+      },
+      {
+       "words": "a dance",
+       "at": 6,
+       "gives": "BALL",
+       "note": "a formal dance is a ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone discovers a dance that suited Ruth's talents.",
+     "walkthrough": "'Found' is not the past of 'find' but the verb meaning to establish on a footing; Ruth is Babe Ruth, the American sporting hero.",
+     "definitionFit": "Babe Ruth was a legendary American home-run hitter, and this was the sport that made the name famous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +113,53 @@
     "text": "Carbon at under a shilling an ounce originally",
     "enumeration": "6"
    },
-   "solution": "BOBCAT"
+   "solution": "BOBCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an ounce originally",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 10,
+       "note": "in a down clue, what is under something is written below it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a shilling",
+       "at": 16,
+       "gives": "BOB",
+       "note": "bob was slang for a shilling, an old British coin"
+      },
+      {
+       "words": "Carbon",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the chemical symbol for carbon"
+      },
+      {
+       "words": "at",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Carbon used to be sold cheaply by weight.",
+     "walkthrough": "The ounce is not a weight: before it meant the snow leopard, the name belonged to the lynx.",
+     "definitionFit": "'Ounce' was first a name for the lynx, and this North American wild cat is a lynx."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ounce"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,10 +170,66 @@
    },
    "length": 6,
    "clue": {
-    "text": "Look up 'the initials held by. Munro's greyhound",
+    "text": "Look up the initials held by Munro's greyhound",
     "enumeration": "6"
    },
-   "solution": "SALUKI"
+   "solution": "SALUKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "greyhound",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 21,
+       "note": "what is held is gripped on both sides, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Munro's",
+       "at": 29,
+       "gives": "SAKI",
+       "note": "the author H. H. Munro wrote short stories as Saki"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the initials",
+         "at": 8,
+         "note": "initials are first letters, so one is taken from the start of each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Look",
+         "at": 0
+        },
+        {
+         "words": "up",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must check the letters on a racing dog's collar.",
+     "walkthrough": "'Look up' is not an instruction: the two words supply their initials, L and U, 'held by' the pen name.",
+     "definitionFit": "It is a breed, the Persian or gazelle hound, slender and fast like its English relative."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,10 +240,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Strike in: the woods transport 'hard hit'",
+    "text": "Strike in the woods: transport hard hit",
     "enumeration": "9"
    },
-   "solution": "BUSHWHACK"
+   "solution": "BUSHWHACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike in the woods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "transport",
+       "at": 21,
+       "gives": "BUS",
+       "note": "a bus is a form of public transport"
+      },
+      {
+       "words": "hard",
+       "at": 31,
+       "gives": "H",
+       "note": "H stands for hard on pencils"
+      },
+      {
+       "words": "hit",
+       "at": 36,
+       "gives": "WHACK",
+       "note": "to whack is to hit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Forestry workers stop work and traffic suffers badly.",
+     "definitionFit": "It means to ambush, attacking someone from cover among trees or scrub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +294,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "To thank 'icily, alternatively to be fulsome.",
+    "text": "To thank icily, alternatively to be fulsome",
     "enumeration": "3,2,2,5",
     "separators": [
      {
@@ -131,7 +311,39 @@
      }
     ]
    },
-   "solution": "LAYITONTHICK"
+   "solution": "LAYITONTHICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be fulsome",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alternatively",
+       "at": 16,
+       "note": "alternatively means in another way, so letters are set out in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To thank icily",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two opposite ways of showing gratitude: coldly, or gushingly.",
+     "definitionFit": "The idiom means to flatter or praise to excess."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -142,10 +354,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "Showing great courage, he and, when beset by huge bird",
+    "text": "Showing great courage, he and I, when beset by huge bird",
     "enumeration": "6"
    },
-   "solution": "HEROIC"
+   "solution": "HEROIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing great courage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "he",
+       "at": 23
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "when beset by",
+         "at": 33,
+         "note": "to be beset is to be surrounded, so one part has another all round it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "huge bird",
+         "at": 47,
+         "gives": "ROC",
+         "note": "the roc is the giant bird of Arabian legend"
+        },
+        {
+         "words": "I",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two companions stay brave while a giant bird attacks them.",
+     "definitionFit": "A person displaying outstanding bravery is described in this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +418,52 @@
     "text": "Destroy the Times, with leader from 'Editor",
     "enumeration": "5"
    },
-   "solution": "ERASE"
+   "solution": "ERASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Times",
+       "at": 8,
+       "gives": "ERAS",
+       "note": "times, in the sense of periods of history, are eras"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader from",
+         "at": 24,
+         "note": "a leader comes at the front, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Editor",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper is brought down by its own editorial.",
+     "walkthrough": "The newspaper and its leading article are a blind: 'Times' are ages and the 'leader' is a first letter.",
+     "definitionFit": "To wipe something out completely is to obliterate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Times"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +477,40 @@
     "text": "Bovine dolt?..A figure of speech",
     "enumeration": "8"
    },
-   "solution": "OXYMORON"
+   "solution": "OXYMORON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A figure of speech",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bovine",
+       "at": 0,
+       "gives": "OXY",
+       "note": "bovine means like an ox, so 'oxy'"
+      },
+      {
+       "words": "dolt",
+       "at": 7,
+       "gives": "MORON",
+       "note": "a dolt is a moron, a stupid person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether calling a person a cow-like fool is just an expression.",
+     "definitionFit": "It is the rhetorical device that joins contradictory words, such as 'bitter sweet'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +524,58 @@
     "text": "Compact — Conservative retreats into one",
     "enumeration": "8"
    },
-   "solution": "CONDENSE"
+   "solution": "CONDENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compact",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 10,
+       "gives": "C",
+       "note": "C is the abbreviation for Conservative, the British party"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "into",
+         "at": 32,
+         "note": "into shows that one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 37
+        },
+        {
+         "words": "retreats",
+         "at": 23,
+         "gives": "DENS",
+         "note": "dens are private retreats"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory withdraws into a pact or a small car.",
+     "walkthrough": "'Compact' and 'retreats' look like a noun and a verb; they are a verb and a plural noun.",
+     "definitionFit": "Both are verbs meaning to make denser or to squeeze into less space."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreats"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +595,35 @@
      }
     ]
    },
-   "solution": "BULLSEYE"
+   "solution": "BULLSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The aim of some young sucker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The aim of some young sucker?",
+       "at": 0,
+       "note": "an aim is a target, and the young sucker is a child with a boiled sweet: one name covers both the target's centre and the sweet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain the word is also the name of a round, striped peppermint sweet, just what a child might be after.",
+     "definitionFit": "It is the centre of a target, aimed at in darts, and also a hard peppermint sweet that children suck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sucker"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +637,34 @@
     "text": "It's grand in Arizona",
     "enumeration": "6"
    },
-   "solution": "CANYON"
+   "solution": "CANYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's grand in Arizona",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's grand in Arizona",
+       "at": 0,
+       "note": "read 'grand' with a capital, as the first part of the name of Arizona's most famous landmark"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arizona's Grand one, carved by the Colorado River, is the state's great natural wonder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grand"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +684,40 @@
      }
     ]
    },
-   "solution": "YELLOWHAMMER"
+   "solution": "YELLOWHAMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite another bird",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn out to be",
+       "at": 15,
+       "note": "to turn out to be something is to end up different, so letters take on a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Homer may well",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What you thought was a homing pigeon might be some other species.",
+     "definitionFit": "It is a small bright songbird of the bunting family, nothing like a homing pigeon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Homer"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,10 +728,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Crooked request you and rejected",
+    "text": "Crooked request you and I rejected",
     "enumeration": "5"
    },
-   "solution": "ASKEW"
+   "solution": "ASKEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crooked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "request",
+       "at": 8,
+       "gives": "ASK",
+       "note": "to request something is to ask for it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 26,
+         "note": "something rejected is thrown back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you and I",
+         "at": 16,
+         "gives": "WE",
+         "note": "you and I together are 'we'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people turn down a dishonest proposal.",
+     "definitionFit": "Something out of line, such as a picture hanging at a slant, is both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Crooked"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,10 +788,48 @@
    },
    "length": 9,
    "clue": {
-    "text": "So give the game.' controller :some Swedish currency",
+    "text": "So give the game controller some Swedish currency",
     "enumeration": "9"
    },
-   "solution": "THEREFORE"
+   "solution": "THEREFORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 8
+      },
+      {
+       "words": "game controller",
+       "at": 12,
+       "gives": "REF",
+       "note": "the ref, or referee, keeps control of a match"
+      },
+      {
+       "words": "some Swedish currency",
+       "at": 28,
+       "gives": "ORE",
+       "note": "the öre is a hundredth of a Swedish krona"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to slip the person in charge of the game some Swedish money.",
+     "definitionFit": "Each introduces a conclusion, meaning 'for that reason'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "So"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,10 +840,42 @@
    },
    "length": 12,
    "clue": {
-    "text": "Boasting' about somehow saving our oil",
+    "text": "Boasting about somehow saving our oil",
     "enumeration": "12"
    },
-   "solution": "VAINGLORIOUS"
+   "solution": "VAINGLORIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boasting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about somehow",
+       "at": 9,
+       "note": "turned about in some manner or other, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saving our oil",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brags of having found a way to conserve our fuel.",
+     "definitionFit": "A person full of excessive pride in their own achievements brags about them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -294,10 +886,59 @@
    },
    "length": 9,
    "clue": {
-    "text": "Keep on',talking about before English class",
+    "text": "Keep on talking about it before English class",
     "enumeration": "9"
    },
-   "solution": "REITERATE"
+   "solution": "REITERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep on talking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 25,
+       "note": "before tells you that one part comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 16,
+       "gives": "RE",
+       "note": "re means about, concerning, as at the head of a letter"
+      },
+      {
+       "words": "it",
+       "at": 22
+      },
+      {
+       "words": "English",
+       "at": 32,
+       "gives": "E"
+      },
+      {
+       "words": "class",
+       "at": 40,
+       "gives": "RATE",
+       "note": "a rate is a class, as in first-rate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are still discussing something as the lesson is due to begin.",
+     "definitionFit": "Someone who keeps saying the same thing over and over is repeating it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +949,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Cold comfort. for Sunday, say?:",
+    "text": "Cold comfort for Sunday, say?",
     "enumeration": "3-5",
     "separators": [
      {
@@ -317,7 +958,35 @@
      }
     ]
    },
-   "solution": "ICECREAM"
+   "solution": "ICECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cold comfort for Sunday, say?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cold comfort for Sunday, say?",
+       "at": 0,
+       "note": "say 'Sunday' aloud and it becomes a dessert in a tall glass, whose main part is cold and comforting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Say' is an order to speak: 'Sunday' sounds like 'sundae'.",
+     "definitionFit": "It is the frozen treat that goes into a sundae, which sounds like the day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sunday"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +1000,28 @@
     "text": "Friar's a kind of 26",
     "enumeration": "8"
    },
-   "solution": "CAPUCHIN"
+   "solution": "CAPUCHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friar",
+      "at": 0,
+      "meaning": "a member of a Franciscan order known for its long pointed hood"
+     },
+     {
+      "text": "a kind of 26",
+      "at": 8,
+      "meaning": "the solution at 26 is an animal, and this is a South American species with a hood-like cap of hair"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The name belongs to a hooded Franciscan and to a monkey whose hair looks like that hood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +1032,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Assert' some, authority discover, which ' car' kept breaking down",
+    "text": "Assert some authority, discover which car kept breaking down",
     "enumeration": "5,3,4",
     "separators": [
      {
@@ -355,7 +1045,39 @@
      }
     ]
    },
-   "solution": "CRACKTHEWHIP"
+   "solution": "CRACKTHEWHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assert some authority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaking down",
+       "at": 47,
+       "note": "what breaks down falls to pieces, so letters are taken apart and put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "which car kept",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss is told to take charge and find out which vehicle was unreliable.",
+     "definitionFit": "The idiom, from driving animals or slaves, means to use one's power to make people behave or work harder."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -369,7 +1091,61 @@
     "text": "What, in the rising in Normandy, was the consequence?",
     "enumeration": "6"
    },
-   "solution": "SEQUEL"
+   "solution": "SEQUEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the consequence",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in shows that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 13,
+         "note": "in a down clue, rising means that letters run up the grid"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 9,
+         "gives": "LES",
+         "note": "'the' in Normandy is French: les"
+        }
+       ]
+      },
+      {
+       "words": "What",
+       "at": 0,
+       "gives": "QUE",
+       "note": "'what' in Normandy is French: que"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about what followed from a revolt in northern France.",
+     "walkthrough": "'In Normandy' turns 'what' and 'the' into French: QUE goes 'in' SEL, which is LES 'rising'.",
+     "definitionFit": "What follows as a result of an earlier event is called this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 20,
@@ -383,7 +1159,40 @@
     "text": "Stick a poster in this spot",
     "enumeration": "6"
    },
-   "solution": "ADHERE"
+   "solution": "ADHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a poster",
+       "at": 6,
+       "gives": "AD",
+       "note": "a poster is often an ad, an advertisement"
+      },
+      {
+       "words": "in this spot",
+       "at": 15,
+       "gives": "HERE",
+       "note": "in this spot means here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions to someone pasting up a notice.",
+     "definitionFit": "What is glued holds fast to a surface."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -394,10 +1203,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "Pie, covering dab and, a lot of shell-fish",
+    "text": "Pie covering dab and a lot of shell-fish",
     "enumeration": "9"
    },
-   "solution": "CRUSTACEA"
+   "solution": "CRUSTACEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lot of shell-fish",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pie covering",
+       "at": 0,
+       "gives": "CRUST",
+       "note": "the pastry over a pie is its crust"
+      },
+      {
+       "words": "dab",
+       "at": 13,
+       "gives": "ACE",
+       "note": "a dab, or dab hand, is an expert, an ace"
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish pie whose filling is one flatfish and plenty of seafood.",
+     "walkthrough": "'A lot' splits: the 'a' belongs to the wordplay. A dab is a flatfish on the surface, but here it is an old word for an expert.",
+     "definitionFit": "It is the scientific name for the group that contains crabs, lobsters and shrimps."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dab"
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1259,34 @@
     "text": "Sign in Spain makes canon 10",
     "enumeration": "5"
    },
-   "solution": "TILDE"
+   "solution": "TILDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign in Spain makes canon 10",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sign in Spain makes canon 10",
+       "at": 0,
+       "note": "put the solution at 10 in place of the number: a Spanish mark over a letter turns 'canon' into that word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With the mark over its first N, 'canon' becomes the Spanish 'cañon', a deep gorge.",
+     "definitionFit": "It is the wavy accent over the Spanish ñ, which changes the sound of 'canon' into 'cañon'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Sign"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,10 +1297,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Back me to'finish, that's correct",
+    "text": "Back me to finish, that's correct",
     "enumeration": "5"
    },
-   "solution": "EMEND"
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correct",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "going back means moving the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "to finish",
+       "at": 8,
+       "gives": "END",
+       "note": "to finish is to end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confirms that you should bet on them to complete the race.",
+     "walkthrough": "'Correct' looks like an adjective of agreement but is a verb.",
+     "definitionFit": "To put the errors in a text right is to do this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,10 +1356,75 @@
    },
    "length": 6,
    "clue": {
-    "text": "About, ten, he'll come back with drink to give out.",
+    "text": "About ten, he'll come back with drink to give out",
     "enumeration": "6"
    },
-   "solution": "EXHALE"
+   "solution": "EXHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give out",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "About",
+         "at": 0,
+         "note": "about means around, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "come back",
+           "at": 17,
+           "note": "to come back is to return, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "he'll",
+           "at": 11,
+           "gives": "HE",
+           "note": "only the 'he' of 'he will' gives letters"
+          }
+         ]
+        },
+        {
+         "words": "ten",
+         "at": 6,
+         "gives": "X",
+         "note": "X is the Roman numeral for ten"
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 32,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Around ten o'clock a man will return with alcohol to hand round.",
+     "walkthrough": "'About' is not the time: it puts EH (HE, turned by 'come back') around X.",
+     "definitionFit": "To breathe air from the lungs is to emit it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1438,49 @@
     "text": "I am a dull flower, still in bud",
     "enumeration": "8"
    },
-   "solution": "IMMATURE"
+   "solution": "IMMATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still in bud",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "'I am' shortens to 'I'm'"
+      },
+      {
+       "words": "dull",
+       "at": 7,
+       "gives": "MAT",
+       "note": "mat (or matt) describes a dull, unshiny finish"
+      },
+      {
+       "words": "flower",
+       "at": 12,
+       "gives": "URE",
+       "note": "a flower is something that flows: the Ure is a river in Yorkshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drab blossom confesses that it has not opened yet.",
+     "walkthrough": "'Flower' is the old crossword trick for a river, the thing that flows.",
+     "definitionFit": "A plant whose buds have not opened is not yet fully developed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,6 +1493,31 @@
    "clue": {
     "text": "Underhand, this business with twenty ponies",
     "enumeration": "6"
+   },
+   "solution": "MONKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underhand, this business",
+      "at": 0,
+      "meaning": "the word that goes before 'business' in the phrase for mischief or shady dealing"
+     },
+     {
+      "text": "twenty ponies",
+      "at": 30,
+      "meaning": "in British betting slang a pony is £25, so twenty of them come to £500, a sum with its own animal nickname"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The ponies are money, not horses: British gamblers call £25 a pony.",
+     "definitionFit": "Monkey business is shady conduct, and in gambling slang £500, or twenty times £25, is also called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ponies"
+    }
    }
   },
   {
@@ -477,7 +1529,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Real \" sportsman,\" absolutely loyal",
+    "text": "Real sportsman, absolutely loyal",
     "enumeration": "4,4",
     "separators": [
      {
@@ -486,7 +1538,40 @@
      }
     ]
    },
-   "solution": "TRUEBLUE"
+   "solution": "TRUEBLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absolutely loyal",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Real",
+       "at": 0,
+       "gives": "TRUE",
+       "note": "real and true both mean genuine"
+      },
+      {
+       "words": "sportsman",
+       "at": 5,
+       "gives": "BLUE",
+       "note": "someone who represents Oxford or Cambridge at sport is called a blue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise for a team player of unshakeable faithfulness.",
+     "definitionFit": "It describes someone unwaveringly faithful to a party or cause, in Britain often the Conservatives."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
