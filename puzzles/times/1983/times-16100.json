@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 20-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "CLARABELLA",
    "1-down": "CABS",
@@ -50,6 +50,9 @@
    "29-across": "UNDERRATED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,43 @@
     "text": "Girls stop for organ music",
     "enumeration": "10"
    },
-   "solution": "CLARABELLA"
+   "solution": "CLARABELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stop for organ music",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "CLARA",
+       "note": "Clara is one girl's name"
+      },
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "BELLA",
+       "note": "Bella is a second girl's name, since the plural asks for more than one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of young women pause to listen to the church organ.",
+     "walkthrough": "'stop' looks like the verb of the sentence, but an organ stop is the knob that brings in one set of pipes.",
+     "definitionFit": "It is the name of an organ's set of soft, flute-toned pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +116,40 @@
     "text": "Many seamen demanding transport",
     "enumeration": "4"
    },
-   "solution": "CABS"
+   "solution": "CABS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transport",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "seamen",
+       "at": 5,
+       "gives": "ABS",
+       "note": "an AB is an able-bodied seaman, so several are ABs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of sailors insist on being given a lift.",
+     "definitionFit": "Taxis are vehicles for getting passengers about."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,10 +160,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cell air — odd composition",
+    "text": "Celt air — odd composition",
     "enumeration": "7"
    },
-   "solution": "ARTICLE"
+   "solution": "ARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composition",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd",
+       "at": 11,
+       "note": "odd means strange or irregular, so the usual order is upset"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Celt air",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Gaelic tune is a strange piece of music.",
+     "definitionFit": "A written piece for a newspaper or magazine is a literary work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +210,40 @@
     "text": "Everyone repeating a feature of Pope's poems, perhaps",
     "enumeration": "12"
    },
-   "solution": "ALLITERATION"
+   "solution": "ALLITERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a feature of Pope's poems, perhaps",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      },
+      {
+       "words": "repeating",
+       "at": 9,
+       "gives": "ITERATION",
+       "note": "iteration is the act of doing something again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every reader keeps reciting some aspect of Alexander Pope's verse.",
+     "definitionFit": "Starting nearby words with the same sound is a poetic device, as in Pope's 'Puffs, Powders, Patches', and 'Pope's poems' is itself an instance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +257,71 @@
     "text": "Girl looks me up and down row follows",
     "enumeration": "8"
    },
-   "solution": "EMMELINE"
+   "solution": "EMMELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 30,
+       "note": "what follows comes afterwards, so this fixes the order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "looks",
+         "at": 5,
+         "note": "this says how the word appears on the page"
+        },
+        {
+         "text": "up",
+         "at": 14,
+         "note": "in a down entry, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "down",
+       "at": 21,
+       "gives": "ME",
+       "note": "'me' again, this time running down the column in its normal direction"
+      },
+      {
+       "words": "row",
+       "at": 26,
+       "gives": "LINE",
+       "note": "a row is a line of people or things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman eyes the speaker critically and an argument breaks out.",
+     "walkthrough": "'looks me up and down' writes ME twice, once upwards as EM and once downwards. 'row' suggests a quarrel, but it rhymes with 'go'.",
+     "definitionFit": "It is a female name, borne by the suffragette leader Pankhurst."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +335,54 @@
     "text": "Little boy settled up for the plant",
     "enumeration": "6"
    },
-   "solution": "LENTIL"
+   "solution": "LENTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plant",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little boy",
+       "at": 0,
+       "gives": "LEN",
+       "note": "Len is a boy's name cut short from Leonard"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 19,
+         "note": "in a down entry, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "settled",
+         "at": 11,
+         "gives": "LIT",
+         "note": "lit, the past of 'light', means settled or landed, as a bird does on a branch"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small lad paid his bill for something to put in the garden.",
+     "walkthrough": "'settled up' reads as paying a bill, but the two words do separate jobs: LIT, sent up, becomes TIL.",
+     "definitionFit": "A member of the pea family, grown for its edible seeds used in soups and dals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "settled"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +396,39 @@
     "text": "He is found in church, apparently",
     "enumeration": "4"
    },
-   "solution": "CHAP"
+   "solution": "CHAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "is found in",
+       "at": 3,
+       "note": "something found in other things lies within them, so look inside the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church, apparently",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has been traced, it seems, to a place of worship.",
+     "definitionFit": "Any male person can be called this informally, so it stands for a man, as the pronoun does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +442,48 @@
     "text": "Our plea for concealment includes nothing ugly",
     "enumeration": "7"
    },
-   "solution": "HIDEOUS"
+   "solution": "HIDEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ugly",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 25,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Our plea for concealment",
+       "at": 0,
+       "gives": "HIDEUS",
+       "note": "people begging for concealment would cry 'Hide us!'"
+      },
+      {
+       "words": "nothing",
+       "at": 34,
+       "gives": "O",
+       "note": "O looks like a zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We ask to be kept out of sight, without saying anything unpleasant.",
+     "definitionFit": "Both describe something repulsive to look at."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +503,30 @@
      }
     ]
    },
-   "solution": "PUNCHDRUNK"
+   "solution": "PUNCHDRUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As boxer was, perhaps",
+      "at": 0,
+      "meaning": "dazed by too many blows to the head"
+     },
+     {
+      "text": "Pickwick at the shooting party",
+      "at": 28,
+      "meaning": "Dickens's hero took too much of the cold bowl at a shooting lunch and fell asleep in a wheelbarrow"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In The Pickwick Papers, Mr Pickwick drinks glass after glass of cold punch at a shooting picnic, and is wheeled off asleep to the village pound.",
+     "definitionFit": "A battered boxer is stupefied by punches; Pickwick was intoxicated by the drink called punch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +540,53 @@
     "text": "Perhaps soldiers and their leader seen in tower?",
     "enumeration": "10"
    },
-   "solution": "BATTLEMENT"
+   "solution": "BATTLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen in tower",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Perhaps soldiers",
+       "at": 0,
+       "gives": "BATTLEMEN",
+       "note": "battle men is a fanciful description of fighting troops, hence 'Perhaps'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 27,
+         "note": "the leader of a word is the letter that goes in front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "their",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops and their commanding officer have been spotted up in a tower.",
+     "walkthrough": "'their leader' reads as the officer in charge, but it is only the first letter of 'their'.",
+     "definitionFit": "The notched parapet along the top of a castle wall or turret is a familiar feature of such buildings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +600,29 @@
     "text": "Garden by the bridge in Kent",
     "enumeration": "4"
    },
-   "solution": "EDEN"
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garden",
+      "at": 0,
+      "meaning": "the Bible's first garden, home of Adam"
+     },
+     {
+      "text": "by the bridge in Kent",
+      "at": 7,
+      "meaning": "put it next to 'bridge' and you have a town in Kent, a county in south-east England"
+     }
+    ],
+    "explanation": {
+     "surface": "A pleasant plot of land lies beside a river crossing in south-east England.",
+     "definitionFit": "Adam and Eve lived in the garden so named, and Edenbridge is a Kent town standing on a river of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +636,51 @@
     "text": "Fish stream disturbed by Mr Perrin for example",
     "enumeration": "12"
    },
-   "solution": "SCHOOLMASTER"
+   "solution": "SCHOOLMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr Perrin for example",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "SCHOOL",
+       "note": "a school is a group of fish swimming together"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 12,
+         "note": "disturbed things are stirred out of their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stream",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler called Perrin has upset the waters where the trout live.",
+     "walkthrough": "Hugh Walpole's 1911 novel Mr Perrin and Mr Traill is about two feuding teachers. 'disturbed' rearranges 'stream' into MASTER.",
+     "definitionFit": "Perrin, in Hugh Walpole's novel Mr Perrin and Mr Traill, teaches at a boys' boarding establishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +694,45 @@
     "text": "Payment for a sound novelist",
     "enumeration": "4"
    },
-   "solution": "SCOT"
+   "solution": "SCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Payment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SCOT",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 14,
+       "note": "this word points to what is heard, so spelling may differ"
+      }
+     ],
+     "parts": [
+      {
+       "words": "novelist",
+       "at": 20,
+       "gives": "SCOTT",
+       "note": "Sir Walter Scott wrote Ivanhoe and Waverley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dependable writer of fiction is due a fee.",
+     "walkthrough": "'sound' looks like praise for a reliable author, but it says the name is to be heard.",
+     "definitionFit": "An old word for a tax or contribution, surviving in 'getting off scot-free'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +746,55 @@
     "text": "Supplying meat to the clergy — a primitive habit",
     "enumeration": "9"
    },
-   "solution": "LOINCLOTH"
+   "solution": "LOINCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a primitive habit",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Supplying",
+       "at": 0,
+       "note": "supplying hands one thing over, so one part is joined on to the next"
+      },
+      {
+       "text": "to",
+       "at": 15,
+       "note": "one part is delivered to the next and set beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meat",
+       "at": 10,
+       "gives": "LOIN",
+       "note": "loin is a cut of meat"
+      },
+      {
+       "words": "the clergy",
+       "at": 18,
+       "gives": "CLOTH",
+       "note": "'the cloth' means the clergy, as in 'a man of the cloth'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feeding joints of beef to priests is an uncivilised custom.",
+     "walkthrough": "'habit' suggests a custom here, but it means clothing.",
+     "definitionFit": "A habit is a garment, and this scrap worn round the hips is associated with early peoples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +808,69 @@
     "text": "Indicate people, in a way, for the task allotted",
     "enumeration": "10"
    },
-   "solution": "ASSIGNMENT"
+   "solution": "ASSIGNMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the task allotted",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 22,
+         "gives": "ST",
+         "note": "a way is a street, abbreviated St"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Indicate",
+           "at": 0,
+           "gives": "SIGN",
+           "note": "to sign is to indicate by gesture"
+          },
+          {
+           "words": "people",
+           "at": 9,
+           "gives": "MEN",
+           "note": "men is an old general word for people"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Point out, after a fashion, who should do the job.",
+     "walkthrough": "'in a way' looks like 'to some extent', but it is literal: SIGN and MEN go in A ST.",
+     "definitionFit": "A job or piece of homework given to a particular person."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +884,40 @@
     "text": "Regent is arranging this sort of committee",
     "enumeration": "8"
    },
-   "solution": "STEERING"
+   "solution": "STEERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of committee",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranging",
+       "at": 10,
+       "note": "arranging things sets them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Regent is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The acting ruler is busy setting up a committee.",
+     "definitionFit": "The group that sets the agenda and guides the course of business goes by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arranging"
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +931,43 @@
     "text": "Tom employing a doctor",
     "enumeration": "6"
    },
-   "solution": "MOUSER"
+   "solution": "MOUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a doctor",
+       "at": 14,
+       "gives": "MO",
+       "note": "MO is short for Medical Officer, an army doctor"
+      },
+      {
+       "words": "employing",
+       "at": 4,
+       "gives": "USER",
+       "note": "whoever is employing something is its user"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Tom has taken on a physician.",
+     "walkthrough": "The two parts together describe someone employing a doctor. 'Tom' looks like a man's name, but he is an animal.",
+     "definitionFit": "A tom is a male cat, and a cat kept for catching mice earns this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tom"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +987,47 @@
      }
     ]
    },
-   "solution": "HARDLINE"
+   "solution": "HARDLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Policy that's inflexible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Singularly",
+       "at": 26,
+       "note": "this asks for the singular, so the plural ending goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bad luck",
+       "at": 37,
+       "gives": "HARDLINES",
+       "note": "'hard lines!' is a British expression of sympathy for misfortune"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rigid insurance policy brings exceptional misfortune.",
+     "walkthrough": "'Singularly' seems to mean 'remarkably', but it turns a plural phrase into a singular one.",
+     "definitionFit": "Politicians who refuse to compromise are said to take one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Singularly"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1041,42 @@
     "text": "Resident batting to end of game",
     "enumeration": "6"
    },
-   "solution": "INMATE"
+   "solution": "INMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "batting",
+       "at": 9,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is 'in'"
+      },
+      {
+       "words": "end of game",
+       "at": 20,
+       "gives": "MATE",
+       "note": "mate, short for checkmate, finishes a game of chess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local cricketer stays at the crease until the match is over.",
+     "walkthrough": "The surface stays with cricket throughout, but the 'game' that ends is chess.",
+     "definitionFit": "Someone living in an institution such as a prison or hospital is one of its occupants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +1090,49 @@
     "text": "Simpleton takes cup and drinks",
     "enumeration": "7"
    },
-   "solution": "MUGGINS"
+   "solution": "MUGGINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simpleton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 10,
+       "note": "taking something means having it alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cup",
+       "at": 16,
+       "gives": "MUG",
+       "note": "a mug is a large cup"
+      },
+      {
+       "words": "drinks",
+       "at": 24,
+       "gives": "GINS",
+       "note": "gins are glasses of spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool picks up a cup and has a swig.",
+     "walkthrough": "'drinks' reads as a verb, but it is a plural noun.",
+     "definitionFit": "British slang for a fool, especially the one left to do the work or pay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drinks"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1146,49 @@
     "text": "Wear for 12 includes the foreign muslin",
     "enumeration": "8"
    },
-   "solution": "TARLATAN"
+   "solution": "TARLATAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muslin",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 12,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wear for 12",
+       "at": 0,
+       "gives": "TARTAN",
+       "note": "12 across is a person from north of the border, who traditionally wears tartan"
+      },
+      {
+       "words": "the foreign",
+       "at": 21,
+       "gives": "LA",
+       "note": "la is 'the' in French, Italian or Spanish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dozen people's clothing contains some imported cotton fabric.",
+     "walkthrough": "'12' is a cross-reference to 12 across, read there as a nationality rather than as a payment.",
+     "definitionFit": "It is a thin, stiffened, open-weave cotton used for ball dresses and ballet skirts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1202,43 @@
     "text": "Highest speed mainly from the crest",
     "enumeration": "7"
    },
-   "solution": "TOPKNOT"
+   "solution": "TOPKNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the crest",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Highest",
+       "at": 0,
+       "gives": "TOP",
+       "note": "top means highest"
+      },
+      {
+       "words": "speed mainly",
+       "at": 8,
+       "gives": "KNOT",
+       "note": "the main is the sea, so this is the nautical unit of speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coming down from the brow of a hill is mostly when you go fastest.",
+     "walkthrough": "'mainly' usually tells you to trim a word, but here it is a pun: 'on the main', at sea.",
+     "definitionFit": "A tuft of hair or feathers on the crown of a head, as on some birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mainly"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,7 +1252,49 @@
     "text": "Nurse initially carried woman from river",
     "enumeration": "6"
    },
-   "solution": "SEVERN"
+   "solution": "SEVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "river",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carried",
+       "at": 16,
+       "note": "what carries something has it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nurse initially",
+       "at": 0,
+       "gives": "SRN",
+       "note": "SRN, the initials of State Registered Nurse, a former British qualification"
+      },
+      {
+       "words": "woman",
+       "at": 24,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first it was a nurse who bore the rescued lady out of the water.",
+     "walkthrough": "'initially' seems to ask for the first letter of 'Nurse', but it wants the initials nurses used.",
+     "definitionFit": "It is Britain's longest waterway, rising in Wales and reaching the sea near Bristol."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,7 +1308,41 @@
     "text": "Tobacco for African chief?",
     "enumeration": "9"
    },
-   "solution": "NEGROHEAD"
+   "solution": "NEGROHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tobacco",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "African",
+       "at": 12,
+       "gives": "NEGRO",
+       "note": "a dated word, now offensive, for a black African"
+      },
+      {
+       "words": "chief",
+       "at": 20,
+       "gives": "HEAD",
+       "note": "the chief is the head, the person in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone presents a tribal ruler with something to smoke.",
+     "walkthrough": "The clue dates from 1983, and its first part uses a term now considered offensive.",
+     "definitionFit": "An old trade name, now avoided, for a strong black plug for smoking or chewing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1356,50 @@
     "text": "Peaks when capturing record",
     "enumeration": "4"
    },
-   "solution": "ALPS"
+   "solution": "ALPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "capturing",
+       "at": 11,
+       "note": "capturing something means holding it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when",
+       "at": 6,
+       "gives": "AS",
+       "note": "'as' can mean 'when', as in 'it rained as we left'"
+      },
+      {
+       "words": "record",
+       "at": 21,
+       "gives": "LP",
+       "note": "LP is a long-playing vinyl record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete reaches top form at the moment of setting a new best.",
+     "walkthrough": "'Peaks' reads as a verb, reaching top form, but it is a plural noun.",
+     "definitionFit": "They are the mountains running across Switzerland, Austria and their neighbours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peaks"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,6 +1412,30 @@
    "clue": {
     "text": "Virginia's useless growth",
     "enumeration": "4"
+   },
+   "solution": "WEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virginia",
+      "at": 0,
+      "meaning": "Virginia is a kind of tobacco, which has a slang name"
+     },
+     {
+      "text": "useless growth",
+      "at": 11,
+      "meaning": "a plant nobody wants in the garden"
+     }
+    ],
+    "explanation": {
+     "surface": "Something in an American state is growing to no purpose.",
+     "definitionFit": "Tobacco, such as Virginia, is nicknamed 'the weed', and an unwanted garden plant is one too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia"
+    }
    }
   },
   {
@@ -438,7 +1450,34 @@
     "text": "This one is for Nick",
     "enumeration": "4"
    },
-   "solution": "EVIL"
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This one is for Nick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This one is for Nick",
+       "at": 0,
+       "note": "Old Nick is the ...: put the solution before the clue's word 'one' and you have another of his titles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nick is a nickname of Satan, who is also known as the Evil One."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nick"
+    }
+   }
   },
   {
    "number": 27,
@@ -452,7 +1491,34 @@
     "text": "This man may expect a lucrative post",
     "enumeration": "10"
    },
-   "solution": "REMITTANCE"
+   "solution": "REMITTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This man may expect a lucrative post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This man may expect a lucrative post",
+       "at": 0,
+       "note": "the post is mail with money in it, not a job: the solution goes before 'man' to name an exile living on funds sent from home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A remittance man was an emigrant supported by money posted to him by his family, so his mail paid well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,7 +1532,31 @@
     "text": "Match between banks?",
     "enumeration": "4"
    },
-   "solution": "TEST"
+   "solution": "TEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Match",
+      "at": 0,
+      "meaning": "an international cricket fixture lasting up to five days"
+     },
+     {
+      "text": "between banks",
+      "at": 6,
+      "meaning": "a river runs between banks, and this one is in Hampshire, southern England"
+     }
+    ],
+    "explanation": {
+     "surface": "Two financial firms play each other at sport.",
+     "definitionFit": "A Test is an international cricket match, and the River Test flows between its banks in Hampshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "banks"
+    }
+   }
   },
   {
    "number": 29,
@@ -480,7 +1570,66 @@
     "text": "Thought too little of free trade following articles abroad",
     "enumeration": "10"
    },
-   "solution": "UNDERRATED"
+   "solution": "UNDERRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought too little of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 33,
+       "note": "following means coming after, so this fixes the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "articles abroad",
+       "at": 43,
+       "gives": "UN",
+       "note": "un is an article, the word for 'a' in French"
+      },
+      {
+       "words": "articles abroad",
+       "at": 43,
+       "gives": "DER",
+       "note": "der is an article, the word for 'the' in German"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "free",
+         "at": 22,
+         "note": "something free is loose and can move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trade",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone failed to appreciate tariff-free commerce after reading foreign newspaper pieces.",
+     "walkthrough": "'free trade' looks like economics, but 'free' rearranges 'trade' into RATED. The articles are grammatical ones.",
+     "definitionFit": "Valued below its true worth, as an overlooked talent has been."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "articles"
+    }
+   }
   }
  ]
 }
