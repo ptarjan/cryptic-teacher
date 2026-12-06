@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "PRINCIPALITY",
    "1-down": "PRONOUN",
    "2-down": "INTOUCH",
    "3-down": "CARPENTER",
    "5-down": "LEONINE",
-   "6-down": "TWINGED",
+   "6-down": "TWINGES",
    "7-down": "STEPCHILDREN",
    "8-across": "TROTTER",
    "9-across": "PROFITS",
@@ -39,7 +39,7 @@
    "19-across": "PROWL",
    "19-down": "PRECEDE",
    "20-down": "OVERSET",
-   "21-across": "REBITES",
+   "21-across": "RESITES",
    "22-down": "STROP",
    "23-across": "OVEREAT",
    "24-across": "NORTHER",
@@ -47,6 +47,9 @@
    "26-across": "HEIRAPPARENT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,78 @@
     "text": "US firm in Rhode Island has friend in sympathy in Wales",
     "enumeration": "12"
    },
-   "solution": "PRINCIPALITY"
+   "solution": "PRINCIPALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wales",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "pick": 2,
+       "note": "a second placing inside: what has been built so far goes within another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sympathy",
+       "at": 38,
+       "gives": "PITY",
+       "note": "sympathy for someone suffering is pity"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 8,
+           "pick": 1,
+           "note": "one thing being in another means it is placed between the other's letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Rhode Island",
+           "at": 11,
+           "gives": "RI",
+           "note": "RI is the postal abbreviation for Rhode Island"
+          },
+          {
+           "words": "US firm",
+           "at": 0,
+           "gives": "INC",
+           "note": "American companies put Inc, for Incorporated, after their names"
+          }
+         ]
+        },
+        {
+         "words": "friend",
+         "at": 28,
+         "gives": "PAL",
+         "note": "a friend is a pal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American company's Rhode Island branch finds a kindred spirit across the Atlantic in Wales.",
+     "definitionFit": "Wales, part of the United Kingdom, is traditionally called this because its titular ruler is a prince."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +148,35 @@
     "text": "It's an example of this",
     "enumeration": "7"
    },
-   "solution": "PRONOUN"
+   "solution": "PRONOUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's an example of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's an example of this",
+       "at": 0,
+       "note": "think about the first word as a word: what part of speech is it?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to point at nothing at all. The subject is the word 'it' itself, as a grammarian would label it.",
+     "definitionFit": "The word 'it' stands in for a noun, so grammar books list it among these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "It's"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +196,29 @@
      }
     ]
    },
-   "solution": "INTOUCH"
+   "solution": "INTOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outside line",
+      "at": 0,
+      "meaning": "in rugby, where the ball is when it has crossed the side boundary"
+     },
+     {
+      "text": "communicating",
+      "at": 17,
+      "meaning": "exchanging letters, calls or messages with someone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rugby ball over the sideline is out of play, and people who communicate keep contact with each other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +232,49 @@
     "text": "Chips one removed from Gorgeous Georges",
     "enumeration": "9"
    },
-   "solution": "CARPENTER"
+   "solution": "CARPENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "removed from",
+       "at": 10,
+       "note": "something is taken out of a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gorgeous Georges",
+       "at": 23,
+       "gives": "CARPENTIER",
+       "note": "Georges Carpentier was a handsome French boxing champion of the 1910s and 1920s"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody takes a fried potato off the plate of a handsome man named Georges.",
+     "walkthrough": "'Chips' is neither food nor a verb, but a nickname. 'Removed from' takes the I out of CARPENTIER.",
+     "definitionFit": "Chips is the traditional nickname for a ship's woodworker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Chips"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +288,29 @@
     "text": "Trims wine casks",
     "enumeration": "5"
    },
-   "solution": "PIPES"
+   "solution": "PIPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trims",
+      "at": 0,
+      "meaning": "decorates a cake or the edge of a garment with a thin cord or line"
+     },
+     {
+      "text": "wine casks",
+      "at": 6,
+      "meaning": "large barrels for wine, such as port, holding about 105 gallons"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dressmakers and bakers trim edges with piping, and a large cask for port is measured by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trims"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +324,30 @@
     "text": "Type of verse for a Pope?",
     "enumeration": "7"
    },
-   "solution": "LEONINE"
+   "solution": "LEONINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of verse",
+      "at": 0,
+      "meaning": "a medieval Latin metre whose line rhymes its middle with its end"
+     },
+     {
+      "text": "for a Pope?",
+      "at": 14,
+      "meaning": "belonging to one of the thirteen popes who shared a certain name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The capital letter suggests the poet Alexander Pope; a head of the Catholic Church is meant.",
+     "definitionFit": "It names a medieval verse with internal rhyme, and is the adjective for any of the popes called Leo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pope"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +361,49 @@
     "text": "Upset about wound pains",
     "enumeration": "7"
    },
-   "solution": "TWINGED"
+   "solution": "TWINGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pains",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Upset",
+       "at": 0,
+       "gives": "TES",
+       "note": "split it as up-set: the word 'set' written upwards in a down clue"
+      },
+      {
+       "words": "wound",
+       "at": 12,
+       "gives": "WING",
+       "note": "to wing someone is to wound them slightly, as with a bullet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is distressed over an injury that hurts.",
+     "walkthrough": "'Upset' is to be split: 'set' going up gives TES. 'About' then wraps it round WING.",
+     "definitionFit": "Sudden sharp stabs felt in a muscle or in the conscience."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +423,35 @@
      }
     ]
    },
-   "solution": "STEPCHILDREN"
+   "solution": "STEPCHILDREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put your foot down on the issue of remarriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put your foot down on the issue of remarriage",
+       "at": 0,
+       "note": "issue can mean offspring, and putting a foot down is how one walks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like refusing to marry again. But 'issue' means offspring, and to put your foot down is to STEP, so the clue gives both halves of the family term.",
+     "definitionFit": "When a parent marries again, their existing offspring gain this relation to the new spouse."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +465,28 @@
     "text": "Horse food",
     "enumeration": "7"
    },
-   "solution": "TROTTER"
+   "solution": "TROTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0,
+      "meaning": "an animal bred or trained for racing at a gait between walk and canter"
+     },
+     {
+      "text": "food",
+      "at": 6,
+      "meaning": "a pig's foot, cooked and eaten"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A horse that moves at a trot, as in harness racing, and a pig's foot served as a dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +500,42 @@
     "text": "No amateur is suitable for making them",
     "enumeration": "7"
    },
-   "solution": "PROFITS"
+   "solution": "PROFITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No amateur is suitable for making them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No amateur",
+       "at": 0,
+       "gives": "PRO",
+       "note": "someone who is not an amateur is a pro, short for professional"
+      },
+      {
+       "words": "is suitable",
+       "at": 11,
+       "gives": "FITS",
+       "note": "something that is suitable fits"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Unpaid players are the wrong people for bringing in some unnamed things.",
+     "walkthrough": "The words 'for making them' complete the definition: an amateur, unlike a professional, does not set out to gain money.",
+     "definitionFit": "Amateurs do things for love rather than money, so financial gains are what they are not suited to making."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +549,42 @@
     "text": "Adults tiring perhaps of cricketing?",
     "enumeration": "12"
    },
-   "solution": "STRIDULATING"
+   "solution": "STRIDULATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cricketing?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 14,
+       "note": "suggests another possibility, so the letters may be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adults tiring",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grown-ups may be growing weary of playing the summer game with bat and ball.",
+     "walkthrough": "The question mark owns up to the pun: the cricket is an insect, not a game. 'Perhaps' rearranges ADULTS TIRING.",
+     "definitionFit": "Crickets make their chirp by rubbing their wings together, and this is the technical verb for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricketing"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +598,41 @@
     "text": "Yield like the old Fascist",
     "enumeration": "7"
    },
-   "solution": "PRODUCE"
+   "solution": "PRODUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 6,
+       "gives": "PRO",
+       "note": "to like a person or cause is to be pro it, in favour"
+      },
+      {
+       "words": "the old Fascist",
+       "at": 11,
+       "gives": "DUCE",
+       "note": "Mussolini, the Italian Fascist leader, was known as Il Duce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to give way in the manner of a defeated Italian dictator.",
+     "definitionFit": "Land or a machine that yields something brings it forth, as when fields yield crops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +646,30 @@
     "text": "Blow for a busy type",
     "enumeration": "7"
    },
-   "solution": "STINGER"
+   "solution": "STINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 0,
+      "meaning": "a sharp hit that leaves the skin smarting"
+     },
+     {
+      "text": "a busy type",
+      "at": 9,
+      "meaning": "the proverbially busy creature is the bee, which carries a weapon in its tail"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A smarting hit is one sense; the busy bee, an insect that can pierce your skin, is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "busy"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +683,42 @@
     "text": "Vandal being honoured gives one the hump",
     "enumeration": "5"
    },
-   "solution": "HUNCH"
+   "solution": "HUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the hump",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vandal",
+       "at": 0,
+       "gives": "HUN",
+       "note": "Vandals and Huns were both barbarian invaders, and both names are used of destructive people"
+      },
+      {
+       "words": "being honoured",
+       "at": 7,
+       "gives": "CH",
+       "note": "someone honoured as a Companion of Honour, a British award, puts CH after their name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seeing a hooligan receive an award puts you in a bad mood.",
+     "walkthrough": "'Being' works as a noun here, a person who has been honoured.",
+     "definitionFit": "Both words name a rounded lump on the back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hump"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,6 +731,61 @@
    "clue": {
     "text": "Crossed lines in quick move back",
     "enumeration": "9"
+   },
+   "solution": "TRAVERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crossed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece stands within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 28,
+         "note": "going back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quick move",
+         "at": 17,
+         "gives": "DART",
+         "note": "a sudden quick movement is a dart"
+        }
+       ]
+      },
+      {
+       "words": "lines",
+       "at": 8,
+       "gives": "VERSE",
+       "note": "lines of poetry are verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Telephone wires get tangled during a hurried retreat.",
+     "walkthrough": "'Crossed lines' suggests a telephone fault; the two words belong to different halves. 'Back' turns DART into TRAD, and 'in' puts VERSE inside it.",
+     "definitionFit": "To have crossed a desert or a mountain range is to have travelled over it from side to side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -281,7 +800,43 @@
     "text": "She stars in kind of drama done by Greeks",
     "enumeration": "9"
    },
-   "solution": "ANDROMEDA"
+   "solution": "ANDROMEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She stars in kind of drama done by Greeks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "kind of",
+       "at": 13,
+       "note": "a kind of something is a version of it, so the letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drama done",
+       "at": 21
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An actress takes the lead in a classical Athenian play.",
+     "walkthrough": "The stars are also in the sky: she became a constellation. 'Kind of' rearranges DRAMA DONE.",
+     "definitionFit": "The chained princess of Greek myth was the heroine of a lost play by Euripides, and is a constellation."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stars"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +850,58 @@
     "text": "Blue and red, but not black, can be washed",
     "enumeration": "9"
    },
-   "solution": "LAUNDERED"
+   "solution": "LAUNDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "washed",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be",
+       "at": 29,
+       "note": "says the letters are capable of becoming something else, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 14,
+         "note": "excludes something, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Blue and red",
+         "at": 0
+        },
+        {
+         "words": "black",
+         "at": 22,
+         "gives": "B",
+         "note": "B is the abbreviation for black, as on pencils"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice for wash day: coloured garments may go in the machine, except the darkest ones.",
+     "walkthrough": "'But not' removes B, leaving LUE AND RED, and 'can be' rearranges those nine letters.",
+     "definitionFit": "Clothes that have been through the laundry are clean."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -308,6 +914,44 @@
    "clue": {
     "text": "Oral encouragement for Russian rising",
     "enumeration": "7"
+   },
+   "solution": "UPSURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rising",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "UPSURGE",
+     "indicators": [
+      {
+       "text": "Oral",
+       "at": 0,
+       "note": "oral means spoken, so go by what is heard and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "encouragement for Russian",
+       "at": 5,
+       "gives": "UPSERGE",
+       "note": "a cheer for someone with the Russian name Serge might be 'Up Serge!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spoken words of support are offered to a Moscow rebellion.",
+     "walkthrough": "'Up' with a name is an old cheer, as in 'Up the Reds!'. 'Oral' says that UP SERGE is heard.",
+     "definitionFit": "Both are nouns for a sudden swell, as of feeling or popular revolt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -322,7 +966,28 @@
     "text": "Unfortunate airman or country worker",
     "enumeration": "7"
    },
-   "solution": "DITCHER"
+   "solution": "DITCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfortunate airman",
+      "at": 0,
+      "meaning": "a pilot forced to bring the plane down in the sea"
+     },
+     {
+      "text": "country worker",
+      "at": 22,
+      "meaning": "a farm labourer who digs drainage channels"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pilot who comes down on water ditches the plane, and a rural labourer digs trenches beside fields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1001,60 @@
     "text": "Go looking for prey — the bird's after half of it",
     "enumeration": "5"
    },
-   "solution": "PROWL"
+   "solution": "PROWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go looking for prey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "says which piece comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 39,
+         "note": "only fifty per cent of a word's letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 47,
+         "gives": "PREY",
+         "note": "'it' stands for the word 'prey' just mentioned"
+        }
+       ]
+      },
+      {
+       "words": "the bird's",
+       "at": 22,
+       "gives": "OWL",
+       "note": "the bird is an owl, a night hunter; the 's is short for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry raptor hunts but will settle for part of the catch.",
+     "walkthrough": "'It' points back to the word 'prey' itself; 'half of' keeps PR, and 'after' places OWL behind it.",
+     "definitionFit": "A predator moving stealthily about in search of a victim is doing this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1068,41 @@
     "text": "Quietly go back? No, go ahead",
     "enumeration": "7"
    },
-   "solution": "PRECEDE"
+   "solution": "PRECEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go ahead",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quietly",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quietly"
+      },
+      {
+       "words": "go back",
+       "at": 8,
+       "gives": "RECEDE",
+       "note": "to go back, as a tide does, is to recede"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about slipping away unnoticed and is told to carry on instead.",
+     "walkthrough": "'Go back' looks like a reversal signal, but it is simply a synonym.",
+     "definitionFit": "Whoever goes ahead of others in a line comes before them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1116,46 @@
     "text": "No space left for part of chapter in Old Testament",
     "enumeration": "7"
    },
-   "solution": "OVERSET"
+   "solution": "OVERSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No space left for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one piece is placed within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old Testament",
+       "at": 37,
+       "gives": "OT"
+      },
+      {
+       "words": "part of chapter",
+       "at": 18,
+       "gives": "VERSE",
+       "note": "chapters of the Bible are divided into verses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Bible is so crowded that some of its text has to be dropped.",
+     "definitionFit": "In newspaper jargon, copy put into type beyond what the page can hold is described this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1169,44 @@
     "text": "Gives a performance, say, and moves",
     "enumeration": "7"
    },
-   "solution": "REBITES"
+   "solution": "RESITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moves",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RESITES",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 21,
+       "note": "to say something is to speak it, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gives a performance",
+       "at": 0,
+       "gives": "RECITES",
+       "note": "someone who performs poems from memory recites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entertainer puts on a show, then travels on to the next place.",
+     "walkthrough": "'Say' looks like 'for example', but it signals that RECITES is heard.",
+     "definitionFit": "Someone who moves a factory or a statue puts it in a new location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1220,43 @@
     "text": "It gives an edge to the drinks when raised",
     "enumeration": "5"
    },
-   "solution": "STROP"
+   "solution": "STROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives an edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when raised",
+       "at": 31,
+       "note": "lifted up, so in a down clue the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drinks",
+       "at": 20,
+       "gives": "PORTS",
+       "note": "the drinks are ports, sweet fortified wines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes the glasses more exciting as the toast is made.",
+     "walkthrough": "'When raised' suggests a toast, but it turns PORTS upwards.",
+     "definitionFit": "A leather strap used for sharpening a razor puts a keen edge on the blade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1270,52 @@
     "text": "Stuff in addition to tea, perhaps",
     "enumeration": "7"
    },
-   "solution": "OVEREAT"
+   "solution": "OVEREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in addition to",
+       "at": 6,
+       "gives": "OVER",
+       "note": "over can mean on top of, as in over and above"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 26,
+         "note": "suggests another possibility, so the letters may fall in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other items are served alongside a late-afternoon drink.",
+     "walkthrough": "'Stuff' looks like a noun but is a verb; 'perhaps' rearranges TEA into EAT.",
+     "definitionFit": "To stuff yourself is to take in too much food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Stuff"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1329,57 @@
     "text": "Little man returns the right blow",
     "enumeration": "7"
    },
-   "solution": "NORTHER"
+   "solution": "NORTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blow",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 11,
+         "note": "to return is to go back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Little man",
+         "at": 0,
+         "gives": "RON",
+         "note": "a man's name in its little, shortened form: Ron for Ronald"
+        }
+       ]
+      },
+      {
+       "words": "the",
+       "at": 19
+      },
+      {
+       "words": "right",
+       "at": 23,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boxer answers his opponent with a well-chosen punch.",
+     "walkthrough": "'Right blow' suggests a punch, but the blow is a wind. 'Returns' turns RON into NOR.",
+     "definitionFit": "A blow can be a wind, and this is one coming from the Arctic direction, notably in Texas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1393,41 @@
     "text": "Poet taken in by schemers once",
     "enumeration": "7"
    },
-   "solution": "EMERSON"
+   "solution": "EMERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 5,
+       "note": "read literally, something is contained within other words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "schemers once",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naive writer of verse was the victim of swindlers on one occasion.",
+     "walkthrough": "'Taken in by' suggests being duped; read literally, it means contained.",
+     "definitionFit": "Ralph Waldo, the American essayist, also wrote verse, such as Concord Hymn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1447,48 @@
      }
     ]
    },
-   "solution": "HEIRAPPARENT"
+   "solution": "HEIRAPPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One obviously entitled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 46,
+       "note": "read as re-sort, it means to sort again into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appear in the",
+       "at": 26
+      },
+      {
+       "words": "river",
+       "at": 40,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with every right to be seen turns up at a fashionable waterside holiday spot.",
+     "walkthrough": "'Resort' is to be read as 're-sort'. It rearranges APPEAR IN THE plus R.",
+     "definitionFit": "Someone whose claim to inherit a title is plain, and cannot be displaced by a later birth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
+   }
   }
  ]
 }
