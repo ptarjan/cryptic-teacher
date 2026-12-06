@@ -7457,6 +7457,8 @@ def scan_anywhere(d):
     found = tele_sol_run_on(d, found)
     # An archive.org FT page whose solution heading its own text has with "Puzzle" misspelt or a digit torn (FT_SOL_DJVU).
     found = ft_sol_djvu(d, found)
+    # A Gale Independent page whose "Yesterday's solution" caption its band reads never held (INDY_SOL_DAY).
+    found = indy_sol_day(d, found)
     # Still none on a page of a Gale paper: the title bands round each ruled lattice block (LATTICE_READ; a Gale FT's through ft_tolerant_lines).
     found = lattice_titled(d, found)
     # Still none on a Gale FT or Telegraph page: its one clue block in the cached whole-page reads, numbered by its date (GALE_CLUE_DATED).
@@ -9628,6 +9630,28 @@ def ft_sol_djvu(d, found):
                                                       and x["number"] not in {t - lag for t in titles for lag in FT_RUN_ON_LAGS})]
             solutions.append({"number": n, "leaf": leaf, "box": list(box)})
     return {**found, FT_SOL_DJVU: True, "solutions": solutions}
+
+
+#: INDY_SOL_DAY: the stamp of a Gale Independent scan indy_sol_day looked over: its INDY_SOL_DAY rescan is done.
+INDY_SOL_DAY = "indySolDay"
+
+
+def indy_day_solutions(lines, titles):
+    """independent_day_solutions of a page with one to three titles (the scan's own limit), else none."""
+    return independent_day_solutions(lines, titles) if 1 <= len(titles) <= 3 else []
+
+
+def indy_sol_day(d, found):
+    """Scan `found` of edition directory `d` with the "Yesterday's solution" / "Last Saturday's solution" captions
+    independent_day_solutions reads in the page's cached whole-page reads (never made here) added to its solutions, where
+    it is a Gale Independent page whose scan titled a puzzle and the number is not among its solutions already (12-06 gap
+    audit: of 604 unanswered puzzles whose solution page was read, 459 of 558 with a titled host print that caption, which
+    the scan's band reads never held: the day before's grid or, on a Saturday, last Saturday's, under a caption with no
+    number). The grid is read from the caption's box and checked against the puzzle's blocks, lengths and crossings before
+    an answer files. Stamped INDY_SOL_DAY. Outside scan(), whose key a change here would move."""
+    if found.get("failed") or paper_of(d) is not GALE_INDEPENDENT or not found.get("puzzles"):
+        return found
+    return run_on_added(d, found, INDY_SOL_DAY, indy_day_solutions)
 
 
 #: FT_LATTICE: a Gale FT page printing its crossword as a small block among full newspaper columns (a Saturday's prize puzzle: 1984-09-08,
