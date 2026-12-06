@@ -7,7 +7,7 @@ whose list lies on its grid as read, or on no single completion, is read as befo
 from fix_reasons import Reason
 
 TEXT = "a scanned grid one cell pair off half-turn symmetry whose clue numbers and counts lie on one completion, read again"
-REREAD = "2026-12-06T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-06T16:49:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 EDITIONS = frozenset({
     "FinancialTimes1991UKEnglish/1991-10-15_31582",
     "GaleFT1979UKEnglish/1979-08-31",
