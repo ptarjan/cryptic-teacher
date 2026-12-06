@@ -406,7 +406,7 @@ def geometry(chart):
     xs = [float(p.split(",")[0]) for pl in re.findall(r'points="([^"]+)"', chart) for p in pl.split()]
     ticks = re.findall(r'<text class="tick"[^>]*>([^<]+)</text>', chart)
     return W, H, keys, xs, ticks
-for chart, trimmed in (B.cumulative_chart(long), (B.cumulative_chart(long, full=True)[0], False)):
+for chart in (B.cumulative_chart(long),):
     W, H, keys, xs, ticks = geometry(chart)
     # Four lines; scans on disk and not read are the recorded raw counts, so
     # the scans line is not filed plus the unread (it was, via nested()).
@@ -419,19 +419,17 @@ for chart, trimmed in (B.cumulative_chart(long), (B.cumulative_chart(long, full=
     assert all(b - a >= B.KEY_GAP - .05 for a, b in zip(ys, ys[1:])), ("labels overlap", ys)
     assert max(xs) < min(x for x, _, _ in keys), "labels sit right of every line"
     assert 2 <= len(ticks) <= 6 and ticks[-1] == B.short_day(last), ticks
-    assert ("since" in chart) == trimmed
+    assert "since" in chart
 # The axis starts where the lines move, not in the 52 flat days before.
-chart, trimmed = B.cumulative_chart(long)
-assert trimmed, "a flat lead-in is cut"
+chart = B.cumulative_chart(long)
 since = datetime.strptime(re.search(r"Running totals by day since (\d+ \w+)", chart).group(1) + " 2026", "%d %b %Y").date()
 rises = min(date.fromisoformat(d) for d, r in long.items() if r["times"][2] > .05 * 155_555)
 assert d0 + timedelta(days=45) <= since < rises, (since, rises)
 assert min(geometry(chart)[3]) >= 52 - .05, "nothing drawn left of the axis"
-# History that moves from the first day is shown whole, and the page offers
-# all time only when it cut something.
+# History that moves from the first day is shown whole.
 steady = {(d0 + timedelta(days=i)).isoformat(): {"times": [9_000, None, 100 * i + 500, 50 * i + 300, 50 * i + 300, None, None]}
           for i in range(60)}
-assert B.cumulative_chart(steady)[1] is False
+assert "since" not in B.cumulative_chart(steady)
 assert "All time" not in B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5))
 print("ok")
 

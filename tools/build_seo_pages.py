@@ -1765,22 +1765,22 @@ def line_points(days, key, recorded=None):
     return progress.funnel_series(days, key)
 
 
-def cumulative_chart(days, full=False, recorded=None):
+def cumulative_chart(days, recorded=None):
     """Scans on disk, scans not read, filed and hinted's running totals, one
     line each over the days it was counted; a line counted on one day
     only has no line yet. The axis starts where the lines start to move
-    (chart_start) unless `full`; returns (svg, trimmed). The end labels' margin
+    (chart_start). The end labels' margin
     is measured from their own text, so a longer number never runs off the side."""
     lines = {st: pts for st in (L_SCANS, L_UNREAD, S_FILED, S_HINTED)
              if len(pts := line_points(days, st, recorded)) > 1}
     if not lines:
-        return "", False
+        return ""
     first = datetime.fromisoformat(next(iter(days)))
     last = datetime.fromisoformat(next(reversed(days)))
     top = max(n for pts in lines.values() for _, n in pts)
     step = nice_step(top)
     ymax = step * -(-top // step)
-    start = first if full else chart_start(lines, ymax, first, last)
+    start = chart_start(lines, ymax, first, last)
     if start > first:
         # A line enters at the axis with its last count before it.
         cut = start.date().isoformat()
@@ -1818,7 +1818,7 @@ def cumulative_chart(days, full=False, recorded=None):
              for y, text, cls in ends]
     since = f" since {short_day(start.date().isoformat())}" if start > first else ""
     return svg(W, H, "".join(body), f"Running totals by day{since}: filed and hinted as in the bars, scans as recorded, "
-               "scans from the first night the read queue was counted"), start > first
+               "scans from the first night the read queue was counted")
 
 
 def rate_chart(days, st):
@@ -2043,7 +2043,7 @@ def progress_page(idx, today=None, now=None):
     table = ('<table class="progress-table"><tr><th>Stage</th><th>Puzzles</th><th>Of known</th>'
              '<th>7-day pace</th><th class="wide">30-day pace</th><th>All known in</th></tr>'
              + "".join(rows) + "</table>")
-    recent, trimmed = cumulative_chart(days, recorded=recorded)
+    recent = cumulative_chart(days, recorded=recorded)
     title = "Progress: every puzzle, downloaded, solved and hinted"
     desc = (f"How far Cryptic Teacher has got: {stages[S_DOWNLOADED]:,} of the {known:,} cryptic "
             f"crosswords known to exist downloaded, {stages[S_SOLVED]:,} solved and "
@@ -2071,8 +2071,6 @@ def progress_page(idx, today=None, now=None):
                queue_table(days[today], recorded),
                fetching_note(progress.load_fetching())) if queued is not None else ()),
             "<h2>Running totals</h2>", recent,
-            *((f"<details><summary>All time, from {short_day(next(iter(days)))}</summary>",
-               cumulative_chart(days, full=True, recorded=recorded)[0], "</details>") if trimmed else ()),
             "<h2>A day at a time</h2>",
             *(rate_chart(days, st) for st in (S_FILED, S_HINTED)),
             "<h2>By series</h2>", series_chart(days[today], set(listings(idx))),
