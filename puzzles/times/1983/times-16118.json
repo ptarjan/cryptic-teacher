@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "COLUMN",
+   "1-down": "CLATTERED",
+   "2-down": "LAVINIA",
+   "3-down": "MANDEVILLE",
+   "4-across": "PROPOSAL",
+   "5-down": "RETRIEVES",
+   "6-down": "POMP",
+   "7-down": "SHELTIE",
+   "8-down": "LOTTO",
+   "10-across": "ADVANCE",
+   "11-across": "TEMPEST",
+   "12-across": "TENDERLOIN",
+   "14-down": "JOHNSONIAN",
+   "15-across": "READING",
+   "16-down": "GRENADINE",
+   "17-across": "VIOLENT",
+   "18-down": "TORMENTIL",
+   "19-across": "DEVOLVE",
+   "20-down": "VOUCHER",
+   "21-across": "SENATOR",
+   "22-down": "THOREAU",
+   "23-across": "GRUB",
+   "23-down": "GRASS",
+   "24-across": "GASTRONOME",
+   "25-down": "TOTS",
+   "26-down": "SNIP",
+   "27-across": "ASHANTI",
+   "28-across": "TRIDENT",
+   "29-across": "SCRAPPED",
+   "30-across": "ANNUAL"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +68,30 @@
     "text": "Newspaper feature for the troops",
     "enumeration": "6"
    },
-   "solution": "COLUMN"
+   "solution": "COLUMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newspaper feature",
+      "at": 0,
+      "meaning": "a regular article by one writer, named after the strip of print it fills"
+     },
+     {
+      "text": "the troops",
+      "at": 22,
+      "meaning": "a long, narrow body of soldiers on the march"
+     }
+    ],
+    "explanation": {
+     "surface": "A paper runs an article written for soldiers.",
+     "definitionFit": "A regular article in a paper and a long file of marching soldiers share the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "troops"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +105,61 @@
     "text": "More recent inclusion in last month's return gets us rattled",
     "enumeration": "9"
    },
-   "solution": "CLATTERED"
+   "solution": "CLATTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rattled",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inclusion in",
+       "at": 12,
+       "note": "to be included in something is to be placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 38,
+         "note": "to return is to go back, so a part is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last month's",
+         "at": 25,
+         "gives": "DEC",
+         "note": "December, shortened to Dec, is the last month of the year"
+        }
+       ]
+      },
+      {
+       "words": "More recent",
+       "at": 0,
+       "gives": "LATTER",
+       "note": "latter means nearer the present, as in latter years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A late addition to the previous month's accounts has unsettled us.",
+     "walkthrough": "'last month' suggests the one just gone; it is the year's final one. 'return' gives CED, which 'inclusion in' opens up.",
+     "definitionFit": "Both describe having made a run of sharp, hard noises, like crockery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rattled"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +173,59 @@
     "text": "Woman doubled one naval formation",
     "enumeration": "7"
    },
-   "solution": "LAVINIA"
+   "solution": "LAVINIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "formation",
+       "at": 24,
+       "note": "a formation is an arrangement, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "doubled",
+         "at": 6,
+         "note": "to double a thing is to have it two times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "naval",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female officer made a fleet's battle line twice as large.",
+     "definitionFit": "It is a female name, borne by the wife of Aeneas in Roman legend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "formation"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +239,52 @@
     "text": "14th century author and Anglo-French man-of-town",
     "enumeration": "10"
    },
-   "solution": "MANDEVILLE"
+   "solution": "MANDEVILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "14th century author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Anglo-French",
+       "at": 24,
+       "note": "part English and part French, so the parts joined come from both languages"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 37
+      },
+      {
+       "words": "of",
+       "at": 41,
+       "gives": "DE",
+       "note": "the French for of is de"
+      },
+      {
+       "words": "town",
+       "at": 44,
+       "gives": "VILLE",
+       "note": "the French for town is ville"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medieval writer was a man about town on both sides of the Channel.",
+     "walkthrough": "'Anglo-French' says how to take the three words 'man-of-town': the first stays English and the others are put into French.",
+     "definitionFit": "Sir John is the name given as writer of a famous medieval book of travels."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +298,35 @@
     "text": "Offer put before union, perhaps",
     "enumeration": "8"
    },
-   "solution": "PROPOSAL"
+   "solution": "PROPOSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offer put before union, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Offer put before union, perhaps",
+       "at": 0,
+       "note": "the union looks like organised labour in pay talks, but a couple's marriage is also a union, and something is asked first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Management tables a pay deal for the workers' representatives.",
+     "definitionFit": "A suitor's request for someone's hand is an offer made before the wedding, which unites the pair."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +340,35 @@
     "text": "Brings back some late game, perhaps",
     "enumeration": "9"
    },
-   "solution": "RETRIEVES"
+   "solution": "RETRIEVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brings back some late game, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brings back some late game, perhaps",
+       "at": 0,
+       "note": "late can mean dead and game can mean birds that are shot, so think of a gun dog's work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcaster repeats an evening match.",
+     "definitionFit": "A gun dog fetches shot birds, which are game and are 'late' in the sense of dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +382,48 @@
     "text": "Barker joins quiet ceremony",
     "enumeration": "4"
    },
-   "solution": "POMP"
+   "solution": "POMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ceremony",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 7,
+       "note": "to join is to connect, so the parts are set end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barker",
+       "at": 0,
+       "gives": "POM",
+       "note": "a Pom is a Pomeranian, a small dog, and dogs bark"
+      },
+      {
+       "words": "quiet",
+       "at": 13,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, meaning quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairground tout takes part in a hushed ritual.",
+     "definitionFit": "It is splendid public display, the sort seen at coronations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Barker"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +437,40 @@
     "text": "Pony from the isle, perhaps up north",
     "enumeration": "7"
    },
-   "solution": "SHELTIE"
+   "solution": "SHELTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pony from the isle, perhaps up north",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 20,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the isle",
+       "at": 10
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A small horse may come from a northern island.",
+     "definitionFit": "It is a small horse of Shetland, the islands at the far north of Scotland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +484,45 @@
     "text": "Commonly drunk — lost head in this game of chance",
     "enumeration": "5"
    },
-   "solution": "LOTTO"
+   "solution": "LOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this game of chance",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost head",
+       "at": 17,
+       "note": "losing the head means dropping the letter at the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Commonly drunk",
+       "at": 0,
+       "gives": "BLOTTO",
+       "note": "blotto is slang, or common speech, for very drunk"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A habitual drunkard panicked while gambling.",
+     "definitionFit": "Players of it match randomly drawn numbers to win, as in bingo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Commonly"
+    }
+   }
   },
   {
    "number": 9,
@@ -155,6 +535,28 @@
    "clue": {
     "text": "Fierce doctor",
     "enumeration": "4"
+   },
+   "solution": "FELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fierce",
+      "at": 0,
+      "meaning": "an old word for savage or cruel, heard in 'one ... swoop'"
+     },
+     {
+      "text": "doctor",
+      "at": 7,
+      "meaning": "the cleric in the rhyme that begins 'I do not love thee'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old word for savage, and the Oxford dean disliked in 'I do not love thee, Doctor ...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -169,7 +571,29 @@
     "text": "Go ahead with the loan",
     "enumeration": "7"
    },
-   "solution": "ADVANCE"
+   "solution": "ADVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go ahead",
+      "at": 0,
+      "meaning": "to move forward"
+     },
+     {
+      "text": "the loan",
+      "at": 14,
+      "meaning": "money paid out early, before it is due or earned"
+     }
+    ],
+    "explanation": {
+     "surface": "A bank tells someone to proceed with lending the money.",
+     "definitionFit": "As a verb it is to move forward; as a noun it is money lent or paid before it is due."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -180,10 +604,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "The play of 7 elements",
+    "text": "The play of 17 elements",
     "enumeration": "7"
    },
-   "solution": "TEMPEST"
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The play of 17 elements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The play of 17 elements",
+       "at": 0,
+       "note": "17 stands for the word at 17 across; with it, the elements are stormy weather, and 'The play' points to a Shakespeare title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drama seems to be built from seventeen component parts.",
+     "walkthrough": "'17' is the answer at 17 across, VIOLENT, so the elements are fierce weather rather than chemicals. 'The' is part of the play's full title.",
+     "definitionFit": "Shakespeare's drama opens with a storm at sea, which is what violent elements at play produce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "elements"
+    }
+   }
   },
   {
    "number": 12,
@@ -197,7 +650,57 @@
     "text": "Offer £ I on cooked meat",
     "enumeration": "10"
    },
-   "solution": "TENDERLOIN"
+   "solution": "TENDERLOIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meat",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Offer",
+       "at": 0,
+       "gives": "TENDER",
+       "note": "to tender is to offer formally, such as a bid or a resignation"
+      },
+      {
+       "words": "£",
+       "at": 6,
+       "gives": "L",
+       "note": "the pound sign is a fancy L, from the Latin libra"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 13,
+         "note": "cooking changes a thing's form, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I on",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bids a pound for a cooked joint.",
+     "definitionFit": "It is the soft cut from along the backbone of beef or pork."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Offer"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,6 +713,46 @@
    "clue": {
     "text": "Emperor beheaded 8",
     "enumeration": "4"
+   },
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emperor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 8,
+       "note": "to behead is to cut off the top, so an opening letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "8",
+       "at": 17,
+       "gives": "LOTTO",
+       "note": "this number points to the solution of 8 down, a game of chance"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler has had eight people executed.",
+     "walkthrough": "'8' is the answer at 8 down, LOTTO; 'beheaded' takes off its first letter, L.",
+     "definitionFit": "Several Holy Roman rulers bore the name, the first of them crowned in 962."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "8"
+    }
    }
   },
   {
@@ -224,7 +767,29 @@
     "text": "Ponderous description of a lexicographer's style",
     "enumeration": "10"
    },
-   "solution": "JOHNSONIAN"
+   "solution": "JOHNSONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ponderous",
+      "at": 0,
+      "meaning": "said of heavy, long-worded prose"
+     },
+     {
+      "text": "description of a lexicographer's style",
+      "at": 10,
+      "meaning": "the adjective from the surname of Dr Samuel, who wrote the English dictionary of 1755"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone writes a heavy account of how a dictionary maker dresses or writes.",
+     "definitionFit": "The adjective from dictionary maker Samuel's surname describes his manner, and so any weighty, Latinate prose."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -238,7 +803,60 @@
     "text": "Studying gear-changing without noise",
     "enumeration": "7"
    },
-   "solution": "READING"
+   "solution": "READING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Studying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 23,
+       "note": "in its old sense without means outside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 14,
+         "note": "to change is to alter, so letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gear",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "noise",
+       "at": 31,
+       "gives": "DIN",
+       "note": "a din is a loud noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learner driver is working on silent shifts of the gearstick.",
+     "walkthrough": "'without' means outside here, not lacking, so REAG, the result of 'changing', goes round the noise.",
+     "definitionFit": "At a British university, a student studying history is said to be doing this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 16,
@@ -252,7 +870,52 @@
     "text": "Silk fabric used in filling a war weapon",
     "enumeration": "9"
    },
-   "solution": "GRENADINE"
+   "solution": "GRENADINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silk fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "used",
+       "at": 12,
+       "note": "used tells you the next word is put to work as it stands"
+      },
+      {
+       "text": "filling",
+       "at": 20,
+       "note": "filling something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a war weapon",
+       "at": 28,
+       "gives": "GRENADE",
+       "note": "a grenade is a small bomb thrown by soldiers"
+      },
+      {
+       "words": "in",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fine cloth is packed inside a piece of ordnance.",
+     "walkthrough": "The small word 'in' supplies its own letters; 'filling' is what puts it inside GRENADE.",
+     "definitionFit": "Besides the pomegranate syrup, the word names a thin, gauzy dress material of silk or wool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 17,
@@ -266,7 +929,48 @@
     "text": "Intensely forcible flower-girl carries point",
     "enumeration": "7"
    },
-   "solution": "VIOLENT"
+   "solution": "VIOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intensely forcible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 31,
+       "note": "to carry something is to hold it, so one part has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flower-girl",
+       "at": 19,
+       "gives": "VIOLET",
+       "note": "Violet is a girl's name taken from a flower"
+      },
+      {
+       "words": "point",
+       "at": 39,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forceful street seller of blooms makes her argument win.",
+     "definitionFit": "Something done with great physical force, such as a blow or a storm, is described so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 18,
@@ -280,7 +984,53 @@
     "text": "Hill-dwellers settled up for the plant",
     "enumeration": "9"
    },
-   "solution": "TORMENTIL"
+   "solution": "TORMENTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plant",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hill-dwellers",
+       "at": 0,
+       "gives": "TORMEN",
+       "note": "a tor is a rocky hill in south-west England, so people living there could be called tor men"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 22,
+         "note": "in a down clue, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "settled",
+         "at": 14,
+         "gives": "LIT",
+         "note": "lit is a past tense of light, meaning came down to rest, as a bird does"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Highlanders agreed to come and run a factory.",
+     "definitionFit": "It is a low yellow-flowered herb of heaths and moors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 19,
@@ -294,7 +1044,59 @@
     "text": "Hand down letter written about Book Five",
     "enumeration": "7"
    },
-   "solution": "DEVOLVE"
+   "solution": "DEVOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "letter written",
+       "at": 10,
+       "gives": "DEE",
+       "note": "the name of the letter D written out in full is dee"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Book",
+         "at": 31,
+         "gives": "VOL",
+         "note": "vol. is short for volume, a book"
+        },
+        {
+         "words": "Five",
+         "at": 36,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone passes on an old letter discussing the fifth volume of a work.",
+     "definitionFit": "To pass power or duty to someone lower, as a parliament may, is to hand it down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -308,7 +1110,29 @@
     "text": "Document from guarantor, perhaps",
     "enumeration": "7"
    },
-   "solution": "VOUCHER"
+   "solution": "VOUCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Document",
+      "at": 0,
+      "meaning": "a paper that proves payment or can be exchanged for goods"
+     },
+     {
+      "text": "guarantor, perhaps",
+      "at": 14,
+      "meaning": "one who gives a personal assurance for somebody"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone standing surety has supplied a piece of paper.",
+     "definitionFit": "It is a paper exchanged for goods, or a person who will vouch for another."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -322,7 +1146,40 @@
     "text": "Aren't so peculiar as a US politician",
     "enumeration": "7"
    },
-   "solution": "SENATOR"
+   "solution": "SENATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a US politician",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "peculiar",
+       "at": 10,
+       "note": "peculiar means odd, so the letters stand in an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aren't so",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are less strange than an American lawmaker.",
+     "definitionFit": "Each American state elects two members to the upper house of Congress."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "peculiar"
+    }
+   }
   },
   {
    "number": 22,
@@ -336,7 +1193,39 @@
     "text": "US writer changed tea hour",
     "enumeration": "7"
    },
-   "solution": "THOREAU"
+   "solution": "THOREAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 10,
+       "note": "to change is to alter, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea hour",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American author moved the time of an afternoon cuppa.",
+     "definitionFit": "Henry David, of Massachusetts, was the author of Walden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -350,7 +1239,29 @@
     "text": "Dig for food?",
     "enumeration": "4"
    },
-   "solution": "GRUB"
+   "solution": "GRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dig",
+      "at": 0,
+      "meaning": "to root about in the soil"
+     },
+     {
+      "text": "food?",
+      "at": 8,
+      "meaning": "a slang word for something to eat"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone turns over the earth looking for a meal.",
+     "definitionFit": "As a verb it is to root in the ground; as a slang noun it is something to eat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -364,7 +1275,35 @@
     "text": "Result of Wimbledon seeding?",
     "enumeration": "5"
    },
-   "solution": "GRASS"
+   "solution": "GRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of Wimbledon seeding?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Result of Wimbledon seeding?",
+       "at": 0,
+       "note": "seeding looks like the ranking of tennis players, but it can also be the sowing of a lawn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The draw at the London tennis championships turns out as the rankings suggest.",
+     "definitionFit": "The tennis courts at Wimbledon in London are lawns, which grow from sown seed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seeding"
+    }
+   }
   },
   {
    "number": 24,
@@ -378,7 +1317,40 @@
     "text": "Epicure mixes with Germans too",
     "enumeration": "10"
    },
-   "solution": "GASTRONOME"
+   "solution": "GASTRONOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Epicure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixes with",
+       "at": 8,
+       "note": "mixing stirs things together, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Germans too",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A food lover is happy in the company of people from Germany as well.",
+     "definitionFit": "Both are lovers and fine judges of good eating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mixes"
+    }
+   }
   },
   {
    "number": 25,
@@ -392,7 +1364,40 @@
     "text": "Drinks to Eliot, initially",
     "enumeration": "4"
    },
-   "solution": "TOTS"
+   "solution": "TOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "Eliot, initially",
+       "at": 10,
+       "gives": "TS",
+       "note": "the poet's initials, from Thomas Stearns, are T.S."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People first raise a glass to a poet.",
+     "definitionFit": "They are small measures of spirits, such as rum or whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drinks"
+    }
+   }
   },
   {
    "number": 26,
@@ -406,7 +1411,42 @@
     "text": "Cut pegs when climbing",
     "enumeration": "4"
    },
-   "solution": "SNIP"
+   "solution": "SNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when climbing",
+       "at": 9,
+       "note": "climbing means going up, so in a down clue a part is read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pegs",
+       "at": 4,
+       "gives": "PINS",
+       "note": "pegs and pins are both small fasteners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer slices through the supports during an ascent.",
+     "definitionFit": "A quick clip with scissors is this, as noun or verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
+   }
   },
   {
    "number": 27,
@@ -420,7 +1460,48 @@
     "text": "Wood against joining W African region",
     "enumeration": "7"
    },
-   "solution": "ASHANTI"
+   "solution": "ASHANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "W African region",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 13,
+       "note": "joining means connecting, so the parts are set end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wood",
+       "at": 0,
+       "gives": "ASH",
+       "note": "ash is a timber tree and its wood"
+      },
+      {
+       "words": "against",
+       "at": 5,
+       "gives": "ANTI",
+       "note": "anti means opposed to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forest stands against becoming part of an area of West Africa.",
+     "definitionFit": "It is an area of southern Ghana, once a powerful kingdom centred on Kumasi."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wood"
+    }
+   }
   },
   {
    "number": 28,
@@ -434,7 +1515,35 @@
     "text": "Britannia metal fork?",
     "enumeration": "7"
    },
-   "solution": "TRIDENT"
+   "solution": "TRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Britannia metal fork?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Britannia metal fork?",
+       "at": 0,
+       "note": "Britannia metal is a pewter-like alloy for cutlery, but Britannia is also the armed female figure who stands for Britain, once shown on its coins"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Britannia metal' is a real alloy used for tableware. Split it: the figure of Britannia, seen on British coins, carries a metal weapon with prongs.",
+     "definitionFit": "The three-pronged spear held by Britannia, the figure symbolising Britain, is shaped like a fork."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Britannia"
+    }
+   }
   },
   {
    "number": 29,
@@ -448,7 +1557,29 @@
     "text": "When discarded, fought",
     "enumeration": "8"
    },
-   "solution": "SCRAPPED"
+   "solution": "SCRAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discarded",
+      "at": 5,
+      "meaning": "thrown away as useless, like an old car"
+     },
+     {
+      "text": "fought",
+      "at": 16,
+      "meaning": "had a brawl"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone thrown aside put up a struggle.",
+     "definitionFit": "It can mean sent for junk, or got into a brawl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -462,7 +1593,35 @@
     "text": "Book read in bed?",
     "enumeration": "6"
    },
-   "solution": "ANNUAL"
+   "solution": "ANNUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book read in bed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book read in bed?",
+       "at": 0,
+       "note": "a bed can hold flowers as well as a reader, and one word names both a yearly book and something that grows for a single season"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a bedtime story.",
+     "definitionFit": "It is a book issued each year, often a British child's Christmas present, or a garden plant that lives one year."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
+   }
   }
  ]
 }
