@@ -901,7 +901,7 @@ worker_reopen() {   # id run-file-copy entry...
   shift 2
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
   if ! out=$(python3 tools/reopen_answers.py "$id" --ran "$ran" "$@" 2>&1); then
-    alert "$WORKER_JOB could not reopen $id's unparsed model answers ($*), so it is parked instead: $(printf '%s' "$out" | tail -3)"
+    alert "$WORKER_JOB could not reopen $id's unparsed model answers ($*), so ${WORKER_REOPEN_FALLBACK:-it is parked instead}: $(printf '%s' "$out" | tail -3)"
     discard_puzzle "$id"
     return 1
   fi
@@ -911,13 +911,78 @@ worker_reopen() {   # id run-file-copy entry...
   if ! out=$(git add -A -- "${specs[@]}" 2>&1); then
     git reset -q -- "${specs[@]}"
     index_unlock
-    alert "$WORKER_JOB could not stage reopening $id ($*), so it is parked instead: $(printf '%s' "$out" | tail -5)"
+    alert "$WORKER_JOB could not stage reopening $id ($*), so ${WORKER_REOPEN_FALLBACK:-it is parked instead}: $(printf '%s' "$out" | tail -5)"
     discard_puzzle "$id"
     return 1
   fi
   worker_commit "Reopen $id $*"$'\n\n'"No parse was found for these model answers, so they go back to be solved again, once; the hints that validated stay." \
     "${specs[@]}" || { discard_puzzle "$id"; return 1; }
   echo "  [$id] $out; to be solved again"
+}
+
+# Send the lights the blind second look flagged ($2...) back to be solved again,
+# as a failed validation sends its unparsed ones (worker_reopen). The file the run
+# left, and its rows of the source-correction tables, are kept aside: worker_reopen
+# discards the puzzle first, and when the reopen fails the puzzle ships as the run
+# left it (the second look never holds a puzzle), so both are put back. 0 when
+# reopened, 1 when not.
+worker_look_reopen() {   # id entry...
+  local id="$1" sfile sran srows p
+  shift
+  sran="$(mktemp "${TMPDIR:-/tmp}/cryptic-second.XXXXXX")"
+  srows="$sran.rows"
+  sfile=$(python3 tools/puzzle_paths.py "$id")
+  cp "$sfile" "$sran"
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    git diff --quiet HEAD -- "$p" && continue
+    mkdir -p "$srows/$(dirname "$p")" && cp -p "$p" "$srows/$p"
+  done < <(python3 tools/own_rows.py files)
+  discard_puzzle "$id"
+  if WORKER_REOPEN_FALLBACK="it ships as it was" worker_reopen "$id" "$sran" "$@"; then
+    rm -rf "$sran" "$srows"
+    return 0
+  fi
+  cp "$sran" "$sfile"
+  [ -d "$srows" ] && { python3 tools/own_rows.py graft "$id" "$srows" || true; }
+  rm -rf "$sran" "$srows"
+  return 1
+}
+
+# The blind second look at puzzles already published (tools/second_look.py ID
+# --sweep): the burn's last stage, behind every other queue, and off unless the
+# file `second_look.py --switch` names exists (checked again before each puzzle,
+# so removing it stops the sweep). Candidates are the planner's: cold-solved,
+# annotated, with definition lights not yet looked at. A published puzzle keeps
+# its answers: what the second solver made of each light goes in the file
+# (solutions.looked, flags included) and is committed, nothing is blanked, since a
+# blank light unpublishes the puzzle. A call that fails leaves the puzzle as it
+# was. At most $1 puzzles a call (CT_SECOND_LOOK_SWEEP_MAX, 30).
+worker_second_look_sweep() {   # [max]
+  local switch max="${1:-${CT_SECOND_LOOK_SWEEP_MAX:-30}}" id out n=0
+  local -a specs
+  switch=$(python3 tools/second_look.py --switch 2>/dev/null) || return 0
+  [ -n "$switch" ] && [ -e "$switch" ] || return 0
+  echo "=== second look at published puzzles $(date '+%H:%M') ==="
+  for id in $(python3 tools/prereset_plan.py --second-look "$max" 2>/dev/null); do
+    [ -e "$switch" ] || { echo "second look sweep: its switch is gone, stopping"; break; }
+    if declare -F past_deadline >/dev/null && past_deadline; then echo "second look sweep: past the deadline, stopping"; break; fi
+    python3 tools/second_look.py "$id" --sweep >/dev/null 2>&1 || true
+    puzzle_specs "$id" specs
+    [ -n "$(git --no-optional-locks status --porcelain -- "${specs[@]}")" ] || continue
+    index_lock
+    if ! out=$(git add -A -- "${specs[@]}" 2>&1); then
+      git reset -q -- "${specs[@]}"
+      index_unlock
+      alert "$WORKER_JOB could not stage the second look at $id, so it is put back: $(printf '%s' "$out" | tail -3)"
+      discard_puzzle "$id"
+      continue
+    fi
+    worker_commit "Second look $id"$'\n\n'"A blind second solve of its cryptic and double definitions, from the clue and crossings alone; its answers stand and the flags are recorded (solutions.looked)." \
+      "${specs[@]}" || discard_puzzle "$id"
+    n=$((n + 1))
+  done
+  echo "second look sweep: $n puzzles looked at"
 }
 
 # What failed in validation log $1: its ERROR lines, or, when a validator that
@@ -1411,16 +1476,11 @@ _worker_finish() {
   # right answer stands and ships. The call failing, or the reopen failing, never
   # holds the puzzle: it ships as it was. Each light is looked at once
   # (solutions.looked, in the file); the log is .second_look.jsonl.
-  local flagged="" sfile sran
+  local flagged=""
   flagged=$(python3 tools/second_look.py "$id" 2>/dev/null | sed -n 's/^flagged: //p') || flagged=""
   if [ -n "$flagged" ]; then
-    sran="$(mktemp "${TMPDIR:-/tmp}/cryptic-second.XXXXXX")"
-    sfile=$(python3 tools/puzzle_paths.py "$id")
-    cp "$sfile" "$sran"
-    discard_puzzle "$id"
     # shellcheck disable=SC2086 # $flagged is a list of entry ids
-    if worker_reopen "$id" "$sran" $flagged; then rm -f "$sran"; return 2; fi
-    cp "$sran" "$sfile"; rm -f "$sran"   # the reopen failed: it ships as it was
+    worker_look_reopen "$id" $flagged && return 2
   fi
   # Solved-but-short is not a failure: the nulled clues ship as "answers only".
   # Say so, once, per puzzle.

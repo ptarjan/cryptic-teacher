@@ -2,7 +2,9 @@
 """A blind second solve of a cold-solved puzzle's cryptic and double definitions.
 
     python3 tools/second_look.py ID            # the puzzle's file, as the worker left it
-    python3 tools/second_look.py --report      # the overturn rate, counted off the files in this tree
+    python3 tools/second_look.py ID --sweep    # the same for a published puzzle (logged as the sweep's)
+    python3 tools/second_look.py --report      # lights looked at, flagged, re-solved, changed (old -> new), off this tree's files
+    python3 tools/second_look.py --switch      # the file whose existence turns the sweep on
 
 A cold solve can fit every crossing and still be wrong, and a definition-only
 clue (a cryptic or double definition) has no wordplay to prove the word. So,
@@ -29,8 +31,12 @@ ships as it is; the light stays unlooked. The log is one JSON line per puzzle in
 .second_look.jsonl (checked, flagged, changed old -> new, cost).
 
 The sweep of the published puzzles is the burn's last stage
-(tools/puzzle_worker.sh worker_second_look_sweep) and stays off until the file
-named by switch_path() exists.
+(tools/puzzle_worker.sh worker_second_look_sweep, candidates from
+tools/prereset_plan.py --second-look) and stays off until the file named by
+switch_path() exists. A published puzzle keeps its answers: the sweep records
+`looked` and the flags (the log names them) and does not blank a flagged light,
+since a blank light unpublishes the puzzle until it is solved again. Re-solving
+a flagged published light with the puzzle left published is not built.
 """
 import json
 import os
@@ -276,11 +282,14 @@ def main(argv):
         for c in r["changes"]:
             print(f"{c['puzzle']} {c['light']}: {c['was']} -> {c['now']}")
         return 0
-    if len(argv) != 1:
+    if argv[:1] == ["--switch"]:
+        print(switch_path())
+        return 0
+    if len(argv) not in (1, 2) or (len(argv) == 2 and argv[1] != "--sweep"):
         print(__doc__)
         return 2
     try:
-        flagged = second_look(argv[0])
+        flagged = second_look(argv[0], via="sweep" if argv[1:] else "live")
     except Exception as x:   # whatever goes wrong here, the puzzle ships
         print(f"second_look: {argv[0]}: {type(x).__name__}: {x}", file=sys.stderr)
         flagged = []

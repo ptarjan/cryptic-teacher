@@ -4113,7 +4113,40 @@ def media_held(pid):
     return corroborate.needs_posts(pid) and (downloads.share_unreachable() or downloads.disk_missing())
 
 
+#: How many index rows second_look_ids reads files for in one call: a published puzzle's
+#: file says whether it is a model's and has definition lights not yet looked at.
+SECOND_LOOK_SCAN = 4000
+
+
+def second_look_ids(limit, rows=None, scan=SECOND_LOOK_SCAN):
+    """Up to `limit` ids for the second look's sweep of published puzzles
+    (tools/second_look.py, puzzle_worker.sh worker_second_look_sweep): a cold
+    solve (the index's solutionsUnofficial), answered and annotated, whose file
+    still has a cryptic or double-definition light not looked at, newest first.
+    Only the first `scan` such rows are read, so a call is bounded."""
+    import second_look
+    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    rows = index_rows() if rows is None else rows
+    rows = sorted((r for r in rows if r.get("annotated") and r.get("hasSolutions")
+                   and r.get("solutionsUnofficial") and not r.get("numeric")),
+                  key=lambda r: r.get("date") or "", reverse=True)
+    out = []
+    for r in rows[:scan]:
+        if len(out) >= limit:
+            break
+        try:
+            if second_look.definition_lights(read_puzzle_file(resolve_puzzle(r["id"]))):
+                out.append(r["id"])
+        except (OSError, ValueError, KeyError, SystemExit):
+            continue
+    return out
+
+
 def main():
+    if "--second-look" in sys.argv:
+        at = sys.argv.index("--second-look")
+        print(" ".join(second_look_ids(int(sys.argv[at + 1]) if at + 1 < len(sys.argv) else 20)))
+        return 0
     if "--cover-first" in sys.argv or "--backlog" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing
         import puzzle_paths

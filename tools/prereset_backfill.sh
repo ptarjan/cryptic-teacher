@@ -2238,6 +2238,11 @@ if [ "$DRY_RUN" = 1 ]; then
   exit 0
 fi
 
+# The last stage, behind every queue above: the blind second look at published
+# puzzles' definition lights. Off unless the file `tools/second_look.py --switch`
+# names exists; a published puzzle keeps its answers (puzzle_worker.sh).
+worker_second_look_sweep || true
+
 # Record what got drained. The allowance may only shrink — enforced in
 # ratchet_backlog, not merely intended — so every puzzle finished here is a puzzle
 # that can never quietly lose the field again. Not suppressed: a failure here
