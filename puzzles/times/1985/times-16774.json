@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "PROVENCAL",
    "1-down": "PIPIT",
@@ -49,6 +49,9 @@
    "28-across": "LIBERALLY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +62,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Demonstrated state of French: region",
+    "text": "Demonstrated state of French region",
     "enumeration": "9"
    },
-   "solution": "PROVENCAL"
+   "solution": "PROVENCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of French region",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Demonstrated",
+       "at": 0,
+       "gives": "PROVEN",
+       "note": "shown to be true, so proven"
+      },
+      {
+       "words": "state",
+       "at": 13,
+       "gives": "CAL",
+       "note": "Cal is a short form of California, the American state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has shown what condition a part of France is in.",
+     "walkthrough": "'State of French region' reads as one phrase; split it after 'state', which is an American one.",
+     "definitionFit": "Provence lies in the south-east of France, and this is the adjective for anything from there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +114,41 @@
     "text": "Boy with great expectations, it appears, as singer",
     "enumeration": "5"
    },
-   "solution": "PIPIT"
+   "solution": "PIPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singer",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boy with great expectations",
+       "at": 0,
+       "gives": "PIP",
+       "note": "Pip is the young hero of Dickens's novel Great Expectations"
+      },
+      {
+       "words": "it",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promising lad seems set for a career on stage.",
+     "walkthrough": "'Great expectations' is a Dickens title without its capitals, and the singer is a bird.",
+     "definitionFit": "It is a small songbird of open country, like a lark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "singer"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +162,43 @@
     "text": "Sporting types in Ransome's novel",
     "enumeration": "7"
    },
-   "solution": "OARSMEN"
+   "solution": "OARSMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporting types",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novel",
+       "at": 28,
+       "note": "novel means new, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ransome's",
+       "at": 18,
+       "gives": "RANSOME",
+       "note": "the author Arthur Ransome's surname, without the possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Athletic characters appear in a book by Arthur Ransome.",
+     "walkthrough": "Arthur Ransome wrote the children's boating stories Swallows and Amazons, so 'novel' looks like a book; it is the anagram signal.",
+     "definitionFit": "Rowers compete in boats, as in the Oxford and Cambridge race."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +212,11 @@
     "text": "Jenny, travelling companion for RLS",
     "enumeration": "9"
    },
-   "solution": "ERNESTINE"
+   "solution": "ERNESTINE",
+   "annotationWithheld": {
+    "why": "Clue: 'Jenny, travelling companion for RLS'. The jenny (she-ass) in Stevenson's Travels with a Donkey is Modestine, but the paper's answer is ERNESTINE, which the crossings force; nothing in the clue gives that name.",
+    "clue": "Jenny, travelling companion for RLS"
+   }
   },
   {
    "number": 4,
@@ -118,7 +230,41 @@
     "text": "Fine hand for Bobby getting trophy",
     "enumeration": "11"
    },
-   "solution": "COPPERPLATE"
+   "solution": "COPPERPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bobby",
+       "at": 14,
+       "gives": "COPPER",
+       "note": "a bobby is British slang for a police officer, as is copper"
+      },
+      {
+       "words": "trophy",
+       "at": 28,
+       "gives": "PLATE",
+       "note": "a sporting prize may be a silver plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Applause for young Bobby as he collects his prize.",
+     "definitionFit": "Elegant, looped handwriting, named after the engraved plates that writing manuals were printed from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +278,31 @@
     "text": "Hat over one eye",
     "enumeration": "3"
    },
-   "solution": "LID"
+   "solution": "LID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hat",
+      "at": 0,
+      "meaning": "slang for anything worn on the head"
+     },
+     {
+      "text": "over one eye",
+      "at": 4,
+      "meaning": "the flap of skin that covers the eyeball and blinks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The picture is of a hat at a jaunty angle; cut the clue after 'Hat'.",
+     "definitionFit": "It is slang for headgear, and the cover above each eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +316,48 @@
     "text": "Live thus with married woman",
     "enumeration": "5"
    },
-   "solution": "BESOM"
+   "solution": "BESOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woman",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Live",
+       "at": 0,
+       "gives": "BE",
+       "note": "to live is to be"
+      },
+      {
+       "words": "thus",
+       "at": 5,
+       "gives": "SO",
+       "note": "thus means so, in this way"
+      },
+      {
+       "words": "married",
+       "at": 15,
+       "gives": "M",
+       "note": "M is the genealogical abbreviation for married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to set up home in this manner with somebody's wife.",
+     "walkthrough": "'Married woman' looks like one unit, but only 'woman' is the definition.",
+     "definitionFit": "Beyond being a broom, it is a Scots and northern English term, usually rude, for a female person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "married"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +371,42 @@
     "text": "Support pound in the City",
     "enumeration": "5"
    },
-   "solution": "BASEL"
+   "solution": "BASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "BASE",
+       "note": "what something stands on is its base"
+      },
+      {
+       "words": "pound",
+       "at": 8,
+       "gives": "L",
+       "note": "L, from Latin libra, stands for a pound of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traders in London's financial district prop up sterling.",
+     "walkthrough": "'The City' is London's financial district, but here it is just a city, in Switzerland.",
+     "definitionFit": "It is a place on the Rhine, among the largest in Switzerland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "City"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +420,36 @@
     "text": "Leopards do give one a fright",
     "enumeration": "7"
    },
-   "solution": "STARTLE"
+   "solution": "STARTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give one a fright",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "START LE",
+     "parts": [
+      {
+       "words": "Leopards do",
+       "at": 0,
+       "note": "look at the word Leopards itself and say with which two letters it begins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Big cats are scary.",
+     "walkthrough": "Leopards, as a word, begins with the letters LE: that is what 'Leopards do'.",
+     "definitionFit": "To make a person jump by surprise."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Leopards"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,10 +460,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Manner considered to, have become less extreme",
+    "text": "Manner considered to have become less extreme",
     "enumeration": "9"
    },
-   "solution": "MODERATED"
+   "solution": "MODERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "become less extreme",
+      "at": 26,
+      "note": "'become' is a past participle here, after 'have'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Manner",
+       "at": 0,
+       "gives": "MODE",
+       "note": "a mode is a way of doing something"
+      },
+      {
+       "words": "considered",
+       "at": 7,
+       "gives": "RATED",
+       "note": "judged or reckoned, so rated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's behaviour is thought to have calmed down.",
+     "definitionFit": "Views that have softened towards the middle have done this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "considered"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,6 +511,46 @@
    "clue": {
     "text": "Old man right to bargain for vegetable",
     "enumeration": "7"
+   },
+   "solution": "PARSNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old man",
+       "at": 0,
+       "gives": "PA",
+       "note": "your old man is your father, pa"
+      },
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      },
+      {
+       "words": "bargain",
+       "at": 17,
+       "gives": "SNIP",
+       "note": "a snip is British slang for something bought cheaply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man is correct to haggle over his greens.",
+     "definitionFit": "It is a pale, sweet root, eaten roasted like a carrot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bargain"
+    }
    }
   },
   {
@@ -215,7 +565,31 @@
     "text": "Spade, for example, not kept in shed",
     "enumeration": "7"
    },
-   "solution": "DISCARD"
+   "solution": "DISCARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spade, for example, not kept",
+      "at": 0,
+      "meaning": "a playing card thrown out of the hand; the spade is a suit and not a garden tool"
+     },
+     {
+      "text": "shed",
+      "at": 32,
+      "meaning": "to get rid of or cast off, as a snake does its skin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Spade and shed conjure up a garden, but the spade belongs to a pack of cards and 'shed' is a verb.",
+     "definitionFit": "As a noun it is a card thrown away in play; as a verb it is to throw off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shed"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +603,54 @@
     "text": "Books nothing for one in this paper",
     "enumeration": "5"
    },
-   "solution": "TOMES"
+   "solution": "TOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 14,
+       "note": "one thing given for another is a swap, so a letter is replaced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this paper",
+       "at": 25,
+       "gives": "TIMES",
+       "note": "the crossword appeared in The Times, so the paper is calling itself by name"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "the Roman numeral I is one"
+      },
+      {
+       "words": "nothing",
+       "at": 6,
+       "gives": "O",
+       "note": "O looks like a zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader gets no reservations from the newspaper for a single person.",
+     "definitionFit": "They are volumes, especially large and scholarly ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Books"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +664,41 @@
     "text": "Such a clause provides for a real cost change",
     "enumeration": "9"
    },
-   "solution": "ESCALATOR"
+   "solution": "ESCALATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a clause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 39,
+       "note": "to change something is to alter it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a real cost",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contract term lets the price move when expenses genuinely move.",
+     "walkthrough": "The whole sentence also describes what this contract term does, so the wordplay helps the definition along.",
+     "definitionFit": "In a contract, this type of provision lets the price rise along with costs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +718,35 @@
      }
     ]
    },
-   "solution": "CHARLESLAMB"
+   "solution": "CHARLESLAMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhat unreliable writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Somewhat unreliable writer",
+       "at": 0,
+       "note": "'somewhat' asks for a part of 'unreliable': inside it is ELIA, the pen name of an English essayist"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Part of 'unreliable' is ELIA, the name under which this author published his Essays of Elia.",
+     "definitionFit": "The essayist signed himself Elia, a name found within 'unreliable'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Somewhat"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +760,41 @@
     "text": "Admit nothing to opponents at card table",
     "enumeration": "3"
    },
-   "solution": "OWN"
+   "solution": "OWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 6,
+       "gives": "O",
+       "note": "O looks like a zero, nothing"
+      },
+      {
+       "words": "opponents at card table",
+       "at": 17,
+       "gives": "WN",
+       "note": "West and North sit in opposing pairs at bridge, so W and N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Card players are giving away no secrets to the other side.",
+     "definitionFit": "To confess to something, as when a person says they did it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opponents"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +808,41 @@
     "text": "Drunken class to be found in these bars",
     "enumeration": "9"
    },
-   "solution": "OBSTACLES"
+   "solution": "OBSTACLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bars",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Drunken",
+       "at": 0,
+       "note": "a drunken person staggers about, so the letters are unsteady and change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "class to be",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tipsy pupils are drinking in the local pubs.",
+     "walkthrough": "The bars seem to be pubs, and 'to be' looks like grammar, but 'to be' is part of the anagram.",
+     "definitionFit": "Things that block the way, as a bar across a road does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +856,65 @@
     "text": "Charge a lot to inform people in it",
     "enumeration": "11"
    },
-   "solution": "IMPEACHMENT"
+   "solution": "IMPEACHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 33,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a lot",
+         "at": 7,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand, a large number"
+        },
+        {
+         "words": "to inform",
+         "at": 13,
+         "gives": "PEACH",
+         "note": "to peach is old slang for informing on somebody"
+        },
+        {
+         "words": "people",
+         "at": 23,
+         "gives": "MEN",
+         "note": "people in general, men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm should bill heavily for telling those involved what is going on.",
+     "walkthrough": "'Charge a lot' sounds like high prices, but the charge is an accusation and 'a lot' is a Roman thousand.",
+     "definitionFit": "It is a formal accusation, especially one against a public official."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Charge"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +934,41 @@
      }
     ]
    },
-   "solution": "HARDLINER"
+   "solution": "HARDLINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uncompromising type",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Difficult",
+       "at": 0,
+       "gives": "HARD",
+       "note": "a difficult task is a hard one"
+      },
+      {
+       "words": "craft",
+       "at": 10,
+       "gives": "LINER",
+       "note": "a liner is a large passenger ship, a craft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn person finds this skill tricky to learn.",
+     "definitionFit": "Someone who sticks rigidly to a policy and will not bend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 17,
@@ -338,6 +981,31 @@
    "clue": {
     "text": "One who defends no prison-builder, said Lovelace",
     "enumeration": "11"
+   },
+   "solution": "STONEWALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who defends",
+      "at": 0,
+      "meaning": "a batsman in cricket, or a politician, who blocks everything and gives nothing away"
+     },
+     {
+      "text": "no prison-builder, said Lovelace",
+      "at": 16,
+      "meaning": "the poet Richard Lovelace wrote that masonry barriers 'do not a prison make'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Richard Lovelace's poem To Althea, from Prison says 'Stone walls do not a prison make', so whoever builds those is no prison-builder.",
+     "definitionFit": "A blocking batsman or evasive speaker is one; taken literally, it is someone making the barriers Lovelace said make no prison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "defends"
+    }
    }
   },
   {
@@ -352,7 +1020,42 @@
     "text": "Settlement far away for striking picket",
     "enumeration": "7"
    },
-   "solution": "OUTPOST"
+   "solution": "OUTPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settlement far away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "striking",
+       "at": 24,
+       "gives": "OUT",
+       "note": "workers who are striking are out"
+      },
+      {
+       "words": "picket",
+       "at": 33,
+       "gives": "POST",
+       "note": "a picket is a pointed stake or post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Union members at the gate are nowhere near a deal.",
+     "walkthrough": "'Settlement' reads as the end of a dispute, but it is a place where people live.",
+     "definitionFit": "A remote station or small colony at the edge of a territory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Settlement"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +1069,31 @@
     "text": "Colour of some roses potted for one",
     "enumeration": "3"
    },
-   "solution": "RED"
+   "solution": "RED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour of some roses",
+      "at": 0,
+      "meaning": "the shade of the rose that Lancaster wore or lovers send"
+     },
+     {
+      "text": "potted for one",
+      "at": 21,
+      "meaning": "in snooker, the cue game, a ball of this kind scores a single point when knocked into a pocket"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Potted' suggests a gardener with roses, but the pot is a snooker shot worth one point.",
+     "definitionFit": "Many roses are this shade, and so is the snooker ball that earns one point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "potted"
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +1107,41 @@
     "text": "A silver collection, for a change",
     "enumeration": "7"
    },
-   "solution": "REVISAL"
+   "solution": "REVISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a change",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "collection",
+       "at": 9,
+       "note": "a collection is an assortment, so the letters are taken as a heap in no fixed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A silver",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The church plate is passed round for coins.",
+     "walkthrough": "'Change' suggests the coins in the plate, but it means an alteration.",
+     "definitionFit": "It is an amendment, the act of revising something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1155,53 @@
     "text": "Could be Thoreau and his craft? No, her's!",
     "enumeration": "9"
    },
-   "solution": "AUTHORESS"
+   "solution": "AUTHORESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be Thoreau and his craft? No, her's!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Could be",
+         "at": 0,
+         "note": "what something could be is another form it might take, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Thoreau",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "craft",
+       "at": 25,
+       "gives": "SS",
+       "note": "SS, for steamship, is the abbreviation before a ship's name"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The trade in question might be that of Thoreau, except that it belongs to a woman.",
+     "walkthrough": "'Could be' makes AUTHORE from THOREAU, and the craft is a ship, SS. The whole clue then points to Thoreau's trade as practised by a woman.",
+     "definitionFit": "Thoreau wrote for a living; 'her's' makes the writer female."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1215,50 @@
     "text": "One among forwards familiar to expert",
     "enumeration": "5"
    },
-   "solution": "ONION"
+   "solution": "ONION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "familiar to expert",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 4,
+       "note": "to be among things is to be in the midst of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forwards",
+       "at": 10,
+       "gives": "ONON",
+       "note": "to go forward is to go on; the plural asks for it twice"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral I is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single player in the rugby pack is well known to a specialist.",
+     "walkthrough": "In British idiom, someone expert in a subject 'knows their onions'.",
+     "definitionFit": "British experts are said to know theirs, so this vegetable is well known to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forwards"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1272,29 @@
     "text": "Demolish flat",
     "enumeration": "5"
    },
-   "solution": "LEVEL"
+   "solution": "LEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demolish",
+      "at": 0,
+      "meaning": "to raze a building to the ground"
+     },
+     {
+      "text": "flat",
+      "at": 9,
+      "meaning": "even, with no slope"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to raze to the ground; as an adjective, smooth and even."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 23,
@@ -442,7 +1314,31 @@
      }
     ]
    },
-   "solution": "LAYBY"
+   "solution": "LAYBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop, by the way",
+      "at": 0,
+      "meaning": "in Britain, a place at the side of the road where drivers can pull in; 'the way' is the road"
+     },
+     {
+      "text": "save for the future",
+      "at": 22,
+      "meaning": "to put something aside, as money for later"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'By the way' poses as a casual aside, but it literally means beside the road.",
+     "definitionFit": "The noun is a British roadside parking place; as two words, the verb is to put aside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 24,
@@ -453,8 +1349,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "In card game, high card's. appearing",
+    "text": "In card game, high card's appearing",
     "enumeration": "7"
+   },
+   "solution": "LOOKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appearing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "card game",
+       "at": 3,
+       "gives": "LOO",
+       "note": "loo is an old gambling game played with cards"
+      },
+      {
+       "words": "high card",
+       "at": 14,
+       "gives": "KING",
+       "note": "a king is one of the top cards in a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A valuable card turns up during play.",
+     "definitionFit": "Seeming: a person appearing tired is one who seems so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "appearing"
+    }
    }
   },
   {
@@ -468,6 +1399,11 @@
    "clue": {
     "text": "She's done this-this way in Irish counties",
     "enumeration": "3"
+   },
+   "solution": "GAL",
+   "annotationWithheld": {
+    "why": "Clue as held and as scanned: \"She's done this this way in Irish counties\". GAL (She; Galway) fits the crossings, but 'done this' and the plural 'counties' have no job in any parse found.",
+    "clue": "She's done this-this way in Irish counties"
    }
   },
   {
@@ -482,7 +1418,41 @@
     "text": "Men stay out, with this pardon",
     "enumeration": "7"
    },
-   "solution": "AMNESTY"
+   "solution": "AMNESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pardon",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean astray or disordered, so letters go out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Men stay",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reprieve lets the prisoners remain at liberty.",
+     "walkthrough": "The whole clue also describes the result: with this pardon, the freed men stay out of prison.",
+     "definitionFit": "It is an official act of forgiveness, often for political offences."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 27,
@@ -493,7 +1463,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Demonstration-of models?",
+    "text": "Demonstration of models?",
     "enumeration": "3-2",
     "separators": [
      {
@@ -502,7 +1472,35 @@
      }
     ]
    },
-   "solution": "SITIN"
+   "solution": "SITIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demonstration of models?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Demonstration of models?",
+       "at": 0,
+       "note": "the demonstration is a protest, and artists' models are people who pose, often in a chair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Posing for an artist is called sitting, so models would naturally hold this kind of protest; the surface suggests a product display.",
+     "definitionFit": "Protesters occupy a place and refuse to leave; models, who sit for artists, would suit it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Demonstration"
+    }
+   }
   },
   {
    "number": 28,
@@ -516,7 +1514,53 @@
     "text": "Generously give Latin book to colleague",
     "enumeration": "9"
    },
-   "solution": "LIBERALLY"
+   "solution": "LIBERALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "give",
+       "at": 11,
+       "note": "giving one thing hands it over to be attached to another"
+      },
+      {
+       "text": "to",
+       "at": 27,
+       "note": "what is handed to something ends up next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latin book",
+       "at": 16,
+       "gives": "LIBER",
+       "note": "liber is the Latin word for book"
+      },
+      {
+       "words": "colleague",
+       "at": 30,
+       "gives": "ALLY",
+       "note": "someone who works alongside you is an ally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be kind and hand over a Virgil to the person at the next desk.",
+     "definitionFit": "In an open-handed way, as butter may be spread thickly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "give"
+    }
+   }
   }
  ]
 }
