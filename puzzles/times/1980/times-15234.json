@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "STAGECRAFT",
    "2-down": "TREMOR",
@@ -48,6 +48,9 @@
    "27-across": "SHRINKAGES"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,42 @@
     "text": "Skill in producing Show Boat ?",
     "enumeration": "10"
    },
-   "solution": "STAGECRAFT"
+   "solution": "STAGECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skill in producing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Show",
+       "at": 19,
+       "gives": "STAGE",
+       "note": "to show a play is to stage it"
+      },
+      {
+       "words": "Boat",
+       "at": 24,
+       "gives": "CRAFT",
+       "note": "a boat is a craft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has the talent needed to mount the musical Show Boat.",
+     "walkthrough": "Show Boat is a famous musical, but its title has to be split into two separate words.",
+     "definitionFit": "The know-how of putting on plays is what a theatre director or producer needs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Boat"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +113,34 @@
     "text": "It's no great shakes",
     "enumeration": "6"
    },
-   "solution": "TREMOR"
+   "solution": "TREMOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's no great shakes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's no great shakes",
+       "at": 0,
+       "note": "the idiom means nothing special, but take the shakes literally: a movement of the ground or hand that is not a great one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A slight earthquake or a trembling of the hand is a small shake, not a great one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shakes"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +154,29 @@
     "text": "Millers or organists?",
     "enumeration": "8"
    },
-   "solution": "GRINDERS"
+   "solution": "GRINDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Millers",
+      "at": 0,
+      "meaning": "people who crush corn into flour"
+     },
+     {
+      "text": "organists?",
+      "at": 11,
+      "meaning": "street musicians who turn the handle of a barrel organ"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Corn is ground in a mill, and the player of a barrel organ in the street is an organ-grinder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "organists"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +196,43 @@
      }
     ]
    },
-   "solution": "CHAPFALLEN"
+   "solution": "CHAPFALLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellow down in the mouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "CHAP",
+       "note": "a fellow is a chap, British informal for a man"
+      },
+      {
+       "words": "down",
+       "at": 7,
+       "gives": "FALLEN",
+       "note": "something that is down has fallen"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man is looking thoroughly miserable.",
+     "walkthrough": "The first two words build the answer, and the idiom 'down in the mouth' supplies its meaning. A chap is also a jaw, so the literal sense is a dropped jaw.",
+     "definitionFit": "Dejected, literally with the jaw (an old sense of chap) hanging, just as a gloomy person's mouth droops."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fellow"
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +246,30 @@
     "text": "Team, with plenty of shooting potential?",
     "enumeration": "7"
    },
-   "solution": "ARSENAL"
+   "solution": "ARSENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Team",
+      "at": 0,
+      "meaning": "a football club from north London"
+     },
+     {
+      "text": "plenty of shooting potential?",
+      "at": 11,
+      "meaning": "a store of guns and ammunition"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The London football club took its name from a weapons works, and any weapons store could supply a lot of shooting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +283,34 @@
     "text": "Katharine's final condition .",
     "enumeration": "4"
    },
-   "solution": "TAME"
+   "solution": "TAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Katharine's final condition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Katharine's final condition",
+       "at": 0,
+       "note": "Katharine is the heroine of a Shakespeare comedy about a bad-tempered woman; say how her husband leaves her by the last act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Katharine makes one last stipulation, or lies gravely ill.",
+     "definitionFit": "In The Taming of the Shrew, Katharine ends the play broken in and obedient."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +324,32 @@
     "text": "Housman wrote of one",
     "enumeration": "8"
    },
-   "solution": "SALOPIAN"
+   "solution": "SALOPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housman wrote of one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Housman wrote of one",
+       "at": 0,
+       "note": "the poet A. E. Housman is famous for a collection about a lad from an English county; find the name for a native of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Housman's best-known book is A Shropshire Lad, and Salop is an old name for Shropshire, a county on the Welsh border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -174,6 +372,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GAMEANDSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doubles the victory ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doubles the victory ?",
+       "at": 0,
+       "note": "think of tennis, and of the umpire's call when a single winning point brings two wins at once"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Doubles' is a verb: the last point of a set wins two things together. It also hints at tennis, where there are doubles matches.",
+     "definitionFit": "A tennis umpire announces this when winning one unit of play also wins the larger unit, so the victory is twofold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Doubles"
+    }
    }
   },
   {
@@ -185,10 +412,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Prepare girl for war service \"at sea",
+    "text": "Prepare girl for war service at sea",
     "enumeration": "6"
    },
-   "solution": "ARMADA"
+   "solution": "ARMADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "war service at sea",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prepare",
+       "at": 0,
+       "gives": "ARM",
+       "note": "to prepare for a fight is to arm"
+      },
+      {
+       "words": "girl",
+       "at": 8,
+       "gives": "ADA",
+       "note": "Ada is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is being trained to join the navy in wartime.",
+     "definitionFit": "A fleet of warships is a fighting force that serves on the sea, like the Spanish one of 1588."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +463,35 @@
     "text": "They have big bills for fish",
     "enumeration": "8"
    },
-   "solution": "PELICANS"
+   "solution": "PELICANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have big bills for fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have big bills for fish",
+       "at": 0,
+       "note": "the bills are not from the fishmonger: think of the part of a bird that does the catching"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people spend a fortune at the fishmonger's.",
+     "definitionFit": "These water birds scoop up fish in enormous pouched beaks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bills"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +505,35 @@
     "text": "Who's needed for all-in wrestling?",
     "enumeration": "8"
    },
-   "solution": "EVERYONE"
+   "solution": "EVERYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's needed for all-in wrestling?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who's needed for all-in wrestling?",
+       "at": 0,
+       "note": "all-in wrestling is the kind with few rules; here take it as wrestling with all of the people in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promoter asks which fighters must turn up for a no-holds-barred bout.",
+     "definitionFit": "If all are in the wrestling, then not a single person may be left out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all-in"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +547,35 @@
     "text": "But he was not so wooden as an actor",
     "enumeration": "4"
    },
-   "solution": "TREE"
+   "solution": "TREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But he was not so wooden as an actor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But he was not so wooden as an actor",
+       "at": 0,
+       "note": "a wooden actor is stiff and lifeless; this famous stage actor was not, though his surname suggests he should be made of timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stiff in life came alive on the stage.",
+     "definitionFit": "Sir Herbert Beerbohm Tree was a leading London actor-manager around 1900, whose surname is something truly wooden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wooden"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +595,42 @@
      }
     ]
    },
-   "solution": "TURTLEDOVE"
+   "solution": "TURTLEDOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a swimmer",
+       "at": 6,
+       "gives": "TURTLE",
+       "note": "a turtle is an animal that swims in the sea"
+      },
+      {
+       "words": "took a dive in America",
+       "at": 17,
+       "gives": "DOVE",
+       "note": "dove is the American past tense of dive, where the British say dived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman out swimming plunged into American waters.",
+     "walkthrough": "The second part is a past-tense verb, so do not read it as another bird.",
+     "definitionFit": "It is a small wild pigeon known for its soft cooing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bird"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +644,43 @@
     "text": "And a tip to a change of environment?",
     "enumeration": "10"
    },
-   "solution": "ADAPTATION"
+   "solution": "ADAPTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And a tip to a change of environment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change of environment",
+       "at": 15,
+       "note": "a change of surroundings moves things from their usual places, so letters take up new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And a tip to a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some advice is offered to anyone moving to new surroundings.",
+     "walkthrough": "The last words do double service, as the anagram signal and as a nudge to the meaning: living things must adjust when their surroundings alter.",
+     "definitionFit": "Adjusting to new surroundings is the advice one would give to anyone whose environment changes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tip"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +694,42 @@
     "text": "No artist in trouble with this passage",
     "enumeration": "10"
    },
-   "solution": "TRANSITION"
+   "solution": "TRANSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this passage",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble with",
+       "at": 13,
+       "note": "where there is trouble with something it is in disorder, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No artist in",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every painter or musician copes easily with a certain section of a work.",
+     "walkthrough": "'in trouble' reads as one phrase, but 'in' belongs to the letters to be rearranged.",
+     "definitionFit": "A passage from one state or place to another is a changeover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +743,56 @@
     "text": "End of order is only a meat ball",
     "enumeration": "7"
    },
-   "solution": "RISSOLE"
+   "solution": "RISSOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a meat ball",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End of",
+         "at": 0,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "order",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 13,
+       "gives": "IS"
+      },
+      {
+       "words": "only",
+       "at": 16,
+       "gives": "SOLE",
+       "note": "sole means being the only one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last thing a diner asks for is just one ball of mince.",
+     "definitionFit": "Minced meat shaped into a ball or patty and fried is sold under this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +812,43 @@
      }
     ]
    },
-   "solution": "SAWMILLS"
+   "solution": "SAWMILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplying cut-price timber",
+      "at": 24,
+      "note": "describes what these places do, though the grid wants the places themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Understood'",
+       "at": 0,
+       "gives": "SAW",
+       "note": "to see a point is to understand it, so understood is saw"
+      },
+      {
+       "words": "economist's",
+       "at": 12,
+       "gives": "MILLS",
+       "note": "John Stuart Mill was a Victorian economist, and the 's adds its S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Apparently an expert on money is selling wood at a discount.",
+     "definitionFit": "Logs are cut into planks at such works, which supply timber; 'cut-price' puns on the cutting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cut-price"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +862,33 @@
     "text": "Servicemen hear unlikely, tales",
     "enumeration": "7"
    },
-   "solution": "MARINES"
+   "solution": "MARINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servicemen hear unlikely, tales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Servicemen hear unlikely, tales",
+       "at": 0,
+       "note": "a traditional retort to a tall story says to go and tell it to a certain body of troops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers sit listening to far-fetched stories.",
+     "definitionFit": "'Tell that to the marines' is what people say to a story too unlikely to believe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +902,59 @@
     "text": "Island post — first-class set-up on the Suez Canal",
     "enumeration": "8"
    },
-   "solution": "ISMAILIA"
+   "solution": "ISMAILIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Suez Canal",
+      "at": 33,
+      "note": "says where the place is, leaving the place itself to be named"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Island",
+       "at": 0,
+       "gives": "IS"
+      },
+      {
+       "words": "post",
+       "at": 7,
+       "gives": "MAIL",
+       "note": "the post is British for the mail"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set-up",
+         "at": 26,
+         "note": "in a down entry, set up means standing upwards, so letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first-class",
+         "at": 14,
+         "gives": "AI",
+         "note": "A1, meaning first-class, is written with the figure as a letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excellent mail service has been established on an island in the Suez Canal.",
+     "definitionFit": "This Egyptian city stands about halfway along the Suez Canal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first-class"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +968,35 @@
     "text": "He has no consideration for his betters",
     "enumeration": "7"
    },
-   "solution": "WELSHER"
+   "solution": "WELSHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has no consideration for his betters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has no consideration for his betters",
+       "at": 0,
+       "note": "the betters are people placing bets, and a consideration can be a payment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rude man shows no respect to his social superiors.",
+     "definitionFit": "A bookmaker who fails to pay out gives no money to those who bet with him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "betters"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1010,35 @@
     "text": "High life not for these Scots?",
     "enumeration": "10"
    },
-   "solution": "LOWLANDERS"
+   "solution": "LOWLANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High life not for these Scots?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High life not for these Scots?",
+       "at": 0,
+       "note": "high life is not luxury here but living at altitude: think which part of Scotland has no mountains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain Scottish people shun luxury and parties.",
+     "definitionFit": "Scots from the flatter south and east do not live high up as Highlanders do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "High"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1052,28 @@
     "text": "New wine that shouldn't be ..missed",
     "enumeration": "4"
    },
-   "solution": "MUST"
+   "solution": "MUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New wine",
+      "at": 0,
+      "meaning": "grape juice that has not finished fermenting"
+     },
+     {
+      "text": "that shouldn't be ..missed",
+      "at": 9,
+      "meaning": "something essential to see or do"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Unfermented grape juice has this name, and so informally does an experience everybody ought to have."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1087,40 @@
     "text": "Tried hard to confuse the voters.",
     "enumeration": "6"
    },
-   "solution": "STROVE"
+   "solution": "STROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tried hard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to confuse",
+       "at": 11,
+       "note": "to confuse things is to muddle their order, so letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "voters",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slippery politician made every effort to baffle the electorate.",
+     "definitionFit": "To strive is to make a great effort, and this is its past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1134,35 @@
     "text": "They exercise their powers of penetration",
     "enumeration": "8"
    },
-   "solution": "DRILLERS"
+   "solution": "DRILLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They exercise their powers of penetration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They exercise their powers of penetration",
+       "at": 0,
+       "note": "penetration suggests sharp insight, but here it is physical: people or tools that make holes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shrewd thinkers use their keen insight.",
+     "definitionFit": "People boring for oil get through solid rock; 'exercise' also hints at military training."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "penetration"
+    }
+   }
   },
   {
    "number": 24,
@@ -424,7 +1176,43 @@
     "text": "Employ sound farm animals",
     "enumeration": "4"
    },
-   "solution": "EWES"
+   "solution": "EWES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "farm animals",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EWES",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 7,
+       "note": "sound tells you to go by the noise a word makes and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Employ",
+       "at": 0,
+       "gives": "USE",
+       "note": "to employ something is to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer is advised to put healthy livestock to work.",
+     "definitionFit": "Female sheep are kept on farms for wool and lambs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1226,35 @@
     "text": "Something coming down the line",
     "enumeration": "8"
    },
-   "solution": "HEIRLOOM"
+   "solution": "HEIRLOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something coming down the line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something coming down the line",
+       "at": 0,
+       "note": "not a railway or telephone line but a line of descent, the family tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train is approaching along the track.",
+     "definitionFit": "A treasured possession is handed down through a family line from one generation to the next."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 26,
@@ -452,7 +1268,30 @@
     "text": "Capacity for reading",
     "enumeration": "6"
    },
-   "solution": "VOLUME"
+   "solution": "VOLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capacity",
+      "at": 0,
+      "meaning": "the amount of space inside a container"
+     },
+     {
+      "text": "for reading",
+      "at": 9,
+      "meaning": "describes a book, the thing meant to be read"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The amount a vessel can hold is measured this way, and a book is something for reading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Capacity"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1305,35 @@
     "text": "Shortcomings of contractors?",
     "enumeration": "10"
    },
-   "solution": "SHRINKAGES"
+   "solution": "SHRINKAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortcomings of contractors?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shortcomings of contractors?",
+       "at": 0,
+       "note": "contractors are not builders here but things that contract, which end by becoming short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Building firms have their failings.",
+     "definitionFit": "Things that contract become smaller, so their coming up short is a loss of size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "contractors"
+    }
+   }
   }
  ]
 }
