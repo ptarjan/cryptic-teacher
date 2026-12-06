@@ -2954,6 +2954,7 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None):
                  or (cold_solvable(p) and p["id"] not in solve_blocked))
             and (not only or p["series"] in only)]
     todo = without_copies(todo, rows, index)
+    todo = without_reprint_twins(todo)
     return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
 
 
@@ -2988,10 +2989,35 @@ def without_copies(todo, rows, index=None, read=None):
             row = by_id.get(other)
             if row is None or row.get("hasSolutions") or row.get("annotated") or row.get("modelPartial"):
                 return True
-            return other in cold and (other.startswith("book-"), other) < (pid.startswith("book-"), pid)
+            return other in cold and copy_rank(other) < copy_rank(pid)
         if not clues_only.copy_of(puzzle, index, original):
             kept.append(p)
     return kept
+
+
+def copy_rank(pid):
+    """Which of two unsolved copies of one puzzle is solved: the smaller rank,
+    a newspaper id before a book's, then the smaller id."""
+    return (pid.startswith("book-"), pid)
+
+
+def without_reprint_twins(todo):
+    """`todo` less each cold-solve row whose known reprint partner (clue_index.REPRINTS)
+    is a cold solve in `todo` that ranks first (copy_rank): of a pair both unsolved
+    only one is solved, and tools/carry_reprint_answers.py gives the other its
+    answers when that one is filed (puzzle_worker.sh worker_carry), so the
+    newspaper's copy is solved and the book's takes them. A row whose partner is
+    not queued stays."""
+    import clue_index
+    cold = {p["id"] for p in todo if not p.get("hasSolutions") and not p.get("modelPartial")}
+    partners = {}
+    for pair in clue_index.REPRINTS:
+        a, b = sorted(pair)
+        partners.setdefault(a, set()).add(b)
+        partners.setdefault(b, set()).add(a)
+    return [p for p in todo
+            if p["id"] not in cold
+            or not any(o in cold and copy_rank(o) < copy_rank(p["id"]) for o in partners.get(p["id"], ()))]
 
 
 def read_listed(pid):

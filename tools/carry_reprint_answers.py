@@ -53,30 +53,40 @@ def plan(only=()):
     return todo, notes
 
 
+def carry(only=(), write=False, err=sys.stderr):
+    """Carry what plan(only) finds; with `write`, write each carried file.
+
+    ([(target id, source id, origin)] carried, or only listed when not `write`,
+    [notes]). A copy that cannot be written (provenance findings, a refused
+    write) is named on `err` and left out of the list; the others still go."""
+    todo, notes = plan(only)
+    done = []
+    for tid, (sid, new, path) in sorted(todo.items()):
+        if write:
+            before = set(provenance.check(read_puzzle_file(path)))
+            if set(provenance.check(new)) - before:
+                print(f"{tid}: provenance findings after carrying from {sid}, left", file=err)
+                continue
+            try:
+                write_puzzle_file(path, new)
+            except puzzle_integrity.RefusedWrite as why:
+                print(f"{tid}: write refused: {why}", file=err)
+                continue
+        done.append((tid, sid, new["solutions"]["origin"]))
+    return done, notes, len(todo)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("ids", nargs="*", help="only the pairs naming these ids")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args(argv)
-    todo, notes = plan(a.ids)
-    done = 0
-    for tid, (sid, new, path) in sorted(todo.items()):
-        origin = new["solutions"]["origin"]
-        if a.write:
-            before = set(provenance.check(read_puzzle_file(path)))
-            if set(provenance.check(new)) - before:
-                print(f"{tid}: provenance findings after carrying from {sid}, left", file=sys.stderr)
-                continue
-            try:
-                write_puzzle_file(path, new)
-            except puzzle_integrity.RefusedWrite as err:
-                print(f"{tid}: write refused: {err}", file=sys.stderr)
-                continue
-        done += 1
+    done, notes, found = carry(a.ids, a.write)
+    for tid, sid, origin in done:
         print(f"{tid} <- {sid} ({origin})")
     for n in notes:
         print(n, file=sys.stderr)
-    print(f"{'carried' if a.write else 'would carry'} {done} of {len(todo)}")
+    print(f"{'carried' if a.write else 'would carry'} {len(done)} of {found}")
     return 0
 
 

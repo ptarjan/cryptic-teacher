@@ -43,6 +43,8 @@
 WORKER_BATCH_ON=""
 WORKER_BATCH_IDS=()
 declare -gA WORKER_BATCH_POST=()
+# id -> the reprint partners worker_carry gave answers to, committed with it.
+declare -gA WORKER_CARRIED=()
 
 worker_sid() { local sid _; [ -s "$1" ] && read -r sid _ <"$1" && printf '%s\n' "$sid"; }
 worker_kind() { local _ kind=""; [ -s "$1" ] && read -r _ kind _ <"$1"; printf '%s\n' "$kind"; }
@@ -635,7 +637,30 @@ puzzle_specs() {   # id array-name
   local -n _specs="$2"
   _specs=("$(puzzle_spec "$1")")
   [ -n "$(git ls-files -- "$(clues_spec "$1")")" ] && _specs+=("$(clues_spec "$1")")
+  local c
+  for c in ${WORKER_CARRIED[$1]:-}; do _specs+=("$(puzzle_spec "$c")"); done
   return 0
+}
+# Give the reprint partner of puzzle $1 its answers in the same step
+# (tools/carry_reprint_answers.py, the one implementation): the file the burn
+# is about to commit and its partner's go in one commit (puzzle_specs). Never
+# fails: a carry that errors leaves the puzzle's own commit as it was, and a
+# partner it wrote is put back by discard_carried if that commit does not happen.
+worker_carry() {   # id
+  local out c
+  WORKER_CARRIED[$1]=""
+  out=$(python3 tools/carry_reprint_answers.py --write "$1" 2>/dev/null) || return 0
+  for c in $(awk -v id="$1" '$2 == "<-" && $1 != id { print $1 }' <<<"$out"); do
+    WORKER_CARRIED[$1]+="${WORKER_CARRIED[$1]:+ }$c"
+    echo "  [$1] carried its answers to its reprint $c" >&2
+  done
+  return 0
+}
+# Put back the partners worker_carry wrote for $1, so none is left dirty.
+discard_carried() {   # id
+  local c
+  for c in ${WORKER_CARRIED[$1]:-}; do restore_puzzle "$c"; done
+  WORKER_CARRIED[$1]=""
 }
 # Put one puzzle's file, and a clues-only file promoted from it, back as HEAD
 # has them, including a copy written to a new folder.
@@ -704,6 +729,7 @@ worker_salvage() {
 discard_puzzle() {
   worker_salvage "$1"
   restore_puzzle "$1"
+  discard_carried "$1"
   { python3 tools/own_rows.py revert "$1" && python3 tools/discard_clue_rows.py "$1"; } ||
     alert "$WORKER_JOB could not put back $1's rows of tools/fetch_puzzle.py after discarding it; the sweep at the end of the run may carry rows its file does not show."
 }
@@ -1444,17 +1470,20 @@ _worker_finish() {
     WORKER_BATCH_POST[$id]="${partial:+p}|$verdict|$pending"
     return 0
   fi
+  worker_carry "$id"
   index_lock
   local out
   local -a spec
   puzzle_specs "$id" spec
   if ! out=$(stage_puzzle "$id" 2>&1); then
     index_unlock
+    discard_carried "$id"
     alert "$WORKER_JOB could not stage $id's rows of tools/fetch_puzzle.py, so $what $id is not committed: $(printf '%s' "$out" | tail -5)"
     return 1
   fi
   # shellcheck disable=SC2046  # one path per line, none with a space
-  worker_commit "$what $id" "${spec[@]}" $(python3 tools/own_rows.py paths) || return 1
+  worker_commit "$what $id" "${spec[@]}" $(python3 tools/own_rows.py paths) || { discard_carried "$id"; return 1; }
+  WORKER_CARRIED[$id]=""
   worker_settle "$id" "${partial:+p}" "$verdict" "$pending"
   echo "committed $what $id"
   return 0
@@ -1488,6 +1517,7 @@ worker_commit_batch() {   # what
   local -a ids=("${WORKER_BATCH_IDS[@]}") specs=() one
   WORKER_BATCH_IDS=()
   [ "${#ids[@]}" -gt 0 ] || return 0
+  for id in "${ids[@]}"; do worker_carry "$id"; done
   index_lock
   for id in "${ids[@]}"; do
     puzzle_specs "$id" one
@@ -1495,6 +1525,7 @@ worker_commit_batch() {   # what
   done
   if ! out=$(stage_puzzles "${ids[@]}" 2>&1); then
     index_unlock
+    for id in "${ids[@]}"; do discard_carried "$id"; done
     alert "$WORKER_JOB could not stage ${ids[*]}'s files or rows of tools/fetch_puzzle.py, so $what ${ids[*]} is not committed: $(printf '%s' "$out" | tail -5)"
     return 1
   fi
@@ -1515,8 +1546,12 @@ worker_commit_batch() {   # what
     WORKER_COMMIT_BODY="$(printf '%s' "${named[*]}" | fold -s -w 72)"
   fi
   # shellcheck disable=SC2046  # one path per line, none with a space
-  worker_commit "$subject" "${specs[@]}" $(python3 tools/own_rows.py paths) || return 1
+  if ! worker_commit "$subject" "${specs[@]}" $(python3 tools/own_rows.py paths); then
+    for id in "${ids[@]}"; do discard_carried "$id"; done
+    return 1
+  fi
   for id in "${ids[@]}"; do
+    WORKER_CARRIED[$id]=""
     post="${WORKER_BATCH_POST[$id]}"
     worker_settle "$id" "${post%%|*}" "$(cut -d'|' -f2 <<<"$post")" "${post#*|*|}"
     echo "committed $what $id"

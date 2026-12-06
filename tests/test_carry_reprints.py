@@ -47,4 +47,41 @@ run((
     ("two unsolved carry nothing", R.carried(unsolved, puzzle("book-2", "unsolved", [None, None])), None),
     ("a model never replaces a model", R.carried(model, puzzle("x-1", "model", ["CAT", "DOG"])), None),
 ))
+
+# The burn's queue solves one of a both-unsolved reprint pair, the newspaper's copy.
+import prereset_plan as P
+import carry_reprint_answers as C
+
+
+def row(pid, solved=False):
+    return {"id": pid, "hasSolutions": solved}
+
+
+def ids(rows):
+    return sorted(r["id"] for r in rows)
+
+
+run((
+    ("both unsolved: the newspaper's copy is solved",
+     ids(P.without_reprint_twins([row("book-43065"), row("sundaytimes-2520")])), ["sundaytimes-2520"]),
+    ("both unsolved, either order",
+     ids(P.without_reprint_twins([row("sundaytimes-2520"), row("book-43065")])), ["sundaytimes-2520"]),
+    ("a partner not queued leaves the row", ids(P.without_reprint_twins([row("book-43065")])), ["book-43065"]),
+    ("an answered row is never dropped",
+     ids(P.without_reprint_twins([row("book-43065", True), row("sundaytimes-2520")])),
+     ["book-43065", "sundaytimes-2520"]),
+    ("a row with no partner stays", ids(P.without_reprint_twins([row("azed-1")])), ["azed-1"]),
+))
+
+# carry() reports what plan() finds, so the burn's worker_carry (which runs the
+# script for the puzzle it files) and the sweep share the one implementation.
+real_plan = C.plan
+C.plan = lambda only=(): ({"book-1": ("sundaytimes-1", got, Path("/nonexistent/book-1.json"))}, ["a note"])
+done, notes, found = C.carry(["book-1"])
+run((
+    ("carry lists the target, source and origin", done, [("book-1", "sundaytimes-1", "model")]),
+    ("carry passes the notes on", notes, ["a note"]),
+    ("carry counts what plan found", found, 1),
+))
+C.plan = real_plan
 sys.exit(1 if fails else 0)
