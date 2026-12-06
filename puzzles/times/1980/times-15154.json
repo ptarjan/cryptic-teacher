@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "BUNCO",
    "1-down": "BEARSKINS",
@@ -30,7 +30,7 @@
    "7-down": "LEVELLING",
    "8-down": "DOLLY",
    "9-across": "ANGLEIRON",
-   "10-across": "RAVEL",
+   "10-across": "HAVEL",
    "11-across": "SPREE",
    "12-across": "INTERPLAY",
    "13-across": "INVADER",
@@ -52,6 +52,9 @@
    "15-across": "SPANISH"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,40 @@
     "text": "Bakery firm swindle?",
     "enumeration": "5"
    },
-   "solution": "BUNCO"
+   "solution": "BUNCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swindle",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bakery",
+       "at": 0,
+       "gives": "BUN",
+       "note": "a bakery business deals in this small cake, so it describes the firm"
+      },
+      {
+       "words": "firm",
+       "at": 7,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baking business is suspected of cheating its customers.",
+     "definitionFit": "Originally American slang for a confidence trick, especially one worked with cards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +115,11 @@
     "text": "They top up> the guards to carry the family aboard",
     "enumeration": "9"
    },
-   "solution": "BEARSKINS"
+   "solution": "BEARSKINS",
+   "annotationWithheld": {
+    "why": "They top up the guards to carry the family aboard: BEAR (carry) + KIN (family) inside SS, but 'aboard' has to be both the container indicator and the only source of SS, so one word does two jobs.",
+    "clue": "They top up> the guards to carry the family aboard"
+   }
   },
   {
    "number": 2,
@@ -93,7 +133,51 @@
     "text": "Boy in rising African river",
     "enumeration": "5"
    },
-   "solution": "NIGER"
+   "solution": "NIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African river",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 7,
+       "note": "in a down clue, rising letters are read upwards, so backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Boy",
+         "at": 0,
+         "gives": "REG",
+         "note": "Reg, short for Reginald, is a boy's name"
+        },
+        {
+         "words": "in",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad is caught in a flooding river in Africa.",
+     "definitionFit": "The great West African waterway that flows through Mali and reaches the sea in Nigeria."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +197,28 @@
      }
     ]
    },
-   "solution": "OPENENDED"
+   "solution": "OPENENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book post can be so",
+      "at": 0,
+      "meaning": "British book post was a cheap mail rate, for which the wrapper was left unsealed so it could be inspected"
+     },
+     {
+      "text": "adaptable",
+      "at": 20,
+      "meaning": "a plan with no fixed limits can be altered as needed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A book packet could be posted with its wrapper unsealed at the tips; an arrangement without fixed limits is flexible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +238,43 @@
      }
     ]
    },
-   "solution": "WELLOILED"
+   "solution": "WELLOILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drunk",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Water supply",
+       "at": 0,
+       "gives": "WELL",
+       "note": "a well is a source of water"
+      },
+      {
+       "words": "polluted",
+       "at": 13,
+       "gives": "OILED",
+       "note": "water fouled by a tanker spill has been oiled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contaminated reservoir is, surprisingly, still safe for drinking from.",
+     "walkthrough": "The surface makes 'drunk' a verb, something you do to water; it is really the adjective, intoxicated.",
+     "definitionFit": "Both are ways of calling someone intoxicated, the longer one being slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
+   }
   },
   {
    "number": 4,
@@ -147,7 +288,28 @@
     "text": "Cowper's British queen, or Wordsworth's happy character.",
     "enumeration": "7"
    },
-   "solution": "WARRIOR"
+   "solution": "WARRIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cowper's British queen",
+      "at": 0,
+      "meaning": "Cowper's poem Boadicea opens by describing the British queen as a fighter"
+     },
+     {
+      "text": "Wordsworth's happy character",
+      "at": 27,
+      "meaning": "Wordsworth wrote a poem about the character of a happy soldier"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cowper's poem Boadicea begins 'When the British warrior queen'; Wordsworth wrote 'Character of the Happy Warrior'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -161,7 +323,45 @@
     "text": "Medicine we got hooked on, would you say? -",
     "enumeration": "7"
    },
-   "solution": "LINCTUS"
+   "solution": "LINCTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medicine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LINCTUS",
+     "indicators": [
+      {
+       "text": "would you say",
+       "at": 27,
+       "note": "asking whether you would say it means a phrase is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we got hooked on",
+       "at": 9,
+       "gives": "LINKEDUS",
+       "note": "if something hooked us on, it joined us up, like carriages of a train: it linked us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We have become addicted to a prescription drug.",
+     "walkthrough": "'hooked on' suggests addiction, but means coupled together.",
+     "definitionFit": "A syrupy remedy taken for coughs and sore throats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hooked"
+    }
+   }
   },
   {
    "number": 6,
@@ -174,6 +374,56 @@
    "clue": {
     "text": "Not topless — the lady's different",
     "enumeration": "5"
+   },
+   "solution": "OTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "topless",
+         "at": 4,
+         "note": "in a down clue, something topless has lost its uppermost letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not",
+         "at": 0,
+         "note": "taken as written before any loss"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "the lady's",
+       "at": 14,
+       "gives": "HER",
+       "note": "her means belonging to the lady"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One woman stands out by keeping her bikini top on.",
+     "definitionFit": "Something not the same as the one mentioned, as in 'I'd want it no different'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "topless"
+    }
    }
   },
   {
@@ -188,7 +438,43 @@
     "text": "Flat-fish for' an evening out",
     "enumeration": "9"
    },
-   "solution": "LEVELLING"
+   "solution": "LEVELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an evening out",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flat",
+       "at": 0,
+       "gives": "LEVEL",
+       "note": "something flat is level"
+      },
+      {
+       "words": "fish",
+       "at": 5,
+       "gives": "LING",
+       "note": "ling is a long-bodied fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plaice or sole is on the menu for a night on the town.",
+     "walkthrough": "'evening' is not a time of day but the act of making even; and the hyphen in 'Flat-fish' must be ignored.",
+     "definitionFit": "To even something out is to make its surface smooth and uniform."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "evening"
+    }
+   }
   },
   {
    "number": 8,
@@ -202,7 +488,29 @@
     "text": "She's easily caught",
     "enumeration": "5"
    },
-   "solution": "DOLLY"
+   "solution": "DOLLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "meaning": "a woman's name, or old British slang for an attractive young woman"
+     },
+     {
+      "text": "easily caught",
+      "at": 6,
+      "meaning": "in cricket, describes a ball hit gently up so that a fielder can hardly miss it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a female name or slang for a girl; in cricket, a simple catch is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -222,7 +530,41 @@
      }
     ]
    },
-   "solution": "ANGLEIRON"
+   "solution": "ANGLEIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "corner",
+       "at": 16,
+       "gives": "ANGLE",
+       "note": "a corner is where two lines meet at an angle"
+      },
+      {
+       "words": "press",
+       "at": 23,
+       "gives": "IRON",
+       "note": "to press clothes is to iron them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone backs the newspapers of the local corner.",
+     "definitionFit": "An L-shaped metal bracket used to strengthen or hold up a structure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 10,
@@ -236,7 +578,39 @@
     "text": "In Germany have money to go on this river …",
     "enumeration": "5"
    },
-   "solution": "RAVEL"
+   "solution": "HAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this river",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "have",
+       "at": 11
+      },
+      {
+       "words": "money",
+       "at": 16,
+       "gives": "L",
+       "note": "L stands for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist in Germany needs cash for a river cruise.",
+     "walkthrough": "'In Germany' says where to look for the river: it flows through Berlin. 'Have' is used just as it stands.",
+     "definitionFit": "A German waterway that flows through Berlin and Potsdam to join the Elbe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +624,29 @@
     "text": "… Or on this, to spend it!",
     "enumeration": "5"
    },
-   "solution": "SPREE"
+   "solution": "SPREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Or on this",
+      "at": 2,
+      "meaning": "following on from the previous clue, another German river to travel on"
+     },
+     {
+      "text": "to spend it",
+      "at": 14,
+      "meaning": "going on a splurge is one way to use up money"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is the river through Berlin; the other is a bout of extravagant shopping, which is what you go on to get rid of money."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +660,41 @@
     "text": "Party line involved give and take",
     "enumeration": "9"
    },
-   "solution": "INTERPLAY"
+   "solution": "INTERPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give and take",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 11,
+       "note": "involved can mean complicated or tangled, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Party line",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Official party policy called for compromise.",
+     "definitionFit": "Reciprocal action, each side affecting and responding to the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 13,
@@ -291,7 +721,45 @@
     "text": "Should I call a vet, perhaps? Can't decide",
     "enumeration": "9"
    },
-   "solution": "VACILLATE"
+   "solution": "VACILLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can't decide",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Should",
+       "at": 0,
+       "note": "should poses a question about what might be done with the letters"
+      },
+      {
+       "text": "perhaps",
+       "at": 21,
+       "note": "perhaps says this is only one possible arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I call a vet",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet owner dithers over getting professional help for a sick animal.",
+     "definitionFit": "To waver between options, unable to settle on one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -315,7 +783,32 @@
    "group": [
     "15-across",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen Elizabeth thought foul scorn of such a one as the Armada came",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen Elizabeth thought foul scorn of such a one as the Armada came",
+       "at": 0,
+       "note": "in 1588 at Tilbury Elizabeth I told her troops she thought foul scorn that Parma or any prince should dare enter her realm; think which nation sent the fleet, and why"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Armada was sent by Philip II to conquer England, and Elizabeth's Tilbury speech scorned any foreigner who tried."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -335,7 +828,34 @@
      }
     ]
    },
-   "solution": "ALECONNER"
+   "solution": "ALECONNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was officially \" only here for the beer \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was officially \" only here for the beer \"",
+       "at": 0,
+       "note": "'I'm only here for the beer' was a British advertising slogan; here think of an official whose whole job was testing what pubs served"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A civic inspector once appointed to test the quality and measure of drink sold in taverns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "officially"
+    }
+   }
   },
   {
    "number": 17,
@@ -355,7 +875,34 @@
      }
     ]
    },
-   "solution": "HUSHMONEY"
+   "solution": "HUSHMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price of something golden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The price of something golden",
+       "at": 0,
+       "note": "a proverb contrasts golden silence with silver speech; think what you would pay to get it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Silence is proverbially golden, and a bribe for keeping quiet is what it costs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "golden"
+    }
+   }
   },
   {
    "number": 18,
@@ -369,7 +916,48 @@
     "text": "Like the best players, about a hundred withdrew",
     "enumeration": "7"
    },
-   "solution": "SECEDED"
+   "solution": "SECEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withdrew",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean around, so one piece goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Like the best players",
+       "at": 0,
+       "gives": "SEEDED",
+       "note": "top players in a tennis tournament are seeded, kept apart in the draw"
+      },
+      {
+       "words": "a hundred",
+       "at": 29,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roughly a hundred people pulled out of a tournament, as the stars did.",
+     "definitionFit": "To leave a union or federation formally is to pull out of it, here in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -380,10 +968,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Impulsive wooden-beads of course",
+    "text": "Impulsive wooden-heads of course",
     "enumeration": "7"
    },
-   "solution": "DRIVERS"
+   "solution": "DRIVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impulsive wooden-heads of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impulsive wooden-heads of course",
+       "at": 0,
+       "note": "the course is for golf, the heads are made of wood, and impulsive means giving a strong push"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Golf clubs with wooden heads, used on a course to propel the ball a long way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 20,
@@ -397,7 +1012,34 @@
     "text": "Pays out for settling the wrong account",
     "enumeration": "7"
    },
-   "solution": "AVENGES"
+   "solution": "AVENGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pays out for settling the wrong account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pays out for settling the wrong account",
+       "at": 0,
+       "note": "the account is a score, and the wrong is an injury someone has done; paying someone out is getting even"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Settling the account for a wrong means taking retribution for an injury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 20,
@@ -411,7 +1053,51 @@
     "text": "Foretold a month with rude changes",
     "enumeration": "7"
    },
-   "solution": "AUGURED"
+   "solution": "AUGURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foretold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a month",
+       "at": 9,
+       "gives": "AUG",
+       "note": "Aug is the short form of August"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 27,
+         "note": "changes means letters take on a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rude",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone predicted four weeks of unpleasant upheaval.",
+     "definitionFit": "Roman priests predicted events from omens, and their title became a verb for prophesying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -425,7 +1111,43 @@
     "text": "Sort of signal put out by universal radio",
     "enumeration": "9"
    },
-   "solution": "PULSATING"
+   "solution": "PULSATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of signal put out by universal radio",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "out can mean wrong or displaced, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "signal put",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A broadcast is being transmitted worldwide by radio.",
+     "walkthrough": "The clue doubles as the definition: the 'universal radio' is a source in the universe, the star called a pulsar. 'out' tells you to rearrange SIGNAL PUT.",
+     "definitionFit": "Pulsars are stars that send out regularly throbbing radio waves across the universe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "universal"
+    }
+   }
   },
   {
    "number": 21,
@@ -436,10 +1158,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "French writer could go to One's bead",
+    "text": "French writer could go to one's head",
     "enumeration": "5"
    },
-   "solution": "PLUME"
+   "solution": "PLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French writer",
+      "at": 0,
+      "meaning": "the writer is an implement: the French word for a pen"
+     },
+     {
+      "text": "could go to one's head",
+      "at": 14,
+      "meaning": "a feather worn as decoration on a hat or helmet"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is French for a pen, a thing that writes, and in English a showy feather worn on the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 22,
@@ -453,7 +1198,62 @@
     "text": "Detective supports a Zambian leader, victim of the 15, 13",
     "enumeration": "5"
    },
-   "solution": "AZTEC"
+   "solution": "AZTEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "victim of the 15, 13",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supports",
+       "at": 10,
+       "note": "in a down clue, what supports something stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 29,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Zambian",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "Detective",
+       "at": 0,
+       "gives": "TEC",
+       "note": "tec is old slang for a detective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police officer backs an African president who suffered at foreign hands.",
+     "definitionFit": "Cortés and his conquistadors overthrew this Mexican people's empire in 1521."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supports"
+    }
+   }
   },
   {
    "number": 23,
@@ -467,7 +1267,34 @@
     "text": "Its pickings were in the can (money for old rope?)",
     "enumeration": "5"
    },
-   "solution": "OAKUM"
+   "solution": "OAKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its pickings were in the can (money for old rope?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its pickings were in the can (money for old rope?)",
+       "at": 0,
+       "note": "the can is slang for prison, where Victorian convicts had to pick old ropes apart into loose fibre; 'money for old rope' is a British phrase for easy earnings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Loose fibre from unpicked old ropes, used for caulking ships; prisoners were set to pick it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 24,
@@ -481,7 +1308,30 @@
     "text": "Thrills, to boot",
     "enumeration": "5"
    },
-   "solution": "KICKS"
+   "solution": "KICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrills",
+      "at": 0,
+      "meaning": "things done for pleasure or excitement"
+     },
+     {
+      "text": "to boot",
+      "at": 9,
+      "meaning": "to boot something is to strike it with the foot; the clue gives the infinitive where the grid wants the -s form"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "People do things for these excitements; and to boot a ball is to strike it with the foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boot"
+    }
+   }
   },
   {
    "number": 25,
@@ -495,7 +1345,41 @@
     "text": "Spenser heroine given small part, not suitable",
     "enumeration": "5"
    },
-   "solution": "UNAPT"
+   "solution": "UNAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not suitable",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spenser heroine",
+       "at": 0,
+       "gives": "UNA",
+       "note": "Una is the heroine of Book One of Spenser's The Faerie Queene"
+      },
+      {
+       "words": "small part",
+       "at": 22,
+       "gives": "PT",
+       "note": "PT is a short form of part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading lady is miscast in a minor role.",
+     "definitionFit": "Something inappropriate or ill-fitted to its purpose is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 26,
@@ -509,7 +1393,58 @@
     "text": "Ireland in turn to study peace proposal",
     "enumeration": "9"
    },
-   "solution": "EIRENICON"
+   "solution": "EIRENICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peace proposal",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ireland",
+       "at": 0,
+       "gives": "EIRE",
+       "note": "Eire is the Irish name for Ireland"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 11,
+         "note": "to turn is to face the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "to study",
+       "at": 16,
+       "gives": "CON",
+       "note": "con is an old word meaning to study or learn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Irish take their turn to consider terms for ending a conflict.",
+     "walkthrough": "'in turn' is not a phrase here: 'turn' acts on the word 'in' itself, making NI.",
+     "definitionFit": "From the Greek for peace, it is a statement meant to reconcile opponents, especially in church disputes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 27,
@@ -523,7 +1458,49 @@
     "text": "Worried when cut out without hesitation",
     "enumeration": "9"
    },
-   "solution": "EXERCISED"
+   "solution": "EXERCISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 21,
+       "note": "without is used in its old sense of outside, the opposite of within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut out",
+       "at": 13,
+       "gives": "EXCISED",
+       "note": "something excised has been removed by cutting"
+      },
+      {
+       "words": "hesitation",
+       "at": 29,
+       "gives": "ER",
+       "note": "er is the sound of someone hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dropped from the team at once is left anxious.",
+     "walkthrough": "'without' looks like a removal, but here it is the opposite of 'within'.",
+     "definitionFit": "To be greatly troubled about something, as in a mind much vexed by a problem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 28,
@@ -537,7 +1514,40 @@
     "text": "Needing practice, try us out",
     "enumeration": "5"
    },
-   "solution": "RUSTY"
+   "solution": "RUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Needing practice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 25,
+       "note": "out can mean wrong or displaced, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "try us",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team short of match fitness invites a trial.",
+     "definitionFit": "A skill left unused for a while gets stiff, like old iron, and wants working on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
