@@ -85,6 +85,7 @@ REPRINTS = {
         (("independent-9623", "independent-9802"), "Punk rerun, three clues reworded"),
         (("telegraph-26049", "telegraph-26216"), "rerun, one clue reworded"),
         (("times-27331", "times-29539"), "Times rerun, five clues reworded"),
+        (("book-42056", "sundaytimes-2244"), "Penguin Book of Sunday Times Crosswords vol 1 No 56, reprinting the Sunday Times of 1968-02-18 (the book rewords three clues)"),
     )
 }
 # Series that bought another paper's puzzles and printed them weeks later:
