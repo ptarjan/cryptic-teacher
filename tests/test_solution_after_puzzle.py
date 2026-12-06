@@ -61,6 +61,25 @@ try:
     fa.printed_dateline = lambda d, leaf: None
     check("a page that prints no dateline says nothing", None, fa.clues_misdated(old, Path("/m/FinancialTimes1979UKEnglish/1979-06-25_27898"), 11))
     check("a Gale page's directory date is no print", None, fa.clues_misdated(old, Path("/m/GaleFT1979UKEnglish/1979-06-26"), 0))
+
+    # A full read files its answers beside held clues only when those clues are not this page's under another day.
+    held_file, page_url = fa.held_file, fa.page_url
+    try:
+        page = Path("/m/FinancialTimes1979UKEnglish/1979-06-25_27899")
+        fa.page_url = lambda d, found, leaf: "https://archive.org/p27899/n15"
+        fa.printed_dateline = lambda d, leaf: D("1979-06-26")
+        fa.held_file = lambda series, n: {**old, "source": {"url": "https://archive.org/p27899/n15"}}
+        check("a full read of the page the held clues came from, printing another day: no answers", True,
+              bool(fa.held_clues_misdated("ftcryptic", 4004, page, {}, 15)))
+        fa.held_file = lambda series, n: {**old, "source": {"url": "https://archive.org/p27898/n11"}}
+        check("a full read of another page than the held clues' files its answers", None,
+              fa.held_clues_misdated("ftcryptic", 4004, page, {}, 15))
+        fa.held_file = lambda series, n: None
+        check("no held file: a fresh filing keeps its answers", None, fa.held_clues_misdated("ftcryptic", 4004, page, {}, 15))
+        fa.held_file = lambda series, n: {**old, "date": "1979-06-26", "source": {"url": "https://archive.org/p27899/n15"}}
+        check("held clues dated as their page prints: answers stay", None, fa.held_clues_misdated("ftcryptic", 4005, page, {}, 15))
+    finally:
+        fa.held_file, fa.page_url = held_file, page_url
 finally:
     fa.printed_dateline = printed
 sys.exit(1 if fails else 0)

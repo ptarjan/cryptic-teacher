@@ -19240,6 +19240,16 @@ def clues_misdated(old, d, leaf):
     return f"its clues' page prints {shown.isoformat()}, the file is dated {str(old['date'])[:10]}"
 
 
+def held_clues_misdated(series, number, d, found, leaf):
+    """clues_misdated's reason when the held file of No `number` took its clues off leaf `leaf` of edition dir `d` (the
+    page being read: the file's source url is its url) and that page prints another day than the file's date, else None.
+    A full read's answers are filed beside the held clues, as an answers-only read's are (_answers_only_routed)."""
+    old = held_file(series, number) or {}
+    if (old.get("source") or {}).get("url") != page_url(d, found, leaf):
+        return None
+    return clues_misdated(old, d, leaf)
+
+
 def foreign_owner(entries, read, series, number):
     """Why a solution grid's reading `read` ({"12-across": word}) is a held puzzle's of the series, not No `number`'s, or
     None: puzzle_integrity.foreign_answers, the rule the write gate refuses a file by, put to the reading before it is
@@ -24023,6 +24033,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                 else:
                     answers, other_grid = {}, OTHER_GRID
                     info = {**info, "refused": OTHER_GRID}
+        if not other_grid and answers and not info.get("refused"):
+            # The held file's clues are this very page's and the page prints another day than the file's (clues_misdated):
+            # the grid is the page's solution heading's, not those clues' (answers_only refuses so too). A page
+            # read fresh under its own day files its clues and its answers as ever.
+            other_grid = held_clues_misdated(filing_series(paper), n, d, found, leaf)
+            if other_grid:
+                answers, info = {}, {**info, "refused": other_grid}
         if not other_grid and answers and not info.get("refused"):
             # FOREIGN_OWNER: a first filing has no held file for wrong_grid to hold the reading against; a held puzzle of
             # the series (a number near, or one digit from this one's: a heading misread) that owns these answers does.
