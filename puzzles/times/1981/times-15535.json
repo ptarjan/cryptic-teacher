@@ -15,8 +15,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "PAINED",
+   "2-down": "AGREE",
+   "3-down": "NEWDIGATE",
+   "4-down": "DESPOT",
+   "5-across": "JEOPARDY",
+   "5-down": "JOURNALTOSTELLA",
+   "6-down": "OLYMPICS",
+   "7-down": "AMPLY",
+   "8-down": "DONCASTER",
+   "9-across": "BROWNSTUDY",
+   "10-across": "PENN",
+   "11-across": "DEMIJOHN",
+   "12-across": "PAYDAY",
+   "13-across": "OFFA",
+   "14-down": "FRATERNAL",
+   "15-across": "LOCALITY",
+   "16-down": "LOCKSMITH",
+   "17-down": "CLEMATIS",
+   "18-across": "WATERLOO",
+   "19-across": "CARD",
+   "20-down": "ALIBIS",
+   "21-across": "JETSAM",
+   "22-down": "STOIC",
+   "23-across": "TALISMAN",
+   "24-down": "ANGUS",
+   "26-across": "TOLLBRIDGE",
+   "27-across": "BLACKSEA",
+   "28-across": "SCHISM"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +66,52 @@
     "text": "Pie providing odd bits, and even cut up",
     "enumeration": "6"
    },
-   "solution": "PAINED"
+   "solution": "PAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut up",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "providing odd bits",
+       "at": 4,
+       "note": "odd bits are the odd-numbered places, first, third and fifth, which one set of letters fills in order"
+      },
+      {
+       "text": "even",
+       "at": 28,
+       "note": "even marks the second, fourth and sixth places, which the other set of letters fills in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pie",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "and",
+       "at": 24,
+       "note": "not a joining word here but letters to use as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pie is served in odd scraps, even though it has been sliced.",
+     "walkthrough": "The two words interleave: 'providing odd bits' puts PIE in the odd places, and 'even' puts AND in the even ones, giving P-A-I-N-E-D.",
+     "definitionFit": "To be cut up about something is to be hurt or distressed by it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +125,61 @@
     "text": "Monarch turned up in time to give assent",
     "enumeration": "5"
    },
-   "solution": "AGREE"
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give assent",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 21,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 8,
+         "note": "turned up in a down clue means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Monarch",
+         "at": 0,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, the Queen when this was set"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sovereign arrived punctually to approve something.",
+     "walkthrough": "'turned up' sounds like arrived, but it turns ER into RE, which goes 'in' AGE.",
+     "definitionFit": "Both mean to say yes to a proposal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +193,61 @@
     "text": "Prize chap I'd sent up put in prison",
     "enumeration": "9"
    },
-   "solution": "NEWDIGATE"
+   "solution": "NEWDIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prize chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 23,
+       "note": "put in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prison",
+       "at": 30,
+       "gives": "NEWGATE",
+       "note": "Newgate was a notorious London jail"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sent up",
+         "at": 15,
+         "note": "sent up in a down clue means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 11,
+         "gives": "ID",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid fellow whom I had convicted was locked up.",
+     "walkthrough": "'sent up' turns ID into DI, which is 'put in' NEWGATE.",
+     "definitionFit": "Sir Roger Newdigate founded the Oxford University poetry award that bears his name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Prize"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +261,30 @@
     "text": "Remove blemish from one who rules ? Absolutely",
     "enumeration": "6"
    },
-   "solution": "DESPOT"
+   "solution": "DESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove blemish from",
+      "at": 0,
+      "meaning": "a prefix meaning 'take away' is put before a word for a blemish"
+     },
+     {
+      "text": "one who rules ? Absolutely",
+      "at": 20,
+      "meaning": "a tyrant, someone holding absolute power"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To de-spot something would be to clean away its marks, and a tyrant is someone ruling with absolute power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Absolutely"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +298,11 @@
     "text": "Spotted animal losing head in midst of such danger",
     "enumeration": "8"
    },
-   "solution": "JEOPARDY"
+   "solution": "JEOPARDY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Spotted animal losing head in midst of such danger'. LEOPARD less L gives EOPARD, said to be in the midst of JEOPARDY, but no clue word supplies the outer letters J and Y: 'such danger' would be both definition and container.",
+    "clue": "Spotted animal losing head in midst of such danger"
+   }
   },
   {
    "number": 5,
@@ -110,7 +326,36 @@
      }
     ]
    },
-   "solution": "JOURNALTOSTELLA"
+   "solution": "JOURNALTOSTELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift communication with star in another language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swift communication with star in another language",
+       "at": 0,
+       "note": "Swift is the author Jonathan, and the star is put into Latin to name the woman he wrote to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick message is sent to a celebrity in a foreign tongue.",
+     "walkthrough": "The star in Latin is 'stella', and Stella was Swift's name for Esther Johnson.",
+     "definitionFit": "Jonathan Swift's letters to Esther Johnson, whom he called by the Latin for star, were published under this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +369,41 @@
     "text": "Events in Russia could alter M's policy",
     "enumeration": "8"
    },
-   "solution": "OLYMPICS"
+   "solution": "OLYMPICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Events in Russia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could alter",
+       "at": 17,
+       "note": "to alter is to change, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "M's policy",
+       "at": 29,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Happenings in Moscow may make the spy chief M change course.",
+     "definitionFit": "Moscow hosted the 1980 Games, the year before this puzzle appeared."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Events"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,10 +414,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "Generously vote' for MP many got in",
+    "text": "Generously vote for MP — many got in",
     "enumeration": "5"
    },
-   "solution": "AMPLY"
+   "solution": "AMPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got in",
+       "at": 30,
+       "note": "got in says that pieces are placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vote for",
+       "at": 11,
+       "gives": "AY",
+       "note": "ay is a vote in favour, as in Parliament"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "MP",
+         "at": 20
+        },
+        {
+         "words": "many",
+         "at": 25,
+         "gives": "L",
+         "note": "L is the Roman numeral for 50"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Voters are urged to support a candidate, as plenty have been elected.",
+     "definitionFit": "Both describe providing more than enough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
+   }
   },
   {
    "number": 8,
@@ -152,7 +481,61 @@
     "text": "Send actor or dancers to change here",
     "enumeration": "9"
    },
-   "solution": "DONCASTER"
+   "solution": "DONCASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 25,
+       "note": "to change is to become different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Send actor",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "anagram",
+      "indicators": [
+       {
+        "text": "change",
+        "at": 25,
+        "note": "to change is to become different, so these letters too take a new order"
+       }
+      ],
+      "parts": [
+       {
+        "words": "dancers to",
+        "at": 14,
+        "note": "taken as written"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "Performers should be directed to this dressing room.",
+     "walkthrough": "Either 'Send actor' or 'dancers to' gives the answer under 'change', which also suggests changing trains.",
+     "definitionFit": "This Yorkshire town is a well-known railway junction, a place where passengers switch trains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +555,29 @@
      }
     ]
    },
-   "solution": "BROWNSTUDY"
+   "solution": "BROWNSTUDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rugby room",
+      "at": 0,
+      "meaning": "Rugby is the English public school of Thomas Hughes's novel about Tom, whose surname names this schoolboy's private room"
+     },
+     {
+      "text": "reverie",
+      "at": 11,
+      "meaning": "a spell of being lost in deep thought"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Tom Brown, fiction's most famous Rugby schoolboy, would have had his own study, and the phrase also means a state of absorbed daydreaming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Rugby"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +591,44 @@
     "text": "Friend, founder of state, and writer, we hear",
     "enumeration": "4"
    },
-   "solution": "PENN"
+   "solution": "PENN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friend, founder of state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PENN",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 38,
+       "note": "we hear says a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writer",
+       "at": 30,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion who set up a country was also said to be an author.",
+     "walkthrough": "The capital F matters: a Friend is a Quaker, a member of the Society of Friends.",
+     "definitionFit": "William Penn, a Quaker, founded Pennsylvania."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Friend"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,10 +639,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Big bottle for Jo'?",
+    "text": "Big bottle for Jo?",
     "enumeration": "8"
    },
-   "solution": "DEMIJOHN"
+   "solution": "DEMIJOHN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big bottle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "DEMI + JOHN",
+     "parts": [
+      {
+       "words": "Jo",
+       "at": 15,
+       "note": "these two letters are the first half of a four-letter man's name, and a prefix meaning half describes them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Jo is to be given a large bottle.",
+     "definitionFit": "It is a large narrow-necked vessel, often in wickerwork, for holding wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jo"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +690,36 @@
      }
     ]
    },
-   "solution": "PAYDAY"
+   "solution": "PAYDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When Gay's rhymes made him rich, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When Gay's rhymes made him rich, perhaps",
+       "at": 0,
+       "note": "the time when a writer like John Gay, of The Beggar's Opera, gets money for his verses; and each half of this time rhymes with Gay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet John Gay grew wealthy on the proceeds of his verses.",
+     "walkthrough": "'Gay's rhymes' works twice: the poet's verses, and two words, PAY and DAY, that rhyme with his name.",
+     "definitionFit": "The poet would feel rich on the date his earnings arrived."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rhymes"
+    }
+   }
   },
   {
    "number": 13,
@@ -234,7 +733,36 @@
     "text": "A digger of note",
     "enumeration": "4"
    },
-   "solution": "OFFA"
+   "solution": "OFFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A digger of note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A digger of note",
+       "at": 0,
+       "note": "a ruler famous for a huge earthwork, not a gardener or an Australian soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is well known for digging.",
+     "walkthrough": "The fame rests on Offa's Dyke, the great ditch and bank along the border of England and Wales.",
+     "definitionFit": "This eighth-century king of Mercia is remembered for having Offa's Dyke dug."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "digger"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,10 +773,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Like union men of British Rail, and, others",
+    "text": "Like union men of British Rail, and others",
     "enumeration": "9"
    },
-   "solution": "FRATERNAL"
+   "solution": "FRATERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like union men",
+      "at": 0,
+      "meaning": "trade unionists call each other brother, so this is how they behave together"
+     },
+     {
+      "text": "of British Rail, and others",
+      "at": 15,
+      "meaning": "British Rail is BR, and adding OTHERS spells male siblings: 'of' them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Union members address each other as brothers, and BR plus OTHERS spells the siblings this adjective belongs to."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "others"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +813,68 @@
     "text": "See a novice driving in city district",
     "enumeration": "8"
    },
-   "solution": "LOCALITY"
+   "solution": "LOCALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "district",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in says that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 24,
+         "note": "taken as written"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 4
+          },
+          {
+           "words": "novice driving",
+           "at": 6,
+           "gives": "L",
+           "note": "L is the plate a learner driver must show on the car in Britain"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a learner at the wheel in an urban area.",
+     "walkthrough": "'city district' reads as one phrase but splits: CITY is the container that 'in' points to, and only 'district' defines.",
+     "definitionFit": "Both words name a particular area or neighbourhood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "city"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +888,36 @@
     "text": "His best work isn't often picked",
     "enumeration": "9"
    },
-   "solution": "LOCKSMITH"
+   "solution": "LOCKSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His best work isn't often picked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His best work isn't often picked",
+       "at": 0,
+       "note": "picked means opened without a key, not chosen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's finest pieces are seldom selected.",
+     "walkthrough": "'picked' sounds like chosen, but this craftsman is proud when a burglar cannot pick what he made.",
+     "definitionFit": "This craftsman makes security devices, and the finest resist a burglar's picking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "picked"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,7 +931,54 @@
     "text": "In short, former Labour leader's 40 per cent cut is a bloomer …",
     "enumeration": "8"
    },
-   "solution": "CLEMATIS"
+   "solution": "CLEMATIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer …",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "40 per cent cut",
+         "at": 33,
+         "note": "cutting 40 per cent removes four letters out of ten"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In short, former Labour leader's",
+         "at": 0,
+         "gives": "CLEMATTLEE",
+         "note": "Clem Attlee, his first name shortened from Clement, was Labour's Prime Minister after the war"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 49,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A one-time Labour chief's drastic spending cut was a blunder.",
+     "walkthrough": "'40 per cent cut' drops the last four letters, TLEE, leaving CLEMAT. The bloomer looks like a blunder but is something that blooms.",
+     "definitionFit": "It is a climbing plant with showy flowers, so a thing that blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +992,29 @@
     "text": "Trains here for playing fields victory",
     "enumeration": "8"
    },
-   "solution": "WATERLOO"
+   "solution": "WATERLOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trains here",
+      "at": 0,
+      "meaning": "a major London railway station"
+     },
+     {
+      "text": "playing fields victory",
+      "at": 16,
+      "meaning": "the 1815 battle said to have been won on the playing fields of Eton, the English public school"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "London's Waterloo is a railway terminus, and Wellington's defeat of Napoleon there was supposedly won on Eton's playing fields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Trains"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +1028,29 @@
     "text": "Bennett character turned up in play",
     "enumeration": "4"
    },
-   "solution": "CARD"
+   "solution": "CARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bennett character",
+      "at": 0,
+      "meaning": "the hero and title of Arnold Bennett's 1911 comic novel, an amusing, audacious fellow"
+     },
+     {
+      "text": "turned up in play",
+      "at": 18,
+      "meaning": "something shown face up in a game of whist or poker"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Arnold Bennett's novel The Card is about such a character, and a playing card is a thing turned face up during a game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 20,
@@ -329,10 +1061,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "but a Liberal's providing excuses",
+    "text": "… but a Liberal's providing excuses",
     "enumeration": "6"
    },
-   "solution": "ALIBIS"
+   "solution": "ALIBIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excuses",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "Liberal",
+       "at": 8,
+       "gives": "LIB",
+       "note": "Lib is short for a member of the Liberal Party"
+      },
+      {
+       "words": "'s",
+       "at": 15,
+       "gives": "IS",
+       "note": "the apostrophe stands for a missing letter, so this is the verb in full"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician from the Liberal Party is making justifications.",
+     "definitionFit": "Loosely used, both are stories offered to escape blame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -346,7 +1115,44 @@
     "text": "Aeroplanes, a large number, dumped in the sea",
     "enumeration": "6"
    },
-   "solution": "JETSAM"
+   "solution": "JETSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dumped in the sea",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aeroplanes",
+       "at": 0,
+       "gives": "JETS",
+       "note": "jets are planes driven by jet engines"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "large number",
+       "at": 14,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great many aircraft have been ditched in the ocean.",
+     "definitionFit": "Goods thrown overboard to lighten a ship have this name, so it describes what was dumped in the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -360,7 +1166,41 @@
     "text": "Sort of philosophy conveyed by Daedalus to Icarus",
     "enumeration": "5"
    },
-   "solution": "STOIC"
+   "solution": "STOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of philosophy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "conveyed by",
+       "at": 19,
+       "note": "conveyed by says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Daedalus to Icarus",
+       "at": 31,
+       "gives": "STOIC",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mythical inventor passes on his outlook on life to his son.",
+     "definitionFit": "The ancient Greek school of Zeno, teaching calm endurance, gives its name to this kind of thought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -374,7 +1214,35 @@
     "text": "Scottish charm …",
     "enumeration": "8"
    },
-   "solution": "TALISMAN"
+   "solution": "TALISMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish charm …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish charm …",
+       "at": 0,
+       "note": "read the first word as 'to do with Scott': a charm that is also the title of one of Sir Walter's novels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Scottish' is a pun on Sir Walter Scott, who wrote The Talisman, a novel of the Crusades.",
+     "definitionFit": "It is a lucky object with magic powers, and Scott gave the name to an 1825 novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Scottish"
+    }
+   }
   },
   {
    "number": 24,
@@ -388,7 +1256,36 @@
     "text": "As a man this Scot isn't always an Aberdonian",
     "enumeration": "5"
    },
-   "solution": "ANGUS"
+   "solution": "ANGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a man this Scot isn't always an Aberdonian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As a man this Scot isn't always an Aberdonian",
+       "at": 0,
+       "note": "a Scottish man's name which, for cattle and not men, goes with Aberdeen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain Scotsman does not necessarily come from Aberdeen.",
+     "walkthrough": "'As a man' hints at the beast: Aberdeen Angus is the breed of beef cattle, but men called Angus come from anywhere.",
+     "definitionFit": "It is a Scottish forename, and the cattle breed with the same name is always linked with Aberdeen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 25,
@@ -399,8 +1296,30 @@
    },
    "length": 4,
    "clue": {
-    "text": ".very unusual, according to Scots",
+    "text": "… very unusual, according to Scots",
     "enumeration": "4"
+   },
+   "solution": "UNCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very",
+      "at": 2,
+      "meaning": "an adverb of degree, meaning extremely, in Burns's language"
+     },
+     {
+      "text": "unusual, according to Scots",
+      "at": 7,
+      "meaning": "strange or out of the ordinary, in Scottish dialect"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In Scots, unco is both an adverb meaning extremely, as in 'unco guid', and an adjective meaning strange."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -421,7 +1340,36 @@
      }
     ]
    },
-   "solution": "TOLLBRIDGE"
+   "solution": "TOLLBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay bank charges here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pay bank charges here",
+       "at": 0,
+       "note": "the banks are those of a river, and the charges are for getting from one to the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer is told where to settle the fees on an account.",
+     "walkthrough": "The bank belongs to a river, not a lender, and the charge is the toll for crossing.",
+     "definitionFit": "A fee is charged there for travelling from one riverbank to the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bank"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,7 +1389,50 @@
      }
     ]
    },
-   "solution": "BLACKSEA"
+   "solution": "BLACKSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with reds on the side",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next to",
+       "at": 13,
+       "note": "next to says one piece stands directly beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snooker ball",
+       "at": 0,
+       "gives": "BLACK",
+       "note": "the black is the highest-scoring ball in snooker, a game like pool"
+      },
+      {
+       "words": "the blue",
+       "at": 21,
+       "gives": "SEA",
+       "note": "the blue is a poetic name for the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snooker table has several colours lying close together, with the reds off to one side.",
+     "walkthrough": "The snooker talk hides politics: 'reds' are communists, since the Soviet Union, Bulgaria and Romania lay along the shore when this was set in 1981.",
+     "definitionFit": "In 1981 its coast was largely communist: the Soviet Union, Romania and Bulgaria."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reds"
+    }
+   }
   },
   {
    "number": 28,
@@ -455,7 +1446,58 @@
     "text": "To wit, start of heretical doctrine can produce this",
     "enumeration": "6"
    },
-   "solution": "SCHISM"
+   "solution": "SCHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To wit, start of heretical doctrine can produce this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To wit",
+       "at": 0,
+       "gives": "SC",
+       "note": "SC is short for scilicet, Latin for 'namely'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 8,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heretical",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "doctrine",
+       "at": 27,
+       "gives": "ISM",
+       "note": "an ism is any doctrine or system of belief"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A new heresy can split a church.",
+     "walkthrough": "The whole clue defines the answer as well as building it, with 'can produce this' pointing at the result.",
+     "definitionFit": "A church splits into rival bodies when unorthodox beliefs arise within it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
