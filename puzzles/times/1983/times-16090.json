@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "SHEBA",
    "1-down": "SUPERSEDE",
@@ -47,6 +47,9 @@
    "10-across": "ALLOW"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,29 @@
     "text": "Blue-stocking queen's domain?",
     "enumeration": "5"
    },
-   "solution": "SHEBA"
+   "solution": "SHEBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blue-stocking",
+      "at": 0,
+      "meaning": "a learned woman: a female pronoun followed by the letters of a university degree"
+     },
+     {
+      "text": "queen's domain?",
+      "at": 14,
+      "meaning": "the ancient land whose ruler visited Solomon in the Bible"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Split as SHE, BA, it describes a woman graduate, or blue-stocking; whole, it is the land of Solomon's royal visitor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blue-stocking"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +99,39 @@
     "text": "Replace peers sued for riot",
     "enumeration": "9"
    },
-   "solution": "SUPERSEDE"
+   "solution": "SUPERSEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Replace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for riot",
+       "at": 19,
+       "note": "a riot is wild disorder, so the letters are thrown into confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peers sued",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lords who were taken to court over a disturbance need substitutes.",
+     "definitionFit": "Both mean to take the place of something, as a new model does an old one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +145,62 @@
     "text": "Leave river to get a tin-opener",
     "enumeration": "5"
    },
-   "solution": "EXEAT"
+   "solution": "EXEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 12,
+       "note": "to get means to acquire, so one piece has more added after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 6,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 25,
+         "note": "an opener comes first, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picnicker quits the waterside to fetch a kitchen gadget.",
+     "definitionFit": "In British schools and colleges this Latin word means formal permission to be absent, or leave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,10 +211,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Estrange a goddess? That's about.., right",
+    "text": "Estrange a goddess? That's about right",
     "enumeration": "8"
    },
-   "solution": "ALIENATE"
+   "solution": "ALIENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Estrange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "That's about",
+       "at": 20,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 9
+        },
+        {
+         "words": "goddess",
+         "at": 11,
+         "gives": "ATE",
+         "note": "Ate is the Greek goddess of mischief and rash folly"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 33,
+       "gives": "LIEN",
+       "note": "a lien is a legal right over another's property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about driving away a deity and is told that is roughly so.",
+     "definitionFit": "Both mean to turn someone's affection into hostility or distance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +278,29 @@
     "text": "Heavenly being given port!",
     "enumeration": "9"
    },
-   "solution": "ARCHANGEL"
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly being",
+      "at": 0,
+      "meaning": "a senior member of the celestial ranks, such as Gabriel"
+     },
+     {
+      "text": "port!",
+      "at": 21,
+      "meaning": "a harbour city in northern Russia, on the White Sea"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Gabriel and Michael hold this celestial rank, and the same word names a Russian harbour city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +314,39 @@
     "text": "Barren — a free rendering",
     "enumeration": "4"
    },
-   "solution": "ARID"
+   "solution": "ARID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barren",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "free rendering",
+       "at": 11,
+       "gives": "RID",
+       "note": "to render someone free of a thing is to rid them of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loose translation has turned out lifeless.",
+     "definitionFit": "Land too dry to grow anything is described by either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,10 +357,43 @@
    },
    "length": 10,
    "clue": {
-    "text": "'Striving to 'give story pungency",
+    "text": "Striving to give story pungency",
     "enumeration": "10"
    },
-   "solution": "CONTESTING"
+   "solution": "CONTESTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "story",
+       "at": 17,
+       "gives": "CONTE",
+       "note": "a conte is a short tale, a word borrowed from French"
+      },
+      {
+       "words": "pungency",
+       "at": 23,
+       "gives": "STING",
+       "note": "sting is sharpness or bite, as of a remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer works hard to add some bite to a tale.",
+     "definitionFit": "To strive with someone is to compete or struggle against them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -157,6 +406,45 @@
    "clue": {
     "text": "Mitigates view of a British author",
     "enumeration": "6"
+   },
+   "solution": "ABATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mitigates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "view of",
+       "at": 10,
+       "note": "a view of something sets it before you, so the pieces are simply looked at side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "British author",
+       "at": 20,
+       "gives": "BATES",
+       "note": "H. E. Bates was the English novelist who wrote The Darling Buds of May"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Softens an opinion held about a UK writer.",
+     "definitionFit": "Both verbs mean makes less severe, as in easing a nuisance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -176,6 +464,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GOLFBALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Objects of the drivers' strikes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Objects of the drivers' strikes",
+       "at": 0,
+       "note": "drivers here are sportspeople swinging clubs from a tee, and the objects are the things they hit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone driving off a tee strikes one of these small dimpled spheres."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drivers'"
+    }
    }
   },
   {
@@ -187,10 +503,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Let down by one :who's borrowed a quid",
+    "text": "Let down by one who's borrowed a quid",
     "enumeration": "5"
    },
-   "solution": "LOWER"
+   "solution": "LOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a quid",
+       "at": 31,
+       "gives": "L",
+       "note": "quid is British slang for a pound, written L"
+      },
+      {
+       "words": "one who's borrowed",
+       "at": 12,
+       "gives": "OWER",
+       "note": "someone who has borrowed still owes, and so is an ower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend who took a small loan has proved a disappointment.",
+     "definitionFit": "To let something down, such as a bucket on a rope, is to bring it nearer the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +554,46 @@
     "text": "Literary exercise — one concerned with exactitude",
     "enumeration": "9"
    },
-   "solution": "PRECISION"
+   "solution": "PRECISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exactitude",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Literary exercise",
+       "at": 0,
+       "gives": "PRECIS",
+       "note": "a precis, a summary of a longer passage, was a standard English exercise in schools"
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      },
+      {
+       "words": "concerned with",
+       "at": 24,
+       "gives": "ON",
+       "note": "concerned with means on, as in a book on gardening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writing task that demands scrupulous accuracy.",
+     "definitionFit": "Both are nouns for the quality of being accurate in every detail."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +607,42 @@
     "text": "Part of the hall owner let",
     "enumeration": "5"
    },
-   "solution": "ALLOW"
+   "solution": "ALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "let",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hall owner",
+       "at": 12,
+       "gives": "ALLOW",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The owner of a hall has rented out a section of it.",
+     "definitionFit": "Both mean to permit: you give someone leave to do something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +656,29 @@
     "text": "Scolding for Jack, perhaps",
     "enumeration": "6"
    },
-   "solution": "RATING"
+   "solution": "RATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scolding",
+      "at": 0,
+      "meaning": "a telling-off, from an old verb meaning to berate"
+     },
+     {
+      "text": "Jack, perhaps",
+      "at": 13,
+      "meaning": "Jack is a nickname for a sailor, here an ordinary seaman in the Royal Navy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rate someone is to berate them, and a Jack Tar is a non-commissioned sailor, known in the Navy by this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,10 +689,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"In a drear-nighted\" (Keats)",
+    "text": "\"In a drear-nighted ——\" (Keats)",
     "enumeration": "8"
    },
-   "solution": "DECEMBER"
+   "solution": "DECEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"In a drear-nighted ——\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a drear-nighted ——\" (Keats)",
+       "at": 1,
+       "note": "a quotation to complete: the missing last word of the poem's opening line is a time of year with long dark nights"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's lyric opens by calling this winter month drear-nighted, and the dash stands for its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +731,54 @@
     "text": "Made unhappy by courses I'd taken up.",
     "enumeration": "10"
    },
-   "solution": "DISTRESSED"
+   "solution": "DISTRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made unhappy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "taken up",
+       "at": 28,
+       "note": "in a down entry, taken up means read from the bottom towards the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "courses",
+         "at": 16,
+         "gives": "DESSERTS",
+         "note": "desserts are the sweet courses of a meal"
+        },
+        {
+         "words": "I'd",
+         "at": 24,
+         "gives": "ID",
+         "note": "the letters of I'd as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student regrets the classes chosen.",
+     "walkthrough": "'taken up' turns the whole run DESSERTSID upwards; the courses are food, not study.",
+     "definitionFit": "Both describe someone who has been upset or caused sorrow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +792,48 @@
     "text": "Enlarge in discourse about the right to banish",
     "enumeration": "10"
    },
-   "solution": "EXPATRIATE"
+   "solution": "EXPATRIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "banish",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enlarge in discourse",
+       "at": 0,
+       "gives": "EXPATIATE",
+       "note": "to expatiate is to speak or write at length"
+      },
+      {
+       "words": "the right",
+       "at": 27,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker holds forth on the state's power to exile people.",
+     "definitionFit": "As a verb it means to exile someone, sending them out of their native country."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +847,33 @@
     "text": "Insane craving caused parson to lose head",
     "enumeration": "9"
    },
-   "solution": "PYROMANIA"
+   "solution": "PYROMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insane craving caused parson to lose head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Insane craving caused parson to lose head",
+       "at": 0,
+       "note": "take the first letter off the clergyman and a crime is left, so this is the mental compulsion that causes that crime"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Beheading 'parson' leaves ARSON, and this compulsion to light fires is what causes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "parson"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,6 +886,29 @@
    "clue": {
     "text": "Papers connected with this strike?",
     "enumeration": "4"
+   },
+   "solution": "CLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Papers connected with this",
+      "at": 0,
+      "meaning": "a small bent-wire fastener holds loose sheets together"
+     },
+     {
+      "text": "strike?",
+      "at": 27,
+      "meaning": "to hit smartly, as in a blow round the ear"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bent-wire fastener joins sheets of paper, and as a verb the word means to hit sharply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Papers"
+    }
    }
   },
   {
@@ -315,7 +923,47 @@
     "text": "American detective seen in more colourful fashion",
     "enumeration": "9"
    },
-   "solution": "PINKERTON"
+   "solution": "PINKERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American detective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 19,
+       "note": "seen in here only sets one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more colourful",
+       "at": 27,
+       "gives": "PINKER",
+       "note": "pinker is more colourful in one particular shade"
+      },
+      {
+       "words": "fashion",
+       "at": 42,
+       "gives": "TON",
+       "note": "ton is an old word, from French, for high fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US sleuth turns up in brighter clothes.",
+     "definitionFit": "Allan of this name founded the famous private investigation agency in Chicago, and its agents took the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +977,40 @@
     "text": "Little time for wild celery",
     "enumeration": "8"
    },
-   "solution": "SMALLAGE"
+   "solution": "SMALLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild celery",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little",
+       "at": 0,
+       "gives": "SMALL",
+       "note": "little means small in size"
+      },
+      {
+       "words": "time",
+       "at": 7,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too busy to bother with a foraged vegetable.",
+     "definitionFit": "This is an old name for the plant from which the garden vegetable was bred."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -340,10 +1021,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Nobleman appears almost be-. fore time",
+    "text": "Nobleman appears almost before time",
     "enumeration": "4"
    },
-   "solution": "EARL"
+   "solution": "EARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "appears almost",
+       "at": 9,
+       "note": "almost means not quite the whole word shows, so it stops one letter short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before time",
+       "at": 24,
+       "gives": "EARLY",
+       "note": "something that comes before time is early"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord turns up very nearly ahead of schedule.",
+     "definitionFit": "This is a rank in the British peerage, below a marquess and above a viscount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +1081,70 @@
      }
     ]
    },
-   "solution": "STONEMASON"
+   "solution": "STONEMASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "translated",
+         "at": 7,
+         "note": "something translated is turned into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sonnet",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "scholar's",
+         "at": 31,
+         "gives": "MAS",
+         "note": "a scholar may be an MA, a Master of Arts, and the possessive adds an S"
+        },
+        {
+         "words": "love",
+         "at": 41,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, so O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer puts a poem about an academic's romance into another language.",
+     "walkthrough": "'about' wraps MASO in STONEN, the version of SONNET that 'translated' makes.",
+     "definitionFit": "This craftsman is one example of a worker, someone who cuts and lays building blocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,6 +1157,34 @@
    "clue": {
     "text": "Part of dog star",
     "enumeration": "6"
+   },
+   "solution": "LASSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of dog star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of dog star",
+       "at": 0,
+       "note": "a part is a role, and the star is a canine film actor, so this is the famous screen collie"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The collie heroine of films and television is a part played by a canine star."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -390,7 +1199,28 @@
     "text": "These fellows could be communists",
     "enumeration": "8"
    },
-   "solution": "COMRADES"
+   "solution": "COMRADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These fellows",
+      "at": 0,
+      "meaning": "companions or workmates, as in fellow soldiers"
+     },
+     {
+      "text": "communists",
+      "at": 23,
+      "meaning": "Party members address one another by this word"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Fellows are companions, and Party members on the far left call one another by the same title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1234,41 @@
     "text": "Complaint for officer in charge in short",
     "enumeration": "5"
    },
-   "solution": "COLIC"
+   "solution": "COLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "officer",
+       "at": 14,
+       "gives": "COL",
+       "note": "Col is the abbreviation for colonel, an army officer"
+      },
+      {
+       "words": "in charge in short",
+       "at": 22,
+       "gives": "IC",
+       "note": "IC is the abbreviation for in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a brief grievance to put to the commander.",
+     "definitionFit": "A complaint can be an illness, and this one is severe pain in the belly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,6 +1281,59 @@
    "clue": {
     "text": "Slip away and possibly see about drink",
     "enumeration": "6"
+   },
+   "solution": "ELAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slip away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 14,
+         "note": "possibly suggests one arrangement among several, so the letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 33,
+       "gives": "LAP",
+       "note": "to lap is to drink as a cat does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sneaks off, perhaps to arrange a drink.",
+     "walkthrough": "'about' puts LAP inside ESE, the reordering of SEE that 'possibly' gives.",
+     "definitionFit": "Time is said to slip away as it passes, and that passing is what the verb describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -430,6 +1347,51 @@
    "clue": {
     "text": "Airman goes up to the edge",
     "enumeration": "5"
+   },
+   "solution": "PILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Airman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes up",
+       "at": 7,
+       "note": "in a down entry, going up means reading from the bottom towards the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to",
+         "at": 15
+        },
+        {
+         "words": "the edge",
+         "at": 18,
+         "gives": "LIP",
+         "note": "a lip is the edge of a cup or crater"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flyer climbs towards a brink.",
+     "walkthrough": "'goes up' turns the whole run TOLIP upwards.",
+     "definitionFit": "An airman is someone who flies, and this one is at the controls."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -444,7 +1406,29 @@
     "text": "Christopher Robin's acquaintance?",
     "enumeration": "4"
    },
-   "solution": "WREN"
+   "solution": "WREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christopher",
+      "at": 0,
+      "meaning": "Sir Christopher, the architect of St Paul's Cathedral in London"
+     },
+     {
+      "text": "Robin's acquaintance?",
+      "at": 12,
+      "meaning": "another small British bird, paired with the robin in nursery rhymes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir Christopher designed St Paul's Cathedral, and the small bird of this name is paired with the robin in rhyme."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Robin's"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1442,29 @@
     "text": "Poetry disliked by schoolboy?",
     "enumeration": "5"
    },
-   "solution": "LINES"
+   "solution": "LINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetry",
+      "at": 0,
+      "meaning": "verse, named by the rows of words it is written in"
+     },
+     {
+      "text": "disliked by schoolboy?",
+      "at": 7,
+      "meaning": "a traditional British school punishment, writing the same sentence out many times"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Verse is made of these, and a British pupil in trouble was set them to copy out as punishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disliked"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1478,70 @@
     "text": "Brook gets a £1,000 return in a way",
     "enumeration": "9"
    },
-   "solution": "STREAMLET"
+   "solution": "STREAMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a way",
+       "at": 30,
+       "gives": "STREET",
+       "note": "a way through a town is a street"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 11
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "return",
+           "at": 20,
+           "note": "return means to come back, so what it applies to runs backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "£1,000",
+           "at": 13,
+           "gives": "LM",
+           "note": "L is the pound sign's letter and M is the Roman numeral for a thousand"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Brook makes a tidy profit, after a fashion.",
+     "walkthrough": "'return' turns LM into ML, and 'in' puts AML inside STREET.",
+     "definitionFit": "Both are words for a small flow of water, narrower than a river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brook"
+    }
+   }
   },
   {
    "number": 28,
@@ -483,10 +1552,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "3 A type of statesman of the Restoration",
+    "text": "A type of statesman of the Restoration",
     "enumeration": "9"
    },
-   "solution": "CLARENDON"
+   "solution": "CLARENDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A type",
+      "at": 0,
+      "meaning": "a typeface, a bold slab-serif style used by printers"
+     },
+     {
+      "text": "statesman of the Restoration",
+      "at": 10,
+      "meaning": "the earl who was chief minister to Charles II after the monarchy came back in 1660"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a bold printing face, and Edward Hyde, chief minister to Charles II, was the earl of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1591,33 @@
     "text": "Absorbed in procedure of board meeting?",
     "enumeration": "5"
    },
-   "solution": "EATEN"
+   "solution": "EATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absorbed in procedure of board meeting?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Absorbed in procedure of board meeting?",
+       "at": 0,
+       "note": "a board can be a dining table, so people meeting round it are having a meal, and this is what happens to the food"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When people gather at a table for dinner, the food is what gets taken in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   }
  ]
 }
