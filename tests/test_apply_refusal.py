@@ -53,6 +53,14 @@ check("Spooner's own wordplay is no definition", "sits in the middle" in "".join
     sp("Butterflies for a fool who mends a boot, said Spooner"), {"15-across": "boot"})))
 check("nor are words with more than Spooner after them", "sits in the middle" in "".join(apply_solution.check_definitions(
     sp("A fool for butterflies said Spooner mends boots"), {"15-across": "butterflies"})))
+# book-30031 ALSO: the definition stands between the hidden letters and their indicator.
+hid = sp("Cathedral songsters too taken in")
+check("a mid-clue definition beside its hidden answer passes", not apply_solution.check_definitions(
+    hid, {"15-across": "too"}, answers={"15-across": "ALSO"}))
+check("an answer the clue does not hide is still refused", "sits in the middle" in "".join(
+    apply_solution.check_definitions(hid, {"15-across": "too"}, answers={"15-across": "ALTO"})))
+check("nor does one inside a single word count", "sits in the middle" in "".join(
+    apply_solution.check_definitions(hid, {"15-across": "too"}, answers={"15-across": "SONG"})))
 see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
 check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 

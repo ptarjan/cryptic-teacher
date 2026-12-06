@@ -455,7 +455,21 @@ def _spooner_after(before, after):
             and bool(lead) and lead[-1] in LEADS_IN)
 
 
-def check_definitions(puzzle, definitions, middle=None, deferred=None):
+def _hidden_in(answer, text):
+    """Whether `text` hides `answer` (four letters or more), forwards or backwards, across a word break."""
+    words = re.findall(r"[a-z]+", text.replace("'", ""))
+    run, want = "".join(words), answer.lower()
+    return len(want) >= 4 and any(w in run and not any(w in x for x in words) for w in (want, want[::-1]))
+
+
+def _hidden_beside(answer, before, after):
+    """Whether the clue hides the answer on one side of the definition and has only an indicator's few words
+    on the other ("Cathedral songsters too taken in" = ALSO): the one mid-clue definition the letters prove."""
+    few = lambda s: len(re.findall(r"[a-z]+", s.replace("'", ""))) <= MAX_LINK
+    return (few(after) and _hidden_in(answer, before)) or (few(before) and _hidden_in(answer, after))
+
+
+def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
     clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
@@ -465,6 +479,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None):
     clues the rule refuses 111 correct definitions (0.13%, one puzzle in 25),
     most of them written short of their end, which the refusal says to state
     whole.
+
+    `answers`, entry id -> answer, lets a mid-clue definition stand where the clue hides the answer beside
+    it (_hidden_beside).
 
     `middle`, a list, collects the entry ids refused for a definition in the
     middle of the clue (the one refusal partial_plan may set aside).
@@ -513,7 +530,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None):
         elif anywhere:
             pass    # the preamble puts the definition anywhere in the clue; it was found verbatim above
         elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):])
-                     or _spooner_after(text[:i], text[i + len(d):]) for i in spots):
+                     or _spooner_after(text[:i], text[i + len(d):])
+                     or _hidden_beside(normalise((answers or {}).get(eid) or ""), text[:i], text[i + len(d):])
+                     for i in spots):
             if middle is not None:
                 middle.append(eid)
             problems.append(
@@ -771,7 +790,7 @@ def main():
     rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
     middle = []
     deferred = [] if waiting is not None else None
-    refused = check_definitions(puzzle, defs, middle, deferred)
+    refused = check_definitions(puzzle, defs, middle, deferred, fill)
     rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill) + typo_problems
     retry = bool(provenance.model_partial(puzzle))
     left_out = [] if retry else partial_plan(puzzle, rest, refused, middle)
