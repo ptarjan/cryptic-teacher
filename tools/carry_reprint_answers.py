@@ -57,6 +57,29 @@ def plan(only=()):
     return todo, notes
 
 
+def write_carried(tid, sid, new, path, err=sys.stderr):
+    """Write `new`, the puzzle at `path` with the answers it takes from `sid`; False (and named on
+    `err`) where the write is left: provenance findings the file did not have, or a refused write.
+
+    Where a model's fill is replaced by a key (new answers published, or a model solve now
+    carrying the paper's `printed` answers), the misses are graded first: the fetch_puzzle.grade_model_fill
+    that records them and drops the annotation of each light the model had wrong."""
+    old = read_puzzle_file(path)
+    if (old.get("solutions") or {}).get("origin") == "model" and (
+            new["solutions"].get("origin") == "published" or new["solutions"].get("printed")):
+        grade_model_fill(new, provenance.model_answers(old), held=old)
+    before = set(provenance.check(old))
+    if set(provenance.check(new)) - before:
+        print(f"{tid}: provenance findings after carrying from {sid}, left", file=err)
+        return False
+    try:
+        write_puzzle_file(path, new)
+    except puzzle_integrity.RefusedWrite as why:
+        print(f"{tid}: write refused: {why}", file=err)
+        return False
+    return True
+
+
 def carry(only=(), write=False, err=sys.stderr):
     """Carry what plan(only) finds; with `write`, write each carried file.
 
@@ -66,22 +89,8 @@ def carry(only=(), write=False, err=sys.stderr):
     todo, notes = plan(only)
     done = []
     for tid, (sid, new, path) in sorted(todo.items()):
-        if write:
-            old = read_puzzle_file(path)
-            if (new["solutions"].get("origin") == "published"
-                    and (old.get("solutions") or {}).get("origin") == "model"):
-                # the key wins over a model fill: grade the misses, which records them
-                # and drops the annotation of each light the model had wrong
-                grade_model_fill(new, provenance.model_answers(old), held=old)
-            before = set(provenance.check(old))
-            if set(provenance.check(new)) - before:
-                print(f"{tid}: provenance findings after carrying from {sid}, left", file=err)
-                continue
-            try:
-                write_puzzle_file(path, new)
-            except puzzle_integrity.RefusedWrite as why:
-                print(f"{tid}: write refused: {why}", file=err)
-                continue
+        if write and not write_carried(tid, sid, new, path, err):
+            continue
         done.append((tid, sid, new["solutions"]["origin"]))
     return done, notes, len(todo)
 
