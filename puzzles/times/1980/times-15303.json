@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "ROYALACADEMY",
    "2-down": "YARDS",
@@ -49,6 +49,9 @@
    "27-across": "ACCOUTRED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +71,31 @@
      }
     ]
    },
-   "solution": "ROYALACADEMY"
+   "solution": "ROYALACADEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bertie's house",
+      "at": 0,
+      "meaning": "Burlington Bertie is the swell of a music-hall song, so his house is Burlington House in Piccadilly, London, home of an art institution"
+     },
+     {
+      "text": "where princelings learn their figures",
+      "at": 16,
+      "meaning": "a school for the sons of kings, where they might be taught sums or, as artists, the human form"
+     }
+    ],
+    "explanation": {
+     "surface": "Young princes do their sums at the home of somebody called Bertie.",
+     "definitionFit": "Burlington House is the London home of this art institution, and by its name it would be a school for princes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,10 +106,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Knock with breathless greeting — to Max here'?",
+    "text": "Knock with breathless greeting — to Max here?",
     "enumeration": "7"
    },
-   "solution": "RAPALLO"
+   "solution": "RAPALLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to Max here",
+      "at": 33,
+      "note": "Max is the writer and caricaturist Max Beerbohm, and the words ask for the town he lived in"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knock",
+       "at": 0,
+       "gives": "RAP",
+       "note": "a rap is a knock, as on a door"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "breathless",
+         "at": 11,
+         "note": "an aspirate is a breath, so being without breath means losing the letter so sounded"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greeting",
+         "at": 22,
+         "gives": "HALLO",
+         "note": "hallo is a word of greeting"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A panting visitor knocks and says hello to Max.",
+     "walkthrough": "'breathless' takes the H off HALLO, leaving ALLO. Max is Max Beerbohm, the English caricaturist who settled in Italy.",
+     "definitionFit": "Max Beerbohm lived for decades in this Italian Riviera resort, so it was 'here' to Max."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Max"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,10 +171,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Spars at 'length",
+    "text": "Spars at length",
     "enumeration": "5"
    },
-   "solution": "YARDS"
+   "solution": "YARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spars",
+      "at": 0,
+      "meaning": "poles slung across a ship's mast to carry the sails"
+     },
+     {
+      "text": "length",
+      "at": 9,
+      "meaning": "units of three feet, by which a distance is measured"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Spars on a mast carry sails; as units of three feet they express a length."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spars"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +210,40 @@
     "text": "New suits lent to the players",
     "enumeration": "9"
    },
-   "solution": "LUTENISTS"
+   "solution": "LUTENISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the players",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "something new is in a fresh form, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suits lent",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team or cast has been loaned fresh outfits.",
+     "definitionFit": "These musicians perform on a plucked stringed instrument, so they are players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +257,34 @@
     "text": "Why honey is toothsome ?",
     "enumeration": "4"
    },
-   "solution": "COMB"
+   "solution": "COMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why honey is toothsome ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Why honey is toothsome ?",
+       "at": 0,
+       "note": "honey is stored in a wax structure that shares its name with a toothed object for the hair, so 'toothsome' means having teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bees store honey in one, and the hairdressing kind has teeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toothsome"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +295,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Expect developments here '",
+    "text": "Expect developments here",
     "enumeration": "4,4",
     "separators": [
      {
@@ -144,7 +304,34 @@
      }
     ]
    },
-   "solution": "DARKROOM"
+   "solution": "DARKROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expect developments here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expect developments here",
+       "at": 0,
+       "note": "the developments are photographic ones, made from film where no light can spoil them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Photographers develop their film in one, away from the light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "developments"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +345,42 @@
     "text": "Great Mother Gooseberry ?",
     "enumeration": "5"
    },
-   "solution": "MAGOG"
+   "solution": "MAGOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great",
+      "at": 0,
+      "note": "great here stands for somebody of enormous size"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 6,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "Gooseberry",
+       "at": 13,
+       "gives": "GOG",
+       "note": "a gooseberry is called a goosegog in Britain, or gog for short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like a nursery-rhyme character akin to Mother Goose.",
+     "definitionFit": "He is one of the two legendary giants whose statues stand in London's Guildhall, so a figure of great size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gooseberry"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +394,34 @@
     "text": "But she has nothing in common with a dervish",
     "enumeration": "8"
    },
-   "solution": "SPINSTER"
+   "solution": "SPINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But she has nothing in common with a dervish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But she has nothing in common with a dervish",
+       "at": 0,
+       "note": "a dervish whirls round and round, and the name for this woman, unmarried, sounds as if she does too"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A dervish whirls, and this unmarried woman's name suggests that she turns round and round, though she does not."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dervish"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +435,33 @@
     "text": "Subjects of Shakespearian comedy in Latin",
     "enumeration": "6"
    },
-   "solution": "ERRATA"
+   "solution": "ERRATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subjects of Shakespearian comedy in Latin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subjects of Shakespearian comedy in Latin",
+       "at": 0,
+       "note": "the play is The Comedy of Errors, so the Latin for the mistakes in its title is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Comedy of Errors is about mistakes, and this is the Latin plural for them, used of slips in print."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Subjects"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +481,35 @@
      }
     ]
    },
-   "solution": "PARTTIMER"
+   "solution": "PARTTIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mainspring of productivity, he ? Not always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mainspring of productivity, he ? Not always",
+       "at": 0,
+       "note": "a mainspring is one component of a clock, and 'Not always' describes somebody who works only some of the hours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that a certain man is always the driving force behind output.",
+     "definitionFit": "Such a worker is productive only for some of the week, and a mainspring is a piece of a clock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mainspring"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +523,30 @@
     "text": "Easy catch surprised one",
     "enumeration": "5"
    },
-   "solution": "GAPER"
+   "solution": "GAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easy catch",
+      "at": 0,
+      "meaning": "cricket slang for a ball that a fielder can hardly fail to hold"
+     },
+     {
+      "text": "surprised one",
+      "at": 11,
+      "meaning": "somebody staring with mouth wide open in astonishment"
+     }
+    ],
+    "explanation": {
+     "surface": "A simple catch startled one of the fielders.",
+     "definitionFit": "In cricket slang this is a simple chance for a fielder; it is also a person staring open-mouthed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "surprised"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +560,49 @@
     "text": "Defeat looks far from good in the record",
     "enumeration": "6"
    },
-   "solution": "LOSING"
+   "solution": "LOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "one piece sits within another, so that other piece goes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the record",
+       "at": 30,
+       "gives": "LOG",
+       "note": "a log is a written record, such as a ship's"
+      },
+      {
+       "words": "looks far from good",
+       "at": 7,
+       "gives": "SIN",
+       "note": "sin is the opposite of goodness, and 'ugly as sin' describes poor looks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loss spoils the look of a team's results.",
+     "walkthrough": "'looks' seems to be the verb of 'Defeat', but it belongs with 'far from good'; 'in' is the container signal.",
+     "definitionFit": "Used as a noun, it is the experience of being beaten: to hate one is to hate the other."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +616,35 @@
     "text": "Hence a Catherine became Caroline",
     "enumeration": "8"
    },
-   "solution": "BRAGANZA"
+   "solution": "BRAGANZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hence a Catherine became Caroline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hence a Catherine became Caroline",
+       "at": 0,
+       "note": "'Caroline' is the adjective for anything belonging to King Charles, and 'Hence' means from this place or house, the origin of the Catherine who married Charles II"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For some reason a girl called Catherine changed her name to Caroline.",
+     "definitionFit": "Catherine came from this Portuguese royal house to marry Charles II, so becoming 'Caroline', of Charles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Caroline"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +658,35 @@
     "text": "Becky was never that angular",
     "enumeration": "6"
    },
-   "solution": "OBTUSE"
+   "solution": "OBTUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becky was never that angular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Becky was never that angular",
+       "at": 0,
+       "note": "Becky Sharp is the quick-witted heroine of Thackeray's Vanity Fair, and 'angular' points to the kind of angle that is not sharp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Becky used not to be so bony.",
+     "definitionFit": "Becky Sharp of Vanity Fair was anything but dull-witted, and this is an angle of more than ninety degrees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "angular"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +706,29 @@
      }
     ]
    },
-   "solution": "TWOFACED"
+   "solution": "TWOFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As false",
+      "at": 0,
+      "meaning": "insincere, saying one thing to one person and another elsewhere"
+     },
+     {
+      "text": "as Janus",
+      "at": 9,
+      "meaning": "Janus is the Roman god of doorways, shown looking both forwards and backwards"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is as deceitful as a Roman god.",
+     "definitionFit": "A hypocrite is called this, and the Roman god Janus literally looked in both directions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +739,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Off a poet may derive cheer from it",
+    "text": "Oft a poet may derive cheer from it",
     "enumeration": "3,2,3",
     "separators": [
      {
@@ -306,7 +752,41 @@
      }
     ]
    },
-   "solution": "POTOFTEA"
+   "solution": "POTOFTEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oft a poet may derive cheer from it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may derive",
+       "at": 11,
+       "note": "what is derived is formed out of something else, so letters are drawn out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oft a poet",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Poets often find something to lift their spirits.",
+     "walkthrough": "The whole clue defines the answer: the poet William Cowper wrote of tea as 'the cups that cheer but not inebriate'. 'may derive' signals the anagram of OFT A POET.",
+     "definitionFit": "Cowper's 'cups that cheer but not inebriate' hold this drink, a comfort to many a writer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -330,7 +810,28 @@
      }
     ]
    },
-   "solution": "OUTOFTUNE"
+   "solution": "OUTOFTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inexpert",
+      "at": 0,
+      "meaning": "unskilled, as a singer who misses the right pitch is"
+     },
+     {
+      "text": "musical excerpt",
+      "at": 9,
+      "meaning": "an extract is something taken from a larger piece, here from a melody"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A clumsy singer misses the pitch; and a musical extract has literally come from a melody."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -341,10 +842,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "This way for merry heaters",
+    "text": "This way for merry henters",
     "enumeration": "8"
    },
-   "solution": "FOOTPATH"
+   "solution": "FOOTPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This way for merry henters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This way for merry henters",
+       "at": 0,
+       "note": "in Autolycus's song in The Winter's Tale walkers 'jog on' along a certain way and 'merrily hent the stile-a', to hent being to grasp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign directs some jolly people along a route.",
+     "definitionFit": "Shakespeare's Autolycus sings 'Jog on' along this way 'and merrily hent the stile-a'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "henters"
+    }
+   }
   },
   {
    "number": 18,
@@ -358,7 +886,54 @@
     "text": "Weapon vexed Nash, we hear",
     "enumeration": "8"
    },
-   "solution": "CROSSBOW"
+   "solution": "CROSSBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vexed",
+       "at": 7,
+       "gives": "CROSS",
+       "note": "somebody vexed is annoyed or cross"
+      },
+      {
+       "op": "homophone",
+       "spelt": "BOW",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 19,
+         "note": "what we hear is taken by its sound, not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nash",
+         "at": 13,
+         "gives": "BEAU",
+         "note": "Beau Nash was the dandy who ruled fashionable society in 18th-century Bath, England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a weapon annoyed someone called Nash.",
+     "definitionFit": "It is a medieval arm that shoots bolts by means of a trigger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nash"
+    }
+   }
   },
   {
    "number": 18,
@@ -372,7 +947,34 @@
     "text": "Top security on a jumbo",
     "enumeration": "6"
    },
-   "solution": "CASTLE"
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top security on a jumbo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top security on a jumbo",
+       "at": 0,
+       "note": "the jumbo is an elephant, not a jet, and the security is the fortified tower carried on top of its back in war"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The fortified tower on a war elephant's back has this name, as in the London pub and district."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumbo"
+    }
+   }
   },
   {
    "number": 19,
@@ -391,6 +993,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STIRUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Sunday when we mix the Christmas pudding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Sunday when we mix the Christmas pudding",
+       "at": 0,
+       "note": "the last Sunday before Advent has a nickname from the opening words of its Anglican prayer, taken by cooks as an order to set to work with the spoon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Anglican collect for the Sunday before Advent begins with these words, traditionally the cue to make the pudding."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -405,7 +1033,49 @@
     "text": "Stony portion of the finale of Iolanthe",
     "enumeration": "7"
    },
-   "solution": "PERIDOT"
+   "solution": "PERIDOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stony",
+      "at": 0,
+      "note": "the clue's adjective stands for something that is a gem"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 14,
+       "note": "one thing belongs to another, so the owner is put first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finale of Iolanthe",
+       "at": 17,
+       "gives": "PERI",
+       "note": "the full title of Gilbert and Sullivan's opera is Iolanthe; or, The Peer and the Peri, so its last word is Peri"
+      },
+      {
+       "words": "portion",
+       "at": 6,
+       "gives": "DOT",
+       "note": "a dot is a marriage portion, or dowry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of the end of a Gilbert and Sullivan opera is hard-hearted.",
+     "definitionFit": "It is a green gem, so anything of this kind consists of stone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "portion"
+    }
+   }
   },
   {
    "number": 21,
@@ -419,7 +1089,53 @@
     "text": "Show girls a sailor allowed aboard",
     "enumeration": "8"
    },
-   "solution": "STARLETS"
+   "solution": "STARLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show girls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 28,
+       "gives": "SS",
+       "note": "to be aboard is to be inside a steamship, abbreviated SS"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a sailor",
+         "at": 11,
+         "gives": "TAR",
+         "note": "a tar is an old word for a seaman"
+        },
+        {
+         "words": "allowed",
+         "at": 20,
+         "gives": "LET",
+         "note": "let means permitted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to point out young women to a seaman who may board the ship.",
+     "walkthrough": "'aboard' stands for 'inside SS', a ship, so TAR and LET go within those two letters.",
+     "definitionFit": "Young actresses being groomed for fame are girls of show business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
+   }
   },
   {
    "number": 22,
@@ -433,7 +1149,41 @@
     "text": "Vigorous lutetium hoggery",
     "enumeration": "5"
    },
-   "solution": "LUSTY"
+   "solution": "LUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vigorous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lutetium",
+       "at": 9,
+       "gives": "LU",
+       "note": "Lu is the chemical symbol for the metal lutetium"
+      },
+      {
+       "words": "hoggery",
+       "at": 18,
+       "gives": "STY",
+       "note": "a hoggery is a place for keeping pigs, a sty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pig farm runs energetically on a rare metal.",
+     "definitionFit": "Healthy and full of strength, as a baby's yell may be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 23,
@@ -447,7 +1197,44 @@
     "text": "A loud entertainment or private amour",
     "enumeration": "6"
    },
-   "solution": "AFFAIR"
+   "solution": "AFFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "private amour",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "loud",
+       "at": 2,
+       "gives": "F",
+       "note": "F is short for forte, the musical instruction for loud"
+      },
+      {
+       "words": "entertainment",
+       "at": 7,
+       "gives": "FAIR",
+       "note": "a fair is a public entertainment with rides and stalls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One may choose between noisy public fun and a secret romance.",
+     "definitionFit": "A secret love relationship, often outside marriage, goes by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -461,7 +1248,33 @@
     "text": "When are men wooing in Arden ?",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When are men wooing in Arden ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When are men wooing in Arden ?",
+       "at": 0,
+       "note": "Arden is the forest of As You Like It, where Rosalind compares men when they woo to one time of year and men when they wed to December"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what time courting goes on in a forest.",
+     "definitionFit": "In As You Like It Rosalind says that men are this month when they woo, December when they wed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 25,
@@ -475,7 +1288,40 @@
     "text": "Might be a cure for a fawn",
     "enumeration": "4"
    },
-   "solution": "ECRU"
+   "solution": "ECRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fawn",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Might be",
+       "at": 0,
+       "note": "what might be something else can be changed, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cure",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps there is a remedy for a young deer.",
+     "definitionFit": "It is a pale greyish-brown colour, the shade of unbleached linen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fawn"
+    }
+   }
   },
   {
    "number": 26,
@@ -489,7 +1335,43 @@
     "text": "Sound electrical connexions in the City",
     "enumeration": "5"
    },
-   "solution": "LEEDS"
+   "solution": "LEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEEDS",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "the next words are to be taken by what the ear receives, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "electrical connexions",
+       "at": 6,
+       "gives": "LEADS",
+       "note": "leads are the cables that connect electrical equipment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London's financial district has reliable wiring.",
+     "definitionFit": "It is a large urban centre in Yorkshire, in the north of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 27,
@@ -500,10 +1382,67 @@
    },
    "length": 9,
    "clue": {
-    "text": "Equipped to, make a double century (not in 'colour)",
+    "text": "Equipped to make a double century (not in colour)",
     "enumeration": "9"
    },
-   "solution": "ACCOUTRED"
+   "solution": "ACCOUTRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equipped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 19,
+         "note": "to double a thing is to have it two times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "century",
+         "at": 26,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      },
+      {
+       "words": "not in",
+       "at": 35,
+       "gives": "OUT",
+       "note": "somebody not in is out"
+      },
+      {
+       "words": "colour",
+       "at": 42,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman has the kit to score two hundred runs, though not on colour film.",
+     "definitionFit": "Fitted out with the proper dress and gear, as a soldier is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "century"
+    }
+   }
   },
   {
    "number": 28,
@@ -526,6 +1465,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RYEHOUSEPLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "17th-century corn barn skulduggery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "corn",
+       "at": 13,
+       "gives": "RYE",
+       "note": "rye is a cereal, and corn in Britain means any cereal"
+      },
+      {
+       "words": "barn",
+       "at": 18,
+       "gives": "HOUSE",
+       "note": "a barn is a building that can house crops"
+      },
+      {
+       "words": "skulduggery",
+       "at": 23,
+       "gives": "PLOT",
+       "note": "underhand scheming, as in a plot"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Dirty work took place in a grain store in the 1600s.",
+     "walkthrough": "The whole clue describes the event as well as giving its name in pieces, one word at a time.",
+     "definitionFit": "This was the 1683 conspiracy to murder Charles II as he passed a Hertfordshire house named after a cereal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
