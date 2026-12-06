@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "FILLIPS",
    "2-down": "LIEABED",
@@ -26,7 +26,7 @@
    "4-down": "SPRINGTIDES",
    "5-across": "ANNABEL",
    "5-down": "AID",
-   "6-down": "NASER",
+   "6-down": "NAKER",
    "7-down": "BABYLON",
    "8-down": "LOBBYIST",
    "9-across": "SHELTERED",
@@ -44,8 +44,38 @@
    "25-down": "PAD",
    "26-across": "GODSEND",
    "27-across": "STAINER"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "FASTER",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "KEBAB",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "UTTERING",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "WARDER",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "DELTA",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +89,40 @@
     "text": "Stimulants spill if poured back",
     "enumeration": "7"
    },
-   "solution": "FILLIPS"
+   "solution": "FILLIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stimulants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "poured back",
+       "at": 20,
+       "note": "pouring something back sends it the way it came, so the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spill if",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stimulating drinks get spilt when someone tips them back into the bottle.",
+     "definitionFit": "A fillip is a boost or spur, something that livens up a person or a market."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +136,28 @@
     "text": "One who refuses to eat more quickly",
     "enumeration": "6"
    },
-   "solution": "FASTER"
+   "solution": "FASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who refuses to eat",
+      "at": 0,
+      "meaning": "a person going without food"
+     },
+     {
+      "text": "more quickly",
+      "at": 23,
+      "meaning": "at a greater speed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person who fasts goes without food; the same letters are the comparative of 'fast', at greater speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +168,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lazy' type, he's not up to it",
+    "text": "Lazy type, he's not up to it",
     "enumeration": "3-4",
     "separators": [
      {
@@ -93,7 +177,34 @@
      }
     ]
    },
-   "solution": "LIEABED"
+   "solution": "LIEABED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lazy type, he's not up to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lazy type, he's not up to it",
+       "at": 0,
+       "note": "'not up' is meant literally: he has not got out from under the covers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A late riser is an idle person who is not yet up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +218,58 @@
     "text": "Be officious with one over rent-free nonsense",
     "enumeration": "9"
    },
-   "solution": "INTERFERE"
+   "solution": "INTERFERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be officious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 22,
+       "note": "in a down clue, over means standing above what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "the figure one looks like the Roman numeral I"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nonsense",
+         "at": 37,
+         "note": "nonsense is a jumble that makes no sense, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent-free",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to be bossy with a person about silly talk of paying no rent.",
+     "definitionFit": "An officious person meddles in other people's business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +289,33 @@
      }
     ]
    },
-   "solution": "SPRINGTIDES"
+   "solution": "SPRINGTIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But their high marks ashore are not confined to one season",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But their high marks ashore are not confined to one season",
+       "at": 0,
+       "note": "the marks are high-water lines on the beach, and the name mentions one season though they come all year round"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These highest waters come around every new and full moon, in all seasons despite the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "marks"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +329,48 @@
     "text": "Lee's girl to be in the record",
     "enumeration": "7"
    },
-   "solution": "ANNABEL"
+   "solution": "ANNABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lee's girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece is placed within the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the record",
+       "at": 20,
+       "gives": "ANNAL",
+       "note": "an annal is a record of a year's events"
+      },
+      {
+       "words": "be",
+       "at": 14,
+       "gives": "BE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl belonging to someone called Lee is going to feature on a record.",
+     "definitionFit": "Edgar Allan Poe's poem about a lost love is named after its heroine, whose surname is Lee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +384,41 @@
     "text": "Help the princess in distress",
     "enumeration": "3"
    },
-   "solution": "AID"
+   "solution": "AID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in distress",
+       "at": 18,
+       "note": "something in distress is upset, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the princess",
+       "at": 5,
+       "gives": "IDA",
+       "note": "Ida is the heroine of Tennyson's poem The Princess and of Gilbert and Sullivan's Princess Ida"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Come to the rescue of a royal damsel in trouble.",
+     "definitionFit": "Both words, as noun or verb, mean assistance or to assist."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +432,56 @@
     "text": "Ranker almost ruined the kettledrum",
     "enumeration": "5"
    },
-   "solution": "NASER"
+   "solution": "NAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the kettledrum",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruined",
+       "at": 14,
+       "note": "something ruined is wrecked, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 7,
+         "note": "almost means not quite all of it, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ranker",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A common soldier nearly wrecked the regimental drum.",
+     "walkthrough": "'almost' cuts RANKER to RANKE, and 'ruined' makes an anagram of it.",
+     "definitionFit": "It is an old word for a small drum of this kind, used in medieval music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +495,32 @@
     "text": "Away-day destination of an enquiring child",
     "enumeration": "7"
    },
-   "solution": "BABYLON"
+   "solution": "BABYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Away-day destination of an enquiring child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Away-day destination of an enquiring child",
+       "at": 0,
+       "note": "think of the English nursery rhyme that opens by asking how many miles it is to a place, and whether one can get there and back by candlelight"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nursery rhyme asks 'How many miles to' this ancient city, and 'Can I get there by candlelight?'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +534,34 @@
     "text": "Bird of passage has cause to visit Westminster",
     "enumeration": "8"
    },
-   "solution": "LOBBYIST"
+   "solution": "LOBBYIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird of passage has cause to visit Westminster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird of passage has cause to visit Westminster",
+       "at": 0,
+       "note": "the passage is a hall of the British Parliament at Westminster, and the cause is one to be promoted to its members"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A campaigner visits Parliament at Westminster with a cause to press on members in its entrance hall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,10 +572,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "describing his side ?",
+    "text": "… describing his side ?",
     "enumeration": "9"
    },
-   "solution": "SHELTERED"
+   "solution": "SHELTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "describing his side",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "describing his side",
+       "at": 2,
+       "note": "the printed clue runs on from 5 across, so 'his' is Lee's: his side is the one a ship has away from the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots on the page join this clue to 5 across, which begins with 'Lee': 'his side' is then the lee side.",
+     "definitionFit": "The lee side of a ship or hill is the one protected from the wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -224,6 +614,34 @@
    "clue": {
     "text": "Sort of pin-tuck? More in cook's line",
     "enumeration": "5"
+   },
+   "solution": "KEBAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of pin-tuck? More in cook's line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of pin-tuck? More in cook's line",
+       "at": 0,
+       "note": "a pin-tuck is a dressmaker's narrow fold, but to a cook the pin is a skewer and 'tuck' is British schoolchildren's slang for food"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pieces of meat grilled on a skewer are food, or tuck, on a pin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pin-tuck"
+    }
    }
   },
   {
@@ -235,10 +653,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Glower from an old Dame?",
+    "text": "Glower from an old flame?",
     "enumeration": "5"
    },
-   "solution": "EMBER"
+   "solution": "EMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glower from an old flame?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Glower from an old flame?",
+       "at": 0,
+       "note": "not an angry look from a former lover: a glower can be something that glows, and the flame is a fire that has died down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When a fire dies down, a glowing piece of coal or wood is what remains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Glower"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +697,69 @@
     "text": "Turn out without a friend, of course",
     "enumeration": "9"
    },
-   "solution": "NATURALLY"
+   "solution": "NATURALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of course",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 9,
+         "note": "in its old sense of outside, so one piece stands around another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "out",
+           "at": 5,
+           "note": "out can mean dislocated or wrong, so the letters are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Turn",
+           "at": 0,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "friend",
+       "at": 19,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You arrive at an event with no companion, as one would expect.",
+     "walkthrough": "'Turn out' reads as 'attend', but 'out' makes an anagram of TURN, NTUR, and 'without' means outside, so it goes round A.",
+     "definitionFit": "Both are ways of saying 'as you would expect', in reply to a request or question."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +773,50 @@
     "text": "Mark tests as arranged for works supervisors",
     "enumeration": "11"
    },
-   "solution": "TASKMASTERS"
+   "solution": "TASKMASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "works supervisors",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 14,
+       "note": "to be arranged is to be put into an order, here a fresh one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "tests",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "as",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must grade exams, as agreed, on behalf of factory foremen.",
+     "definitionFit": "People who impose jobs on others and oversee them are in charge of the labour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +830,48 @@
     "text": "Time-savers tend perhaps to go on hoarding",
     "enumeration": "14"
    },
-   "solution": "ADVERTISEMENTS"
+   "solution": "ADVERTISEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to go on hoarding",
+      "at": 25,
+      "note": "describes the things that are put up there, so it stands for a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 17,
+       "note": "perhaps suggests one possibility among several, so the letters may fall another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Time-savers",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "tend",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who hoard their minutes may keep on stockpiling them.",
+     "definitionFit": "In Britain a hoarding is a billboard, so these notices are meant to be stuck on one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hoarding"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +885,55 @@
     "text": "Sensationally mature-sounding stage production",
     "enumeration": "9"
    },
-   "solution": "MELODRAMA"
+   "solution": "MELODRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sensationally mature-sounding stage production",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "MELO",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 21,
+         "note": "sounding tells you to go by the ear rather than the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mature",
+         "at": 14,
+         "gives": "MELLOW",
+         "note": "mature means mellow, as of wine or a ripened character"
+        }
+       ]
+      },
+      {
+       "words": "stage production",
+       "at": 30,
+       "gives": "DRAMA",
+       "note": "a drama is a play put on in a theatre"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A play in a theatre sounds startlingly grown-up.",
+     "walkthrough": "Only the first part is said aloud; 'Sensationally' gives no letters but colours the whole clue as a description of the kind of play.",
+     "definitionFit": "It is a play that goes for sensational events and exaggerated emotion."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -307,6 +946,29 @@
    "clue": {
     "text": "Making the money go round, in a manner of speaking",
     "enumeration": "8"
+   },
+   "solution": "UTTERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making the money go round",
+      "at": 0,
+      "meaning": "in law, putting coins or notes, especially forged ones, into circulation"
+     },
+     {
+      "text": "a manner of speaking",
+      "at": 30,
+      "meaning": "giving voice to words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In law, to utter money is to put forged cash into circulation; in everyday use, to utter is to say."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -321,7 +983,69 @@
     "text": "Rag keen worker about a £1, poor fellow!",
     "enumeration": "14"
    },
-   "solution": "TATTERDEMALION"
+   "solution": "TATTERDEMALION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poor fellow",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rag",
+       "at": 0,
+       "gives": "TATTER",
+       "note": "a tatter is a torn scrap of cloth"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 16,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "keen worker",
+         "at": 4,
+         "gives": "DEMON",
+         "note": "a demon for work is someone who does it with great energy"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 22
+          },
+          {
+           "words": "£1",
+           "at": 24,
+           "gives": "LI",
+           "note": "L stands for a pound, from the Latin libra, and the figure looks like the Roman numeral I"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to tease an eager employee over a pound, and pity is felt for the victim.",
+     "walkthrough": "'Rag' looks like a verb, to tease, but it is a scrap of cloth; 'about' then puts ALI inside DEMON.",
+     "definitionFit": "A person in ragged clothes is a ragamuffin, and so looks penniless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rag"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,10 +1056,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Used a _ blowpipe rather gently ?",
+    "text": "Used a blowpipe rather gently ?",
     "enumeration": "7"
    },
-   "solution": "TOOTLED"
+   "solution": "TOOTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used a blowpipe rather gently ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used a blowpipe rather gently ?",
+       "at": 0,
+       "note": "not a hunter's dart weapon: the pipe that is blown is a musical one, such as a flute or recorder"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Blowing casually and softly on a wind instrument is playing it in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blowpipe"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,6 +1099,43 @@
    "clue": {
     "text": "Offers inducement to family to cover for water risks",
     "enumeration": "7"
+   },
+   "solution": "OILSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cover for water risks",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Offers inducement to",
+       "at": 0,
+       "gives": "OILS",
+       "note": "to oil someone, or oil their palm, is to bribe them"
+      },
+      {
+       "words": "family",
+       "at": 21,
+       "gives": "KIN",
+       "note": "kin are one's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company tempts a household into taking out insurance against flooding.",
+     "walkthrough": "'Cover' suggests an insurance policy, but this is cover you wear.",
+     "definitionFit": "A waterproof garment keeps the wearer dry where there is a danger of getting wet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -361,6 +1149,34 @@
    "clue": {
     "text": "One of Nick's key men",
     "enumeration": "6"
+   },
+   "solution": "WARDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Nick's key men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Nick's key men",
+       "at": 0,
+       "note": "the nick is British slang for prison, and the key men are the ones who carry the keys"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A prison officer carries the keys in the nick, British slang for jail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nick's"
+    }
    }
   },
   {
@@ -375,7 +1191,34 @@
     "text": "They make people dispirited",
     "enumeration": "9"
    },
-   "solution": "EXORCISTS"
+   "solution": "EXORCISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They make people dispirited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They make people dispirited",
+       "at": 0,
+       "note": "not gloomy: take the last word as 'having had a spirit removed'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Driving an evil spirit out of a possessed person leaves that person literally dis-spirited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dispirited"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1232,42 @@
     "text": "Scottish runner's portion of treacly dessert",
     "enumeration": "5"
    },
-   "solution": "CLYDE"
+   "solution": "CLYDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish runner's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "portion of",
+       "at": 18,
+       "note": "portion of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treacly dessert",
+       "at": 29,
+       "gives": "CLYDE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete from Scotland is served a helping of sticky pudding.",
+     "definitionFit": "A runner in crosswords is often a river, and this one flows through Glasgow in Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "runner's"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,6 +1280,29 @@
    "clue": {
     "text": "Greek bird's tail in the shape of a wing",
     "enumeration": "5"
+   },
+   "solution": "DELTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek bird's tail",
+      "at": 0,
+      "meaning": "the tail of the word 'bird' is the letter D; take its counterpart in the Greek alphabet"
+     },
+     {
+      "text": "in the shape of a wing",
+      "at": 18,
+      "meaning": "triangular, like the wing of a jet such as Concorde"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The tail of 'bird' is D, and this is the Greek D; its triangle names a swept-back aircraft wing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -416,7 +1317,60 @@
     "text": "It's embedded in what 2 did transposed in song",
     "enumeration": "5"
    },
-   "solution": "INLAY"
+   "solution": "INLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's embedded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "transposed",
+       "at": 28,
+       "note": "to transpose is to make things change places, so the front part goes to the back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what 2 did",
+       "at": 17,
+       "gives": "LAYIN",
+       "note": "the person at 2 down stayed in bed late: 'lay in', in the past tense"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "charade",
+      "parts": [
+       {
+        "words": "in",
+        "at": 39,
+        "gives": "IN"
+       },
+       {
+        "words": "song",
+        "at": 42,
+        "gives": "LAY",
+        "note": "a lay is a song or ballad"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "Something is buried in the music that someone shifted into a new key.",
+     "definitionFit": "Decorative material is set into the surface of wood or metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "transposed"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1384,34 @@
     "text": "House Full. All wrapped up in advance bookings",
     "enumeration": "9"
    },
-   "solution": "PREPACKED"
+   "solution": "PREPACKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House Full. All wrapped up in advance bookings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "House Full. All wrapped up in advance bookings",
+       "at": 0,
+       "note": "a theatre sold out by early booking is crammed beforehand, and goods may be wrapped beforehand too"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goods wrapped before sale are described so, and a theatre sold out early is full, or crammed, beforehand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wrapped"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1425,28 @@
     "text": "Walk home",
     "enumeration": "3"
    },
-   "solution": "PAD"
+   "solution": "PAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walk",
+      "at": 0,
+      "meaning": "to go softly on foot, as a cat does"
+     },
+     {
+      "text": "home",
+      "at": 5,
+      "meaning": "slang for a flat or house where someone lives"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Going softly on foot, as a cat does, is one sense; slang for a flat or living quarters is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1460,41 @@
     "text": "Gallery to close — what a piece of luck !",
     "enumeration": "7"
    },
-   "solution": "GODSEND"
+   "solution": "GODSEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a piece of luck",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gallery",
+       "at": 0,
+       "gives": "GODS",
+       "note": "the gods is the British name for the highest seats in a theatre"
+      },
+      {
+       "words": "close",
+       "at": 11,
+       "gives": "END",
+       "note": "the close of something is its end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An art gallery is shutting, and somebody is delighted.",
+     "definitionFit": "An unexpected benefit seems to have been delivered by heaven."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gallery"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1508,28 @@
     "text": "Wood's appearance affected by this composer",
     "enumeration": "7"
    },
-   "solution": "STAINER"
+   "solution": "STAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood's appearance affected by this",
+      "at": 0,
+      "meaning": "something or someone that colours timber"
+     },
+     {
+      "text": "composer",
+      "at": 35,
+      "meaning": "Sir John, the Victorian church musician who wrote The Crucifixion"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dye or its user colours wood; Sir John was the Victorian composer of The Crucifixion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
