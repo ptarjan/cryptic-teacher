@@ -1,16 +1,28 @@
 """Which planned units (scans and reads) are of an edition that prints the solution of a filed puzzle still
 lacking answers, so the queue (edition_queue.by_urgency) leads with them (Paul 12-05/06: scan reading is for
 getting solutions first). Pure date arithmetic over the unanswered puzzles of each series and each unit's own
-"date": no directory scan, no page read. The Times' hosts are fa.host_days; another paper's are the next issue and,
-for a Saturday puzzle (a prize that prints later), the Saturday lags in SATURDAY_LAGS (the lags measured on the
-puzzles that did get answers, 12-06 gap audit: Telegraph +9, FT +7 and +14, Independent as FT)."""
+"date": no directory scan, no page read. The Times' hosts are fa.host_days; another paper's are LAGS (measured on
+the puzzles that did get answers, 12-06 gap audit)."""
 import datetime
 import time
 
 import file_archive_org_puzzles as fa
 
-#: Days after a Saturday puzzle that may print its solution: the Monday, a week on, the Monday week after, a fortnight.
-SATURDAY_LAGS = (2, 7, 9, 14)
+#: Days after a puzzle that print its solution, per series and puzzle weekday (Monday 0), as the answers already read
+#: say (12-06, ledgers' solutionFrom against the puzzle's edition, 20,000 verdicts; a lag under 1% of its weekday's left out):
+#: the FT's Monday prize prints the next day or a fortnight on (486 and 460 cases) and its Saturday's a fortnight (578) or a
+#: week on (166); the Telegraph's Saturday prize the Monday week after (+9: 325 of 345; +2 5); the Independent's Saturday a
+#: week on (754 of 758); the Sunday papers' a week on. Every other weekday: the next issue (+1: 1,100 of 1,150 a weekday).
+LAGS = {
+    "ftcryptic": {0: (1, 14), 5: (7, 14), 6: (14,)},
+    "telegraph": {5: (9, 2)},
+    "independent": {5: (7,)},
+    "sundaytel": {6: (7,)},
+    "sundaytimes": {6: (7,)},
+    "indysunday": {6: (7,)},
+}
+#: A weekday with no entry: the next issue.
+NEXT_ISSUE = (1,)
 #: Seconds the answerless puzzles of a series are kept before filed_state is asked of its files again.
 KEEP_SECONDS = 600
 
@@ -21,11 +33,8 @@ def host_dates(series, day):
     """The dates of the editions that may print the solution of the `series` puzzle of `day`."""
     if series == fa.SERIES:
         return set(fa.host_days(day))
-    if day.weekday() == 5:
-        return {day + datetime.timedelta(days=k) for k in SATURDAY_LAGS}
-    if day.weekday() == 6:
-        return {day + datetime.timedelta(days=7)}
-    return {day + datetime.timedelta(days=1)}
+    lags = LAGS.get(series, {}).get(day.weekday(), NEXT_ISSUE)
+    return {day + datetime.timedelta(days=k) for k in lags}
 
 
 def unanswered_days(series, now=None):

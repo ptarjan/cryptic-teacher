@@ -1014,7 +1014,7 @@ def named_reads(lts, accepted, every, printeds):
     return out
 
 
-def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=None, framing=None, named=False):
+def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=None, framing=None, named=False, prove=False):
     """read_answers for an image that is the grid, read on each of its
     framings(). The lattice reading the most cells surely fits best (blocks
     read alike on a lattice half a cell off; letters do not): its accepted
@@ -1134,6 +1134,17 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         accepted = {key: w for key, w in accepted.items()
                     if bounded_light(lts[key], key[1], seen, w, [p.get(key, ()) for p in printeds])}
     more, probs = {}, None
+    if classify and sure and prove:
+        # A print the classifier was not trained on (`prove`): it reads this grid only where its own top letters
+        # agree with the lights already accepted (CLASS_TRUST), else nothing is classified.
+        g, ys, xs = clat
+        if lettered is None:
+            probs = classified({rc: glyph(g, ys, xs, *rc) for cells in lts.values() for rc in cells})
+        else:
+            probs = lettered[1]
+        if not trusted(lts, accepted, probs):
+            classify = False
+            probs = None
     if classify and sure:
         # The classifier reads the best-fitting sure lattice's cells: an accepted
         # light it surely reads otherwise is dropped, and the lights left are
@@ -1176,6 +1187,20 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         stats["strips"] = {f"{k[0]}-{k[1]}": {"png": png, "p": [[round(float(x), 5) for x in probs[rc]] for rc in lts[k]]}
                            for k, png in strips.items() if png}
     return accepted, stats
+
+
+#: A print the classifier was not trained on is classified where its top letters equal the letters of the lights the
+#: recogniser accepted in at least CLASS_TRUST of those cells, over at least CLASS_TRUST_CELLS cells (trusted()).
+CLASS_TRUST, CLASS_TRUST_CELLS = 0.9, 40
+
+
+def trusted(lts, accepted, probs):
+    """Whether the classifier's top letters (`probs`) agree with the accepted lights' letters in CLASS_TRUST of their
+    cells (at least CLASS_TRUST_CELLS): the grid's own measure of how well it reads this print."""
+    cells = {rc: ch for k, w in accepted.items() for rc, ch in zip(lts[k], w) if rc in probs}
+    if len(cells) < CLASS_TRUST_CELLS:
+        return False
+    return sum(AZ[int(np.argmax(probs[rc]))] == ch for rc, ch in cells.items()) >= CLASS_TRUST * len(cells)
 
 
 #: A grid read but for at most this many lights (2: on 19 partial puzzles 5 cost 21 VLM asks
@@ -2043,7 +2068,7 @@ def vetoed(lts, accepted, probs):
 
 
 def read_answers(image, grid, tight=False, bounded=False, classify=False, lean=False, enums=None, framing=None,
-                 named=False):
+                 named=False, prove=False):
     """({(number, direction): answer} accepted, stats) for a solution image
     and the puzzle's grid (rows of "#" and ".").
 
@@ -2053,12 +2078,12 @@ def read_answers(image, grid, tight=False, bounded=False, classify=False, lean=F
     recogniser read the light itself as exactly that word, and the word is
     known(). The recogniser's outputs on `image` (a file) are kept by grid_ocr_cache."""
     with grid_ocr_cache.crop_scope(image):
-        return _read_answers(image, grid, tight, bounded, classify, lean, enums, framing, named)
+        return _read_answers(image, grid, tight, bounded, classify, lean, enums, framing, named, prove)
 
 
-def _read_answers(image, grid, tight, bounded, classify, lean, enums, framing, named=False):
+def _read_answers(image, grid, tight, bounded, classify, lean, enums, framing, named=False, prove=False):
     if tight:
-        return read_framed(image, grid, bounded, classify, lean, enums, framing, named)
+        return read_framed(image, grid, bounded, classify, lean, enums, framing, named, prove)
     gray = np.asarray(Image.open(image).convert("L"))
     lat = lattice(gray, len(grid), tight)
     lts = lights(grid)

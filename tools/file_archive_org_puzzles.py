@@ -7451,6 +7451,8 @@ def scan_anywhere(d):
     found = clue_dated_titled(d, found)
     # Still none on a Gale FT page: the day before's solution heading in its cached whole-page reads (FT_SOL_LOOKED).
     found = ft_sol_titled(d, found)
+    # A Gale FT page whose "Solution N" heading has the next column's words run on after its number (FT_SOL_RUN_ON).
+    found = ft_sol_run_on(d, found)
     # Still none on a page of a Gale paper: the title bands round each ruled lattice block (LATTICE_READ; a Gale FT's through ft_tolerant_lines).
     found = lattice_titled(d, found)
     # Still none on a Gale FT or Telegraph page: its one clue block in the cached whole-page reads, numbered by its date (GALE_CLUE_DATED).
@@ -9460,6 +9462,73 @@ def ft_sol_titled(d, found):
                                         "titleReadBy": ["solution"]}],
                 "solutions": [s for s in found.get("solutions") or () if s["number"] != agreed[0]]}
     return stamped
+
+
+#: FT_SOL_RUN_ON: the stamp of a Gale FT scan ft_sol_run_on looked over: its FT_SOL_RUN_ON rescan is done.
+FT_SOL_RUN_ON = "ftSolRunOn"
+#: How many puzzles before a Gale FT page's title the solutions it prints are, measured on the answers already read (12-06,
+#: puzzle date against the edition its solution was read from): the day before's (1), the Saturday's prize a week on
+#: (FT_SOL_WEEKS 1: 166 of 744) or a fortnight on (2: 578), and the Monday's prize a fortnight on (460), six issues a week
+#: less the issues a holiday took (FT_SOL_HOLIDAY; the filed pages show 10, 11 and 12 under one title).
+FT_SOL_WEEKS, FT_SOL_ISSUES, FT_SOL_HOLIDAY = (1, 2), 6, 2
+FT_RUN_ON_LAGS = (1, *sorted({FT_SOL_ISSUES * w - s for w in FT_SOL_WEEKS for s in range(FT_SOL_HOLIDAY + 1)}))
+#: "Solution" and its number glued or spaced, anywhere in a reader's word ("Solution12,187", "SOLUTION 12,187").
+FT_SOL_RUN = re.compile(r"(?<![a-z])solution\W{0,2}(\d{1,2}[,.?^]?\d{3})(?!\d)", re.IGNORECASE)
+FT_SOL_WORD = re.compile(r"(?<![a-z])solution\W*$", re.IGNORECASE)
+FT_SOL_FIGURES = re.compile(r"^\W{0,2}(\d{1,2}[,.?^]?\d{3})(?!\d)")
+
+
+def ft_run_on_solutions(lines, titles):
+    """[(number, box)] of each "Solution N" heading in `lines` (rows of (x0, y0, x1, y1, text), a reader's whole-page
+    words) whose number is FT_RUN_ON_LAGS before one of `titles`, whatever stands after its number on the row: the
+    page's next column runs on after a heading in the readers' rows ("Solution 12,187 Tel 020 7439 0747 ...",
+    "Solution 10,642 Solution 10,631 returns, South"), which FT_SOLUTION (a number and nothing after it) refuses.
+    The number must be one the page's own titles imply, so no other "Solution 12,345" in print counts. Boxes as
+    ft_headings'."""
+    expected = {t - lag for t in titles for lag in FT_RUN_ON_LAGS}
+    found = []
+    for ws in lines:
+        for k, w in enumerate(ws):
+            m = FT_SOL_RUN.search(w[4])
+            last = k
+            if not m and FT_SOL_WORD.search(w[4]) and k + 1 < len(ws):
+                m, last = FT_SOL_FIGURES.match(ws[k + 1][4]), k + 1
+            if not m:
+                continue
+            n = number_of(m.group(1))
+            if n in expected:
+                found.append((n, centred(box_of(ws[k:last + 1]), FT_SOLUTION_SPAN)))
+    return found
+
+
+def ft_sol_run_on(d, found):
+    """Scan `found` of edition directory `d` with each run-on "Solution N" heading ft_run_on_solutions reads in the page's
+    cached whole-page reads (never made here) added to its solutions, where it is a Gale FT page whose scan titled a puzzle
+    and the number is not among its solutions already: the solution of a filed puzzle whose answers no heading linked
+    (12-06 gap audit: 356 of 603 weekday headings of 1999-2010 pages the cached words held were missed so). The grid is
+    read from the heading's box as any FT heading's, and checked against the puzzle's blocks, lengths and crossings before
+    an answer files. Stamped FT_SOL_RUN_ON. Outside scan(), whose key a change here would move."""
+    if found.get("failed") or paper_of(d) is not GALE_FT or not found.get("puzzles"):
+        return found
+    stamped = {**found, FT_SOL_RUN_ON: True}
+    have = {s["number"] for s in found.get("solutions") or ()}
+    added = []
+    for leaf in sorted({p["leaf"] for p in found["puzzles"]}):
+        titles = [p["number"] for p in found["puzzles"] if p["leaf"] == leaf]
+        for which in PAGE_READERS:
+            for tail in ("", ".gf"):
+                try:
+                    words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{leaf}_page.{reader_key(which)}{tail}.json")
+                                       .read_text())["words"]
+                except (OSError, ValueError, KeyError, TypeError):
+                    continue
+                words = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
+                for n, box in ft_run_on_solutions(printed_lines(words), titles):
+                    if n not in have:
+                        have.add(n)
+                        added.append({"number": n, "leaf": leaf, "box": list(box)})
+                break
+    return {**stamped, "solutions": [*(found.get("solutions") or ()), *added]}
 
 
 #: FT_LATTICE: a Gale FT page printing its crossword as a small block among full newspaper columns (a Saturday's prize puzzle: 1984-09-08,
@@ -17192,16 +17261,18 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     paper = paper_of(d)
     if filing_series(paper) in HOSTLESS_ASKS:
         return _list_answers_only(d, found, hit, solutions)
-    if paper.key not in CELLS_CLASSIFIED and filing_series(paper) != SERIES:
-        return None
     number, _, why = filed_number(d, found, hit)
     sol = solutions.get(number) if number is not None and not why else None
     # A Times puzzle of another item (TIMES_1930's archive.org pages) whose solution grid a classified
     # print holds (the Gale Times issue after it) is read so too: the classifier reads that grid as
     # read_solution does (its own dir's paper). 10-26: times-139, 153, 162, 248 (1930), titles misread,
     # their Gale headings linked, went to a full read that files the grid's answers unchecked.
-    if not sol or paper.key not in CELLS_CLASSIFIED and paper_of(sol["dir"]).key not in PRINT_CLASSIFIED:
+    if not sol:
         return None
+    # The cell classifier reads only a print it was trained on (CELLS_CLASSIFIED, PRINT_CLASSIFIED): on any other
+    # paper's the grid's reading, the held answers, the enumerations and the clues are the evidence (no crop is
+    # given to a step, so none asks the classifier, and a strip has no probabilities to be judged by).
+    classified = paper.key in CELLS_CLASSIFIED or paper_of(sol["dir"]).key in PRINT_CLASSIFIED
     old = held_file(filing_series(paper), number)
     es = (old or {}).get("entries") or ()
     if not es or (old.get("source") or {}).get("acquiredBy") != TOOL \
@@ -17260,9 +17331,12 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     if ask_vlm and hit.get("heldTitle") and not held_proven(es, answers):
         ask_vlm = False
     # The cells of the few lights the grid's reading left: the VLM is asked each one's word.
+    crop = solution_crop(sol, number)
+    if not classified and not (crop is not None and crop.exists() and cells_trusted(crop, grid, answers)):
+        crop = None
     strips = info.pop("strips", None)
     asked = {}
-    plain = set()  # the lights whose plain strip ask was answered (PREPPED_STRIPS asks the refused ones again)
+    plain = {}  # {light: reply} of the plain strip asks answered (PREPPED_STRIPS asks the refused ones again; PRINTED_FIT checks them)
     by_vlm = {}
     paired = set()
     if strips and ask_vlm and vlm.wanted():
@@ -17288,7 +17362,7 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     # (paired_name, PAIRED_SHORT).
     named = (vlm_named(by_vlm, {**{entry_id(e): e["solution"] for e in es if e.get("solution")}, **answers},
                        grid, enums) | (paired & set(by_vlm))) if by_vlm else set()
-    answers, info, clash = checked_answers(es, answers, grid, enums, info, solution_crop(sol, number),
+    answers, info, clash = checked_answers(es, answers, grid, enums, info, crop,
                                            crossed=crossed, every=every,
                                            blog="blog" in (old.get("solutions") or {}), agreed=named, vlm=set(by_vlm),
                                            pid=old.get("id"))
@@ -17296,28 +17370,28 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
         info = {**info, "vlmNamed": sorted(k for k in named if answers.get(k))}
     t0 = _stage("checked", t0)
     if asked:
-        answers, info = rejudged(es, answers, info, asked, strips, grid, enums, solution_crop(sol, number),
+        answers, info = rejudged(es, answers, info, asked, strips, grid, enums, crop,
                                  crossed=crossed, every=every,
                                  blog="blog" in (old.get("solutions") or {}))
     t0 = _stage("rejudged", t0)
     if ask_vlm:
-        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, solution_crop(sol, number),
+        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, crop,
                                     crossed=crossed, every=every,
                                     blog="blog" in (old.get("solutions") or {}), read=read, replied=plain)
     # A grid left short: a blank light whose clue's anagram or hidden word is the one word its crossings
     # and the classifier allow (WORDPLAY_SHORT), its letters then crossings for the reads below.
     t0 = _stage("late_strips", t0)
-    answers, info = wordplay_reads(es, answers, info, grid, enums, solution_crop(sol, number), crossed=crossed,
+    answers, info = wordplay_reads(es, answers, info, grid, enums, crop, crossed=crossed,
                                    every=every, blog="blog" in (old.get("solutions") or {}))
     # A Times grid left short: the clue-constrained read, and the VLM's picks among a light's candidates
     # where they could complete the puzzle or nearly (6+ short, or 1-2: CLUE_SHORT).
     t0 = _stage("wordplay", t0)
-    answers, info = candidate_reads(es, answers, info, grid, enums, solution_crop(sol, number), crossed=crossed,
+    answers, info = candidate_reads(es, answers, info, grid, enums, crop, crossed=crossed,
                                     every=every, blog="blog" in (old.get("solutions") or {}), ask=ask_vlm)
     # A grid's last 1-2 lights whose VLM strip read clashes with held crossings their re-read makes words
     # (clash_reads, CLASH_SHORT): the held crossings are re-read with it.
     t0 = _stage("candidates", t0)
-    answers, info, recrossed = clash_reads(es, answers, info, grid, enums, solution_crop(sol, number), crossed=crossed,
+    answers, info, recrossed = clash_reads(es, answers, info, grid, enums, crop, crossed=crossed,
                                            every=every, blog="blog" in (old.get("solutions") or {}), ask=ask_vlm)
     clash = {**clash, **recrossed}
     t0 = _stage("clash_reads", t0)
@@ -17325,7 +17399,7 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     # lights' strips asked now (LATE_UNASKED; 10-27: 73 blank lights of 1940s-80s Times read 6-32 short were
     # left so, never asked).
     if ask_vlm and "lateStrips" not in info:
-        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, solution_crop(sol, number),
+        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, crop,
                                     crossed=crossed, every=every,
                                     blog="blog" in (old.get("solutions") or {}), read=read, replied=plain)
     t0 = _stage("late_strips_again", t0)
@@ -17333,21 +17407,21 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     # definition solve (CLUE_SOLVED), last, so no read of the print leans on it. Ours, not the paper's:
     # decide() records it so (mark_clue_solved).
     if clue_solvable(old):
-        answers, info = clue_solved_reads(es, answers, info, grid, enums, solution_crop(sol, number),
+        answers, info = clue_solved_reads(es, answers, info, grid, enums, crop,
                                           crossed=crossed, every=every, puzzle_id=old.get("id"),
-                                          ours=our_lights(old))
+                                          ours=our_lights(old), replies=plain)
     t0 = _stage("clue_solved", t0)
     # The clue-solved fills took the grid from 6+ blank lights (over LATE_MAX: no strip asked) to 1-5: the lights
     # still blank are asked now, the clue-solved letters left out of the ask (FINAL_STRIPS).
     if ask_vlm and "lateStrips" not in info and info.get("clueSolved"):
-        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, solution_crop(sol, number),
+        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, crop,
                                     crossed=crossed, every=every, blog="blog" in (old.get("solutions") or {}),
                                     read=read, apart=set(info["clueSolved"]), replied=plain)
     t0 = _stage("final_strips", t0)
     # The 1-5 lights still blank whose plain strip ask was answered and refused: asked once more as a prepared strip
     # (doubled, contrast-stretched, sharpened), the reply judged as every strip's (PREPPED_STRIPS).
     if ask_vlm and plain and "preppedStrips" not in info:
-        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, solution_crop(sol, number),
+        answers, info = late_strips(es, answers, info, strips or {}, grid, enums, crop,
                                     crossed=crossed, every=every, blog="blog" in (old.get("solutions") or {}),
                                     read=read, apart=set(info.get("clueSolved") or ()), prep=set(plain))
     t0 = _stage("prepped_strips", t0)
@@ -18020,10 +18094,10 @@ CLUE_SOLVER = "clue-wordplay+wordnet"
 
 
 def clue_solvable(held):
-    """Whether held file `held` may take clue_solved_reads' words: a Times file of this tool with no
+    """Whether held file `held` may take clue_solved_reads' words: a file of this tool with no
     solution detail but ours (no blog's write-up, whose answers stand as printed, and no other solve)."""
     detail = provenance.solution_detail(held)
-    return (held.get("series", SERIES) == SERIES and (held.get("source") or {}).get("acquiredBy") == TOOL
+    return ((held.get("source") or {}).get("acquiredBy") == TOOL
             and (not detail or detail.get("model") == CLUE_SOLVER))
 
 
@@ -18056,7 +18130,8 @@ def unsupported_cells(lts, cells, firm):
     return [rc for rc in cells if crossing[rc] > 1 and rc not in firm]
 
 
-def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, every=False, puzzle_id=None, ours=()):
+def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, every=False, puzzle_id=None, ours=(),
+                      replies=None):
     """(answers, info) of answers_only's reading `answers` of a held puzzle's `entries`, after every read of
     the print (wordplay_reads, candidate_reads, clash_reads), with each light still blank that its clue
     solves added: wordplay_fit's one word on the crossings (an anagram or hidden word of the clue, a listed
@@ -18087,8 +18162,10 @@ def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, e
     t = trove_solution_ocr
     held = {entry_id(e): e["solution"] for e in entries if e.get("solution")}
     left = [entry_id(e) for e in entries if not e.get("solution") and not answers.get(entry_id(e))]
-    if not left or not held or crop is None or not crop.exists():
+    if not left or not held:
         return answers, info
+    # No crop (a print the cell classifier was not trained on): the steps that ask its probabilities are skipped.
+    crop = crop if crop is not None and crop.exists() else None
     lts = t.lights(grid)
     clue = {entry_id(e): (e.get("clue") or {}).get("text") if isinstance(e.get("clue"), dict) else e.get("clue")
             for e in entries}
@@ -18117,7 +18194,8 @@ def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, e
                     word = None
                 if word and weak and t.clue_wordplay(clue[lid], len(pattern)).get(word) != "anagram":
                     word = None
-            if not word and not weak and pattern.count("?") and len(pattern) - pattern.count("?") >= t.VOUCHED_KNOWN:
+            if not word and crop is not None and not weak and pattern.count("?") \
+                    and len(pattern) - pattern.count("?") >= t.VOUCHED_KNOWN:
                 # No wordplay: the one past answer the crossings leave that the classifier allows (VOUCHED_FIT).
                 if probs is None:
                     probs = crop_cell_probs(crop, grid) or {}
@@ -18130,6 +18208,19 @@ def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, e
             if not word:
                 # PRINTED_FIT: the one word of the lexicon and the past answers the print's own crossings leave.
                 word = t.printed_fit("".join(firm.get(rc, "?") for rc in cells), enums.get(key))
+                # A VLM reply that fits the crossings and is another word stands against it (times-1611 19-down: the
+                # lexicon's THUMPER where the VLM read TRUMPER, the right answer, the cricketer).
+                said = reply_word((replies or {}).get(lid))
+                if word and said and said != word and len(said) == len(pattern) and said.isalpha() \
+                        and all(p in ("?", c) for p, c in zip(pattern, said)):
+                    word = None
+                # No classifier read the open letters (no crop): the crossings and the lexicon alone are one source, so the
+                # clue is the second one: its definition WordNet links to the word, or its wordplay spells it. 12-06, 40
+                # FT/Independent/Telegraph puzzles' blank lights: of 39 such fills 3 were wrong (ROUGH-HEW for ROUGH SEA,
+                # EXPANSION for EN PENSION, JERSEY COW), none of them defined or spelt by its clue.
+                if word and crop is None and not (clue.get(lid) and (t.definition_linked(word, clue[lid])
+                                                                     or wordplay_fit(clue[lid], pattern, enums.get(key)) == word)):
+                    word = None
                 if word:
                     fit.add(lid)
             if word:
@@ -18559,6 +18650,16 @@ def _vlm_stood(named, answers, entries, grid, crop):
     return {k for k, rival in named.items()
             if rival and vlm_stands(answers[k], rival, rival_own(answers[k], rival, lts.get(_light_key(k), ()), got),
                                     clues.get(k))}
+
+
+def cells_trusted(crop, grid, answers):
+    """Whether the cell classifier reads solution-grid `crop` of a print it was not trained on well enough to be
+    asked: its top letters equal the letters of the lights `answers` hold in CLASS_TRUST of those cells (trove_solution_ocr.trusted),
+    a property of the grid itself, not of its paper (CLASS_TRUST)."""
+    probs = crop_cell_probs(crop, grid)
+    lts = trove_solution_ocr.lights(grid)
+    return bool(probs) and trove_solution_ocr.trusted(lts, {_light_key(k): w for k, w in answers.items()
+                                                            if _light_key(k) in lts}, probs)
 
 
 def crop_cell_probs(crop, grid):
@@ -24548,7 +24649,7 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
         # The crop is the grid, frame to frame: read on its own rules; a Times
         # print's cells by the cell classifier too, which was trained on them.
         return trove_solution_ocr.read_answers(path, grid, tight=True, bounded=True,
-                                               classify=classify or paper_of(d).key in PRINT_CLASSIFIED,
+                                               classify=True, prove=not (classify or paper_of(d).key in PRINT_CLASSIFIED),
                                                lean=lean, enums=enums, framing=framing)
     for b in boxes:
         answers, stats = read(b)
@@ -25938,6 +26039,10 @@ _SOLUTION_KEY = []
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
 _SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
+                # CLASS_TRUST (read_solution classifies every print's grid where the classifier's own letters agree with the accepted
+                # lights'; no CELLS_CLASSIFIED/PRINT_CLASSIFIED grid reads otherwise) and the reframed reading of a refused grid: a kept
+                # reading of another print short of lights is read once more (printed_stale, "trusted"), the rest stand.
+                "66c1c669c58ac5a2": "432a5818529a9b11",
                 # sure_clashes (take() refuses another lattice's word against the lead's sure letters): a few lights read
                 # otherwise, due once as CLASH_STALE (a kept reading with a light clash_lights finds is read again).
                 "3fadfaf574ae7eef": "432a5818529a9b11",
@@ -26133,14 +26238,17 @@ def solved(sol, grid, above=False, lean=False, enums=None):
             kept = {}  # an empty/torn kept read (a write cut short): read again, the write below replaces it
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
-                and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)):
+                and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
+                and not reframe_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
-    answers, stats = read_solution(page(d, leaf), sol, grid, above=above, lean=lean, enums=enums)
+    img = page(d, leaf)
+    answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
+    answers, stats = reframed(img, sol, grid, above, lean, enums, answers, stats)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
-                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True,
-                               "clashed": True}))
+                               "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
+                               "clashed": True, "reframed": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -26160,6 +26268,165 @@ def few_unsure(answers, stats, grid):
             or len(answers) >= NEAR_SHARE * len(trove_solution_ocr.lights(grid)):
         return answers, stats
     return {}, {**stats, "refused": "its blocks are not the puzzle's", "fewUnsure": len(answers)}
+
+
+#: The refusal read_solution gives a grid whose cells' blocks are not the puzzle's.
+BLOCKS_REFUSED = "its blocks are not the puzzle's"
+#: The least and greatest side (pixels) of a solution grid read_solution takes a box for (its 200 <= side <= 800), which
+#: partial_lattice searches the pitch in, and how far round the heading's box reframed() looks for the grid.
+REFRAME_SIDES = (200, 800)
+
+
+def partial_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
+    """(score, agreement, overlap, box, pitch) of the lattice of `grid` (rows of "#" blocks) in `gray` (a window's grey
+    levels) whose cells lying wholly inside the window are paper or block most nearly where `grid` has them, its side
+    within `sides` (pixels); None when no lattice has half the grid's cells in the window. The lattice may run past the
+    window on any side: a crop that lost a grid's right column, its foot or its top rows still shows the cells it holds.
+    `overlap` of those are compared, `agreement` is the share of them that agree, `box` the whole lattice (x0, y0, x1, y1)
+    in the window's pixels, past the window too, `score` ranks lattices (a cell that disagrees costs three that agree, so
+    a fit of more cells stands over a fit of fewer at the same share). Pure: coarse on a half-size window, the `keep`
+    best refined on the full one."""
+    import numpy as np
+    rows, cols = len(grid), len(grid[0])
+    want = np.array([[ch != "#" for ch in row] for row in grid])
+    paper = (gray >= trove_grid.otsu(gray)).astype(np.float64)
+
+    def integral(p):
+        out = np.zeros((p.shape[0] + 1, p.shape[1] + 1))
+        out[1:, 1:] = p.cumsum(0).cumsum(1)
+        return out
+
+    def cells_light(inte, pitch, ox, oy):
+        """The cells of the lattice at (ox, oy) lying wholly inside, True where the middle of the cell is mostly paper."""
+        h, w = inte.shape[0] - 1, inte.shape[1] - 1
+        nx, ny = int((w - ox) // pitch), int((h - oy) // pitch)
+        if nx < 3 or ny < 3:
+            return None
+        m = pitch * MATCH_MARGIN
+        j, i = np.arange(nx), np.arange(ny)
+        xa, xb = np.round(ox + j * pitch + m).astype(int), np.round(ox + (j + 1) * pitch - m).astype(int)
+        ya, yb = np.round(oy + i * pitch + m).astype(int), np.round(oy + (i + 1) * pitch - m).astype(int)
+        total = inte[np.ix_(yb, xb)] - inte[np.ix_(ya, xb)] - inte[np.ix_(yb, xa)] + inte[np.ix_(ya, xa)]
+        share = total / np.maximum((yb - ya)[:, None] * (xb - xa)[None, :], 1)
+        # Light and block cells part where the lattice's own cells part (Otsu's cut of their paper shares): a heavy
+        # letter takes half a light cell's middle (Telegraph 2000), a fixed half would read it as a block.
+        levels = np.sort(share.ravel())
+        w0 = np.arange(1, levels.size)
+        m0 = np.cumsum(levels)[:-1] / w0
+        m1 = (levels.sum() - np.cumsum(levels)[:-1]) / (levels.size - w0)
+        cut = int(np.argmax(w0 * (levels.size - w0) * (m0 - m1) ** 2))
+        return share > (levels[cut] + levels[cut + 1]) / 2
+
+    def best_shift(light):
+        """(score, agree, overlap, di, dj) of the shift laying `want`'s cell (i, j) on `light`'s (i + di, j + dj) that
+        scores most with at least half of `want`'s cells on `light`; None when none does."""
+        ny, nx = light.shape
+        hh, ww = ny + rows, nx + cols
+        a, am, b, bm = (np.zeros((hh, ww)) for _ in range(4))
+        a[:ny, :nx] = np.where(light, 1.0, -1.0)
+        am[:ny, :nx] = 1.0
+        b[:rows, :cols] = np.where(want, 1.0, -1.0)
+        bm[:rows, :cols] = 1.0
+        s = np.fft.irfft2(np.fft.rfft2(a) * np.conj(np.fft.rfft2(b)), s=(hh, ww))
+        ov = np.fft.irfft2(np.fft.rfft2(am) * np.conj(np.fft.rfft2(bm)), s=(hh, ww))
+        agree = (s + ov) / 2
+        score = np.where(ov >= rows * cols / 2 - 0.5, agree - 3 * (ov - agree), -np.inf)
+        k = np.unravel_index(int(np.argmax(score)), score.shape)
+        if not np.isfinite(score[k]):
+            return None
+        di = int(k[0]) if k[0] < hh // 2 else int(k[0]) - hh
+        dj = int(k[1]) if k[1] < ww // 2 else int(k[1]) - ww
+        return float(score[k]), float(agree[k]), float(ov[k]), di, dj
+
+    def search(inte, pitches, xs, ys, top):
+        found = []
+        for pitch in pitches:
+            for ox in xs(pitch):
+                for oy in ys(pitch):
+                    light = cells_light(inte, pitch, ox, oy)
+                    got = None if light is None else best_shift(light)
+                    if got is not None:
+                        found.append((*got, float(pitch), float(ox), float(oy)))
+        found.sort(reverse=True)
+        return found[:top]
+
+    h2, w2 = paper.shape[0] // 2, paper.shape[1] // 2
+    if h2 < 3 or w2 < 3:
+        return None
+    small = paper[:h2 * 2, :w2 * 2].reshape(h2, 2, w2, 2).mean(axis=(1, 3))
+    lo, hi = sides[0] / max(rows, cols) / 2, sides[1] / min(rows, cols) / 2
+    coarse = search(integral(small), np.arange(lo, hi + 1e-9, 0.5), lambda p: np.arange(0, p, 2.0),
+                    lambda p: np.arange(0, p, 2.0), keep)
+    inte = integral(paper)
+    best = None
+    for *_, pitch, ox, oy in coarse:
+        pitch, ox, oy = pitch * 2, ox * 2, oy * 2
+        for got in search(inte, np.arange(pitch - 1.0, pitch + 1.0 + 1e-9, 0.25), lambda p: np.arange(ox - 3, ox + 3.5, 1.0),
+                          lambda p: np.arange(oy - 3, oy + 3.5, 1.0), 1):
+            if best is None or got > best:
+                best = got
+    if best is None:
+        return None
+    score, agree, over, di, dj, pitch, ox, oy = best
+    x0, y0 = ox + dj * pitch, oy + di * pitch
+    return score, agree / over, int(round(over)), (x0, y0, x0 + cols * pitch, y0 + rows * pitch), pitch
+
+
+def reframed(img, sol, grid, above, lean, enums, answers, stats):
+    """(answers, stats) of solved()'s reading of `sol`'s solution grid on `img` (its page): read_solution's when it was not
+    refused for its blocks (BLOCKS_REFUSED), else the grid read again where partial_lattice puts it. Cause (12-05, 30 of
+    the 1,700 grids refused so, hand-measured on the crops read_solution cut): the crop is the heading box's width and 140 px
+    (1.4 widths down) of the page, and a grid wider or taller than that (Gale Independent 15x15 grids, 13-14 cells of them
+    in the crop; Telegraph's lacking a column, FT's offset by rows) was read as the puzzle's whole lattice stretched over
+    fewer cells, at 0.65-0.8, though the cells it holds are the puzzle's block for block (agreement 1.0 over 144-210
+    cells). Here the lattice is searched by the puzzle's own blocks in a window grown REFRAME_SIDES' longest side round the
+    heading's box (half that on the side the grid is not on), its cells agreeing at SOLUTION_BLOCKS or more over at least
+    half the grid's, standing in the heading's column. The grid is then cut whole with a quarter cell's margin and read
+    as read_solution reads; the reading stands only by its own blocks over the whole lattice (SOLUTION_BLOCKS, or
+    near_read), so a picture that is not the puzzle's grid stays refused. Its stats gain "reframed", the fit's agreement.
+    The reading unchanged when no frame fits."""
+    if stats.get("refused") != BLOCKS_REFUSED or not grid:
+        return answers, stats
+    import numpy as np
+    from PIL import Image
+    d = sol["dir"]
+    x0, y0, x1, y1 = sol["box"]
+    reach = REFRAME_SIDES[1]
+    left, right = max(0, x0 - reach // 2), min(img.width, x1 + reach)
+    top, foot = (max(0, y0 - reach), min(img.height, y1 + reach // 2)) if above else \
+        (max(0, y0 - reach // 2), min(img.height, y1 + reach))
+    window = img.crop((left, top, right, foot))
+    got = partial_lattice(np.asarray(window.convert("L"), dtype=np.uint8), grid)
+    if got is None or got[1] < SOLUTION_BLOCKS:
+        return answers, stats
+    _, agreement, _, (bx0, by0, bx1, by1), pitch = got
+    # The grid stands in the heading's column, not in a neighbour's.
+    if bx1 + left <= x0 or bx0 + left >= x1:
+        return answers, stats
+    pad = pitch / 4
+    box = (max(0, int(round(bx0 - pad))), max(0, int(round(by0 - pad))),
+           min(window.width, int(round(bx1 + pad))), min(window.height, int(round(by1 + pad))))
+    if box[2] - box[0] < 2 or box[3] - box[1] < 2:
+        return answers, stats
+    cut = window.crop(box)
+    if paper_of(d).key == "galeft":
+        cut = faint_stretch(cut)
+    path = CROPS / "solutions" / f"{d.name}_{sol['number']}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cut.resize((cut.width * 3, cut.height * 3), Image.BICUBIC).save(path)
+    classify = paper_of(d).key in CELLS_CLASSIFIED
+    read, more = trove_solution_ocr.read_answers(path, grid, tight=True, bounded=True,
+                                                 classify=classify or paper_of(d).key in PRINT_CLASSIFIED,
+                                                 lean=lean, enums=enums, framing=None)
+    if more.get("blocks", 0) < SOLUTION_BLOCKS and not near_read(read, more, grid, classify):
+        return answers, stats
+    return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3)}
+
+
+def reframe_stale(kept):
+    """Whether solved()'s kept reading `kept` was refused for its blocks before reframed (no "reframed" mark): read again
+    once, the kept code key the same (_SOLVED_PINS not needed: reframed is outside read_solution's reach)."""
+    return not kept.get("reframed") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
 
 
 def guessed_stale(kept):
@@ -26257,8 +26524,14 @@ def printed_stale(kept, d):
     # A Gale Telegraph grid likewise (TELEGRAPH_CELLS), by its own mark: the kept ones since 11-06 carry "printed" too.
     if paper_of(d).key == "galeft":
         # A Gale FT grid refused for its blocks before faint_stretch (FT_FAINT) is read again once.
-        return not kept.get("faint") and st.get("refused") == "its blocks are not the puzzle's"
+        if not kept.get("faint") and st.get("refused") == "its blocks are not the puzzle's":
+            return True
     mark = "telegraph" if paper_of(d).key == "galetelegraph" else "printed"
+    if paper_of(d).key not in PRINT_CLASSIFIED:
+        # Every other print (TRUSTED_CELLS): a grid read short with no cell classified, not refused, read once with the
+        # classifier asked where its own letters agree with the accepted lights'; a grid read whole is not read again.
+        return not (kept.get("trusted") or "classified" in st or st.get("refused")
+                    or st.get("accepted", 0) >= st.get("lights", 0))
     return not (kept.get(mark) or paper_of(d).key not in ("times1930", "galetelegraph") or "classified" in st
                 or st.get("refused") or st.get("accepted", 0) >= st.get("lights", 0))
 
@@ -26268,6 +26541,8 @@ _SOLVED_CODE = []
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
+                # CLASS_TRUST: likewise (printed_stale reads a short kept reading of another print again once).
+                "116f8ece7ff28861": "a3a5f0012035b095",
                 # sure_clashes: a kept reading with a light clash_lights finds is read again (clash_stale), the rest stand.
                 "a55954f034861b34": "26cc0e7582bbd31f",
                 "c4d86f683a55f4db": "26cc0e7582bbd31f",
