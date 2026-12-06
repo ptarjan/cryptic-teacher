@@ -28,6 +28,7 @@ all, in file order; leave it None for a reason another function names. tests/tes
 checks the lists against a frozen copy of the pre-registry values, and each registered reason's list
 membership. Keys: a registered module is not reached by a scan, so no scan or solution key moves.
 """
+import datetime
 import functools
 import importlib.util
 from pathlib import Path
@@ -60,6 +61,10 @@ class Reason(NamedTuple):
     waits: Optional[Callable] = None
 
 
+#: {text: its module's REREAD stamp (None: the module names none)} of the registered reasons, filled by registered().
+STAMPS = {}
+
+
 @functools.lru_cache(maxsize=None)
 def registered():
     """{file stem: Reason} of tools/reasons/*.py in name order."""
@@ -69,7 +74,33 @@ def registered():
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         out[path.stem] = mod.REASON
+        STAMPS[mod.REASON.text] = getattr(mod, "REREAD", None)
     return out
+
+
+def _utc(stamp):
+    """`stamp` (an ISO time, "Z" or an offset; none given: UTC) as a datetime, or None when it is not one."""
+    try:
+        t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
+
+
+def answered_since(reason, row):
+    """Whether `reason` (an answers-only fix: solution_fix) has been answered for `row`, a full_row copy of a row whose last
+    read was answers-only ("answersOnlyAt": when). That read ran the reason's code over the row's solution grid, which is all
+    the reason asks of a page, so the row's last FULL read (which the copy shows, read before the stamp) no longer makes the
+    reason due. 12-06, 06:00-09:30 UTC: 43 of the 179 editions read for "held puzzle's blank lights" came back for a second
+    read, a whole one (an answers-only read that finds nothing falls to the full read), and 2 of the 44 such repeats from
+    08:00 UTC wrote an answer.
+    Not for a row that is its own last read (no "answersOnlyAt") nor for a reason that is not an answers-only one: its read
+    is a full one, which a later answers-only read does not stand in for."""
+    if not reason.solution_fix or not row.get("answersOnlyAt"):
+        return False
+    registered()  # fills STAMPS
+    at, stamp = _utc(row["answersOnlyAt"]), _utc(STAMPS.get(reason.text))
+    return at is not None and stamp is not None and at >= stamp
 
 
 def of(flag):
@@ -87,9 +118,10 @@ def ranks():
 def due(row):
     """The text of the first registered reason whose `due(row)` holds, or None. Of the row as given: a row whose last
     read kept the held clues (answers-only, held-whole) is also asked as of its last full read by
-    file_archive_org_puzzles.fix_reason (edition_commit.full_row), which calls this twice."""
+    file_archive_org_puzzles.fix_reason (edition_commit.full_row), which calls this twice; the second time an answers-only
+    reason whose answers-only read already ran since its stamp (answered_since) is not asked again."""
     for r in registered().values():
-        if r.due is not None and r.due(row):
+        if r.due is not None and not answered_since(r, row) and r.due(row):
             return r.text
     return None
 
