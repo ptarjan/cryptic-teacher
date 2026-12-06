@@ -142,7 +142,14 @@ def unique_keys(pairs):
     row landing on a row its original holds already."""
     out = dict(pairs)
     if len(out) != len(pairs):
-        dup = sorted({k for k, _ in pairs if sum(1 for j, _ in pairs if j == k) > 1})
+        # Two rows correcting the one clue to the same text (the scans' wrong
+        # readings and the notes may differ) leave the folded one's reading
+        # of a file that no longer exists: the original's row keeps the fix.
+        same = lambda k: all(isinstance(v, list) for j, v in pairs if j == k) and \
+            len({v[1] for j, v in pairs if j == k}) == 1
+        dup = sorted({k for k, _ in pairs if sum(1 for j, _ in pairs if j == k) > 1 and not same(k)})
+        if not dup:
+            return out
         raise SystemExit(f"rekey would put two rows on {', '.join(dup)}: merge them by hand")
     return out
 

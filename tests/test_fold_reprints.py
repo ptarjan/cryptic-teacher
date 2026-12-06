@@ -85,4 +85,18 @@ run((
     ("New Year between leaves it open", F.counted_date(15110, dates), None),
     ("no neighbour above", F.counted_date(15300, dates), None),
 ))
+# Does a folded id's source_clue_wrong row landing on its original's row for the
+# same light merge when both correct the clue to the same text, and refuse
+# when they correct it to different text?
+run((
+    ("same fix, other wrong reading",
+     F.unique_keys([("t-1/1-across", ["a", "good", "n1"]), ("t-1/1-across", ["b", "good", "n2"])]),
+     {"t-1/1-across": ["b", "good", "n2"]}),
+))
+try:
+    F.unique_keys([("t-1/1-across", ["a", "good", "n"]), ("t-1/1-across", ["a", "other", "n"])])
+    refused = False
+except SystemExit:
+    refused = True
+run((("different fix is refused", refused, True),))
 sys.exit(1 if fails else 0)

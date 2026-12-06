@@ -10,7 +10,7 @@ tools/file_archive_org_puzzles.py --match-canberra names the original only
 through an archive.org scan reading. This names it through the puzzle files
 held (series REPRINTED): the original sharing the most normalised clue texts,
 when it shares at least MATCH_SHARE of the smaller clue list, leads the
-runner-up MATCH_LEAD times over, was printed no later than the reprint, answers some light, and lays out the same grid (reprints.mismatch). The
+runner-up MATCH_LEAD times over, was printed no later than the reprint, and lays out the same grid (reprints.mismatch). The
 reprint is then stamped source.reprintOf and folded into the original
 (tools/fold_reprints.py), so the original's answers show under the Canberra
 date (source.reprintedIn). A reprint that does not fold stays in
@@ -45,12 +45,12 @@ def clue_keys(puzzle):
 
 def index_originals(series=REPRINTED, root=ROOT / "puzzles"):
     """({clue key: {original id}}, {original id: clue count}) over the held
-    puzzles of `series` that answer some light."""
+    puzzles of `series`, answered or not: a puzzle is held once either way."""
     index, counts = collections.defaultdict(set), {}
     for s in series:
         for path in (root / s).glob("*/*.json"):
             p = json.loads(path.read_text(encoding="utf-8"))
-            if "entries" not in p or not any(e.get("solution") for e in p["entries"]):
+            if "entries" not in p:
                 continue
             keys = clue_keys(p)
             counts[p["id"]] = len(keys)
@@ -86,7 +86,7 @@ def candidates(index, counts, only=(), canberra=ROOT / "puzzles" / "canberra"):
         c = read_puzzle_file(path)
         if only and c["id"] not in only:
             continue
-        if any(e.get("solution") for e in c["entries"]) or reprints.original_of(c):
+        if reprints.original_of(c):
             continue
         oid = best_original(c, index, counts)
         if oid is None:
