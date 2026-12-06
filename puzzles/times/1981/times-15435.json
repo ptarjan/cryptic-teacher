@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "2-down": "DEMON",
    "3-down": "IGNATIUS",
@@ -46,6 +46,9 @@
    "1-down": "BRAINWAVE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,42 @@
     "text": "Poor potter In this game",
     "enumeration": "9"
    },
-   "solution": "BADMINTON"
+   "solution": "BADMINTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this game",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poor",
+       "at": 0,
+       "gives": "BAD",
+       "note": "poor means bad, as in poor eyesight"
+      },
+      {
+       "words": "potter",
+       "at": 5,
+       "gives": "MINTON",
+       "note": "Minton is a famous English pottery firm, founded by Thomas Minton in Stoke-on-Trent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snooker player keeps missing the pockets.",
+     "walkthrough": "'potter' suggests a snooker player; it is Thomas Minton, the English maker of china.",
+     "definitionFit": "It is a racket sport played with a shuttlecock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "potter"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +111,43 @@
     "text": "Head-comber ? What a good idea! .",
     "enumeration": "9"
    },
-   "solution": "BRAINWAVE"
+   "solution": "BRAINWAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a good idea!",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Head",
+       "at": 0,
+       "gives": "BRAIN",
+       "note": "head can mean brain, as in using your head"
+      },
+      {
+       "words": "comber",
+       "at": 5,
+       "gives": "WAVE",
+       "note": "a comber is a long curling wave of the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is delighted by the invention of a tool for tidying hair.",
+     "walkthrough": "'comber' suggests hairdressing; it is a long breaker rolling in from the sea.",
+     "definitionFit": "It is a sudden clever thought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "comber"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +161,42 @@
     "text": "The spirit of my translation",
     "enumeration": "5"
    },
-   "solution": "DEMON"
+   "solution": "DEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of",
+       "at": 11,
+       "gives": "DE",
+       "note": "'de' is French for of"
+      },
+      {
+       "words": "my translation",
+       "at": 14,
+       "gives": "MON",
+       "note": "translation says that words are to be put into another language, here French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A translator speaks of capturing the essence of the original.",
+     "walkthrough": "'translation' turns 'of my' into French: DE, then MON.",
+     "definitionFit": "It is an evil supernatural being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +210,58 @@
     "text": "Saint gives up clothes to an army man.",
     "enumeration": "8"
    },
-   "solution": "IGNATIUS"
+   "solution": "IGNATIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 12,
+       "note": "in a down entry, up means that the run is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "clothes",
+         "at": 15,
+         "gives": "SUIT",
+         "note": "a suit is a set of clothes"
+        },
+        {
+         "words": "an",
+         "at": 26
+        },
+        {
+         "words": "army man",
+         "at": 29,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person hands over garments to a soldier.",
+     "walkthrough": "'gives up' must be split: 'up' turns over the whole run SUIT + AN + GI.",
+     "definitionFit": "Ignatius Loyola, founder of the Jesuits, was canonised in 1622."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,6 +274,77 @@
    "clue": {
     "text": "Possibly right about number getting in — doing well",
     "enumeration": "8"
+   },
+   "solution": "THRIVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doing well",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly suggests one of several ways things might be arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "getting",
+         "at": 28,
+         "note": "getting something means acquiring it, so the next part is added on"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 21,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        },
+        {
+         "words": "in",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody may have guessed how many will be elected, and is prospering.",
+     "walkthrough": "'Possibly' rearranges RIGHT as THRIG, and 'about' wraps that round V + IN.",
+     "definitionFit": "Both mean prospering or flourishing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -128,7 +359,47 @@
     "text": "Agile doctor in river",
     "enumeration": "6"
    },
-   "solution": "NIMBLE"
+   "solution": "NIMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 16,
+       "gives": "NILE",
+       "note": "the Nile is the great river of Egypt"
+      },
+      {
+       "words": "doctor",
+       "at": 6,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athletic physician goes for a swim.",
+     "definitionFit": "Both mean quick and light in movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +413,32 @@
     "text": "Serious — and spiritless, no doubt",
     "enumeration": "5"
    },
-   "solution": "SOBER"
+   "solution": "SOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious",
+      "at": 0,
+      "meaning": "grave or solemn in manner"
+     },
+     {
+      "text": "spiritless, no doubt",
+      "at": 14,
+      "meaning": "without spirits, in the sense of having drunk no alcohol"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is solemn and sadly lacking in energy.",
+     "walkthrough": "'spiritless' looks like listless; the spirits missing are whisky, gin and the like.",
+     "definitionFit": "A grave person is sober, and so is one who has had no alcohol."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spiritless"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +452,32 @@
     "text": "Bound to move hands on watch?",
     "enumeration": "6"
    },
-   "solution": "SPRING"
+   "solution": "SPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0,
+      "meaning": "to leap, or a leap"
+     },
+     {
+      "text": "to move hands on watch?",
+      "at": 6,
+      "meaning": "the coiled part that drives a clockwork timepiece, and so turns its hands"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is obliged to transfer sailors during their spell of duty.",
+     "walkthrough": "'hands' and 'watch' suggest a ship's crew; they are the pointers on a clockwork timepiece.",
+     "definitionFit": "To bound is to spring, and a coiled spring drives the hands of a watch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +491,57 @@
     "text": "Officer in US naval prison gets a rough ride",
     "enumeration": "9"
    },
-   "solution": "BRIGADIER"
+   "solution": "BRIGADIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "US naval prison",
+       "at": 11,
+       "gives": "BRIG",
+       "note": "the brig is the place of detention on an American warship"
+      },
+      {
+       "words": "a",
+       "at": 32
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 34,
+         "note": "rough means disorderly, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ride",
+         "at": 40,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A locked-up American sailor of rank is treated harshly.",
+     "walkthrough": "'rough' rearranges RIDE as DIER.",
+     "definitionFit": "It is a senior army rank, above colonel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ride"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +555,32 @@
     "text": "Banter in court exchanges",
     "enumeration": "5"
    },
-   "solution": "RALLY"
+   "solution": "RALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banter",
+      "at": 0,
+      "meaning": "to tease good-humouredly"
+     },
+     {
+      "text": "court exchanges",
+      "at": 10,
+      "meaning": "a series of shots hit back and forth in tennis"
+     }
+    ],
+    "explanation": {
+     "surface": "Barristers share jokes during a trial.",
+     "walkthrough": "'court' suggests lawyers; it is a tennis court.",
+     "definitionFit": "To rally somebody is to tease them, and a tennis rally is a run of shots between players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +594,40 @@
     "text": "Social worker gives Mr Lea no break",
     "enumeration": "7"
    },
-   "solution": "ALMONER"
+   "solution": "ALMONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "break",
+       "at": 30,
+       "note": "to break something up is to leave its parts in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mr Lea no",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tireless welfare officer never lets poor Mr Lea have a rest.",
+     "definitionFit": "It is the old name for a hospital official who looked after patients' welfare, once a distributor of alms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +641,29 @@
     "text": "Such arts the warrior or the poet shows",
     "enumeration": "7"
    },
-   "solution": "MARTIAL"
+   "solution": "MARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such arts the warrior",
+      "at": 0,
+      "meaning": "the word that goes before 'arts' to describe fighting skills such as karate and judo"
+     },
+     {
+      "text": "the poet shows",
+      "at": 25,
+      "meaning": "a Roman writer of the first century AD, known for his epigrams"
+     }
+    ],
+    "explanation": {
+     "surface": "Fighters and versifiers display the same talents.",
+     "definitionFit": "Judo and karate are martial arts, warlike skills; Martial was the Roman writer of epigrams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +677,40 @@
     "text": "No sort of profit from music",
     "enumeration": "5"
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "NO",
+       "note": "taken as written"
+      },
+      {
+       "words": "sort of profit",
+       "at": 3,
+       "gives": "NET",
+       "note": "net profit is what remains after all costs are paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician complains that the work earns nothing at all.",
+     "definitionFit": "It is a composition for nine players or singers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +724,36 @@
     "text": "After-service \" organization \"?",
     "enumeration": "9"
    },
-   "solution": "VOLUNTARY"
+   "solution": "VOLUNTARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After-service \" organization \"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "After-service \" organization \"",
+       "at": 0,
+       "note": "the quotation marks hint at the organ in 'organization', and the service is one held in church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body that helps people who have left the armed forces.",
+     "walkthrough": "'service' suggests the forces or customer care; it is a church service, at whose close the organist plays a solo.",
+     "definitionFit": "It is the organ solo played as the congregation leaves church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "organization"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +767,53 @@
     "text": "African leaders voluble, and so wealthy",
     "enumeration": "8"
    },
-   "solution": "AFFLUENT"
+   "solution": "AFFLUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wealthy",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders",
+         "at": 8,
+         "note": "leaders are the ones at the front, so the opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "African",
+         "at": 0,
+         "note": "its opening two letters"
+        }
+       ]
+      },
+      {
+       "words": "voluble",
+       "at": 16,
+       "gives": "FLUENT",
+       "note": "a voluble speaker talks readily and easily, in fluent speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Talkative heads of state in Africa have grown rich.",
+     "walkthrough": "'leaders' is plural, so it takes two letters from the front of 'African'.",
+     "definitionFit": "Both describe people who have plenty of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +833,36 @@
      }
     ]
    },
-   "solution": "FLATRACES"
+   "solution": "FLATRACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No runners-up in these events?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No runners-up in these events",
+       "at": 0,
+       "note": "the runners are horses, and here none of them has to go up in the air over a fence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Contests in which nobody comes second.",
+     "walkthrough": "'runners-up' suggests second place; read it as horses that go up, over jumps.",
+     "definitionFit": "They are horse-racing contests run on level ground with no fences to jump."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runners-up"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +876,30 @@
     "text": "Great deal of money for plant",
     "enumeration": "4"
    },
-   "solution": "MINT"
+   "solution": "MINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great deal of money",
+      "at": 0,
+      "meaning": "a fortune, as when somebody makes a packet"
+     },
+     {
+      "text": "plant",
+      "at": 24,
+      "meaning": "a herb with scented leaves, used in sauces and sweets"
+     }
+    ],
+    "explanation": {
+     "surface": "A factory changes hands for a huge sum.",
+     "definitionFit": "To earn a mint is to earn a fortune, and mint is also the aromatic herb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +913,60 @@
     "text": "Borne, or carried without real difficulty",
     "enumeration": "9"
    },
-   "solution": "TOLERATED"
+   "solution": "TOLERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Borne",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 18,
+       "note": "without has its old sense of outside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "carried",
+       "at": 10,
+       "gives": "TOTED",
+       "note": "toted means carried"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficulty",
+         "at": 31,
+         "note": "difficulty suggests trouble or disorder among the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "real",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was transported fairly easily.",
+     "walkthrough": "'without' is used in its old sense of outside: TOTED goes round LERA, which 'difficulty' makes from REAL.",
+     "definitionFit": "Both mean endured or put up with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +980,33 @@
     "text": "Like the Aged's feelings for Wemmick ?",
     "enumeration": "8"
    },
-   "solution": "PARENTAL"
+   "solution": "PARENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the Aged's feelings for Wemmick ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the Aged's feelings for Wemmick",
+       "at": 0,
+       "note": "in Dickens's Great Expectations the clerk Wemmick lives with his deaf old father, whom he calls 'the Aged'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old person's fondness for someone called Wemmick.",
+     "definitionFit": "The Aged is Wemmick's father in 'Great Expectations', so his affection is that of a father for a son."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -329,6 +1019,53 @@
    "clue": {
     "text": "Aim to correct message in friendly spirit",
     "enumeration": "8"
+   },
+   "solution": "AMICABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in friendly spirit",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to correct",
+         "at": 4,
+         "note": "to correct something is to put it right, so the letters need setting in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Aim",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "message",
+       "at": 15,
+       "gives": "CABLE",
+       "note": "a cable is a telegram sent by undersea line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody means to amend a note without giving offence.",
+     "walkthrough": "'to correct' rearranges AIM as AMI.",
+     "definitionFit": "An agreement made with goodwill on both sides is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Aim"
+    }
    }
   },
   {
@@ -343,7 +1080,32 @@
     "text": "Hirsute twin",
     "enumeration": "4"
    },
-   "solution": "ESAU"
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hirsute twin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hirsute twin",
+       "at": 0,
+       "note": "hirsute means hairy: in Genesis one of Isaac's twin sons is 'an hairy man' and the other 'a smooth man'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is the hairy elder brother of Jacob in the Bible, who sold his birthright for a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1119,42 @@
     "text": "Ointment said to be from the castle",
     "enumeration": "8"
    },
-   "solution": "BALMORAL"
+   "solution": "BALMORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the castle",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ointment",
+       "at": 0,
+       "gives": "BALM",
+       "note": "a balm is a soothing ointment"
+      },
+      {
+       "words": "said to be",
+       "at": 9,
+       "gives": "ORAL",
+       "note": "oral means spoken, said rather than written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A healing cream is rumoured to have been made in a fortress.",
+     "walkthrough": "'said' looks like a sound signal, but nothing is heard here: it simply means spoken.",
+     "definitionFit": "It is the royal family's Scottish residence, in Aberdeenshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,6 +1167,31 @@
    "clue": {
     "text": "One shot, or more ?",
     "enumeration": "6"
+   },
+   "solution": "VOLLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One shot",
+      "at": 0,
+      "meaning": "a single stroke in tennis, hit before the ball bounces"
+     },
+     {
+      "text": "more",
+      "at": 13,
+      "meaning": "that is, more than one shot: many guns fired together"
+     }
+    ],
+    "explanation": {
+     "surface": "A gunman may have fired more than once.",
+     "walkthrough": "'shot' serves both senses: a tennis stroke, or gunfire when there is more than one.",
+     "definitionFit": "In tennis a volley is a single stroke; from guns it is many shots at once."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -383,6 +1205,49 @@
    "clue": {
     "text": "Report about the same ferocious animal",
     "enumeration": "6"
+   },
+   "solution": "BANDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ferocious animal",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Report",
+       "at": 0,
+       "gives": "BANG",
+       "note": "a report is the bang of a gun"
+      },
+      {
+       "words": "the same",
+       "at": 13,
+       "gives": "DO",
+       "note": "DO is short for ditto, meaning the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another account comes in of a savage beast on the loose.",
+     "walkthrough": "'Report' suggests a news story; it is the noise of a gun.",
+     "definitionFit": "It is a fierce dog, so called because it was kept tied up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
    }
   },
   {
@@ -397,7 +1262,49 @@
     "text": "Attendant set about firing one in Framley",
     "enumeration": "9"
    },
-   "solution": "PARSONAGE"
+   "solution": "PARSONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one in Framley",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "set about",
+       "at": 10,
+       "note": "set about means placed around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attendant",
+       "at": 0,
+       "gives": "PAGE",
+       "note": "a page is a boy attendant, as at court or a wedding"
+      },
+      {
+       "words": "firing",
+       "at": 20,
+       "gives": "ARSON",
+       "note": "arson is the crime of setting fire to property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant began sacking a member of the staff in a place called Framley.",
+     "walkthrough": "'firing' suggests dismissal; it is setting alight.",
+     "definitionFit": "Anthony Trollope's novel 'Framley Parsonage' is about a clergyman who lives in such a house there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firing"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,6 +1317,35 @@
    "clue": {
     "text": "She passes in poetry",
     "enumeration": "5"
+   },
+   "solution": "PIPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She passes in poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She passes in poetry",
+       "at": 0,
+       "note": "Robert Browning wrote a verse drama whose title is a girl's name followed by 'Passes'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student gets through her literature exam.",
+     "definitionFit": "She is the young silk-worker of Browning's verse drama 'Pippa Passes', who sings 'God's in his heaven'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "passes"
+    }
    }
   },
   {
@@ -423,6 +1359,41 @@
    "clue": {
     "text": "Key to a tragedy, that's plain",
     "enumeration": "5"
+   },
+   "solution": "CLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Key",
+       "at": 0,
+       "gives": "C",
+       "note": "C is a musical key"
+      },
+      {
+       "words": "a tragedy",
+       "at": 7,
+       "gives": "LEAR",
+       "note": "Shakespeare's King Lear is often called just Lear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is obviously crucial to understanding a sad drama.",
+     "definitionFit": "Both mean obvious and easy to understand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
    }
   },
   {
@@ -437,7 +1408,53 @@
     "text": "Mistake arising in bar or restaurant ?",
     "enumeration": "5"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "arising",
+       "at": 8,
+       "note": "in a down entry, arising means that the run is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in says that the letters lie inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bar or restaurant",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is given the wrong order when out for a meal.",
+     "walkthrough": "'arising' turns over RORRE, which 'in' finds inside the next three words.",
+     "definitionFit": "Both mean something done wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arising"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,6 +1467,31 @@
    "clue": {
     "text": "Preserved —— canned, commonly",
     "enumeration": "7"
+   },
+   "solution": "PICKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preserved",
+      "at": 0,
+      "meaning": "kept from going bad by being put in vinegar or brine"
+     },
+     {
+      "text": "canned, commonly",
+      "at": 13,
+      "meaning": "'canned' is slang for drunk"
+     }
+    ],
+    "explanation": {
+     "surface": "Food has been kept, usually in tins.",
+     "walkthrough": "'canned' seems to repeat the food sense, but 'commonly' marks it as slang for drunk.",
+     "definitionFit": "Onions kept in vinegar are pickled, and so, in slang, is somebody drunk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "canned"
+    }
    }
   },
   {
@@ -464,7 +1506,41 @@
     "text": "Possibly beat art silk",
     "enumeration": "7"
    },
-   "solution": "TABARET"
+   "solution": "TABARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silk",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one of several ways things might be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beat art",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Synthetic fabric might be beaten in manufacture.",
+     "walkthrough": "'art silk' is a real term for rayon (artificial silk), but the two words must be parted.",
+     "definitionFit": "It is a satin-striped upholstery fabric of that fibre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "art"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1554,43 @@
     "text": "Sounds enough for the French test",
     "enumeration": "5"
    },
-   "solution": "ASSAY"
+   "solution": "ASSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "test",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ASSAY",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds says that a word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enough for the French",
+       "at": 7,
+       "gives": "ASSEZ",
+       "note": "'assez' is the French word for enough"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate seems ready for a language exam.",
+     "definitionFit": "Both mean to examine something, especially a metal for its purity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1604,47 @@
     "text": "Plant appears odd— -longer variety",
     "enumeration": "9"
    },
-   "solution": "GOLDENROD"
+   "solution": "GOLDENROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 27,
+       "note": "a variety is a different form of something, here of the letters supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odd",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "longer",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange-looking garden specimen is of a taller type.",
+     "walkthrough": "'odd' looks like the signal for rearranging, but it is part of the material.",
+     "definitionFit": "It is a tall garden flower with yellow heads."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   }
  ]
 }
