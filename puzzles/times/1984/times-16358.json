@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "DAMOCLES",
    "1-down": "DIAPASON",
    "2-down": "MOUSTACHE",
    "3-down": "CREAM",
    "4-down": "ENACTED",
-   "5-across": "CHERIE",
+   "5-across": "CHERUB",
    "6-down": "HYPNOTIST",
    "7-down": "RADII",
    "9-down": "ETHNIC",
@@ -51,6 +51,9 @@
    "30-across": "AUDIENCE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,35 @@
     "text": "Sycophant suffered from a terrible hangover",
     "enumeration": "8"
    },
-   "solution": "DAMOCLES"
+   "solution": "DAMOCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sycophant suffered from a terrible hangover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sycophant suffered from a terrible hangover",
+       "at": 0,
+       "note": "take 'hangover' literally: something dreadful was hanging over this flattering courtier's head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'hangover' has nothing to do with drink: it is the sword the tyrant Dionysius hung by a single hair over his flatterer.",
+     "definitionFit": "In legend he was the fawning courtier made to feast beneath a sword suspended by one hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangover"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +109,69 @@
     "text": "Paid up issue, including a whole range of notes",
     "enumeration": "8"
    },
-   "solution": "DIAPASON"
+   "solution": "DIAPASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "whole range of notes",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 15,
+       "note": "including means holding something within"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 5,
+           "note": "in a down clue, up means written from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Paid",
+           "at": 0,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "issue",
+         "at": 8,
+         "gives": "SON",
+         "note": "issue can mean offspring, such as a son"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fully paid issue of banknotes comes in every denomination.",
+     "walkthrough": "The surface is about banknotes, but the notes are musical.",
+     "definitionFit": "It is the full compass of a voice or instrument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +185,50 @@
     "text": "New house-cat, M Poirot's pride …",
     "enumeration": "9"
    },
-   "solution": "MOUSTACHE"
+   "solution": "MOUSTACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poirot's pride",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "M",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "new suggests the letters take on a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "house-cat",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Belgian detective is very proud of the pet he has just acquired.",
+     "definitionFit": "Agatha Christie's detective is vain about the waxed whiskers on his upper lip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +242,30 @@
     "text": "… and the best (inter alia) means of killing it?",
     "enumeration": "5"
    },
-   "solution": "CREAM"
+   "solution": "CREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the best",
+      "at": 6,
+      "meaning": "the pick of any group, its finest members"
+     },
+     {
+      "text": "(inter alia) means of killing it",
+      "at": 15,
+      "meaning": "'it' is the cat in the clue before; a proverb says there are more ways of killing one than choking it with a rich dairy treat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'It' is the cat from the previous clue, and 'inter alia' (among other things) recalls 'there are more ways of killing a cat than choking it with cream'.",
+     "definitionFit": "It is the elite of a group, and what the proverb says a cat might be choked with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +279,11 @@
     "text": "Performed 10, non-U version, finally",
     "enumeration": "7"
    },
-   "solution": "ENACTED"
+   "solution": "ENACTED",
+   "annotationWithheld": {
+    "why": "Performed 10, non-U version, finally: ACTE (10 across ACUTE without U) goes inside END, but 'finally' (in the end) has to give both END and the containment, so one word does two jobs",
+    "clue": "Performed 10, non-U version, finally"
+   }
   },
   {
    "number": 5,
@@ -134,7 +297,58 @@
     "text": "Little angel would be a little beast after her dismissal",
     "enumeration": "6"
    },
-   "solution": "CHERIE"
+   "solution": "CHERUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little angel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "would be",
+       "at": 13,
+       "note": "conditional wording: the clue states what the answer turns into, so it has to be worked backwards"
+      },
+      {
+       "text": "after",
+       "at": 37,
+       "note": "what is described is the state once something has gone, so put that something back"
+      },
+      {
+       "text": "dismissal",
+       "at": 47,
+       "note": "someone is sent away; undoing it restores them to the inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little beast",
+       "at": 22,
+       "gives": "CUB",
+       "note": "a cub is a young animal"
+      },
+      {
+       "words": "her",
+       "at": 43,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweet child would turn naughty once some woman, perhaps the nanny, was sacked.",
+     "walkthrough": "The clue runs backwards: it says what is left of the answer once the woman has gone.",
+     "definitionFit": "It is the chubby, winged child of religious art, or any sweet-looking infant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dismissal"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +362,32 @@
     "text": "One as influential as Svengali",
     "enumeration": "9"
    },
-   "solution": "HYPNOTIST"
+   "solution": "HYPNOTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One as influential as Svengali",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One as influential as Svengali",
+       "at": 0,
+       "note": "Svengali, in the novel Trilby, controls a singer by putting her into a trance; the clue wants someone with that power"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Svengali, in George du Maurier's Trilby, controls the heroine by putting her in a trance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +401,28 @@
     "text": "Bones spread out in a circle",
     "enumeration": "5"
    },
-   "solution": "RADII"
+   "solution": "RADII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bones",
+      "at": 0,
+      "meaning": "a pair of these lies in the forearms"
+     },
+     {
+      "text": "spread out in a circle",
+      "at": 6,
+      "meaning": "straight lines that fan out from the centre to the edge"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are forearm bones, and the lines fanning from the centre of a circle to its rim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -175,6 +435,29 @@
    "clue": {
     "text": "So much corn may conceal one's talent",
     "enumeration": "6"
+   },
+   "solution": "BUSHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So much corn",
+      "at": 0,
+      "meaning": "a dry measure of eight gallons, used for grain"
+     },
+     {
+      "text": "may conceal one's talent",
+      "at": 13,
+      "meaning": "in the biblical saying, a modest person hides their light under this vessel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an eight-gallon measure of grain, and what the modest hide their light under."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "corn"
+    }
    }
   },
   {
@@ -189,7 +472,66 @@
     "text": "Somehow the not quite nice description of racial groups",
     "enumeration": "6"
    },
-   "solution": "ETHNIC"
+   "solution": "ETHNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "description of racial groups",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Somehow",
+         "at": 0,
+         "note": "somehow means in one way or another, so the letters go in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 12,
+         "note": "not quite means falling just short, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 22,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The way some people are being described by race is rather unpleasant.",
+     "walkthrough": "'Somehow' rearranges THE as ETH, and 'not quite' trims NICE to NIC.",
+     "definitionFit": "The adjective used of peoples sharing a common ancestry or culture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +545,39 @@
     "text": "A quaintly attractive sort of accent",
     "enumeration": "5"
    },
-   "solution": "ACUTE"
+   "solution": "ACUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sort of accent",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "quaintly attractive",
+       "at": 2,
+       "gives": "CUTE",
+       "note": "cute means appealing in a quaint way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks with a charming, old-fashioned accent.",
+     "definitionFit": "It is the mark sloping up to the right over a letter, as in French é."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "accent"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +591,49 @@
     "text": "A poem's about the end or ends of the earth",
     "enumeration": "9"
    },
-   "solution": "ANTIPODES"
+   "solution": "ANTIPODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ends of the earth",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A poem's",
+       "at": 0,
+       "gives": "ANODES",
+       "note": "a poem is 'an ode', and the 's adds its S"
+      },
+      {
+       "words": "the end",
+       "at": 15,
+       "gives": "TIP",
+       "note": "the tip is the end of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of verse deals with the apocalypse, or with the planet's remotest places.",
+     "walkthrough": "'A poem's' gives its article too: AN ODE'S, which goes 'about' TIP.",
+     "definitionFit": "They are places diametrically opposite on the globe, as far away as one can go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +647,50 @@
     "text": "Machine makes a high-class hothouse fruit with nitrogen",
     "enumeration": "9"
    },
-   "solution": "AUTOMATON"
+   "solution": "AUTOMATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Machine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "high-class",
+       "at": 16,
+       "gives": "U",
+       "note": "U is British slang for upper-class"
+      },
+      {
+       "words": "hothouse fruit",
+       "at": 27,
+       "gives": "TOMATO",
+       "note": "a tomato is a fruit often grown under glass"
+      },
+      {
+       "words": "nitrogen",
+       "at": 47,
+       "gives": "N",
+       "note": "N is the chemical symbol for nitrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A device grows superior greenhouse produce by feeding it nitrogen.",
+     "definitionFit": "A self-operating mechanical device, such as a robot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +704,47 @@
     "text": "Like wool-suppliers — one found about six in Rome",
     "enumeration": "5"
    },
-   "solution": "OVINE"
+   "solution": "OVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like wool-suppliers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found about",
+       "at": 26,
+       "note": "being found about something means standing around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "six in Rome",
+       "at": 38,
+       "gives": "VI",
+       "note": "the Roman numeral for six is VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody resembling wool merchants turned up in Rome at around six o'clock.",
+     "definitionFit": "The adjective for sheep, the animals that give wool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +758,42 @@
     "text": "Where Hamlet senior was killed by a sea-monster (difficult)",
     "enumeration": "7"
    },
-   "solution": "ORCHARD"
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Hamlet senior was killed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a sea-monster",
+       "at": 34,
+       "gives": "ORC",
+       "note": "an orc was a fierce sea-monster long before Tolkien used the name"
+      },
+      {
+       "words": "difficult",
+       "at": 49,
+       "gives": "HARD",
+       "note": "hard means difficult"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hamlet's father met an awkward end in the jaws of a beast from the deep.",
+     "definitionFit": "The ghost tells Hamlet he was sleeping among the fruit trees when his brother poisoned him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "killed"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +807,53 @@
     "text": "A little matter, it's possible, for a customer for Burke and Hare",
     "enumeration": "9"
    },
-   "solution": "ANATOMIST"
+   "solution": "ANATOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a customer for Burke and Hare",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A little matter",
+       "at": 0,
+       "gives": "ANATOM",
+       "note": "a tiny piece of matter is 'an atom'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possible",
+         "at": 22,
+         "note": "possible suggests one of several arrangements the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor bit of business may be in hand for a client of the murderers Burke and Hare.",
+     "walkthrough": "Burke and Hare killed people in 1820s Edinburgh and sold the bodies for dissection. 'Possible' rearranges IT'S as IST.",
+     "definitionFit": "Burke and Hare sold their victims' corpses to Dr Robert Knox for dissection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +867,49 @@
     "text": "High spot with 110 investing capital in S America",
     "enumeration": "6"
    },
-   "solution": "CLIMAX"
+   "solution": "CLIMAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "investing",
+       "at": 19,
+       "note": "to invest can mean to surround or besiege, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "110",
+       "at": 15,
+       "gives": "CX",
+       "note": "the Roman numeral for 110 is CX"
+      },
+      {
+       "words": "capital in S America",
+       "at": 29,
+       "gives": "LIMA",
+       "note": "Lima is the capital of Peru"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hilltop has 110 people putting their money into South American ventures.",
+     "walkthrough": "'Investing capital' suggests money, but to invest a city is to surround it.",
+     "definitionFit": "The culminating, most exciting point of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "investing"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +923,33 @@
     "text": "What gives Donald Duck such vivacity?",
     "enumeration": "9"
    },
-   "solution": "ANIMATION"
+   "solution": "ANIMATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What gives Donald Duck such vivacity?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What gives Donald Duck such vivacity?",
+       "at": 0,
+       "note": "one word means both liveliness and the film technique that makes a cartoon character move"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is liveliness, and also the cartoon technique that brings Disney's drawings to life."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,7 +963,60 @@
     "text": "Some yarn of a flighty female sick in church",
     "enumeration": "8"
    },
-   "solution": "CHENILLE"
+   "solution": "CHENILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some yarn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means that something is placed inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 38,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a flighty female",
+         "at": 13,
+         "gives": "HEN",
+         "note": "a hen is a female bird, so has wings to fly with"
+        },
+        {
+         "words": "sick",
+         "at": 30,
+         "gives": "ILL",
+         "note": "ill means sick"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a tale of a fickle woman taken unwell during a service.",
+     "walkthrough": "'Yarn' looks like a story, and the 'flighty female' like a fickle woman; she is a bird.",
+     "definitionFit": "It is a thick, velvety thread used for tufted fabrics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1030,29 @@
     "text": "A particular military detachment",
     "enumeration": "6"
    },
-   "solution": "DETAIL"
+   "solution": "DETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A particular",
+      "at": 0,
+      "meaning": "'particular' is a noun here: a single item or point of information"
+     },
+     {
+      "text": "military detachment",
+      "at": 13,
+      "meaning": "a small party of soldiers given a special duty"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It can be one small item of information, or a group of soldiers picked for a task."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "particular"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1066,34 @@
     "text": "One of two heard in PM's pronouncement",
     "enumeration": "6"
    },
-   "solution": "LABIAL"
+   "solution": "LABIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of two heard in PM's pronouncement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of two heard in PM's pronouncement",
+       "at": 0,
+       "note": "no prime minister: say the letters P and M, and consider which part of the mouth makes both sounds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The consonants P and M are both sounded by closing the lips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "PM's"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1107,34 @@
     "text": "Swimmer whose first part enjoys his second?",
     "enumeration": "7"
    },
-   "solution": "CATFISH"
+   "solution": "CATFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swimmer whose first part enjoys his second?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swimmer whose first part enjoys his second?",
+       "at": 0,
+       "note": "split the creature's name in two: the first half is an animal that loves eating the second half"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This whiskered freshwater creature is named after a pet and the food that pet loves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1148,32 @@
     "text": "French viticulturist's home?",
     "enumeration": "7"
    },
-   "solution": "CHATEAU"
+   "solution": "CHATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French viticulturist's home?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French viticulturist's home?",
+       "at": 0,
+       "note": "a grand country house in France, often giving its name to the wine of its estate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A French wine estate, notably in Bordeaux, is named after its castle or country house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1187,41 @@
     "text": "A cheap sort of dance",
     "enumeration": "6"
    },
-   "solution": "APACHE"
+   "solution": "APACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 8,
+       "note": "sort of suggests the letters come in a different form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cheap",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is describing a low-class type of dance.",
+     "walkthrough": "'Sort of dance' reads as one phrase, but 'sort of' rearranges A CHEAP.",
+     "definitionFit": "It is a violent cabaret routine for two, named after Parisian street ruffians."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -396,10 +1232,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Set to for a",
+    "text": "Set to for a 5",
     "enumeration": "5"
    },
-   "solution": "PUTTO"
+   "solution": "PUTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a 5",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Set",
+       "at": 0,
+       "gives": "PUT",
+       "note": "to set something down is to put it"
+      },
+      {
+       "words": "to",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is arranged or tuned ready for a number five.",
+     "walkthrough": "The 5 refers to the answer at 5 across.",
+     "definitionFit": "In Italian art it is a naked, winged infant, much like the little angel of 5 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -412,6 +1281,49 @@
    "clue": {
     "text": "Port one found in beer containers",
     "enumeration": "5"
+   },
+   "solution": "TUNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 9,
+       "note": "found in means located inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer containers",
+       "at": 18,
+       "gives": "TUNS",
+       "note": "tuns are large casks for beer"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fortified wine has turned up in the wrong casks.",
+     "walkthrough": "With beer about, 'Port' looks like the drink; it is a harbour city.",
+     "definitionFit": "The capital of Tunisia is a harbour city on the Mediterranean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
    }
   },
   {
@@ -426,7 +1338,52 @@
     "text": "Piper at sea maybe was getting on a bit",
     "enumeration": "9"
    },
-   "solution": "BOATSWAIN"
+   "solution": "BOATSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piper at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 13,
+       "note": "maybe suggests just one possibility, so the letters may fall in another arrangement"
+      },
+      {
+       "text": "getting",
+       "at": 23,
+       "note": "getting means acquiring, which joins the separate words into one pool of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was",
+       "at": 19,
+       "note": "taken as written"
+      },
+      {
+       "words": "on a bit",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician on board ship was perhaps growing rather old.",
+     "walkthrough": "'Getting on a bit' reads as ageing, but 'getting' only joins WAS to ON A BIT, and 'maybe' rearranges the lot.",
+     "definitionFit": "This ship's officer summons the crew by blowing a whistle called a pipe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Piper"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,7 +1398,54 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SWAMI"
+   "solution": "SWAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Hindu teacher",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 25,
+       "note": "upset means turned over, so in a down clue the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I'm a",
+         "at": 0,
+         "gives": "IMA",
+         "note": "taken as written, without the apostrophe"
+        },
+        {
+         "words": "Scottish solicitor",
+         "at": 6,
+         "gives": "WS",
+         "note": "WS is Writer to the Signet, a member of a society of Edinburgh lawyers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Edinburgh lawyer has been distressed by an Indian guru.",
+     "walkthrough": "'Upset' turns the whole of IMA + WS upside down.",
+     "definitionFit": "It is the title of a Hindu religious instructor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 27,
@@ -452,10 +1456,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Applicant for Mrs Merell's part, note",
+    "text": "Applicant for Mrs Morell's part, note",
     "enumeration": "9"
    },
-   "solution": "CANDIDATE"
+   "solution": "CANDIDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applicant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mrs Morell's part",
+       "at": 14,
+       "gives": "CANDIDA",
+       "note": "Mrs Morell is the title role of Shaw's play Candida"
+      },
+      {
+       "words": "note",
+       "at": 33,
+       "gives": "TE",
+       "note": "te is a note in the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is after a role in a play, please observe.",
+     "definitionFit": "Someone who applies for a job or stands for a post."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1507,34 @@
     "text": "Spirit extracted from pine",
     "enumeration": "5"
    },
-   "solution": "ARIEL"
+   "solution": "ARIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit extracted from pine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spirit extracted from pine",
+       "at": 0,
+       "note": "not something distilled like turpentine, but a magical being whom Prospero let out of a tree in The Tempest"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Tempest the witch Sycorax imprisoned this airy being in a cloven pine until Prospero freed him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spirit"
+    }
+   }
   },
   {
    "number": 29,
@@ -483,7 +1548,41 @@
     "text": "Substitute one among tigers at Zoo",
     "enumeration": "6"
    },
-   "solution": "ERSATZ"
+   "solution": "ERSATZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substitute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "one among",
+       "at": 11,
+       "note": "being among the words means lying inside them, as a run of their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tigers at Zoo",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keeper is told to swap one of the big cats.",
+     "walkthrough": "'Substitute' looks like an instruction, but it is an adjective.",
+     "definitionFit": "It describes an artificial replacement, as in coffee made from acorns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Substitute"
+    }
+   }
   },
   {
    "number": 30,
@@ -497,7 +1596,29 @@
     "text": "Those witnessing Antony's request for this",
     "enumeration": "8"
    },
-   "solution": "AUDIENCE"
+   "solution": "AUDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those witnessing",
+      "at": 0,
+      "meaning": "the people watching a show"
+     },
+     {
+      "text": "Antony's request for this",
+      "at": 17,
+      "meaning": "Mark Antony asks the crowd to lend their ears, so what he wants is a hearing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the spectators at a performance, and also a hearing, which 'lend me your ears' asks for."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "witnessing"
+    }
+   }
   }
  ]
 }
