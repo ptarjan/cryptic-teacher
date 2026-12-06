@@ -1013,7 +1013,7 @@ def report_run(args, report_path, rows, puzzles, counts, held, split_count, save
     print(f"report -> {report_path}")
 
 
-def file_keys(args, puzzle_dir, text_path):
+def file_keys(args, puzzle_dir, text_path, clues_dir=None):
     """Stage 6: the book's printed answer key, where its text layer holds one as a list.
 
     Every filed puzzle of the book (this run's and earlier ones) the key matches takes the answers as
@@ -1027,6 +1027,14 @@ def file_keys(args, puzzle_dir, text_path):
     if got["keys"]:
         print(f"answer keys: {got['keys']} read, {len(got['done'])} puzzles answered as the book prints them, "
               f"{len(got['left'])} left")
+        # a record the book holds as clues alone that copies a held Telegraph puzzle: that puzzle takes the key
+        # (only when filing into the corpus: the originals are the corpus's, a scratch run must not write them)
+        copies = book_keys.file_originals(
+            args.identifier, write=True, puzzle_root=puzzle_dir,
+            text=Path(text_path).read_text(encoding="utf-8", errors="replace")) if clues_dir is None else {"done": []}
+        if copies["done"]:
+            print(f"answer keys: {len(copies['done'])} held {book_keys.ORIGIN_SERIES} originals of the book's "
+                  f"copies answered as the book prints them")
 
 
 def main(argv=None):
@@ -1079,7 +1087,7 @@ def main(argv=None):
     counts = {"filed": 0, "clues": clues_filed}
     save = search_and_file(args, report_path, rows, jobs, counts, how, split_count, clues_dir, puzzle_dir)
     report_run(args, report_path, rows, puzzles, counts, held, split_count, save)
-    file_keys(args, puzzle_dir, text_path)
+    file_keys(args, puzzle_dir, text_path, clues_dir)
     return 0
 
 

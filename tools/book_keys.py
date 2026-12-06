@@ -650,9 +650,9 @@ def identifier_of(pid):
                  if b["book_index"] == index), None)
 
 
-def held_records(identifier, root=None):
+def held_records(identifier, root=None, complete=True):
     """[record] of the book's puzzles held as their clues alone (tools/clues_only.py) with a clue list a
-    grid can hold: both directions, no unplaced jigsaw clues."""
+    grid can hold: both directions, no unplaced jigsaw clues (`complete`; else every record of the book)."""
     import clues_only
     index = book_index(identifier)
     out = []
@@ -661,7 +661,7 @@ def held_records(identifier, root=None):
         if index is None or not number.isdigit() or int(number) // book_queue.POSITIONS_PER_VOLUME != index:
             continue
         record = json.loads(path.read_text(encoding="utf-8"))
-        if all((record.get("clues") or {}).get(d) for d in ("across", "down")):
+        if not complete or all((record.get("clues") or {}).get(d) for d in ("across", "down")):
             out.append(record)
     return out
 
@@ -726,6 +726,10 @@ def promote_held(identifier, write=False, err=sys.stderr, root=None, puzzle_root
     tasks = []
     for r in records:
         ns = fits_of[r["id"]]
+        if copy := clues_only.copy_of(r):
+            # filing would refuse it: the original takes the key (file_originals), and no grid is searched
+            out["left"][r["id"]] = f"a copy of {copy[0]}: the key goes to that puzzle (file_originals)"
+            continue
         if len(ns) != 1 or users[ns[0]] != 1:
             out["left"][r["id"]] = ("no key of the book fits its clue list" if not ns else
                                     "more than one key or record fits")
@@ -764,12 +768,150 @@ def promote_held(identifier, write=False, err=sys.stderr, root=None, puzzle_root
     return out
 
 
+#: The series whose held puzzles take a book's key as the original of a clues-only copy.
+ORIGIN_SERIES = "telegraph"
+
+
+def clues_match(record, original):
+    """Whether the clues of the clues-only `record` really are the held puzzle `original`'s: the same
+    clue for at least clue_index.THRESHOLD of the original's clues, a clue counting as the same when its
+    normalised text is equal or a stray mark or a cut tail apart (clue_index.REPRINT_SIMILARITY, the
+    test a grid puzzle's copy is judged by; clues_only.copy_of). Stricter than copy_of's record test, which
+    judges by the smaller of the two clue lists: here the original is the one the key is written to."""
+    import clue_index
+    texts = [(light.get("clue") or {}).get("text")
+             for lights in (record.get("clues") or {}).values() for light in lights]
+    mine = clue_index.clue_keys({"entries": [{"clue": t} for t in texts if t]})
+    theirs = clue_index.clue_keys(original)
+    if len(theirs) < clue_index.MIN_CLUES or len(mine) < clue_index.MIN_CLUES:
+        return False
+    rest = [t for t in theirs if t not in mine]
+    matched = len(theirs) - len(rest)
+    for k in sorted(mine - theirs):
+        for i, t in enumerate(rest):
+            if clue_index._same_clue(k, t, clue_index.REPRINT_SIMILARITY):
+                del rest[i]
+                matched += 1
+                break
+    return matched >= clue_index.THRESHOLD * len(theirs)
+
+
+def file_originals(identifier, write=False, err=sys.stderr, root=None, puzzle_root=None, text=None, clean=None):
+    """Pass a book's key to the held Telegraph puzzle a clues-only record of the book copies.
+
+    The book reprints a Telegraph puzzle whose clues and grid are already held, so the record can never be
+    filed as a puzzle of its own (the filing refuses a copy): the key is the original's, in the original's
+    own numbering. A record counts as a copy where clues_only.copy_of names a held `ORIGIN_SERIES` puzzle
+    and clues_match finds the record's clues really are that puzzle's. The original takes the key through
+    the book's own matching (matches: its lights, the clue counts' word breaks, what it already answers, or
+    the one key that fits an unsolved grid), and plan() files it, only where
+      - no other record, and no filed puzzle without a key, fits the same key, and no other record of
+        the book copies the same original;
+      - every light of the original is an entry of the key as printed (a misnumbered entry re-seated
+        between its neighbours, as everywhere), of the light's length, every crossing of the original's
+        grid agrees, and nothing is repaired, dropped, slipped or derived;
+    and writes it as write_carried files any key. An original the model solved takes the key (graded, the
+    miss recorded: what the sweep does); an original with published answers is only compared, and a light
+    where the key differs is named. Nothing is deleted: the record, its fetched files and every clue stay.
+    `clean` (a worker's cold solve, `--puzzle`) writes only originals still unsolved.
+
+    {"records": N, "copies": N, "done": [(original id, kind, differing lights, record id)],
+     "left": {record id: why}, "disagree": {original id: [(light, held, key)]}, "agree": [lights, of]}"""
+    import carry_reprint_answers
+    import clues_only
+    import series as series_meta
+    text = text_of(identifier) if text is None else text
+    out = {"records": 0, "copies": 0, "done": [], "left": {}, "disagree": {}, "agree": [0, 0]}
+    if text is None:
+        return out
+    records = held_records(identifier, root, complete=False)
+    out["records"] = len(records)
+    keys = list({tuple(sorted(key_lights(k).items())): k for k in keys_of(text)}.values())
+    if not keys or not records:
+        return out
+    filed = [p for _, p in book_puzzles(identifier, puzzle_root)]
+    taken = matches(keys, filed)[0]
+    owned = {id(k) for k in taken.values()}
+    free = [k for k in keys if id(k) not in owned]
+    claims = defaultdict(list)
+    for r in records:
+        hit = clues_only.copy_of(r)
+        if not hit:
+            continue
+        oid = hit[0]
+        if series_meta.parse_id(oid)[0] != ORIGIN_SERIES:
+            out["left"][r["id"]] = f"a copy of {oid}, which is not a {ORIGIN_SERIES} puzzle"
+            continue
+        out["copies"] += 1
+        path = puzzle_paths.find(oid)
+        if path is None:
+            out["left"][r["id"]] = f"its original {oid} is not held in this tree"
+            continue
+        original = read_puzzle_file(path)
+        if not original.get("entries") or not clues_match(r, original):
+            out["left"][r["id"]] = f"its clues are not {oid}'s clue for clue"
+            continue
+        claims[oid].append(r)
+    originals = {}
+    for oid, rs in sorted(claims.items()):
+        if len(rs) > 1:
+            for r in rs:
+                out["left"][r["id"]] = f"{len(rs)} records of the book copy {oid}"
+            continue
+        originals[oid] = rs[0]
+    held = {oid: read_puzzle_file(puzzle_paths.find(oid)) for oid in originals}
+    got, why = matches(free, list(held.values()))
+    for oid, reason in why.items():
+        out["left"][originals[oid]["id"]] = f"{oid}: {reason}"
+    whole = [r for r in records if all((r.get("clues") or {}).get(d) for d in ("across", "down"))]
+    rivals = {n: [r["id"] for r in whole if record_keys(r, [k])] for n, k in enumerate(free)}
+    unkeyed = [p for p in filed if p["id"] not in taken]
+    for oid, key in sorted(got.items()):
+        record, n = originals[oid], next(i for i, k in enumerate(free) if k is key)
+        # an original that already answers is told by its answers (matches); a bare grid only by its lights,
+        # so no other record or unkeyed puzzle of the book may fit the key
+        if not answered(held[oid]) and (
+                any(rid != record["id"] and rid not in {originals[o]["id"] for o in originals} for rid in rivals[n])
+                or any(fits(key, p) for p in unkeyed)):
+            out["left"][record["id"]] = f"{oid}: its key fits another record or puzzle of the book as well"
+            continue
+        puzzle = read_puzzle_file(puzzle_paths.find(oid))   # fresh: another writer may have answered it
+        fit, wrong, none, gaps = compare(key, puzzle)
+        new, kind, notes = plan(puzzle, key)
+        fill = settle(puzzle, key)[0]
+        answers = held_words(puzzle)
+        differ = {k: (answers[k], w) for k, w in fill.items() if answers.get(k) not in (None, w)}
+        if new is None:
+            if kind.startswith("already"):
+                out["agree"][0] += sum(answers.get(k) == w for k, w in fill.items())
+                out["agree"][1] += sum(k in answers for k in fill)
+            if kind.startswith("already") and differ:
+                out["disagree"][oid] = sorted((entry_id(lights_of(puzzle)[k]), a, w) for k, (a, w) in differ.items())
+            out["left"][record["id"]] = f"{oid}: {kind}" + (f", {len(differ)} lights differ from the key" if differ else "")
+            continue
+        if wrong or none or gaps or kind != "published" or notes["dropped"] or notes["repaired"] \
+                or notes["slipped"] or notes["derived"]:
+            out["left"][record["id"]] = f"{oid}: the key does not settle every light of the grid as printed"
+            continue
+        if clean and (puzzle.get("solutions") or {}).get("origin") != "unsolved":
+            out["left"][record["id"]] = f"{oid}: a puzzle with answers is filed by the sweep, not a worker"
+            continue
+        if write and not carry_reprint_answers.write_carried(oid, "its book's key", new, puzzle_paths.find(oid), err):
+            out["left"][record["id"]] = f"{oid}: the write was refused"
+            continue
+        out["done"].append((oid, kind, len(differ), record["id"]))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("identifiers", nargs="*", help="only these books (default: every registered book)")
     ap.add_argument("--write", action="store_true", help="file the answers (default: measure only)")
     ap.add_argument("--puzzle", metavar="ID", help="one puzzle's book, as a worker leaves it after a cold solve: "
                     "writes, never a correction of a model fill, prints 'id <- ID (kind)' per puzzle filed")
+    ap.add_argument("--originals", action="store_true",
+                    help="with the sweep: also pass each key to the held Telegraph puzzle a clues-only record "
+                         "of the book copies")
     ap.add_argument("--promote", action="store_true",
                     help="promote the books' clues-only puzzles whose clue list one key fits and whose "
                          "answers cross in one grid (searches, a few minutes each at most)")
@@ -779,6 +921,10 @@ def main(argv=None):
         got = file_book(identifier, True, clean=a.puzzle) if identifier else {"done": []}
         for pid, kind, _ in got["done"]:
             print(f"{pid} <- {a.puzzle} ({kind})")
+        if identifier:
+            # a clues-only copy of a held Telegraph puzzle: its original takes the key (only an unsolved one here)
+            for oid, kind, _, _ in file_originals(identifier, True, clean=a.puzzle)["done"]:
+                print(f"{oid} <- {a.puzzle} ({kind})")
         return 0
     books = a.identifiers or [b["identifier"] for b in
                               json.loads((Path(__file__).parent / "data" / "books.json").read_text())["books"]]
@@ -809,6 +955,18 @@ def main(argv=None):
         for pid, why in sorted(got["left"].items()):
             print(f"    {pid}: {why}")
         total.update(kinds)
+        if a.originals:
+            orig = file_originals(identifier, a.write)
+            print(f"  originals: {orig['copies']} of {orig['records']} clues-only records copy a held {ORIGIN_SERIES} "
+                  f"puzzle; {'filed' if a.write else 'would file'} {len(orig['done'])}, left {len(orig['left'])}; "
+                  f"published originals agree on {orig['agree'][0]} of {orig['agree'][1]} lights")
+            for oid, lights in sorted(orig["disagree"].items()):
+                print(f"    DISAGREE {oid}: {lights}")
+            for oid, kind, n_differ, rid in orig["done"]:
+                print(f"    {oid} <- {rid} ({kind}, {n_differ} lights differ from the model's fill)")
+            for rid, why in sorted(orig["left"].items()):
+                print(f"    {rid}: {why}")
+            total["originals"] += len(orig["done"])
         total["differing puzzles"] += len(differ)
         total["differing lights"] += sum(differ)
     print(dict(total))

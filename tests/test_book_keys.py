@@ -137,7 +137,11 @@ import tempfile
 import acquire_book as AB
 
 calls = []
+original_calls = []
 real_file_book = K.file_book
+real_file_originals = K.file_originals
+K.file_originals = lambda identifier, write=False, **kw: (
+    original_calls.append((identifier, write, kw.get("text"))) or {"done": []})
 K.file_book = lambda identifier, write=False, err=None, root=None, text=None: (
     calls.append((identifier, write, root, text)) or {"keys": 2, "done": [1], "left": {}})
 with tempfile.TemporaryDirectory() as tmp:
@@ -150,9 +154,25 @@ with tempfile.TemporaryDirectory() as tmp:
     AB.file_keys(ask("x", file=False), Path(tmp), text_path)
     AB.file_keys(ask("y", only=[3]), Path(tmp), text_path)
 K.file_book = real_file_book
+K.file_originals = real_file_originals
 run((
     ("a --file run files the key of the book it acquired", [c[:2] for c in calls], [("isbn_9780330451789", True)]),
     ("from the text it read", calls[0][3], TEXT),
     ("into the puzzle folder it filed in", calls[0][2].name, "puzzles"),
+    ("and passes the key to the held Telegraph originals of the book's copies too",
+     [c[:2] for c in original_calls], [("isbn_9780330451789", True)]),
+))
+
+# A clues-only record is a copy of a held puzzle only where its clues are that puzzle's, clue for clue.
+original = {"entries": [{"clue": {"text": f"Clue number {i} of the original puzzle"}} for i in range(10)]}
+copy = {"clues": {"across": [{"clue": {"text": f"Clue number {i} of the original puzzle"}} for i in range(5)],
+                  "down": [{"clue": {"text": f"Clue number {i} of the original puzzle"}} for i in range(5, 10)]}}
+cut = {"clues": {"across": copy["clues"]["across"], "down": [
+    {"clue": {"text": f"Clue number {i} of the original puzzle."}} for i in range(5, 10)]}}
+other = {"clues": {"across": [{"clue": {"text": f"A wholly different clue {i} here"}} for i in range(10)], "down": []}}
+run((
+    ("a record whose clues are the original's is its copy", K.clues_match(copy, original), True),
+    ("a stray mark does not make it another puzzle", K.clues_match(cut, original), True),
+    ("other clues are not", K.clues_match(other, original), False),
 ))
 sys.exit(1 if fails else 0)
