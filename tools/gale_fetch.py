@@ -485,9 +485,7 @@ def plan(got, skip=SKIP):
         out += want(prod, day, docs, got)
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
-    import gale_solutions
-    for prod, day in gale_solutions.wanted():
-        out += want(prod, day, docs, got)
+    out += solution_rows(got, docs)
     # The Jumbo solutions (a room asked for them, ~1,000 lookups): ahead of the Times' daily backlog,
     # which would take days to reach them. Every Jumbo day of 1997-2014: a solution runs a week or two after its puzzle.
     import gale_jumbo
@@ -528,6 +526,18 @@ def plan(got, skip=SKIP):
         for prod in gale_inbox.OTHERS:
             for day in gale_inbox.other_wanted(prod):
                 out += want(prod, day, docs, got)
+    return out
+
+
+def solution_rows(got, docs=None, prods=None, years=None):
+    """plan's rows for the editions printing the solutions of unanswered filed puzzles
+    (gale_solutions.wanted), `prods` and `years` (first, last) narrowing them to one product or period."""
+    import gale_solutions
+    docs = gale_docs.load() if docs is None else docs
+    out = []
+    for prod, day in gale_solutions.wanted():
+        if (not prods or prod in prods) and (not years or years[0] <= day.year <= years[1]):
+            out += want(prod, day, docs, got)
     return out
 
 
@@ -1020,6 +1030,9 @@ def main(argv=None):
     ap.add_argument("--max", type=int, help="stop after this many downloads")
     ap.add_argument("--skip", type=int, default=SKIP, help=f"pass over this many next-up rows first (default {SKIP})")
     ap.add_argument("--dry-run", action="store_true", help="list what would be fetched")
+    ap.add_argument("--solutions", metavar="PRODS", help="fetch only the editions printing the solutions of unanswered"
+                    " puzzles (gale_solutions), of these comma-separated products (TGRH,FTHA,INDA,STHA,TTDA; ALL for every one)")
+    ap.add_argument("--years", nargs=2, type=int, metavar=("FIRST", "LAST"), help="with --solutions: only these years")
     ap.add_argument("--window", nargs=2, metavar=("START", "BEFORE"),
                     help="start the count window at ISO time START with BEFORE downloads made elsewhere, then run")
     a = ap.parse_args(argv)
@@ -1050,7 +1063,9 @@ def main(argv=None):
             asked.wait(min(left, 5.0))
 
     try:
-        n, why = run(a.max, a.dry_run, pacer=Pacer(sleep=nap), skip=a.skip, reload=reload)
+        only = None if not a.solutions or a.solutions == "ALL" else set(a.solutions.split(","))
+        plan_of = (lambda got: solution_rows(got, prods=only, years=a.years)) if a.solutions else None
+        n, why = run(a.max, a.dry_run, pacer=Pacer(sleep=nap), skip=a.skip, reload=reload, plan_of=plan_of)
     except Reload:
         why = "SIGHUP" if asked.is_set() else f"origin/master changed {hot_reload.summary(watcher.hit)}"
         print(f"reload: {why}; exiting {hot_reload.RELOAD_RC} for the wrapper to move the tree and start again", flush=True)

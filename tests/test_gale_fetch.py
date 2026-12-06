@@ -595,6 +595,9 @@ _sol = gf.plan(set(), 0)
 assert _sol[:2] == [("TGRH", D(1970, 6, 20), None), ("FTHA", D(2003, 5, 26), docs["FTHA/2003-05-26"])], _sol[:3]
 assert ("TGRH", D(1970, 6, 27), None) not in _sol
 assert ("FTHA", D(2003, 5, 26), docs["FTHA/2003-05-26"]) not in gf.plan({"HS2"}, 0)
+# --solutions narrows them to one product or period.
+assert [r[:2] for r in gf.solution_rows(set(), docs, {"TGRH"})] == [("TGRH", D(1970, 6, 20))]
+assert [r[:2] for r in gf.solution_rows(set(), docs, None, (2003, 2003))] == [("FTHA", D(2003, 5, 26))]
 gale_solutions.wanted = lambda: []
 for k, v in saved.items():
     setattr(gale_inbox, k, v)
