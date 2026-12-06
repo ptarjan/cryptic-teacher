@@ -72,7 +72,8 @@ check("begin blanks the lights in the working file",
 check("HEAD's file is untouched, so the puzzle stays published", fetch_puzzle.puzzle_is_solved(head))
 packet = solve_packet.packet({"name": "T", **working})
 check("the re-solve's packet shows them open with neutral words, no second answer",
-      packet.count("unsure or differed") == 2 and "LEAP" not in packet and "JUMPS" not in packet and "no parse" not in packet)
+      packet.count("unsure or differed") == 2 and "LEAP" not in packet and "JUMPS" not in packet
+      and packet.count("no parse") == 1)   # the fixture's own reopened 10-across, not these
 
 # 2. A new answer that fits and whose hint validates replaces the old one, with its hint.
 ok = lambda path, p: []

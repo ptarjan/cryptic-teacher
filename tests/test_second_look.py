@@ -97,8 +97,11 @@ second, rep = S.look(again, ask)
 check("a second look finds nothing left to ask", len(ask.calls) == 1 and rep["eligible"] == 0)
 
 # The reopen route accepts a flagged light, and only that.
+# The fixture's other lights have no annotation, so --which lists those as unparsed.
+def listed(p):
+    return [i for i in R.reopenable(p) if i in ("12-across", "16-across")]
 flagged_puzzle = flags(("PARENTAL", 60), ("JUMP", 90))[1]
-check("--which lists the flagged light, not the unflagged one", R.reopenable(flagged_puzzle) == ["12-across"])
+check("--which lists the flagged light, not the unflagged one", listed(flagged_puzzle) == ["12-across"])
 back = R.reopen(copy.deepcopy(flagged_puzzle), ["12-across"])
 check("it is blanked once and kept in solutions.reopened",
       "solution" not in {entry_id(e): e for e in back["entries"]}["12-across"]
@@ -117,7 +120,7 @@ settled, done = S.settle(solved)
 check("a stood answer is recorded as unchanged", done == [{"light": "12-across", "was": "PARENTAL", "now": "PARENTAL"}]
       and settled["solutions"]["looked"]["12-across"]["now"] == "PARENTAL" and not provenance.check_answer_detail(settled))
 check("settled once", S.settle(settled)[1] == [])
-check("a stood light is not doubted or reopened again", R.reopenable(settled) == [])
+check("a stood light is not doubted or reopened again", listed(settled) == [])
 
 # The re-solve's packet: a flagged light gets neutral words, never the second answer,
 # and a light reopened for want of a parse keeps its own.
@@ -176,9 +179,9 @@ S.committed_puzzle = broken
 check("a HEAD that cannot be read says published, the safe side", S.published("x") is True)
 S.committed_puzzle = lambda pid: solved_head
 flagged_pub = flags(("PARENTAL", 60), ("JUMP", 90))[1]
-check("a published puzzle's flagged light is not listed to be reopened", R.reopenable(flagged_pub) == [])
+check("a published puzzle's flagged light is not listed to be reopened", listed(flagged_pub) == [])
 S.committed_puzzle = lambda pid: unsolved_head
-check("an unpublished one's still is", R.reopenable(flagged_pub) == ["12-across"])
+check("an unpublished one's still is", listed(flagged_pub) == ["12-across"])
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
