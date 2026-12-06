@@ -26,5 +26,11 @@ for t in ("Across", "Crossing", "Red Cross Welcomes Lagos' Day Flight Plan", "Ac
 # The exact titles still win over a misspelt one.
 assert pick(["Crossworld", "Crossword / 9,876"]) == "Crossword / 9,876"
 assert pick(["F. T. Crossworld Puzzle No. 999", "Crossword"]) == "Crossword"
-assert gale_docs.MATCHER["FTHA"] >= 4
+# A solution page is the day's candidate only when no puzzle title is there (the prize solution of the 2000s).
+for t in ("Crossword Solution", "FT Crossword Solution", "Solution to Crossword No. 4,320", "Prize Crossword Solution"):
+    assert pick(["Weather", t]) == t, t
+assert gale_docs.crosswords("FTHA", ["Crossword Solution", "Crossword / 9,876"]) == [1, 0]
+assert pick(["Crossword winners"]) is None
+assert gale_docs.crossword("STHA", ["Solution to Crossword No. 1,881"]) == 0
+assert gale_docs.MATCHER["FTHA"] >= 5
 print("ok")

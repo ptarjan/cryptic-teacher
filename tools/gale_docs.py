@@ -38,7 +38,7 @@ PACE = 2.0
 #: entries cached by an older one are looked up again (stale), and an
 #: edition an older one fetched with no grid found is fetched again
 #: (gale_fetch.have_docs).
-MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 9, "FTHA": 4, "INDA": 3, "STHA": 5, "TLSH": 2}
+MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 9, "FTHA": 5, "INDA": 3, "STHA": 5, "TLSH": 2}
 REPORT_WEEKS = 5
 PORTAL = "https://abresearchportal.ca"
 GALE = "https://go.gale.com/ps"
@@ -247,7 +247,7 @@ def crosswords(prod, titles, number=None, sunday=False):
     cands = [i for i, t in enumerate(titles) if (kind.search(t) or prod == "STHA" and STHA_WORD.search(t)
                                                   or prod == "FTHA" and ft_ocr_title(t)) and not bad.search(t)]
     # The Telegraph's solution pages come after any puzzle title, the day's only candidates otherwise.
-    solutions = [i for i, t in enumerate(titles) if prod == "TGRH" and not sunday and TELEGRAPH_SOLUTION.search(t)]
+    solutions = [i for i, t in enumerate(titles) if prod in SOLUTION_PRODUCTS and not (sunday and prod in SUNDAY_PAPER) and TELEGRAPH_SOLUTION.search(t)]
     if sunday and prod in SUNDAY_PAPER:
         cands = [i for i in cands if sunday_numbered(prod, titles[i])]
     # A children's puzzle never outranks the paper's main one (the 1930 Telegraph
@@ -615,7 +615,13 @@ KIND = re.compile(r"[cg]ross-? ?(word|ward|world|number)", re.IGNORECASE)
 ACROSS = re.compile(r"^\W*[nm]o\W{0,2}\s?\d{1,2}[,.]?\s?\d{2,3}[a-z]?\s*across\W*$", re.IGNORECASE)
 #: The Telegraph's 1971-78 solution page, indexed "Solution to Last Week's Crossword" or "Crossword Solution":
 #: a crossword() candidate only when the day has no puzzle title (it is kept last).
-TELEGRAPH_SOLUTION = re.compile(r"^\W*(?:solution\W+to\W+last\W+week's\W+cross\w*|cross\w*\W+solution)\W*$", re.IGNORECASE)
+TELEGRAPH_SOLUTION = re.compile(
+    r"^\W*(?:the\W+)?(?:prize\W+)?(?:(?:f\.?\s?t\.?\W+)?cross\w*\W+(?:puzzle\W+)?(?:solutions?|answers)"
+    r"|solutions?\W+(?:to|of)\W+(?:last\W+week's\W+|yesterday's\W+)?(?:prize\W+)?(?:cross\w*|puzzle))"
+    r"(?:\W+no\b\.?\W*\d[\d,]*)?\W*$", re.IGNORECASE)
+#: The papers whose solution-page titles are candidates (the Independent's titles are checked strictly by
+#: inda_puzzle, which a solution title would fail for ever; the Times has its own solution handling).
+SOLUTION_PRODUCTS = ("TGRH", "FTHA", "STHA")
 
 
 def ocr_crossword(word):

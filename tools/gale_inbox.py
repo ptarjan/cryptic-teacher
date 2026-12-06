@@ -546,7 +546,11 @@ def merge_edition(d, tmp, m):
         os.replace(tmp / f"leaf_{leaf['leaf']:04d}.jpg", d / f"leaf_{at:04d}.jpg")
         leaves.append({**leaf, "leaf": at})
     src = next(tmp.glob("sources-*.json"))
-    os.replace(src, d / src.name)
+    # Never over a source file already there (two documents may hash alike): another name, then the move.
+    name = src.name
+    while (d / name).exists():
+        name = f"{name[:-len('.json')]}-{m['docId']}.json"
+    os.replace(src, d / name)
     merged = {**new, **have, "leaves": start + len(leaves), "crossword_pages": [*have.get("crossword_pages", []), *leaves]}
     (d / ".pages.json.part").write_text(json.dumps(merged, indent=1))
     os.replace(d / ".pages.json.part", d / "pages.json")
