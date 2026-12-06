@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "MONORAIL",
    "1-down": "MEDIAN",
@@ -44,8 +44,33 @@
    "25-down": "DINAR",
    "26-across": "THECOMMONMARKET",
    "28-across": "FRIENDLY"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "JAMPACKED",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ROTUNDA",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "THERE",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STELLA",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +84,60 @@
     "text": "Single line to the moon perhaps",
     "enumeration": "8"
    },
-   "solution": "MONORAIL"
+   "solution": "MONORAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Single line to the moon perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the",
+       "at": 12,
+       "note": "one part is brought up to the other, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 24,
+         "note": "perhaps suggests one possible version, so the letters may be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moon",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "Single line",
+       "at": 0,
+       "gives": "RAIL",
+       "note": "one line of a railway track is a rail"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A space-age railway with one track might run all the way to the moon.",
+     "walkthrough": "'perhaps' rearranges MOON into MONO, and 'to the' joins RAIL on. The whole clue also pictures the futuristic one-track railway.",
+     "definitionFit": "It is a railway whose track is one beam, the kind of futuristic transport imagined for space travel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "moon"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,10 +148,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Muddling strict old lawgiver",
+    "text": "Middling strict old lawgiver",
     "enumeration": "6"
    },
-   "solution": "MEDIAN"
+   "solution": "MEDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Middling",
+      "at": 0,
+      "meaning": "in the middle, as with a statistical average"
+     },
+     {
+      "text": "strict old lawgiver",
+      "at": 9,
+      "meaning": "an ancient people were known for unalterable laws, as in the biblical phrase pairing them with the Persians"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means in the middle; it also means one of the Medes, whose laws, with the Persians', proverbially never changed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Middling"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +187,40 @@
     "text": "Feeds damaging horse in US",
     "enumeration": "9"
    },
-   "solution": "NOURISHES"
+   "solution": "NOURISHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaging",
+       "at": 6,
+       "note": "damaging breaks things up, so the letters are knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse in US",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harmful fodder is upsetting an American horse.",
+     "definitionFit": "To give food is to sustain with what is needed for growth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feeds"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,10 +231,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "The eight partners make for lively tennis",
+    "text": "The right partners make for lively tennis",
     "enumeration": "7"
    },
-   "solution": "RALLIES"
+   "solution": "RALLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lively tennis",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The right",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      },
+      {
+       "words": "partners",
+       "at": 10,
+       "gives": "ALLIES",
+       "note": "allies are partners in a cause"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-matched doubles pair gives an exciting game.",
+     "definitionFit": "Long exchanges of shots are what make a game of tennis exciting."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +282,55 @@
     "text": "Dye, but I'm not left blue",
     "enumeration": "5"
    },
-   "solution": "IMBUE"
+   "solution": "IMBUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 9,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 13,
+         "note": "not says that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue",
+         "at": 22
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been using dye without ending up blue.",
+     "walkthrough": "'not' takes L (left) out of BLUE, leaving BUE.",
+     "definitionFit": "To steep something in colour is to saturate or stain it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +344,42 @@
     "text": "Might chaunt as well as dance; these girls",
     "enumeration": "6"
    },
-   "solution": "NAUTCH"
+   "solution": "NAUTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might chaunt as well as dance; these girls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Might",
+       "at": 0,
+       "note": "might signals a possibility: these letters could be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chaunt",
+       "at": 6
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "These young performers may sing as well as dance.",
+     "walkthrough": "'Might' is the anagram signal for CHAUNT, an old spelling of chant. The rest of the clue describes the performers.",
+     "definitionFit": "Nautch girls were professional Indian dancers, who often sang during their performance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Might"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,10 +390,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Attic 'scene in La Boheme, for instance",
+    "text": "Attic scene in La Boheme, for instance",
     "enumeration": "7"
    },
-   "solution": "ATELIER"
+   "solution": "ATELIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attic scene in La Boheme, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Attic scene in La Boheme, for instance",
+       "at": 0,
+       "note": "not ancient Greece: Puccini's opera opens in the garret where a poor painter works"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An artist's studio, like the Paris garret where Puccini's opera begins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Attic"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +433,34 @@
     "text": "Hatted for the House?",
     "enumeration": "5"
    },
-   "solution": "TILED"
+   "solution": "TILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hatted for the House?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hatted for the House?",
+       "at": 0,
+       "note": "not a hat worn in Parliament: think of what covers the top of a house, which is also old slang for a hat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A roof is a house's hat, and 'tile' is old slang for a hat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "House"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,10 +471,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Did Aurora own a castle in. Constable's country?",
+    "text": "Did Aurora own a castle in Constable's country?",
     "enumeration": "8"
    },
-   "solution": "HADLEIGH"
+   "solution": "HADLEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a castle in Constable's country?",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Did",
+       "at": 0,
+       "note": "did sets the verb in the past and leads off the question, so verb and name are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "own",
+       "at": 11,
+       "gives": "HAD",
+       "note": "to own in the past, with 'did', is had"
+      },
+      {
+       "words": "Aurora",
+       "at": 4,
+       "gives": "LEIGH",
+       "note": "Aurora Leigh is the heroine of Elizabeth Barrett Browning's verse novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was someone called Aurora the owner of a castle in East Anglia?",
+     "walkthrough": "'Did ... own' is HAD; the surname comes from Elizabeth Barrett Browning's verse novel.",
+     "definitionFit": "The ruined Essex castle was painted by John Constable, artist of the Essex and Suffolk countryside."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Aurora"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,10 +527,53 @@
    },
    "length": 8,
    "clue": {
-    "text": "Mains-electricity decrease on a cooker?",
+    "text": "Mains-electricity decreaser on a cooker?",
     "enumeration": "8"
    },
-   "solution": "GRIDIRON"
+   "solution": "GRIDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cooker?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "one part is placed up against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mains-electricity",
+       "at": 0,
+       "gives": "GRID",
+       "note": "Britain's mains electricity network is the National Grid"
+      },
+      {
+       "words": "decreaser",
+       "at": 18,
+       "gives": "IRON",
+       "note": "read it as de-creaser: an iron takes the creases out of clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gadget fitted to a cooker cuts the power it uses.",
+     "walkthrough": "'decreaser' is not something that reduces but a de-creaser, a remover of creases.",
+     "definitionFit": "It is a frame of metal bars for cooking food over a fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decreaser"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +593,34 @@
      }
     ]
    },
-   "solution": "DOUBLEBARRELLED"
+   "solution": "DOUBLEBARRELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of name of some sporting son of a gun ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of name of some sporting son of a gun ?",
+       "at": 0,
+       "note": "think of hyphenated upper-class surnames, and of the shotgun such a family takes out shooting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A hyphenated surname is described this way, and so is a sporting shotgun with two tubes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gun"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +634,45 @@
     "text": "Because I, not yet teenage, was silly",
     "enumeration": "7"
    },
-   "solution": "ASININE"
+   "solution": "ASININE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silly",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Because",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean because: 'as it was late, we left'"
+      },
+      {
+       "words": "I",
+       "at": 8
+      },
+      {
+       "words": "not yet teenage",
+       "at": 11,
+       "gives": "NINE",
+       "note": "someone aged nine has not reached the teens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone excuses their childish foolishness on grounds of age.",
+     "definitionFit": "Literally it means like a donkey, an animal proverbial for foolishness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "teenage"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,10 +683,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dree weird perhaps — she, not-we",
+    "text": "Dree weird perhaps — she, not we",
     "enumeration": "7"
    },
-   "solution": "DEIRDRE"
+   "solution": "DEIRDRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dree weird perhaps — she, not we",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 11,
+       "note": "perhaps suggests one possible version, so letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 26,
+         "note": "not says that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dree weird",
+         "at": 0
+        },
+        {
+         "words": "we",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman, unlike the rest of us, may have to endure her fate.",
+     "walkthrough": "'not' takes WE out of DREE WEIRD, leaving DREEIRD, and 'perhaps' rearranges that. To 'dree your weird' is Scots for enduring your fate.",
+     "definitionFit": "The tragic heroine of Irish legend, 'of the Sorrows', was doomed from birth to suffer her fate."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "weird"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +751,34 @@
     "text": "He pursues a career under the tricolour",
     "enumeration": "8"
    },
-   "solution": "CHASSEUR"
+   "solution": "CHASSEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He pursues a career under the tricolour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He pursues a career under the tricolour",
+       "at": 0,
+       "note": "take 'pursues' literally, as hunting, and look for a soldier serving the French flag"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This French light soldier's title literally means 'hunter', one who pursues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pursues"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,10 +789,46 @@
    },
    "length": 8,
    "clue": {
-    "text": "!\" so to speak at unknown number of demands",
+    "text": "\"!\" so to speak at unknown number of demands",
     "enumeration": "8"
    },
-   "solution": "EXCLAIMS"
+   "solution": "EXCLAIMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"!\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EXCLAIMS",
+     "indicators": [
+      {
+       "text": "so to speak at",
+       "at": 4,
+       "note": "the phrase asks for something to be spoken, so go by sound and not spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unknown number of demands",
+       "at": 19,
+       "gives": "XCLAIMS",
+       "note": "x is an unknown number, and claims are demands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is startled by how many demands there are.",
+     "definitionFit": "The mark printed in the clue shows that someone cries out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "unknown"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +842,42 @@
     "text": "On with the dance, again — to produce a new model ?",
     "enumeration": "5"
    },
-   "solution": "REJIG"
+   "solution": "REJIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to produce a new model",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 19,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      },
+      {
+       "words": "On with the dance",
+       "at": 0,
+       "gives": "JIG",
+       "note": "this cry tells everyone to jig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dancing resumes so that a fresh model can appear.",
+     "walkthrough": "'On' looks like RE, but then 'again' has no work to do: it is the prefix, and 'On with the dance' is the order to jig.",
+     "definitionFit": "Rearranging or refitting something gives you a revised version of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,6 +896,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "JAMPACKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No space left for the jars to rattle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No space left for the jars to rattle?",
+       "at": 0,
+       "note": "a box so full that nothing can move; think what sweet stuff the jars might hold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Crammed full, as a crate of preserves would be if none of its jars could move."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jars"
+    }
    }
   },
   {
@@ -305,10 +935,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "Chemicals suggest offpeak storage-heater charges",
+    "text": "Chemicals suggest off-peak storage-heater charges",
     "enumeration": "8"
    },
-   "solution": "NITRATES"
+   "solution": "NITRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemicals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NITRATES",
+     "indicators": [
+      {
+       "text": "suggest",
+       "at": 10,
+       "note": "one thing brings another to mind by the way it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "off-peak storage-heater charges",
+       "at": 18,
+       "gives": "NIGHTRATES",
+       "note": "storage heaters run on cheap electricity bought at night rates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something chemical hints at the cost of cheap overnight heating.",
+     "walkthrough": "British storage heaters warm up overnight on cheap electricity, so their charges are night rates; 'suggest' says the sound is the link.",
+     "definitionFit": "They are salts of nitric acid, common in fertilisers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +990,34 @@
     "text": "Smaller film-scene picture?",
     "enumeration": "5"
    },
-   "solution": "INSET"
+   "solution": "INSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smaller film-scene picture?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smaller film-scene picture?",
+       "at": 0,
+       "note": "a little image placed within a bigger one; its second part is also the place where a film is shot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A little image placed within a larger one; a film scene is likewise shot in a set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "film-scene"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1031,43 @@
     "text": "Element of bafflement that wraps things up",
     "enumeration": "7"
    },
-   "solution": "TINFOIL"
+   "solution": "TINFOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that wraps things up",
+      "at": 22,
+      "note": "a phrase describing the thing that does the wrapping"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Element",
+       "at": 0,
+       "gives": "TIN",
+       "note": "tin is a chemical element"
+      },
+      {
+       "words": "bafflement",
+       "at": 11,
+       "gives": "FOIL",
+       "note": "a foil is an old word for a check or defeat, as bafflement once was"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touch of puzzlement brings matters to a close.",
+     "walkthrough": "'wraps things up' suggests concluding, but it is literal wrapping.",
+     "definitionFit": "Thin metal sheet is used for wrapping food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "wraps"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,8 +1078,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Pore over the battle noodles in it perhaps",
+    "text": "Pore over the battle — noodles in it perhaps",
     "enumeration": "8"
+   },
+   "solution": "CONSOMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noodles in it perhaps",
+      "at": 23,
+      "note": "describes a thing that may have noodles in it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pore over",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word for studying closely"
+      },
+      {
+       "words": "the battle",
+       "at": 10,
+       "gives": "SOMME",
+       "note": "the Somme was a great battle of the First World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone studies a battle that may have been fought by fools.",
+     "walkthrough": "'noodles' suggests simpletons in the battle, but these are the pasta kind.",
+     "definitionFit": "It is a clear soup, which may be served with noodles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "noodles"
+    }
    }
   },
   {
@@ -360,10 +1128,75 @@
    },
    "length": 7,
    "clue": {
-    "text": "Honour .about a buzz-bomb the Terriers rose to forestall",
+    "text": "Honour about a buzz-bomb the Terriers rose to forestall",
     "enumeration": "7"
    },
-   "solution": "OBVIATE"
+   "solution": "OBVIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to forestall",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about means around, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Honour",
+       "at": 0,
+       "gives": "OBE",
+       "note": "the OBE is an honour, Order of the British Empire"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a buzz-bomb",
+         "at": 13,
+         "gives": "VI",
+         "note": "the V1 was the flying bomb of 1944; the figure 1 is written as Roman I"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rose",
+           "at": 38,
+           "note": "something that rose went upwards, so in a down clue it is read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the Terriers",
+           "at": 25,
+           "gives": "TA",
+           "note": "Terriers are members of the TA, Britain's part-time Territorial Army"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part-time soldiers are decorated for stopping a flying bomb.",
+     "walkthrough": "The Terriers are no dogs but Britain's part-time soldiers; 'rose' turns their abbreviation upwards, as this is a down clue, and 'about' wraps the honour round everything else.",
+     "definitionFit": "Both mean to act early so that something does not become necessary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Terriers"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1210,34 @@
     "text": "He stays on his feet when boxed",
     "enumeration": "6"
    },
-   "solution": "SENTRY"
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He stays on his feet when boxed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He stays on his feet when boxed",
+       "at": 0,
+       "note": "no prizefight here: the box is a little shelter, and the man inside must stand on guard"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A soldier on guard stands upright in his box."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boxed"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,6 +1250,34 @@
    "clue": {
     "text": "Not an edifice of the Angles it seems",
     "enumeration": "7"
+   },
+   "solution": "ROTUNDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an edifice of the Angles it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not an edifice of the Angles it seems",
+       "at": 0,
+       "note": "forget the early English people: these angles are corners, and the building has none"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a circular building, so it has no corners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Angles"
+    }
    }
   },
   {
@@ -401,8 +1289,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "What the Doughboys, sang over",
+    "text": "What the Doughboys sang over",
     "enumeration": "5"
+   },
+   "solution": "THERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Doughboys sang over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Doughboys sang over",
+       "at": 0,
+       "note": "Doughboys were American soldiers of the First World War; find the word that followed 'over' in their famous song by George M. Cohan"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The American troops' hit of 1917 was George M. Cohan's song whose title begins with 'Over'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -417,7 +1333,61 @@
     "text": "Go astray? But I've turned back in time",
     "enumeration": "7"
    },
-   "solution": "DEVIATE"
+   "solution": "DEVIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go astray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 35,
+       "gives": "DATE",
+       "note": "a date is a particular point in time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned back",
+         "at": 20,
+         "note": "something turned back is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I've",
+         "at": 15,
+         "gives": "IVE",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Accused of getting lost, a traveller protests that they turned round soon enough.",
+     "walkthrough": "'turned back' looks like the traveller's U-turn, but it gives EVI, and 'in' is a literal placing inside.",
+     "definitionFit": "Both mean to leave the proper course."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1401,42 @@
     "text": "Could become a currency drain abroad",
     "enumeration": "5"
    },
-   "solution": "DINAR"
+   "solution": "DINAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could become a currency drain abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abroad",
+       "at": 30,
+       "note": "abroad suggests being out of the usual place, so letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drain",
+       "at": 24
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something may cause money to flow out of the country.",
+     "walkthrough": "'abroad' rearranges DRAIN, and the whole clue hints at the result: foreign money.",
+     "definitionFit": "It is the currency of several foreign countries, such as Iraq and Tunisia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drain"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,7 +1460,34 @@
      }
     ]
    },
-   "solution": "THECOMMONMARKET"
+   "solution": "THECOMMONMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they sit down to an \"ordinary\" after trading in this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they sit down to an \"ordinary\" after trading in this?",
+       "at": 0,
+       "note": "an 'ordinary' was a fixed-price inn meal eaten by traders; its everyday sense also describes the place where they trade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Traders belong to this European bloc, whose middle word is a synonym of 'ordinary'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ordinary"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,6 +1500,30 @@
    "clue": {
     "text": "Star, attractive to a speed-bird",
     "enumeration": "6"
+   },
+   "solution": "STELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0,
+      "meaning": "this is the Latin word for one in the sky"
+     },
+     {
+      "text": "attractive to a speed-bird",
+      "at": 6,
+      "meaning": "a fast bird is a swift: the writer Jonathan Swift was drawn to a woman he gave this pet name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is Latin for a star, and the name Jonathan Swift gave the woman he loved, Esther Johnson."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speed-bird"
+    }
    }
   },
   {
@@ -482,7 +1538,34 @@
     "text": "Quake-prone Islands ?",
     "enumeration": "8"
    },
-   "solution": "FRIENDLY"
+   "solution": "FRIENDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quake-prone Islands ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quake-prone Islands ?",
+       "at": 0,
+       "note": "who would be prone to quake? Members of the religious society called Quakers have another name, which leads to an old name for Tonga"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tonga was called these Islands, and Quakers are members of the Society of Friends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Quake-prone"
+    }
+   }
   }
  ]
 }
