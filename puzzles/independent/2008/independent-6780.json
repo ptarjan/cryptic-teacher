@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 7 answers the paper printed",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 7 answers the paper printed",
   "printed": {
    "1-down": "STOPPAGE",
    "2-down": "AIDED",
@@ -33,6 +33,9 @@
    "26-across": "fifteensquared"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,6 +54,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOAPDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one with role of bar keeper",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in ties the two pieces together: one appears in the other, as in a show"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Neighbours, perhaps",
+       "at": 21,
+       "gives": "SOAP",
+       "note": "Neighbours is an Australian TV serial, an example of a soap"
+      },
+      {
+       "words": "Attractive female",
+       "at": 0,
+       "gives": "DISH",
+       "note": "dish is dated slang for a good-looking person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretty actress in an Australian TV serial plays the landlady of the pub.",
+     "definitionFit": "The bar is a bar of washing soap, and this bathroom holder keeps it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -65,7 +111,28 @@
     "text": "Pay cut resulting from strike",
     "enumeration": "8"
    },
-   "solution": "STOPPAGE"
+   "solution": "STOPPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay cut",
+      "at": 0,
+      "meaning": "an amount deducted from wages, a British sense usually met in the plural"
+     },
+     {
+      "text": "strike",
+      "at": 23,
+      "meaning": "workers downing tools in a dispute"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It can be a sum held back from wages, or a halt to work by employees in dispute."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +146,55 @@
     "text": "Helped draw up some crude diagram",
     "enumeration": "5"
    },
-   "solution": "AIDED"
+   "solution": "AIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "draw up",
+       "at": 7,
+       "note": "to draw something up is to pull it upwards, so in a down entry it reads from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 15,
+         "note": "some says that only part of the text is wanted, a run of neighbouring letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crude diagram",
+         "at": 20,
+         "gives": "DEDIA",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lent a hand with making a rough sketch.",
+     "walkthrough": "'Draw up' looks like sketching, but it says the run is read upwards; 'Helped' alone is the definition.",
+     "definitionFit": "Both are past tenses meaning gave assistance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 3,
@@ -92,6 +207,34 @@
    "clue": {
     "text": "Elderly woman giving encouragement to gambler",
     "enumeration": "7"
+   },
+   "solution": "DOWAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elderly woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DO WAGER",
+     "parts": [
+      {
+       "words": "encouragement to gambler",
+       "at": 21,
+       "note": "two short words urging someone to go ahead and place a bet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old lady urges on a person placing a bet.",
+     "definitionFit": "It is a dignified older lady, strictly a widow who holds a title from her late husband."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -119,6 +262,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STINGINTHETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unpleasant consequence",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Singer",
+       "at": 0,
+       "gives": "STING",
+       "note": "Sting is the English rock singer who fronted The Police"
+      },
+      {
+       "op": "homophone",
+       "spelt": "INTHETAIL",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 29,
+         "note": "say means words are taken as they sound, not as they are spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "with role in romance",
+         "at": 7,
+         "gives": "INTHETALE",
+         "note": "a character with a part in a love story is in the tale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist starring in a love story comes to regret it.",
+     "definitionFit": "Like a scorpion's, it is a nasty surprise that comes at the end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -132,6 +324,45 @@
    "clue": {
     "text": "Holiday time given priority for rag organiser?",
     "enumeration": "6"
+   },
+   "solution": "TEASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rag organiser?",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "given priority",
+       "at": 13,
+       "note": "something given priority goes to the front, ahead of everything else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Holiday",
+       "at": 0,
+       "gives": "EASTER",
+       "note": "Easter is a public holiday in spring"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student charity fundraiser is allowed to take time off first.",
+     "definitionFit": "To rag someone is to make fun of them, so the person behind the ragging is a tormentor of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "rag"
+    }
    }
   },
   {
@@ -145,6 +376,53 @@
    "clue": {
     "text": "Broadcaster always will have a hand in it",
     "enumeration": "7"
+   },
+   "solution": "EMITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcaster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will have",
+       "at": 19,
+       "note": "to have something is to hold it, so one piece holds another"
+      },
+      {
+       "text": "in it",
+       "at": 36,
+       "note": "in it says something sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "always",
+       "at": 12,
+       "gives": "EER",
+       "note": "e'er is the poetic form of ever"
+      },
+      {
+       "words": "a hand",
+       "at": 29,
+       "gives": "MITT",
+       "note": "a mitt is slang for a hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A TV presenter will insist on being involved.",
+     "definitionFit": "A device that gives out signals or radiation, as a broadcasting transmitter does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Broadcaster"
+    }
    }
   },
   {
@@ -164,6 +442,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STEPASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give way to someone else",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "at sea",
+       "at": 25,
+       "note": "at sea means confused, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as it's deep",
+       "at": 32,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous sailor lets another person go first in deep water.",
+     "definitionFit": "To give up a position so that another person can take it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
    }
   },
   {
@@ -177,6 +490,48 @@
    "clue": {
     "text": "Person in hurry runs ahead of guide",
     "enumeration": "6"
+   },
+   "solution": "RUSHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person in hurry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ahead of",
+       "at": 21,
+       "note": "ahead of says this part comes before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "runs",
+       "at": 16,
+       "gives": "R",
+       "note": "R is the cricket scoring abbreviation for runs"
+      },
+      {
+       "words": "guide",
+       "at": 30,
+       "gives": "USHER",
+       "note": "to usher is to show someone the way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impatient tourist dashes on in front of the tour leader.",
+     "definitionFit": "To hurry is to move at speed, and this is anyone who does so."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -196,6 +551,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEENTERTAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0,
+      "meaning": "a 1957 stage drama by John Osborne about a failing music-hall comic, Archie Rice"
+     },
+     {
+      "text": "Scott Joplin piece",
+      "at": 5,
+      "meaning": "a 1902 piano rag, famous from the film The Sting"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "John Osborne's drama about Archie Rice and Joplin's best-known ragtime tune share this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Play"
+    }
    }
   },
   {
@@ -210,7 +588,48 @@
     "text": "Ham unavailable in town over the hill",
     "enumeration": "3"
    },
-   "solution": "OLD"
+   "solution": "OLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "over the hill",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unavailable in",
+       "at": 4,
+       "note": "what is unavailable in a place is missing from it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "town",
+       "at": 19,
+       "gives": "OLDHAM",
+       "note": "Oldham is a town near Manchester in the north of England"
+      },
+      {
+       "words": "Ham",
+       "at": 0,
+       "gives": "HAM",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shoppers in a town beyond the hill cannot buy any ham.",
+     "definitionFit": "Someone past their prime, no longer young, is said to be over the hill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hill"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,6 +642,67 @@
    "clue": {
     "text": "Crew going into port, perhaps, on ship? That's of great importance",
     "enumeration": "11"
+   },
+   "solution": "WEIGHTINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great importance",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "one piece stands next to the other, as on does in a line of text"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "going into",
+         "at": 5,
+         "note": "what is going into something ends up inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "port, perhaps",
+         "at": 16,
+         "gives": "WINE",
+         "note": "port is one example of a wine, as 'perhaps' warns"
+        },
+        {
+         "words": "Crew",
+         "at": 0,
+         "gives": "EIGHT",
+         "note": "an eight is a rowing crew of eight oarsmen"
+        }
+       ]
+      },
+      {
+       "words": "ship",
+       "at": 34,
+       "gives": "SS",
+       "note": "SS, for steamship, goes before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors arrive at harbour aboard a vessel on a significant occasion.",
+     "walkthrough": "'Port' looks like a harbour, but it is the drink; 'going into' puts the rowing crew inside.",
+     "definitionFit": "A weighty matter is a serious one, so this noun is the seriousness or significance it carries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -236,6 +716,77 @@
    "clue": {
     "text": "Teacher highly impatient speaking after gym lesson finally finished",
     "enumeration": "9"
+   },
+   "solution": "PEDAGOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 34,
+       "note": "after says that one part follows the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gym lesson",
+       "at": 40,
+       "gives": "PE",
+       "note": "PE is physical education, the school exercise class"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 51,
+         "note": "finally points to the letter that comes at the end of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "finished",
+         "at": 59
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "AGOGUE",
+       "indicators": [
+        {
+         "text": "speaking",
+         "at": 25,
+         "note": "speaking means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "highly impatient",
+         "at": 8,
+         "gives": "AGOG",
+         "note": "agog means excited and eager to a point where waiting is hard"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered schoolteacher talks once the exercise class is over at last.",
+     "definitionFit": "A formal word, from Greek, for a schoolmaster or instructor, often a strict one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
    }
   },
   {
@@ -249,6 +800,41 @@
    "clue": {
     "text": "Poorly rated business",
     "enumeration": "5"
+   },
+   "solution": "TRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "business",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poorly",
+       "at": 0,
+       "note": "poorly means badly, so the letters are put in a bad order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rated",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm has had bad reviews.",
+     "definitionFit": "Both words mean commerce, or a particular line of work such as building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poorly"
+    }
    }
   },
   {
@@ -262,6 +848,64 @@
    "clue": {
     "text": "Early space pioneer and senile Russian leader joined in",
     "enumeration": "7"
+   },
+   "solution": "GAGARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early space pioneer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joined",
+       "at": 46,
+       "note": "joined says the next piece is attached to what comes before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "senile",
+       "at": 24,
+       "gives": "GAGA",
+       "note": "gaga is slang for having lost one's wits in old age"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 39,
+         "note": "a leader comes first, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Russian",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 53,
+       "gives": "IN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cosmonaut and a doddery Kremlin chief took part in something together.",
+     "definitionFit": "Yuri, the Soviet cosmonaut, became the first human in space in 1961."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -276,7 +920,37 @@
     "text": "The dregs of Kentish Town?",
     "enumeration": "9"
    },
-   "solution": "GRAVESEND"
+   "solution": "GRAVESEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kentish Town?",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GRAVES END",
+     "parts": [
+      {
+       "words": "The dregs of",
+       "at": 0,
+       "note": "dregs are the last drops in a bottle, here of a French wine from Bordeaux"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The worst people in a district of north London.",
+     "walkthrough": "Kentish Town is a part of London, but here it means a town in Kent, the county to the south-east. Graves is a Bordeaux wine, and its dregs are at its end.",
+     "definitionFit": "It is a Thames-side town in Kent, the county south-east of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Kentish"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,6 +969,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand to the police",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "filled with",
+       "at": 31,
+       "note": "a thing that is filled has something else inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a container",
+       "at": 19,
+       "gives": "TIN",
+       "note": "a tin is a metal container"
+      },
+      {
+       "words": "pot",
+       "at": 43,
+       "gives": "URN",
+       "note": "an urn is a vase or large pot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives officers a box full of cannabis.",
+     "walkthrough": "The surface suggests drugs, but 'pot' is only a vessel.",
+     "definitionFit": "To hand a criminal or weapon over to the authorities, as in an amnesty for knives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pot"
+    }
    }
   },
   {
@@ -308,6 +1025,46 @@
    "clue": {
     "text": "Who in French and English exam is making least noise?",
     "enumeration": "8"
+   },
+   "solution": "QUIETEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making least noise?",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Who in French",
+       "at": 0,
+       "gives": "QUI",
+       "note": "qui is the French word for who"
+      },
+      {
+       "words": "English",
+       "at": 18,
+       "gives": "E"
+      },
+      {
+       "words": "exam",
+       "at": 26,
+       "gives": "TEST",
+       "note": "a test is an exam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which pupil is the most silent in the language papers?",
+     "definitionFit": "The superlative for someone or something that is more silent than all others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Who"
+    }
    }
   },
   {
@@ -321,6 +1078,58 @@
    "clue": {
     "text": "Someone put brick structure in front of a hospital",
     "enumeration": "6"
+   },
+   "solution": "WALLAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 8,
+       "note": "put tells you to place one piece in position"
+      },
+      {
+       "text": "in front of",
+       "at": 28,
+       "note": "in front of says this part comes before what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brick structure",
+       "at": 12,
+       "gives": "WALL",
+       "note": "a wall is often built of bricks"
+      },
+      {
+       "words": "a",
+       "at": 40,
+       "gives": "A"
+      },
+      {
+       "words": "hospital",
+       "at": 42,
+       "gives": "H",
+       "note": "H is the sign for a hospital on maps and road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder has erected something outside a medical centre.",
+     "definitionFit": "An informal word, from Hindi, for a person, usually one in charge of some particular thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -334,6 +1143,28 @@
    "clue": {
     "text": "President in town",
     "enumeration": "7"
+   },
+   "solution": "LINCOLN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "President",
+      "at": 0,
+      "meaning": "the US leader during the Civil War, shot at a theatre in 1865"
+     },
+     {
+      "text": "town",
+      "at": 13,
+      "meaning": "an English cathedral place in the east of the country, strictly a city"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Abraham led the United States in the Civil War; the place is an English cathedral city."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -347,6 +1178,41 @@
    "clue": {
     "text": "Poem composed by our dean",
     "enumeration": "7"
+   },
+   "solution": "RONDEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed by",
+       "at": 5,
+       "note": "composed means put together, so the letters are assembled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our dean",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of our cathedral or college has written some verse.",
+     "definitionFit": "It is an old French verse form whose opening words come back as a refrain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {
@@ -360,6 +1226,72 @@
    "clue": {
     "text": "Puzzle with no place in revolutionary daily newspaper",
     "enumeration": "7"
+   },
+   "solution": "NONPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 12,
+       "gives": "NO",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in says that one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "revolutionary",
+           "at": 24,
+           "note": "a revolution is a turn, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "daily newspaper",
+           "at": 38,
+           "gives": "SUN",
+           "note": "The Sun is a British daily tabloid"
+          }
+         ]
+        },
+        {
+         "words": "place",
+         "at": 15,
+         "gives": "PL",
+         "note": "Pl is the abbreviation for place in street names"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radical left-wing paper refuses to print a crossword.",
+     "walkthrough": "'Puzzle' is a verb here. 'Revolutionary' turns SUN into NUS, and 'in' puts PL inside it.",
+     "definitionFit": "As a verb, to puzzle someone is to leave them baffled and at a loss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Puzzle"
+    }
    }
   },
   {
@@ -374,7 +1306,41 @@
     "text": "Scoundrels shot grouse",
     "enumeration": "6"
    },
-   "solution": "ROGUES"
+   "solution": "ROGUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scoundrels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shot",
+       "at": 11,
+       "note": "shot means ruined or wrecked, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grouse",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Villains killed some game birds.",
+     "definitionFit": "Both words mean dishonest villains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1354,69 @@
     "text": "Entertained principally during old version of The Godfather … here?",
     "enumeration": "5"
    },
-   "solution": "ODEON"
+   "solution": "ODEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here?",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 31,
+       "gives": "O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 24,
+         "note": "during means in the course of, so something goes inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "version of The Godfather",
+         "at": 35,
+         "gives": "DON",
+         "note": "a don is a Mafia boss, another way of saying godfather"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "principally",
+           "at": 12,
+           "note": "principally points to the leading letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Entertained",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoyed a showing of the classic Mafia film at this place.",
+     "walkthrough": "'Here' leans on the rest of the clue: the place where you might be entertained by an old film.",
+     "definitionFit": "A chain of British cinemas has this name, so it is where you might watch The Godfather."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "principally"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,6 +1429,43 @@
    "clue": {
     "text": "Learn a bit if properly disposed? Such people might",
     "enumeration": "9"
+   },
+   "solution": "TRAINABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Learn a bit if properly disposed? Such people might",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "properly disposed",
+       "at": 15,
+       "note": "disposed means arranged, so the letters are put into the right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learn a bit",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "People in the right frame of mind could pick up some knowledge.",
+     "walkthrough": "The whole clue is the definition; 'properly disposed' also says the letters of 'Learn a bit' are rearranged.",
+     "definitionFit": "People capable of being taught might well pick something up, given the right attitude."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "disposed"
+    }
    }
   },
   {
@@ -414,6 +1479,52 @@
    "clue": {
     "text": "Supporters finally push forward",
     "enumeration": "5"
+   },
+   "solution": "BRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forward",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supporters",
+       "at": 0,
+       "gives": "BRAS",
+       "note": "bras support the bust, a favourite crossword joke"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 11,
+         "note": "finally points to the letter that comes at the end of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "push",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fans surge ahead at last.",
+     "definitionFit": "A forward person is pushy and overconfident."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Supporters"
+    }
    }
   },
   {
@@ -428,7 +1539,43 @@
     "text": "Knocked mean lion out cold",
     "enumeration": "11"
    },
-   "solution": "UNEMOTIONAL"
+   "solution": "UNEMOTIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cold",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Knocked",
+       "at": 0,
+       "note": "something knocked is jolted about, so the letters move out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mean lion out",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone punched a nasty big cat unconscious.",
+     "walkthrough": "'Knocked out cold' reads as one phrase, but 'Knocked' is the anagram signal, 'out' is part of the letters and 'cold' is the definition.",
+     "definitionFit": "A cold person shows no warmth or feeling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,6 +1588,45 @@
    "clue": {
     "text": "19 lying endlessly",
     "enumeration": "3"
+   },
+   "solution": "ABE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "19",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 9,
+       "note": "endlessly means without an end, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lying",
+       "at": 3,
+       "gives": "ABED",
+       "note": "abed is an old word for lying in bed"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number sends you to the answer at 19 down.",
+     "definitionFit": "The answer at 19 down is a US president, and this is the short form of his first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lying"
+    }
    }
   },
   {
@@ -455,7 +1641,52 @@
     "text": "Extremely secure in French people carriers of old",
     "enumeration": "6"
    },
-   "solution": "SEDANS"
+   "solution": "SEDANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "people carriers of old",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "extremely points to the extremes of a word, its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "secure",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "in French",
+       "at": 17,
+       "gives": "DANS",
+       "note": "dans is the French word for in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vintage French minivans were very safe.",
+     "definitionFit": "These were enclosed chairs on poles, carried by two bearers, used in the 17th and 18th centuries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carriers"
+    }
+   }
   },
   {
    "number": 29,
@@ -474,6 +1705,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRASSHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe general",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "term for money",
+       "at": 14,
+       "gives": "BRASS",
+       "note": "brass is northern English slang for money"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not initially supplied",
+         "at": 36,
+         "note": "not initially supplied means the opening letter is not given"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that's",
+         "at": 29,
+         "gives": "THAT",
+         "note": "the word that, with its 's set aside"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A common name for cash that was not handed over at first.",
+     "walkthrough": "'General term' reads as one phrase, but 'general' is a soldier and belongs to the definition.",
+     "definitionFit": "Slang for a high-ranking officer, from the gold trim on the cap; a general is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "general"
+    }
    }
   }
  ]
