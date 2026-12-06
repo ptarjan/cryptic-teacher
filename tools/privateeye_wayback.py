@@ -30,6 +30,7 @@ import argparse
 import datetime
 import html
 import json
+import pickle
 import re
 import sys
 import time
@@ -308,6 +309,7 @@ def read_capture(raw, encoding="cp1252", plain=False, issue=None):
 def index():
     """{number: {"clues": [(ts, rows)], "answers": [(ts, rows)], "puz": path|None}}."""
     got = {}
+    kept, read = load_readings(), {}
     # Web captures, then the archive.org print scans (IA/<issue>_djvu.txt, UTF-8).
     # Last, a scan's clues read off its page image (privateeye_scans.py), so
     # build() takes them over the same scan's OCR text.
@@ -315,8 +317,14 @@ def index():
                  + sorted((DIR / "ia").glob("*_page.txt"))):
         try:
             scan = path.suffix == ".txt"
-            cap = read_capture(path.read_bytes(), "utf-8" if scan else "cp1252", plain=scan,
-                               issue=int(path.stem.split("_")[0]) if scan else None)
+            st = path.stat()
+            key = (path.name, st.st_size, st.st_mtime_ns)
+            # Read again only what is new: the daily run must not reread every
+            # capture off the network drive.
+            cap = kept[key] if key in kept else read_capture(
+                path.read_bytes(), "utf-8" if scan else "cp1252", plain=scan,
+                issue=int(path.stem.split("_")[0]) if scan else None)
+            read[key] = cap
         except Exception as e:  # one odd capture never stops the rest
             print(f"{path.name}: {type(e).__name__}: {e}", file=sys.stderr)
             continue
@@ -330,7 +338,37 @@ def index():
     for path in sorted((DIR / "files").glob("*_cyclops*.puz")):
         n = int(re.search(r"cyclops(\d+)\.puz", path.name).group(1))
         got.setdefault(n, {})["puz"] = str(path)
+    if read.keys() != kept.keys():
+        save_readings(read)
     return got
+
+
+def readings_path():
+    """index()'s parsed captures, kept on the SSD: {(name, size, mtime): capture}."""
+    import media_manifest
+    return media_manifest.DIR / "privateeye-readings.pickle"
+
+
+def readings_version():
+    import media_manifest
+    return media_manifest.source_version("privateeye_wayback.py", "clue_repair.py", "clue_text.py")
+
+
+def load_readings():
+    """The kept readings, or {} when there are none or the parser changed."""
+    try:
+        version, kept = pickle.loads(readings_path().read_bytes())
+    except (OSError, ValueError, TypeError, EOFError, pickle.UnpicklingError):
+        return {}
+    return kept if version == readings_version() else {}
+
+
+def save_readings(read):
+    p = readings_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(f".{p.name}.tmp")
+    tmp.write_bytes(pickle.dumps((readings_version(), read)))
+    tmp.replace(p)
 
 
 def fetch_ia(numbers=None):
