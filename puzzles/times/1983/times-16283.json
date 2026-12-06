@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 10-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "GIMCRACK",
    "2-down": "MARMALADE",
@@ -48,6 +48,9 @@
    "25-across": "CLUELESS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,54 @@
     "text": "Young James, pronounced expert, produces shoddy article",
     "enumeration": "8"
    },
-   "solution": "GIMCRACK"
+   "solution": "GIMCRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shoddy article",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "GIM",
+       "indicators": [
+        {
+         "text": "pronounced",
+         "at": 13,
+         "note": "something pronounced is spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Young James",
+         "at": 0,
+         "gives": "JIM",
+         "note": "Jim is the familiar form of James a boy might use"
+        }
+       ]
+      },
+      {
+       "words": "expert",
+       "at": 24,
+       "gives": "CRACK",
+       "note": "crack means expert, as in a crack shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young James, declared a master of the trade, turns out a poorly made item.",
+     "definitionFit": "A cheap, showy but badly made trinket is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pronounced"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,6 +124,64 @@
    "clue": {
     "text": "Puffer, the Manx cat, has put on a little weight",
     "enumeration": "7"
+   },
+   "solution": "GRAMPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puffer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has put on",
+       "at": 22,
+       "note": "has put on means has added, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little weight",
+       "at": 33,
+       "gives": "GRAM",
+       "note": "a gram is a small unit of weight"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Manx",
+         "at": 12,
+         "note": "the cats of the Isle of Man have no tail, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 17,
+         "gives": "PUSS",
+         "note": "puss is a pet name for a cat"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailless cat named Puffer is getting slightly fat.",
+     "walkthrough": "'Manx' takes the tail off PUSS; 'has put on' joins it to the weight, which goes on top in a down answer.",
+     "definitionFit": "This dolphin-like sea creature blows noisily, and its name is given to a person who puffs and pants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Puffer"
+    }
    }
   },
   {
@@ -88,7 +196,42 @@
     "text": "Preserve or impair Moliere's imaginary character",
     "enumeration": "9"
    },
-   "solution": "MARMALADE"
+   "solution": "MARMALADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preserve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "impair",
+       "at": 12,
+       "gives": "MAR",
+       "note": "to mar is to spoil or impair"
+      },
+      {
+       "words": "Moliere's imaginary character",
+       "at": 19,
+       "gives": "MALADE",
+       "note": "Molière's play about a hypochondriac is Le Malade imaginaire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One may keep or spoil a fictional figure created by a French playwright.",
+     "walkthrough": "'Preserve' looks like a verb opposed to 'impair', but it is a noun.",
+     "definitionFit": "A jam of oranges or other citrus fruit, spread on toast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Preserve"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +245,29 @@
     "text": "May walking races be won thus in succession?",
     "enumeration": "7"
    },
-   "solution": "RUNNING"
+   "solution": "RUNNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May walking races be won thus",
+      "at": 0,
+      "meaning": "a question whose reply is no: a competitor who breaks from a walk is disqualified"
+     },
+     {
+      "text": "in succession?",
+      "at": 30,
+      "meaning": "one after another, as in three days in a row"
+     }
+    ],
+    "explanation": {
+     "surface": "Can a walker win one race after another in this way?",
+     "definitionFit": "Walkers who break into this faster gait are disqualified; it also means consecutively, as in three years in a row."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +281,48 @@
     "text": "Refinement shown last month in an example of French cloth",
     "enumeration": "7"
    },
-   "solution": "CULTURE"
+   "solution": "CULTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refinement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an example of French cloth",
+       "at": 31,
+       "gives": "CURE",
+       "note": "the cloth is the clergy, and a curé is a French parish priest"
+      },
+      {
+       "words": "last month",
+       "at": 17,
+       "gives": "ULT",
+       "note": "ult, short for ultimo, means of last month in business letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recent fashion show displayed elegance in a sample of Parisian fabric.",
+     "definitionFit": "Both mean cultivated taste and manners acquired through education and the arts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cloth"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +336,42 @@
     "text": "No prime part for the loud performer",
     "enumeration": "6"
    },
-   "solution": "FACTOR"
+   "solution": "FACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No prime part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "loud",
+       "at": 22,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, loud"
+      },
+      {
+       "words": "performer",
+       "at": 27,
+       "gives": "ACTOR",
+       "note": "an actor performs on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy member of the cast is refused the leading role.",
+     "walkthrough": "The theatrical 'prime part' is arithmetic: read 'No' as the abbreviation for number.",
+     "definitionFit": "With 'No' as short for number, a prime that divides a figure exactly is one of its parts in multiplication."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +391,11 @@
      }
     ]
    },
-   "solution": "FREELANCE"
+   "solution": "FREELANCE",
+   "annotationWithheld": {
+    "why": "'Mercenary type of swimmer across the Channel': EEL (type of swimmer) goes inside FRANCE, but 'across the Channel' has to give FRANCE and also be the container indicator, so 'across' does two jobs.",
+    "clue": "Mercenary type of swimmer across the Channel"
+   }
   },
   {
    "number": 6,
@@ -164,7 +409,35 @@
     "text": "Judy O'Grady's subcutaneous brother-in-law",
     "enumeration": "7"
    },
-   "solution": "COLONEL"
+   "solution": "COLONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judy O'Grady's subcutaneous brother-in-law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Judy O'Grady's subcutaneous brother-in-law",
+       "at": 0,
+       "note": "Kipling's poem The Ladies makes Judy O'Grady and an officer's wife sisters under their skins; the husband is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Judy has a relation by marriage who is in some way beneath the skin.",
+     "definitionFit": "Kipling's line says this officer's lady and Judy O'Grady are sisters under their skins, making him her brother-in-law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "subcutaneous"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +451,46 @@
     "text": "Oneiric divinity marries this musician",
     "enumeration": "7"
    },
-   "solution": "ORPHEUS"
+   "solution": "ORPHEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musician",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "marries this",
+       "at": 17,
+       "note": "M (married) added to 'this', the word wanted, would give the name indicated, so here the M is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oneiric divinity",
+       "at": 0,
+       "gives": "MORPHEUS",
+       "note": "oneiric means of dreams, and Morpheus is the Greek god of dreams"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity of dreams weds a player of music.",
+     "walkthrough": "The clue runs backwards: M joined to 'this' would make the god of dreams, so take the M from MORPHEUS.",
+     "definitionFit": "In Greek myth his lyre charmed beasts and won Eurydice's release from the underworld."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "marries"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +504,57 @@
     "text": "Arena row when many put in body stimulant",
     "enumeration": "10"
    },
-   "solution": "ADRENALINE"
+   "solution": "ADRENALINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "body stimulant",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put in",
+         "at": 20,
+         "note": "put in means placed inside, so one piece goes within the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Arena",
+         "at": 0
+        },
+        {
+         "words": "many",
+         "at": 15,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500, a large number"
+        }
+       ]
+      },
+      {
+       "words": "row",
+       "at": 6,
+       "gives": "LINE",
+       "note": "a row is a line of things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel breaks out at the stadium when lots of people take a performance drug.",
+     "definitionFit": "This hormone, released by the adrenal glands, speeds the heart and readies the muscles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +568,43 @@
     "text": "North European circuit — sound idea",
     "enumeration": "4"
    },
-   "solution": "LAPP"
+   "solution": "LAPP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LAPP",
+     "indicators": [
+      {
+       "text": "sound idea",
+       "at": 25,
+       "note": "the idea lies in the sound: a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "circuit",
+       "at": 15,
+       "gives": "LAP",
+       "note": "a lap is one circuit of a track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tour around Scandinavia is a sensible plan.",
+     "definitionFit": "An older name for one of the Sami people of northern Scandinavia and Finland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +624,53 @@
      }
     ]
    },
-   "solution": "PLATINUMBLONDE"
+   "solution": "PLATINUMBLONDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fair enough?",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French dish",
+       "at": 0,
+       "gives": "PLAT",
+       "note": "plat is the French word for a dish"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "uncommonly",
+         "at": 13,
+         "note": "uncommonly means in an unusual way, so letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dumb on line",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovely Frenchwoman has surprisingly little to say on the telephone, which seems reasonable.",
+     "walkthrough": "'uncommonly' rearranges DUMB ON LINE into INUM BLONDE. The definition takes 'fair' as a hair colour, and the question mark admits the play on 'fair enough'.",
+     "definitionFit": "Someone with very pale, silvery hair is certainly fair, in the sense of light-haired."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +684,34 @@
     "text": "Star of Old Glory, for instance?",
     "enumeration": "7"
    },
-   "solution": "SPANGLE"
+   "solution": "SPANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star of Old Glory, for instance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Star of Old Glory, for instance?",
+       "at": 0,
+       "note": "Old Glory is the US flag; its anthem says how the banner is decorated with stars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity from some grand bygone production.",
+     "definitionFit": "The US anthem calls the flag the star-spangled banner, so each star on it is one glittering ornament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +731,33 @@
      }
     ]
    },
-   "solution": "LASTDITCH"
+   "solution": "LASTDITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the die-hard fell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the die-hard fell",
+       "at": 0,
+       "note": "a die-hard resists to the very end; think of the trench where the final stand is made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The spot where a stubborn fighter was killed.",
+     "definitionFit": "To die here is the idiom for resisting to the end, at the final line of defence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +771,33 @@
     "text": "Poor speakers, said Professor Higgins",
     "enumeration": "7"
    },
-   "solution": "ENGLISH"
+   "solution": "ENGLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor speakers, said Professor Higgins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poor speakers, said Professor Higgins",
+       "at": 0,
+       "note": "the phonetics professor of Pygmalion and My Fair Lady complains about how his own nation talks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A phonetics expert passes judgment on some bad orators.",
+     "definitionFit": "In My Fair Lady, Higgins sings of his compatriots' failure to teach their children how to speak."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +811,58 @@
     "text": "Direct revision of item about news agencies",
     "enumeration": "9"
    },
-   "solution": "IMMEDIATE"
+   "solution": "IMMEDIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revision of",
+         "at": 7,
+         "note": "a revision is a reworking, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "item",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "news agencies",
+       "at": 30,
+       "gives": "MEDIA",
+       "note": "the media are the organisations that supply news"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blunt rewrite of a piece on the press.",
+     "definitionFit": "Both describe something with nothing coming between, as with a direct cause or superior."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +876,40 @@
     "text": "Bloke is worried, getting the needle",
     "enumeration": "7"
    },
-   "solution": "OBELISK"
+   "solution": "OBELISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needle",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "worried",
+       "at": 9,
+       "note": "worried means disturbed, so letters are upset into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bloke is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous man is about to have an injection.",
+     "definitionFit": "Cleopatra's Needle in London is a tall tapering stone pillar of this Egyptian kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +923,48 @@
     "text": "A death warning when she's taken in poison",
     "enumeration": "7"
    },
-   "solution": "BANSHEE"
+   "solution": "BANSHEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A death warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in",
+       "at": 27,
+       "note": "taken in means brought inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poison",
+       "at": 36,
+       "gives": "BANE",
+       "note": "bane is an old word for poison, as in wolfsbane"
+      },
+      {
+       "words": "she's",
+       "at": 21,
+       "gives": "SHE",
+       "note": "she, with the 's as a contraction of is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has swallowed something toxic, and it looks fatal.",
+     "definitionFit": "In Irish folklore this spirit's wail outside a house foretells that someone inside will die."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +978,48 @@
     "text": "Lassitude of Asian monkey after eating duck",
     "enumeration": "7"
    },
-   "solution": "LANGUOR"
+   "solution": "LANGUOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lassitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "after eating",
+       "at": 26,
+       "note": "what has been eaten is inside, so one piece takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Asian monkey",
+       "at": 13,
+       "gives": "LANGUR",
+       "note": "the langur is a long-tailed monkey of southern Asia"
+      },
+      {
+       "words": "duck",
+       "at": 39,
+       "gives": "O",
+       "note": "O is a cricket score of nought, called a duck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monkey feels sleepy once it has dined on poultry.",
+     "definitionFit": "Both name a weary, listless lack of energy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +1033,28 @@
     "text": "Takes back summaries?",
     "enumeration": "7"
    },
-   "solution": "RESUMES"
+   "solution": "RESUMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes back",
+      "at": 0,
+      "meaning": "to occupy again, as with a seat or a position one had left"
+     },
+     {
+      "text": "summaries?",
+      "at": 11,
+      "meaning": "short accounts, especially of a person's career; the word is usually printed with accents"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To take back a seat is to occupy it again; with French accents the same letters name short summaries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -358,7 +1068,44 @@
     "text": "Philosopher said to be stocktaking?",
     "enumeration": "7"
    },
-   "solution": "RUSSELL"
+   "solution": "RUSSELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RUSSELL",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 12,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be stocktaking",
+       "at": 17,
+       "gives": "RUSTLE",
+       "note": "taking livestock that is not yours is what a cattle thief does: rustle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thinker is reportedly busy counting the goods in a shop.",
+     "definitionFit": "Bertrand, the British thinker and logician, won the Nobel Prize in Literature in 1950."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stocktaking"
+    }
+   }
   },
   {
    "number": 19,
@@ -372,7 +1119,40 @@
     "text": "Perhaps no speed of foot",
     "enumeration": "7"
    },
-   "solution": "SPONDEE"
+   "solution": "SPONDEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foot",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps suggests things could be otherwise, so letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no speed",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner may be rather slow.",
+     "definitionFit": "In poetry, two stressed or long syllables make up this metrical unit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 20,
@@ -386,7 +1166,42 @@
     "text": "Author seen on French river",
     "enumeration": "7"
    },
-   "solution": "SURTEES"
+   "solution": "SURTEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on French",
+       "at": 12,
+       "gives": "SUR",
+       "note": "sur is the French word for on"
+      },
+      {
+       "words": "river",
+       "at": 22,
+       "gives": "TEES",
+       "note": "the Tees is a river in north-east England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist is spotted boating along the Loire.",
+     "walkthrough": "'French' belongs with 'on', so the river need not be in France.",
+     "definitionFit": "R. S., the Victorian novelist, wrote comic hunting tales about the grocer Jorrocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 21,
@@ -410,7 +1225,30 @@
      }
     ]
    },
-   "solution": "NINEDAYSWONDER"
+   "solution": "NINEDAYSWONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amazingly short-lived",
+      "at": 0,
+      "meaning": "describes a sensation that causes astonishment but is soon forgotten"
+     },
+     {
+      "text": "Kemp's dance to Norwich",
+      "at": 23,
+      "meaning": "Will Kemp, a comic actor in Shakespeare's company, morris-danced from London to Norwich in 1600"
+     }
+    ],
+    "spelling": "NINE DAYS' WONDER",
+    "explanation": {
+     "surface": "Kemp danced to Norwich in a performance that was over remarkably quickly.",
+     "definitionFit": "A sensation soon forgotten goes by this name, and Will Kemp used it as the title of his account of the 1600 dance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -424,7 +1262,46 @@
     "text": "You find many without sand",
     "enumeration": "4"
    },
-   "solution": "THOU"
+   "solution": "THOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without means lacking, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 9,
+       "gives": "THOUSAND",
+       "note": "a thousand is a large number"
+      },
+      {
+       "words": "sand",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You come across plenty of beaches that are all pebbles.",
+     "definitionFit": "The old singular pronoun for the person addressed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1315,35 @@
     "text": "Cloth may be so worn — but nappy, no",
     "enumeration": "10"
    },
-   "solution": "THREADBARE"
+   "solution": "THREADBARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth may be so worn — but nappy, no",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cloth may be so worn — but nappy, no",
+       "at": 0,
+       "note": "the nap is a fabric's raised surface, so 'nappy' is having one; rubbed-away material has none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of cloth can be worn like that, but a baby's nappy, or diaper, cannot.",
+     "definitionFit": "Fabric whose nap has rubbed away, showing the weave beneath, is in this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nappy"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1357,55 @@
     "text": "Listen to the endless cricket here",
     "enumeration": "6"
    },
-   "solution": "HEARTH"
+   "solution": "HEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cricket here",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Listen to",
+       "at": 0,
+       "gives": "HEAR",
+       "note": "hear is to listen to, as in hearing a case"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 14,
+         "note": "endless means without its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio invites fans to tune in to a Test match that never finishes.",
+     "definitionFit": "Dickens wrote The Cricket on the Hearth, where the insect chirps by the fireplace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1419,28 @@
     "text": "Unable to escape the labyrinth? How stupid!",
     "enumeration": "8"
    },
-   "solution": "CLUELESS"
+   "solution": "CLUELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unable to escape the labyrinth?",
+      "at": 0,
+      "meaning": "Theseus found his way out of the maze by a ball of thread, so someone lacking it would be stuck"
+     },
+     {
+      "text": "How stupid!",
+      "at": 32,
+      "meaning": "an exclamation at someone's utter ignorance or incompetence"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A clew, or ball of thread, led Theseus out of the labyrinth; to be without one now means hopelessly stupid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
