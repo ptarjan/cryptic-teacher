@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "TIEDUP",
+   "2-down": "IRENA",
+   "3-down": "DAVIDLEAN",
+   "4-down": "PAN",
+   "5-across": "COMBOVER",
+   "5-down": "CLASSIC",
+   "6-down": "MEDICINEMAN",
+   "7-down": "OLDIE",
+   "8-down": "EXACTNESS",
+   "9-across": "HEAVENWARD",
+   "10-across": "DRAG",
+   "11-across": "SANDPITS",
+   "12-down": "INANUTSHELL",
+   "13-across": "CREATE",
+   "14-down": "PYROMANIA",
+   "15-down": "RUNTOSEED",
+   "16-across": "PRONOUNCEMENTS",
+   "17-down": "COMEDIC",
+   "18-across": "AMINUS",
+   "19-down": "NAOMI",
+   "20-across": "MONMOUTH",
+   "21-down": "THEME",
+   "22-across": "UNDO",
+   "23-across": "ENDANGERED",
+   "24-down": "NEW",
+   "25-across": "CADILLAC",
+   "26-across": "WIDNES"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,7 +72,30 @@
      }
     ]
    },
-   "solution": "TIEDUP"
+   "solution": "TIEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thus prisoner may be kept",
+      "at": 0,
+      "meaning": "a captive may be bound with rope so as not to escape"
+     },
+     {
+      "text": "busy",
+      "at": 26,
+      "meaning": "fully occupied, with no time free for anything else"
+     }
+    ],
+    "explanation": {
+     "surface": "A jailer's tip: give an inmate plenty to do.",
+     "definitionFit": "A prisoner may be bound with ropes, and someone bound up in work is too occupied for anything else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
+   }
   },
   {
    "number": 2,
@@ -51,7 +109,58 @@
     "text": "Woman I call again? Not me",
     "enumeration": "5"
    },
-   "solution": "IRENA"
+   "solution": "IRENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 6
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 20,
+         "note": "not means something is absent, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call again",
+         "at": 8,
+         "gives": "RENAME",
+         "note": "to rename is to call by a different name, or to call again"
+        },
+        {
+         "words": "me",
+         "at": 24,
+         "gives": "ME",
+         "note": "taken as written, to be taken away"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies phoning a lady a second time.",
+     "walkthrough": "'call' means to name, not to phone; 'Not' takes ME off RENAME, leaving RENA.",
+     "definitionFit": "This is a female name, a Slavic form related to Irene."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +180,65 @@
      }
     ]
    },
-   "solution": "DAVIDLEAN"
+   "solution": "DAVIDLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film director",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dead",
+       "at": 14,
+       "gives": "D",
+       "note": "D is the abbreviation for died or dead"
+      },
+      {
+       "words": "a",
+       "at": 33,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 30,
+         "note": "one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prominent position",
+         "at": 35,
+         "gives": "VAN",
+         "note": "the van is the forefront, the leading position"
+        },
+        {
+         "words": "still",
+         "at": 24,
+         "gives": "IDLE",
+         "note": "idle means not moving or working"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A late movie-maker remains highly regarded.",
+     "walkthrough": "'still' reads as 'even now' but means motionless, and 'in' is the signal to place it inside what follows.",
+     "definitionFit": "The Briton who made Lawrence of Arabia and Doctor Zhivago, and who died in 1991."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +252,30 @@
     "text": "Roast or boil vegetables in this",
     "enumeration": "3"
    },
-   "solution": "PAN"
+   "solution": "PAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roast",
+      "at": 0,
+      "meaning": "to criticise harshly, as a reviewer does"
+     },
+     {
+      "text": "boil vegetables in this",
+      "at": 9,
+      "meaning": "a metal cooking vessel with a handle, used on the hob"
+     }
+    ],
+    "explanation": {
+     "surface": "A cook is told two ways to do the veg.",
+     "definitionFit": "To roast a show is to criticise it harshly, and the vessel for boiling vegetables has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Roast"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +289,60 @@
     "text": "Group of musicians — Queen — suppressing volume in arrangement of Hair piece",
     "enumeration": "8"
    },
-   "solution": "COMBOVER"
+   "solution": "COMBOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arrangement of Hair piece",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "suppressing",
+       "at": 29,
+       "note": "suppressing something means holding it down within, so one part is kept inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Group of musicians",
+         "at": 0,
+         "gives": "COMBO",
+         "note": "a combo is a small jazz or dance band"
+        },
+        {
+         "words": "Queen",
+         "at": 21,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, the late Queen's royal cipher"
+        }
+       ]
+      },
+      {
+       "words": "volume",
+       "at": 41,
+       "gives": "V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rock band Queen turn the sound down for a number from the musical Hair.",
+     "walkthrough": "The capital in 'Hair' points to the musical, but it is what grows on the head.",
+     "definitionFit": "Strands trained across a bald patch are a way of arranging a piece of one's hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hair"
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +356,60 @@
     "text": "Model female, one given accommodation by county council",
     "enumeration": "7"
    },
-   "solution": "CLASSIC"
+   "solution": "CLASSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "given accommodation by",
+       "at": 18,
+       "note": "being housed means being taken inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "county council",
+       "at": 41,
+       "gives": "CC",
+       "note": "CC is the abbreviation for county council, a British local authority"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "female",
+         "at": 6,
+         "gives": "LASS",
+         "note": "a lass is a girl or young woman"
+        },
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion mannequin is housed by the local authority.",
+     "walkthrough": "'Model' looks like a catwalk job but is the definition; 'given accommodation by' means housed inside.",
+     "definitionFit": "Both describe a perfect example of its kind: a model case is a typical, standard one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Model"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +429,64 @@
      }
     ]
    },
-   "solution": "MEDICINEMAN"
+   "solution": "MEDICINEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 30,
+       "note": "entering means going in, so one part is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 22,
+         "note": "briefly means cut short, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holy city",
+         "at": 12,
+         "gives": "MEDINA",
+         "note": "Medina in Saudi Arabia is a holy city of Islam"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "place of entertainment",
+       "at": 39,
+       "gives": "CINEMA",
+       "note": "a cinema is where people go to be entertained by films"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mystic pops out of a sacred place to see a show.",
+     "walkthrough": "'briefly' makes the city MEDIN, and the place of entertainment is what is 'entering' it, not the other way round as the sentence suggests.",
+     "definitionFit": "A tribal healer believed to have magical powers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "entering"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +500,40 @@
     "text": "Aged person protected by soldiers",
     "enumeration": "5"
    },
-   "solution": "OLDIE"
+   "solution": "OLDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aged person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "protected by",
+       "at": 12,
+       "note": "protected means sheltered within, so the letters lie inside what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 25,
+       "gives": "OLDIE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are guarding a pensioner.",
+     "definitionFit": "An informal, affectionate term for someone getting on in years."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +547,59 @@
     "text": "Former partner uses a variety of scents — that's nice",
     "enumeration": "9"
    },
-   "solution": "EXACTNESS"
+   "solution": "EXACTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's nice",
+      "at": 42,
+      "note": "a loose adjective phrase for a noun: the quality in something nice, in the sense of precise"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former partner",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is a former husband, wife or lover"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 22,
+         "note": "a variety is a different form, so the letters take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scents",
+         "at": 33,
+         "note": "taken as written, as letters to be moved"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old flame wears several pleasant perfumes.",
+     "walkthrough": "'nice' carries its older sense of precise, as in a nice distinction; 'variety of' makes CTNESS from 'scents'.",
+     "definitionFit": "Nice can mean precise, as in a nice distinction, so this is the quality of precision."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,7 +613,54 @@
     "text": "Be sick and tired? The reverse, bound for a better place",
     "enumeration": "10"
    },
-   "solution": "HEAVENWARD"
+   "solution": "HEAVENWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bound for a better place",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be sick",
+       "at": 0,
+       "gives": "HEAVE",
+       "note": "to heave is to retch or vomit"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "The reverse",
+         "at": 19,
+         "note": "the reverse is the opposite way round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tired",
+         "at": 12,
+         "gives": "DRAWN",
+         "note": "drawn means looking strained and weary"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fed up, or quite the opposite, is moving on to something better.",
+     "walkthrough": "'sick and tired' has to be split: only 'tired' is turned by 'The reverse', giving NWARD.",
+     "definitionFit": "The better place is paradise above, and travelling towards it is going in that direction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 10,
@@ -189,7 +674,28 @@
     "text": "Tow car",
     "enumeration": "4"
    },
-   "solution": "DRAG"
+   "solution": "DRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tow",
+      "at": 0,
+      "meaning": "to pull something along behind"
+     },
+     {
+      "text": "car",
+      "at": 4,
+      "meaning": "an old slang term for a motor vehicle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To tow is to pull along behind, and the same word is dated slang for a motor vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -203,7 +709,49 @@
     "text": "Children's play areas with bars on the outside",
     "enumeration": "8"
    },
-   "solution": "SANDPITS"
+   "solution": "SANDPITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children's play areas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outside",
+       "at": 32,
+       "note": "one part is placed around the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bars",
+       "at": 27,
+       "gives": "SPITS",
+       "note": "spits are the rods or bars on which meat is roasted"
+      },
+      {
+       "words": "with",
+       "at": 22,
+       "gives": "AND",
+       "note": "with can be replaced by and, as in 'fish with chips'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playgrounds are fenced in by railings.",
+     "walkthrough": "'with' looks like a joining word but supplies AND; 'on the outside' tells you the bars go around it.",
+     "definitionFit": "Shallow boxes of sand are where small children dig and build castles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +775,31 @@
      }
     ]
    },
-   "solution": "INANUTSHELL"
+   "solution": "INANUTSHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brazil's location",
+      "at": 0,
+      "meaning": "a brazil is an edible kernel, and this says where it grows"
+     },
+     {
+      "text": "essentially",
+      "at": 19,
+      "meaning": "put very briefly, giving only the main point"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Brazil looks like the country, but it is the kernel eaten at Christmas.",
+     "definitionFit": "The edible brazil sits within a hard casing, and the idiom means 'summed up in a few words'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brazil's"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +813,48 @@
     "text": "Box containing English coin",
     "enumeration": "6"
    },
-   "solution": "CREATE"
+   "solution": "CREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coin",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 4,
+       "note": "containing means holding within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Box",
+       "at": 0,
+       "gives": "CRATE",
+       "note": "a crate is a large packing box"
+      },
+      {
+       "words": "English",
+       "at": 15,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chest has an old penny or shilling in it.",
+     "walkthrough": "'coin' reads as money but is a verb here.",
+     "definitionFit": "To coin a word or phrase is to invent it, bringing it into being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coin"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,6 +873,63 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PREMATCHNERVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffering these",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "jumpy",
+       "at": 26,
+       "note": "jumpy means leaping about, so the letters shift into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Champ enters",
+       "at": 0,
+       "note": "taken as written, as letters to be moved"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 14,
+         "note": "mostly means not quite all of it, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very",
+         "at": 21,
+         "gives": "VERY",
+         "note": "taken as written before it is shortened"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A title-holder walks into the arena in a highly anxious state.",
+     "walkthrough": "The whole clue paints the scene: 'mostly' cuts 'very' to VER, and 'jumpy' mixes that with 'Champ enters'. What the champ is suffering is the answer.",
+     "definitionFit": "A competitor on edge before the game suffers from these anxieties."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "jumpy"
+    }
    }
   },
   {
@@ -274,7 +944,62 @@
     "text": "Party's extremists leading the country? Flaming madness!",
     "enumeration": "9"
    },
-   "solution": "PYROMANIA"
+   "solution": "PYROMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flaming madness",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 19,
+       "note": "leading means going in front, so this part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremists",
+         "at": 8,
+         "note": "extremists are those at the far ends, so only the first and last letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Party's",
+         "at": 0,
+         "gives": "PARTY",
+         "note": "taken as written, without the possessive ending"
+        }
+       ]
+      },
+      {
+       "words": "the country",
+       "at": 27,
+       "gives": "ROMANIA",
+       "note": "Romania is a country in eastern Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Radical politicians in charge of a nation would be utter lunacy.",
+     "walkthrough": "'Flaming' reads as a mild oath but is literal: fire is involved.",
+     "definitionFit": "A mania for starting fires is a madness to do with flames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flaming"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +1023,42 @@
      }
     ]
    },
-   "solution": "RUNTOSEED"
+   "solution": "RUNTOSEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Degenerate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scribbled",
+       "at": 11,
+       "note": "scribbled means written messily, so the letters come out jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rude notes",
+       "at": 21,
+       "note": "taken as written, as letters to be moved"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A depraved person jotted down offensive messages.",
+     "walkthrough": "'Degenerate' looks like a noun for a dissolute person, but it is a verb.",
+     "definitionFit": "Plants that bolt and lose their quality, and people who let themselves go, deteriorate this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Degenerate"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +1072,42 @@
     "text": "Maybe he makes firm assertions",
     "enumeration": "14"
    },
-   "solution": "PRONOUNCEMENTS"
+   "solution": "PRONOUNCEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assertions",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Maybe he",
+       "at": 0,
+       "gives": "PRONOUN",
+       "note": "he is an example of a pronoun, with maybe marking it as just one"
+      },
+      {
+       "words": "makes firm",
+       "at": 9,
+       "gives": "CEMENTS",
+       "note": "cements means fixes solidly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of strong opinions perhaps states them forcefully.",
+     "walkthrough": "'firm' wants to describe the assertions, but it belongs with 'makes'.",
+     "definitionFit": "Formal or authoritative declarations are things asserted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "he"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +1121,40 @@
     "text": "Fellow doctor is amusing",
     "enumeration": "7"
    },
-   "solution": "COMEDIC"
+   "solution": "COMEDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "amusing",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "CO",
+       "note": "co- is a prefix meaning fellow or joint, as in co-worker"
+      },
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "MEDIC",
+       "note": "a medic is a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colleague at the surgery is a funny person.",
+     "definitionFit": "Both words describe something funny that makes people laugh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +1174,65 @@
      }
     ]
    },
-   "solution": "AMINUS"
+   "solution": "AMINUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decent grade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets after",
+       "at": 35,
+       "note": "these pieces come later in the order than what is named next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "second part of",
+         "at": 46,
+         "note": "only the latter half of a word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exam",
+         "at": 61
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "group of students",
+       "at": 17,
+       "gives": "NUS",
+       "note": "NUS is Britain's National Union of Students"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A class of pupils earns a good mark once the later paper is done.",
+     "walkthrough": "'one group' has to be split in two, and 'gets after' places both parts behind the latter half of 'exam'.",
+     "definitionFit": "This mark, just below the top one, is a respectable result."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1246,55 @@
     "text": "Woman surprisingly into 14D",
     "enumeration": "5"
    },
-   "solution": "NAOMI"
+   "solution": "NAOMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "surprisingly",
+       "at": 6,
+       "note": "surprisingly means in an unexpected way, so letters appear in an unexpected order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "into",
+         "at": 19,
+         "note": "the letters wanted lie inside something longer"
+        }
+       ],
+       "parts": [
+        {
+         "words": "14D",
+         "at": 24,
+         "gives": "OMANI",
+         "note": "the answer at 14 down, PYROMANIA, has OMANI as a run of its letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady unexpectedly has a taste for something answered elsewhere in the grid.",
+     "walkthrough": "14 down must be solved first; 'into' picks a run from within it, OMANI, and 'surprisingly' rearranges that run.",
+     "definitionFit": "This is a female name, that of Ruth's mother-in-law in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1308,74 @@
     "text": "Day out visiting medieval houses principally in Welsh town",
     "enumeration": "8"
    },
-   "solution": "MONMOUTH"
+   "solution": "MONMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh town",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Day",
+       "at": 0,
+       "gives": "MON",
+       "note": "Mon is short for Monday"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "visiting",
+         "at": 8,
+         "note": "a visitor goes inside, so one part enters another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "principally",
+           "at": 33,
+           "note": "principally points to what comes first, so only opening letters are taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "medieval",
+           "at": 17
+          },
+          {
+           "words": "houses",
+           "at": 26
+          }
+         ]
+        },
+        {
+         "words": "out",
+         "at": 4,
+         "gives": "OUT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists spend a trip in Wales looking round old buildings.",
+     "walkthrough": "'Day out' splits: 'visiting' puts OUT inside MH, the letters picked by 'principally'.",
+     "definitionFit": "This historic place in south-east Wales, birthplace of Henry V, stands where two rivers meet."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "visiting"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1389,52 @@
     "text": "Subject those people to pressure ultimately",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "those people",
+       "at": 8,
+       "gives": "THEM",
+       "note": "them is the pronoun for those people, as an object"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimately",
+         "at": 33,
+         "note": "ultimately means at the very end, so only a final letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pressure",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to put a group under stress in the end.",
+     "walkthrough": "'Subject' looks like a verb of command, but it is a noun.",
+     "definitionFit": "Both name the topic of a talk or piece of writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1448,43 @@
     "text": "Part of fairground occasionally open",
     "enumeration": "4"
    },
-   "solution": "UNDO"
+   "solution": "UNDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "open",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fairground occasionally",
+       "at": 8,
+       "gives": "UNDO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the rides and stalls are running only now and then.",
+     "walkthrough": "'occasionally' looks like a signal for alternate letters, but it only supplies its first letter to the run.",
+     "definitionFit": "To open a button or parcel is to unfasten it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1498,48 @@
     "text": "Incensed by demise of such creatures?",
     "enumeration": "10"
    },
-   "solution": "ENDANGERED"
+   "solution": "ENDANGERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such creatures",
+      "at": 22,
+      "note": "a noun phrase for an adjective: 'such' stands for the word describing the creatures"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 9,
+       "note": "by means beside, so the two parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "demise",
+       "at": 12,
+       "gives": "END",
+       "note": "a demise is an end or death"
+      },
+      {
+       "words": "Incensed",
+       "at": 0,
+       "gives": "ANGERED",
+       "note": "angered means made furious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is furious that certain animals are dying out.",
+     "definitionFit": "Creatures at risk of extinction are described this way, and their demise makes people furious."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1553,41 @@
     "text": "Recent Gene Wilder part",
     "enumeration": "3"
    },
-   "solution": "NEW"
+   "solution": "NEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part",
+       "at": 19,
+       "note": "part means only some of the letters are wanted, taken in a run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gene Wilder",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A late role for the star of Young Frankenstein.",
+     "walkthrough": "'part' seems to be an acting role, but it signals a portion of the actor's name.",
+     "definitionFit": "Something recent has not existed for long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1601,67 @@
     "text": "After California, yours truly crosses another state … in this?",
     "enumeration": "8"
    },
-   "solution": "CADILLAC"
+   "solution": "CADILLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "what follows comes later in the order than the part named next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "California",
+       "at": 6,
+       "gives": "CA",
+       "note": "CA is the postal abbreviation for California"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "crosses",
+         "at": 30,
+         "note": "crossing means spanning from side to side, so one part goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yours truly",
+         "at": 18,
+         "gives": "DAC",
+         "note": "the setter of this puzzle is called Dac"
+        },
+        {
+         "words": "another state",
+         "at": 38,
+         "gives": "ILL",
+         "note": "Ill. is an abbreviation for Illinois"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaving the West Coast, I drive on through a neighbouring part of America in some vehicle.",
+     "walkthrough": "'yours truly' usually means ME or I, but here it is the setter's own name, Dac, which 'crosses' puts around ILL.",
+     "definitionFit": "The question 'in this?' asks for a vehicle, and a big American car suits a drive across the States."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "truly"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1675,59 @@
     "text": "Transport one back to western town",
     "enumeration": "6"
    },
-   "solution": "WIDNES"
+   "solution": "WIDNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "western",
+       "at": 22,
+       "gives": "W"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 14,
+         "note": "back means in the returning direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Transport",
+         "at": 0,
+         "gives": "SEND",
+         "note": "to send something is to transport it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is carried home to a cowboy settlement.",
+     "walkthrough": "'western town' suggests Dodge City, but 'western' is only an abbreviation; 'back' turns the whole run round.",
+     "definitionFit": "This industrial place in Cheshire, north-west England, lies on the River Mersey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "western"
+    }
+   }
   }
  ]
 }
