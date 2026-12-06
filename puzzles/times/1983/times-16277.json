@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "TIARA",
    "1-down": "TEAGARDEN",
@@ -30,7 +30,7 @@
    "7-down": "CONTADINI",
    "8-down": "EVADE",
    "9-across": "ARMADILLO",
-   "10-across": "TONIA",
+   "10-across": "IONIA",
    "11-across": "ANTICS",
    "12-across": "ASPIRATE",
    "13-down": "ABERRATION",
@@ -46,10 +46,13 @@
    "26-across": "MOIST",
    "27-across": "IMPERFECT",
    "29-across": "NADIR",
-   "22-down": "LAMER",
-   "28-across": "RAYPOINTS"
+   "22-down": "LAMED",
+   "28-across": "DRYPOINTS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,56 @@
     "text": "Head band off left, whirling lariat",
     "enumeration": "5"
    },
-   "solution": "TIARA"
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head band",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "whirling",
+       "at": 20,
+       "note": "something whirling is spinning about, so its letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 10,
+         "note": "off means taken away, so a letter has to go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lariat",
+         "at": 29,
+         "note": "taken as written"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cowboy's spinning rope knocks somebody's headgear off to the left.",
+     "definitionFit": "A jewelled semicircle worn across the hair is an ornamental band for the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +135,51 @@
      }
     ]
    },
-   "solution": "TEAGARDEN"
+   "solution": "TEAGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asian plantation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 23,
+         "note": "something broken is in pieces, so the letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gate",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "leads to forest",
+       "at": 35,
+       "gives": "ARDEN",
+       "note": "next comes Arden, the Warwickshire forest of Shakespeare's As You Like It"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On an eastern estate a damaged gate opens on to woodland.",
+     "definitionFit": "In places like Assam and Ceylon, this is an estate where the leaves for the drink are grown."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -94,10 +190,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Let in by a key to Cambridge scat of learning",
+    "text": "Let in by a key to Cambridge seat of learning",
     "enumeration": "5"
    },
-   "solution": "ADMIT"
+   "solution": "ADMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "key",
+       "at": 12,
+       "gives": "D",
+       "note": "D is one of the musical keys"
+      },
+      {
+       "words": "Cambridge seat of learning",
+       "at": 19,
+       "gives": "MIT",
+       "note": "MIT, the Massachusetts Institute of Technology, is in Cambridge, Massachusetts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody unlocks the door of an English university college.",
+     "walkthrough": "This Cambridge is the one in Massachusetts, not the English city.",
+     "definitionFit": "To allow someone to enter is to grant them entry."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cambridge"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +247,75 @@
     "text": "Kidnapped while asleep, French aristocrat is held on trial at first",
     "enumeration": "8"
    },
-   "solution": "ABDUCTED"
+   "solution": "ABDUCTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kidnapped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is held",
+       "at": 42,
+       "note": "what is held is kept inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "while asleep",
+       "at": 10,
+       "gives": "ABED",
+       "note": "someone sleeping is abed, an old word for in bed"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 50,
+         "note": "on sets one piece against the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French aristocrat",
+         "at": 24,
+         "gives": "DUC",
+         "note": "duc is the French for duke"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "at first",
+           "at": 59,
+           "note": "at first points to an opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "trial",
+           "at": 53
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman from France is seized in bed and put in the dock.",
+     "definitionFit": "Someone carried off by force has been seized and taken away illegally."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +329,41 @@
     "text": "Engineer sought in France obtained with difficulty",
     "enumeration": "9"
    },
-   "solution": "RECHERCHE"
+   "solution": "RECHERCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obtained with difficulty",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Engineer",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, the British Army's engineering corps"
+      },
+      {
+       "words": "sought in France",
+       "at": 9,
+       "gives": "CHERCHE",
+       "note": "the French for sought is cherché"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunt across France for a technical expert has ended in hard-won success.",
+     "definitionFit": "Something this rare and choice has to be hunted out with care, so it is not easily had."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sought"
+    }
+   }
   },
   {
    "number": 4,
@@ -139,7 +377,28 @@
     "text": "The usual thing governments do",
     "enumeration": "4"
    },
-   "solution": "RULE"
+   "solution": "RULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The usual thing",
+      "at": 0,
+      "meaning": "what normally happens, the general custom"
+     },
+     {
+      "text": "governments do",
+      "at": 16,
+      "meaning": "what those in power do to a country"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "What happens normally is the general custom, and to be in power over a country is to govern it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -153,7 +412,28 @@
     "text": "Critical turning-point in TV series",
     "enumeration": "10"
    },
-   "solution": "CROSSROADS"
+   "solution": "CROSSROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Critical turning-point",
+      "at": 0,
+      "meaning": "a moment when a vital decision must be made"
+     },
+     {
+      "text": "TV series",
+      "at": 26,
+      "meaning": "a long-running British soap opera set in a Midlands motel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A moment of decision is a figurative junction, and a British soap set in a motel had that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -166,6 +446,56 @@
    "clue": {
     "text": "Bring out clumsy lie about it",
     "enumeration": "6"
+   },
+   "solution": "ELICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "clumsy",
+         "at": 10,
+         "note": "something clumsy is badly handled, so the letters get jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 21,
+       "gives": "C",
+       "note": "c is short for circa, meaning about"
+      },
+      {
+       "words": "it",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody produces an unconvincing falsehood on the subject.",
+     "definitionFit": "To draw a response from somebody is to make it emerge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -180,7 +510,59 @@
     "text": "Italian peasants are opposed to army racket, I conclude",
     "enumeration": "9"
    },
-   "solution": "CONTADINI"
+   "solution": "CONTADINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian peasants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "conclude",
+       "at": 47,
+       "note": "to conclude is to finish, so something comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "opposed to",
+       "at": 21,
+       "gives": "CON",
+       "note": "con means against, as in pros and cons"
+      },
+      {
+       "words": "army",
+       "at": 32,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's volunteer reserve"
+      },
+      {
+       "words": "racket",
+       "at": 37,
+       "gives": "DIN",
+       "note": "a din is a loud noise"
+      },
+      {
+       "words": "I",
+       "at": 45,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Country folk in Italy seem to object to soldiers' crooked dealings.",
+     "definitionFit": "It is the plural of the Italian word for a country-dweller or farm worker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +576,47 @@
     "text": "Dodge points involving wartime nurses",
     "enumeration": "5"
    },
-   "solution": "EVADE"
+   "solution": "EVADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 13,
+       "note": "to involve something is to include it or wrap round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "points",
+       "at": 6,
+       "gives": "EE",
+       "note": "E for East is a point of the compass, used here twice"
+      },
+      {
+       "words": "wartime nurses",
+       "at": 23,
+       "gives": "VAD",
+       "note": "the VAD was the Voluntary Aid Detachment, whose members nursed the wounded in the world wars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Avoid the subject of women who tended the wounded in battle.",
+     "definitionFit": "To dodge something is to avoid or escape it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +630,71 @@
     "text": "What a beast — out to mar a party by being sick in the middle of it!",
     "enumeration": "9"
    },
-   "solution": "ARMADILLO"
+   "solution": "ARMADILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out to",
+         "at": 15,
+         "note": "out suggests out of order, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mar a",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in the middle of it",
+         "at": 48,
+         "note": "one piece goes in the centre of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 28,
+         "gives": "DO",
+         "note": "a do is an informal word for a party"
+        },
+        {
+         "words": "being sick",
+         "at": 37,
+         "gives": "ILL",
+         "note": "someone who is sick is ill"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horrible guest means to ruin a party by throwing up halfway through.",
+     "walkthrough": "The 'beast' looks like a badly behaved guest but is a real animal.",
+     "definitionFit": "The armour-plated burrowing mammal of the Americas is indeed an animal, and an odd-looking one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beast"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +708,47 @@
     "text": "Old Greek colony — one in an island",
     "enumeration": "5"
    },
-   "solution": "TONIA"
+   "solution": "IONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Greek colony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an island",
+       "at": 26,
+       "gives": "IONA",
+       "note": "Iona is a small island off the west coast of Scotland"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient Greek settlement was founded on an island.",
+     "definitionFit": "Greeks settled this coastal region of Asia Minor, now in Turkey, in ancient times."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +762,40 @@
     "text": "Absurd actions hostile to Civil Service",
     "enumeration": "6"
    },
-   "solution": "ANTICS"
+   "solution": "ANTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absurd actions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hostile to",
+       "at": 15,
+       "gives": "ANTI",
+       "note": "anti means against, or opposed to"
+      },
+      {
+       "words": "Civil Service",
+       "at": 26,
+       "gives": "CS",
+       "note": "CS is the abbreviation for the Civil Service, Britain's government administration"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ridiculous deeds are upsetting Whitehall's officials.",
+     "definitionFit": "Silly capers and clownish behaviour are ridiculous things to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +809,42 @@
     "text": "First letter to Harris as thieving publisher!",
     "enumeration": "8"
    },
-   "solution": "ASPIRATE"
+   "solution": "ASPIRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First letter to Harris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "thieving publisher",
+       "at": 26,
+       "gives": "PIRATE",
+       "note": "a pirate is someone who publishes others' work without permission"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody opens a correspondence by accusing Harris of stealing books.",
+     "walkthrough": "The 'First letter' seems to be something posted, but it is the opening character of the name Harris.",
+     "definitionFit": "The name Harris begins with H, the breathed sound that phonetics describes by this term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +858,45 @@
     "text": "Lincoln has right to make allowance for the abnormal",
     "enumeration": "10"
    },
-   "solution": "ABERRATION"
+   "solution": "ABERRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the abnormal",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lincoln",
+       "at": 0,
+       "gives": "ABE",
+       "note": "Abe was the familiar name of President Abraham Lincoln"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      },
+      {
+       "words": "allowance",
+       "at": 26,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance, as of wartime food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American president is entitled to make exceptions for unusual cases.",
+     "definitionFit": "A departure from what is normal or expected is something irregular."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +916,43 @@
      }
     ]
    },
-   "solution": "DENVERBOOT"
+   "solution": "DENVERBOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parker's offence punished by",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in Colorado",
+       "at": 38,
+       "gives": "DENVER",
+       "note": "Denver is the state capital, a place in Colorado"
+      },
+      {
+       "words": "the sack",
+       "at": 29,
+       "gives": "BOOT",
+       "note": "to be given the boot is to be dismissed from a job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Parker misbehaves and loses a job in an American state.",
+     "walkthrough": "'Parker' looks like a surname but is a person who parks a car.",
+     "definitionFit": "It is the American wheel clamp, fixed to a badly parked car as a penalty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Parker's"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +966,52 @@
     "text": "Nobody gets letters from inn — not yet anyhow",
     "enumeration": "9"
    },
-   "solution": "NONENTITY"
+   "solution": "NONENTITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters from",
+       "at": 12,
+       "note": "this says that the characters of some words are to be used"
+      },
+      {
+       "text": "anyhow",
+       "at": 39,
+       "note": "anyhow means in any old way, so the order is haphazard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inn",
+       "at": 25,
+       "note": "taken as written"
+      },
+      {
+       "words": "not yet",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The post has still not arrived from the pub.",
+     "walkthrough": "'letters' are not mail but the characters of INN NOT YET, which 'anyhow' rearranges.",
+     "definitionFit": "A person of no importance is dismissed as a mere nobody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +1025,41 @@
     "text": "Hard-core line of soldier-politician",
     "enumeration": "4"
    },
-   "solution": "GIMP"
+   "solution": "GIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard-core line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soldier",
+       "at": 18,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "politician",
+       "at": 26,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ex-military politician takes an extreme position.",
+     "definitionFit": "It is a fishing line or cord stiffened with wire, so its centre is literally hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +1073,39 @@
     "text": "Principle or principal?",
     "enumeration": "9"
    },
-   "solution": "PRECEPTOR"
+   "solution": "PRECEPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "principal",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Principle",
+       "at": 0,
+       "gives": "PRECEPT",
+       "note": "a precept is a rule or principle of conduct"
+      },
+      {
+       "words": "or",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a teacher, and can be the head of a school or college."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +1129,30 @@
      }
     ]
    },
-   "solution": "ONTHERUN"
+   "solution": "ONTHERUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Using ladder",
+      "at": 0,
+      "meaning": "a ladder is a British word for a tear in a stocking, so whatever uses one is upon it"
+     },
+     {
+      "text": "in flight",
+      "at": 13,
+      "meaning": "fleeing, as from the police"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A ladder in a stocking is called a run, and a fugitive in flight is escaping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ladder"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +1166,28 @@
     "text": "Exotic goose in E. Anglian river",
     "enumeration": "4"
    },
-   "solution": "NENE"
+   "solution": "NENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exotic goose",
+      "at": 0,
+      "meaning": "a rare bird native to Hawaii"
+     },
+     {
+      "text": "E. Anglian river",
+      "at": 16,
+      "meaning": "a waterway flowing through Peterborough in eastern England to the Wash"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names both the Hawaiian goose and a river running through eastern England to the sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1201,47 @@
     "text": "Kind of office held by national figure in the East",
     "enumeration": "10"
    },
-   "solution": "TRIDENTINE"
+   "solution": "TRIDENTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "held by national figure",
+       "at": 15,
+       "gives": "TRIDENT",
+       "note": "Britannia, the figure who stands for Britain, carries a trident"
+      },
+      {
+       "words": "in",
+       "at": 39,
+       "note": "taken as written"
+      },
+      {
+       "words": "the East",
+       "at": 42,
+       "gives": "E",
+       "note": "E is the abbreviation for East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading statesman occupies some post in Asia.",
+     "walkthrough": "The 'national figure' is not a statesman but Britannia, the helmeted woman on old British coins. The 'office' is a church service.",
+     "definitionFit": "An office can be a church service, and this word describes Catholic rites laid down after the Council of Trent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1255,39 @@
     "text": "It's a disgraceful thing to get stoned",
     "enumeration": "6"
    },
-   "solution": "BLOTTO"
+   "solution": "BLOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stoned",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's a disgraceful thing",
+       "at": 0,
+       "gives": "BLOT",
+       "note": "a blot is a stain on a reputation"
+      },
+      {
+       "words": "to",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thoroughly disapproves of taking drugs.",
+     "definitionFit": "Both are slang for being very drunk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1301,54 @@
     "text": "Bathhouse or country seat extended by late builder",
     "enumeration": "8"
    },
-   "solution": "LONGLEAT"
+   "solution": "LONGLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bathhouse or country seat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "extended",
+       "at": 26,
+       "gives": "LONG",
+       "note": "something extended is long"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "builder",
+         "at": 43,
+         "note": "a builder puts things together, so the letters are constructed afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "late",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contractor now dead once enlarged somebody's baths or mansion.",
+     "walkthrough": "Read 'Bathhouse' as 'Bath house': the Marquess of Bath's home. 'builder' rearranges LATE into LEAT.",
+     "definitionFit": "The Wiltshire stately home of the Marquess of Bath is a Bath house in that sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bathhouse"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1362,57 @@
     "text": "Halt student having no right to be carrying gun",
     "enumeration": "5"
    },
-   "solution": "LAMER"
+   "solution": "LAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Halt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "student",
+       "at": 5,
+       "gives": "L",
+       "note": "L is for a learner, as on a learner driver's plates"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having no",
+         "at": 13,
+         "note": "having no something means that it must be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to be carrying gun",
+         "at": 29,
+         "gives": "ARMED",
+         "note": "someone carrying a gun is armed"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stop that undergraduate, who is not allowed a firearm!",
+     "walkthrough": "'Halt' is an old adjective here, as in 'the halt and the blind', not an order to stop. 'having no' takes R from ARMED.",
+     "definitionFit": "Halt is an old word for crippled, or made unable to walk properly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Halt"
+    }
+   }
   },
   {
    "number": 23,
@@ -433,6 +1425,51 @@
    "clue": {
     "text": "Be quiet over new arrangement for this Tuesday",
     "enumeration": "6"
+   },
+   "solution": "SHROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this Tuesday",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what you say to silence somebody"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new arrangement",
+         "at": 14,
+         "note": "a new arrangement puts letters in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "over",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep a secret about the changed plans for the day after Monday.",
+     "definitionFit": "The word goes before Tuesday to name Pancake Day, the eve of Lent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -446,6 +1483,51 @@
    "clue": {
     "text": "Love dear unhappy nymph",
     "enumeration": "5"
+   },
+   "solution": "OREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nymph",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unhappy",
+         "at": 10,
+         "note": "unhappy suggests a disturbed state, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dear",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody comforts a sorrowful young goddess with endearments.",
+     "definitionFit": "In Greek myth she was a spirit of the mountains."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -460,7 +1542,41 @@
     "text": "It means work — no matter!",
     "enumeration": "4"
    },
-   "solution": "OPUS"
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It means work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 16,
+       "gives": "O",
+       "note": "no is none, or nought, written O"
+      },
+      {
+       "words": "matter",
+       "at": 19,
+       "gives": "PUS",
+       "note": "matter can be the fluid in an infected wound, which is pus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It will be a laborious business, but somebody doesn't mind.",
+     "definitionFit": "The Latin for work, it is used of a musical composition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1590,45 @@
     "text": "Doctor, is bone affected by damp?",
     "enumeration": "5"
    },
-   "solution": "MOIST"
+   "solution": "MOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affected by damp",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "an MO is a medical officer"
+      },
+      {
+       "words": "is",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "bone",
+       "at": 11,
+       "gives": "T",
+       "note": "T is the kind of bone found in a T-bone steak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient asks a medic whether wet weather gets into the skeleton.",
+     "definitionFit": "Something damp has got at is slightly wet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1642,43 @@
     "text": "I'm unqualified — this makes one tense!",
     "enumeration": "9"
    },
-   "solution": "IMPERFECT"
+   "solution": "IMPERFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this makes one tense",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without its apostrophe"
+      },
+      {
+       "words": "unqualified",
+       "at": 4,
+       "gives": "PERFECT",
+       "note": "unqualified can mean absolute or utter, as in a perfect stranger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone without credentials admits that it makes them nervous.",
+     "walkthrough": "'tense' looks like nervous, but it is a form of a verb.",
+     "definitionFit": "In grammar it is one of the verb forms, describing continuing action in the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tense"
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1698,40 @@
      }
     ]
    },
-   "solution": "RAYPOINTS"
+   "solution": "DRYPOINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engravings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "uninteresting",
+       "at": 16,
+       "gives": "DRY",
+       "note": "a dry book or lecture is a dull one"
+      },
+      {
+       "words": "details",
+       "at": 30,
+       "gives": "POINTS",
+       "note": "points are the individual items or particulars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fine lines in some prints are rather dull.",
+     "definitionFit": "These are prints made by scratching a copper plate with a needle, using no acid."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1745,40 @@
     "text": "Lowest point of drain under reconstruction",
     "enumeration": "5"
    },
-   "solution": "NADIR"
+   "solution": "NADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowest point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "under reconstruction",
+       "at": 22,
+       "note": "something being rebuilt has its parts put together in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drain",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workmen have reached the bottom of a sewer they are rebuilding.",
+     "definitionFit": "It is the opposite of the zenith, and so the very bottom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
