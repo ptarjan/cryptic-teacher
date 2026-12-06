@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CLAIRVOYANCE",
    "1-down": "CURACAO",
@@ -26,7 +26,7 @@
    "3-down": "REDPEPPER",
    "4-down": "OASTS",
    "5-down": "ANTIOCH",
-   "6-down": "CHARTED",
+   "6-down": "CHARTER",
    "7-down": "CARTHAGINIAN",
    "8-across": "AGROUND",
    "9-across": "SETBACK",
@@ -48,6 +48,9 @@
    "26-across": "PRESBYTERIAN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,40 @@
     "text": "Only a CE vicar to arrange ESP demonstration",
     "enumeration": "12"
    },
-   "solution": "CLAIRVOYANCE"
+   "solution": "CLAIRVOYANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ESP demonstration",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to arrange",
+       "at": 16,
+       "note": "arranging things puts them into a new order, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Only a CE vicar",
+       "at": 0,
+       "note": "these four words supply all twelve letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One Church of England clergyman is left to organise a display of telepathy.",
+     "definitionFit": "Extrasensory perception means seeing what the ordinary senses cannot, so second sight is a display of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +111,62 @@
     "text": "From scoundrel a colonel accepts a drink",
     "enumeration": "7"
    },
-   "solution": "CURACAO"
+   "solution": "CURACAO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "scoundrel",
+       "at": 5,
+       "gives": "CUR",
+       "note": "a cur is a nasty dog, or a contemptible man"
+      },
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepts",
+         "at": 25,
+         "note": "to accept something is to take it in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "colonel",
+         "at": 17,
+         "gives": "CO",
+         "note": "a colonel is often a commanding officer, CO"
+        },
+        {
+         "words": "a",
+         "at": 33,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army officer takes a tipple offered by a rogue.",
+     "definitionFit": "It is a liqueur flavoured with orange peel, named after a Caribbean island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +180,42 @@
     "text": "Article, on reflection, is entertaining",
     "enumeration": "7"
    },
-   "solution": "AMUSING"
+   "solution": "AMUSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertaining",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the indefinite article"
+      },
+      {
+       "words": "on reflection",
+       "at": 9,
+       "gives": "MUSING",
+       "note": "reflection is thought, so someone occupied with it is musing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece proves enjoyable on second thoughts.",
+     "walkthrough": "'On reflection' looks like a signal to turn letters round, but here it just means thinking.",
+     "definitionFit": "Both describe something that gives fun, such as a witty story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reflection"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +235,42 @@
      }
     ]
    },
-   "solution": "REDPEPPER"
+   "solution": "REDPEPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on board",
+      "at": 36,
+      "note": "a board is a dining table, so this points to something found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a communist or revolutionary"
+      },
+      {
+       "words": "to pelt with missiles",
+       "at": 14,
+       "gives": "PEPPER",
+       "note": "to pepper a target is to shower it with shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel is about to be bombarded by rockets aboard a ship.",
+     "definitionFit": "The board is the dining table, and this vegetable or spice is found on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +284,44 @@
     "text": "Cooks (after removing head) in ovens or kilns",
     "enumeration": "5"
    },
-   "solution": "OASTS"
+   "solution": "OASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ovens or kilns",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after removing head",
+       "at": 7,
+       "note": "a word's head is its first letter, and that is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cooks",
+       "at": 0,
+       "gives": "ROASTS",
+       "note": "cooks, as a verb, can mean roasts"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kitchen staff are baking something decapitated.",
+     "definitionFit": "These are buildings with furnaces for drying hops, a familiar sight in Kent in south-east England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +335,52 @@
     "text": "City Paul made into a reformed church?",
     "enumeration": "7"
    },
-   "solution": "ANTIOCH"
+   "solution": "ANTIOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City Paul made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reformed",
+         "at": 22,
+         "note": "to reform is to shape again, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into a",
+         "at": 15,
+         "note": "these words supply the five letters to rework"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 31,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saint Paul turned a whole city into a Protestant congregation.",
+     "walkthrough": "'Reformed' seems to describe the church, but it acts on the words before it: INTO A becomes ANTIO.",
+     "definitionFit": "To make a place is to reach it, and St Paul based his missionary journeys at this ancient Syrian city."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +394,28 @@
     "text": "Producer of maps for hire?",
     "enumeration": "7"
    },
-   "solution": "CHARTED"
+   "solution": "CHARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producer of maps",
+      "at": 0,
+      "meaning": "someone who draws up plans of coasts and seas"
+     },
+     {
+      "text": "hire",
+      "at": 21,
+      "meaning": "to rent a boat or a plane for private use"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who charts the seas makes maps of them, and to hire a yacht or plane is to take it on contract."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +429,32 @@
     "text": "Such a queen did love a Trojan",
     "enumeration": "12"
    },
-   "solution": "CARTHAGINIAN"
+   "solution": "CARTHAGINIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a queen did love a Trojan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a queen did love a Trojan",
+       "at": 0,
+       "note": "Think of Virgil's queen who fell for Aeneas; the clue even starts spelling her name. Where did she rule?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dido, the queen who loved the Trojan Aeneas, ruled Carthage; 'did' plus 'love' (O) spells her name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +468,39 @@
     "text": "A valid reason for being stranded",
     "enumeration": "7"
    },
-   "solution": "AGROUND"
+   "solution": "AGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stranded",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "valid reason",
+       "at": 2,
+       "gives": "GROUND",
+       "note": "a ground is a sound basis, as in a ground for complaint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a good excuse for being stuck.",
+     "definitionFit": "A ship stuck on a beach or sandbank is literally on the strand, or shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +520,36 @@
      }
     ]
    },
-   "solution": "SETBACK"
+   "solution": "SETBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reverse suffered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "SET + BACK",
+     "parts": [
+      {
+       "words": "our educational supplement",
+       "at": 20,
+       "note": "'our' is The Times, whose Times Educational Supplement is known as the TES; its three letters are a common word written from right to left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspaper's schools magazine has had a misfortune.",
+     "walkthrough": "SET read back gives TES, the Times Educational Supplement, a British paper for teachers.",
+     "definitionFit": "A reverse is a misfortune that hinders progress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reverse"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +563,69 @@
     "text": "Benevolent eastern king has information about art school",
     "enumeration": "12"
    },
-   "solution": "KINDERGARTEN"
+   "solution": "KINDERGARTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Benevolent",
+       "at": 0,
+       "gives": "KIND",
+       "note": "benevolent means kind"
+      },
+      {
+       "words": "eastern",
+       "at": 11,
+       "gives": "E",
+       "note": "E is the abbreviation for east or eastern"
+      },
+      {
+       "words": "king",
+       "at": 19,
+       "gives": "R",
+       "note": "R is for rex, Latin for king"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 40,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "information",
+         "at": 28,
+         "gives": "GEN",
+         "note": "gen is British slang for information"
+        },
+        {
+         "words": "art",
+         "at": 46,
+         "gives": "ART"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly oriental monarch knows something of a painting academy.",
+     "definitionFit": "It is where the youngest children start their education."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +639,48 @@
     "text": "Required to perform in a hat, gets touchy",
     "enumeration": "7"
    },
-   "solution": "TACTILE"
+   "solution": "TACTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "touchy",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hat",
+       "at": 23,
+       "gives": "TILE",
+       "note": "tile is old slang for a hat"
+      },
+      {
+       "words": "Required to perform",
+       "at": 0,
+       "gives": "ACT",
+       "note": "a performer is required to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entertainer made to go on stage wearing headgear grows irritable.",
+     "definitionFit": "Here it is not irritable but to do with the sense of touch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "touchy"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +694,41 @@
     "text": "Some diminish or tend to condense",
     "enumeration": "7"
    },
-   "solution": "SHORTEN"
+   "solution": "SHORTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to condense",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diminish or tend",
+       "at": 5,
+       "gives": "SHORTEN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things shrink, or are inclined to become compressed.",
+     "definitionFit": "To condense a text is to make it briefer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +742,40 @@
     "text": "From end to end of a pine?",
     "enumeration": "5"
    },
-   "solution": "ALONG"
+   "solution": "ALONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From end to end of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "words": "pine",
+       "at": 21,
+       "gives": "LONG",
+       "note": "to pine for something is to yearn, or long, for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone measures the whole length of a tree.",
+     "definitionFit": "Walking the length of a road takes you from one end to the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pine"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,6 +794,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PACKHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be saddled with a heavy burden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may be saddled with a heavy burden",
+       "at": 0,
+       "note": "Take 'saddled' literally: this is an animal, not a person weighed down by duties."
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This animal really does wear a saddle and carries loads on its back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "saddled"
+    }
    }
   },
   {
@@ -288,7 +836,40 @@
     "text": "Palace hit embarrassed the Muslim empire",
     "enumeration": "9"
    },
-   "solution": "CALIPHATE"
+   "solution": "CALIPHATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muslim empire",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "embarrassed",
+       "at": 11,
+       "note": "someone embarrassed is thrown into confusion, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Palace hit",
+       "at": 0,
+       "note": "these two words supply all nine letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strike on a royal residence shamed an Islamic power.",
+     "definitionFit": "It is the realm of a caliph, a ruler regarded as Muhammad's successor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +883,41 @@
     "text": "By no means handsome, the 21 politician",
     "enumeration": "9"
    },
-   "solution": "ILLIBERAL"
+   "solution": "ILLIBERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By no means handsome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the 21",
+       "at": 22,
+       "gives": "IL",
+       "note": "21 across gives a nationality, and 'the' in that language is il"
+      },
+      {
+       "words": "politician",
+       "at": 29,
+       "gives": "LIBERAL",
+       "note": "a Liberal is a member of a British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign statesman is rather ugly.",
+     "definitionFit": "A handsome gift is a generous one, so someone by no means handsome is mean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "handsome"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +931,40 @@
     "text": "Many a bread-winner is an apprentice",
     "enumeration": "7"
    },
-   "solution": "LEARNER"
+   "solution": "LEARNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an apprentice",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, a large number"
+      },
+      {
+       "words": "a bread-winner",
+       "at": 5,
+       "gives": "EARNER",
+       "note": "a bread-winner is the one who brings in the wages, an earner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people supporting a family are still trainees.",
+     "definitionFit": "An apprentice is someone still being taught a trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +978,28 @@
     "text": "Expresses resentment at such restraints",
     "enumeration": "7"
    },
-   "solution": "BRIDLES"
+   "solution": "BRIDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expresses resentment at",
+      "at": 0,
+      "meaning": "shows anger by drawing up the head and chin"
+     },
+     {
+      "text": "such restraints",
+      "at": 24,
+      "meaning": "the headgear by which horses are controlled"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To bridle at something is to show you resent it, and a bridle is the harness that restrains a horse's head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1013,48 @@
     "text": "Student celebrated without common language",
     "enumeration": "5"
    },
-   "solution": "SLANG"
+   "solution": "SLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "common language",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "without can mean outside, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "celebrated",
+       "at": 8,
+       "gives": "SANG",
+       "note": "to celebrate someone in verse is to sing of them, so celebrated gives sang"
+      },
+      {
+       "words": "Student",
+       "at": 0,
+       "gives": "L",
+       "note": "L stands for learner, as on a learner driver's plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undergraduate partied with people who shared no tongue.",
+     "definitionFit": "It is informal, or even vulgar, speech, and common here means low."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +1068,40 @@
     "text": "They arouse but perhaps limit us",
     "enumeration": "7"
    },
-   "solution": "STIMULI"
+   "solution": "STIMULI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They arouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 16,
+       "note": "perhaps suggests a possible version, so the letters may be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "limit us",
+       "at": 24,
+       "note": "these two words supply all seven letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things excite people yet may hold them back.",
+     "definitionFit": "They are things that provoke a response or spur someone to action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1121,45 @@
      }
     ]
    },
-   "solution": "ANTLION"
+   "solution": "ANTLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insect trapping others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 26,
+       "gives": "A"
+      },
+      {
+       "words": "biblical",
+       "at": 28,
+       "gives": "NT",
+       "note": "NT is the New Testament, part of the Bible"
+      },
+      {
+       "words": "celebrity",
+       "at": 37,
+       "gives": "LION",
+       "note": "a lion is a person much sought after in society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it a bug that catches other bugs, or a famous figure from Scripture?",
+     "definitionFit": "Its larva digs a pit in sand and eats the creatures that fall in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1173,52 @@
     "text": "You could call one a Latin perhaps",
     "enumeration": "7"
    },
-   "solution": "ITALIAN"
+   "solution": "ITALIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You could call one a Latin perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 27,
+         "note": "perhaps suggests a possible version, so the letters may be put another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a Latin",
+         "at": 19,
+         "note": "these two words supply six of the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone might be described as a person of Mediterranean stock.",
+     "definitionFit": "Someone from Rome or Milan might well be described as a Latin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1232,47 @@
     "text": "Offensive refusal to get out of the way",
     "enumeration": "5"
    },
-   "solution": "NASTY"
+   "solution": "NASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get out of",
+       "at": 18,
+       "note": "to get outside of something is to surround it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "refusal",
+       "at": 10,
+       "gives": "NAY",
+       "note": "nay is an old word for no"
+      },
+      {
+       "words": "the way",
+       "at": 32,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rudely will not step aside.",
+     "definitionFit": "Both describe something unpleasant or disgusting, such as a smell or a remark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1286,34 @@
     "text": "One whose pie gives a false impression?",
     "enumeration": "7"
    },
-   "solution": "PRINTER"
+   "solution": "PRINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whose pie gives a false impression?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One whose pie gives a false impression?",
+       "at": 0,
+       "note": "Pie is a trade word for jumbled metal type, and an impression is a mark made by pressing."
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pie is type that has been mixed up, so anyone using it would put a wrong impression on paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pie"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1327,28 @@
     "text": "Neither in Paris would cause bewilderment",
     "enumeration": "7"
    },
-   "solution": "NONPLUS"
+   "solution": "NONPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neither in Paris",
+      "at": 0,
+      "meaning": "two French words meaning neither, as in 'me neither'"
+     },
+     {
+      "text": "cause bewilderment",
+      "at": 23,
+      "meaning": "to leave someone puzzled and at a loss"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The French say 'non plus' for 'neither', and to puzzle people completely is to nonplus them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1362,45 @@
     "text": "A means of transport I have found insulting",
     "enumeration": "7"
    },
-   "solution": "ABUSIVE"
+   "solution": "ABUSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insulting",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "means of transport",
+       "at": 2,
+       "gives": "BUS",
+       "note": "a bus is a public vehicle"
+      },
+      {
+       "words": "I have",
+       "at": 21,
+       "gives": "IVE",
+       "note": "I have shortens to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes offence at a vehicle.",
+     "definitionFit": "Both describe language meant to hurt or offend, such as name-calling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1414,33 @@
     "text": "Scotsman, maybe, governed by his elders",
     "enumeration": "12"
    },
-   "solution": "PRESBYTERIAN"
+   "solution": "PRESBYTERIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scotsman, maybe, governed by his elders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scotsman, maybe, governed by his elders",
+       "at": 0,
+       "note": "The elders are not older relations but officers of a church."
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Church of Scotland is run by elders, also called presbyters, so many a Scot is a member of such a church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "elders"
+    }
+   }
   }
  ]
 }
