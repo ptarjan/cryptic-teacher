@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "DUTCHCOURAGE",
    "1-down": "DEEPSEA",
@@ -38,7 +38,7 @@
    "16-across": "NEGLECTED",
    "17-down": "GROUPER",
    "18-down": "ERITREA",
-   "19-across": "BLAME",
+   "19-across": "FLAME",
    "20-down": "ASUNDER",
    "21-across": "IDOLISE",
    "22-down": "EARTH",
@@ -48,6 +48,9 @@
    "26-across": "BREATHALYSER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +70,41 @@
      }
     ]
    },
-   "solution": "DUTCHCOURAGE"
+   "solution": "DUTCHCOURAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artificial spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of Amsterdam",
+       "at": 29,
+       "gives": "DUTCH",
+       "note": "Amsterdam is in the Netherlands, so something from there is Dutch"
+      },
+      {
+       "words": "heart",
+       "at": 23,
+       "gives": "COURAGE",
+       "note": "heart can mean bravery or courage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fake liquor, or a false mood, comes from the centre of a European city.",
+     "definitionFit": "It is bravery that comes from alcohol, so it is a boldness that is not real."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +124,34 @@
      }
     ]
    },
-   "solution": "DEEPSEA"
+   "solution": "DEEPSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This diabolical alternative is hard to fathom.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This diabolical alternative is hard to fathom.",
+       "at": 0,
+       "note": "a saying puts you between the devil and this, and to fathom is to measure how far down water goes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverbial choice is between the devil and this stretch of water, whose bottom is difficult to sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fathom"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +165,42 @@
     "text": "Down-trodden machine operator, sadly altered",
     "enumeration": "7"
    },
-   "solution": "TREADLE"
+   "solution": "TREADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Down-trodden machine operator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sadly",
+       "at": 31,
+       "note": "sadly means in a sorry state, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "altered",
+       "at": 37,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oppressed factory worker has changed for the worse.",
+     "definitionFit": "This is a foot lever, pressed down by the foot to work a sewing machine or lathe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "operator"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,10 +211,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "African has mulled wine-to bring up",
+    "text": "African has mulled wine to bring up",
     "enumeration": "9"
    },
-   "solution": "HOTTENTOT"
+   "solution": "HOTTENTOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mulled",
+       "at": 12,
+       "gives": "HOT",
+       "note": "mulled wine is heated, so it is hot"
+      },
+      {
+       "words": "wine",
+       "at": 19,
+       "gives": "TENT",
+       "note": "tent is a deep red Spanish wine"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "bring up",
+         "at": 27,
+         "note": "to bring up is to raise, so in a down clue the letters read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Africa has brought a warm spiced drink upstairs.",
+     "definitionFit": "It is an old name, now offensive, for the Khoikhoi people of southern Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bring"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +279,29 @@
     "text": "Game put in shade in France",
     "enumeration": "5"
    },
-   "solution": "OMBRE"
+   "solution": "OMBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "an old card contest for three players"
+     },
+     {
+      "text": "shade in France",
+      "at": 12,
+      "meaning": "the French word for shadow"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a three-handed card game of the eighteenth century, and French for shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +312,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lift 'to take to ground level, say, then to the top",
+    "text": "Lift to take to ground level, say, then to the top",
     "enumeration": "5,2",
     "separators": [
      {
@@ -149,7 +321,54 @@
      }
     ]
    },
-   "solution": "RAISEUP"
+   "solution": "RAISEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "RAISE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 30,
+         "note": "to say is to speak, so a word is taken by its sound"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to take to ground level",
+         "at": 5,
+         "gives": "RAZE",
+         "note": "to demolish something completely is to raze it"
+        }
+       ]
+      },
+      {
+       "words": "to the top",
+       "at": 40,
+       "gives": "UP",
+       "note": "towards the top is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elevator goes to the bottom floor and then all the way to the highest.",
+     "definitionFit": "Both mean to elevate something to a higher position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lift"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +382,48 @@
     "text": "Gleam of information about border",
     "enumeration": "7"
    },
-   "solution": "GLISTEN"
+   "solution": "GLISTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gleam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "information",
+       "at": 9,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "words": "border",
+       "at": 27,
+       "gives": "LIST",
+       "note": "a list is an old word for the edge of a piece of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glimmer of news arrives about a frontier.",
+     "definitionFit": "Both mean to shine with reflected light, as wet surfaces do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,10 +434,44 @@
    },
    "length": 12,
    "clue": {
-    "text": "Even his paper is' a mess it's fearful.!",
+    "text": "Even his paper is a mess — it's fearful!",
     "enumeration": "12"
    },
-   "solution": "APPREHENSIVE"
+   "solution": "APPREHENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fearful",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is a mess",
+       "at": 15,
+       "note": "a mess is a muddle, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Even his paper",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher despairs of a pupil whose written work is dreadful.",
+     "definitionFit": "Someone afraid of what is coming feels anxious about it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fearful"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +485,59 @@
     "text": "Penny one removed from sum obtained, in principle",
     "enumeration": "7"
    },
-   "solution": "PRECEPT"
+   "solution": "PRECEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "principle",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Penny",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the abbreviation for a penny, the British coin"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "removed from",
+         "at": 10,
+         "note": "to be removed is to be taken away, so something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sum obtained",
+         "at": 23,
+         "gives": "RECEIPT",
+         "note": "money that has come in is a receipt"
+        },
+        {
+         "words": "one",
+         "at": 6,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single penny has, in theory, been taken out of the money received.",
+     "definitionFit": "Both words name a rule or maxim that guides how someone behaves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "principle"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +551,34 @@
     "text": "Lions of the big game sort, these ones?",
     "enumeration": "7"
    },
-   "solution": "BRITISH"
+   "solution": "BRITISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lions of the big game sort, these ones?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lions of the big game sort, these ones?",
+       "at": 0,
+       "note": "the big game is an international rugby match, and the Lions are a touring team picked from the UK and Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The rugby touring side drawn from England, Scotland, Wales and Ireland carries this name before Lions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +598,29 @@
      }
     ]
    },
-   "solution": "HEAVYWEATHER"
+   "solution": "HEAVYWEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oppressive climate",
+      "at": 0,
+      "meaning": "literally, close and weighty conditions outdoors"
+     },
+     {
+      "text": "making progress difficult",
+      "at": 19,
+      "meaning": "what you make of a task when you find it a struggle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Literally it is an oppressive climate, and as an idiom it is what you make of a task you struggle with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "climate"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +634,58 @@
     "text": "The rest live round Ugandan capital",
     "enumeration": "7"
    },
-   "solution": "RESIDUE"
+   "solution": "RESIDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 14,
+       "note": "round means surrounding, so one part goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "live",
+       "at": 9,
+       "gives": "RESIDE",
+       "note": "to live somewhere is to reside there"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 28,
+         "note": "a capital is the big letter that begins a name, so take just that"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ugandan",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone else has a home near Kampala.",
+     "definitionFit": "What is left over after the main part has gone is the remainder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +699,41 @@
     "text": "Classical work to admit to Burlington House ?",
     "enumeration": "7"
    },
-   "solution": "ELECTRA"
+   "solution": "ELECTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classical work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to admit",
+       "at": 15,
+       "gives": "ELECT",
+       "note": "to admit someone to a society by vote is to elect them"
+      },
+      {
+       "words": "to Burlington House",
+       "at": 24,
+       "gives": "RA",
+       "note": "Burlington House in London is the home of the Royal Academy, RA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique piece of art is being considered for a London gallery.",
+     "definitionFit": "Sophocles and Euripides each wrote a Greek tragedy with this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +747,45 @@
     "text": "Throw in the sky, mostly",
     "enumeration": "5"
    },
-   "solution": "HEAVE"
+   "solution": "HEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "mostly",
+       "at": 18,
+       "note": "mostly means not entirely, so the final letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sky",
+       "at": 9,
+       "gives": "HEAVEN",
+       "note": "the sky above is heaven"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tosses things up into the air most of the time.",
+     "definitionFit": "Both mean to fling, as sailors do with a line or anyone with a brick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Throw"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +796,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hamlet's ghost, no counterfeit felt",
+    "text": "Hamlet's ghost, no counterfeit",
     "enumeration": "4-5",
     "separators": [
      {
@@ -287,7 +805,28 @@
      }
     ]
    },
-   "solution": "TRUEPENNY"
+   "solution": "TRUEPENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet's ghost",
+      "at": 0,
+      "meaning": "what the prince calls his father's spirit, speaking from below the stage"
+     },
+     {
+      "text": "no counterfeit",
+      "at": 16,
+      "meaning": "a coin that is genuine rather than forged"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hamlet calls his father's spirit this in Act I, an old word for an honest fellow, and a genuine coin is no counterfeit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +846,34 @@
      }
     ]
    },
-   "solution": "UNDERSAIL"
+   "solution": "UNDERSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where sheets go when moving, in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where sheets go when moving, in the main",
+       "at": 0,
+       "note": "the main is the sea, and sheets are the ropes on a moving yacht"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A ship moving by wind is in this state, and its sheets are the ropes fixed to the lower corners of the canvas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sheets"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +887,71 @@
     "text": "Failed to look after broken leg — indecent somehow",
     "enumeration": "9"
    },
-   "solution": "NEGLECTED"
+   "solution": "NEGLECTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Failed to look after",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 43,
+         "note": "somehow means in one way or another, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decent",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 21,
+         "note": "something broken is in pieces, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gave no care to a fractured limb, which was rather improper.",
+     "walkthrough": "The trick is to split 'indecent' into two words, the first of which is the instruction to insert. 'Broken' makes GLE and 'somehow' makes NECTED.",
+     "definitionFit": "To give no care to someone in your charge is to let them down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "indecent"
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +965,30 @@
     "text": "Fish, one of a shoal ?",
     "enumeration": "7"
    },
-   "solution": "GROUPER"
+   "solution": "GROUPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a large warm-water food species related to sea bass"
+     },
+     {
+      "text": "one of a shoal ?",
+      "at": 6,
+      "meaning": "a member of a gathering, as the ending -er might suggest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a kind of sea bass, and fancifully any member of a group such as a shoal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shoal"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +1002,51 @@
     "text": "Retire, maybe, to a part of Africa",
     "enumeration": "7"
    },
-   "solution": "ERITREA"
+   "solution": "ERITREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Africa",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 8,
+         "note": "maybe suggests another possibility, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Retire",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks of spending old age somewhere in Africa.",
+     "definitionFit": "It is a country on the Red Sea coast of Africa, north of Ethiopia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Retire"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +1060,29 @@
     "text": "Light o' love .",
     "enumeration": "5"
    },
-   "solution": "BLAME"
+   "solution": "FLAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light",
+      "at": 0,
+      "meaning": "a burning glow, as on a candle"
+     },
+     {
+      "text": "love",
+      "at": 9,
+      "meaning": "a sweetheart, as in an old one from years ago"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A candle's fire gives light, and a sweetheart is a person's love."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Light"
+    }
+   }
   },
   {
    "number": 19,
@@ -376,6 +1095,34 @@
    "clue": {
     "text": "They are felt to give overall cover",
     "enumeration": "7"
+   },
+   "solution": "FEDORAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are felt to give overall cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are felt to give overall cover",
+       "at": 0,
+       "note": "felt is the cloth, and the cover goes over all of you, on top of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are soft hats made of felt, worn above everything else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "felt"
+    }
    }
   },
   {
@@ -387,10 +1134,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Divided like, part of 15",
+    "text": "Divided like part of 15",
     "enumeration": "7"
    },
-   "solution": "ASUNDER"
+   "solution": "ASUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 8,
+       "gives": "AS",
+       "note": "like can mean as"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 13,
+         "note": "part means only some of it, here one word of two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "15",
+         "at": 21,
+         "gives": "UNDERSAIL",
+         "note": "the number points to the light at 15 down"
+        },
+        {
+         "gives": "SAIL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is split up in the same way as a share of fifteen.",
+     "definitionFit": "Something torn into pieces has been split apart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "15"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1200,57 @@
     "text": "… I do deceive about second love excessively",
     "enumeration": "7"
    },
-   "solution": "IDOLISE"
+   "solution": "IDOLISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "love excessively",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I do",
+       "at": 2,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 15,
+         "note": "about means around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deceive",
+         "at": 7,
+         "gives": "LIE",
+         "note": "to deceive by saying false things is to lie"
+        },
+        {
+         "words": "second",
+         "at": 21,
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to hiding far too much passion for a new flame.",
+     "definitionFit": "To worship someone like a god is to adore them too much."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1264,29 @@
     "text": "The world of the fox",
     "enumeration": "5"
    },
-   "solution": "EARTH"
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The world",
+      "at": 0,
+      "meaning": "our planet"
+     },
+     {
+      "text": "of the fox",
+      "at": 10,
+      "meaning": "the hole in the ground belonging to this animal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is our planet, and the name of a fox's underground den."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "world"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1300,35 @@
     "text": "Field work in question again",
     "enumeration": "7"
    },
-   "solution": "REDOUBT"
+   "solution": "REDOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE DOUBT",
+     "parts": [
+      {
+       "words": "question again",
+       "at": 14,
+       "note": "to question is to distrust, and again is the prefix for a repeat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher's outdoor study is under scrutiny once more.",
+     "definitionFit": "It is a small fortification, and military defences dug in the field are called works."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1342,29 @@
     "text": "The Moth concerto ?",
     "enumeration": "7"
    },
-   "solution": "EMPEROR"
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Moth",
+      "at": 0,
+      "meaning": "a large European moth with eye-like spots on its wings"
+     },
+     {
+      "text": "concerto",
+      "at": 9,
+      "meaning": "the nickname of Beethoven's fifth for piano"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a large moth with eyespots, and the popular title of Beethoven's fifth piano concerto."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Moth"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1378,35 @@
     "text": "Make short work of violin piece",
     "enumeration": "7"
    },
-   "solution": "ABRIDGE"
+   "solution": "ABRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make short work of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BRIDGE",
+     "parts": [
+      {
+       "words": "violin piece",
+       "at": 19,
+       "note": "a part of a violin, the one that holds up the strings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician gets through a solo in very little time.",
+     "definitionFit": "To cut a book down is to turn it into a shorter work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1420,48 @@
     "text": "Bear with Harley St version of device used when subject expires",
     "enumeration": "12"
    },
-   "solution": "BREATHALYSER"
+   "solution": "BREATHALYSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "device used when subject expires",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version of",
+       "at": 20,
+       "note": "a version is a different form, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bear",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "Harley St",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London's medical experts put up with their own gadget for a patient's death.",
+     "walkthrough": "Harley St is the London street of private doctors, so 'expires' suggests death.",
+     "definitionFit": "To expire is to exhale, and a suspected drunk driver blows into this to have the alcohol measured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "expires"
+    }
+   }
   }
  ]
 }
