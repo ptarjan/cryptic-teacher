@@ -52,8 +52,8 @@ end with the confidence line: no summary, no further pass.
 3. **Last few.** When the crossings refuse a parse, the parse is wrong.
 
 The check misses two wrong answers sharing a crossing letter, and an answer
-fitting letters without wordplay: an unparsed answer is suspect. A half-parse counts as unparsed: each half of a double
-definition must define the answer alone.
+fitting letters without wordplay: an unparsed answer is suspect. A half-parse is unparsed: each half of a double
+definition must define the answer alone; a homophone needs a second, differently spelled word.
 ## Confidence
 
 Your final message is one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:
