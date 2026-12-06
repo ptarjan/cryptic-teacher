@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "DISBARRED",
    "2-down": "STATURE",
@@ -59,6 +59,9 @@
    "28-across": "STERNPOST"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +75,54 @@
     "text": "This lawyer was thrown out of underworld pub by communist",
     "enumeration": "9"
    },
-   "solution": "DISBARRED"
+   "solution": "DISBARRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This lawyer was thrown out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 45,
+       "note": "by means alongside, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underworld",
+       "at": 30,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the god of the dead and his realm"
+      },
+      {
+       "words": "pub",
+       "at": 41,
+       "gives": "BAR",
+       "note": "a pub is a bar"
+      },
+      {
+       "words": "communist",
+       "at": 48,
+       "gives": "RED",
+       "note": "a communist is called a red, from the colour of the flag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer is ejected from a gangsters' drinking den by a left-winger.",
+     "definitionFit": "A barrister expelled from the profession, and so no longer allowed to practise, has suffered this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
+   }
   },
   {
    "number": 1,
@@ -91,6 +141,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEWET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nominally Christian S. African rebel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nominally Christian S. African rebel",
+       "at": 0,
+       "note": "nominally means by name: look for a Boer general whose first name was Christiaan"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Nominally' suggests a lukewarm believer, but it points to the rebel's first name.",
+     "definitionFit": "Christiaan de Wet was a Boer general who led a rebellion in South Africa in 1914."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nominally"
+    }
    }
   },
   {
@@ -105,7 +184,47 @@
     "text": "Height of carving is about right",
     "enumeration": "7"
    },
-   "solution": "STATURE"
+   "solution": "STATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Height",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "carving",
+       "at": 10,
+       "gives": "STATUE",
+       "note": "a statue can be a carving, in stone or wood"
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sculpture is roughly as tall as it should be.",
+     "definitionFit": "A person's natural standing tallness is meant by both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +238,41 @@
     "text": "For starters it is an apt if unusual form",
     "enumeration": "9"
    },
-   "solution": "ANTIPASTI"
+   "solution": "ANTIPASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For starters",
+      "at": 0,
+      "note": "this stands for dishes served for starters, at the beginning of a meal"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "if unusual form",
+       "at": 26,
+       "note": "an unusual form is a strange arrangement, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it is an apt",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To begin with, the form is suitable, though out of the ordinary.",
+     "definitionFit": "Italian hors d'oeuvres are served for the first course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "starters"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +286,28 @@
     "text": "Sending down stonework roughly finished",
     "enumeration": "11"
    },
-   "solution": "RUSTICATION"
+   "solution": "RUSTICATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sending down",
+      "at": 0,
+      "meaning": "expelling a student from an English university, for a time or for good"
+     },
+     {
+      "text": "stonework roughly finished",
+      "at": 13,
+      "meaning": "masonry whose blocks are left with a rough face and deep joints"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Oxford and Cambridge use the word for suspending a student, and architects for masonry left with a rough face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +321,35 @@
     "text": "Partitioned godown ?",
     "enumeration": "3"
    },
-   "solution": "DIP"
+   "solution": "DIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partitioned godown ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Partitioned godown ?",
+       "at": 0,
+       "note": "a godown is a warehouse in Asia, but split the word into two parts and it becomes a verb phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Partitioned' tells you to put a wall through 'godown', leaving 'go down'.",
+     "definitionFit": "Splitting 'godown' leaves 'go down', meaning to sink or drop lower, as a road or the sun can."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "godown"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +363,41 @@
     "text": "Graduates in charge of English form",
     "enumeration": "5"
    },
-   "solution": "BASIC"
+   "solution": "BASIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English form",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Graduates",
+       "at": 0,
+       "gives": "BAS",
+       "note": "BAs are Bachelors of Arts, people holding a first degree"
+      },
+      {
+       "words": "in charge",
+       "at": 10,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "University-educated teachers are running a school class in English.",
+     "walkthrough": "'Form' looks like a school class, but here it means a variety of the language.",
+     "definitionFit": "Ogden's simplified version of the language, with a vocabulary of only 850 words, was called Basic English."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 6,
@@ -175,7 +411,52 @@
     "text": "Uppish girl born to a title",
     "enumeration": "5"
    },
-   "solution": "BARON"
+   "solution": "BARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a title",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "born",
+       "at": 12,
+       "gives": "B"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Uppish",
+         "at": 0,
+         "note": "in a down clue, moving upwards means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 7,
+         "gives": "NORA",
+         "note": "Nora is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snooty young woman comes from a noble family.",
+     "definitionFit": "It is a rank of the nobility, the lowest in the British peerage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Uppish"
+    }
+   }
   },
   {
    "number": 7,
@@ -186,7 +467,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Weather forecast for fiesta variable-right but 'wrong",
+    "text": "Weather forecast for fiesta — variable — right but wrong",
     "enumeration": "3,4",
     "separators": [
      {
@@ -195,7 +476,55 @@
      }
     ]
    },
-   "solution": "SETFAIR"
+   "solution": "SETFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weather forecast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variable",
+         "at": 30,
+         "note": "something variable is liable to change, so the letters are rearranged"
+        },
+        {
+         "text": "but wrong",
+         "at": 47,
+         "note": "wrong means not in the correct order, confirming that the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fiesta",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 41,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The outlook for festival day was changeable, and the forecasters managed to be both right and mistaken.",
+     "definitionFit": "This phrase, marked on a barometer, predicts settled fine conditions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "variable"
+    }
+   }
   },
   {
    "number": 8,
@@ -209,7 +538,28 @@
     "text": "Acknowledged what the old king did",
     "enumeration": "9"
    },
-   "solution": "CONFESSED"
+   "solution": "CONFESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acknowledged",
+      "at": 0,
+      "meaning": "owned up to something, or admitted it"
+     },
+     {
+      "text": "what the old king did",
+      "at": 13,
+      "meaning": "think of the Anglo-Saxon king Edward and the nickname that tells you his habit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To admit a fault is the ordinary sense; King Edward, who died in 1066, is known as the Confessor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -223,7 +573,64 @@
     "text": "Artist enters with second production of Ghosts",
     "enumeration": "7"
    },
-   "solution": "WRAITHS"
+   "solution": "WRAITHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghosts",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "production of",
+       "at": 26,
+       "note": "a production is something put together, so the parts are assembled into the whole"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enters",
+         "at": 7,
+         "note": "to enter is to go inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "with",
+         "at": 14
+        },
+        {
+         "words": "Artist",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "second",
+       "at": 19,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer comes on stage in a repeat staging of Ibsen's play Ghosts.",
+     "walkthrough": "'With' looks like a joining word but is spelt out. 'Enters' puts RA inside it, and 'production of' says the parts assemble into the definition.",
+     "definitionFit": "Both words name spectral apparitions of the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +644,28 @@
     "text": "Supporter of Cromwell, like Captain Miles Standish",
     "enumeration": "7"
    },
-   "solution": "PURITAN"
+   "solution": "PURITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter of Cromwell",
+      "at": 0,
+      "meaning": "someone of the strict Protestant party that backed Parliament in the English Civil War"
+     },
+     {
+      "text": "like Captain Miles Standish",
+      "at": 23,
+      "meaning": "of the same religious stamp as the Mayflower colony's military leader"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Strict Protestants backed Oliver Cromwell in the Civil War, and the word also describes the Mayflower colonists, whose soldier was Standish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -251,7 +679,28 @@
     "text": "Stout fellow played to win",
     "enumeration": "5"
    },
-   "solution": "TRUMP"
+   "solution": "TRUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stout fellow",
+      "at": 0,
+      "meaning": "old-fashioned slang for a thoroughly reliable, good-hearted person"
+     },
+     {
+      "text": "played to win",
+      "at": 13,
+      "meaning": "describes a card from the master suit, laid down to take the trick"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dated slang for a dependable good sort, and also the master-suit card that takes a trick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +714,44 @@
     "text": "Stupid mix-up by Tess and Annie",
     "enumeration": "9"
    },
-   "solution": "INSENSATE"
+   "solution": "INSENSATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mix-up by",
+       "at": 7,
+       "note": "a mix-up is a muddle, so the letters that follow are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tess",
+       "at": 17
+      },
+      {
+       "words": "Annie",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two women named Tess and Annie have made a silly muddle.",
+     "definitionFit": "Someone lacking sense or understanding is foolish, an older meaning of the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mix-up"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +765,40 @@
     "text": "To see corpse distressed viewer",
     "enumeration": "11"
    },
-   "solution": "STEREOSCOPE"
+   "solution": "STEREOSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "viewer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distressed",
+       "at": 14,
+       "note": "distressed means thrown into disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To see corpse",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An onlooker was upset at the sight of a dead body.",
+     "definitionFit": "It is an optical device that shows two pictures as a single image in depth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "viewer"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +812,28 @@
     "text": "Whisky or old port ?",
     "enumeration": "3"
    },
-   "solution": "RYE"
+   "solution": "RYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whisky",
+      "at": 0,
+      "meaning": "a spirit distilled from a particular cereal, popular in America"
+     },
+     {
+      "text": "old port ?",
+      "at": 10,
+      "meaning": "a Sussex town that was once a harbour and is now inland"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An American spirit made from the cereal, and a town in Sussex, once a harbour linked with the Cinque Ports, now stranded inland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -313,7 +853,41 @@
      }
     ]
    },
-   "solution": "RUMRUNNER"
+   "solution": "RUMRUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who smuggled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the odd",
+       "at": 17,
+       "gives": "RUM",
+       "note": "rum is British slang for odd or strange"
+      },
+      {
+       "words": "water-fowl",
+       "at": 25,
+       "gives": "RUNNER",
+       "note": "a runner is a breed of upright duck, and an old name for the water rail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smuggler brought in the occasional duck.",
+     "definitionFit": "Such a person carried illicit liquor, as during American Prohibition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 15,
@@ -327,7 +901,43 @@
     "text": "Playthings hidden in Dora's basket",
     "enumeration": "11"
    },
-   "solution": "SKATEBOARDS"
+   "solution": "SKATEBOARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playthings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hidden in",
+       "at": 11,
+       "note": "the letters wanted are concealed, not in plain order, and must be sorted out of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dora's basket",
+       "at": 21,
+       "gives": "DORASBASKET",
+       "note": "taken as written, eleven letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dora has tucked some toys away in her basket.",
+     "walkthrough": "'Hidden in' wants to be a hidden word, but no run of letters fits: it signals an anagram of all eleven letters.",
+     "definitionFit": "Wheeled boards that youngsters ride for fun are toys of a sort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
+   }
   },
   {
    "number": 16,
@@ -338,10 +948,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Does, animal yearn for battle.? '",
+    "text": "Does animal yearn for battle?",
     "enumeration": "9"
    },
-   "solution": "OTTERBURN"
+   "solution": "OTTERBURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Does animal",
+       "at": 0,
+       "gives": "OTTER",
+       "note": "an otter is a river animal; the question form only smooths the sentence"
+      },
+      {
+       "words": "yearn",
+       "at": 12,
+       "gives": "BURN",
+       "note": "to burn for something is to long for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is the beast longing for a fight?",
+     "definitionFit": "The Scots beat the English there in Northumberland in 1388, a fight famous in ballads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 17,
@@ -355,7 +999,33 @@
     "text": "Laurence's Italian version, so-called",
     "enumeration": "11"
    },
-   "solution": "MAGNIFICENT"
+   "solution": "MAGNIFICENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laurence's Italian version, so-called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Laurence's Italian version, so-called",
+       "at": 0,
+       "note": "put the first name into Italian and think of the Medici ruler of Florence, then of the title he was known by"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Italian for Laurence is Lorenzo, and the famous one is Lorenzo de' Medici, patron of Renaissance Florence.",
+     "definitionFit": "Lorenzo de' Medici was known as il Magnifico, which in English became Lorenzo the Magnificent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -369,7 +1039,42 @@
     "text": "Partly causing a stricture of the stomach",
     "enumeration": "7"
    },
-   "solution": "GASTRIC"
+   "solution": "GASTRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the stomach",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Partly",
+       "at": 0,
+       "note": "Partly says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "causing a stricture",
+       "at": 7,
+       "gives": "GASTRIC",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is helping to narrow the patient's belly.",
+     "definitionFit": "This medical adjective relates to the belly, as in digestive juices or ulcers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Partly"
+    }
+   }
   },
   {
    "number": 19,
@@ -383,7 +1088,28 @@
     "text": "One way to pay for fish",
     "enumeration": "3"
    },
-   "solution": "COD"
+   "solution": "COD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way to pay",
+      "at": 0,
+      "meaning": "handing over the cash when the goods arrive, as three initials"
+     },
+     {
+      "text": "fish",
+      "at": 19,
+      "meaning": "a common white sea species, often served with chips"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cash on delivery is abbreviated to these letters, which also name the white fish sold with chips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -394,10 +1120,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "New. World city of elegance ere now",
+    "text": "New World city of elegance ere now",
     "enumeration": "7"
    },
-   "solution": "CHICAGO"
+   "solution": "CHICAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New World city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "elegance",
+       "at": 18,
+       "gives": "CHIC",
+       "note": "chic is stylishness"
+      },
+      {
+       "words": "ere now",
+       "at": 27,
+       "gives": "AGO",
+       "note": "ago means before the present"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American city used to be stylish.",
+     "definitionFit": "It is the metropolis on Lake Michigan in Illinois, so in the Americas."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -411,7 +1170,34 @@
     "text": "Nursing sisters kept in order",
     "enumeration": "9"
    },
-   "solution": "URSULINES"
+   "solution": "URSULINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nursing sisters kept in order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nursing sisters kept in order",
+       "at": 0,
+       "note": "these sisters are nuns, and the order is a religious one rather than tidiness or discipline"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British hospitals a sister is a senior nurse, which makes 'kept in order' sound like ward discipline.",
+     "definitionFit": "Nuns of a Catholic order named after St Ursula, founded for teaching girls and caring for the sick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 21,
@@ -422,10 +1208,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Wholly' (might 'one say ?) insecure",
+    "text": "Wholly (might one say?) insecure",
     "enumeration": "5"
    },
-   "solution": "LEAKY"
+   "solution": "LEAKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wholly (might one say?)",
+      "at": 0,
+      "meaning": "say 'wholly' and it sounds like 'holey', meaning full of holes"
+     },
+     {
+      "text": "insecure",
+      "at": 24,
+      "meaning": "not tight, as of a vessel that lets its contents out or an office that lets out secrets"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'Wholly' sounds like 'holey', which describes a bucket that lets water out; an insecure organisation lets out secrets in the same way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -439,7 +1246,43 @@
     "text": "Breed fishes, say",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAISE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 14,
+       "note": "say means speak it, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fishes",
+       "at": 6,
+       "gives": "RAYS",
+       "note": "rays are flat-bodied sea fishes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Run a fish farm, for example.",
+     "definitionFit": "To rear livestock is to bring animals up, as a farmer does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 23,
@@ -450,10 +1293,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Turnout always tiptop ?'",
+    "text": "Turnout always tiptop?",
     "enumeration": "5"
    },
-   "solution": "EVERT"
+   "solution": "EVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turnout",
+      "at": 0,
+      "note": "read it as two words, a verb: to turn out"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "always",
+       "at": 8,
+       "gives": "EVER",
+       "note": "ever means always, as in 'ever faithful'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 18,
+         "note": "split it as 'tip top': the tip of the word 'top' is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tip",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's appearance is never less than immaculate.",
+     "definitionFit": "Split as 'turn out', it means to turn something outwards or inside out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turnout"
+    }
+   }
   },
   {
    "number": 24,
@@ -467,7 +1355,34 @@
     "text": "Non-existent Buddhist state",
     "enumeration": "7"
    },
-   "solution": "NIRVANA"
+   "solution": "NIRVANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Non-existent Buddhist state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Non-existent Buddhist state",
+       "at": 0,
+       "note": "the state is a spiritual condition rather than a country, one in which individual existence ends"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a fictional country such as Shangri-La; the 'state' is one of being, or of not being.",
+     "definitionFit": "In Buddhism it is the extinction of individual existence and desire, a state of non-being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 25,
@@ -481,7 +1396,33 @@
     "text": "Bumble's Law",
     "enumeration": "3"
    },
-   "solution": "ASS"
+   "solution": "ASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bumble's Law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bumble's Law",
+       "at": 0,
+       "note": "Mr Bumble is the beadle in Oliver Twist; recall what he said the law was"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Told that the law supposes a wife acts under her husband's direction, Dickens's Mr Bumble gives his famous opinion of it.",
+     "definitionFit": "In Dickens's Oliver Twist, Mr Bumble declares that 'the law is a ass, a idiot'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -495,7 +1436,35 @@
     "text": "Commence layer-propagation",
     "enumeration": "7"
    },
-   "solution": "OVULATE"
+   "solution": "OVULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commence layer-propagation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Commence layer-propagation",
+       "at": 0,
+       "note": "the layer is a female that lays, such as a hen, rather than a gardener's pegged-down shoot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Gardeners propagate plants by layering, pegging down a shoot to root, but this 'layer' is one that lays eggs.",
+     "definitionFit": "Releasing an egg is the first stage of reproduction for a hen or other female."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "layer-propagation"
+    }
+   }
   },
   {
    "number": 27,
@@ -509,7 +1478,35 @@
     "text": "Did Logan give name to these mountains ?",
     "enumeration": "5"
    },
-   "solution": "ROCKY"
+   "solution": "ROCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Logan give name to these mountains ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did Logan give name to these mountains ?",
+       "at": 0,
+       "note": "a logan is a huge balanced stone that sways at a touch, so ask what adjective would suit it, and which North American range"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mount Logan is Canada's highest peak, which makes Logan sound like an explorer; a logan-stone is a boulder so balanced that it sways.",
+     "definitionFit": "The North American range is the Rocky Mountains, and a logan, or rocking-stone, could fairly be called by the same adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Logan"
+    }
+   }
   },
   {
    "number": 28,
@@ -529,7 +1526,42 @@
      }
     ]
    },
-   "solution": "STERNPOST"
+   "solution": "STERNPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on board",
+      "at": 15,
+      "note": "this stands for something found on board a ship"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grim",
+       "at": 0,
+       "gives": "STERN",
+       "note": "grim means stern, as of a forbidding face"
+      },
+      {
+       "words": "situation",
+       "at": 5,
+       "gives": "POST",
+       "note": "a situation is a job or post, as in 'situations vacant'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are looking bleak for everyone on the ship.",
+     "definitionFit": "It is the upright timber at a ship's rear that carries the rudder, so it is found aboard."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "situation"
+    }
+   }
   }
  ]
 }
