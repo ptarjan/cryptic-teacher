@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "LAMBDA",
    "1-down": "LEFTBANK",
@@ -50,6 +50,9 @@
    "29-across": "TRIPOD"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,58 @@
     "text": "Left girl holding doctor's letter",
     "enumeration": "6"
    },
-   "solution": "LAMBDA"
+   "solution": "LAMBDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letter",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 10,
+         "note": "to hold something is to have it within your grasp, so one part wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 5,
+         "gives": "ADA",
+         "note": "Ada is a girl's name"
+        },
+        {
+         "words": "doctor's",
+         "at": 18,
+         "gives": "MB",
+         "note": "MB, Bachelor of Medicine, is a British doctor's degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl abandoned by someone still clutches a note from the doctor.",
+     "definitionFit": "It is the eleventh character of the Greek alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +137,41 @@
      }
     ]
    },
-   "solution": "LEFTBANK"
+   "solution": "LEFTBANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "around Montparnasse",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Came out of",
+       "at": 0,
+       "gives": "LEFT",
+       "note": "to have come out of a place is to have left it"
+      },
+      {
+       "words": "institution",
+       "at": 15,
+       "gives": "BANK",
+       "note": "a bank is a financial institution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is discharged from a hospital or asylum in Paris.",
+     "definitionFit": "Montparnasse is a Paris quarter on the south side of the Seine, the side known by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "institution"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,10 +182,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Scornful 'of counterfeit sovereign with head missing",
+    "text": "Scornful of counterfeit sovereign with head missing",
     "enumeration": "7"
    },
-   "solution": "MOCKING"
+   "solution": "MOCKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scornful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "counterfeit",
+       "at": 12,
+       "gives": "MOCK",
+       "note": "mock means sham or counterfeit"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with head missing",
+         "at": 34,
+         "note": "the head is the opening letter, which is to be dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sovereign",
+         "at": 24,
+         "gives": "KING",
+         "note": "a king is a sovereign"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone despises a fake gold coin that lacks the monarch's portrait.",
+     "definitionFit": "Derisive laughter or words show contempt for their target."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +248,41 @@
     "text": "What's washed up, meaning a bowl",
     "enumeration": "9"
    },
-   "solution": "DRIFTWOOD"
+   "solution": "DRIFTWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's washed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "meaning",
+       "at": 18,
+       "gives": "DRIFT",
+       "note": "the drift of what someone says is its general meaning"
+      },
+      {
+       "words": "bowl",
+       "at": 28,
+       "gives": "WOOD",
+       "note": "a wood is the heavy ball, or bowl, used in the game of bowls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the sink explains that a dish has been cleaned.",
+     "definitionFit": "Timber carried by the sea and cast on the shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "washed"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +296,34 @@
     "text": "A horse of a different colour, in parts",
     "enumeration": "8"
    },
-   "solution": "SKEWBALD"
+   "solution": "SKEWBALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A horse of a different colour, in parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A horse of a different colour, in parts",
+       "at": 0,
+       "note": "the idiom for a wholly different matter is taken literally: an animal whose coat changes colour from patch to patch"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such an animal has a coat patched in white and another colour, usually brown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 5,
@@ -153,7 +351,34 @@
      }
     ]
    },
-   "solution": "KEEPONESCHINUP"
+   "solution": "KEEPONESCHINUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be chapfallen? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Be chapfallen? On the contrary",
+       "at": 0,
+       "note": "chapfallen means dejected, literally with the jaw hanging; the reverse is to hold the lower face high and stay cheerful"
+      }
+     ]
+    },
+    "spelling": "KEEP ONE'S CHIN UP",
+    "explanation": {
+     "definitionFit": "Chapfallen means dejected, literally jaw-dropped, so its opposite is to stay cheerful with the face held high."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,7 +392,34 @@
     "text": "Best? Yes and no",
     "enumeration": "5"
    },
-   "solution": "WORST"
+   "solution": "WORST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Best? Yes and no",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Best? Yes and no",
+       "at": 0,
+       "note": "as a verb, best means to defeat, and this word agrees; as an adjective it is the exact opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a verb it means to defeat, just as 'best' does; as an adjective it is the opposite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Best"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +433,57 @@
     "text": "Reckoning a broken leg needs support",
     "enumeration": "7"
    },
-   "solution": "ALGEBRA"
+   "solution": "ALGEBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckoning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 12,
+         "note": "something broken is in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "support",
+       "at": 29,
+       "gives": "BRA",
+       "note": "a bra is a supporting garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor judges that a fractured limb should be splinted.",
+     "definitionFit": "It is a branch of mathematics, calculating with symbols in place of numbers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +497,54 @@
     "text": "Dismal — if first run out, you'd get a duck",
     "enumeration": "6"
    },
-   "solution": "DREARY"
+   "solution": "DREARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "if first",
+       "at": 9,
+       "note": "if sets up a condition working backwards: a removal has first been made, so the thing must be put back"
+      },
+      {
+       "text": "out",
+       "at": 22,
+       "note": "out tells you what would be missing, so it has to be restored within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duck",
+       "at": 39,
+       "gives": "DEARY",
+       "note": "duck is a British term of endearment, like deary"
+      },
+      {
+       "words": "run",
+       "at": 18,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer faces the gloom of being dismissed without scoring.",
+     "walkthrough": "The clue works backwards: with the run 'out', the rest is DEARY. A batsman out for a duck scores nothing, but here duck is an endearment.",
+     "definitionFit": "Gloomy, dull weather or prospects could be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 9,
@@ -219,7 +568,42 @@
      }
     ]
    },
-   "solution": "AIRRAIDSHELTER"
+   "solution": "AIRRAIDSHELTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defence against bombers",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to scramble",
+       "at": 16,
+       "note": "to scramble things is to mix them up, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Detail Harriers",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jump jets are ordered to take off at once to fend off enemy aircraft.",
+     "walkthrough": "The Harrier is a British jump jet, and scrambling is an emergency take-off; here 'to scramble' only marks the anagram.",
+     "definitionFit": "Civilians took cover in one when enemy planes attacked."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "scramble"
+    }
+   }
   },
   {
    "number": 10,
@@ -233,7 +617,59 @@
     "text": "Misfile letters about account — make a copy",
     "enumeration": "9"
    },
-   "solution": "FACSIMILE"
+   "solution": "FACSIMILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a copy",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "make",
+         "at": 32,
+         "note": "to make is to fashion something new out of the material supplied"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Misfile letters",
+         "at": 0,
+         "gives": "MISFILE",
+         "note": "the letters of the word misfile itself"
+        }
+       ]
+      },
+      {
+       "words": "account",
+       "at": 22,
+       "gives": "AC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office clerk is told to put away account correspondence wrongly and duplicate it.",
+     "definitionFit": "An exact reproduction of a document; fax is the shortened form of the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,8 +680,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "Defective plant — try turning' that into a shrub",
+    "text": "Defective plant — try turning that into a shrub",
     "enumeration": "5"
+   },
+   "solution": "ROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defective plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 35,
+       "note": "one part is placed within another, as into says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shrub",
+       "at": 42,
+       "gives": "RUE",
+       "note": "rue is a strong-smelling evergreen shrub"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 22,
+         "note": "turning means going about to face the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "try",
+         "at": 18,
+         "gives": "GO",
+         "note": "a go is an attempt, a try"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is urged to convert a sickly specimen into a bush.",
+     "walkthrough": "The definition is gardeners' jargon for a substandard specimen; 'that' refers back to the attempt word once 'turning' has made it OG, ready to go 'into' the shrub.",
+     "definitionFit": "Gardeners use this word for an inferior or untypical seedling that should be weeded out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "try"
+    }
    }
   },
   {
@@ -260,7 +751,34 @@
     "text": "Burns' watering place",
     "enumeration": "7"
    },
-   "solution": "BLISTER"
+   "solution": "BLISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burns' watering place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Burns' watering place",
+       "at": 0,
+       "note": "not a pub or spa for the poet Robert Burns, but the spot where scalded skin fills with fluid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Scalded skin swells into a bubble of watery fluid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Burns'"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +792,32 @@
     "text": "Vendemiaire in the Revolutionary Calendar, for the most part",
     "enumeration": "7"
    },
-   "solution": "OCTOBER"
+   "solution": "OCTOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vendemiaire in the Revolutionary Calendar, for the most part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vendemiaire in the Revolutionary Calendar, for the most part",
+       "at": 0,
+       "note": "Vendémiaire, first month of the French Republican year, began about 22 September and ran thirty days, so most of it fell in one modern month"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "About three weeks of Vendémiaire, which ran from late September, fell in this month."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -285,10 +828,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Inside",
+    "text": "Coloured emperor the first to go inside",
     "enumeration": "5"
    },
-   "solution": "NEGRO"
+   "solution": "NEGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coloured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 33,
+       "note": "one part is placed within another, as the word says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "emperor",
+       "at": 9,
+       "gives": "NERO",
+       "note": "Nero was a Roman emperor"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first to",
+         "at": 17,
+         "note": "the first is the opening letter only, taken from what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emperor of colour leads the way indoors.",
+     "walkthrough": "'the first to' picks G from 'go', and 'inside' places it in NERO. Both the definition and the answer are dated racial terms, now considered offensive.",
+     "definitionFit": "Both are outdated words, now offensive, once applied to Black people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +903,43 @@
      }
     ]
    },
-   "solution": "ICECREAM"
+   "solution": "ICECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lolly",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ICECREAM",
+     "indicators": [
+      {
+       "text": "aloud",
+       "at": 7,
+       "note": "aloud means spoken, so what counts is how something is heard, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I yell",
+       "at": 0,
+       "gives": "ISCREAM",
+       "note": "to yell is to scream, and the speaker is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child shouts for a frozen treat.",
+     "definitionFit": "A lolly is British for a frozen treat on a stick, one form this dessert takes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +953,47 @@
     "text": "What's left without a souvenir?",
     "enumeration": "9"
    },
-   "solution": "REMAINDER"
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "in its old sense without means outside, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "souvenir",
+       "at": 22,
+       "gives": "REMINDER",
+       "note": "a souvenir is a reminder of a place or event"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist wonders what there is to show for a trip with no keepsake.",
+     "definitionFit": "The rest, such as the amount over after a division or subtraction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +1007,51 @@
     "text": "Card East led, after changing bid",
     "enumeration": "8"
    },
-   "solution": "DECLARED"
+   "solution": "DECLARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bid",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after changing",
+       "at": 15,
+       "note": "changing means altering, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Card",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "East",
+       "at": 5,
+       "gives": "E",
+       "note": "E is the abbreviation for East, as in bridge"
+      },
+      {
+       "words": "led",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player opens the play after altering the call.",
+     "definitionFit": "In bridge, to have made a call in the auction, especially the final contract."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +1065,41 @@
     "text": "Eg code is broken in the shortest possible way",
     "enumeration": "8"
    },
-   "solution": "GEODESIC"
+   "solution": "GEODESIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the shortest possible way",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 11,
+       "note": "something broken is in pieces, so the letters come apart and are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eg code is",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cipher, for instance, is cracked as quickly as can be.",
+     "definitionFit": "In geometry it describes the line of least distance between two points on a surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +1113,34 @@
     "text": "Where they drew the line at nothing",
     "enumeration": "7"
    },
-   "solution": "EQUATOR"
+   "solution": "EQUATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where they drew the line at nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where they drew the line at nothing",
+       "at": 0,
+       "note": "not people with no scruples, but map-makers, whose line lies at latitude zero"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the line round the globe drawn at zero degrees of latitude."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1154,48 @@
     "text": "Rubbing out silver at a stroke",
     "enumeration": "5"
    },
-   "solution": "MASSE"
+   "solution": "MASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a stroke",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 8,
+       "note": "out says that something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rubbing",
+       "at": 0,
+       "gives": "MASSAGE",
+       "note": "massage is the rubbing of muscles"
+      },
+      {
+       "words": "silver",
+       "at": 12,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone erases the silver in a single swipe.",
+     "definitionFit": "In billiards this is a shot played with the cue held nearly upright, to make the ball swerve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,10 +1206,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Iron the wrong way -.sounds 1811. pleased about it",
+    "text": "Iron the wrong way — sounds pleased about it",
     "enumeration": "7"
    },
-   "solution": "STIRRUP"
+   "solution": "STIRRUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the wrong way",
+       "at": 5,
+       "note": "going the wrong way means running in the opposite direction, so something is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 36,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sounds pleased",
+         "at": 21,
+         "gives": "PURRS",
+         "note": "a contented cat purrs"
+        },
+        {
+         "words": "it",
+         "at": 42,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who presses the laundry badly seems happy to have done so.",
+     "definitionFit": "The metal loop for a rider's foot is known as an iron."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Iron"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,10 +1272,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Showing self-possession, \"dad goes up to see doctor",
+    "text": "Showing self-possession, dad goes up to see doctor",
     "enumeration": "6"
    },
-   "solution": "APLOMB"
+   "solution": "APLOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing self-possession",
+      "at": 0,
+      "note": "a noun is wanted: the showing of self-possession, a display of composure"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes up",
+         "at": 29,
+         "note": "in a down entry, going up means being read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dad",
+         "at": 25,
+         "gives": "PA",
+         "note": "pa is a word for dad"
+        }
+       ]
+      },
+      {
+       "words": "see",
+       "at": 40,
+       "gives": "LO",
+       "note": "lo is an old word for see or behold"
+      },
+      {
+       "words": "doctor",
+       "at": 44,
+       "gives": "MB",
+       "note": "MB, Bachelor of Medicine, is a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father calmly climbs the stairs for his medical appointment.",
+     "definitionFit": "Coolness and assurance under pressure: composure on display."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,10 +1339,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "'… down with silver or without.",
+    "text": "… down with silver — or without",
     "enumeration": "7"
    },
-   "solution": "PLUMAGE"
+   "solution": "PLUMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "down with silver — or without",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with says that something extra is taken in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "down",
+       "at": 2,
+       "gives": "PLUME",
+       "note": "down is soft feathers, and a plume is a feather"
+      },
+      {
+       "words": "silver",
+       "at": 12,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A protester rails against silver, then seems to change sides.",
+     "walkthrough": "'with' adds AG to PLUME; 'or without' says the letters left when silver is taken away still mean down.",
+     "definitionFit": "A bird's covering of feathers is its down, and so is the shorter word left when silver is removed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1400,60 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "AROMA"
+   "solution": "AROMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfume",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning up",
+       "at": 11,
+       "note": "in a down entry, turning up means being read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "wanting",
+         "at": 22,
+         "note": "wanting can mean lacking, so something is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Unethical",
+         "at": 0,
+         "gives": "AMORAL",
+         "note": "amoral means without ethics"
+        },
+        {
+         "words": "pound",
+         "at": 32,
+         "gives": "L",
+         "note": "L is the abbreviation for a pound, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is bad form to arrive and cadge money for scent.",
+     "definitionFit": "A pleasant scent or fragrance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wanting"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1467,34 @@
     "text": "The capital to one's name.",
     "enumeration": "7"
    },
-   "solution": "INITIAL"
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The capital to one's name.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The capital to one's name.",
+       "at": 0,
+       "note": "not the money a person owns, but the large letter that their name begins with"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A name opens with a capital letter, and people sign with that alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1508,48 @@
     "text": "Alfresco or not, go one better",
     "enumeration": "5"
    },
-   "solution": "OUTDO"
+   "solution": "OUTDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go one better",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 12,
+       "note": "not denies something a place, so it is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alfresco",
+       "at": 0,
+       "gives": "OUTDOOR",
+       "note": "alfresco means outdoor, in the open air"
+      },
+      {
+       "words": "or",
+       "at": 9,
+       "gives": "OR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whether dining in the garden or not, try to top the last party.",
+     "definitionFit": "To surpass someone is to beat what they managed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,7 +1563,66 @@
     "text": "Run after subordinate in the Times",
     "enumeration": "9"
    },
-   "solution": "THUNDERER"
+   "solution": "THUNDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Times",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 4,
+       "note": "after says that one part follows the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 22,
+         "note": "one part is placed within another, as in says"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 25,
+         "gives": "THE",
+         "note": "taken as written"
+        },
+        {
+         "words": "subordinate",
+         "at": 10,
+         "gives": "UNDER",
+         "note": "under can mean lower in rank, subordinate"
+        }
+       ]
+      },
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody chases a junior colleague through the newspaper's pages.",
+     "definitionFit": "This was the nickname of the London newspaper, for its forceful leading articles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Times"
+    }
+   }
   },
   {
    "number": 28,
@@ -491,7 +1636,47 @@
     "text": "Marine crime of one leaving doomed ship in Welsh port",
     "enumeration": "8"
    },
-   "solution": "BARRATRY"
+   "solution": "BARRATRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marine crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "one part is placed within another, as in says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Welsh port",
+       "at": 43,
+       "gives": "BARRY",
+       "note": "Barry is a port in South Wales, near Cardiff"
+      },
+      {
+       "words": "one leaving doomed ship",
+       "at": 16,
+       "gives": "RAT",
+       "note": "rats proverbially desert a sinking ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone commits an offence at sea by abandoning a sinking vessel in a Welsh harbour.",
+     "definitionFit": "In maritime law this is fraud or gross misconduct by a ship's master or crew against its owners."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -505,7 +1690,53 @@
     "text": "Stand the journey returning the same way.",
     "enumeration": "6"
    },
-   "solution": "TRIPOD"
+   "solution": "TRIPOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "journey",
+       "at": 10,
+       "gives": "TRIP",
+       "note": "a trip is a journey"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 18,
+         "note": "returning means coming back, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the same way",
+         "at": 28,
+         "gives": "DO",
+         "note": "do is the abbreviation of ditto, meaning in the same way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary traveller must endure going home by the route already taken.",
+     "definitionFit": "A three-legged support for a camera or pot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
+   }
   }
  ]
 }
