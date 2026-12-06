@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +44,30 @@
      }
     ]
    },
-   "solution": "CHEWTHEFAT"
+   "solution": "CHEWTHEFAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack Sprat wouldn't",
+      "at": 0,
+      "meaning": "in the nursery rhyme he ate only lean meat, so this is the thing he refused to do at table"
+     },
+     {
+      "text": "gossip",
+      "at": 20,
+      "meaning": "to chat idly with friends"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The nursery-rhyme Jack Sprat 'could eat no fat', so he would never munch it; as an idiom the phrase means to chat idly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gossip"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +81,74 @@
     "text": "After opening of hostilities, endless speech given by Nelson?",
     "enumeration": "7"
    },
-   "solution": "HORATIO"
+   "solution": "HORATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nelson?",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "tells you which part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 6,
+         "note": "the opening is the start, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hostilities",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 30,
+         "note": "endless means without an end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "speech",
+         "at": 38,
+         "gives": "ORATION",
+         "note": "an oration is a formal speech"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once fighting begins, the admiral talks on and on.",
+     "walkthrough": "'opening of' gives the H of 'hostilities'; 'endless' is literal, cutting ORATION to ORATIO, which comes 'After' the H.",
+     "definitionFit": "It is the first name of the British admiral killed at Trafalgar; the question mark signals an example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +162,40 @@
     "text": "Cereal in west requiring high temperature",
     "enumeration": "5"
    },
-   "solution": "WHEAT"
+   "solution": "WHEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cereal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "west",
+       "at": 10,
+       "gives": "W",
+       "note": "W is the compass abbreviation for west"
+      },
+      {
+       "words": "high temperature",
+       "at": 25,
+       "gives": "HEAT",
+       "note": "heat is high temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A western crop needs hot weather to grow.",
+     "definitionFit": "It is a grain crop, the one ground for most bread flour."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +209,41 @@
     "text": "Greedy people make for a large cask",
     "enumeration": "8"
    },
-   "solution": "HOGSHEAD"
+   "solution": "HOGSHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a large cask",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greedy people",
+       "at": 0,
+       "gives": "HOGS",
+       "note": "hogs are people who take more than their share"
+      },
+      {
+       "words": "make for",
+       "at": 14,
+       "gives": "HEAD",
+       "note": "to make for a place is to head there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gluttons rush towards a big barrel of drink.",
+     "definitionFit": "It is a barrel for beer or wine, holding about 50 gallons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +263,46 @@
      }
     ]
    },
-   "solution": "FATALATTRACTION"
+   "solution": "FATALATTRACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfortunately",
+       "at": 28,
+       "note": "suggests things have gone wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fanatic",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "total rat",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A movie buff turns out, sadly, to be a thoroughly nasty person.",
+     "definitionFit": "It is the 1987 thriller starring Glenn Close and Michael Douglas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Film"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,7 +322,42 @@
      }
     ]
    },
-   "solution": "TOPDOG"
+   "solution": "TOPDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dominant one in field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spinner",
+       "at": 23,
+       "gives": "TOP",
+       "note": "a top is a spinning toy"
+      },
+      {
+       "words": "follow closely",
+       "at": 31,
+       "gives": "DOG",
+       "note": "to dog someone is to follow on their heels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best fielder and a slow bowler are told to keep close behind.",
+     "walkthrough": "'field' and 'spinner' suggest cricket, where a spinner is a slow bowler, but this one is a child's toy.",
+     "definitionFit": "It is an idiom for the leader who beats all rivals in some area."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spinner"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +371,28 @@
     "text": "Impish fellow struck in ice hockey game",
     "enumeration": "4"
    },
-   "solution": "PUCK"
+   "solution": "PUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impish fellow",
+      "at": 0,
+      "meaning": "the mischievous sprite of A Midsummer Night's Dream"
+     },
+     {
+      "text": "struck in ice hockey game",
+      "at": 14,
+      "meaning": "the thing that gets hit with the sticks in that sport"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Puck is Shakespeare's mischievous sprite, and also the rubber disc that ice hockey players hit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +406,41 @@
     "text": "Part flour, a little at a time",
     "enumeration": "9"
    },
-   "solution": "PIECEMEAL"
+   "solution": "PIECEMEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little at a time",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Part",
+       "at": 0,
+       "gives": "PIECE",
+       "note": "a piece is a part of something"
+      },
+      {
+       "words": "flour",
+       "at": 5,
+       "gives": "MEAL",
+       "note": "meal is coarsely ground grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recipe step has the cook divide up the flour gradually.",
+     "definitionFit": "Work done this way happens bit by bit, in stages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +454,45 @@
     "text": "Foolish person hiding her cigar",
     "enumeration": "7"
    },
-   "solution": "CHEROOT"
+   "solution": "CHEROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cigar",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 15,
+       "note": "something that hides a thing encloses it, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Foolish person",
+       "at": 0,
+       "gives": "COOT",
+       "note": "coot is slang for a silly person"
+      },
+      {
+       "words": "her",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly prankster conceals a woman's smoke.",
+     "definitionFit": "It is a kind with both ends cut square."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +506,59 @@
     "text": "Drive in stream losing last of balls",
     "enumeration": "4"
    },
-   "solution": "URGE"
+   "solution": "URGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 16,
+       "note": "to lose something is to be left without it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stream",
+       "at": 9,
+       "gives": "SURGE",
+       "note": "to stream forward in a mass is to surge"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 23,
+         "note": "asks for only the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "balls",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer hits into a brook and loses the only ball left.",
+     "walkthrough": "'Drive' looks like a golf shot, but it is an inner compulsion. 'last of' picks the S of 'balls', and 'losing' takes that S off the front of SURGE.",
+     "definitionFit": "As nouns, both mean a strong inner impulse, and as verbs both mean to push someone on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +582,58 @@
      }
     ]
    },
-   "solution": "GOTOPIECES"
+   "solution": "GOTOPIECES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "have a breakdown",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one part is surrounded by the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Work",
+         "at": 0,
+         "gives": "GO",
+         "note": "a machine that works is one that will go"
+        },
+        {
+         "words": "men",
+         "at": 10,
+         "gives": "PIECES",
+         "note": "chessmen are also called pieces"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Labouring alongside some men is on the point of causing a collapse.",
+     "walkthrough": "'about to' reads as 'on the point of', but the two words split: 'about' puts the plain word TO between GO and PIECES.",
+     "definitionFit": "Both describe someone losing control emotionally and being unable to cope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "men"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +647,52 @@
     "text": "Close to tears, very small person developing a sharp pain",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sharp pain",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Close to",
+         "at": 0,
+         "note": "close can be a noun meaning the end, so the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tears",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "very small person",
+       "at": 16,
+       "gives": "TITCH",
+       "note": "titch is British slang for someone tiny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny, nearly weeping person is suddenly hurting.",
+     "walkthrough": "'Close to tears' looks like 'nearly crying', but 'Close' is the noun meaning end, giving S. TITCH is British slang for a tiny person.",
+     "definitionFit": "It is the sudden stab felt in the side when running."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Close"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +712,41 @@
      }
     ]
    },
-   "solution": "LOOSEBOX"
+   "solution": "LOOSEBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "free",
+       "at": 17,
+       "gives": "LOOSE",
+       "note": "an animal that is free is on the loose"
+      },
+      {
+       "words": "wood",
+       "at": 22,
+       "gives": "BOX",
+       "note": "box is a hard, dense timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone knocks together a market stand from timber that cost nothing.",
+     "definitionFit": "In a British stable it is a roomy compartment where a horse can move about untied."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +760,60 @@
     "text": "Studies article during race that's fixed",
     "enumeration": "8"
    },
-   "solution": "CONSTANT"
+   "solution": "CONSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fixed",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Studies",
+       "at": 0,
+       "gives": "CONS",
+       "note": "to con is an old verb meaning to study or learn"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 16,
+         "note": "during means in the course of, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 23,
+         "gives": "TT",
+         "note": "the TT is the Isle of Man motorcycle race"
+        },
+        {
+         "words": "article",
+         "at": 8,
+         "gives": "AN",
+         "note": "an is the indefinite article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reads a newspaper piece while a rigged race is being run.",
+     "walkthrough": "'fixed' suggests a rigged race, but it means unchanging. 'during' puts AN inside TT, the Isle of Man motorcycle race.",
+     "definitionFit": "Something that never varies stays the same, like a set value in maths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fixed"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +827,70 @@
     "text": "Leader of tribe, the Italian in fights with knives",
     "enumeration": "9"
    },
-   "solution": "STILETTOS"
+   "solution": "STILETTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knives",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means one part is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fights",
+       "at": 32,
+       "gives": "SETTOS",
+       "note": "set-tos are fights or arguments"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Leader of",
+           "at": 0,
+           "note": "the leader is the one in front, so take the initial letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tribe",
+           "at": 10
+          }
+         ]
+        },
+        {
+         "words": "the Italian",
+         "at": 17,
+         "gives": "IL",
+         "note": "il is an Italian word for 'the'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tribal chief, a man from Italy, gets into brawls with blades.",
+     "walkthrough": "'Leader of' gives the T of 'tribe', and 'in' puts T and IL inside SETTOS.",
+     "definitionFit": "They are slender daggers, which gave their name to the thin-heeled shoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Leader"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +904,48 @@
     "text": "No parking for minor English painter",
     "enumeration": "4"
    },
-   "solution": "ETTY"
+   "solution": "ETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English painter",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means something is absent, so it is to be removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "minor",
+       "at": 15,
+       "gives": "PETTY",
+       "note": "a petty matter is a minor, trivial one"
+      },
+      {
+       "words": "parking",
+       "at": 3,
+       "gives": "P",
+       "note": "P is the road-sign abbreviation for parking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unimportant artist cannot find anywhere to leave the car.",
+     "definitionFit": "William Etty (1787-1849) was a York-born artist known for his nudes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "minor"
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +959,57 @@
     "text": "Happening I describe, gutted, when the sun goes down",
     "enumeration": "8"
    },
-   "solution": "EVENTIDE"
+   "solution": "EVENTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when the sun goes down",
+      "at": 30,
+      "note": "a phrase naming a time of day, so it can stand for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Happening",
+       "at": 0,
+       "gives": "EVENT",
+       "note": "an event is a happening"
+      },
+      {
+       "words": "I",
+       "at": 10
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "gutted",
+         "at": 22,
+         "note": "something gutted has lost its insides, so only the first and last letters remain"
+        }
+       ],
+       "parts": [
+        {
+         "words": "describe",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recounts, in great disappointment, an incident at dusk.",
+     "walkthrough": "'gutted' is British slang for bitterly disappointed, but here it empties 'describe' to leave DE.",
+     "definitionFit": "It is a poetic word for dusk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gutted"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,7 +1023,40 @@
     "text": "Test one in cab",
     "enumeration": "4"
    },
-   "solution": "TAXI"
+   "solution": "TAXI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cab",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Test",
+       "at": 0,
+       "gives": "TAX",
+       "note": "to tax someone's patience is to test it"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single exam is sat in the back of a hired car.",
+     "definitionFit": "Both are names for a car hired with its driver."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -321,7 +1070,49 @@
     "text": "Windflower — name perplexed one",
     "enumeration": "7"
    },
-   "solution": "ANEMONE"
+   "solution": "ANEMONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Windflower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perplexed",
+         "at": 18,
+         "note": "to be perplexed is to be mixed up, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant's title left somebody baffled.",
+     "definitionFit": "It is the botanical name of the same plant, from the Greek for 'wind'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -335,7 +1126,40 @@
     "text": "Spin right Beatles LP",
     "enumeration": "8"
    },
-   "solution": "REVOLVER"
+   "solution": "REVOLVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beatles LP",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spin",
+       "at": 0,
+       "gives": "REVOLVE",
+       "note": "to spin is to revolve"
+      },
+      {
+       "words": "right",
+       "at": 5,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to put the correct record on the turntable.",
+     "definitionFit": "It is the title of the band's 1966 album."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1173,70 @@
     "text": "Girl who could become a loner after end of romance",
     "enumeration": "7"
    },
-   "solution": "ELEANOR"
+   "solution": "ELEANOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 30,
+       "note": "tells you which part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 36,
+         "note": "asks for the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "romance",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could become",
+         "at": 9,
+         "note": "suggests turning into something else, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a loner",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman may keep to herself following a break-up.",
+     "walkthrough": "'end of' gives the E of 'romance', and 'after' it comes LEANOR, the anagram of A LONER signalled by 'could become'.",
+     "definitionFit": "It is a female first name, as in Roosevelt or Rigby."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1250,49 @@
     "text": "Swell making one sick in front of ship",
     "enumeration": "6"
    },
-   "solution": "BILLOW"
+   "solution": "BILLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means one part is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "front of ship",
+       "at": 25,
+       "gives": "BOW",
+       "note": "the bow is a ship's forward end"
+      },
+      {
+       "words": "sick",
+       "at": 17,
+       "gives": "ILL",
+       "note": "ill means sick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rolling waves leave a passenger queasy at the prow.",
+     "walkthrough": "'in front of' reads as one phrase, but it splits: 'in' puts ILL inside BOW, the 'front of ship'.",
+     "definitionFit": "As verbs both mean to bulge outwards, and as nouns both can be a large rolling wave."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1306,41 @@
     "text": "Root vegetable and rice Alec cooked",
     "enumeration": "8"
    },
-   "solution": "CELERIAC"
+   "solution": "CELERIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Root vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 29,
+       "note": "cooking changes the ingredients, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rice Alec",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alec has made dinner from a root vegetable and some grains.",
+     "definitionFit": "It is a knobbly variety of celery grown for its edible swollen base."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1354,59 @@
     "text": "Short sleep taken by the Parisian visiting southern Italian city",
     "enumeration": "6"
    },
-   "solution": "NAPLES"
+   "solution": "NAPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian city",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 12,
+       "note": "being taken by something puts one part alongside the next"
+      },
+      {
+       "text": "visiting",
+       "at": 34,
+       "note": "a visitor comes up to a place, so one part arrives next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Short sleep",
+       "at": 0,
+       "gives": "NAP",
+       "note": "a nap is a brief sleep"
+      },
+      {
+       "words": "the Parisian",
+       "at": 21,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "southern",
+       "at": 43,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French tourist dozes off for a while in the south of Italy.",
+     "walkthrough": "'southern' seems to describe the city, but it only supplies S. 'taken by' and 'visiting' simply set the pieces next to each other.",
+     "definitionFit": "It is the large port in Campania, near Mount Vesuvius."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "southern"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1420,57 @@
     "text": "Sacred song — special short sample",
     "enumeration": "5"
    },
-   "solution": "PSALM"
+   "solution": "PSALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sacred song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "special",
+       "at": 14,
+       "note": "special can mean out of the ordinary, so the letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 22,
+         "note": "something short is not full length, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sample",
+         "at": 28,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief extract from a hymn is particularly fine.",
+     "walkthrough": "'short' trims 'sample' to SAMPL, and 'special' rearranges those letters.",
+     "definitionFit": "It is one of the 150 Biblical hymns traditionally credited to David."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1484,64 @@
     "text": "Italian composer losing face after wrong pasta is made",
     "enumeration": "10"
    },
-   "solution": "TORTELLINI"
+   "solution": "TORTELLINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pasta",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 29,
+       "note": "tells you which part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wrong",
+       "at": 35,
+       "gives": "TORT",
+       "note": "in law, a tort is a civil wrong"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing face",
+         "at": 17,
+         "note": "the face is the front, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Italian composer",
+         "at": 0,
+         "gives": "BELLINI",
+         "note": "Vincenzo Bellini wrote the opera Norma"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician from Italy is humiliated when the dinner order is mixed up.",
+     "walkthrough": "'wrong' looks like it describes the pasta, but it is a noun. 'losing face' removes the B of BELLINI, and 'after' puts ELLINI behind TORT.",
+     "definitionFit": "It is a kind made of small stuffed parcels folded into rings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1555,48 @@
     "text": "Spots name inside card",
     "enumeration": "4"
    },
-   "solution": "ACNE"
+   "solution": "ACNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 11,
+       "note": "inside means one part is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "card",
+       "at": 18,
+       "gives": "ACE",
+       "note": "an ace is a playing card"
+      },
+      {
+       "words": "name",
+       "at": 6,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices who signed a greetings card.",
+     "walkthrough": "'Spots' reads as a verb, 'notices', but it is the noun for skin blemishes. 'inside' puts N within ACE.",
+     "definitionFit": "It is the skin condition that brings teenagers out in pimples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
+   }
   },
   {
    "number": 27,
@@ -447,7 +1610,40 @@
     "text": "Greek god depicted in bronze, usually",
     "enumeration": "4"
    },
-   "solution": "ZEUS"
+   "solution": "ZEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "depicted in",
+       "at": 10,
+       "note": "what is depicted in something can be seen within it, so look inside the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bronze, usually",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Statues of an ancient deity tend to be cast in metal.",
+     "definitionFit": "He is the king of the Olympians, wielder of the thunderbolt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "depicted"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1657,30 @@
     "text": "Wilde's Lady of the Lake?",
     "enumeration": "10"
    },
-   "solution": "WINDERMERE"
+   "solution": "WINDERMERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wilde's Lady",
+      "at": 0,
+      "meaning": "the title character of an Oscar Wilde comedy about a fan"
+     },
+     {
+      "text": "the Lake?",
+      "at": 16,
+      "meaning": "the largest one in England, in Cumbria"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lady Windermere's Fan is an Oscar Wilde play, and Windermere is England's largest lake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lady"
+    }
+   }
   }
  ]
 }
