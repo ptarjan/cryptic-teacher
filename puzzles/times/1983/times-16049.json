@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 28-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "TAPESTRY",
    "1-down": "TOCSIN",
@@ -50,6 +50,9 @@
    "27-across": "SCYTHE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,42 @@
     "text": "Records a score, from Bayeux?",
     "enumeration": "8"
    },
-   "solution": "TAPESTRY"
+   "solution": "TAPESTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Bayeux?",
+      "at": 17,
+      "note": "the phrase points to an example: the famous embroidered work that comes from this Norman town"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Records",
+       "at": 0,
+       "gives": "TAPES",
+       "note": "to record something on magnetic ribbon, in the third person"
+      },
+      {
+       "words": "a score",
+       "at": 8,
+       "gives": "TRY",
+       "note": "in rugby, a score made by touching the ball down over the line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician records a piece of music sent from a town in Normandy.",
+     "definitionFit": "The Norman town's most famous product is the long embroidered hanging showing the 1066 conquest of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +115,43 @@
     "text": "Alarm at hearing of poison",
     "enumeration": "6"
    },
-   "solution": "TOCSIN"
+   "solution": "TOCSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alarm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TOCSIN",
+     "indicators": [
+      {
+       "text": "at hearing of",
+       "at": 6,
+       "note": "a word is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poison",
+       "at": 20,
+       "gives": "TOXIN",
+       "note": "a toxin is a poisonous substance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is panic when people learn that poison has been used.",
+     "definitionFit": "It is a bell rung as a warning signal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Alarm"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +165,66 @@
     "text": "Miranda's father lost nothing; Edward too did well",
     "enumeration": "9"
    },
-   "solution": "PROSPERED"
+   "solution": "PROSPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "did well",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "too",
+       "at": 38,
+       "note": "as well, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 17,
+         "note": "something has gone missing, so it is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Miranda's father",
+         "at": 0,
+         "gives": "PROSPERO",
+         "note": "Prospero, the magician in Shakespeare's The Tempest"
+        },
+        {
+         "words": "nothing",
+         "at": 22,
+         "gives": "O",
+         "note": "O looks like a zero"
+        }
+       ]
+      },
+      {
+       "words": "Edward",
+       "at": 31,
+       "gives": "ED",
+       "note": "Ed is a short form of the name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Miranda's dad came out of a deal without a loss, and Edward also fared nicely.",
+     "definitionFit": "Both are past-tense verbs for flourishing or succeeding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,10 +235,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Temporarily, stop us turning up to pay out",
+    "text": "Temporarily stop us turning up to pay out",
     "enumeration": "7"
    },
-   "solution": "SUSPEND"
+   "solution": "SUSPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporarily stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 20,
+         "note": "in a down entry, turning upwards means being read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "to pay out",
+       "at": 31,
+       "gives": "SPEND",
+       "note": "to use money in buying things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must keep us for a while from arriving to hand over cash.",
+     "definitionFit": "To halt something for a time, as with a service or a player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,10 +294,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Equation's 'solution' includes pole or perch",
+    "text": "Equation's solution includes pole or perch",
     "enumeration": "5"
    },
-   "solution": "ROOST"
+   "solution": "ROOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perch",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 20,
+       "note": "one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Equation's solution",
+       "at": 0,
+       "gives": "ROOT",
+       "note": "in algebra, a value that satisfies an equation"
+      },
+      {
+       "words": "pole",
+       "at": 29,
+       "gives": "S",
+       "note": "S for South, one of the Earth's poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maths problem works out to an old unit of length, five and a half yards.",
+     "walkthrough": "Pole and perch are old British names for one length (5½ yards), but here they part: a compass point and a bird's resting place.",
+     "definitionFit": "Both are words for where a bird settles to rest, or for settling there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perch"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +353,41 @@
     "text": "Nurse performing as a muscle-binder",
     "enumeration": "6"
    },
-   "solution": "TENDON"
+   "solution": "TENDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a muscle-binder",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nurse",
+       "at": 0,
+       "gives": "TEND",
+       "note": "to nurse is to look after or take care of someone"
+      },
+      {
+       "words": "performing",
+       "at": 6,
+       "gives": "ON",
+       "note": "an actor who is performing is on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital nurse doubles as someone who straps up muscles.",
+     "definitionFit": "It is the cord of tough tissue that attaches flesh to bone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Nurse"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +401,42 @@
     "text": "Learned to make crooked die true",
     "enumeration": "7"
    },
-   "solution": "ERUDITE"
+   "solution": "ERUDITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Learned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make crooked",
+       "at": 8,
+       "note": "to bend out of shape, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "die true",
+       "at": 24,
+       "note": "taken as written, as material to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheat found out how to load an honest dice.",
+     "walkthrough": "'Learned' reads as a past-tense verb, but it is the two-syllable adjective, learnèd.",
+     "definitionFit": "Both are adjectives for a scholarly person with deep knowledge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Learned"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +450,52 @@
     "text": "Take forty winks, then finally a smaller number",
     "enumeration": "5"
    },
-   "solution": "DOZEN"
+   "solution": "DOZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a smaller number",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take forty winks",
+       "at": 0,
+       "gives": "DOZE",
+       "note": "to have a short light sleep"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 23,
+         "note": "only the closing letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "then",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a nap, then in the end a shorter one.",
+     "walkthrough": "'then' looks like a joining word, but it supplies the N.",
+     "definitionFit": "Twelve is fewer than the forty mentioned earlier in the clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "then"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +509,33 @@
     "text": "Most resembling Canning's knife-grinder",
     "enumeration": "8"
    },
-   "solution": "NEEDIEST"
+   "solution": "NEEDIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most resembling Canning's knife-grinder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most resembling Canning's knife-grinder",
+       "at": 0,
+       "note": "George Canning's 1797 comic poem addresses a ragged, penniless knife-grinder; the superlative of the adjective applied to him is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Canning, later British prime minister, co-wrote a parody beginning 'Needy Knife-grinder! whither are you going?'",
+     "definitionFit": "The poem's opening words call the knife-grinder poor, so the person most like him is the poorest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +549,64 @@
     "text": "Money indeed, not starting 6",
     "enumeration": "8"
    },
-   "solution": "EDUCATED"
+   "solution": "EDUCATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "6",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not starting",
+         "at": 14,
+         "note": "the opening letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deed",
+         "at": 8,
+         "gives": "DEED",
+         "note": "taken as written"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "DUCAT",
+       "note": "an old gold coin, as used in Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It really is cash, and not an initial six.",
+     "walkthrough": "'indeed' must be split into 'in' and 'deed'; the 6 sends you to 6 down.",
+     "definitionFit": "The 6 points to the answer at 6 down, an adjective for a well-schooled person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +626,34 @@
      }
     ]
    },
-   "solution": "CROSSWORDPUZZLE"
+   "solution": "CROSSWORDPUZZLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What are you doing here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What are you doing here?",
+       "at": 0,
+       "note": "taken literally and asked of the person reading it: what activity are you busy with at this moment, on this page?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The question sounds like a challenge to an intruder, but the solver's honest reply is the pastime in hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "doing"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +667,47 @@
     "text": "Money advanced by one member to all the others",
     "enumeration": "7"
    },
-   "solution": "IMPREST"
+   "solution": "IMPREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money advanced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "member",
+       "at": 22,
+       "gives": "MP",
+       "note": "a Member of Parliament is an MP"
+      },
+      {
+       "words": "all the others",
+       "at": 32,
+       "gives": "REST",
+       "note": "everybody or everything left over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One club member lends cash to everybody else.",
+     "definitionFit": "It is a fund or loan paid out beforehand, especially by a government department for official business."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +721,41 @@
     "text": "X as put in Greece against wine",
     "enumeration": "7"
    },
-   "solution": "CHIANTI"
+   "solution": "CHIANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "X as put in Greece",
+       "at": 0,
+       "gives": "CHI",
+       "note": "the Greek letter written as an X"
+      },
+      {
+       "words": "against",
+       "at": 19,
+       "gives": "ANTI",
+       "note": "a person who is against something is opposed to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in Greece marks a cross against a wine on a list.",
+     "definitionFit": "It is a dry Italian red from Tuscany."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "X"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +769,49 @@
     "text": "Incline to wither, in general",
     "enumeration": "8"
    },
-   "solution": "GRADIENT"
+   "solution": "GRADIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 22,
+       "gives": "GRANT",
+       "note": "Ulysses S. ___, Union commander in the American Civil War and later president"
+      },
+      {
+       "words": "to wither",
+       "at": 8,
+       "gives": "DIE",
+       "note": "a plant that withers stops living"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things as a whole tend to shrivel away.",
+     "walkthrough": "'Incline' reads as a verb, tend, but it is the noun; 'in general' splits into the container 'in' and a soldier.",
+     "definitionFit": "Both are nouns for a slope, such as a hill on a road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,10 +822,53 @@
    },
    "length": 8,
    "clue": {
-    "text": "Puts aside. Antony, in the loan he requested",
+    "text": "Puts aside Antony, in the loan he requested",
     "enumeration": "8"
    },
-   "solution": "EARMARKS"
+   "solution": "EARMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts aside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the loan he requested",
+       "at": 22,
+       "gives": "EARS",
+       "note": "in Shakespeare's Julius Caesar he asks Romans to lend him these"
+      },
+      {
+       "words": "Antony",
+       "at": 11,
+       "gives": "MARK",
+       "note": "the first name of this Roman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lender sets Antony's loan application to one side.",
+     "walkthrough": "The loan is from 'Friends, Romans, countrymen, lend me your ears'.",
+     "definitionFit": "Both are verbs for reserving something, such as funds, for a particular purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loan"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +882,46 @@
     "text": "'auls a bit of the roof",
     "enumeration": "5"
    },
-   "solution": "EAVES"
+   "solution": "EAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of the roof",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "'",
+       "at": 0,
+       "note": "the apostrophe marks a dropped opening aitch, as in Cockney speech"
+      }
+     ],
+     "parts": [
+      {
+       "words": "auls",
+       "at": 1,
+       "gives": "HEAVES",
+       "note": "hauls, meaning pulls with effort"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney workman drags along part of a roof.",
+     "walkthrough": "The clue's word is 'hauls' with its H dropped, so its synonym loses its H the same way.",
+     "definitionFit": "They are the edges of a roof that overhang the walls."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "'auls"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,10 +932,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "Loved to redesign, capital racetrack",
+    "text": "Loved to redesign capital racetrack",
     "enumeration": "9"
    },
-   "solution": "VELODROME"
+   "solution": "VELODROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "racetrack",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to redesign",
+         "at": 6,
+         "note": "to plan afresh, so letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Loved",
+         "at": 0,
+         "note": "taken as written, as material to work on"
+        }
+       ]
+      },
+      {
+       "words": "capital",
+       "at": 18,
+       "gives": "ROME",
+       "note": "the chief city of Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An architect enjoyed remodelling a splendid circuit.",
+     "definitionFit": "It is an arena with a banked circuit for cycle competitions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Loved"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,6 +993,49 @@
    "clue": {
     "text": "Graces one out of many good causes",
     "enumeration": "8"
+   },
+   "solution": "CHARITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 11,
+       "note": "something is removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many good causes",
+       "at": 18,
+       "gives": "CHARITIES",
+       "note": "charities are organisations that work for good causes"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone honours a single worthy cause among many with their presence.",
+     "walkthrough": "'Graces' reads as a verb but is the goddesses.",
+     "definitionFit": "It is the Greek name for the three sister goddesses of charm and beauty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Graces"
+    }
    }
   },
   {
@@ -317,10 +1047,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bound to be shifty.",
+    "text": "Bound to be shifty",
     "enumeration": "5"
    },
-   "solution": "HEDGE"
+   "solution": "HEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0,
+      "meaning": "to bound a field is to enclose it or form its edge, as a row of bushes does"
+     },
+     {
+      "text": "to be shifty",
+      "at": 6,
+      "meaning": "to avoid giving a straight answer"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to enclose with a row of shrubs; it is also to dodge a direct answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +1086,53 @@
     "text": "Inscription -record it over Herbert",
     "enumeration": "7"
    },
-   "solution": "EPITAPH"
+   "solution": "EPITAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inscription",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 23,
+       "note": "in a down entry, what is over something comes before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 13,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "words": "it",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "Herbert",
+       "at": 28,
+       "gives": "APH",
+       "note": "initials of the British humorist and MP A. P. Herbert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must note down the words carved above Herbert's grave.",
+     "definitionFit": "It is the wording on a tombstone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1146,52 @@
     "text": "Mock some backward, but quite lucid, Irishmen",
     "enumeration": "8"
    },
-   "solution": "RIDICULE"
+   "solution": "RIDICULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 10,
+       "note": "the letters are to be read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 5,
+         "note": "only part of the text is wanted, a run of consecutive letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but quite lucid, Irishmen",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to make fun of some slow but clear-headed men from Ireland.",
+     "definitionFit": "Both are verbs for making fun of somebody unkindly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,10 +1202,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Most-unrefined of French bread around",
+    "text": "Most unrefined of French bread around",
     "enumeration": "7"
    },
-   "solution": "CRUDEST"
+   "solution": "CRUDEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most unrefined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 31,
+       "note": "one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bread",
+       "at": 25,
+       "gives": "CRUST",
+       "note": "the hard outer part or heel of a loaf"
+      },
+      {
+       "words": "of French",
+       "at": 15,
+       "gives": "DE",
+       "note": "the French word for 'of'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the coarsest loaf to be found in France.",
+     "definitionFit": "Both are superlatives for something raw or coarse, like oil before processing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,10 +1257,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Man ofthe week?",
+    "text": "Man of the week?",
     "enumeration": "6"
    },
-   "solution": "FRIDAY"
+   "solution": "FRIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of the week?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man of the week?",
+       "at": 0,
+       "note": "the man in a famous castaway novel who was named after part of the week"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robinson Crusoe named his servant, 'my man', after the day on which he rescued him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1301,72 @@
     "text": "Heard you leaving funny peculiar copy",
     "enumeration": "7"
    },
-   "solution": "REPLICA"
+   "solution": "REPLICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "copy",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "funny",
+       "at": 18,
+       "note": "something funny is odd or out of order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaving",
+         "at": 10,
+         "note": "going away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "peculiar",
+         "at": 24,
+         "note": "taken as written, as material to work on"
+        },
+        {
+         "op": "homophone",
+         "spelt": "U",
+         "indicators": [
+          {
+           "text": "Heard",
+           "at": 0,
+           "note": "a word is taken as it sounds, not as it is spelt"
+          }
+         ],
+         "parts": [
+          {
+           "words": "you",
+           "at": 6,
+           "gives": "YOU",
+           "note": "the second-person pronoun, which sounds like a single letter"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was overheard leaving behind a strange duplicate.",
+     "definitionFit": "Both are nouns for an exact reproduction of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1380,51 @@
     "text": "Edgar Allan's the last to decry verse",
     "enumeration": "5"
    },
-   "solution": "POESY"
+   "solution": "POESY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "verse",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Edgar Allan's",
+       "at": 0,
+       "gives": "POES",
+       "note": "the surname of the American author of The Raven, with its possessive S"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the last to",
+         "at": 14,
+         "note": "only the closing letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decry",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edgar Allan Poe would be the final person to run down poems.",
+     "definitionFit": "It is an old literary word for poems collectively."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1438,29 @@
     "text": "Sink the man who started it",
     "enumeration": "7"
    },
-   "solution": "FOUNDER"
+   "solution": "FOUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sink",
+      "at": 0,
+      "meaning": "what a ship does when it fills with water and goes down"
+     },
+     {
+      "text": "the man who started it",
+      "at": 5,
+      "meaning": "a person who sets up an institution or company"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is what a ship does when it goes down; as a noun it is whoever established something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sink"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,7 +1474,33 @@
     "text": "Firework symphony?",
     "enumeration": "5"
    },
-   "solution": "FIFTH"
+   "solution": "FIFTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firework symphony?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Firework symphony?",
+       "at": 0,
+       "note": "one number serves both as the November date of Britain's bonfire celebrations and as a title for a famous Beethoven work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Guy Fawkes Night, when Britons let off fireworks, is 5 November.",
+     "definitionFit": "British firework night falls on that date in November, and Beethoven's symphony of that number is his most famous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1528,32 @@
      }
     ]
    },
-   "solution": "THEBACKOFBEYOND"
+   "solution": "THEBACKOFBEYOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ultima Thule for instance",
+      "at": 0,
+      "meaning": "the ancients' name for the farthest northern land, so any extremely remote spot"
+     },
+     {
+      "text": "clue for D?",
+      "at": 29,
+      "meaning": "words a setter might use to point to the single letter D, by its position in a longer word"
+     }
+    ],
+    "explanation": {
+     "surface": "A solver asks whether the name of a mythical far northern land would serve as a clue to light D.",
+     "walkthrough": "The answer is itself a cryptic clue: D is the last letter, so the back, of the word 'beyond'.",
+     "definitionFit": "Ultima Thule was the ancients' farthest northern land, so a remote place; and D is the last letter of one of the answer's words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "D"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1567,57 @@
     "text": "Cut, in other words, the start of your article",
     "enumeration": "6"
    },
-   "solution": "SCYTHE"
+   "solution": "SCYTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in other words",
+       "at": 5,
+       "gives": "SC",
+       "note": "short for the Latin scilicet, meaning namely or that is to say"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the start of",
+         "at": 21,
+         "note": "only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 39,
+       "gives": "THE",
+       "note": "the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor bluntly orders a writer to delete the opening of a piece.",
+     "definitionFit": "Both can be verbs for what a mower does to grass with a long curved blade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1631,42 @@
     "text": "Adapted the story of Anne's home",
     "enumeration": "8"
    },
-   "solution": "SHATTERY"
+   "solution": "SHOTTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anne's home",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Adapted",
+       "at": 0,
+       "note": "to adapt is to alter for a new use, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the story",
+       "at": 8,
+       "note": "taken as written, as material to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has reworked the tale of where Anne, perhaps of Green Gables, lived.",
+     "walkthrough": "The Anne is Anne Hathaway, Shakespeare's wife.",
+     "definitionFit": "Anne Hathaway, Shakespeare's wife, grew up in a cottage in this village near Stratford-upon-Avon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Anne's"
+    }
+   }
   }
  ]
 }
