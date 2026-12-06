@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "POLECAT",
+   "1-down": "PAWPAW",
+   "2-down": "LEAPFROGS",
+   "3-down": "COYPU",
+   "4-down": "TECHNICAL",
+   "5-across": "OPENAIR",
+   "6-down": "ELKHOUNDS",
+   "7-down": "APPLE",
+   "8-down": "RENNET",
+   "9-across": "WEARY",
+   "10-across": "CHINKAPIN",
+   "11-across": "AFFLUENCE",
+   "12-across": "OBESE",
+   "13-across": "GONG",
+   "15-across": "CANONISE",
+   "16-down": "NARCISSUS",
+   "19-across": "SURF",
+   "20-down": "STODGE",
+   "21-down": "MOBILE",
+   "22-across": "TOADY",
+   "23-down": "ANANA",
+   "24-down": "GOURD",
+   "25-down": "SUCRE",
+   "28-across": "EXALTED",
+   "29-across": "SCEPTRE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +64,30 @@
     "text": "Exotic dancer? A slender creature from US",
     "enumeration": "7"
    },
-   "solution": "POLECAT"
+   "solution": "POLECAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exotic dancer?",
+      "at": 0,
+      "meaning": "a hip performer who works around an upright bar in a club, taken whimsically"
+     },
+     {
+      "text": "A slender creature from US",
+      "at": 15,
+      "meaning": "in America the name is used for a skunk or for the lean black-footed ferret"
+     }
+    ],
+    "explanation": {
+     "surface": "A slim American performer turns up in a nightclub act.",
+     "definitionFit": "Someone cool who dances around a bar could whimsically bear this name, which Americans use for skunks or ferrets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +101,50 @@
     "text": "Secretary with father with fruit. …",
     "enumeration": "6"
    },
-   "solution": "PAWPAW"
+   "solution": "PAWPAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Secretary",
+       "at": 0,
+       "gives": "PA",
+       "note": "PA is short for personal assistant"
+      },
+      {
+       "words": "with",
+       "at": 10,
+       "gives": "W"
+      },
+      {
+       "words": "father",
+       "at": 15,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "with",
+       "at": 22,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office assistant is joined by a dad who has brought a snack.",
+     "definitionFit": "It is a tropical, orange-fleshed edible, also called papaya."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +158,48 @@
     "text": "… bypasses those croaking after jump",
     "enumeration": "9"
    },
-   "solution": "LEAPFROGS"
+   "solution": "LEAPFROGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bypasses",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after says one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jump",
+       "at": 32,
+       "gives": "LEAP",
+       "note": "to leap is to jump"
+      },
+      {
+       "words": "those croaking",
+       "at": 11,
+       "gives": "FROGS",
+       "note": "frogs are animals that croak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone avoids the people who died following a fall.",
+     "definitionFit": "To vault past others and get ahead of them is to go round rather than through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "croaking"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +213,55 @@
     "text": "Rodent is shy, mostly young",
     "enumeration": "5"
    },
-   "solution": "COYPU"
+   "solution": "COYPU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rodent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "shy",
+       "at": 10,
+       "gives": "COY",
+       "note": "coy means shy or bashful"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 15,
+         "note": "mostly means not entirely, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "young",
+         "at": 22,
+         "gives": "PUP",
+         "note": "a pup is a young animal"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid gnawing animal is usually a juvenile.",
+     "definitionFit": "It is a large South American water animal, farmed for its fur, nutria."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +275,39 @@
     "text": "Spectacularly catch line showing skill",
     "enumeration": "9"
    },
-   "solution": "TECHNICAL"
+   "solution": "TECHNICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing skill",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Spectacularly",
+       "at": 0,
+       "note": "done in a spectacular, showy way, so the letters are thrown about dramatically"
+      }
+     ],
+     "parts": [
+      {
+       "words": "catch line",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor or angler makes a dazzling grab, displaying ability.",
+     "definitionFit": "The word describes expert method or technique, as in a footballer's close control."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +327,43 @@
      }
     ]
    },
-   "solution": "OPENAIR"
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alfresco",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 20,
+       "note": "a change is an alteration, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "opera",
+       "at": 9
+      },
+      {
+       "words": "in",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Outdoor performances of grand musical drama are briefly in fashion.",
+     "definitionFit": "Both describe something done outside rather than indoors, as with a concert or a picnic."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +376,61 @@
    "clue": {
     "text": "Fruit I have under old linen initially",
     "enumeration": "5"
+   },
+   "solution": "OLIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 13,
+       "note": "in a down answer, the piece that is under comes lower, so later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 29,
+         "note": "initially points to the initial letters only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old",
+         "at": 19
+        },
+        {
+         "words": "linen",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "I have",
+       "at": 6,
+       "gives": "IVE",
+       "note": "I have is contracted to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody keeps food beneath worn-out tablecloths at first.",
+     "definitionFit": "It grows on a Mediterranean tree and is pressed for oil; botanically it is a drupe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -134,7 +445,39 @@
     "text": "Should Ken upset hunting dogs?",
     "enumeration": "9"
    },
-   "solution": "ELKHOUNDS"
+   "solution": "ELKHOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hunting dogs",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 11,
+       "note": "upset means disturbed or knocked over, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Should Ken",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it right for Ken to annoy the pack?",
+     "definitionFit": "They are a Scandinavian breed used for tracking large game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +491,48 @@
     "text": "Fruit, very soft, is in beer",
     "enumeration": "5"
    },
-   "solution": "APPLE"
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 24,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "very soft",
+       "at": 7,
+       "gives": "PP",
+       "note": "PP is pianissimo, the musical instruction for very soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mushy produce is floating in somebody's pint.",
+     "definitionFit": "Orchards grow it for eating, for pies and for cider."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +546,41 @@
     "text": "£10 upwards for fruit",
     "enumeration": "6"
    },
-   "solution": "RENNET"
+   "solution": "RENNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upwards",
+       "at": 4,
+       "note": "in a down answer, upwards means read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "£10",
+       "at": 0,
+       "gives": "TENNER",
+       "note": "a tenner is British slang for a ten-pound note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greengrocery prices start at a steep ten pounds.",
+     "definitionFit": "It is an old name for several varieties of dessert apple, also spelt 'reinette'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +594,46 @@
     "text": "Circumspect about English and tired",
     "enumeration": "5"
    },
-   "solution": "WEARY"
+   "solution": "WEARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tired",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Circumspect",
+       "at": 0,
+       "gives": "WARY",
+       "note": "circumspect means cautious, or wary"
+      },
+      {
+       "words": "English",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cautious about the English and worn out too.",
+     "definitionFit": "Someone short of energy and needing rest can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +647,46 @@
     "text": "A small nut to rattle on a trap",
     "enumeration": "9"
    },
-   "solution": "CHINKAPIN"
+   "solution": "CHINKAPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A small nut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to rattle",
+       "at": 12,
+       "gives": "CHINK",
+       "note": "to chink is to make a light ringing noise, as rattled coins do"
+      },
+      {
+       "words": "a",
+       "at": 25,
+       "gives": "A"
+      },
+      {
+       "words": "trap",
+       "at": 27,
+       "gives": "PIN",
+       "note": "to trap someone against a wall is to pin them there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little nut is put to make a noise on a snare.",
+     "definitionFit": "It is the American dwarf chestnut, whose edible nuts are little ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trap"
+    }
+   }
   },
   {
    "number": 11,
@@ -204,7 +700,58 @@
     "text": "Illness caught by a criminal getting wealth",
     "enumeration": "9"
    },
-   "solution": "AFFLUENCE"
+   "solution": "AFFLUENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wealth",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "caught by",
+         "at": 8,
+         "note": "something caught is held inside whatever caught it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "criminal",
+         "at": 20,
+         "gives": "FENCE",
+         "note": "a fence is a crook who deals in stolen goods"
+        },
+        {
+         "words": "Illness",
+         "at": 0,
+         "gives": "FLU",
+         "note": "flu is a common illness, short for influenza"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook falls ill while becoming rich.",
+     "definitionFit": "Both mean having plenty of money and possessions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +765,70 @@
     "text": "Overweight old boy starts to enjoy sugar-free cake finally",
     "enumeration": "5"
    },
-   "solution": "OBESE"
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overweight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old boy",
+       "at": 11,
+       "gives": "OB",
+       "note": "OB is short for old boy, a British term for a former pupil"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts to",
+         "at": 19,
+         "note": "starts are beginnings, so only opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enjoy",
+         "at": 29
+        },
+        {
+         "words": "sugar-free",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 51,
+         "note": "finally means at the end, so only the closing letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cake",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fat former pupil at last learns to like healthier baking.",
+     "definitionFit": "Doctors use the word for people who are very fat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +842,48 @@
     "text": "Leaving, left a medal",
     "enumeration": "4"
    },
-   "solution": "GONG"
+   "solution": "GONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "medal",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 9,
+       "note": "left means departed, so something has gone from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leaving",
+       "at": 0,
+       "gives": "GOING",
+       "note": "leaving is going away, or simply going"
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "I",
+       "note": "a means one, which is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone departing abandons a decoration they had won.",
+     "definitionFit": "British slang for a military decoration or an official honour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,6 +902,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GRAVYBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressing container found on a coaster?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dressing container found on a coaster?",
+       "at": 0,
+       "note": "a coaster is also a ship, but here it is a table mat, and the vessel on it pours sauce over the roast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This sauce vessel dresses a roast dinner, and stands on a mat to save the tablecloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coaster"
+    }
    }
   },
   {
@@ -265,7 +944,53 @@
     "text": "Saint Charlie, soon, is heading east",
     "enumeration": "8"
    },
-   "solution": "CANONISE"
+   "solution": "CANONISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Charlie",
+       "at": 6,
+       "gives": "C",
+       "note": "Charlie stands for C in the NATO phonetic alphabet"
+      },
+      {
+       "words": "soon",
+       "at": 15,
+       "gives": "ANON",
+       "note": "anon is an old word for soon"
+      },
+      {
+       "words": "is",
+       "at": 21,
+       "gives": "IS"
+      },
+      {
+       "words": "heading east",
+       "at": 24,
+       "gives": "E",
+       "note": "E is the compass abbreviation for an easterly heading"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man called Charlie will shortly be travelling eastwards.",
+     "walkthrough": "'Saint' looks like Charlie's title, but it is being used as a verb.",
+     "definitionFit": "To declare someone holy is what the Church does here; 'saint' can be a verb with that sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Saint"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +1004,33 @@
     "text": "I consider myself a lover",
     "enumeration": "9"
    },
-   "solution": "NARCISSUS"
+   "solution": "NARCISSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I consider myself a lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I consider myself a lover",
+       "at": 0,
+       "note": "consider means gaze at: the speaker from Greek myth looks at their own reflection and falls for it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The youth in Greek myth gazed at his own reflection in a pool and fell in love with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "consider"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,6 +1049,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STRUNGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like one who can't say no?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stalwart",
+       "at": 10,
+       "gives": "STOUT",
+       "note": "stout means sturdy and resolute, as in stout-hearted"
+      },
+      {
+       "words": "Called",
+       "at": 0,
+       "gives": "RUNG",
+       "note": "someone telephoned has been rung"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal supporter is summoned, being unable to refuse any request.",
+     "walkthrough": "The one who can't say no is a drug addict, not an obliging helper.",
+     "definitionFit": "It is slang for being badly affected by drugs, as an addict unable to refuse them is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +1104,42 @@
    "clue": {
     "text": "One fighting a mariner, we hear",
     "enumeration": "8"
+   },
+   "solution": "ASSAILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One fighting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ASSAILER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 24,
+       "note": "what we hear is taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mariner",
+       "at": 13,
+       "gives": "ASAILOR",
+       "note": "a mariner is a seafarer, or a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it someone is in a brawl with a seaman.",
+     "definitionFit": "A person who attacks another is fighting them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -325,7 +1154,30 @@
     "text": "Aimlessly browse around white-horses?",
     "enumeration": "4"
    },
-   "solution": "SURE"
+   "solution": "SURF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aimlessly browse around",
+      "at": 0,
+      "meaning": "to wander from site to site on the web, or channel to channel on television"
+     },
+     {
+      "text": "white-horses?",
+      "at": 24,
+      "meaning": "white horses are the foaming crests of breaking waves"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wanders idly past a group of pale animals.",
+     "definitionFit": "Idle web users do this from page to page, and as a noun it is foam from waves breaking on the shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "white-horses"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1191,39 @@
     "text": "Unimaginative food gets do going",
     "enumeration": "6"
    },
-   "solution": "STOOGE"
+   "solution": "STODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unimaginative food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "going",
+       "at": 27,
+       "note": "something going is in motion, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gets do",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party gets under way despite its dull catering.",
+     "definitionFit": "It is heavy, filling, starchy fare, such as suet pudding, with little flair."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -353,7 +1237,33 @@
     "text": "US center of cell phone industry?",
     "enumeration": "6"
    },
-   "solution": "MOBILE"
+   "solution": "MOBILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US center of cell phone industry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "US center of cell phone industry?",
+       "at": 0,
+       "note": "a port city in Alabama shares its name with the British word for a cell phone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Alabama city's name is also what the British call a cell phone, so it ought to make them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -367,7 +1277,48 @@
     "text": "Crawler's trailer with play on the outside",
     "enumeration": "5"
    },
-   "solution": "TOADY"
+   "solution": "TOADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crawler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outside",
+       "at": 28,
+       "note": "being on the outside means going round the edges of something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "play",
+       "at": 23,
+       "gives": "TOY",
+       "note": "to play with something is to toy with it"
+      },
+      {
+       "words": "trailer",
+       "at": 10,
+       "gives": "AD",
+       "note": "a film trailer is an ad, an advertisement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow vehicle's towed load moves loosely at its edges.",
+     "definitionFit": "Both are words for someone who fawns over the boss to win favour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trailer"
+    }
+   }
   },
   {
    "number": 23,
@@ -381,7 +1332,48 @@
     "text": "Fruit bishop dropped finding another",
     "enumeration": "5"
    },
-   "solution": "ANANA"
+   "solution": "ANANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropped",
+       "at": 13,
+       "note": "something dropped is let go, so it is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fruit",
+       "at": 0,
+       "gives": "BANANA",
+       "note": "a banana is a fruit"
+      },
+      {
+       "words": "bishop",
+       "at": 6,
+       "gives": "B",
+       "note": "B is the chess abbreviation for bishop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman lets his snack fall and looks for a replacement.",
+     "walkthrough": "'another' means another fruit, after the one used in the wordplay.",
+     "definitionFit": "This is an old name for the pineapple, so it is a second fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -394,6 +1386,45 @@
    "clue": {
     "text": "Slide load with signs slipping",
     "enumeration": "9"
+   },
+   "solution": "GLISSANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "slipping",
+       "at": 22,
+       "note": "things that slip move out of place, so the letters shift about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "load",
+       "at": 6
+      },
+      {
+       "words": "signs",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cargo skids about, taking some notices with it.",
+     "walkthrough": "The definition is a musical slide, not a skid.",
+     "definitionFit": "In music, it is a continuous glide from one note to another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Slide"
+    }
    }
   },
   {
@@ -408,7 +1439,60 @@
     "text": "Fruit is a flipping stimulant (there's nothing in it)",
     "enumeration": "5"
    },
-   "solution": "GOURD"
+   "solution": "GOURD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 47,
+       "note": "in it says one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flipping",
+         "at": 11,
+         "note": "flipping means turning over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stimulant",
+         "at": 20,
+         "gives": "DRUG",
+         "note": "a stimulant such as cocaine is a drug"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 39,
+       "gives": "O",
+       "note": "nothing is zero, which looks like O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims with irritation that healthy eating is a pick-me-up, though it is a doubtful claim.",
+     "definitionFit": "It is the hard-skinned produce of a climbing plant related to the melon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flipping"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1506,30 @@
     "text": "Granulated white stuff (French) from Columbian city",
     "enumeration": "5"
    },
-   "solution": "SUCRE"
+   "solution": "SUCRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Granulated white stuff (French)",
+      "at": 0,
+      "meaning": "the word a Parisian uses for sugar"
+     },
+     {
+      "text": "Columbian city",
+      "at": 37,
+      "meaning": "a South American place name, found in Colombia as well as being Bolivia's capital"
+     }
+    ],
+    "explanation": {
+     "surface": "A French dealer handles powder shipped from a South American drug centre.",
+     "definitionFit": "French speakers stir it into coffee, and a town in Colombia, like Bolivia's capital, bears the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,6 +1542,29 @@
    "clue": {
     "text": "British exchanges in conversations for two",
     "enumeration": "9"
+   },
+   "solution": "DIALOGUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British exchanges",
+      "at": 0,
+      "meaning": "spoken exchanges, with 'British' pointing to the UK spelling, as Americans often drop two letters"
+     },
+     {
+      "text": "conversations for two",
+      "at": 21,
+      "meaning": "talks between a pair of people, as opposed to a monologue"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "These are spoken exchanges, popularly between a pair of people; the British spelling keeps the UE that Americans often drop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exchanges"
+    }
    }
   },
   {
@@ -448,6 +1578,49 @@
    "clue": {
     "text": "Plants one on little snapper",
     "enumeration": "5"
+   },
+   "solution": "CROCI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "one piece is attached on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little snapper",
+       "at": 14,
+       "gives": "CROC",
+       "note": "a croc is a shortened crocodile, a snapping beast"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody puts a single item, or a kiss, on a small fish.",
+     "walkthrough": "'Plants' looks like a verb, but it is a plural noun with a Latin ending.",
+     "definitionFit": "These are spring-flowering garden plants, given their Latin plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plants"
+    }
    }
   },
   {
@@ -462,7 +1635,65 @@
     "text": "Little Edward, after guitar is thrown back, is very happy",
     "enumeration": "7"
    },
-   "solution": "EXALTED"
+   "solution": "EXALTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very happy",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after says one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is thrown back",
+         "at": 28,
+         "note": "something thrown back goes the other way, so it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guitar",
+         "at": 21,
+         "gives": "AXE",
+         "note": "axe is musicians' slang for a guitar"
+        }
+       ]
+      },
+      {
+       "words": "Little",
+       "at": 0,
+       "gives": "L",
+       "note": "L is short for little"
+      },
+      {
+       "words": "Edward",
+       "at": 7,
+       "gives": "TED",
+       "note": "Ted is a familiar form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy is delighted to have his instrument tossed back to him.",
+     "definitionFit": "Someone in raised, rapturous spirits is elated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -476,7 +1707,41 @@
     "text": "Surprising respect for ceremonial staff",
     "enumeration": "7"
    },
-   "solution": "SCEPTRE"
+   "solution": "SCEPTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ceremonial staff",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Surprising",
+       "at": 0,
+       "note": "something surprising is strange or unexpected, so the letters take an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "respect",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people running a formal occasion are shown unexpected esteem.",
+     "walkthrough": "The 'staff' is a rod, not a group of employees.",
+     "definitionFit": "A monarch carries this ornamental rod at a coronation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
+   }
   }
  ]
 }
