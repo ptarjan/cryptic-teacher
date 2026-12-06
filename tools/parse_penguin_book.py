@@ -481,10 +481,28 @@ def find_content_start(lines: list[str]) -> tuple[int, str]:
             while j < len(lines) and lines[j].strip():
                 j += 1
             return j + 1, "jigsaw"
+    if (at := numbering_restarts(lines)) is not None:
+        return at, "headingless"
     for i, line in enumerate(lines):
         if ENUMERATION_RE.search(line.strip()):
             return i, "jigsaw"
     return len(lines), "unparsed"
+
+
+def numbering_restarts(lines: list[str]) -> int | None:
+    """The index of the first numbered clue line of a page that prints both
+    lists with no heading between them, else None: its numbers open at 1, rise
+    into the twenties and fall back to a number a Down list opens with. A
+    page that continues a Down list never opens at 1, so such a page is a
+    puzzle of its own."""
+    found = [(i, int(m.group(1).split(",")[0].split("&")[0].split("and")[0]))
+             for i, ln in enumerate(lines) if (m := LEADING_NUMBER_RE.match(ln.strip()))]
+    if not found or found[0][1] != 1:
+        return None
+    numbers = [n for _, n in found]
+    if any(a - b >= 8 and b <= 9 for a, b in zip(numbers, numbers[1:])):
+        return found[0][0]
+    return None
 
 
 def jigsaw_method(lines: list[str]) -> str | None:
@@ -910,10 +928,13 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         "source_leaves": {"clue": clue_leaf_idx, "trailing": trailing_idxs},
     }
 
-    if mode == "across_down":
-        across_lines, down_lines = split_across_down(content_lines)
-        across = [parse_clue_chunk(c) for c in segment_clues(
-            clues_above_heading(raw_lines[:content_start - 1]) + across_lines)]
+    if mode in ("across_down", "headingless"):
+        if mode == "headingless":
+            across_lines, down_lines, above = content_lines, [], []
+        else:
+            across_lines, down_lines = split_across_down(content_lines)
+            above = clues_above_heading(raw_lines[:content_start - 1])
+        across = [parse_clue_chunk(c) for c in segment_clues(above + across_lines)]
         down = [parse_clue_chunk(c) for c in segment_clues(down_lines)]
         cut = None if down else down_restart(across)
         if cut is not None:
@@ -931,7 +952,7 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         split_merged(across, down)
         record["across"], record["down"] = across, down
         # The setter's instructions, printed above the Across heading.
-        if text := instructions(raw_lines[:content_start - 1]):
+        if mode == "across_down" and (text := instructions(raw_lines[:content_start - 1])):
             record["preamble"] = text
     elif mode == "jigsaw":
         record["clues"] = [parse_clue_chunk(c) for c in segment_clues(content_lines)]
@@ -1067,7 +1088,8 @@ def is_continuation_leaf(leaf: str) -> bool:
     clue on it."""
     lines = leaf.split("\n")
     if (any(clue_text.tolerant_heading(ln) == "ACROSS" for ln in lines)
-            or any(ln.strip().lower().startswith("method:") for ln in lines)):
+            or any(ln.strip().lower().startswith("method:") for ln in lines)
+            or numbering_restarts(tidy_leaf(leaf).split("\n")) is not None):
         return False
     return (down_page_lines(leaf) is not None
             or not any(clue_text.tolerant_heading(ln) == "DOWN" for ln in lines))
