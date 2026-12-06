@@ -15,9 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "PAINTER",
+   "1-down": "PLUMAGE",
+   "2-down": "INTERMENT",
+   "3-down": "THROW",
+   "4-down": "RADIOGRAM",
+   "5-across": "CEDILLA",
+   "5-down": "COMET",
+   "6-down": "DEFEATISM",
+   "7-down": "LAURA",
+   "8-down": "AUDITOR",
+   "9-across": "UTTER",
+   "10-across": "DUMBFOUND",
+   "11-across": "ARROWROOT",
+   "12-across": "AWAIT",
+   "13-across": "EVENT",
+   "14-down": "THORNBUSH",
+   "15-across": "REMAINDER",
+   "16-down": "MINEFIELD",
+   "17-down": "DECEPTION",
+   "18-across": "PATROLMAN",
+   "18-down": "PUCKISH",
+   "19-across": "MACON",
+   "20-down": "NANETTE",
+   "21-across": "CHAIN",
+   "22-down": "ALOFT",
+   "23-across": "SAFETYPIN",
+   "23-down": "SMART",
+   "25-across": "INOCULATE",
+   "27-across": "HATCHET",
+   "28-across": "DETENTE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +68,30 @@
     "text": "Artist's connexion with a boat",
     "enumeration": "7"
    },
-   "solution": "PAINTER"
+   "solution": "PAINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0,
+      "meaning": "someone who makes pictures with a brush, such as Turner"
+     },
+     {
+      "text": "connexion with a boat",
+      "at": 9,
+      "meaning": "the rope at the bow that ties a small craft to its mooring"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone working in oils is one kind, and the rope mooring a dinghy has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "connexion"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +105,49 @@
     "text": "French writer about silver bird's feathers",
     "enumeration": "7"
    },
-   "solution": "PLUMAGE"
+   "solution": "PLUMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird's feathers",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one part goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French writer",
+       "at": 0,
+       "gives": "PLUME",
+       "note": "plume is French for pen, a thing that writes"
+      },
+      {
+       "words": "silver",
+       "at": 20,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Parisian author describes a bird with silvery feathers.",
+     "walkthrough": "The writer is no author but the thing that does the writing.",
+     "definitionFit": "The whole coat covering a bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,10 +158,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "That of Polonius was a hugger affair",
+    "text": "That of Polonius was a hugger-mugger affair",
     "enumeration": "9"
    },
-   "solution": "INTERMENT"
+   "solution": "INTERMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That of Polonius was a hugger-mugger affair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That of Polonius was a hugger-mugger affair",
+       "at": 0,
+       "note": "in Hamlet, Claudius regrets how secretly and hastily ('in hugger-mugger') the dead Polonius was dealt with"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Claudius says of Polonius's hasty burial that they did it 'in hugger-mugger', meaning secretly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +201,55 @@
     "text": "The endless line is cast",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cast",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 4,
+         "note": "endless means lacking an end, so the last letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "line",
+       "at": 12,
+       "gives": "ROW",
+       "note": "a row is a line of things or people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler's never-ending line goes out over the water.",
+     "definitionFit": "To fling something, such as dice or a fishing line."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +263,72 @@
     "text": "Gunmen stupid to hold up old vessel that provides home entertainment",
     "enumeration": "9"
    },
-   "solution": "RADIOGRAM"
+   "solution": "RADIOGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that provides home entertainment",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gunmen",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British army's gunners"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to hold",
+         "at": 14,
+         "note": "to hold something is to have it inside, so one part surrounds the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stupid",
+         "at": 7,
+         "gives": "DIM",
+         "note": "dim means stupid"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 22,
+           "note": "in a down clue, up means the letters are read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "old vessel",
+           "at": 25,
+           "gives": "ARGO",
+           "note": "the Argo was the ship in which Jason sailed for the Golden Fleece"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foolish armed robbers raid an ancient ship that is used for amusement.",
+     "walkthrough": "'hold up' reads as robbery but splits in two: 'up' turns ARGO into OGRA, and 'to hold' puts that inside DIM.",
+     "definitionFit": "An old piece of furniture combining a wireless and a record player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +342,33 @@
     "text": "French boy's mark below the line",
     "enumeration": "7"
    },
-   "solution": "CEDILLA"
+   "solution": "CEDILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French boy's mark below the line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French boy's mark below the line",
+       "at": 0,
+       "note": "think of the French word for boy as it is written, and what hangs beneath one of its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French for boy is 'garçon', whose C carries this hook-shaped accent beneath the line of writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,10 +379,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "No sign of the beggar dying, said Calphumia",
+    "text": "No sign of the beggar dying, said Calphurnia",
     "enumeration": "5"
    },
-   "solution": "COMET"
+   "solution": "COMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No sign of the beggar dying, said Calphurnia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No sign of the beggar dying, said Calphurnia",
+       "at": 0,
+       "note": "in Julius Caesar, Caesar's wife says this sight in the sky does not appear when beggars die, only for princes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare, Calphurnia says these heavenly bodies are not seen when beggars die."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +422,49 @@
     "text": "In divine belief exploit a reason for losing?",
     "enumeration": "9"
    },
-   "solution": "DEFEATISM"
+   "solution": "DEFEATISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reason for losing?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "divine belief",
+       "at": 3,
+       "gives": "DEISM",
+       "note": "deism is belief in a god"
+      },
+      {
+       "words": "exploit",
+       "at": 17,
+       "gives": "FEAT",
+       "note": "a feat is a daring exploit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Abuse someone's religious faith and you may have an excuse for failure.",
+     "walkthrough": "'exploit' looks like a verb but is a noun, a heroic deed.",
+     "definitionFit": "Expecting to fail can itself bring failure about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exploit"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +478,41 @@
     "text": "With many a subtle emanation she inspired Petrarch",
     "enumeration": "5"
    },
-   "solution": "LAURA"
+   "solution": "LAURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she inspired Petrarch",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 5,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, a large number"
+      },
+      {
+       "words": "a subtle emanation",
+       "at": 10,
+       "gives": "AURA",
+       "note": "an aura is a faint glow or atmosphere given off by someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mysterious woman giving off delicate airs stirs an Italian poet.",
+     "definitionFit": "The woman to whom the Italian poet addressed his love sonnets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,7 +526,48 @@
     "text": "Accountant said in France to separate forms of gold",
     "enumeration": "7"
    },
-   "solution": "AUDITOR"
+   "solution": "AUDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accountant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to separate",
+       "at": 26,
+       "note": "to separate two things is to come between them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forms of gold",
+       "at": 38,
+       "gives": "AUOR",
+       "note": "gold appears two ways: Au is its chemical symbol and or its heraldic name"
+      },
+      {
+       "words": "said in France",
+       "at": 11,
+       "gives": "DIT",
+       "note": "dit is French for said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A finance expert in Paris was told to sort his coins from his bullion.",
+     "definitionFit": "A professional who inspects a company's books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forms"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +581,29 @@
     "text": "Unqualified to give voice",
     "enumeration": "5"
    },
-   "solution": "UTTER"
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unqualified",
+      "at": 0,
+      "meaning": "absolute or complete, as in unqualified nonsense"
+     },
+     {
+      "text": "to give voice",
+      "at": 12,
+      "meaning": "to speak or make a sound"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means total, as in complete rubbish; as a verb it means to say."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Unqualified"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +617,64 @@
     "text": "Manx airborne elephant heading cast will cause astonishment",
     "enumeration": "9"
    },
-   "solution": "DUMBFOUND"
+   "solution": "DUMBFOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will cause astonishment",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "heading",
+       "at": 23,
+       "note": "to head something is to come in front of it, so one part leads the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Manx",
+         "at": 0,
+         "note": "Manx cats from the Isle of Man have no tails, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "airborne elephant",
+         "at": 5,
+         "gives": "DUMBO",
+         "note": "Dumbo is Disney's flying elephant"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "words": "cast",
+       "at": 31,
+       "gives": "FOUND",
+       "note": "to found metal is to cast it in a mould, as in a foundry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flying elephant from the Isle of Man topping the bill of a show will amaze everyone.",
+     "definitionFit": "To strike someone speechless is to amaze them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,7 +688,41 @@
     "text": "With a pointed stick, firmly embed the starchy plant",
     "enumeration": "9"
    },
-   "solution": "ARROWROOT"
+   "solution": "ARROWROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the starchy plant",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a pointed stick",
+       "at": 5,
+       "gives": "ARROW",
+       "note": "an arrow is a stick with a sharp tip, shot from a bow"
+      },
+      {
+       "words": "firmly embed",
+       "at": 22,
+       "gives": "ROOT",
+       "note": "to root something is to fix it firmly in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener uses a sharp stake to fix a plant in the ground.",
+     "definitionFit": "A tropical species whose tubers yield a fine starch used to thicken sauces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "embed"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +736,43 @@
     "text": "Stand by for eg a pound, say?",
     "enumeration": "5"
    },
-   "solution": "AWAIT"
+   "solution": "AWAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand by for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AWAIT",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 25,
+       "note": "to say something is to speak it, so what counts is how it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eg a pound",
+       "at": 13,
+       "gives": "AWEIGHT",
+       "note": "a pound is an example of a weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to be ready for a sum of about a pound.",
+     "definitionFit": "To be ready and expecting something is to wait for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +786,51 @@
     "text": "Still first in the race",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "race",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Still",
+       "at": 0,
+       "gives": "EVEN",
+       "note": "even means still in comparisons: 'even better' is 'still better'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first in",
+         "at": 6,
+         "note": "only the opening letter is wanted, the one that comes first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner is holding on to the lead.",
+     "definitionFit": "A single contest at an athletics meeting, such as the 100 metres."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,7 +850,33 @@
      }
     ]
    },
-   "solution": "THORNBUSH"
+   "solution": "THORNBUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moonshine's prickly burden on a midsummer night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moonshine's prickly burden on a midsummer night",
+       "at": 0,
+       "note": "in A Midsummer Night's Dream, the amateur actor playing Moonshine carries a lantern, a dog and something spiky"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare's comedy, Starveling plays Moonshine and carries this spiky shrub as a prop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Moonshine's"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +890,46 @@
     "text": "Souvenir, including a bit left over",
     "enumeration": "9"
    },
-   "solution": "REMAINDER"
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bit left over",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 10,
+       "note": "to include something is to have it inside, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Souvenir",
+       "at": 0,
+       "gives": "REMINDER",
+       "note": "a souvenir is a reminder of a place or an occasion"
+      },
+      {
+       "words": "a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keepsake comes with some extra scrap still attached.",
+     "definitionFit": "What is still there after the rest has been taken, as in a division sum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,10 +940,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Walking over this feel disturbed in mind",
+    "text": "Walking over this I feel disturbed in mind",
     "enumeration": "9"
    },
-   "solution": "MINEFIELD"
+   "solution": "MINEFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walking over this I feel disturbed in mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one part is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mind",
+       "at": 38,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 25,
+         "note": "disturbed means stirred up, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I feel",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A walker is troubled by the ground underfoot.",
+     "definitionFit": "Ground sown with buried explosives, where any walker would be anxious."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -286,10 +1005,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cede pom! 1 that's' misrepresented by fraud",
+    "text": "Cede point that's misrepresented by fraud",
     "enumeration": "9"
    },
-   "solution": "DECEPTION"
+   "solution": "DECEPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fraud",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's misrepresented",
+       "at": 11,
+       "note": "misrepresented means shown wrongly, so the letters appear in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cede point",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debater gives way on an argument that has been dishonestly twisted.",
+     "definitionFit": "Deliberately misleading or cheating someone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -300,10 +1052,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bobby's Americanized Irishman, normal son",
+    "text": "Bobby's Americanized Irishman, normal sort",
     "enumeration": "9"
    },
-   "solution": "PATROLMAN"
+   "solution": "PATROLMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bobby's Americanized",
+      "at": 0,
+      "note": "the 's is short for 'is': this is what a bobby (a British police officer) becomes in the United States"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Irishman",
+       "at": 21,
+       "gives": "PAT",
+       "note": "Pat, short for Patrick, is a stock name for an Irishman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort",
+         "at": 38,
+         "note": "to sort things is to put them in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "normal",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bobby is an ordinary Irish fellow who has picked up American ways.",
+     "definitionFit": "A bobby is a British constable on the beat, and this is the American term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Bobby's"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +1114,33 @@
     "text": "So mischievous. Goodfellow. R",
     "enumeration": "7"
    },
-   "solution": "PUCKISH"
+   "solution": "PUCKISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So mischievous. Goodfellow. R",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So mischievous. Goodfellow. R",
+       "at": 0,
+       "note": "a name listed surname first: Robin Goodfellow is the impish sprite of A Midsummer Night's Dream, who has another name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robin Goodfellow is Puck, Shakespeare's prankster fairy, and the adjective means impish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Goodfellow"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +1154,37 @@
     "text": "Burgundy protected from rain with this?",
     "enumeration": "5"
    },
-   "solution": "MACON"
+   "solution": "MACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burgundy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAC ON",
+     "parts": [
+      {
+       "words": "protected from rain with this",
+       "at": 9,
+       "note": "someone kept dry is wearing a mackintosh, the British raincoat, usually shortened to three letters"
+      }
+     ]
+    },
+    "spelling": "MÂCON",
+    "explanation": {
+     "surface": "A bottle of wine, or its drinker, is being kept dry in a shower.",
+     "definitionFit": "Mâcon is a wine from the southern part of that French region."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Burgundy"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +1198,34 @@
     "text": "Early bird suffered from prohibition repeatedly",
     "enumeration": "7"
    },
-   "solution": "NANETTE"
+   "solution": "NANETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early bird suffered from prohibition repeatedly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early bird suffered from prohibition repeatedly",
+       "at": 0,
+       "note": "bird is British slang for a young woman; this one is in the title of a 1920s musical, where she is told 'no' twice"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The heroine of the 1925 musical comedy whose title puts 'No, No' before her name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1239,29 @@
     "text": "Four rods used to restrain a prisoner",
     "enumeration": "5"
    },
-   "solution": "CHAIN"
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Four rods",
+      "at": 0,
+      "meaning": "a rod is an old measure of five and a half yards, so four make 22 yards, the length of a cricket pitch"
+     },
+     {
+      "text": "used to restrain a prisoner",
+      "at": 10,
+      "meaning": "metal links that keep a captive from escaping"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The old surveyor's length of 22 yards equals four rods, and linked metal shackles a captive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rods"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1275,41 @@
     "text": ".A place for pigeons in the crow's nest?",
     "enumeration": "5"
    },
-   "solution": "ALOFT"
+   "solution": "ALOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the crow's nest?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 1,
+       "note": "taken as written"
+      },
+      {
+       "words": "place for pigeons",
+       "at": 3,
+       "gives": "LOFT",
+       "note": "a loft is where racing pigeons are kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Can pigeons find lodging in another bird's home?",
+     "definitionFit": "The crow's nest is the lookout post high on a ship's mast, up above the deck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crow's"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1329,34 @@
      }
     ]
    },
-   "solution": "SAFETYPIN"
+   "solution": "SAFETYPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sees no point in this connexion being closed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sees no point in this connexion being closed",
+       "at": 0,
+       "note": "the point is a sharp tip, which is covered up when this fastener is shut"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When this fastener is shut its sharp tip sits out of sight under a guard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1370,30 @@
     "text": "Effect of birch or spruce",
     "enumeration": "5"
    },
-   "solution": "SMART"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Effect of birch",
+      "at": 0,
+      "meaning": "the birch was a bundle of twigs used for flogging, which left a stinging pain"
+     },
+     {
+      "text": "spruce",
+      "at": 19,
+      "meaning": "neat and trim in appearance"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A stinging pain follows a flogging with the birch, and a spruce person is neatly dressed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "birch"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,8 +1404,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Fast, if not loose, having over indulged",
+    "text": "Fast, if not loose, having over-indulged",
     "enumeration": "5"
+   },
+   "solution": "TIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast, if not loose",
+      "at": 0,
+      "meaning": "fast here means firmly fixed, the opposite of loose"
+     },
+     {
+      "text": "having over-indulged",
+      "at": 20,
+      "meaning": "drunk, after taking too much alcohol"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Firmly fixed is the opposite of loose, and the same word is slang for drunk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fast"
+    }
    }
   },
   {
@@ -434,7 +1443,41 @@
     "text": "How, with a needle, to cause lion acute distress",
     "enumeration": "9"
    },
-   "solution": "INOCULATE"
+   "solution": "INOCULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How, with a needle, to cause lion acute distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distress",
+       "at": 40,
+       "note": "distress is upset or turmoil, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lion acute",
+       "at": 29
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A vet with a syringe is about to upset a big cat badly.",
+     "definitionFit": "Injecting a vaccine by syringe is one way to hurt a big cat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,6 +1490,42 @@
    "clue": {
     "text": "King George the First received by Miller",
     "enumeration": "5"
+   },
+   "solution": "GRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "received by Miller",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King George",
+       "at": 0,
+       "gives": "GR",
+       "note": "GR is the royal cipher of King George, from Georgius Rex"
+      },
+      {
+       "words": "the First",
+       "at": 12,
+       "gives": "IST",
+       "note": "first is written 1st, and the figure 1 looks like a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Hanoverian king is welcomed into the home of a man called Miller.",
+     "walkthrough": "The capital M makes Miller look like a person, but it is simply someone who grinds corn.",
+     "definitionFit": "Corn brought to be ground at a mill, as in the saying 'all comes to the mill'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Miller"
+    }
    }
   },
   {
@@ -461,7 +1540,33 @@
     "text": "Indian subject of a peaceful 2",
     "enumeration": "7"
    },
-   "solution": "HATCHET"
+   "solution": "HATCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian subject of a peaceful 2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indian subject of a peaceful 2",
+       "at": 0,
+       "note": "the 2 points to the solution at 2 down; think what Native Americans put in the ground when making peace"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Native Americans proverbially buried this small axe to make peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,10 +1577,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "It cases the strain for some cadet entering the forces",
+    "text": "It eases the strain for some cadet entering the forces",
     "enumeration": "7"
    },
-   "solution": "DETENTE"
+   "solution": "DETENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It eases the strain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 24,
+       "note": "some means a part of, so only a stretch of the letters is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cadet entering the forces",
+       "at": 29
+      }
+     ]
+    },
+    "spelling": "DÉTENTE",
+    "explanation": {
+     "surface": "Something makes life less stressful for a young recruit joining the army.",
+     "definitionFit": "A relaxing of tension between hostile countries, as in the Cold War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
+   }
   }
  ]
 }
