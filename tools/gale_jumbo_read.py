@@ -192,6 +192,8 @@ def read_done(row):
     if row and row.get("headsFix", 0) < CRYPTIC_HEADS_FIX and row.get("refused") == CONCISE_REFUSAL \
             and row.get("file") in cryptic_heads_names():
         return False  # refused as the Concise's before a "Cryptic clues" title's lost headings were supplied (CRYPTIC_HEADS_FIX)
+    if origin_due(row):
+        return False  # a corrected write read before each clue's line was asked its list (ORIGIN_FIX)
     if pick_due(row):
         return False  # read before the Concise's lists were told from the cryptic's by the page's own facts (PICK_FIX)
     if list_due(row):
@@ -1706,7 +1708,100 @@ def cryptic_columns(columns):
             return pair
         return [cryptic_lines(lst) for lst in found]
     wrapped.cryptic = True
+    wrapped.original = columns
     return wrapped
+
+
+#: ORIGIN_FIX 1: a clue is laid on a light only if its printed line stands in a list of the cryptic's own set under the light's
+#: direction. A column's consecutive ascending clue numbers are one run, a run has one set and one direction (list_runs), and a
+#: lone line among another run's goes with that run whatever its count: the Concise's across 26 "(4,4)" laid on the cryptic's
+#: 26 down by number and length alone (timesjumbo-798 26d 33d 35d 46d, 822, 875) is the case. The lists the cryptic's set keeps
+#: (cryptic_columns) are the members; the lines it left out are the other lists'. Every stage that lays a line by number (the
+#: vote, a band read, the VLM, the held merge) is asked: a clue alike a foreign line under its number and no member line under
+#: its number and direction is blank (foreign_lights), and a clue with no member line is `unproven`, which the held merge never
+#: lets replace a held clue (held_replaced, held_mended). The ledger row's "origin" says where each clue came from: {light:
+#: "stage direction run/runs xcolumn"}. A row with a "corrected" write read before it is read again (origin_due).
+ORIGIN_FIX = 1
+LINE_ALIKE = 0.75
+LINE_LEAST = 6
+
+
+def line_norm(text):
+    """The letters and digits of a list line's words after its clue number, counts left out, lower-cased."""
+    m = CLUE_LINE.match(text or "")
+    body = COUNT_TOKEN.sub(" ", m.group(2) if m else text or "")
+    return re.sub(r"[^a-z0-9]", "", body.lower())
+
+
+def text_alike_line(text, norm):
+    """Whether the clue `text` opens with the list line whose line_norm is `norm` (spelling alike)."""
+    import difflib
+    if len(norm) < LINE_LEAST:
+        return False
+    head = re.sub(r"[^a-z0-9]", "", COUNT_TOKEN.sub(" ", text or "").lower())[:len(norm) + 2]
+    return difflib.SequenceMatcher(None, head, norm).ratio() >= LINE_ALIKE
+
+
+def list_membership(blocks, gl):
+    """(kept, foreign) of a page's blocks: kept {direction: [(number, line_norm, run, runs, column x)]} for the lines of the
+    lists the cryptic's set keeps (gl.page_columns, cryptic_columns' wrapper), foreign {number: [line_norm]} for the lines of
+    the lists it left out (the wrapper's `original`) that no kept list holds."""
+    kept, foreign = {"across": [], "down": []}, {}
+    original = getattr(gl.page_columns, "original", None)
+    for bimg, bkey in blocks:
+        words = gl.page_words(bimg, bkey)
+        chosen = gl.page_columns(words)
+        if not chosen or len(chosen) != 2:
+            continue
+        for way, lines in zip(("across", "down"), chosen):
+            runs = list_runs(lines)
+            for k, run in enumerate(runs):
+                for line in run:
+                    m = CLUE_LINE.match(line[4])
+                    if m and line_norm(line[4]):
+                        kept[way].append((int(m.group(1)), line_norm(line[4]), k + 1, len(runs), int(line[2] // 50 * 50)))
+        every = original(words) if original else None
+        if not every:
+            continue
+        have = {line for lines in chosen for line in lines}
+        for lines in every:
+            for line in lines:
+                m = CLUE_LINE.match(line[4])
+                if m and line not in have and line_norm(line[4]):
+                    foreign.setdefault(int(m.group(1)), []).append(line_norm(line[4]))
+    return kept, foreign
+
+
+def clue_origin(lid, text, kept):
+    """"direction run/runs xcolumn" of the member line `text` of light `lid` opens with, else None."""
+    number, way = lid.split("-")
+    for n, norm, run, runs, x in kept.get(way, ()):
+        if n == int(number) and text_alike_line(text, norm):
+            return f"{way} {run}/{runs} x{x}"
+    return None
+
+
+def foreign_lights(laid, kept, foreign):
+    """({light: why}, {light: origin}, [unproven lights]) of `laid` ({light: (text, count, group)}): a clue alike a line of
+    another list under its number and alike no member line under its number and direction is not the light's (ORIGIN_FIX); a
+    clue with a member line has its origin; one with neither is unproven."""
+    out, origin, unproven = {}, {}, []
+    for lid, (text, enum, group) in laid.items():
+        if not (text or "").strip():
+            continue
+        found = clue_origin(lid, text, kept)
+        if found:
+            origin[lid] = found
+        elif any(text_alike_line(text, norm) for norm in foreign.get(int(lid.split("-")[0]), ())):
+            out[lid] = "its line stands in another list than the cryptic's " + lid.split("-")[1]
+        else:
+            unproven.append(lid)
+    return out, origin, unproven
+
+
+def origin_due(row):
+    """Whether a ledger row is a "corrected" write (a held file's clues replaced) read before ORIGIN_FIX."""
+    return bool(row and row.get("corrected") and row.get("originFix", 0) < ORIGIN_FIX and not row.get("failed"))
 
 
 #: A Jumbo's clue set averaging fewer words than this is the Concise's beside it ("Water-living (7)"): the
@@ -2210,12 +2305,24 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["lostShort"] = LOST_SHORT
     if lost:
         verdict["lostLine"] = sorted(lost)
+    before_vlm = dict(laid)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
                                     cap=vlm_cap(verdict.get("agreed", 0), len(lengths)))
     verdict["vlmAllFix"] = VLM_ALL_FIX
     verdict["printedFix"] = PRINTED_FIX
     if asked:
         verdict["vlmColumns"] = asked
+    # ORIGIN_FIX: whatever stage laid a clue, its line must stand in a list of the cryptic's set under the light's direction
+    kept_lists, other_lists = list_membership(blocks, gl)
+    foreign, origin, unproven = foreign_lights(laid, kept_lists, other_lists)
+    for lid, why in foreign.items():
+        laid[lid] = ("", None, laid[lid][2])
+        blank[lid] = why
+    stage = lambda lid: "lost" if lid in lost else "vlm" if before_vlm.get(lid) != laid.get(lid) else "vote"
+    verdict["originFix"] = ORIGIN_FIX
+    verdict["origin"] = {lid: f"{stage(lid)} {o}" for lid, o in sorted(origin.items())}
+    if unproven:
+        verdict["unproven"] = {lid: stage(lid) for lid in sorted(unproven)}
     verdict["lights"] = len(laid)
     verdict["blank"] = sorted(blank)
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
@@ -2290,7 +2397,8 @@ def read_unit(rel, saved=SAVED, store=STORE):
         target = puzzle_path(SERIES, verdict["number"])
         if target.exists():
             old = json.loads(Path(target).read_text())
-            fixed = held_replaced(old, puzzle) or held_mended(old, puzzle)
+            unproven = verdict.get("unproven") or ()
+            fixed = held_replaced(old, puzzle, unproven) or held_mended(old, puzzle, unproven=unproven)
             if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
                 verdict["corrected"] = fixed
             else:
@@ -2310,7 +2418,7 @@ def cut_alike(extra, words):
     return bool(norm(words)) and difflib.SequenceMatcher(None, norm(" ".join(extra)), norm(words)).ratio() >= 0.6
 
 
-def held_mended(old, puzzle, cut=None):
+def held_mended(old, puzzle, cut=None, unproven=()):
     """{light: new clue text} after setting, in place, each clue of the held puzzle `old` to the reread `puzzle`'s
     where the two lie on one grid (the same lights, each the same length) and the held clue shows a fault the
     reread lacks: it holds the reread's clue as its first words with more after them (a footer or boxed note
@@ -2331,8 +2439,8 @@ def held_mended(old, puzzle, cut=None):
     for e in old["entries"]:
         key = (e.get("number"), e.get("direction"))
         was, new = (e.get("clue") or {}).get("text") or "", (now.get(key) or {}).get("text") or ""
-        if not was or not new or was == new:
-            continue
+        if not was or not new or was == new or f"{key[0]}-{key[1]}" in unproven:
+            continue  # ORIGIN_FIX: a reread clue with no line in the cryptic's lists never replaces a held one
         b = new.split()
         bare = re.sub(r"\s*\(\s*\)", "", was).split()
         empty = "()" in was and bare == b
@@ -2432,7 +2540,7 @@ def _inside(run, tokens):
     return any(tokens[i:i + n] == run for i in range(len(tokens) - n + 1))
 
 
-def held_replaced(old, puzzle):
+def held_replaced(old, puzzle, unproven=()):
     """{light: new clue text} after setting, in place, every clue of the held puzzle `old` to the reread `puzzle`'s,
     where the held file has a run of the Concise's clues (concise_run) or clues ending in a count left on them
     (count_left) and the reread, laid on the same lights (the same numbers, directions and lengths), has none: MASK_FIX's reading is the cryptic's, the held clues a column
@@ -2456,8 +2564,8 @@ def held_replaced(old, puzzle):
     for e in old["entries"]:
         key = (e.get("number"), e.get("direction"))
         was, new = texts(e)
-        if not new or new == was or not faulty and key not in mixed:
-            continue
+        if not new or new == was or not faulty and key not in mixed or f"{key[0]}-{key[1]}" in unproven:
+            continue  # ORIGIN_FIX: no replacing by a line with no membership evidence
         e["clue"] = dict(now[key])
         e.pop("annotation", None)
         e.pop("annotationWithheld", None)  # written against the other clue
