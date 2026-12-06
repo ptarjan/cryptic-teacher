@@ -47,6 +47,8 @@ eval "$(sed -n '/^restore_puzzle() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
 eval "$(sed -n "/^under_index_lock() {/,/^}/p" "$REPO/tools/puzzle_worker.sh")"
 eval "$(sed -n '/^worker_salvage() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
 eval "$(sed -n '/^discard_puzzle() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
+eval "$(sed -n '/^discard_carried() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
+declare -A WORKER_CARRIED=()
 SALVAGE_ROOT="$tree/.git/salvage"
 ALERTS="$tree/alerts"
 alert() { echo "$*" >>"$ALERTS"; }

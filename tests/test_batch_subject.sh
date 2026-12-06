@@ -18,6 +18,14 @@ tree="$(mktemp -d)"
 trap 'rm -rf "$tree"' EXIT
 mkdir -p "$tree/tools" "$tree/p"
 printf '#!/usr/bin/env python3\n' >"$tree/tools/own_rows.py"
+# Stands in for the real carry: with p/carry there, puzzle a gives b its answers.
+cat >"$tree/tools/carry_reprint_answers.py" <<'EOF'
+import os, sys
+if os.path.exists("p/carry") and sys.argv[1:] == ["--write", "a"]:
+    open("p/b.json", "w").write("carried\n")
+    print("b <- a (published)")
+print("carried 1 of 1")
+EOF
 cd "$tree" || exit 1
 git init -q .
 git config user.email t@t
@@ -31,13 +39,16 @@ git commit -qm base
 puzzle_spec() { echo "p/$1.json"; }
 clues_spec() { echo "p/$1.clues.json"; }
 eval "$(sed -n '/^puzzle_specs() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
+eval "$(sed -n '/^worker_carry() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
+eval "$(sed -n '/^discard_carried() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
+declare -gA WORKER_CARRIED=()
 eval "$(sed -n '/^worker_commit_batch() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
 index_lock() { :; }
 index_unlock() { :; }
 alert() { echo "ALERT $*"; }
 worker_settle() { :; }
 stage_puzzles() { git add -A; }
-worker_commit() { SUBJECT="$1"; BODY="${WORKER_COMMIT_BODY:-}"; WORKER_COMMIT_BODY=; }
+worker_commit() { SUBJECT="$1"; PATHS="${*:2}"; BODY="${WORKER_COMMIT_BODY:-}"; WORKER_COMMIT_BODY=; }
 declare -gA WORKER_BATCH_POST=([a]="||" [b]="||")
 WORKER_JOB=t
 
@@ -59,4 +70,19 @@ echo q2 >queue.json
 WORKER_BATCH_IDS=(a b)
 worker_commit_batch Annotate >/dev/null
 check "no puzzle file changed" "Annotate: queue rows of 2 puzzles, no puzzle file changed" "$SUBJECT"
+
+git add -A
+git commit -qm three
+touch p/carry
+echo newer >p/a.json
+WORKER_BATCH_IDS=(a)
+worker_commit_batch Annotate >/dev/null 2>&1
+check "a reprint given its answers is in the same commit" "p/a.json p/b.json" "$PATHS"
+check "and is forgotten once committed" "" "${WORKER_CARRIED[a]}"
+
+restore_puzzle() { git checkout -q HEAD -- "p/$1.json"; }
+worker_commit() { return 1; }
+WORKER_BATCH_IDS=(a)
+worker_commit_batch Annotate >/dev/null 2>&1
+check "a refused commit puts the reprint back" "new" "$(cat p/b.json)"
 exit $((fails > 0))
