@@ -464,9 +464,30 @@ def _hidden_in(answer, text):
 
 def _hidden_beside(answer, before, after):
     """Whether the clue hides the answer on one side of the definition and has only an indicator's few words
-    on the other ("Cathedral songsters too taken in" = ALSO): the one mid-clue definition the letters prove."""
+    on the other ("Cathedral songsters too taken in" = ALSO): a mid-clue definition the letters prove."""
     few = lambda s: len(re.findall(r"[a-z]+", s.replace("'", ""))) <= MAX_LINK
     return (few(after) and _hidden_in(answer, before)) or (few(before) and _hidden_in(answer, after))
+
+
+def _anagram_in(answer, text):
+    """Whether consecutive whole words of `text`, link words between them skippable, are an anagram of `answer`
+    (six letters or more) and not the answer itself."""
+    words, want = re.findall(r"[a-z]+", text.replace("'", "")), sorted(answer.lower())
+    if len(want) < 6:
+        return False
+    for i in range(len(words)):
+        runs = {words[i]}
+        for w in words[i + 1:] + [""]:
+            if any(sorted(r) == want and r != answer.lower() for r in runs):
+                return True
+            runs = {r + w for r in runs if len(r + w) <= len(want)} | (runs if w in LINK_WORDS else set())
+    return False
+
+
+def _anagram_beside(answer, before, after):
+    """As _hidden_beside, for an anagram's letters ("Una and Cliff in imaginative dance" = FANCIFUL)."""
+    few = lambda s: len(re.findall(r"[a-z]+", s.replace("'", ""))) <= MAX_LINK
+    return (few(after) and _anagram_in(answer, before)) or (few(before) and _anagram_in(answer, after))
 
 
 def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None):
@@ -481,7 +502,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     whole.
 
     `answers`, entry id -> answer, lets a mid-clue definition stand where the clue hides the answer beside
-    it (_hidden_beside).
+    it (_hidden_beside) or has its anagram there (_anagram_beside).
 
     `middle`, a list, collects the entry ids refused for a definition in the
     middle of the clue (the one refusal partial_plan may set aside).
@@ -532,6 +553,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
         elif not any(_only_links(text[:i]) or _only_links(text[i + len(d):])
                      or _spooner_after(text[:i], text[i + len(d):])
                      or _hidden_beside(normalise((answers or {}).get(eid) or ""), text[:i], text[i + len(d):])
+                     or _anagram_beside(normalise((answers or {}).get(eid) or ""), text[:i], text[i + len(d):])
                      for i in spots):
             if middle is not None:
                 middle.append(eid)

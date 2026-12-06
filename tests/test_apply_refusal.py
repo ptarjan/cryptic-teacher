@@ -61,6 +61,13 @@ check("an answer the clue does not hide is still refused", "sits in the middle" 
     apply_solution.check_definitions(hid, {"15-across": "too"}, answers={"15-across": "ALTO"})))
 check("nor does one inside a single word count", "sits in the middle" in "".join(
     apply_solution.check_definitions(hid, {"15-across": "too"}, answers={"15-across": "SONG"})))
+# book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
+for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
+                     ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):
+    check(f"a mid-clue definition beside its anagram passes: {ans}", not apply_solution.check_definitions(
+        sp(text), {"15-across": d}, answers={"15-across": ans}))
+    check(f"a word that is no anagram is still refused: {ans}", "sits in the middle" in "".join(
+        apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans[:-1] + "Z"})))
 see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
 check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 
