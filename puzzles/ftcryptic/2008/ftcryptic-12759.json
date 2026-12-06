@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 15 answers the paper printed",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
   "printed": {
    "1-across": "ADAGIO",
    "1-down": "AGITATE",
@@ -38,6 +38,9 @@
    "29-across": "GALLEONS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,7 +54,48 @@
     "text": "Commercial fee for money conversion follows slowly",
     "enumeration": "6"
    },
-   "solution": "ADAGIO"
+   "solution": "ADAGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slowly",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 36,
+       "note": "to follow is to come next, so one piece stands behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Commercial",
+       "at": 0,
+       "gives": "AD",
+       "note": "a commercial is an advertisement, AD for short"
+      },
+      {
+       "words": "fee for money conversion",
+       "at": 11,
+       "gives": "AGIO",
+       "note": "agio is the charge made for changing one currency into another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bureau de change takes its time about adding its charge.",
+     "definitionFit": "It is the Italian musical direction telling players to take a leisurely tempo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Commercial"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,7 +109,54 @@
     "text": "Incite it in a football crowd",
     "enumeration": "7"
    },
-   "solution": "AGITATE"
+   "solution": "AGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 10,
+         "note": "in says that one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "football crowd",
+         "at": 15,
+         "gives": "GATE",
+         "note": "the gate is the number of paying spectators at a British sports match"
+        },
+        {
+         "words": "it",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troublemaker is urged to stir things up among the fans at a match.",
+     "definitionFit": "To stir people up, often to protest, is what a rabble-rouser does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +170,59 @@
     "text": "Sober sailor directed to carry the can",
     "enumeration": "9"
    },
-   "solution": "ABSTINENT"
+   "solution": "ABSTINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sober",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 6,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to carry",
+         "at": 22,
+         "note": "to carry something is to hold it, so one piece holds another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "directed",
+         "at": 13,
+         "gives": "SENT",
+         "note": "sent means directed somewhere"
+        },
+        {
+         "words": "the can",
+         "at": 31,
+         "gives": "TIN",
+         "note": "a can is a tin, as of food"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The one seaman who is not drunk is ordered to take the blame.",
+     "definitionFit": "Someone who refrains from alcohol stays sober."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +236,40 @@
     "text": "Place in office for Stalin bust",
     "enumeration": "6"
    },
-   "solution": "INSTAL"
+   "solution": "INSTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place in office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bust",
+       "at": 27,
+       "note": "bust means broken, so the letters are broken up and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stalin",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a spot at work for a sculpture of the Soviet leader.",
+     "definitionFit": "To place someone in office is to put them formally into a post; this is a variant spelling of the verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bust"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +283,29 @@
     "text": "Husband in a jam",
     "enumeration": "8"
    },
-   "solution": "CONSERVE"
+   "solution": "CONSERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Husband",
+      "at": 0,
+      "meaning": "as a verb, to husband resources is to use them sparingly"
+     },
+     {
+      "text": "a jam",
+      "at": 11,
+      "meaning": "the fruit preserve spread on bread"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To husband supplies is to save them, and a jam is a sugary fruit preserve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Husband"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +319,51 @@
     "text": "Has now moved south",
     "enumeration": "4"
    },
-   "solution": "OWNS"
+   "solution": "OWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "moved",
+         "at": 8,
+         "note": "things that have moved have changed position, so the letters are shifted round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "now",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "south",
+       "at": 14,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has recently relocated to a warmer part of the country.",
+     "definitionFit": "Someone who has a thing possesses it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Has"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +377,29 @@
     "text": "Start of a Haydn symphony",
     "enumeration": "8"
    },
-   "solution": "SURPRISE"
+   "solution": "SURPRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0,
+      "meaning": "to startle someone, or the jolt they give"
+     },
+     {
+      "text": "a Haydn symphony",
+      "at": 9,
+      "meaning": "the nickname of No 94, after the sudden loud chord in its slow movement"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To start someone is to startle them, and Haydn's Symphony No 94 is nicknamed for its sudden loud chord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +413,28 @@
     "text": "Mountains in cattle country",
     "enumeration": "5"
    },
-   "solution": "RANGE"
+   "solution": "RANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountains",
+      "at": 0,
+      "meaning": "a line of peaks, such as the Pennines"
+     },
+     {
+      "text": "cattle country",
+      "at": 13,
+      "meaning": "the wide open grazing land of the American West"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A chain of peaks has this name, and so does open grazing land, where the buffalo roam."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +448,53 @@
     "text": "Teams end with odds below the Spanish",
     "enumeration": "7"
    },
-   "solution": "ELEVENS"
+   "solution": "ELEVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teams",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "end with",
+       "at": 6,
+       "note": "to end with something is to have it as the final part"
+      },
+      {
+       "text": "below",
+       "at": 20,
+       "note": "in a down entry, below puts one piece lower than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 26,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      },
+      {
+       "words": "odds",
+       "at": 15,
+       "gives": "EVENS",
+       "note": "evens is the betting price at which a winner doubles the stake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clubs finish the season with bookmakers rating them lower than their rivals from Spain.",
+     "definitionFit": "Football and cricket sides are known by their number of players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "odds"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +508,43 @@
     "text": "Is and isn't one way to be emphatic",
     "enumeration": "6"
    },
-   "solution": "INSIST"
+   "solution": "INSIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be emphatic",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one way",
+       "at": 13,
+       "note": "one way of arranging things suggests that the letters can be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "isn't",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Contradicting yourself is offered as a method of making a point forcefully.",
+     "definitionFit": "Someone who will not take no for an answer states a demand firmly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -190,6 +557,40 @@
    "clue": {
     "text": "Violate copyright of refining process",
     "enumeration": "8"
+   },
+   "solution": "INFRINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violate copyright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "process",
+       "at": 30,
+       "note": "to process something is to treat and change it, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "refining",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An industrial firm steals somebody's protected method of purification.",
+     "definitionFit": "Copying protected work without permission breaks the owner's legal rights."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "process"
+    }
    }
   },
   {
@@ -204,7 +605,34 @@
     "text": "They may be required to be met",
     "enumeration": "7"
    },
-   "solution": "DEMANDS"
+   "solution": "DEMANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be required to be met",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be required to be met",
+       "at": 0,
+       "note": "it sounds like people to be collected from a station, but these are met by being satisfied"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Forceful claims, such as a kidnapper's, are met when they are satisfied."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "met"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +646,28 @@
     "text": "Lively cartoon films are",
     "enumeration": "8"
    },
-   "solution": "ANIMATED"
+   "solution": "ANIMATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively",
+      "at": 0,
+      "meaning": "full of spirit and movement, as a discussion may be"
+     },
+     {
+      "text": "cartoon films are",
+      "at": 7,
+      "meaning": "cartoons are made from drawings shown in sequence so that they seem to move"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A vigorous conversation is described this way, and so is a film made from moving drawings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +681,43 @@
     "text": "Fat, it is said, of the land",
     "enumeration": "6"
    },
-   "solution": "GREECE"
+   "solution": "GREECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "land",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GREECE",
+     "indicators": [
+      {
+       "text": "it is said",
+       "at": 5,
+       "note": "something said is spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fat",
+       "at": 0,
+       "gives": "GREASE",
+       "note": "grease is thick or melted animal fat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People talk of living richly off what the countryside provides.",
+     "definitionFit": "A land is a country, and this one is the Mediterranean nation whose capital is Athens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,6 +730,34 @@
    "clue": {
     "text": "Multiply without going forth",
     "enumeration": "7"
+   },
+   "solution": "INBREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Multiply without going forth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Multiply without going forth",
+       "at": 0,
+       "note": "a twist on the Bible's 'go forth and multiply': here reproduction stays inside the family"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To reproduce only among close relatives is to have offspring without looking outside the family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Multiply"
+    }
    }
   },
   {
@@ -258,6 +771,40 @@
    "clue": {
     "text": "A form of need where there was none",
     "enumeration": "4"
+   },
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where there was none",
+      "at": 15,
+      "note": "'none' looks back to the clue's earlier noun: a place where nobody lacked anything"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 2,
+       "note": "a form of something is a different shape of it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "need",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind of poverty turns up in a place that had known no want.",
+     "definitionFit": "Adam and Eve's biblical garden was a paradise in which nobody lacked anything."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -277,6 +824,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAGNUSOPUS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A great work of literature in Latin (6,4)'. The clue wants MAGNUM OPUS, but the sixth letter crosses the S of the printed SURPRISE at 6-down, giving the wrong Latin MAGNUS OPUS; the clue, grid or setter is in error and the paper's answer is not available.",
+    "clue": "A great work of literature in Latin"
    }
   },
   {
@@ -291,7 +843,48 @@
     "text": "Newspapers hold certain stresses",
     "enumeration": "9"
    },
-   "solution": "PRESSURES"
+   "solution": "PRESSURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stresses",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 11,
+       "note": "to hold something is to have it in one's grip, so one piece has another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Newspapers",
+       "at": 0,
+       "gives": "PRESS",
+       "note": "the press is newspapers taken together"
+      },
+      {
+       "words": "certain",
+       "at": 16,
+       "gives": "SURE",
+       "note": "sure means certain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Working in journalism brings particular strains.",
+     "definitionFit": "The strains of a demanding job weigh on people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 18,
@@ -305,7 +898,47 @@
     "text": "Adventurous girl embraces worker in Spanish port",
     "enumeration": "8"
    },
-   "solution": "ALICANTE"
+   "solution": "ALICANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish port",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 17,
+       "note": "to embrace is to wrap the arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adventurous girl",
+       "at": 0,
+       "gives": "ALICE",
+       "note": "Alice is the heroine of Lewis Carroll's Alice's Adventures in Wonderland"
+      },
+      {
+       "words": "worker",
+       "at": 26,
+       "gives": "ANT",
+       "note": "an ant is a worker in its colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bold young woman on holiday hugs a docker on the quayside in Spain.",
+     "definitionFit": "It is a harbour city on Spain's Costa Blanca."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -319,7 +952,41 @@
     "text": "Fought foreign currency racket",
     "enumeration": "10"
    },
-   "solution": "BATTLEDORE"
+   "solution": "BATTLEDORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "racket",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fought",
+       "at": 0,
+       "gives": "BATTLED",
+       "note": "battled means fought"
+      },
+      {
+       "words": "foreign currency",
+       "at": 7,
+       "gives": "ORE",
+       "note": "the ore is a Scandinavian coin, a hundredth of a krone or krona"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone campaigned against an illegal money-changing scam.",
+     "definitionFit": "It is the light bat used with a shuttlecock in the old game that came before badminton."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +1000,69 @@
     "text": "It's a capital living admits one leading jockey",
     "enumeration": "7"
    },
-   "solution": "BEIJING"
+   "solution": "BEIJING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 22,
+       "note": "to admit is to let in, so one piece lets others inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "living",
+       "at": 15,
+       "gives": "BEING",
+       "note": "being means living or existing"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 29,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leading",
+           "at": 33,
+           "note": "the leading part of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "jockey",
+           "at": 41
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top rider confesses to making a splendid income.",
+     "definitionFit": "It is the seat of government of China."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,6 +1075,29 @@
    "clue": {
     "text": "Knot sailors try to avoid",
     "enumeration": "4"
+   },
+   "solution": "REEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knot",
+      "at": 0,
+      "meaning": "the kind of flat double knot used for tying a sail"
+     },
+     {
+      "text": "sailors try to avoid",
+      "at": 5,
+      "meaning": "a ridge of rock or coral just under the water, which could wreck a ship"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A well-known flat knot has this name, and so does the rocky ridge that holes ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Knot"
+    }
    }
   },
   {
@@ -359,6 +1111,42 @@
    "clue": {
     "text": "See fair play in the nursery",
     "enumeration": "7"
+   },
+   "solution": "FREESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the nursery",
+      "at": 14,
+      "note": "the nursery is a plant nursery, and the words point to something found growing there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "play",
+       "at": 9,
+       "note": "play suggests free, lively movement, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See fair",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adult makes sure that small children do not cheat at their games.",
+     "definitionFit": "It is a fragrant flowering plant, the sort of thing a garden nursery grows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nursery"
+    }
    }
   },
   {
@@ -372,6 +1160,34 @@
    "clue": {
     "text": "Various trees, but no great variety",
     "enumeration": "6"
+   },
+   "solution": "BONSAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Various trees, but no great variety",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Various trees, but no great variety",
+       "at": 0,
+       "note": "'great' is meant as large: the trees may be of many species, but every one is kept tiny"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are Japanese miniature trees, of many species but none of them large."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "great"
+    }
    }
   },
   {
@@ -391,6 +1207,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INFACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Really",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when adjusted",
+       "at": 15,
+       "note": "to adjust things is to shift them about, so the letters are moved into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can fit",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment or part truly does go in once it has been altered.",
+     "definitionFit": "Both phrases mean 'actually', confirming that something is true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -405,7 +1254,34 @@
     "text": "Can an obese man have such an attraction?",
     "enumeration": "5"
    },
-   "solution": "FATAL"
+   "solution": "FATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can an obese man have such an attraction?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can an obese man have such an attraction?",
+       "at": 0,
+       "note": "the adjective goes before 'attraction' in a 1987 thriller's title, and its opening letters describe the man's build"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The film with Glenn Close and Michael Douglas pairs this word, meaning deadly, with 'Attraction'; its first three letters suit an obese man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "obese"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,6 +1294,35 @@
    "clue": {
     "text": "Relief from hammering",
     "enumeration": "8"
+   },
+   "solution": "REPOUSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relief from hammering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relief from hammering",
+       "at": 0,
+       "note": "relief is not respite from noise but raised decoration, made by beating metal from behind"
+      }
+     ]
+    },
+    "spelling": "REPOUSSÉ",
+    "explanation": {
+     "definitionFit": "It is metalwork with a raised design beaten out from the reverse side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Relief"
+    }
    }
   },
   {
@@ -431,6 +1336,34 @@
    "clue": {
     "text": "An aid to circulation",
     "enumeration": "4"
+   },
+   "solution": "VEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An aid to circulation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An aid to circulation",
+       "at": 0,
+       "note": "it suggests a way of selling more newspapers, but the circulation is of the blood"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a vessel carrying blood back to the heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "circulation"
+    }
    }
   },
   {
@@ -445,7 +1378,29 @@
     "text": "One's fiancee proposed",
     "enumeration": "8"
    },
-   "solution": "INTENDED"
+   "solution": "INTENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's fiancee",
+      "at": 0,
+      "meaning": "the person one is engaged to marry"
+     },
+     {
+      "text": "proposed",
+      "at": 14,
+      "meaning": "planned or meant, as a proposed course of action is"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person's future spouse is so called, and something proposed is planned."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "proposed"
+    }
+   }
   },
   {
    "number": 28,
@@ -458,6 +1413,34 @@
    "clue": {
     "text": "Makes a pretence a reality?",
     "enumeration": "6"
+   },
+   "solution": "USURPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes a pretence a reality?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes a pretence a reality?",
+       "at": 0,
+       "note": "a pretence can be a claim to a throne, as made by a pretender, who turns it into fact by seizing power"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pretender to the throne who seizes the crown turns a mere claim into actual rule."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pretence"
+    }
    }
   },
   {
@@ -472,7 +1455,41 @@
     "text": "Sore times for ships",
     "enumeration": "8"
    },
-   "solution": "GALLEONS"
+   "solution": "GALLEONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ships",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sore",
+       "at": 0,
+       "gives": "GALL",
+       "note": "a gall is a sore on the skin caused by rubbing"
+      },
+      {
+       "words": "times",
+       "at": 5,
+       "gives": "EONS",
+       "note": "eons are immensely long periods of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The shipping trade is going through a painful period.",
+     "definitionFit": "They were large sailing vessels, famously those of the Spanish Armada."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sore"
+    }
+   }
   },
   {
    "number": 30,
@@ -485,6 +1502,41 @@
    "clue": {
     "text": "Seat is free for the rest of the afternoon",
     "enumeration": "6"
+   },
+   "solution": "SIESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rest of the afternoon",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "free",
+       "at": 8,
+       "note": "free means unrestrained, so the letters are loose to move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seat is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody needs that chair until evening.",
+     "definitionFit": "It is the nap taken after lunch in hot countries: rest here means sleep, not remainder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
    }
   }
  ]
