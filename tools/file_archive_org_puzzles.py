@@ -14087,6 +14087,54 @@ def solution_title(day, sols, held):
                   f"{sorted(counts) or 'none filed'}")
 
 
+def same_box(a, b):
+    """Whether solution headings `a` and `b` (dicts with a leaf and a box) are one heading printed once: on one leaf, the
+    overlap at least HEADING_TITLE_SHARE of the smaller box."""
+    ba, bb = a.get("box"), b.get("box")
+    if not ba or not bb or a.get("leaf") != b.get("leaf"):
+        return False
+    w = min(ba[2], bb[2]) - max(ba[0], bb[0])
+    h = min(ba[3], bb[3]) - max(ba[1], bb[1])
+    small = min((ba[2] - ba[0]) * (ba[3] - ba[1]), (bb[2] - bb[0]) * (bb[3] - bb[1]))
+    return w > 0 and h > 0 and w * h >= HEADING_TITLE_SHARE * max(1, small)
+
+
+def one_number_per_box(found, held):
+    """`found["solutions"]` with one number to a heading: one box read as two numbers (12098 and 12096 at one place on the
+    FT's 2006-03-16 page, its readers disagreeing) is one heading and one puzzle's, and the other number would take that
+    puzzle's grid for its own (ftcryptic-12096 held 12,098's answers). The number kept is the one the edition's date
+    sequence has (hosted: the issues its titles and the filed neighbours say it may print; solution_number reads a
+    misread onto them); where none or more than one of the box's numbers stands there, none is kept: which was printed is
+    unknowable. Headings with no box, or alone in theirs, stand as read."""
+    sols = found["solutions"]
+    groups = []
+    for sol in sols:
+        for g in groups:
+            if any(same_box(sol, o) for o in g):
+                g.append(sol)
+                break
+        else:
+            groups.append([sol])
+    if all(len({str(x["number"]) for x in g}) < 2 for g in groups):
+        return sols
+    try:
+        expected = hosted(found, held) if held is not None else {
+            t - lag for p in found["puzzles"] if "fromSolutions" not in p and isinstance(p["number"], int)
+            for t in (p["number"],) for lag in SOLUTION_LAGS}
+    except (KeyError, ValueError, TypeError):
+        expected = set()
+    out = []
+    for g in groups:
+        if len({str(x["number"]) for x in g}) < 2:
+            out.extend(g)
+            continue
+        fits = [(x, solution_number(str(x["number"]), expected)) for x in g]
+        stands = {n for _, n in fits if n is not None}
+        if len(stands) == 1:
+            out.append(next(x for x, n in fits if n is not None))
+    return out
+
+
 def linked_solutions(paper, found, held):
     """An edition's Times solution headings `found["solutions"]` as they
     link to puzzles. A heading read as a number its edition does not host
@@ -14095,6 +14143,8 @@ def linked_solutions(paper, found, held):
     those the edition hosts (hosted), and no title of the edition is (a
     puzzle's solution never prints with it); else it is dropped. A title
     read off a solution heading's own print (heading_titles) is no title."""
+    if found["solutions"]:
+        found = {**found, "solutions": one_number_per_box(found, held)}
     if paper is GALE_TELEGRAPH and found["solutions"]:
         return telegraph_vetted(found, held)
     if paper in (FT, GALE_FT) and found["solutions"]:
