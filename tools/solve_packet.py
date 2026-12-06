@@ -57,6 +57,20 @@ def preamble_lines(puzzle):
             "and answers work):", text, ""]
 
 
+def looked_line(puzzle, entry, was):
+    """The line for a light the blind second look flagged (tools/second_look.py,
+    solutions.looked), or None. It is not the no-parse line: that one says no
+    parse was found, which is false here (the light was parsed, or is a
+    definition with no letters to derive, and about 199 in 200 such answers are
+    right), and it pushes the solver off right answers. The second solver's
+    answer is never shown, only that it was unsure or differed."""
+    looked = ((puzzle.get("solutions") or {}).get("looked") or {}).get(entry_id(entry))
+    if not (looked or {}).get("flag"):
+        return None
+    return (f"    an earlier solve's {was} was checked by a second solver, who was unsure or "
+            f"differed. Decide afresh from the clue and its crossings; keeping {was} is fine")
+
+
 def packet(puzzle):
     lines = [
         f"{puzzle['name']} — setter {puzzle.get('setter') or 'unknown'}",
@@ -106,7 +120,8 @@ def packet(puzzle):
         elif entry_id(e) in explained:
             lines.append(f"    solved and explained: {explained[entry_id(e)]}")
         elif reopened.get(entry_id(e)):
-            lines.append(f"    an earlier solve's {reopened[entry_id(e)]} was sent back: no parse "
+            lines.append(looked_line(puzzle, e, reopened[entry_id(e)]) or
+                         f"    an earlier solve's {reopened[entry_id(e)]} was sent back: no parse "
                          f"of this clue was found for it. Keep it only if you can derive it")
         if notes.get(entry_id(e)):
             lines.append(f"    the setters' own note on it: {notes[entry_id(e)]}")

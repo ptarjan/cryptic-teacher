@@ -117,5 +117,28 @@ check("a stood answer is recorded as unchanged", done == [{"light": "12-across",
 check("settled once", S.settle(settled)[1] == [])
 check("a stood light is not doubted or reopened again", R.reopenable(settled) == [])
 
+# The re-solve's packet: a flagged light gets neutral words, never the second answer,
+# and a light reopened for want of a parse keeps its own.
+import solve_packet
+def pk(p):
+    return solve_packet.packet({"name": "T", **p})
+asked = flags(("LEAP", 60), ("JUMP", 90))[1]   # 12-across differs: flagged, and so reopened
+sent = R.reopen(copy.deepcopy(asked), ["12-across"])
+line = next((l for l in pk(sent).split("\n") if "second solver" in l), "")
+check("a flagged light's packet line says a second solver was unsure or differed, and keeping is fine",
+      "unsure or differed" in line and "keeping PARENTAL is fine" in line and "Decide afresh" in line)
+check("the packet never shows the second solver's answer or surety", "LEAP" not in pk(sent) and "60" not in line)
+check("a flagged light is not told no parse was found", "no parse" not in pk(sent) and "derive" not in pk(sent))
+noparse = copy.deepcopy(base)
+noparse["solutions"] = {**noparse["solutions"], "reopened": {"16-across": "JUMP"}}
+{entry_id(e): e for e in noparse["entries"]}["16-across"].pop("solution")
+check("a light reopened for no parse keeps the old wording",
+      "was sent back: no parse of this clue was found for it. Keep it only if you can derive it" in pk(noparse))
+both = copy.deepcopy(sent)
+both["solutions"]["reopened"]["16-across"] = "JUMP"
+{entry_id(e): e for e in both["entries"]}["16-across"].pop("solution")
+check("both kinds in one packet each get their own line",
+      pk(both).count("second solver") == 1 and pk(both).count("no parse") == 1)
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
