@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "POTBOUND",
    "2-down": "OPULENCE",
@@ -43,6 +43,9 @@
    "13-across": "INCISE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,30 @@
      }
     ]
    },
-   "solution": "POTBOUND"
+   "solution": "POTBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the road to ruin",
+      "at": 0,
+      "meaning": "heading for wrack and decay: something 'going to the dogs' is travelling this way"
+     },
+     {
+      "text": "having no room for growth",
+      "at": 21,
+      "meaning": "said of a plant whose roots have filled their container"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something going to pot is headed for ruin, and a plant whose roots fill its container is cramped in the same words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "growth"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +102,60 @@
     "text": "Work by an aristocratic man on the church has richness",
     "enumeration": "8"
    },
-   "solution": "OPULENCE"
+   "solution": "OPULENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "richness",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "one piece is set upon the next, which in a down clue puts it above"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      },
+      {
+       "words": "an aristocratic",
+       "at": 8,
+       "gives": "U",
+       "note": "U stands for upper-class, as in 'U and non-U' speech"
+      },
+      {
+       "words": "man",
+       "at": 24,
+       "gives": "LEN",
+       "note": "Len is a man's name, short for Leonard"
+      },
+      {
+       "words": "the church",
+       "at": 31,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman's book about the church is full of good things.",
+     "definitionFit": "Both words name lavish wealth or abundance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +169,61 @@
     "text": "In parts of Bolivia, tailless iguana lurks in flower",
     "enumeration": "12"
    },
-   "solution": "BOUGAINVILIA"
+   "solution": "BOUGAINVILIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In parts of",
+       "at": 0,
+       "note": "something in parts has been taken to bits, so its letters can be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bolivia",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 21,
+         "note": "without a tail, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "iguana",
+         "at": 30,
+         "note": "taken as written before it is cut short"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American lizard that has lost its tail hides among the blooms.",
+     "walkthrough": "Dropping the tail of 'iguana' leaves IGUAN; 'In parts of' breaks up BOLIVIA and IGUAN together. The answer is a variant spelling, usually written with -ILLEA.",
+     "definitionFit": "This is a South American climbing plant known for its brilliant papery blooms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +237,65 @@
     "text": "Pulls to pieces composer by name in America",
     "enumeration": "8"
    },
-   "solution": "UNRAVELS"
+   "solution": "UNRAVELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulls to pieces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America",
+       "at": 36,
+       "gives": "US",
+       "note": "US is the United States"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 25,
+         "note": "the two parts stand next to each other, in either order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 28,
+         "gives": "N"
+        },
+        {
+         "words": "composer",
+         "at": 16,
+         "gives": "RAVEL",
+         "note": "Maurice Ravel, the French composer of Bolero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American critic savages a named composer.",
+     "definitionFit": "To take knitting apart thread by thread is to undo it completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pulls"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,6 +308,30 @@
    "clue": {
     "text": "Sprinkler used when bed needs digging up",
     "enumeration": "7"
+   },
+   "solution": "DREDGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sprinkler",
+      "at": 0,
+      "meaning": "a kitchen container with a pierced lid for shaking out flour or sugar"
+     },
+     {
+      "text": "used when bed needs digging up",
+      "at": 10,
+      "meaning": "a vessel that scoops mud from the bottom of a river or harbour"
+     }
+    ],
+    "explanation": {
+     "surface": "A gardener waters a flower bed before turning it over.",
+     "definitionFit": "Cooks shake flour or sugar from one kind; the other is a boat that clears silt from a river bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -131,7 +346,46 @@
     "text": "Hit another ball on the green — it shortens the game",
     "enumeration": "6"
    },
-   "solution": "ROQUET"
+   "solution": "ROQUET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hit another ball on the green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "shortens",
+       "at": 35,
+       "note": "to shorten is to make less long, so a letter comes off one end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the game",
+       "at": 44,
+       "gives": "CROQUET",
+       "note": "croquet, played on a lawn with mallets and hoops"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer's putt strikes another ball and brings the match to an early end.",
+     "walkthrough": "The green suggests golf, but the game is croquet, and its name loses its first letter.",
+     "definitionFit": "In lawn play with mallets, this is to strike another player's ball with your own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +399,32 @@
     "text": "Maria Martin's red storehouse",
     "enumeration": "4"
    },
-   "solution": "BARN"
+   "solution": "BARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maria Martin's red storehouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maria Martin's red storehouse",
+       "at": 0,
+       "note": "Maria Marten was murdered in 1827 in a Suffolk farm building of this colour, a crime made famous by Victorian melodrama"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Red Barn at Polstead in Suffolk, a grain store, was the scene of Maria Marten's murder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +444,42 @@
      }
     ]
    },
-   "solution": "WELLHELD"
+   "solution": "WELLHELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a good catch!",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The spring",
+       "at": 0,
+       "gives": "WELL",
+       "note": "a well is a source where water rises"
+      },
+      {
+       "words": "didn't give way",
+       "at": 11,
+       "gives": "HELD",
+       "note": "held means stayed firm without breaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mattress or trap spring stays firm, to somebody's delight.",
+     "walkthrough": "The spring seems to be a metal coil, but it is a source of water.",
+     "definitionFit": "Cricketers call this out to praise a fielder who has taken the ball cleanly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +499,40 @@
      }
     ]
    },
-   "solution": "ROOMMATE"
+   "solution": "ROOMMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fellow lodger",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Opportunity",
+       "at": 0,
+       "gives": "ROOM",
+       "note": "room means scope, as in 'room for improvement'"
+      },
+      {
+       "words": "to finish game",
+       "at": 12,
+       "gives": "MATE",
+       "note": "to mate is to end a chess match by trapping the king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people in digs have a chance to complete their match.",
+     "definitionFit": "Someone who shares your lodgings sleeps in the same quarters."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +546,48 @@
     "text": "A sweet does not have to be taboo",
     "enumeration": "4"
    },
-   "solution": "JUJU"
+   "solution": "JUJU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taboo",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "does not have",
+       "at": 8,
+       "note": "lacking something means those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sweet",
+       "at": 0,
+       "gives": "JUJUBE",
+       "note": "a jujube is a chewy fruit-flavoured lozenge"
+      },
+      {
+       "words": "to be",
+       "at": 22,
+       "gives": "BE",
+       "note": "the verb itself, given without its 'to'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confectionery need not be forbidden.",
+     "definitionFit": "In West African belief it is a charm or fetish, and also the ban that such magic imposes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "have"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +607,41 @@
      }
     ]
    },
-   "solution": "GRANDGUIGNOL"
+   "solution": "GRANDGUIGNOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parisian theatre",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd characters",
+       "at": 0,
+       "note": "characters are letters, and odd ones are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lagging round",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strange people loiter outside a playhouse in Paris.",
+     "definitionFit": "Paris had a playhouse of this name, notorious for its gory horror shows."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +661,48 @@
      }
     ]
    },
-   "solution": "GLADSTONEBAG"
+   "solution": "GLADSTONEBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hand luggage",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Happy",
+       "at": 0,
+       "gives": "GLAD",
+       "note": "glad means pleased"
+      },
+      {
+       "words": "jewel",
+       "at": 14,
+       "gives": "STONE",
+       "note": "a stone can be a gem"
+      },
+      {
+       "words": "case",
+       "at": 20,
+       "gives": "BAG",
+       "note": "a bag is a piece of baggage, as a case is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller gladly carries her jewellery box on board.",
+     "walkthrough": "'jewel case' reads as one object, but its two words do separate work.",
+     "definitionFit": "This hinged leather travelling case, named after the Victorian prime minister, is carried by hand."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +716,52 @@
     "text": "Cut in measurement stated",
     "enumeration": "6"
    },
-   "solution": "INCISE"
+   "solution": "INCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 4,
+       "note": "taken as written"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CISE",
+       "indicators": [
+        {
+         "text": "stated",
+         "at": 19,
+         "note": "something stated is spoken, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "measurement",
+         "at": 7,
+         "gives": "SIZE",
+         "note": "size is how big a thing measures"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quoted dimension has been reduced.",
+     "definitionFit": "Both verbs mean to slice into a surface, as an engraver or surgeon does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +775,42 @@
     "text": "Interval for dancing at centre",
     "enumeration": "8"
    },
-   "solution": "ENTRACTE"
+   "solution": "ENTRACTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dancing",
+       "at": 13,
+       "note": "dancing is moving about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at centre",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "spelling": "ENTR'ACTE",
+    "explanation": {
+     "surface": "There is a break so that people can take to the middle of the floor.",
+     "definitionFit": "It is a theatre word, from French, for the break between two parts of a play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +824,33 @@
     "text": "Muslim ascetic sometimes in a whirl",
     "enumeration": "7"
    },
-   "solution": "DERVISH"
+   "solution": "DERVISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muslim ascetic sometimes in a whirl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Muslim ascetic sometimes in a whirl",
+       "at": 0,
+       "note": "a member of a Sufi order vowed to poverty, some of whom spin round in an ecstatic dance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These Sufi friars live in poverty, and one order is famous for its spinning dance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,6 +863,34 @@
    "clue": {
     "text": "With which Falstaff larded the lean earth?",
     "enumeration": "8"
+   },
+   "solution": "DRIPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which Falstaff larded the lean earth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With which Falstaff larded the lean earth?",
+       "at": 0,
+       "note": "in Henry IV Part 1 the fat knight sweats so much that he 'lards the lean earth as he walks along'; think of the fat that runs off roasting meat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fat that falls from roast meat is a cooking grease like lard, and the sweating Falstaff shed his own as he walked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "larded"
+    }
    }
   },
   {
@@ -308,7 +905,60 @@
     "text": "Went white about one's return, having lost control",
     "enumeration": "7"
    },
-   "solution": "PALSIED"
+   "solution": "PALSIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having lost control",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Went white",
+       "at": 0,
+       "gives": "PALED",
+       "note": "paled means lost colour in the face"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 23,
+         "note": "to return is to go back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one's",
+         "at": 17,
+         "gives": "IS",
+         "note": "one is the Roman numeral I, and its 's follows"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller blanched at the thought of going back, and went to pieces.",
+     "definitionFit": "Someone paralysed or shaking with a tremor no longer governs their own muscles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +972,30 @@
     "text": "Structural, like Burton's treatment of melancholy",
     "enumeration": "8"
    },
-   "solution": "ANATOMIC"
+   "solution": "ANATOMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Structural",
+      "at": 0,
+      "meaning": "to do with how a body is built"
+     },
+     {
+      "text": "like Burton's treatment of melancholy",
+      "at": 12,
+      "meaning": "Robert Burton's 1621 book dissects the subject, as its title says"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor called Burton has a systematic cure for depression.",
+     "definitionFit": "It means relating to the body's structure, and Robert Burton's great book is The Anatomy of Melancholy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "treatment"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +1009,30 @@
     "text": "High spot for church dignitary",
     "enumeration": "8"
    },
-   "solution": "EMINENCE"
+   "solution": "EMINENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High spot",
+      "at": 0,
+      "meaning": "a piece of rising ground, such as a hill"
+     },
+     {
+      "text": "church dignitary",
+      "at": 14,
+      "meaning": "the title given to a cardinal, with 'Your' or 'His' before it"
+     }
+    ],
+    "explanation": {
+     "surface": "A bishop enjoys the best moment of the year.",
+     "definitionFit": "A hill is raised ground, and a cardinal is addressed by the same word as a title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,6 +1045,31 @@
    "clue": {
     "text": "Bearer may have powerful reaction",
     "enumeration": "7"
+   },
+   "solution": "BREEDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearer",
+      "at": 0,
+      "meaning": "one who bears young"
+     },
+     {
+      "text": "may have powerful reaction",
+      "at": 7,
+      "meaning": "a type of nuclear plant that makes more fuel than it uses while generating electricity"
+     }
+    ],
+    "explanation": {
+     "surface": "A porter might respond violently.",
+     "definitionFit": "One who bears offspring is the first; the second is a nuclear reactor, whose reaction supplies power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "powerful"
+    }
    }
   },
   {
@@ -362,6 +1083,41 @@
    "clue": {
     "text": "One who admires detail or order",
     "enumeration": "8"
+   },
+   "solution": "IDOLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who admires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 26,
+       "note": "to order is to arrange, so the letters are put in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "detail or",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidy-minded person loves small points or neatness.",
+     "definitionFit": "Worship is admiration at its most extreme, and this person bows down to an image or hero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -376,7 +1132,53 @@
     "text": "A bird or two, we hear, can answer here",
     "enumeration": "6"
    },
-   "solution": "TOUCAN"
+   "solution": "TOUCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "TOU",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 15,
+         "note": "what we hear is a sound, so the spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two",
+         "at": 10,
+         "gives": "TWO",
+         "note": "the number, taken by its sound"
+        }
+       ]
+      },
+      {
+       "words": "can",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One or two birds in earshot may reply to a call.",
+     "walkthrough": "'answer here' only points at the space to be filled.",
+     "definitionFit": "It is the tropical American species with the huge bright bill."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -390,7 +1192,47 @@
     "text": "How handsome a fellow is this Greek",
     "enumeration": "6"
    },
-   "solution": "ADONIS"
+   "solution": "ADONIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How handsome a fellow is this Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "fellow",
+       "at": 15,
+       "gives": "DON",
+       "note": "a don is a university teacher, often a fellow of a college"
+      },
+      {
+       "words": "is",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody admires a good-looking man from Greece.",
+     "walkthrough": "The middle words 'a fellow is' spell the name, while the whole exclamation describes its owner.",
+     "definitionFit": "In Greek myth this youth was so good-looking that Aphrodite loved him."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,6 +1251,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PLEASUREDOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Xanadu, Alf's so-called amusement hall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In Xanadu, Alf's so-called amusement hall",
+       "at": 0,
+       "note": "Coleridge's Kubla Khan decreed a stately building in Xanadu, 'where Alph, the sacred river, ran'; Alf is that river by its sound"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coleridge's poem sets Kubla Khan's stately building for enjoyment in Xanadu, beside the river Alph."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Alf's"
+    }
    }
   },
   {
@@ -423,7 +1293,34 @@
     "text": "Saint responsible for the Fleet's being lit up?",
     "enumeration": "4"
    },
-   "solution": "ELMO"
+   "solution": "ELMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint responsible for the Fleet's being lit up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint responsible for the Fleet's being lit up?",
+       "at": 0,
+       "note": "the patron of sailors whose 'fire' is the electric glow seen on ships' masts in storms; 'lit up' also suggests drunk, as in a famous 1937 broadcast on the Fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "St Elmo's fire is the electrical glow on a ship's masts in stormy weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lit"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1334,29 @@
     "text": "Throw away the stopper",
     "enumeration": "4"
    },
-   "solution": "BUNG"
+   "solution": "BUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw away",
+      "at": 0,
+      "meaning": "British slang for to toss or chuck"
+     },
+     {
+      "text": "stopper",
+      "at": 15,
+      "meaning": "a plug for the hole in a cask"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody discards the cork.",
+     "definitionFit": "In British slang it means to chuck, and it is also the plug for a barrel's hole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -451,7 +1370,43 @@
     "text": "Fix a drink — a nominal double",
     "enumeration": "8"
    },
-   "solution": "NAMESAKE"
+   "solution": "NAMESAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nominal double",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fix",
+       "at": 0,
+       "gives": "NAME",
+       "note": "to name a day is to fix it"
+      },
+      {
+       "words": "a drink",
+       "at": 4,
+       "gives": "SAKE",
+       "note": "sake is Japanese rice wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pours what is supposed to be a double measure.",
+     "walkthrough": "'nominal' is used literally: to do with a name.",
+     "definitionFit": "A person called the same as you is your double in name only."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nominal"
+    }
+   }
   },
   {
    "number": 27,
@@ -465,7 +1420,34 @@
     "text": "One went to Camptown as a matter of course",
     "enumeration": "8"
    },
-   "solution": "RACEGOER"
+   "solution": "RACEGOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One went to Camptown as a matter of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One went to Camptown as a matter of course",
+       "at": 0,
+       "note": "Stephen Foster's song has people travelling to Camptown to bet on horses, and the course is the track they run on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The song Camptown Races sends a crowd to bet on horses at the track, or course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   }
  ]
 }
