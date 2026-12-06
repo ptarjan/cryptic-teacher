@@ -7455,6 +7455,8 @@ def scan_anywhere(d):
     found = ft_sol_run_on(d, found)
     # A Gale Telegraph page whose "SOLUTION No. N" heading has the next column's words run on after it (TELE_SOL_RUN_ON).
     found = tele_sol_run_on(d, found)
+    # A Gale Telegraph Monday page whose Saturday prize heading's second line starts above the first's foot (TELE_PRIZE_WHOLE).
+    found = tele_prize_whole(d, found)
     # An archive.org FT page whose solution heading its own text has with "Puzzle" misspelt or a digit torn (FT_SOL_DJVU).
     found = ft_sol_djvu(d, found)
     # A Gale Independent page whose "Yesterday's solution" caption its band reads never held (INDY_SOL_DAY).
@@ -9574,6 +9576,62 @@ def tele_sol_run_on(d, found):
     if found.get("failed") or paper_of(d) is not GALE_TELEGRAPH or not found.get("puzzles"):
         return found
     return run_on_added(d, found, TELE_SOL_RUN_ON, tele_run_on_solutions)
+
+
+#: TELE_PRIZE_WHOLE: the stamp of a Gale Telegraph scan tele_prize_whole looked over: its TELE_PRIZE_WHOLE rescan is done.
+TELE_PRIZE_WHOLE = "telePrizeWhole"
+
+
+def tele_prize_whole_headings(lines, titles):
+    """telegraph_prize_headings, but a second line that starts above the first line's foot counts when it starts under the
+    heading's own vertical middle. The 1990s Gale boxes are ~32 px tall and the two lines of "PRIZESolution Of" (top 3558,
+    foot 3590) and "APRIL24-No.20,920" (top 3578) overlap by 12 px, which telegraph_prize_headings' flat 10 px allowance
+    refused (12-06 gap audit: 62 of 159 Saturday prize puzzles of 1986-99 whose Monday page's cached words hold the whole heading
+    read it so, 35 of them only so). A separate function: an edit of telegraph_prize_headings moves every Gale Telegraph scan
+    key (scan() reaches it), this one is reached from scan_anywhere only."""
+    want = {t - lag for t in titles for lag in TELEGRAPH_PRIZE_LAGS}
+    found = []
+    for ws in lines:
+        for k in range(len(ws)):
+            if not re.search(r"(?i)s\w?[l1]ut", ws[k][4]):
+                continue
+            text = ""
+            for j in range(k, min(len(ws), k + 4)):
+                text = (text + " " + ws[j][4]).strip()
+                if not TELEGRAPH_PRIZE.search(text):
+                    continue
+                head = ws[k:j + 1]
+                bottom = max(w[3] for w in head)
+                above = min(bottom - 10, (min(w[1] for w in head) + bottom) / 2)
+                under = [w for w in ws if w not in head and above <= w[1] <= bottom + TELEGRAPH_PRIZE_DROP]
+                rests = [ws[j + 1:]] + ([under] if under else []) + \
+                    [other for other in lines if other is not ws and other
+                     and above <= min(w[1] for w in other) <= bottom + TELEGRAPH_PRIZE_DROP]
+                for rest in rests:
+                    for s in range(len(rest)):
+                        tail = ""
+                        for e in range(s, min(len(rest), s + 4)):
+                            tail = (tail + " " + rest[e][4]).strip()
+                            m = TELEGRAPH_PRIZE_REST.match(tail)
+                            if not m:
+                                continue
+                            read = clue_text.number_figures(m.group(1))
+                            if read.isdigit() and int(read) in want:
+                                found.append((int(read), centred(box_of(head + rest[s:e + 1]), TELEGRAPH_SOLUTION_SPAN)))
+                            break
+                break
+    return found
+
+
+def tele_prize_whole(d, found):
+    """Scan `found` of edition directory `d` with each Saturday prize heading tele_prize_whole_headings reads in the page's cached
+    whole-page reads (never made here) added to its solutions, where it is a Gale Telegraph page whose scan titled a puzzle and
+    the number is not among its solutions already. The grid is read from the heading's box and checked against the puzzle's
+    blocks, lengths and crossings before an answer files. Stamped TELE_PRIZE_WHOLE. Outside scan(), whose key a change here
+    would move."""
+    if found.get("failed") or paper_of(d) is not GALE_TELEGRAPH or not found.get("puzzles"):
+        return found
+    return run_on_added(d, found, TELE_PRIZE_WHOLE, tele_prize_whole_headings)
 
 
 #: FT_SOL_DJVU: the stamp of an archive.org FT scan ft_sol_djvu looked over: its FT_SOL_DJVU rescan is done.
