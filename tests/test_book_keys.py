@@ -120,7 +120,8 @@ def light(count, length=5):
 
 
 plain = {"clues": {"across": [light("5")] * 3, "down": [light("5")] * 3}}
-hyphened = {"clues": {"across": [light("5"), light("1,4"), light("5")], "down": [light("5")] * 3}}
+# Key 0 prints "O-cean" and "Pa-oxg": a hyphen at a line end reads as a word break too.
+hyphened = {"clues": {"across": [light("5"), light("1,4"), light("5")], "down": [light("2,3"), light("5"), light("5")]}}
 short = {"clues": {"across": [light("5")] * 3, "down": [light("5")] * 2}}
 run((
     ("the clue counts pick the key whose words break as they say", K.record_keys(plain, keys), [1]),
