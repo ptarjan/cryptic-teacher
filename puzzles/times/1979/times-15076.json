@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "MISPRINT",
    "2-down": "SCARECROW",
@@ -43,8 +43,23 @@
    "25-across": "ALBERTA",
    "25-down": "ACTOR",
    "26-across": "CONSERVATIONIST"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "UNACCOMMODATING",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "PROMPTER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +73,49 @@
     "text": "The wrong character for a run on the motorway",
     "enumeration": "8"
    },
-   "solution": "MISPRINT"
+   "solution": "MISPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wrong character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on means following, so one part is set down after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the motorway",
+       "at": 33,
+       "gives": "MI",
+       "note": "the M1 is the British motorway from London to Leeds, its figure 1 written as the letter I"
+      },
+      {
+       "words": "a run",
+       "at": 24,
+       "gives": "SPRINT",
+       "note": "a sprint is a fast run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unsuitable person is proposed for a drive along a fast road.",
+     "definitionFit": "A printing error typically puts an incorrect letter on the page."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 1,
@@ -71,6 +128,43 @@
    "clue": {
     "text": "American elk sounds sweet",
     "enumeration": "6"
+   },
+   "solution": "MOUSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MOUSSE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 13,
+       "note": "sounds tells you to go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American elk",
+       "at": 0,
+       "gives": "MOOSE",
+       "note": "the animal Europeans call an elk is a moose in North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The call of a large deer is pleasant to hear.",
+     "definitionFit": "In Britain a sweet is a dessert course, and this one is whipped and creamy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
    }
   },
   {
@@ -82,10 +176,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "An alarming figure post- positioned by the tiller",
+    "text": "An alarming figure positioned by the tiller",
     "enumeration": "9"
    },
-   "solution": "SCARECROW"
+   "solution": "SCARECROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An alarming figure positioned by the tiller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An alarming figure positioned by the tiller",
+       "at": 0,
+       "note": "the tiller is one who tills the soil, and the figure is put up to alarm birds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tiller suggests a boat's steering handle, with 'by' as 'beside'; it is a farmer, who does the positioning.",
+     "definitionFit": "A farmer sets up this dummy person in a field to frighten birds off the crops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tiller"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +221,40 @@
     "text": "Army technicians' right to salvage",
     "enumeration": "7"
    },
-   "solution": "RECLAIM"
+   "solution": "RECLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salvage",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Army technicians'",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, the British Army's technical corps"
+      },
+      {
+       "words": "right",
+       "at": 18,
+       "gives": "CLAIM",
+       "note": "a claim is a right or title to something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military engineers are entitled to recover wreckage.",
+     "definitionFit": "Both mean to recover something usable from waste or loss."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -113,7 +268,47 @@
     "text": "Wandering scholar in Cain's land",
     "enumeration": "5"
    },
-   "solution": "NOMAD"
+   "solution": "NOMAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wandering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cain's land",
+       "at": 21,
+       "gives": "NOD",
+       "note": "in Genesis, Cain goes to live in the land of Nod"
+      },
+      {
+       "words": "scholar",
+       "at": 10,
+       "gives": "MA",
+       "note": "a Master of Arts, MA, is a scholar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roving academic has reached a biblical place of exile.",
+     "definitionFit": "Used as an adjective, it describes roaming people with no fixed home."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +322,50 @@
     "text": "This hag has change of heart in the madhouse",
     "enumeration": "6"
    },
-   "solution": "BELDAM"
+   "solution": "BELDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This hag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "has change of heart in",
+       "at": 9,
+       "note": "the heart is the middle of a word, and the change alters the letters found there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the madhouse",
+       "at": 32,
+       "gives": "BEDLAM",
+       "note": "Bedlam was the old London asylum, its name now used for any madhouse"
+      },
+      {
+       "gives": "DL"
+      },
+      {
+       "gives": "LD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old crone in an asylum thinks better of something.",
+     "walkthrough": "'has change of heart in' swaps the two middle letters of BEDLAM, so DL becomes LD.",
+     "definitionFit": "An archaic word for an ugly or spiteful old woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 6,
@@ -138,10 +376,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Major Dap perhaps, with display or rank distinction",
+    "text": "Major flap perhaps, with display of rank distinction",
     "enumeration": "7"
    },
-   "solution": "EPAULET"
+   "solution": "EPAULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Major flap perhaps, with display of rank distinction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Major flap perhaps, with display of rank distinction",
+       "at": 0,
+       "note": "the major is an army officer and the flap is a piece of cloth on the uniform, showing the wearer's rank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'major flap' sounds like a great panic; it is a strip on a major's shoulder.",
+     "definitionFit": "A shoulder strip on a military uniform, such as a major's, carries the badges of rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flap"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +421,43 @@
     "text": "Condescend to be like Hamlet, say",
     "enumeration": "5"
    },
-   "solution": "DEIGN"
+   "solution": "DEIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condescend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DEIGN",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 30,
+       "note": "say tells you to speak a word and go by the ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be like Hamlet",
+       "at": 14,
+       "gives": "DANE",
+       "note": "Hamlet was Prince of Denmark, so one like him is a Dane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lowers themselves to act like a Shakespearean prince.",
+     "definitionFit": "Both mean to do something you think beneath you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +471,35 @@
     "text": "Unsuitable monument for Pebble Mill",
     "enumeration": "8"
    },
-   "solution": "MEGALITH"
+   "solution": "MEGALITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsuitable monument for Pebble Mill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unsuitable monument for Pebble Mill",
+       "at": 0,
+       "note": "Pebble Mill was the BBC's Birmingham studios; a pebble is a tiny stone, so a huge ancient one would be out of place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pebble Mill is the BBC's former Birmingham studio centre, taken here for its first word.",
+     "definitionFit": "A huge prehistoric standing stone is the very opposite of a pebble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pebble"
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +513,45 @@
     "text": "Wizard alternative to a cuppa, we hear?",
     "enumeration": "8"
    },
-   "solution": "SORCERER"
+   "solution": "SORCERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SORCERER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 31,
+       "note": "we hear tells you to go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alternative to a cuppa",
+       "at": 7,
+       "gives": "SAUCERER",
+       "note": "a cuppa is British slang for a cup of tea; taken as 'cupper', its partner from the tea set would be a 'saucerer'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word is going round of a marvellous drink to have in place of tea.",
+     "walkthrough": "The setter coins 'saucerer': cup goes with saucer, so 'cupper' goes with that.",
+     "definitionFit": "Both are names for a man who practises magic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wizard"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,6 +564,30 @@
    "clue": {
     "text": "Unlike Mrs Bardell to be so disobliging!",
     "enumeration": "15"
+   },
+   "solution": "UNACCOMMODATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike Mrs Bardell",
+      "at": 0,
+      "meaning": "Mrs Bardell is Mr Pickwick's landlady in Dickens, who lets rooms; someone unlike her provides no lodging"
+     },
+     {
+      "text": "so disobliging",
+      "at": 25,
+      "meaning": "unwilling to do favours or fit in with others"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A landlady supplies lodgings, so her opposite offers none; a disobliging person likewise refuses to help."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "disobliging"
+    }
    }
   },
   {
@@ -210,7 +602,30 @@
     "text": "One who waits, not just in the parable",
     "enumeration": "7"
    },
-   "solution": "STEWARD"
+   "solution": "STEWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who waits",
+      "at": 0,
+      "meaning": "someone who serves passengers at table on a ship or plane"
+     },
+     {
+      "text": "not just in the parable",
+      "at": 15,
+      "meaning": "Luke's gospel has a parable about a dishonest estate manager, traditionally called unjust"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "He serves meals on board ship, and the gospel parable features an unjust one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "just"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +639,47 @@
     "text": "Officer without companions in the pass",
     "enumeration": "7"
    },
-   "solution": "COLONEL"
+   "solution": "COLONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pass",
+       "at": 30,
+       "gives": "COL",
+       "note": "a col is a mountain pass"
+      },
+      {
+       "words": "without companions",
+       "at": 8,
+       "gives": "LONE",
+       "note": "lone means having no one with you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man stands by himself in a mountain gap.",
+     "definitionFit": "An army rank above lieutenant-colonel, usually in command of a regiment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -237,6 +692,30 @@
    "clue": {
     "text": "One comparatively punctual in the theatre box?",
     "enumeration": "8"
+   },
+   "solution": "PROMPTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One comparatively punctual",
+      "at": 0,
+      "meaning": "comparatively points to a comparative adjective: more punctual, quicker to arrive"
+     },
+     {
+      "text": "in the theatre box?",
+      "at": 27,
+      "meaning": "a person in a small box by the stage feeds forgotten lines to the actors"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The comparative of prompt means more punctual; the noun is the person who cues actors from a stage box."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -257,7 +736,40 @@
      }
     ]
    },
-   "solution": "TOPHEAVY"
+   "solution": "TOPHEAVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liable to fall",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Circus tent",
+       "at": 0,
+       "gives": "TOP",
+       "note": "a circus's main tent is its big top, or top for short"
+      },
+      {
+       "words": "massive",
+       "at": 13,
+       "gives": "HEAVY",
+       "note": "massive means heavy, having great mass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge marquee looks as if it may collapse.",
+     "definitionFit": "Something with too much weight in its upper part easily tips over."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +783,30 @@
     "text": "Some say it isn't a corrupt condition",
     "enumeration": "5"
    },
-   "solution": "TAINT"
+   "solution": "TAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some say it isn't",
+      "at": 0,
+      "meaning": "some people, speaking in dialect, run a short form of 'it' into a word for 'is not'"
+     },
+     {
+      "text": "a corrupt condition",
+      "at": 18,
+      "meaning": "a state of being spoiled or contaminated"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dialect 't ain't means 'it isn't'; contamination or decay is a corrupt state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,10 +817,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Meeting to compete .winter, perhaps",
+    "text": "Meeting to compete in winter, perhaps",
     "enumeration": "9"
    },
-   "solution": "INTERVIEW"
+   "solution": "INTERVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 30,
+         "note": "perhaps suggests other possibilities, so the letters may be ordered another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "winter",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "compete",
+       "at": 11,
+       "gives": "VIE",
+       "note": "to vie is to compete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports gathering may be held in the cold months.",
+     "walkthrough": "'Meeting' suggests a race meeting, but the definition is a talk. 'perhaps' makes INTERW, which 'in' then splits.",
+     "definitionFit": "A formal face-to-face conversation, as between employer and job applicant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Meeting"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,6 +886,59 @@
    "clue": {
     "text": "An old general, the Italian in the meat wagon",
     "enumeration": "8"
+   },
+   "solution": "HAMILCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old general",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "meat",
+         "at": 35,
+         "gives": "HAM",
+         "note": "ham is a kind of meat"
+        },
+        {
+         "words": "wagon",
+         "at": 40,
+         "gives": "CAR",
+         "note": "a car is a wagon, as on a railway"
+        }
+       ]
+      },
+      {
+       "words": "the Italian",
+       "at": 16,
+       "gives": "IL",
+       "note": "il is an Italian word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired commander rides with an Italian in a butcher's van.",
+     "definitionFit": "Hannibal's father led the Carthaginian army in the First Punic War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -311,6 +952,38 @@
    "clue": {
     "text": "A bird found in Upper Egypt",
     "enumeration": "5"
+   },
+   "solution": "ASWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in Upper Egypt",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bird",
+       "at": 2,
+       "gives": "SWAN",
+       "note": "a swan is a large water bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ornithologist notes a species living by the Nile.",
+     "definitionFit": "The city by the great Nile dam lies in the south of the country, known as Upper Egypt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -325,7 +998,40 @@
     "text": "Girl eager to produce cloth",
     "enumeration": "7"
    },
-   "solution": "NANKEEN"
+   "solution": "NANKEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "NAN",
+       "note": "Nan is a girl's name, short for Anne"
+      },
+      {
+       "words": "eager",
+       "at": 5,
+       "gives": "KEEN",
+       "note": "keen means eager"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young weaver can't wait to start at the loom.",
+     "definitionFit": "A yellowish cotton fabric, named after the Chinese city of Nanking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1045,53 @@
     "text": "Wine sent out to prodigies",
     "enumeration": "8"
    },
-   "solution": "PORTENTS"
+   "solution": "PORTENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prodigies",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wine",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 10,
+         "note": "out suggests dislocated, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sent",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gifted youngsters are receiving deliveries of drink.",
+     "walkthrough": "'Prodigies' suggests gifted children, but it has its older sense of omens. 'out' rearranges SENT into ENTS.",
+     "definitionFit": "A prodigy was originally an omen, an extraordinary sign of something to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prodigies"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,10 +1102,64 @@
    },
    "length": 7,
    "clue": {
-    "text": "Involve little brother in tree -climbing",
+    "text": "Involve little brother in tree-climbing",
     "enumeration": "7"
    },
-   "solution": "EMBROIL"
+   "solution": "EMBROIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Involve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 31,
+         "note": "climbing means going up, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 26,
+         "gives": "LIME",
+         "note": "a lime is a tree, also called a linden"
+        }
+       ]
+      },
+      {
+       "words": "little brother",
+       "at": 8,
+       "gives": "BRO",
+       "note": "bro is a short form of brother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lets a younger sibling join in scrambling up the branches.",
+     "walkthrough": "'tree-climbing' must be split at its hyphen: 'climbing' works upwards only because this is a down clue, making EMIL for 'in' to open.",
+     "definitionFit": "Both mean to draw someone into something, often a quarrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 22,
@@ -367,7 +1173,43 @@
     "text": "Former railway's buffet car fare?",
     "enumeration": "6"
    },
-   "solution": "PASTRY"
+   "solution": "PASTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "buffet car fare?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "PAST",
+       "note": "past means former"
+      },
+      {
+       "words": "railway's",
+       "at": 7,
+       "gives": "RY",
+       "note": "Ry is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defunct train company charged for its dining coach.",
+     "walkthrough": "'Fare' suggests the price of a ticket, but it is food.",
+     "definitionFit": "A cake or pie is typical food served on a train."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
+   }
   },
   {
    "number": 23,
@@ -381,7 +1223,35 @@
     "text": "It may thus enrage a low-churchman",
     "enumeration": "7"
    },
-   "solution": "INCENSE"
+   "solution": "INCENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may thus enrage a low-churchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may thus enrage a low-churchman",
+       "at": 0,
+       "note": "a low-churchman dislikes ritual in services; the substance he objects to shares its spelling with a verb for making someone furious"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Low-church Anglicans prefer plain worship, without the fragrant smoke of high-church services. 'Thus' is also Latin for the substance.",
+     "definitionFit": "The perfumed smoke of high-church ritual angers plain worshippers, and the same word as a verb means to anger."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thus"
+    }
+   }
   },
   {
    "number": 24,
@@ -395,7 +1265,41 @@
     "text": "Some spicy nickname for Antisthenes",
     "enumeration": "5"
    },
-   "solution": "CYNIC"
+   "solution": "CYNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for Antisthenes",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spicy nickname",
+       "at": 5,
+       "gives": "CYNIC",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient philosopher has been given a racy pet name.",
+     "definitionFit": "The Greek philosopher, a pupil of Socrates, founded the school of that name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -409,7 +1313,40 @@
     "text": "Bar tale circulating in Canada",
     "enumeration": "7"
    },
-   "solution": "ALBERTA"
+   "solution": "ALBERTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Canada",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "circulating",
+       "at": 9,
+       "note": "circulating means moving around, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bar tale",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story told in pubs is doing the rounds across a country.",
+     "definitionFit": "The western province containing Calgary and Edmonton is there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -423,7 +1360,35 @@
     "text": "His union has a name for fairness",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His union has a name for fairness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His union has a name for fairness",
+       "at": 0,
+       "note": "the union's own name, Equity, means fairness; it represents British stage performers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Has a name for' looks like 'is renowned for', but Equity, the British performers' trade union, has a name that means fairness.",
+     "definitionFit": "A stage performer in Britain belongs to the trade union Equity, whose name means fairness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,10 +1399,37 @@
    },
    "length": 15,
    "clue": {
-    "text": "Preserver of Landor's first — love",
+    "text": "Preserver of Landor's first love",
     "enumeration": "15"
    },
-   "solution": "CONSERVATIONIST"
+   "solution": "CONSERVATIONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preserver of Landor's first love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Preserver of Landor's first love",
+       "at": 0,
+       "note": "the poet Walter Savage Landor wrote 'Nature I loved, and next to Nature, Art', so this person looks after the natural world"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first love is not a sweetheart: Landor's poem puts Nature first and Art second.",
+     "definitionFit": "Landor loved Nature first, and someone who protects the natural world preserves it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,6 +1442,40 @@
    "clue": {
     "text": "Withdraw statement about hypocrisy",
     "enumeration": "6"
+   },
+   "solution": "RECANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw statement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 19,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "hypocrisy",
+       "at": 25,
+       "gives": "CANT",
+       "note": "cant is insincere, hypocritical talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes back what they said on the subject of double standards.",
+     "definitionFit": "To take back publicly what you have said or believed, as a heretic might."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -461,10 +1487,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Artnewly devised for Hawker's bishop",
+    "text": "Art newly devised for Hawker's bishop",
     "enumeration": "8"
    },
-   "solution": "TRELAWNY"
+   "solution": "TRELAWNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hawker's bishop",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devised",
+       "at": 10,
+       "note": "devised means contrived or worked out, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Art newly",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh picture has been made for a street trader's clergyman.",
+     "walkthrough": "Hawker is not a pedlar but R. S. Hawker, the Cornish poet-vicar who wrote 'The Song of the Western Men'.",
+     "definitionFit": "Hawker's Cornish ballad asks 'And shall he die?' of this imprisoned churchman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hawker's"
+    }
+   }
   }
  ]
 }
