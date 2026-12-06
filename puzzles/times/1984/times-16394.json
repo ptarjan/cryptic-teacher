@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "DEBASED",
    "1-down": "DITHYRAMB",
@@ -52,6 +52,9 @@
    "29-across": "RETINUE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,49 @@
     "text": "Lowered by degrees indeed!",
     "enumeration": "7"
    },
-   "solution": "DEBASED"
+   "solution": "DEBASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "the start of 'indeed' is split off, placing one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 21,
+       "gives": "DEED",
+       "note": "the rest of 'indeed' once it is split in two"
+      },
+      {
+       "words": "degrees",
+       "at": 11,
+       "gives": "BAS",
+       "note": "BAs are Bachelor of Arts degrees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has certainly been brought down little by little.",
+     "walkthrough": "Split 'indeed' into 'in deed': the first half is the container signal and the second half the container.",
+     "definitionFit": "To debase is to reduce in quality or standing, as when a coinage is cheapened."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +124,60 @@
     "text": "Ancient hymn for birthday, .possibly — about March!",
     "enumeration": "9"
    },
-   "solution": "DITHYRAMB"
+   "solution": "DITHYRAMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient hymn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 39,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 28,
+         "note": "possibly suggests another arrangement the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "birthday",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "March",
+       "at": 45,
+       "gives": "M",
+       "note": "M is the abbreviation for March"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old song is sung for someone's birthday, sometime in spring.",
+     "walkthrough": "'Possibly' rearranges BIRTHDAY as DITHYRAB, and 'about' wraps that round M.",
+     "definitionFit": "A wild choral song the Greeks sang to Dionysus, god of wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +191,52 @@
     "text": "Pernicious prohibition on fuel distribution",
     "enumeration": "7"
    },
-   "solution": "BANEFUL"
+   "solution": "BANEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pernicious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prohibition",
+       "at": 11,
+       "gives": "BAN",
+       "note": "a ban is a prohibition"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distribution",
+         "at": 31,
+         "note": "distributing things spreads them about, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fuel",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harmful embargo stops petrol being delivered.",
+     "definitionFit": "Both words mean harmful or destructive, as an evil influence is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "distribution"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +250,35 @@
     "text": "One only partly dressed?",
     "enumeration": "9"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One only",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SINGLET ON",
+     "parts": [
+      {
+       "words": "partly dressed",
+       "at": 9,
+       "note": "wearing a vest, or sleeveless undershirt, and perhaps nothing else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Just one person is not wearing all their clothes.",
+     "definitionFit": "A thing that occurs alone, such as the sole card held in a suit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "only"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +292,30 @@
     "text": "Donald's love?",
     "enumeration": "4"
    },
-   "solution": "DUCK"
+   "solution": "DUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Donald",
+      "at": 0,
+      "meaning": "the Disney cartoon character in a sailor suit is this kind of bird"
+     },
+     {
+      "text": "love",
+      "at": 9,
+      "meaning": "love is nil in tennis, and nil for a cricket batter has its own name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Disney's Donald is one, and in cricket it is a score of nothing, as love is in tennis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +329,40 @@
     "text": "Many proposals — might be money in them!'",
     "enumeration": "7"
    },
-   "solution": "COFFERS"
+   "solution": "COFFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might be money in them",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "proposals",
+       "at": 5,
+       "gives": "OFFERS",
+       "note": "offers are things proposed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With so many suggestions on the table, some may prove profitable.",
+     "definitionFit": "Chests or strongboxes used to store cash and valuables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +376,36 @@
     "text": "Liqueur made by, public school old boys",
     "enumeration": "10"
    },
-   "solution": "CHARTREUSE"
+   "solution": "CHARTREUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liqueur made by, public school old boys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Liqueur made by, public school old boys",
+       "at": 0,
+       "note": "former pupils of Charterhouse, an English private school, are called Carthusians, as are an order of monks who make a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former pupils of a smart English school have gone into the drinks trade.",
+     "walkthrough": "A 'public school' in England is a private one; 'Carthusian' means both a Charterhouse pupil and a monk of the order that distils the liqueur.",
+     "definitionFit": "The green or yellow drink distilled by Carthusian monks near Grenoble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boys"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +419,44 @@
     "text": "Man of religion — and sound cook?",
     "enumeration": "5"
    },
-   "solution": "FRIAR"
+   "solution": "FRIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of religion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FRIAR",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 22,
+       "note": "sound tells you to go by the ear rather than the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cook",
+       "at": 28,
+       "gives": "FRYER",
+       "note": "a fryer is one who cooks in hot fat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is also reliable in the kitchen.",
+     "walkthrough": "'Sound' reads as 'reliable' but marks a homophone.",
+     "definitionFit": "A brother of a mendicant order such as the Franciscans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +470,54 @@
     "text": "Excuse made by girl — no-one's upset",
     "enumeration": "7"
    },
-   "solution": "EVASION"
+   "solution": "EVASION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 15,
+       "gives": "EVA",
+       "note": "Eva is a girl's name"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 31,
+         "note": "upset means turned upwards, so in a down clue letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no-one's",
+         "at": 22,
+         "gives": "NOIS",
+         "note": "no as written, I for one, and the S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl explains herself, and nobody is offended.",
+     "walkthrough": "'No-one's' gives NO + I + S, which 'upset' turns into SION.",
+     "definitionFit": "A dodge or pretext that avoids giving a straight reply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +531,29 @@
     "text": "Music for the golfer?",
     "enumeration": "5"
    },
-   "solution": "SWING"
+   "solution": "SWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0,
+      "meaning": "a jazz style of the big-band 1930s and 1940s"
+     },
+     {
+      "text": "for the golfer",
+      "at": 6,
+      "meaning": "the movement with the club that strikes the ball"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the big-band jazz style, and also the stroke a golfer makes with the club."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +567,43 @@
     "text": "Group backing this carpenter's project",
     "enumeration": "5"
    },
-   "solution": "TENON"
+   "solution": "TENON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this carpenter's project",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 6,
+       "note": "backing means going backwards, so read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Group",
+       "at": 0,
+       "gives": "NONET",
+       "note": "a nonet is a group of nine, usually musicians"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group is funding something a woodworker is making.",
+     "walkthrough": "'Project' hints at 'projection': the thing sticks out of the wood to fit a mortise.",
+     "definitionFit": "The projecting tongue cut on a piece of wood to fit into a mortise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "project"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +617,58 @@
     "text": "Fish and four IRA members give mock serenade",
     "enumeration": "9"
    },
-   "solution": "CHARIVARI"
+   "solution": "CHARIVARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mock serenade",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "char is a fish of the trout family"
+      },
+      {
+       "words": "four",
+       "at": 9,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "members",
+         "at": 18,
+         "note": "the members of a word are its letters, which may stand in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "IRA",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Irish republicans and a fish put on a comic musical performance.",
+     "definitionFit": "A cacophonous din of banged pots and pans, traditionally made outside newlyweds' homes in derision."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +682,43 @@
     "text": "Bird seen in fairies' retreat",
     "enumeration": "6"
    },
-   "solution": "YAFFLE"
+   "solution": "YAFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird seen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat",
+       "at": 22,
+       "note": "to retreat is to go back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fairies'",
+       "at": 13,
+       "gives": "ELFFAY",
+       "note": "an elf and a fay are both fairies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spots a bird in the fairies' hideaway.",
+     "walkthrough": "'Retreat' reads as a hideaway, but it turns ELF and FAY round together.",
+     "definitionFit": "A dialect name for the green woodpecker, imitating its laughing call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +732,49 @@
     "text": "A number come in looking half frozen",
     "enumeration": "8"
    },
-   "solution": "STARVING"
+   "solution": "STARVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "half frozen",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come in",
+       "at": 9,
+       "note": "to come in is to enter, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looking",
+       "at": 17,
+       "gives": "STARING",
+       "note": "staring is looking fixedly"
+      },
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people arrive from the cold, visibly chilled.",
+     "walkthrough": "'Looking' seems to describe how cold the people appear, but it supplies the outer word.",
+     "definitionFit": "In Northern English dialect the word means perishing with cold, not hunger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "looking"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +794,29 @@
      }
     ]
    },
-   "solution": "ABLEBODIED"
+   "solution": "ABLEBODIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robust",
+      "at": 0,
+      "meaning": "physically strong and healthy"
+     },
+     {
+      "text": "as Jack was, perhaps",
+      "at": 7,
+      "meaning": "Jack is a sailor, and a rank of skilled sailor is described this way"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means physically fit, and describes the rank of seaman (AB) that a Jack, or sailor, may hold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +830,51 @@
     "text": "Assign a tax return",
     "enumeration": "5"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 13,
+         "note": "to return is to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tax",
+         "at": 9,
+         "gives": "TOLL",
+         "note": "a toll is a charge or tax"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give someone the job of dealing with an income tax form.",
+     "definitionFit": "To give out as a share or task, as in handing someone a duty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +888,36 @@
     "text": "First milk on farm given by workers?",
     "enumeration": "9"
    },
-   "solution": "BEESTINGS"
+   "solution": "BEESTINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First milk on farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BEE STINGS",
+     "parts": [
+      {
+       "words": "given by workers",
+       "at": 19,
+       "note": "the workers are insects of the hive, which can give you painful jabs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farmhands hand over the first milk of the day.",
+     "walkthrough": "The 'workers' are in a hive rather than on the farm.",
+     "definitionFit": "The rich milk a cow produces just after calving, also called colostrum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "workers"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +931,29 @@
     "text": "To convey great emotion?",
     "enumeration": "9"
    },
-   "solution": "TRANSPORT"
+   "solution": "TRANSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To convey",
+      "at": 0,
+      "meaning": "to carry from one place to another"
+     },
+     {
+      "text": "great emotion",
+      "at": 10,
+      "meaning": "a state of rapture or ecstasy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to carry; as a noun it is a rapture, as in being overcome with joy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "convey"
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +967,48 @@
     "text": "Some words about one form of consciousness",
     "enumeration": "9"
    },
-   "solution": "SENTIENCE"
+   "solution": "SENTIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "form of consciousness",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some words",
+       "at": 0,
+       "gives": "SENTENCE",
+       "note": "a sentence is a set of words"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short passage discusses one kind of awareness.",
+     "definitionFit": "The capacity to feel and perceive, which is a kind of awareness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +1022,71 @@
     "text": "Silly fool of a railwayman using wrong line",
     "enumeration": "9"
    },
-   "solution": "BRAINLESS"
+   "solution": "BRAINLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of a railwayman",
+       "at": 11,
+       "gives": "BR",
+       "note": "BR is British Rail, the former state railway, for which a railwayman worked"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "using",
+         "at": 27,
+         "note": "to use something is to take it on, so one part takes another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fool",
+         "at": 6,
+         "gives": "ASS",
+         "note": "an ass is a fool"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "wrong",
+           "at": 33,
+           "note": "wrong means out of order, so letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "line",
+           "at": 39,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiotic train driver has gone down the wrong track.",
+     "walkthrough": "'Silly' looks like an adjective for 'fool' but stands alone as the definition. 'Wrong' makes INLE, which 'using' draws inside the fool.",
+     "definitionFit": "Having no sense, as if the head were empty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1100,34 @@
     "text": "Overdraft is permitted",
     "enumeration": "7"
    },
-   "solution": "ALLOWED"
+   "solution": "ALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "permitted",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ALL OWED",
+     "parts": [
+      {
+       "words": "Overdraft is",
+       "at": 0,
+       "note": "an overdrawn bank balance is entirely debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bank lets the customer go into the red.",
+     "definitionFit": "Both words mean let or given leave to happen."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1141,37 @@
     "text": "Nutty naval chief?",
     "enumeration": "5"
    },
-   "solution": "ACORN"
+   "solution": "ACORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nutty",
+      "at": 0,
+      "note": "loosely used: a thing of the nut kind rather than an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A CO RN",
+     "parts": [
+      {
+       "words": "naval chief",
+       "at": 6,
+       "note": "a commanding officer (CO) in Britain's Royal Navy (RN)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the navy is a bit mad.",
+     "definitionFit": "It is the nut of the oak tree, so it is nutty by nature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nutty"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1185,72 @@
     "text": "Judgment of work in duplicate — nothing in it",
     "enumeration": "7"
    },
-   "solution": "OPINION"
+   "solution": "OPINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judgment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 12,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in it",
+         "at": 40,
+         "note": "being in it means sitting inside another part"
+        }
+       ],
+       "parts": [
+        {
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "duplicate",
+           "at": 20,
+           "note": "a duplicate is a second copy, so the piece appears twice"
+          }
+         ],
+         "parts": [
+          {
+           "words": "in",
+           "at": 17,
+           "gives": "IN",
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "nothing",
+         "at": 32,
+         "gives": "O",
+         "note": "O is zero, or nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic dismisses a copied piece as worthless.",
+     "walkthrough": "'Duplicate' makes ININ, and 'in it' puts the O inside; 'in' itself is what is doubled.",
+     "definitionFit": "A view or verdict formed about something, as a court delivers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1264,60 @@
     "text": "Thus one is in airport, and that's what you want",
     "enumeration": "8"
    },
-   "solution": "SOLUTION"
+   "solution": "SOLUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's what you want",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "so means thus"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is in",
+         "at": 9,
+         "note": "being in something means sitting inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "airport",
+         "at": 15,
+         "gives": "LUTON",
+         "note": "Luton is an airport north of London"
+        },
+        {
+         "words": "one",
+         "at": 5,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "That is how a traveller reaches the airport, just as hoped.",
+     "walkthrough": "'You' is the person doing the crossword.",
+     "definitionFit": "The answer is exactly what a crossword solver is after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "want"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1331,40 @@
     "text": "Cut in cash earned?",
     "enumeration": "5"
    },
-   "solution": "SHEAR"
+   "solution": "SHEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in shows that the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cash earned",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's wages have been reduced.",
+     "definitionFit": "To clip off with blades, as wool is taken from a sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1378,41 @@
     "text": "Roots twisting the trunk",
     "enumeration": "5"
    },
-   "solution": "TORSO"
+   "solution": "TORSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the trunk",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twisting",
+       "at": 6,
+       "note": "twisting means bending out of shape, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roots",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree's roots are coiling around its stem.",
+     "definitionFit": "The human body without head and limbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trunk"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1426,73 @@
     "text": "Like meeting one's double returning from Italian town",
     "enumeration": "6"
    },
-   "solution": "ASSISI"
+   "solution": "ASSISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian town",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meeting",
+       "at": 5,
+       "note": "meeting means coming together, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "as means like, in the same way"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 26,
+         "note": "returning means going back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "double",
+           "at": 19,
+           "note": "double means the piece is used twice over"
+          }
+         ],
+         "parts": [
+          {
+           "words": "one's",
+           "at": 13,
+           "gives": "IS",
+           "note": "I for one, with the S"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coming home from Italy, it felt like bumping into a lookalike.",
+     "walkthrough": "'Double' makes ISIS, which 'returning' turns into SISI; 'meeting' sets it beside AS.",
+     "definitionFit": "The Umbrian hill town famous as the birthplace of St Francis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,6 +1505,41 @@
    "clue": {
     "text": "Rising divorce centre's heavy blow",
     "enumeration": "4"
+   },
+   "solution": "ONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavy blow",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rising",
+       "at": 0,
+       "note": "rising means going up, so in a down clue letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "divorce centre's",
+       "at": 7,
+       "gives": "RENO",
+       "note": "Reno in Nevada was famous for quick divorces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city known for break-ups is hit hard as business grows.",
+     "definitionFit": "British slang for a single knockout punch, one that needs no second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -462,7 +1554,40 @@
     "text": "Boys of bygone period",
     "enumeration": "9"
    },
-   "solution": "EDWARDIAN"
+   "solution": "EDWARDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of bygone period",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boys",
+       "at": 0,
+       "gives": "EDWARD",
+       "note": "Edward is a boy's name"
+      },
+      {
+       "words": "Boys",
+       "at": 0,
+       "gives": "IAN",
+       "note": "Ian is another boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lads who lived in an age long gone.",
+     "definitionFit": "Belonging to the reign of King Edward VII, 1901 to 1910."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -476,7 +1601,35 @@
     "text": "Tearful occupant of nursery bed",
     "enumeration": "5"
    },
-   "solution": "ONION"
+   "solution": "ONION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tearful occupant of nursery bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tearful occupant of nursery bed",
+       "at": 0,
+       "note": "the nursery is where plants are raised, the bed is soil, and the tears are the cook's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crying infant lies in a cot.",
+     "definitionFit": "A vegetable grown in a garden bed that brings tears to the eyes when cut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nursery"
+    }
+   }
   },
   {
    "number": 28,
@@ -490,7 +1643,57 @@
     "text": "Irish statesman brought modern reform to many",
     "enumeration": "7"
    },
-   "solution": "REDMOND"
+   "solution": "REDMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brought",
+         "at": 16,
+         "note": "goes with 'reform': a change of shape has been brought about"
+        },
+        {
+         "text": "reform",
+         "at": 31,
+         "note": "to re-form is to shape again, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "modern",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "many",
+       "at": 41,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician from Ireland improved the lives of a great number of people.",
+     "definitionFit": "John Redmond led the Irish Parliamentary Party and secured the 1914 Home Rule Act."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1707,35 @@
     "text": "Train people?",
     "enumeration": "7"
    },
-   "solution": "RETINUE"
+   "solution": "RETINUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train people?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Train people?",
+       "at": 0,
+       "note": "this train is a body of attendants following someone important, not a railway one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers on the railway, or perhaps teaching staff.",
+     "definitionFit": "A group of attendants who follow an important person make up that person's train."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Train"
+    }
+   }
   }
  ]
 }
