@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "CAT",
+   "1-down": "COCKTAILBAR",
+   "2-down": "TEAHOUSES",
+   "3-across": "VEGEBURGERS",
+   "3-down": "VINTNER",
+   "4-down": "GAUDEAMUSIGITUR",
+   "5-down": "BARGAINBASEMENT",
+   "6-down": "REGROUP",
+   "7-down": "EXTRA",
+   "8-down": "SHY",
+   "9-across": "CHAIN",
+   "10-across": "UPRIGHTLY",
+   "11-across": "TROUNCE",
+   "12-across": "AVOCADO",
+   "14-across": "INSTRUMENTPANEL",
+   "15-down": "NEURALNET",
+   "16-across": "BUSINESSASUSUAL",
+   "17-down": "NAIVETE",
+   "18-down": "UNTAMED",
+   "19-across": "RUSTING",
+   "20-down": "STAIR",
+   "21-across": "ENTRANT",
+   "22-across": "TEAKETTLE",
+   "22-down": "TOP",
+   "23-across": "MANGO",
+   "24-across": "PERPETRATED",
+   "25-across": "TUM"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,47 @@
     "text": "Animal fur, nothing less",
     "enumeration": "3"
    },
-   "solution": "CAT"
+   "solution": "CAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less",
+       "at": 20,
+       "note": "less means minus, so something is subtracted from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fur",
+       "at": 7,
+       "gives": "COAT",
+       "note": "an animal's fur is its coat"
+      },
+      {
+       "words": "nothing",
+       "at": 12,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature that is pure fluff and no more.",
+     "definitionFit": "A familiar household pet, one example of the creatures meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +125,48 @@
      }
     ]
    },
-   "solution": "COCKTAILBAR"
+   "solution": "COCKTAILBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drinks venue",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "COCK",
+       "note": "cock, or old cock, is a dated British way of addressing a man"
+      },
+      {
+       "words": "dog",
+       "at": 8,
+       "gives": "TAIL",
+       "note": "to dog someone is to tail or follow them"
+      },
+      {
+       "words": "exclusion",
+       "at": 20,
+       "gives": "BAR",
+       "note": "a bar is a ban, shutting someone out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet owner and the pet are refused entry to a pub.",
+     "walkthrough": "'dog' is no animal here: it is a verb meaning to follow.",
+     "definitionFit": "A place where bartenders mix martinis and the like for customers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 2,
@@ -70,7 +186,56 @@
      }
     ]
    },
-   "solution": "TEAHOUSES"
+   "solution": "TEAHOUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restaurants",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rebuilt",
+       "at": 27,
+       "note": "rebuilt means constructed anew, so letters are assembled in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Southsea",
+       "at": 0,
+       "note": "taken as written: Southsea is a seaside resort in Portsmouth, England"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 19,
+         "note": "finally points to the end, so take the closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "promenade",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eateries on the seafront at an English resort have been reconstructed at last.",
+     "definitionFit": "Establishments serving hot brews and light meals are places to eat out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -84,7 +249,71 @@
     "text": "Changes course, accepting food, say, backed as meat-free produce",
     "enumeration": "11"
    },
-   "solution": "VEGEBURGERS"
+   "solution": "VEGEBURGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meat-free produce",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 16,
+       "note": "accepting means taking in, so one piece is received inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Changes course",
+       "at": 0,
+       "gives": "VEERS",
+       "note": "to veer is to change direction, so someone who does it veers"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 37,
+         "note": "backed means sent backwards, so what it points at is read from the other end"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "food",
+           "at": 26,
+           "gives": "GRUB",
+           "note": "grub is slang for food"
+          },
+          {
+           "words": "say",
+           "at": 32,
+           "gives": "EG",
+           "note": "say means for example, e.g."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone changes plans at dinner, accepting food that is said to be endorsed as vegetarian.",
+     "definitionFit": "Patties made from plants rather than beef are vegetarian foodstuffs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +327,58 @@
     "text": "Drink supplier very fashionable — regular payment kept up",
     "enumeration": "7"
    },
-   "solution": "VINTNER"
+   "solution": "VINTNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink supplier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very",
+       "at": 15,
+       "gives": "V"
+      },
+      {
+       "words": "fashionable",
+       "at": 20,
+       "gives": "IN",
+       "note": "something fashionable is in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "kept up",
+         "at": 50,
+         "note": "up in a down clue means going towards the top, so what it points at is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "regular payment",
+         "at": 34,
+         "gives": "RENT",
+         "note": "rent is paid to a landlord at regular intervals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trendy bar owner goes on receiving instalments.",
+     "walkthrough": "'kept up' turns RENT into TNER.",
+     "definitionFit": "A merchant who sells wine supplies people with drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +398,41 @@
      }
     ]
    },
-   "solution": "GAUDEAMUSIGITUR"
+   "solution": "GAUDEAMUSIGITUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "welcome to University term?",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 19,
+       "note": "possibly suggests one of several arrangements these letters could take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adieu grim August",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student says goodbye to a miserable summer month as college begins again.",
+     "walkthrough": "The answer is Latin, 'So let us rejoice', the opening of a traditional student song.",
+     "definitionFit": "This Latin student song is sung at academic ceremonies, so it might greet a new term; the question mark admits the looseness."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +452,67 @@
      }
     ]
    },
-   "solution": "BARGAINBASEMENT"
+   "solution": "BARGAINBASEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "things go for very little here",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pub",
+       "at": 0,
+       "gives": "BAR",
+       "note": "a pub is a bar"
+      },
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "enshrining start of",
+         "at": 11,
+         "note": "enshrining means holding inside, so an opening letter shifts to within what comes before"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "liquor",
+           "at": 4,
+           "gives": "GIN",
+           "note": "gin is a spirit flavoured with juniper"
+          },
+          {
+           "words": "demeaning activity",
+           "at": 31,
+           "gives": "ABASEMENT",
+           "note": "abasement is the act of humbling or degrading someone"
+          }
+         ]
+        },
+        {
+         "gives": "A",
+         "note": "the opening letter, which shifts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Booze in a bar is where degrading conduct begins, in a place where everything is cheap.",
+     "definitionFit": "The lowest floor of a department store is traditionally where goods are sold at knockdown prices."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +526,53 @@
     "text": "Reform Roger, debauched and rebellious",
     "enumeration": "7"
    },
-   "solution": "REGROUP"
+   "solution": "REGROUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "debauched",
+         "at": 14,
+         "note": "debauched means corrupted, so letters are led astray from their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roger",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "rebellious",
+       "at": 28,
+       "gives": "UP",
+       "note": "up can mean in revolt, as in up in arms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Roger is wild and unruly and needs to be put on the right path.",
+     "walkthrough": "'debauched' makes REGRO from ROGER. 'Reform' means form again here, not improve morally.",
+     "definitionFit": "Scattered troops that re-form come together again into their units."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reform"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +586,58 @@
     "text": "Additional writing dismissing foremost artist",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Additional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dismissing foremost",
+         "at": 19,
+         "note": "dismissing the foremost means getting rid of the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writing",
+         "at": 11,
+         "gives": "TEXT",
+         "note": "text is written matter"
+        },
+        {
+         "gives": "T",
+         "note": "the opening letter, which is dropped"
+        }
+       ]
+      },
+      {
+       "words": "artist",
+       "at": 39,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A further article is scathing about a leading painter.",
+     "walkthrough": "'dismissing foremost' leaves EXT from TEXT.",
+     "definitionFit": "Something supplementary, such as an added cost, is described by either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foremost"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +651,47 @@
     "text": "Disreputable, hiding poster and avoiding the limelight",
     "enumeration": "3"
    },
-   "solution": "SHY"
+   "solution": "SHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "avoiding the limelight",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 14,
+       "note": "hiding means putting out of sight, so some letters vanish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Disreputable",
+       "at": 0,
+       "gives": "SHADY",
+       "note": "a disreputable character is shady"
+      },
+      {
+       "words": "poster",
+       "at": 21,
+       "gives": "AD",
+       "note": "a poster is an ad, short for advertisement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seedy person conceals a placard and keeps out of public view.",
+     "definitionFit": "A bashful person keeps away from attention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +705,49 @@
     "text": "Silent star having no place in series",
     "enumeration": "5"
    },
-   "solution": "CHAIN"
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "series",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "having no",
+       "at": 12,
+       "note": "having no means lacking, so some letters are absent from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silent star",
+       "at": 0,
+       "gives": "CHAPLIN",
+       "note": "Charlie Chaplin was a star of silent films"
+      },
+      {
+       "words": "place",
+       "at": 22,
+       "gives": "PL",
+       "note": "Pl. is the abbreviation for Place in street names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hushed celebrity has been left out of the cast of a show.",
+     "walkthrough": "'series' suggests television, but here it is any run of linked things.",
+     "definitionFit": "A sequence of linked events or shops can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "series"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +761,67 @@
     "text": "University active dismissing students' leader honourably",
     "enumeration": "9"
    },
-   "solution": "UPRIGHTLY"
+   "solution": "UPRIGHTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "honourably",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "University",
+       "at": 0,
+       "gives": "U"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dismissing",
+         "at": 18,
+         "note": "dismissing means sending away, so something is thrown out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "active",
+         "at": 11,
+         "gives": "SPRIGHTLY",
+         "note": "someone lively and active is sprightly"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 39,
+           "note": "a leader is at the front, so take the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "students'",
+           "at": 29
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university properly expels the head of its student body.",
+     "definitionFit": "Behaving with moral rectitude and integrity is acting in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +835,39 @@
     "text": "Defeat counter manoeuvres",
     "enumeration": "7"
    },
-   "solution": "TROUNCE"
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manoeuvres",
+       "at": 15,
+       "note": "manoeuvres are skilful movements, so letters are moved about into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "counter",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military tactics of resisting are to be overcome.",
+     "definitionFit": "Both are verbs for beating an opponent, here heavily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +881,58 @@
     "text": "A call to dispose of half party food item",
     "enumeration": "7"
    },
-   "solution": "AVOCADO"
+   "solution": "AVOCADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food item",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "to dispose of half",
+         "at": 7,
+         "note": "disposing of half means throwing away fifty per cent of a word's letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call",
+         "at": 2,
+         "gives": "VOCATION",
+         "note": "a calling, as to the priesthood, is a vocation"
+        }
+       ]
+      },
+      {
+       "words": "party",
+       "at": 26,
+       "gives": "DO",
+       "note": "do is an informal British word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for half the buffet snack to be thrown away.",
+     "walkthrough": "'party food item' looks like one phrase, but 'party' belongs to the wordplay. 'to dispose of half' leaves VOCA from VOCATION.",
+     "definitionFit": "The green pear-shaped fruit mashed into guacamole is one thing people eat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,6 +951,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OILPLATFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rig",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to give alternative output",
+       "at": 17,
+       "note": "alternative output means a different result made from the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "formal pilot",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tampers with an official trial so that it produces different results.",
+     "walkthrough": "'Rig' looks like a verb meaning to fix dishonestly, but it is a noun.",
+     "definitionFit": "A structure at sea for drilling into the bed for petroleum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rig"
+    }
    }
   },
   {
@@ -275,7 +1007,59 @@
      }
     ]
    },
-   "solution": "INSTRUMENTPANEL"
+   "solution": "INSTRUMENTPANEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dashboard",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cracking",
+       "at": 35,
+       "note": "cracking means breaking up, so letters are broken and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Last of",
+         "at": 0,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lights",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "unlit",
+       "at": 15
+      },
+      {
+       "words": "permanent",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final warning lamp has gone out and the car's fascia is splitting for good.",
+     "definitionFit": "The surface in a car or cockpit carrying the dials and gauges."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +1070,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Al approach not tried before, we hear, and learnt inexpertly",
+    "text": "AI approach not tried before, we hear, and learnt inexpertly",
     "enumeration": "6,3",
     "separators": [
      {
@@ -295,7 +1079,65 @@
      }
     ]
    },
-   "solution": "NEURALNET"
+   "solution": "NEURALNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "AI approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "NEU",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 30,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not tried before",
+         "at": 12,
+         "gives": "NEW",
+         "note": "something not tried before is new"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "inexpertly",
+         "at": 50,
+         "note": "inexpertly means done badly, so letters come out in a muddle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "learnt",
+         "at": 43,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novel computing technique has reportedly been picked up by amateurs.",
+     "walkthrough": "'we hear' turns NEW into NEU, and 'inexpertly' makes RALNET from LEARNT.",
+     "definitionFit": "Artificial intelligence often uses this computing system, modelled on the connections in a brain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +1161,59 @@
      }
     ]
    },
-   "solution": "BUSINESSASUSUAL"
+   "solution": "BUSINESSASUSUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "normal behaviour",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Affairs",
+       "at": 0,
+       "gives": "BUSINESS",
+       "note": "someone's affairs are their business"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangling",
+         "at": 8,
+         "note": "tangling means getting knotted up, so letters become jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lass",
+         "at": 17,
+         "note": "taken as written"
+        },
+        {
+         "words": "couple of Unionists",
+         "at": 29,
+         "gives": "UU",
+         "note": "U is short for Unionist, and a couple means two of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl's flings with two Northern Irish politicians are nothing out of the ordinary.",
+     "walkthrough": "'tangling' makes ASUSUAL from A LASS and UU. 'Affairs' are commercial, not romantic.",
+     "definitionFit": "The phrase describes everything carrying on in its ordinary way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Affairs"
+    }
+   }
   },
   {
    "number": 17,
@@ -333,7 +1227,59 @@
     "text": "No Scots accepting one old soldier's innocence",
     "enumeration": "7"
    },
-   "solution": "NAIVETE"
+   "solution": "NAIVETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "innocence",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 9,
+       "note": "accepting means taking in, so one piece is received inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No Scots",
+       "at": 0,
+       "gives": "NAE",
+       "note": "nae is a Scots word for no"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "old soldier's",
+         "at": 23,
+         "gives": "VET",
+         "note": "a vet is a veteran, a former soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody from Scotland believes that a veteran is not guilty.",
+     "definitionFit": "A lack of worldly experience, an unspoilt simplicity, rather than freedom from guilt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "innocence"
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +1293,70 @@
     "text": "Justice ignored by leadership group- Democrat turns wild",
     "enumeration": "7"
    },
-   "solution": "UNTAMED"
+   "solution": "UNTAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ignored by",
+         "at": 8,
+         "note": "ignored means left out, so something is missing from a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leadership group",
+         "at": 19,
+         "gives": "JUNTA",
+         "note": "a junta is a group that rules a country, often after a coup"
+        },
+        {
+         "words": "Justice",
+         "at": 0,
+         "gives": "J",
+         "note": "J is the abbreviation for a Justice, a judge"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 46,
+         "note": "turns means goes round, so what it points at is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Democrat",
+         "at": 37,
+         "gives": "DEM"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Party bosses disregard what is fair and an American politician becomes furious.",
+     "walkthrough": "'ignored by' takes J from JUNTA, and 'turns' makes MED from DEM.",
+     "definitionFit": "An animal that has not been domesticated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +1370,45 @@
     "text": "Easily misled, missing onset of decay",
     "enumeration": "7"
    },
-   "solution": "RUSTING"
+   "solution": "RUSTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decay",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing onset",
+       "at": 15,
+       "note": "the onset is the beginning, and if it is missing the opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Easily misled",
+       "at": 0,
+       "gives": "TRUSTING",
+       "note": "a person who is readily fooled is trusting"
+      },
+      {
+       "gives": "T",
+       "note": "the opening letter, which is dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being gullible, someone fails to notice that things are starting to rot.",
+     "definitionFit": "Iron corroding away is deteriorating, and the -ing form names that process as a noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +1422,46 @@
     "text": "Activity involving a flight",
     "enumeration": "5"
    },
-   "solution": "STAIR"
+   "solution": "STAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flight",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 9,
+       "note": "involving means including, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Activity",
+       "at": 0,
+       "gives": "STIR",
+       "note": "a stir is a commotion or bustle of activity"
+      },
+      {
+       "words": "a",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to do that requires getting on a plane.",
+     "definitionFit": "The steps between two floors go by either name, the singular being a formal word for the whole set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1475,65 @@
     "text": "Competitor raced in races after a space",
     "enumeration": "7"
    },
-   "solution": "ENTRANT"
+   "solution": "ENTRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after says that one piece follows another in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a space",
+       "at": 32,
+       "gives": "EN",
+       "note": "an en is a printer's unit of space"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "races",
+         "at": 20,
+         "gives": "TT",
+         "note": "the TT is a set of motorcycle races on the Isle of Man"
+        },
+        {
+         "words": "raced",
+         "at": 11,
+         "gives": "RAN",
+         "note": "someone who raced ran"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsperson took part in events again following a gap.",
+     "definitionFit": "Someone who goes in for a contest is one of its participants."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1553,57 @@
      }
     ]
    },
-   "solution": "TEAKETTLE"
+   "solution": "TEAKETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kitchen item",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wooden",
+       "at": 0,
+       "gives": "TEAK",
+       "note": "teak is a hardwood, so a thing made of it is wooden"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not initially",
+         "at": 13,
+         "note": "initially refers to the first letter, and 'not' says it is absent"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bench",
+         "at": 7,
+         "gives": "SETTLE",
+         "note": "a settle is a long bench with a high back"
+        },
+        {
+         "gives": "S",
+         "note": "the opening letter, which is dropped"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timber seat did not at first seem right for the room where people cook.",
+     "walkthrough": "'suitable as' only connects the wordplay to the definition.",
+     "definitionFit": "A vessel for boiling water for a brew is found where people cook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -423,7 +1617,49 @@
     "text": "Spinner heads for The Oval, possibly",
     "enumeration": "3"
    },
-   "solution": "TOP"
+   "solution": "TOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spinner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "heads for",
+       "at": 8,
+       "note": "heads are the tops of words, so take their opening letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The",
+       "at": 18
+      },
+      {
+       "words": "Oval",
+       "at": 22
+      },
+      {
+       "words": "possibly",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow bowler sets off, perhaps, for a London cricket ground.",
+     "walkthrough": "'Spinner' looks like a cricketer who bowls with spin, as The Oval is a London cricket ground, but it is a toy.",
+     "definitionFit": "A child's toy that whirls round on its point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spinner"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1673,40 @@
     "text": "Fruit giving fellow energy",
     "enumeration": "5"
    },
-   "solution": "MANGO"
+   "solution": "MANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 13,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "energy",
+       "at": 20,
+       "gives": "GO",
+       "note": "someone with plenty of go has plenty of energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A healthy snack perks someone up.",
+     "definitionFit": "A juicy tropical example with orange flesh and a large stone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +1720,48 @@
     "text": "Did for each animal assessed",
     "enumeration": "11"
    },
-   "solution": "PERPETRATED"
+   "solution": "PERPETRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for each",
+       "at": 4,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "animal",
+       "at": 13,
+       "gives": "PET",
+       "note": "a pet is an animal kept at home"
+      },
+      {
+       "words": "assessed",
+       "at": 20,
+       "gives": "RATED",
+       "note": "something assessed has been rated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was carried out for every creature that was examined.",
+     "walkthrough": "'Did for' suggests killing, but the definition is 'Did' alone.",
+     "definitionFit": "A person who committed a crime carried it out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +1775,48 @@
     "text": "Trademark used around United Corporation",
     "enumeration": "3"
    },
-   "solution": "TUM"
+   "solution": "TUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corporation",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "used around",
+       "at": 10,
+       "note": "used around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trademark",
+       "at": 0,
+       "gives": "TM"
+      },
+      {
+       "words": "United",
+       "at": 22,
+       "gives": "U",
+       "note": "U is short for United, as in Man U, the football club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brand name is in use throughout a merged company.",
+     "walkthrough": "'Corporation' is not a company here: it is an old humorous word for a paunch.",
+     "definitionFit": "A corporation is an old word for a pot belly, and this is the childish word for a stomach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Corporation"
+    }
+   }
   }
  ]
 }
