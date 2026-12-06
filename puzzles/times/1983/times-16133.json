@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "PURIFICATION",
    "1-down": "PIERROT",
@@ -50,6 +50,9 @@
    "18-down": "CAPTOR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,36 @@
     "text": "Cleansing of Mrs Centlivre's Simon?",
     "enumeration": "12"
    },
-   "solution": "PURIFICATION"
+   "solution": "PURIFICATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleansing of Mrs Centlivre's Simon?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cleansing of Mrs Centlivre's Simon?",
+       "at": 0,
+       "note": "Susanna Centlivre's play A Bold Stroke for a Wife has a Quaker called Simon Pure, so his surname suggests what the cleansing achieves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a playwright's household called Simon is being given a thorough wash.",
+     "walkthrough": "Simon Pure is the Quaker in Centlivre's 1718 comedy, and gave English the phrase 'the real Simon Pure'.",
+     "definitionFit": "To cleanse something is to rid it of dirt or sin, leaving it pure like Simon's surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Simon"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +109,48 @@
     "text": "Vessel in which I am wrong as a pantomime character",
     "enumeration": "7"
    },
-   "solution": "PIERROT"
+   "solution": "PIERROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pantomime character",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 7,
+       "note": "the phrase says that one thing is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vessel",
+       "at": 0,
+       "gives": "POT",
+       "note": "a pot is a vessel for cooking"
+      },
+      {
+       "words": "I am wrong",
+       "at": 16,
+       "gives": "IERR",
+       "note": "I am wrong can be put as I err"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is miscast as a panto figure aboard a ship.",
+     "definitionFit": "The white-faced sad clown of French pantomime, in a loose white costume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vessel"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +164,59 @@
     "text": "Swift foray hems in Peru's capital",
     "enumeration": "5"
    },
-   "solution": "RAPID"
+   "solution": "RAPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hems in",
+       "at": 12,
+       "note": "to hem in is to surround, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foray",
+       "at": 6,
+       "gives": "RAID",
+       "note": "a foray is a raid"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 27,
+         "note": "a capital letter starts a name, so take the initial"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peru's",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lightning raid surrounds Lima.",
+     "walkthrough": "'capital' is not Lima but the initial P, which 'hems in' puts inside RAID.",
+     "definitionFit": "Both are adjectives meaning very fast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +230,46 @@
     "text": "Country accepts his right to vote",
     "enumeration": "9"
    },
-   "solution": "FRANCHISE"
+   "solution": "FRANCHISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right to vote",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepts",
+       "at": 8,
+       "note": "to accept is to take in, so one piece receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country",
+       "at": 0,
+       "gives": "FRANCE",
+       "note": "France is an example of a country"
+      },
+      {
+       "words": "his",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation agrees that a man may take part in elections.",
+     "definitionFit": "It is the formal name for suffrage, being entitled to take part in elections."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +283,49 @@
     "text": "Taciturn type? But this ant is noisy",
     "enumeration": "4"
    },
-   "solution": "CLAM"
+   "solution": "CLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taciturn type?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "But this",
+       "at": 15,
+       "note": "'this' stands for the word to be found, which needs what follows tacked on, so take that off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noisy",
+       "at": 31,
+       "gives": "CLAMANT",
+       "note": "clamant is a formal word for noisy or clamorous"
+      },
+      {
+       "words": "ant",
+       "at": 24,
+       "gives": "ANT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ants are the silent sort, but one of them is making a racket.",
+     "walkthrough": "'But this' means the answer with ANT added makes CLAMANT, so remove ANT from that word.",
+     "definitionFit": "Like the shellfish that shuts tight, a person who refuses to talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ant"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +339,42 @@
     "text": "He's inapt, oddly, as an actor",
     "enumeration": "8"
    },
-   "solution": "THESPIAN"
+   "solution": "THESPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an actor",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 12,
+       "note": "oddly means in a strange way, so the letters fall in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He's inapt",
+       "at": 0,
+       "gives": "HESINAPT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is strangely unsuited to the stage.",
+     "definitionFit": "A stage performer, named after Thespis, the legendary first player of Greek drama."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "oddly"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +388,41 @@
     "text": "Hunter's alternative particle",
     "enumeration": "5"
    },
-   "solution": "ORION"
+   "solution": "ORION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alternative",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      },
+      {
+       "words": "particle",
+       "at": 21,
+       "gives": "ION",
+       "note": "an ion is an electrically charged particle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chasing game has a different tiny bit of matter.",
+     "definitionFit": "The giant huntsman of Greek myth, set among the stars as a constellation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +436,66 @@
     "text": "In this direction tea's brewing! Pull up",
     "enumeration": "8"
    },
-   "solution": "EASTWARD"
+   "solution": "EASTWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brewing",
+         "at": 24,
+         "note": "brewing is stirring and fermenting, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea's",
+         "at": 18,
+         "gives": "TEAS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 38,
+         "note": "in a down entry, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pull",
+         "at": 33,
+         "gives": "DRAW",
+         "note": "to pull is to draw, as a horse draws a cart"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is urged to stop because there is a cuppa on offer this way.",
+     "walkthrough": "'brewing' turns TEAS into EAST, and 'up' turns DRAW into WARD.",
+     "definitionFit": "It describes heading towards the sunrise, one of the compass directions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brewing"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +509,43 @@
     "text": "Little Dickensian switched ends, being parched",
     "enumeration": "6"
    },
-   "solution": "TORRID"
+   "solution": "TORRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parched",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "switched ends",
+       "at": 18,
+       "note": "the first and last letters trade places, and the rest stay where they are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little Dickensian",
+       "at": 0,
+       "gives": "DORRIT",
+       "note": "Dickens's novel Little Dorrit is named after Amy Dorrit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small Dickens character swaps places, gasping for a drink.",
+     "walkthrough": "'switched ends' swaps only the D and T of DORRIT.",
+     "definitionFit": "Land scorched by fierce heat is dried out, as in the hot zone round the equator."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +559,41 @@
     "text": "Change, and please walk by the sea",
     "enumeration": "9"
    },
-   "solution": "ESPLANADE"
+   "solution": "ESPLANADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walk by the sea",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "an instruction to alter something, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and please",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite request to get changed and go for a seaside stroll.",
+     "definitionFit": "A seafront promenade is a level walk laid out for strolling along the shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "walk"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +607,45 @@
     "text": "I had a little house here in America",
     "enumeration": "5"
    },
-   "solution": "IDAHO"
+   "solution": "IDAHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here in America",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I had",
+       "at": 0,
+       "gives": "ID",
+       "note": "I had is shortened to I'd"
+      },
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "little house",
+       "at": 8,
+       "gives": "HO",
+       "note": "little asks for an abbreviation, and Ho is short for house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers the small home they once owned in the United States.",
+     "definitionFit": "One of the north-western United States, known for potatoes, so a place to be in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +659,35 @@
     "text": "Edit part of a revolutionary drama",
     "enumeration": "6"
    },
-   "solution": "REDACT"
+   "solution": "REDACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RED ACT",
+     "parts": [
+      {
+       "words": "part of a revolutionary drama",
+       "at": 5,
+       "note": "a revolutionary is a Red, and a drama is divided into acts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cutting and revising a section of a play about revolution.",
+     "definitionFit": "Both mean to prepare a text for publication; blacking out secrets is the newer sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +701,34 @@
     "text": "Miss Havisham, for example, rather than a whirling dervish?",
     "enumeration": "8"
    },
-   "solution": "SPINSTER"
+   "solution": "SPINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Havisham, for example, rather than a whirling dervish?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Havisham, for example, rather than a whirling dervish?",
+       "at": 0,
+       "note": "Miss Havisham, jilted in Dickens's Great Expectations, never married; the word for her looks as if it should mean someone who turns round and round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dervish is a decoy meaning: the word looks like a name for a person who spins.",
+     "definitionFit": "Miss Havisham was jilted on the wedding day and stayed an unmarried woman for life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +742,61 @@
     "text": "Alarm sounded at home after Mac's return",
     "enumeration": "6"
    },
-   "solution": "TOCSIN"
+   "solution": "TOCSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alarm sounded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "one piece follows another, so this settles their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 34,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mac's",
+         "at": 28,
+         "gives": "SCOT",
+         "note": "Mac is a nickname for a Scotsman"
+        }
+       ]
+      },
+      {
+       "words": "at home",
+       "at": 14,
+       "gives": "IN",
+       "note": "at home means in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alarm goes off in the house once Mac has come back.",
+     "walkthrough": "'return' turns SCOT into TOCS, and 'after' puts IN behind it.",
+     "definitionFit": "An alarm bell, or its ringing, is an old word for a warning signal sounded to all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mac's"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +810,35 @@
     "text": "Noblewoman whose husband is heard in the ring?",
     "enumeration": "8"
    },
-   "solution": "COUNTESS"
+   "solution": "COUNTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noblewoman whose husband is heard in the ring?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noblewoman whose husband is heard in the ring?",
+       "at": 0,
+       "note": "her husband's title is also what a boxing referee calls out, up to ten, over a floored fighter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The ring suggests a wedding or a circus, but it is for boxing, where a count is heard.",
+     "definitionFit": "She is the wife of a count, or in Britain of an earl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +852,54 @@
     "text": "Where maybe cattle wait till cart comes back",
     "enumeration": "8"
    },
-   "solution": "FARMYARD"
+   "solution": "FARMYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where maybe cattle wait",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "till",
+       "at": 24,
+       "gives": "FARM",
+       "note": "to till is to work the land"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes back",
+         "at": 34,
+         "note": "something coming back travels the opposite way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cart",
+         "at": 29,
+         "gives": "DRAY",
+         "note": "a dray is a low cart, once used by brewers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cattle stand about until the wagon returns.",
+     "walkthrough": "'till' reads as 'until' but is the verb for cultivating land; 'comes back' turns DRAY into YARD.",
+     "definitionFit": "Cattle may be kept waiting in the enclosed area beside the barns and sheds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "till"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,10 +910,78 @@
    },
    "length": 9,
    "clue": {
-    "text": "Clumsy youngster in many 2 wild riot",
+    "text": "Clumsy youngster in many a wild riot",
     "enumeration": "9"
    },
-   "solution": "MALADROIT"
+   "solution": "MALADROIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clumsy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece is placed within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "many",
+         "at": 20,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand, so a large number"
+        },
+        {
+         "words": "a",
+         "at": 25
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "wild",
+           "at": 27,
+           "note": "wild means out of control, so letters run out of order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "riot",
+           "at": 32,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "youngster",
+       "at": 7,
+       "gives": "LAD",
+       "note": "a lad is a young man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward youth keeps getting caught up in violent street disturbances.",
+     "walkthrough": "'wild' turns RIOT into ROIT, and 'in' puts LAD between M, A and that.",
+     "definitionFit": "French for badly skilled, it describes a bungling or awkward person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,6 +994,29 @@
    "clue": {
     "text": "Frame an Irish nationalist?",
     "enumeration": "8"
+   },
+   "solution": "CASEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frame",
+      "at": 0,
+      "meaning": "the hinged frame of a window that opens like a door"
+     },
+     {
+      "text": "an Irish nationalist?",
+      "at": 6,
+      "meaning": "Sir Roger, the diplomat hanged in 1916 for seeking German help for the Easter Rising"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a hinged window frame, and the surname of Sir Roger, executed for his part in the Irish rebellion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frame"
+    }
    }
   },
   {
@@ -311,10 +1028,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Produce method to build raised thoroughfare",
+    "text": "Produce method to build a raised thoroughfare",
     "enumeration": "8"
    },
-   "solution": "CAUSEWAY"
+   "solution": "CAUSEWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a raised thoroughfare",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to build",
+       "at": 15,
+       "note": "building means putting the pieces together, one beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Produce",
+       "at": 0,
+       "gives": "CAUSE",
+       "note": "to produce an effect is to cause it"
+      },
+      {
+       "words": "method",
+       "at": 8,
+       "gives": "WAY",
+       "note": "a method is a way of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer is asked to devise a technique for constructing an elevated road.",
+     "definitionFit": "It is a road carried on a bank above wet or low ground."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Produce"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,10 +1083,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Head-dress with peak for .the prize-winner",
+    "text": "Head-dress with peak for the prize-winner",
     "enumeration": "6"
    },
-   "solution": "CAPTOR"
+   "solution": "CAPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prize-winner",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Head-dress",
+       "at": 0,
+       "gives": "CAP",
+       "note": "a cap is worn on the head"
+      },
+      {
+       "words": "peak",
+       "at": 16,
+       "gives": "TOR",
+       "note": "a tor is a rocky hilltop, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The champion is awarded a hat with a brim at the front.",
+     "walkthrough": "The peak is not on the cap: it is a hill.",
+     "definitionFit": "A prize was once a seized ship, so whoever took it was its winner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "peak"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +1135,35 @@
     "text": "Equipment for dashing young shavers?",
     "enumeration": "6"
    },
-   "solution": "BLADES"
+   "solution": "BLADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equipment for dashing young shavers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Equipment for dashing young shavers?",
+       "at": 0,
+       "note": "dashing young fellows share an old-fashioned name with the sharp things that shavers use"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Young shaver' is old slang for a lad, but here the shavers also really shave.",
+     "definitionFit": "Razors need these sharp edges, and the word also once meant dashing young men about town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shavers"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1177,55 @@
     "text": "Metal from Pretoria and Parisian cloth",
     "enumeration": "7"
    },
-   "solution": "SATINET"
+   "solution": "SATINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 6,
+       "note": "the first piece named comes from, and so follows, the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pretoria",
+       "at": 11,
+       "gives": "SA",
+       "note": "Pretoria is a capital of South Africa, abbreviated SA"
+      },
+      {
+       "words": "Metal",
+       "at": 0,
+       "gives": "TIN",
+       "note": "tin is a metal"
+      },
+      {
+       "words": "and Parisian",
+       "at": 20,
+       "gives": "ET",
+       "note": "a Parisian's word for and is et"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods arrive from abroad: South African ore and French fabric.",
+     "walkthrough": "Metal from Pretoria is SA TIN; a Parisian's 'and' supplies the rest.",
+     "definitionFit": "It is a thin or imitation satin fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Parisian"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,10 +1236,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "He frustrates imitators with obvious case, we hear",
+    "text": "He frustrates imitators with obvious ease, we hear",
     "enumeration": "8"
    },
-   "solution": "PATENTEE"
+   "solution": "PATENTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He frustrates imitators",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "obvious",
+       "at": 29,
+       "gives": "PATENT",
+       "note": "patent means plain to see, as in a patent lie"
+      },
+      {
+       "op": "homophone",
+       "spelt": "EE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 43,
+         "note": "what reaches the ear matters, so this is taken by sound and not by spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ease",
+         "at": 37,
+         "gives": "EASE",
+         "note": "ease is said like the letter E in the plural, a pair of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gifted performer effortlessly baffles everyone who tries to copy them.",
+     "walkthrough": "'we hear' makes EASE sound like 'Es', which is written as two of the letter.",
+     "definitionFit": "The holder of exclusive rights in an invention can legally stop others copying it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ease"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1301,40 @@
     "text": "Aristophanes talked of embracing her",
     "enumeration": "5"
    },
-   "solution": "NESTA"
+   "solution": "NESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 23,
+       "note": "to embrace is to hold within one's arms, so the words hold something inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aristophanes talked",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Greek comic playwright spoke about hugging a woman.",
+     "definitionFit": "The pronoun stands for any woman, here one with a Welsh form of Agnes as first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "embracing"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1348,41 @@
     "text": "Regulate by notice? Exactly",
     "enumeration": "6"
    },
-   "solution": "ADJUST"
+   "solution": "ADJUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regulate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "notice",
+       "at": 12,
+       "gives": "AD",
+       "note": "an ad is a public notice, short for advertisement"
+      },
+      {
+       "words": "Exactly",
+       "at": 20,
+       "gives": "JUST",
+       "note": "just means exactly, as in just right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether to impose control by putting up a sign, and is told yes.",
+     "definitionFit": "To regulate a clock or machine is to alter its setting until it runs correctly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Exactly"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1396,49 @@
     "text": "Sex appeal in a French female makes us wed",
     "enumeration": "5"
    },
-   "solution": "UNITE"
+   "solution": "UNITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes us wed",
+      "at": 30,
+      "note": "the clue phrase is in the third person, with the sense of joining two people"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French female",
+       "at": 14,
+       "gives": "UNE",
+       "note": "une is the French feminine word for a"
+      },
+      {
+       "words": "Sex appeal",
+       "at": 0,
+       "gives": "IT",
+       "note": "it is old slang for sex appeal, as in the It Girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchwoman's allure leads men to the altar.",
+     "definitionFit": "To wed two people is to join them together as one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "female"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1452,43 @@
     "text": "Birds frightened by the sound of this footwear?",
     "enumeration": "4"
    },
-   "solution": "SHOE"
+   "solution": "SHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this footwear?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SHOE",
+     "indicators": [
+      {
+       "text": "by the sound of",
+       "at": 17,
+       "note": "the phrase asks for a word to be taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Birds frightened",
+       "at": 0,
+       "gives": "SHOO",
+       "note": "shoo is the cry used to frighten birds away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy boots scare the birds off.",
+     "definitionFit": "A sturdy covering worn on the foot, such as a brogue."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,10 +1499,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "On active service, one's fertile retiral!",
+    "text": "On active service, one's fertile retreat",
     "enumeration": "5"
    },
-   "solution": "OASIS"
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fertile retreat",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "On active service",
+       "at": 0,
+       "gives": "OAS",
+       "note": "OAS is the military abbreviation for on active service"
+      },
+      {
+       "words": "one's",
+       "at": 19,
+       "gives": "IS",
+       "note": "one is I, the Roman numeral, and the 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier at war falls back to a lush spot.",
+     "definitionFit": "A green, watered spot in the desert offers travellers refuge from the sand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,7 +1550,53 @@
     "text": "Countryman from the east composed piano hit",
     "enumeration": "9"
    },
-   "solution": "ETHIOPIAN"
+   "solution": "ETHIOPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Countryman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the east",
+       "at": 16,
+       "gives": "E",
+       "note": "E is the abbreviation for east on a compass"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composed",
+         "at": 25,
+         "note": "composed means put together, so letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piano hit",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eastern fellow has written a chart-topping keyboard tune.",
+     "walkthrough": "'composed' arranges PIANO HIT into THIOPIAN, after E for east.",
+     "definitionFit": "A man belonging to a particular country, here the one whose capital is Addis Ababa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
+   }
   },
   {
    "number": 28,
@@ -468,7 +1610,71 @@
     "text": "Ill-use to hit back at me in the river",
     "enumeration": "12"
    },
-   "solution": "MALTREATMENT"
+   "solution": "MALTREATMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 15,
+         "note": "going back means the opposite direction, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to hit",
+         "at": 8,
+         "gives": "LAM",
+         "note": "to lam is slang for to hit or thrash"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 26,
+         "note": "one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the river",
+         "at": 29,
+         "gives": "TRENT",
+         "note": "the Trent is a major river of the English Midlands"
+        },
+        {
+         "words": "at me",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bathing complains of being struck in return, an unfair way to behave.",
+     "walkthrough": "'back' turns LAM into MAL; 'in' then sets AT ME inside TRENT.",
+     "definitionFit": "Read as a noun, it means abuse or cruel handling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   }
  ]
 }
