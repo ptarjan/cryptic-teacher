@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "BALLPOINT",
    "1-down": "BOATSWAIN",
@@ -46,6 +46,9 @@
    "29-across": "TEENAGERS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,42 @@
      }
     ]
    },
-   "solution": "BALLPOINT"
+   "solution": "BALLPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "object of game",
+       "at": 13,
+       "gives": "BALL",
+       "note": "a ball is the thing many games are played with"
+      },
+      {
+       "words": "score",
+       "at": 33,
+       "gives": "POINT",
+       "note": "a point is a unit of scoring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author explains that a sport is all about scoring.",
+     "definitionFit": "A ballpoint is a pen, and crosswords often call a pen a writer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Writer"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +117,34 @@
     "text": "Jack Piper, perhaps ?",
     "enumeration": "9"
    },
-   "solution": "BOATSWAIN"
+   "solution": "BOATSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack Piper, perhaps ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack Piper, perhaps ?",
+       "at": 0,
+       "note": "not a man's name: a Jack is a sailor, and this one blows a pipe to give orders on deck"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ship's officer who summons the crew with a whistle is a sailor, or Jack, who pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +158,59 @@
     "text": "Wager about £10 put up in a loose way",
     "enumeration": "5"
    },
-   "solution": "LAXLY"
+   "solution": "LAXLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a loose way",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wager",
+       "at": 0,
+       "gives": "LAY",
+       "note": "to lay money is to bet it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 16,
+         "note": "in a down clue, something put up is written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "£10",
+         "at": 12,
+         "gives": "LX",
+         "note": "L is the pound sign's letter and X is the Roman numeral ten"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler carelessly stakes roughly ten pounds.",
+     "definitionFit": "Lax means loose or slack, so the adverb describes doing something without strictness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,10 +221,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Offer' support,' also renew it",
+    "text": "Offer support, also renew it",
     "enumeration": "8"
    },
-   "solution": "PROPOSAL"
+   "solution": "PROPOSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "support",
+       "at": 6,
+       "gives": "PROP",
+       "note": "a prop holds something up"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "renew it",
+         "at": 20,
+         "note": "to renew something is to make it afresh, so the letters are formed again in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "also",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to give help and then keep on giving it.",
+     "definitionFit": "Here it is a noun: a suggestion put forward for acceptance, such as one of marriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Offer"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,10 +280,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Full of wise saws and modern ——s\" (AYLI)",
+    "text": "\"Full of wise saws and modern ——s\" (AYLI)",
     "enumeration": "8"
    },
-   "solution": "INSTANCE"
+   "solution": "INSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Full of wise saws and modern ——s\" (AYLI)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Full of wise saws and modern ——s\" (AYLI)",
+       "at": 1,
+       "note": "a quotation to complete, from the 'seven ages of man' speech in As You Like It, describing the justice"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jaques's line about the justice ends 'and modern instances', so the gap before the s takes the singular."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +322,56 @@
     "text": "Excellent hint to pew-opener",
     "enumeration": "6"
    },
-   "solution": "TIPTOP"
+   "solution": "TIPTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hint",
+       "at": 10,
+       "gives": "TIP",
+       "note": "a tip is a useful hint"
+      },
+      {
+       "words": "to",
+       "at": 15,
+       "gives": "TO"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 22,
+         "note": "an opener comes at the start, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pew",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives good advice to the church attendant who shows people to their seats.",
+     "definitionFit": "Both are terms of high praise, meaning first-rate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opener"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +385,43 @@
     "text": "Bay sounds attractive to fishermen",
     "enumeration": "5"
    },
-   "solution": "BIGHT"
+   "solution": "BIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BIGHT",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 4,
+       "note": "what follows is taken by ear, as it is said rather than as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attractive to fishermen",
+       "at": 11,
+       "gives": "BITE",
+       "note": "an angler hopes for a bite, a fish taking the bait"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of coast would appeal to people who fish.",
+     "definitionFit": "A bight is a wide curve in a coastline, as in the Great Australian Bight."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +435,34 @@
     "text": "Single gentlemen's preference",
     "enumeration": "6"
    },
-   "solution": "BLONDE"
+   "solution": "BLONDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Single gentlemen's preference",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Single gentlemen's preference",
+       "at": 0,
+       "note": "'single' means just one, not unmarried: take one of what the title of the Marilyn Monroe film says that gentlemen prefer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The film and novel title is Gentlemen Prefer Blondes, so a single preference is one of them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Single"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +482,41 @@
      }
     ]
    },
-   "solution": "GREENBELT"
+   "solution": "GREENBELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found round town",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "green can mean fresh, or not yet seasoned"
+      },
+      {
+       "words": "supporter",
+       "at": 6,
+       "gives": "BELT",
+       "note": "a belt holds trousers up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new fan has been spotted about the place.",
+     "definitionFit": "In Britain it is the ring of open land around a town where building is restricted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +530,29 @@
     "text": "Just a little discernment?",
     "enumeration": "5"
    },
-   "solution": "TASTE"
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a little",
+      "at": 0,
+      "meaning": "a small sample of something, such as a mouthful"
+     },
+     {
+      "text": "discernment",
+      "at": 14,
+      "meaning": "good judgment in matters of style or art"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone shows only a slight power of judgment.",
+     "definitionFit": "A taste is a small sample, and to have taste is to judge well what is good."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +566,45 @@
     "text": "Worrying an unknown number with financial commitments",
     "enumeration": "7"
    },
-   "solution": "ANXIOUS"
+   "solution": "ANXIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worrying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 9,
+       "gives": "AN"
+      },
+      {
+       "words": "unknown number",
+       "at": 12,
+       "gives": "X",
+       "note": "X stands for an unknown number in algebra"
+      },
+      {
+       "words": "financial commitments",
+       "at": 32,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay a debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is alarming how many people have debts to pay.",
+     "definitionFit": "Someone who is worrying feels uneasy about what may happen."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -222,10 +615,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bravery of retired Wo. fills papers",
+    "text": "Bravery of retired WO fills papers",
     "enumeration": "7"
    },
-   "solution": "PROWESS"
+   "solution": "PROWESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bravery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "fills",
+       "at": 22,
+       "note": "to fill something is to go inside it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "papers",
+       "at": 28,
+       "gives": "PRESS",
+       "note": "newspapers collectively are the press"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 11,
+         "note": "to retire is to go back, so the letters it points at run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "WO",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers are full of an old warrant officer's courage.",
+     "definitionFit": "In its older sense the word means valour in battle, the courage of a knight."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +684,43 @@
     "text": "One sort of pen or another — see?",
     "enumeration": "5"
    },
-   "solution": "STYLO"
+   "solution": "STYLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of pen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or another",
+       "at": 16,
+       "gives": "STY",
+       "note": "another sort of pen is a sty, where pigs are kept"
+      },
+      {
+       "words": "see",
+       "at": 29,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shows off a choice of pens.",
+     "walkthrough": "The same word 'pen' is used in two senses: first the writing kind, then the kind that holds pigs.",
+     "definitionFit": "Short for stylograph, a fountain pen with a fine tube in place of a nib."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +734,68 @@
     "text": "Shunning aid on entering cave — both wrong",
     "enumeration": "9"
    },
-   "solution": "AVOIDANCE"
+   "solution": "AVOIDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shunning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 16,
+       "note": "to enter is to go inside, so one set of letters sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 37,
+         "note": "something wrong is out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cave",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "both",
+         "at": 32,
+         "note": "the fault named at the end applies to two stretches, so each has its letters rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aid on",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refusing help on going into a cavern is a double mistake.",
+     "walkthrough": "'both wrong' rearranges each part separately: CAVE makes AVCE and AID ON makes OIDAN, then 'entering' puts the second inside the first.",
+     "definitionFit": "Both are nouns for the act of keeping away from something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -264,10 +806,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Union is to get a cut — about",
+    "text": "Union is to get a cut — about £1",
     "enumeration": "8"
    },
-   "solution": "ALLIANCE"
+   "solution": "ALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Union",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 24,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cut",
+         "at": 18,
+         "gives": "LANCE",
+         "note": "to lance a boil is to cut it open"
+        },
+        {
+         "words": "£1",
+         "at": 30,
+         "gives": "LI",
+         "note": "L is the pound sign's letter and I is the Roman numeral one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade union is due a pay reduction of roughly a pound.",
+     "definitionFit": "Each is a joining of parties or states for a common purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +874,32 @@
     "text": "Herculean tasks so arduous",
     "enumeration": "9"
    },
-   "solution": "LABORIOUS"
+   "solution": "LABORIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herculean tasks so arduous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Herculean tasks so arduous",
+       "at": 0,
+       "note": "Hercules had twelve famous tasks; the adjective for anything as hard as they were comes from the word for them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The tasks of Hercules are called his labours, and the adjective means needing much hard toil."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -294,6 +912,29 @@
    "clue": {
     "text": "Premier huntsman?",
     "enumeration": "4"
+   },
+   "solution": "PEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Premier",
+      "at": 0,
+      "meaning": "Sir Robert, the British prime minister of the 1830s and 1840s who founded the Metropolitan Police"
+     },
+     {
+      "text": "huntsman",
+      "at": 8,
+      "meaning": "John, the Cumbrian fox hunter of the song 'D'ye ken John ...'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir Robert Peel was a British prime minister, and John Peel is the huntsman of the old hunting song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Premier"
+    }
    }
   },
   {
@@ -307,6 +948,51 @@
    "clue": {
     "text": "Like a thief clear out, given commonsense",
     "enumeration": "9"
+   },
+   "solution": "LARCENOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a thief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 19,
+         "note": "something out is not in its proper place, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clear",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "commonsense",
+       "at": 30,
+       "gives": "NOUS",
+       "note": "nous is an informal British word for practical intelligence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone sensible would make off as quickly as a burglar.",
+     "definitionFit": "Larceny is stealing, so the adjective describes someone who steals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -321,7 +1007,40 @@
     "text": "Piano's quality everything depends on it",
     "enumeration": "8"
    },
-   "solution": "KEYSTONE"
+   "solution": "KEYSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "everything depends on it",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Piano's",
+       "at": 0,
+       "gives": "KEYS",
+       "note": "the keys are what a pianist plays, and a casual name for the instrument"
+      },
+      {
+       "words": "quality",
+       "at": 8,
+       "gives": "TONE",
+       "note": "tone is the quality of a sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a piano, the sound is all that matters.",
+     "definitionFit": "The central wedge of an arch locks all the other stones in place, so the whole structure relies on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +1054,52 @@
     "text": "Island farm a producer of Spanish wear",
     "enumeration": "8"
    },
-   "solution": "MANTILLA"
+   "solution": "MANTILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish wear",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "producer of",
+       "at": 14,
+       "note": "the pieces put together in order produce the garment wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Island",
+       "at": 0,
+       "gives": "MAN",
+       "note": "the Isle of Man lies in the Irish Sea"
+      },
+      {
+       "words": "farm",
+       "at": 7,
+       "gives": "TILL",
+       "note": "to till land is to work it for crops"
+      },
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smallholding on an island makes clothes for Spain.",
+     "definitionFit": "It is the lace scarf worn over the head and shoulders by women in Spain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -349,7 +1113,30 @@
     "text": "Heads of society",
     "enumeration": "4"
    },
-   "solution": "NOBS"
+   "solution": "NOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heads",
+      "at": 0,
+      "meaning": "a slang word for the things on people's shoulders"
+     },
+     {
+      "text": "society",
+      "at": 9,
+      "meaning": "the rich and titled set, in slang"
+     }
+    ],
+    "explanation": {
+     "surface": "The leaders of a community.",
+     "definitionFit": "Nob is slang for the head, and nobs are the wealthy upper-class people of high society."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +1150,49 @@
     "text": "Big blow for a worker in the bar.",
     "enumeration": "8"
    },
-   "solution": "LEVANTER"
+   "solution": "LEVANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 29,
+       "gives": "LEVER",
+       "note": "a lever is a rigid bar used for prising or lifting"
+      },
+      {
+       "words": "worker",
+       "at": 15,
+       "gives": "ANT",
+       "note": "the ant is a proverbially busy worker insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone employed at a pub suffers a serious setback.",
+     "definitionFit": "A levanter is a strong easterly wind of the Mediterranean, so it blows hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,6 +1205,28 @@
    "clue": {
     "text": "Sort of transplant",
     "enumeration": "6"
+   },
+   "solution": "KIDNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort",
+      "at": 0,
+      "meaning": "a kind or temperament, as in 'a man of that ...'"
+     },
+     {
+      "text": "transplant",
+      "at": 8,
+      "meaning": "an organ often given by a donor"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person of the same kidney is of the same kind, and the kidney is an organ commonly transplanted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -390,7 +1241,41 @@
     "text": "Mount for a renegade artist",
     "enumeration": "6"
    },
-   "solution": "ARARAT"
+   "solution": "ARARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "artist",
+       "at": 21,
+       "gives": "ARA",
+       "note": "ARA is an Associate of the Royal Academy, the London art institution"
+      },
+      {
+       "words": "renegade",
+       "at": 12,
+       "gives": "RAT",
+       "note": "a rat is someone who deserts their side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse is found for a painter who has changed sides.",
+     "definitionFit": "It is the mountain in Turkey where Noah's Ark is said to have come to rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mount"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,6 +1288,45 @@
    "clue": {
     "text": "Having diverted river, digs for cupric acetate",
     "enumeration": "9"
+   },
+   "solution": "VERDIGRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cupric acetate",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Having diverted",
+       "at": 0,
+       "note": "to divert is to turn from the normal course, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "digs",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prospector shifts a stream to excavate for a copper compound.",
+     "definitionFit": "The green crust on weathered copper, also made as a pigment, is chemically a copper acetate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -417,7 +1341,30 @@
     "text": "Call to punish once .",
     "enumeration": "5"
    },
-   "solution": "VISIT"
+   "solution": "VISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call",
+      "at": 0,
+      "meaning": "to drop in on someone"
+     },
+     {
+      "text": "to punish once",
+      "at": 5,
+      "meaning": "'once' marks an old sense, found in the Bible, of inflicting suffering on sinners"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone demands a single penalty.",
+     "definitionFit": "To call on people is to visit them, and in the Bible God would visit sinners with punishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,6 +1377,44 @@
    "clue": {
     "text": "Home for Hiawatha in the 8.15 ?",
     "enumeration": "5"
+   },
+   "solution": "TEPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home for Hiawatha",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "the letters wanted lie inside a longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the 8.15",
+       "at": 21,
+       "gives": "TASTEPEEL",
+       "note": "not a train but the answers to 8 down and 15 across, TASTE and PEEL, written side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hiawatha seems to live on a morning commuter train.",
+     "walkthrough": "The 8.15 looks like a train time, but the numbers point to two other answers in this grid.",
+     "definitionFit": "A tepee is a conical tent of some Native American peoples, and Hiawatha is Longfellow's Native American hero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "8.15"
+    }
    }
   },
   {
@@ -443,6 +1428,41 @@
    "clue": {
     "text": "Write to church to make change",
     "enumeration": "5"
+   },
+   "solution": "PENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Write",
+       "at": 0,
+       "gives": "PEN",
+       "note": "to pen a letter is to write it"
+      },
+      {
+       "words": "church",
+       "at": 9,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reformer sends the clergy a letter.",
+     "definitionFit": "Small change is coins of low value, which in Britain are counted in hundredths of a pound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -454,11 +1474,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lapsus linguae man flirtatious type?",
+    "text": "Lapsus linguae man — flirtatious type?",
     "enumeration": "7",
     "asPrinted": [
      "linguae"
     ]
+   },
+   "solution": "SPOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lapsus linguae man",
+      "at": 0,
+      "meaning": "lapsus linguae is Latin for a slip of the tongue, and this Oxford clergyman was famous for his"
+     },
+     {
+      "text": "flirtatious type",
+      "at": 21,
+      "meaning": "someone who kisses and cuddles, in old-fashioned slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Rev. W. A. Spooner was known for swapping the starts of words, and to spoon is to behave amorously."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -470,10 +1512,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Will he win' Rosalind-or catch nothing?",
+    "text": "Will he win Rosalind — or catch nothing?",
     "enumeration": "7"
    },
-   "solution": "ORLANDO"
+   "solution": "ORLANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will he win Rosalind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 23,
+       "gives": "OR"
+      },
+      {
+       "words": "catch",
+       "at": 26,
+       "gives": "LAND",
+       "note": "to land a fish is to catch it"
+      },
+      {
+       "words": "nothing",
+       "at": 32,
+       "gives": "O",
+       "note": "O looks like a zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor may get the woman he wants or come away empty-handed.",
+     "definitionFit": "In Shakespeare's As You Like It, Orlando is the young man who loves and finally marries Rosalind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 28,
@@ -487,7 +1567,34 @@
     "text": "Penultimate match makes us irritable",
     "enumeration": "5"
    },
-   "solution": "TESTY"
+   "solution": "TESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritable",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEST Y",
+     "parts": [
+      {
+       "words": "Penultimate match",
+       "at": 0,
+       "note": "a Test is an international cricket match, and the one before the last would be labelled with the last letter but one of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans grow tetchy at the last game but one.",
+     "definitionFit": "Each describes someone short-tempered and easily annoyed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -501,7 +1608,34 @@
     "text": "Issue less than twenty ?",
     "enumeration": "9"
    },
-   "solution": "TEENAGERS"
+   "solution": "TEENAGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue less than twenty ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Issue less than twenty ?",
+       "at": 0,
+       "note": "issue means children, and the number is their age, not how many there are or what they cost"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Issue can mean offspring, and these are young people from thirteen to nineteen years old."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Issue"
+    }
+   }
   }
  ]
 }
