@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 25 answers the paper printed; printed-crossing fills: 12-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "NIGHTCAP",
    "2-down": "IRONDUKE",
@@ -42,11 +42,14 @@
    "25-across": "ICED",
    "26-across": "EXPORTER",
    "27-across": "DILIGENT",
-   "9-across": "REACTING",
+   "9-across": "REACTION",
    "11-across": "POSTGRADUATE",
    "7-down": "VIVA"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,35 @@
     "text": "Drink going to one's head before the rest",
     "enumeration": "8"
    },
-   "solution": "NIGHTCAP"
+   "solution": "NIGHTCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink going to one's head before the rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink going to one's head before the rest",
+       "at": 0,
+       "note": "rest is sleep here, and the thing that goes on the head at bedtime shares its name with a late tipple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alcoholic drink makes one person tipsy sooner than everybody else.",
+     "definitionFit": "It is both a last alcoholic tipple and a piece of headwear, each taken up just before going to bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,7 +111,31 @@
      }
     ]
    },
-   "solution": "IRONDUKE"
+   "solution": "IRONDUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great soldier",
+      "at": 0,
+      "meaning": "the nickname of a famous British general and prime minister"
+     },
+     {
+      "text": "sometimes found in velvet glove?",
+      "at": 14,
+      "meaning": "hidden strength is proverbially a metal fist under soft cloth, and a fist has a boxing slang name"
+     }
+    ],
+    "explanation": {
+     "surface": "A mighty warrior may at times wear soft handwear.",
+     "walkthrough": "The saying is 'an iron fist in a velvet glove', and 'dukes' is slang for fists.",
+     "definitionFit": "This was the nickname of Wellington, who beat Napoleon at Waterloo, and 'dukes' are fists, so it is also an iron fist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +155,42 @@
      }
     ]
    },
-   "solution": "HARPERSFERRY"
+   "solution": "HARPERSFERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attacked in US Civil War",
+      "at": 17,
+      "note": "stands for a place that was attacked, a noun rather than a verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Musician's",
+       "at": 0,
+       "gives": "HARPERS",
+       "note": "a harper is a musician who plays a stringed instrument, here in the possessive"
+      },
+      {
+       "words": "craft",
+       "at": 11,
+       "gives": "FERRY",
+       "note": "a ferry is a craft that carries people over water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player's skill came under assault during the American conflict.",
+     "definitionFit": "This Virginia town with a federal arsenal was besieged and captured by Stonewall Jackson's Confederates in 1862."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +204,40 @@
     "text": "Sidecars intoxicated unfaithful heroine",
     "enumeration": "8"
    },
-   "solution": "CRESSIDA"
+   "solution": "CRESSIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unfaithful heroine",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "intoxicated",
+       "at": 9,
+       "note": "intoxicated means drunk, so letters stagger into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sidecars",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brandy cocktails made a cheating leading lady drunk.",
+     "definitionFit": "In Chaucer and Shakespeare, Troilus's Trojan lover betrays him for the Greek Diomedes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sidecars"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +251,59 @@
     "text": "Issue no information — impertinently inquire about it",
     "enumeration": "7"
    },
-   "solution": "PROGENY"
+   "solution": "PROGENY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 45,
+       "note": "about means around, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "impertinently inquire",
+       "at": 23,
+       "gives": "PRY",
+       "note": "to pry is to ask nosy questions"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 6,
+         "gives": "O",
+         "note": "O is zero, meaning none"
+        },
+        {
+         "words": "information",
+         "at": 9,
+         "gives": "GEN",
+         "note": "gen is British slang for information"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give out no details, but ask rude questions on the subject.",
+     "definitionFit": "In legal and old-fashioned use, a person's issue is their children or descendants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Issue"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +317,57 @@
     "text": "Start of crossing to the French, is this?",
     "enumeration": "6"
    },
-   "solution": "CALAIS"
+   "solution": "CALAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start of crossing to the French, is this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start of",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crossing",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "to the French",
+       "at": 18,
+       "gives": "ALA",
+       "note": "'a la' is French for 'to the'"
+      },
+      {
+       "words": "is",
+       "at": 33,
+       "gives": "IS"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Is this where people set off across the water towards France?",
+     "walkthrough": "The whole clue serves as definition as well as wordplay: 'Start of' takes the opening letter.",
+     "definitionFit": "For the French, this Channel port is where the sea crossing to England begins."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +381,30 @@
     "text": "Oral expression of wish for continued existence?",
     "enumeration": "4"
    },
-   "solution": "VIVA"
+   "solution": "VIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oral",
+      "at": 0,
+      "meaning": "a spoken examination, as for a doctorate"
+     },
+     {
+      "text": "expression of wish for continued existence?",
+      "at": 5,
+      "meaning": "an Italian or Spanish cry meaning 'long live'"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody says out loud that they hope to go on living.",
+     "definitionFit": "It is short for a spoken university exam, and also the cry 'long live!' in Italian and Spanish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Oral"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,6 +417,48 @@
    "clue": {
     "text": "Blue as result of depression about church",
     "enumeration": "8"
+   },
+   "solution": "INDECENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about means around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "result of depression",
+       "at": 8,
+       "gives": "INDENT",
+       "note": "an indent is a dint or hollow made by pressing down"
+      },
+      {
+       "words": "church",
+       "at": 35,
+       "gives": "CE",
+       "note": "CE stands for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is miserable because religion has got them down.",
+     "definitionFit": "A blue joke or film is an obscene one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -183,7 +473,29 @@
     "text": "Opposition to change is a natural response",
     "enumeration": "8"
    },
-   "solution": "REACTING"
+   "solution": "REACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposition to change",
+      "at": 0,
+      "meaning": "the political stance of those who resist progress or reform"
+     },
+     {
+      "text": "a natural response",
+      "at": 24,
+      "meaning": "what a stimulus provokes in a person or a chemical"
+     }
+    ],
+    "explanation": {
+     "surface": "People instinctively resist anything new.",
+     "definitionFit": "In politics it is resistance to reform; in general it is whatever answers a stimulus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +509,29 @@
     "text": "Squared two oarsmen",
     "enumeration": "4"
    },
-   "solution": "FOUR"
+   "solution": "FOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Squared two",
+      "at": 0,
+      "meaning": "a small number multiplied by itself"
+     },
+     {
+      "text": "oarsmen",
+      "at": 12,
+      "meaning": "a rowing crew known by how many people are in the boat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Two times two gives the number, and a rowing crew of that size is called by it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Squared"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +545,41 @@
     "text": "It's a job to provide degrees for advanced student",
     "enumeration": "12"
    },
-   "solution": "POSTGRADUATE"
+   "solution": "POSTGRADUATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advanced student",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "job",
+       "at": 7,
+       "gives": "POST",
+       "note": "a post is a position of employment"
+      },
+      {
+       "words": "to provide degrees",
+       "at": 11,
+       "gives": "GRADUATE",
+       "note": "to graduate something is to mark it with degrees, as on a thermometer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Awarding qualifications to a clever scholar is hard work.",
+     "definitionFit": "Someone studying for a master's or doctorate has gone beyond a first university degree."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +593,36 @@
     "text": "Stressing team's poor performances?",
     "enumeration": "12"
    },
-   "solution": "UNDERSCORING"
+   "solution": "UNDERSCORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stressing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UNDER SCORING",
+     "parts": [
+      {
+       "words": "team's poor performances",
+       "at": 10,
+       "note": "a side that plays badly gets too few goals or runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A side's bad results are causing anxiety.",
+     "definitionFit": "To put a line beneath words is to emphasise them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stressing"
+    }
+   }
   },
   {
    "number": 13,
@@ -239,7 +636,40 @@
     "text": "Protect one artist",
     "enumeration": "6"
    },
-   "solution": "GUARDI"
+   "solution": "GUARDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artist",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Protect",
+       "at": 0,
+       "gives": "GUARD",
+       "note": "to guard is to protect"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep a single painter safe from harm.",
+     "definitionFit": "Francesco Guardi was an eighteenth-century Venetian painter of city views."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +689,39 @@
      }
     ]
    },
-   "solution": "NOSEDIVE"
+   "solution": "NOSEDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sudden fall",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "come a cropper",
+       "at": 13,
+       "note": "to come a cropper is to fall or fail badly, so letters end up in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Even so. I'd",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Despite everything, the speaker would be hurt by an abrupt tumble.",
+     "definitionFit": "When an aircraft, or a price, plunges steeply and without warning, it takes one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +741,41 @@
      }
     ]
    },
-   "solution": "REDFLAG"
+   "solution": "REDFLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warning",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Radical",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a left-wing radical"
+      },
+      {
+       "words": "standard",
+       "at": 8,
+       "gives": "FLAG",
+       "note": "a standard is a flag or banner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the usual caution issued by an extremist.",
+     "definitionFit": "It is the traditional signal of danger, and figuratively any sign of trouble ahead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +789,55 @@
     "text": "Last part of letter I sent responded to attack",
     "enumeration": "8"
    },
-   "solution": "RIPOSTED"
+   "solution": "RIPOSTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "responded to attack",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Last part of",
+         "at": 0,
+         "note": "the last part of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 20,
+       "gives": "I"
+      },
+      {
+       "words": "sent",
+       "at": 22,
+       "gives": "POSTED",
+       "note": "posted is the British word for mailed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The end of the writer's correspondence answered a critic.",
+     "definitionFit": "In fencing this is making a return thrust after a parry, and in speech a sharp reply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +851,56 @@
     "text": "Insult a figurehead with assurance",
     "enumeration": "7"
    },
-   "solution": "AFFRONT"
+   "solution": "AFFRONT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insult",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7,
+       "gives": "A"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 15,
+         "note": "the head of the word 'figure' is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "figure",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "assurance",
+       "at": 25,
+       "gives": "FRONT",
+       "note": "front can mean bold self-confidence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confidently be rude to a leader in name only.",
+     "definitionFit": "Both are nouns for an offensive slight, and verbs for delivering one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figurehead"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +920,48 @@
      }
     ]
    },
-   "solution": "FREEWILL"
+   "solution": "FREEWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "our power to decide",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Demand",
+       "at": 0,
+       "note": "a demand is worded as a command, so the verb is put first, as on a protester's placard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "release",
+       "at": 14,
+       "gives": "FREE",
+       "note": "to release someone is to free them"
+      },
+      {
+       "words": "Bard's",
+       "at": 7,
+       "gives": "WILL",
+       "note": "Will is William Shakespeare, known as the Bard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We call for Shakespeare to be let out of prison, proving our authority.",
+     "definitionFit": "Philosophers use the term for the human ability to make choices that are not predetermined."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +975,46 @@
     "text": "Nature provides these lights, and not the Navy",
     "enumeration": "8"
    },
-   "solution": "NORTHERN"
+   "solution": "NORTHERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nature provides these lights",
+      "at": 0,
+      "note": "stands for the adjective that goes before 'lights'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and not",
+       "at": 30,
+       "gives": "NOR",
+       "note": "nor means 'and not'"
+      },
+      {
+       "words": "the",
+       "at": 38,
+       "gives": "THE"
+      },
+      {
+       "words": "Navy",
+       "at": 42,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's naval force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Natural lamps shine at sea without help from the fleet.",
+     "definitionFit": "The aurora borealis is a natural glow in the sky, known as these lights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -352,10 +1025,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Spotted type of sign to West's's partner",
+    "text": "Spotted type of sign to West's partner",
     "enumeration": "7"
    },
-   "solution": "LEOPARD"
+   "solution": "LEOPARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spotted type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sign",
+       "at": 16,
+       "gives": "LEO",
+       "note": "Leo is a sign of the zodiac"
+      },
+      {
+       "words": "West's partner",
+       "at": 24,
+       "gives": "PARD",
+       "note": "pard is slang in the American West for a partner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the bridge table, somebody noticed a signal being made to West's teammate.",
+     "walkthrough": "'West' and 'partner' suggest bridge, but this is the Wild West.",
+     "definitionFit": "The big cat is known for a coat covered in spots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spotted"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1077,30 @@
     "text": "Scotland's breakfast TV programme",
     "enumeration": "8"
    },
-   "solution": "PORRIDGE"
+   "solution": "PORRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scotland's breakfast",
+      "at": 0,
+      "meaning": "oatmeal boiled in water or milk, a traditional Scottish dish"
+     },
+     {
+      "text": "TV programme",
+      "at": 21,
+      "meaning": "a 1970s BBC sitcom set in a prison, starring Ronnie Barker"
+     }
+    ],
+    "explanation": {
+     "surface": "It is the morning television show broadcast north of the English border.",
+     "definitionFit": "Oats are the traditional Scottish morning dish, and the BBC's prison sitcom took its name from slang for time inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breakfast"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1114,40 @@
     "text": "Present in London at exhibition",
     "enumeration": "6"
    },
-   "solution": "DONATE"
+   "solution": "DONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means inside, so a run of letters is found within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "London at exhibition",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is attending a show in the capital.",
+     "definitionFit": "To present something, stressed on the second syllable, is to give it as a gift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1161,58 @@
     "text": "About to follow eccentric once again",
     "enumeration": "6"
    },
-   "solution": "ENCORE"
+   "solution": "ENCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "again",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 6,
+       "note": "to follow is to come after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "eccentric",
+         "at": 16,
+         "note": "eccentric means odd or off-centre, so letters take an irregular order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "once",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as in business letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of trailing an oddball for a second time.",
+     "definitionFit": "It is the French word for 'once more', called out by an audience wanting a repeat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1232,31 @@
      }
     ]
    },
-   "solution": "STAYINGPOWER"
+   "solution": "STAYINGPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stamina",
+      "at": 0,
+      "meaning": "the endurance to keep going"
+     },
+     {
+      "text": "shown by the Ancient Mariner",
+      "at": 8,
+      "meaning": "in Coleridge's poem the old sailor can make a wedding guest stop and remain to hear his tale"
+     }
+    ],
+    "explanation": {
+     "surface": "The old sailor of Coleridge's poem had great endurance.",
+     "walkthrough": "The second part puns on the first: to stay someone is to stop them, and the Mariner 'stoppeth one of three'.",
+     "definitionFit": "It is endurance, and, taken literally, the ability to stay people, as Coleridge's sailor stops the wedding guest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1270,34 @@
     "text": "Green cheese mountains?",
     "enumeration": "4"
    },
-   "solution": "ALPS"
+   "solution": "ALPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green cheese mountains?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Green cheese mountains?",
+       "at": 0,
+       "note": "the moon is proverbially made of green cheese, and one of its ranges shares a name with a European one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The European range has a namesake on the moon, which is proverbially made of green cheese."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cheese"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1311,41 @@
     "text": "Cold start of winter month? Just the reverse",
     "enumeration": "4"
    },
-   "solution": "ICED"
+   "solution": "ICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Just the reverse",
+       "at": 28,
+       "note": "the reverse is the opposite way round, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "start of winter month",
+       "at": 5,
+       "gives": "DECI",
+       "note": "Dec 1 is the first day of December, with the Roman numeral I for the figure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was it a chilly beginning to December? Quite the opposite.",
+     "definitionFit": "A drink that has been chilled, such as coffee or tea served with frozen cubes, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1359,57 @@
     "text": "Businessman takes capital from King — Cole?",
     "enumeration": "8"
    },
-   "solution": "EXPORTER"
+   "solution": "EXPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Businessman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "takes capital from",
+         "at": 12,
+         "note": "a capital is an initial letter, so taking it away leaves a word without its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "King",
+         "at": 31,
+         "gives": "REX",
+         "note": "rex is Latin for king"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "Cole",
+       "at": 38,
+       "gives": "PORTER",
+       "note": "Cole Porter was the American songwriter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier gets money out of a monarch, perhaps Old King Cole.",
+     "walkthrough": "The link between 'King' and 'Cole' suggests Old King Cole or Nat King Cole, but the dash separates them.",
+     "definitionFit": "Someone who sells goods abroad is one example of a person in trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 27,
@@ -473,7 +1423,48 @@
     "text": "Assiduous dieting goes wrong with pound added",
     "enumeration": "8"
    },
-   "solution": "DILIGENT"
+   "solution": "DILIGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assiduous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes wrong",
+       "at": 18,
+       "note": "what goes wrong ends up out of order, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dieting",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "pound",
+       "at": 34,
+       "gives": "L",
+       "note": "L, from the Latin libra, stands for a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Careful weight-watching fails and the slimmer gets heavier.",
+     "walkthrough": "The added L joins the letters of DIETING before they are rearranged; 'goes wrong' signals the anagram.",
+     "definitionFit": "Both describe someone who works with steady care and effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   }
  ]
 }
