@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "SCREAM",
    "2-down": "CHEMISE",
@@ -44,6 +44,9 @@
    "12-across": "fifteensquared"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +60,29 @@
     "text": "What may be very funny subject for a picture?",
     "enumeration": "6"
    },
-   "solution": "SCREAM"
+   "solution": "SCREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What may be very funny",
+      "at": 0,
+      "meaning": "an informal word for a person or thing that is hilarious"
+     },
+     {
+      "text": "subject for a picture?",
+      "at": 23,
+      "meaning": "what Edvard Munch showed in his famous painting of an anguished figure on a bridge"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something hilarious is called a scream, and Edvard Munch's best-known painting depicts one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "picture"
+    }
+   }
   },
   {
    "number": 2,
@@ -71,7 +96,58 @@
     "text": "Border is evident in church vestment",
     "enumeration": "7"
    },
-   "solution": "CHEMISE"
+   "solution": "CHEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vestment",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "evident in",
+       "at": 10,
+       "note": "something evident in a place is seen inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 21,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Border",
+         "at": 0,
+         "gives": "HEM",
+         "note": "a hem is the border of a garment"
+        },
+        {
+         "words": "is",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decorative edge can be seen on a priest's robe.",
+     "walkthrough": "'church vestment' reads as one phrase, but 'church' is the outer piece of the wordplay and only 'vestment' defines.",
+     "definitionFit": "A vestment is broadly any garment, and this one is a woman's loose undergarment or dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "church"
+    }
+   }
   },
   {
    "number": 3,
@@ -85,7 +161,48 @@
     "text": "Cockney woman's seizing love, love",
     "enumeration": "4"
    },
-   "solution": "EROS"
+   "solution": "EROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "love",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seizing",
+       "at": 16,
+       "note": "to seize is to grip, so one piece closes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cockney woman's",
+       "at": 0,
+       "gives": "ERS",
+       "note": "a Cockney, a working-class Londoner, drops the H from hers"
+      },
+      {
+       "words": "love",
+       "at": 24,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, which looks like O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An East End woman is grabbing at romance twice over.",
+     "walkthrough": "The two loves do different jobs: one is the tennis score, the other the definition.",
+     "definitionFit": "He is the Greek god of desire, and his name stands for sexual passion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -99,7 +216,76 @@
     "text": "One enthralled by chap and boy around Northern part of Orkney?",
     "enumeration": "8"
    },
-   "solution": "MAINLAND"
+   "solution": "MAINLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Orkney?",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enthralled by",
+         "at": 4,
+         "note": "to be enthralled is to be held captive, so one piece is kept inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chap",
+         "at": 18,
+         "gives": "MAN",
+         "note": "a chap is a man"
+        },
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 31,
+         "note": "around says one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 27,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "Northern",
+         "at": 38,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is charmed by two males somewhere in the north of the Scottish islands.",
+     "definitionFit": "Orkney is an island group off Scotland, and its largest island is confusingly named Mainland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "enthralled"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,6 +298,55 @@
    "clue": {
     "text": "Thus spy group takes on Liberal Party",
     "enumeration": "6"
+   },
+   "solution": "SOCIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes on",
+       "at": 15,
+       "note": "to take on is to acquire, so one piece gains another at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "thus means so"
+      },
+      {
+       "words": "spy group",
+       "at": 5,
+       "gives": "CIA",
+       "note": "the CIA is the American intelligence agency"
+      },
+      {
+       "words": "Liberal",
+       "at": 24,
+       "gives": "L",
+       "note": "L is the abbreviation for Liberal in politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intelligence agency goes into battle against a British political party.",
+     "walkthrough": "The capitals make 'Liberal Party' look like one name, but the words split: 'Liberal' gives a letter and 'Party' is the definition.",
+     "definitionFit": "As a noun, a social is an informal gathering, such as one held by a club."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Party"
+    }
    }
   },
   {
@@ -126,7 +361,54 @@
     "text": "Wrong on the radio to try sentence analysis",
     "enumeration": "6"
    },
-   "solution": "SYNTAX"
+   "solution": "SYNTAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sentence analysis",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "SYN",
+       "indicators": [
+        {
+         "text": "on the radio",
+         "at": 6,
+         "note": "on the radio words are heard and not seen, so go by sound and not spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wrong",
+         "at": 0,
+         "gives": "SIN",
+         "note": "a sin is a wrong"
+        }
+       ]
+      },
+      {
+       "words": "try",
+       "at": 22,
+       "gives": "TAX",
+       "note": "to try someone's patience is to tax it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a mistake to attempt grammar during a broadcast.",
+     "definitionFit": "It is the branch of grammar that studies how words are arranged into sentences."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wrong"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,6 +421,73 @@
    "clue": {
     "text": "Company, European, investing in Communist country, starting to learn red material",
     "enumeration": "9"
+   },
+   "solution": "COCHINEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "red material",
+      "at": 69
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "investing in",
+         "at": 19,
+         "note": "to invest in something is to put yourself into it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Communist country",
+         "at": 32,
+         "gives": "CHINA",
+         "note": "China is a state ruled by a Communist party"
+        },
+        {
+         "words": "European",
+         "at": 9,
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting to",
+         "at": 51,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "learn",
+         "at": 63
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Continental firm doing business in a Communist state begins to pick up Marxist literature.",
+     "definitionFit": "It is a scarlet dye made from crushed insects, used to colour food and cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -152,6 +501,62 @@
    "clue": {
     "text": "A festivity in progress involving King, a Tolkien character",
     "enumeration": "7"
+   },
+   "solution": "ARAGORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Tolkien character",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "festivity",
+       "at": 2,
+       "gives": "RAG",
+       "note": "a rag is a British students' carnival held to raise money for charity"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "involving",
+         "at": 24,
+         "note": "to involve is to include, so one piece takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in progress",
+         "at": 12,
+         "gives": "ON",
+         "note": "something in progress is on, like a match being played"
+        },
+        {
+         "words": "King",
+         "at": 34,
+         "gives": "R",
+         "note": "R stands for Rex, Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party is under way with a monarch from Middle-earth in attendance.",
+     "definitionFit": "He is the ranger Strider in The Lord of the Rings, heir to the throne of Gondor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -176,7 +581,40 @@
    "group": [
     "8-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Church music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dance",
+       "at": 29,
+       "note": "to dance is to move about, so letters are set moving into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gracing another",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sacred music turns up to add elegance to a second dance.",
+     "definitionFit": "It is the unaccompanied plainsong of the Roman Catholic liturgy, named after Pope Gregory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dance"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +634,56 @@
      }
     ]
    },
-   "solution": "GARTERSNAKE"
+   "solution": "GARTERSNAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "venomous creature",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supporters",
+       "at": 0,
+       "gives": "GARTERS",
+       "note": "garters are bands that hold stockings up"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 21,
+         "note": "mostly means not entirely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uncovered",
+         "at": 11,
+         "gives": "NAKED",
+         "note": "uncovered means naked"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans expose the greater part of a poisonous animal.",
+     "definitionFit": "It is a small striped North American reptile with a mild venom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Supporters"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +695,8 @@
    "length": 5,
    "clue": {
     "text": "See 8"
-   }
+   },
+   "solution": "CHANT"
   },
   {
    "number": 10,
@@ -221,6 +709,78 @@
    "clue": {
     "text": "After trial, I'm acceptable — one almost totally good reference?",
     "enumeration": "11"
+   },
+   "solution": "TESTIMONIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "good reference?",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that one piece comes before what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 6,
+       "gives": "TEST",
+       "note": "a trial is a test"
+      },
+      {
+       "words": "I'm",
+       "at": 13
+      },
+      {
+       "words": "acceptable",
+       "at": 17,
+       "gives": "ON",
+       "note": "acceptable means on, as in 'that's just not on'"
+      },
+      {
+       "words": "one",
+       "at": 30,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 34,
+         "note": "almost means not quite complete, so the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "totally",
+         "at": 41,
+         "gives": "ALL",
+         "note": "totally means all, as in 'all alone'"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A probationer has passed and wonders whether the write-up is nearly all praise.",
+     "definitionFit": "It is a statement praising someone's character and abilities."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -235,7 +795,48 @@
     "text": "Cease hiding match official in torrent of items",
     "enumeration": "4"
    },
-   "solution": "RAIN"
+   "solution": "RAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "torrent of items",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 6,
+       "note": "what is hidden can no longer be seen, so some letters vanish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cease",
+       "at": 0,
+       "gives": "REFRAIN",
+       "note": "to cease doing something is to refrain from it"
+      },
+      {
+       "words": "match official",
+       "at": 13,
+       "gives": "REF",
+       "note": "ref is short for referee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stop concealing a referee under a deluge of objects.",
+     "definitionFit": "Things falling thickly, such as blows or arrows, come down in a rain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +850,39 @@
     "text": "Oily — with no oil usage, strangely",
     "enumeration": "10"
    },
-   "solution": "OLEAGINOUS"
+   "solution": "OLEAGINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 26,
+       "note": "strangely means in an odd way, so the letters take an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no oil usage",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is mysteriously greasy although no oil has been used.",
+     "definitionFit": "From the Latin for olive oil, it describes anything greasy, including a person's manner."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +896,60 @@
     "text": "One doesn't forget soccer player backing hard worker",
     "enumeration": "8"
    },
-   "solution": "ELEPHANT"
+   "solution": "ELEPHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doesn't forget",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 33,
+         "note": "backing means going backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soccer player",
+         "at": 19,
+         "gives": "PELE",
+         "note": "Pele was the great Brazilian footballer"
+        }
+       ]
+      },
+      {
+       "words": "hard",
+       "at": 41,
+       "gives": "H",
+       "note": "H is the pencil-grade abbreviation for hard"
+      },
+      {
+       "words": "worker",
+       "at": 46,
+       "gives": "ANT",
+       "note": "an ant is the insect known for labouring, and a typical crossword worker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone always remembers the footballer who supported a diligent employee.",
+     "walkthrough": "'hard worker' reads as a phrase, but its two words give separate pieces; 'backing' turns PELE into ELEP.",
+     "definitionFit": "This animal is proverbial for its long memory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +963,62 @@
     "text": "Leader of hoodlums, with zero wits, running guns",
     "enumeration": "9"
    },
-   "solution": "HOWITZERS"
+   "solution": "HOWITZERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guns",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Leader of",
+         "at": 0,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hoodlums",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "running",
+         "at": 36,
+         "note": "running means flowing or moving, so letters shift into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "zero wits",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brainless gang boss is smuggling firearms.",
+     "walkthrough": "'running guns' sounds like smuggling, but 'running' is the anagram indicator for ZERO WITS and 'guns' alone is the definition.",
+     "definitionFit": "They are short cannon that fire shells at a high angle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,6 +1031,53 @@
    "clue": {
     "text": "Core of genuine rocks? Nothing interesting here",
     "enumeration": "5"
+   },
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing interesting here",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rocks",
+       "at": 16,
+       "note": "to rock is to shake, so letters are jolted into another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "Core of",
+         "at": 0,
+         "note": "the core is the inner part, so the outermost letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "genuine",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geologist is unimpressed by what lies inside some real stones.",
+     "walkthrough": "'rocks' looks like a noun but is a verb: 'Core of' leaves ENUIN, which is then rearranged.",
+     "definitionFit": "It is boredom, the state of someone who finds nothing to hold their attention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rocks"
+    }
    }
   },
   {
@@ -304,7 +1092,29 @@
     "text": "Prominent activity of some footballers?",
     "enumeration": "8"
    },
-   "solution": "STRIKING"
+   "solution": "STRIKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prominent",
+      "at": 0,
+      "meaning": "noticeable, catching the eye"
+     },
+     {
+      "text": "activity of some footballers?",
+      "at": 10,
+      "meaning": "what the goal-scoring forwards in a soccer team do"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A striking feature is a conspicuous one, and soccer's forwards are called strikers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +1128,42 @@
     "text": "Viral infections repulsed a trifle",
     "enumeration": "5"
    },
-   "solution": "STRAW"
+   "solution": "STRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trifle",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "repulsed",
+       "at": 17,
+       "note": "repulsed means driven back, so letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Viral infections",
+       "at": 0,
+       "gives": "WARTS",
+       "note": "warts are skin growths caused by a virus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The body fights off diseases to a small degree.",
+     "definitionFit": "Something worthless or of no importance is not worth a straw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "repulsed"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +1177,40 @@
     "text": "Almond biscuit cooked at a fair",
     "enumeration": "7"
    },
-   "solution": "RATAFIA"
+   "solution": "RATAFIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Almond biscuit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 15,
+       "note": "cooking changes the ingredients, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at a fair",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nutty treat is baked at a country show.",
+     "definitionFit": "It is a small macaroon-like treat, sharing its name with a liqueur."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,6 +1223,64 @@
    "clue": {
     "text": "Dispute about Scrabble piece (not E)-weapon revealed",
     "enumeration": "8"
+   },
+   "solution": "STILETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapon revealed",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dispute",
+       "at": 0,
+       "gives": "SETTO",
+       "note": "a set-to is an argument or fight"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 30,
+         "note": "not says a letter is absent, so it is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scrabble piece",
+         "at": 14,
+         "gives": "TILE",
+         "note": "Scrabble is played with lettered tiles"
+        },
+        {
+         "words": "E",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argument over a board-game piece ends with someone showing a weapon.",
+     "definitionFit": "It is a short dagger with a slender tapering blade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -358,6 +1294,59 @@
    "clue": {
     "text": "Tense opponent grabbing one of little importance",
     "enumeration": "7"
+   },
+   "solution": "TRIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of little importance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tense",
+       "at": 0,
+       "gives": "T",
+       "note": "T is the grammatical abbreviation for tense"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "grabbing",
+         "at": 15,
+         "note": "to grab is to grasp, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "opponent",
+         "at": 6,
+         "gives": "RIVAL",
+         "note": "an opponent is a rival"
+        },
+        {
+         "words": "one",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous adversary seizes someone insignificant.",
+     "definitionFit": "Trifling matters are described this way, as are the facts in a pub quiz."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tense"
+    }
    }
   },
   {
@@ -372,7 +1361,46 @@
     "text": "Old actor's gripping to silent film star",
     "enumeration": "6"
    },
-   "solution": "KEATON"
+   "solution": "KEATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silent film star",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gripping",
+       "at": 12,
+       "note": "to grip is to hold tightly, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old actor",
+       "at": 0,
+       "gives": "KEAN",
+       "note": "Edmund Kean was a celebrated English stage actor of the early 1800s"
+      },
+      {
+       "words": "to",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran performer enthrals a legend of early cinema.",
+     "definitionFit": "Buster Keaton was the deadpan comedian of 1920s films such as The General."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "gripping"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1414,57 @@
     "text": "Article is about taxes and an opposing proposition",
     "enumeration": "10"
    },
-   "solution": "ANTITHESIS"
+   "solution": "ANTITHESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an opposing proposition",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean around, so something is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Article",
+         "at": 0,
+         "gives": "AN",
+         "note": "an is the indefinite article in grammar"
+        },
+        {
+         "words": "is",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "taxes",
+       "at": 17,
+       "gives": "TITHES",
+       "note": "tithes were taxes of a tenth of one's produce paid to the church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece discusses taxation and a counter-argument.",
+     "definitionFit": "In logic and rhetoric it is the claim set against a thesis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,6 +1477,70 @@
    "clue": {
     "text": "Reduced equipment curtailed victory for All Black?",
     "enumeration": "4"
+   },
+   "solution": "KIWI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All Black?",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Reduced",
+         "at": 0,
+         "note": "reduced means made smaller, so a letter is lost from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "equipment",
+         "at": 8,
+         "gives": "KIT",
+         "note": "kit is equipment or gear"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed",
+         "at": 18,
+         "note": "curtailed means cut short, so the tail letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "victory",
+         "at": 28,
+         "gives": "WIN",
+         "note": "a win is a victory"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having less gear cut short a New Zealand rugby player's triumph.",
+     "definitionFit": "The All Blacks are New Zealand's rugby union team, so a member is a New Zealander, informally a Kiwi."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -412,6 +1554,58 @@
    "clue": {
     "text": "Barely working, getting lazy, losing heart",
     "enumeration": "4"
+   },
+   "solution": "ONLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 16,
+       "note": "getting means acquiring, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "working",
+       "at": 7,
+       "gives": "ON",
+       "note": "a machine that is working is on"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "losing heart",
+         "at": 30,
+         "note": "the heart is the middle, so just the outside letters remain"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lazy",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A demoralised employee is slacking off at the job.",
+     "definitionFit": "Both words mean just, as in 'she had only arrived that minute'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Barely"
+    }
    }
   },
   {
@@ -426,7 +1620,53 @@
     "text": "Woman that is following European females",
     "enumeration": "5"
    },
-   "solution": "EFFIE"
+   "solution": "EFFIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 14,
+       "note": "following means coming after, so one piece goes behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "European",
+       "at": 24,
+       "gives": "E"
+      },
+      {
+       "words": "females",
+       "at": 33,
+       "gives": "FF",
+       "note": "F is the abbreviation for female, doubled here for the plural"
+      },
+      {
+       "words": "that is",
+       "at": 6,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is trailing a group of ladies from the Continent.",
+     "definitionFit": "It is a female first name, a pet form of Euphemia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1680,63 @@
     "text": "15 skipping university during exam every three years",
     "enumeration": "9"
    },
-   "solution": "TRIENNIAL"
+   "solution": "TRIENNIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "every three years",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 23,
+       "note": "during means in the course of, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exam",
+       "at": 30,
+       "gives": "TRIAL",
+       "note": "an exam is a trial of knowledge"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "skipping",
+         "at": 3,
+         "note": "to skip something is to miss it out, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "15",
+         "at": 0,
+         "gives": "ENNUI",
+         "note": "15 points to the solution at 15 across, a word for boredom"
+        },
+        {
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifteen students regularly play truant when they should be sitting an exam.",
+     "definitionFit": "It describes an event that recurs at three-year intervals, as biennial does for two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "15"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,7 +1750,67 @@
     "text": "Clergyman's no fool, holding Rector back",
     "enumeration": "6"
    },
-   "solution": "PARSON"
+   "solution": "PARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clergyman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 36,
+       "note": "back says the letters are to be read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 12
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "holding",
+           "at": 21,
+           "note": "holding means keeping within, so one piece contains another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fool",
+           "at": 15,
+           "gives": "SAP",
+           "note": "a sap is a fool or gullible person"
+          },
+          {
+           "words": "Rector",
+           "at": 29,
+           "gives": "R"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrewd churchman is obstructing the progress of a colleague.",
+     "definitionFit": "It is an old title for a parish priest."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -467,6 +1823,73 @@
    "clue": {
     "text": "Good hard shouts obscuring first of echoes in ravines",
     "enumeration": "6"
+   },
+   "solution": "GHYLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ravines",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G"
+      },
+      {
+       "words": "hard",
+       "at": 5,
+       "gives": "H",
+       "note": "H is the pencil-grade abbreviation for hard"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "obscuring",
+         "at": 17,
+         "note": "to obscure something is to hide it from view, so a letter disappears"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shouts",
+         "at": 10,
+         "gives": "YELLS",
+         "note": "shouts are yells"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first of",
+           "at": 27,
+           "note": "the first of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "echoes",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loud cries in the gorges drown out the start of their own echoes.",
+     "definitionFit": "It is a northern English word for deep wooded valleys, also spelt gills."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
