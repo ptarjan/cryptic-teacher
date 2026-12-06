@@ -73,6 +73,12 @@ def reopenable(puzzle):
     # accepts it only so: an id this function does not list is refused.
     looked = (puzzle.get("solutions") or {}).get("looked") or {}
     flagged = [e for e in puzzle["entries"] if (looked.get(entry_id(e)) or {}).get("flag")]
+    if flagged:
+        # Not on a published puzzle: blanking a light unpublishes it. Its flagged
+        # lights are re-solved with their answers left in place (resolve_flagged.py).
+        import second_look
+        if second_look.published(puzzle["id"]):
+            flagged = []
     for e in annotate_check.unsolved(puzzle) + [e for e in puzzle["entries"] if entry_id(e) in doubted] + flagged:
         lights = [entry_id(e)] + [i for i in e.get("group") or [] if i != entry_id(e)]
         if entry_id(e) not in out and all(i in by_id and by_id[i].get("solution") and i not in printed

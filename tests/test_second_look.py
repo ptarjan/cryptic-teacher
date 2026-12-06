@@ -22,6 +22,8 @@ def check(name, ok):
     print(("  ok: " if ok else "  FAIL: ") + name)
     fails += not ok
 
+_published = S.published
+S.published = lambda pid: False   # the fixture is no file of this tree: these tests are of a puzzle not yet published
 base = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
 by = {entry_id(e): e for e in base["entries"]}
 DEFS = [{"text": "x", "at": 0, "meaning": "m"}]
@@ -156,6 +158,27 @@ check("the report counts lights, flags, re-solves and changed answers",
       {k: rep[k] for k in ("puzzles", "lights", "flagged", "resolved", "changed")}
       == {"puzzles": 2, "lights": 4, "flagged": 3, "resolved": 2, "changed": 1})
 check("it names each change, old -> new", rep["changes"] == [{"puzzle": "b", "light": "2-down", "was": "JUMP", "now": "LEAP"}])
+
+# A published puzzle is never blanked by the second look: HEAD holds it solved.
+S.published = _published
+solved_head = copy.deepcopy(base)
+S.committed_puzzle = lambda pid: solved_head
+check("a puzzle HEAD holds with every answer is published", S.published("x") is True)
+unsolved_head = copy.deepcopy(base)
+unsolved_head["entries"][0].pop("solution")
+S.committed_puzzle = lambda pid: unsolved_head
+check("one HEAD holds with a light blank (solved in this run) is not", S.published("x") is False)
+S.committed_puzzle = lambda pid: None
+check("one HEAD has no file for was never published", S.published("x") is False)
+def broken(pid):
+    raise OSError("no git")
+S.committed_puzzle = broken
+check("a HEAD that cannot be read says published, the safe side", S.published("x") is True)
+S.committed_puzzle = lambda pid: solved_head
+flagged_pub = flags(("PARENTAL", 60), ("JUMP", 90))[1]
+check("a published puzzle's flagged light is not listed to be reopened", R.reopenable(flagged_pub) == [])
+S.committed_puzzle = lambda pid: unsolved_head
+check("an unpublished one's still is", R.reopenable(flagged_pub) == ["12-across"])
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

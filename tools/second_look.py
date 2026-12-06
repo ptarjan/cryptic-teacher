@@ -205,6 +205,29 @@ def look(puzzle, ask=call_claude):
     return provenance.with_solution_detail(puzzle, {**detail, "looked": looked}), rep
 
 
+def committed_puzzle(pid):
+    """The puzzle's file as HEAD holds it, or None when HEAD has none."""
+    from fetch_puzzle import resolve_puzzle
+    rel = Path(resolve_puzzle(pid)).resolve().relative_to(ROOT.resolve())
+    r = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, text=True, check=False)
+    return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def published(pid):
+    """Whether the puzzle already ships with all its answers: HEAD's file has
+    every light answered. A puzzle solved in this very run has no such file
+    (its solve is not committed; one with no HEAD file was never published at
+    all), so its flagged lights may be blanked and solved again; a published
+    one is never blanked, since a blank light makes it unsolved on the site.
+    An error reading HEAD says published: the safe side."""
+    from fetch_puzzle import puzzle_is_solved
+    try:
+        head = committed_puzzle(pid)
+        return head is not None and bool(puzzle_is_solved(head))
+    except (Exception, SystemExit):   # resolve_puzzle exits on a puzzle it cannot find
+        return True
+
+
 def settle(puzzle):
     """(puzzle, [{light, was, now}]): each flagged light whose re-solve is in
     gets `now`, once. `was` is solutions.reopened's answer."""
@@ -232,13 +255,17 @@ def log(rec):
 
 
 def second_look(pid, via="live", ask=call_claude):
-    """Look at puzzle `pid`'s file in place; the flagged light ids (leader ids)."""
+    """Look at puzzle `pid`'s file in place; the flagged light ids (leader ids)
+    the caller may reopen. A published puzzle's are none: its look and flags
+    are recorded and its answers stay (see published())."""
     from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
     path = resolve_puzzle(pid)
     puzzle = read_puzzle_file(path)
     out, changed = settle(puzzle)
     out, rep = look(out, ask)
     rep.update(via=via, changed=changed)
+    if rep["flagged"] and published(pid):
+        rep.update(published=True, held=rep["flagged"], flagged=[])
     if out is not puzzle:
         try:
             write_puzzle_file(path, out)
