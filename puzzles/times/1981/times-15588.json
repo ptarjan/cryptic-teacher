@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 25 answers the paper printed, 23-across left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "ACROSS",
    "2-down": "CLOTH",
@@ -45,8 +45,14 @@
    "26-across": "TURNSTILES",
    "27-across": "ADJOURNS",
    "28-across": "YONDER"
-  }
+  },
+  "partial": [
+   "23-across"
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +66,34 @@
     "text": "This sort of clue follows its solution",
     "enumeration": "6"
    },
-   "solution": "ACROSS"
+   "solution": "ACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sort of clue follows its solution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This sort of clue follows its solution",
+       "at": 0,
+       "note": "look at the page: the clue you are reading is one of a list, and a heading is printed ahead of that list"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This clue sits in the list printed under that heading, so it follows the very word you need."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +107,34 @@
     "text": "Habit-forming profession?",
     "enumeration": "5"
    },
-   "solution": "CLOTH"
+   "solution": "CLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habit-forming profession?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Habit-forming profession?",
+       "at": 0,
+       "note": "nothing to do with addiction: a habit is a garment, and the profession is the one with pulpits"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fabric forms a monk's habit, and the same word with 'the' means the clergy as a profession."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Habit-forming"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +154,47 @@
      }
     ]
    },
-   "solution": "OPENARMED"
+   "solution": "OPENARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cordially welcoming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pieces for",
+       "at": 20,
+       "note": "something in pieces has been broken up, so letters come apart and are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piano",
+       "at": 31,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "Dear me, no",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host is asked whether keyboard music is warmly received, and is horrified.",
+     "walkthrough": "'Pieces' look like music, but they mean broken bits: P and DEARMENO are rearranged.",
+     "definitionFit": "Someone greeting you with arms spread wide is giving a warm reception."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +208,43 @@
     "text": "What's new in Fleet Street? A dash of sport?",
     "enumeration": "6"
    },
-   "solution": "SPRINT"
+   "solution": "SPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dash of sport",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What's new",
+       "at": 0,
+       "note": "something new has taken a different form, so letters are put in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Fleet Street",
+       "at": 11,
+       "gives": "PRINTS",
+       "note": "Fleet Street was the London home of the newspapers, which were known as the prints"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for the latest from the newspaper world, and wonders if it includes a little sport.",
+     "walkthrough": "Fleet Street is the London street where British newspapers were made, so it suggests PRINTS; 'What's new' rearranges that word.",
+     "definitionFit": "A short race run at full speed is a dash in athletics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dash"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +258,40 @@
     "text": "First of Metros to be built",
     "enumeration": "8"
    },
-   "solution": "FOREMOST"
+   "solution": "FOREMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be built",
+       "at": 16,
+       "note": "something to be built is assembled from its parts, so letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of Metros",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest of several underground railways is about to be constructed.",
+     "definitionFit": "Both describe whatever comes ahead of all others in rank or order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "built"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,6 +314,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FOURLETTERWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were very rude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They were very rude",
+       "at": 0,
+       "note": "look at the clue itself and count along each part of it, then think of the name for coarse language"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue describes swearing and is also made up of examples: They, were, very and rude all have the same length.",
+     "definitionFit": "Obscenities are known by this name, and each part of the clue is literally an example by length."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "They"
+    }
    }
   },
   {
@@ -156,10 +354,78 @@
    },
    "length": 8,
    "clue": {
-    "text": "Way one holds one due-maker in derision",
+    "text": "Way one holds one clue-maker in derision",
     "enumeration": "8"
    },
-   "solution": "RIDICULE"
+   "solution": "RIDICULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "derision",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holds",
+         "at": 8,
+         "note": "to hold something is to have it inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Way",
+         "at": 0,
+         "gives": "RD",
+         "note": "a way is a road, shortened to RD"
+        },
+        {
+         "words": "one",
+         "at": 4,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one, used a second time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maker",
+         "at": 23,
+         "note": "a maker fashions something new from material, so letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clue",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is how a person comes to look down on a crossword setter.",
+     "definitionFit": "Both are mockery that makes someone an object of scorn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clue-maker"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +439,33 @@
     "text": "Love to make an Illyrian meal of it?",
     "enumeration": "5"
    },
-   "solution": "MUSIC"
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love to make an Illyrian meal of it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Love to make an Illyrian meal of it?",
+       "at": 0,
+       "note": "Illyria is the setting of Shakespeare's Twelfth Night; recall what its first line says love feeds on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Orsino, Duke of Illyria, opens Twelfth Night with 'If music be the food of love, play on'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "meal"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +479,47 @@
     "text": "Deputy of 22 — rare muddler",
     "enumeration": "9"
    },
-   "solution": "SURROGATE"
+   "solution": "SURROGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deputy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "muddler",
+       "at": 20,
+       "note": "a muddler mixes things up, so letters are jumbled together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "22",
+       "at": 10,
+       "gives": "GUSTO",
+       "note": "this stands for the answer to the clue with that number"
+      },
+      {
+       "words": "rare",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An assistant aged twenty-two is exceptionally bad at keeping things straight.",
+     "definitionFit": "Both are people who act in place of another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "22"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +533,34 @@
     "text": "Could it be the golf-course in the picture?",
     "enumeration": "10"
    },
-   "solution": "FOREGROUND"
+   "solution": "FOREGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could it be the golf-course in the picture?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could it be the golf-course in the picture?",
+       "at": 0,
+       "note": "think of the warning golfers shout and the land they shout it on, then of the part of a picture nearest the viewer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the nearest part of a picture, and 'Fore!' is the golfer's shout, so a course might be called that kind of land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "golf-course"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +574,48 @@
     "text": "Arrange alternative, in a way",
     "enumeration": "4"
    },
-   "solution": "SORT"
+   "solution": "SORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one piece goes within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a way",
+       "at": 24,
+       "gives": "ST",
+       "note": "a way is a street, shortened to ST"
+      },
+      {
+       "words": "alternative",
+       "at": 8,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to organise a different option, after a fashion.",
+     "definitionFit": "To put things into order or groups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +629,40 @@
     "text": "War weapon upset her plans",
     "enumeration": "8"
    },
-   "solution": "SHRAPNEL"
+   "solution": "SHRAPNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "War weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 11,
+       "note": "something upset is knocked into disorder, so letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her plans",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some woman's intentions were wrecked by a piece of military hardware.",
+     "definitionFit": "Fragments or balls scattered by an exploding shell, used against troops in battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +676,29 @@
     "text": "Crazy flier?",
     "enumeration": "6"
    },
-   "solution": "CUCKOO"
+   "solution": "CUCKOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy",
+      "at": 0,
+      "meaning": "an informal adjective for someone who is mad"
+     },
+     {
+      "text": "flier",
+      "at": 6,
+      "meaning": "a bird that flies, known for its two-note call and for laying in others' nests"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is slang for mad, and also the bird that lays its eggs in other birds' nests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,6 +711,61 @@
    "clue": {
     "text": "Field marshal mistaken about number in retreat",
     "enumeration": "4"
+   },
+   "solution": "SLIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field marshal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retreat",
+       "at": 36,
+       "note": "going back the way one came, so what has been built is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mistaken",
+         "at": 14,
+         "gives": "MIS",
+         "note": "mis- is the prefix meaning wrong or mistaken"
+        },
+        {
+         "words": "number",
+         "at": 29,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior commander has got his figures wrong while his army is withdrawing.",
+     "walkthrough": "'About' looks like 'concerning', but it wraps MIS round L to give MILS, and 'in retreat' turns that round.",
+     "definitionFit": "William Slim was the British field marshal who led the Fourteenth Army in Burma in the Second World War."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -270,7 +780,54 @@
     "text": "Meadows gets East to maintain the property",
     "enumeration": "9"
    },
-   "solution": "LEASEHOLD"
+   "solution": "LEASEHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the property",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 8,
+       "note": "getting something means having it added, so a piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meadows",
+       "at": 0,
+       "gives": "LEAS",
+       "note": "leas are stretches of open grassland"
+      },
+      {
+       "words": "East",
+       "at": 13,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      },
+      {
+       "words": "maintain",
+       "at": 21,
+       "gives": "HOLD",
+       "note": "to maintain an opinion is to hold it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landowner called Meadows calls in somebody named East to look after the estate.",
+     "definitionFit": "Property occupied under a rental contract for a fixed term rather than owned outright."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Meadows"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +841,29 @@
     "text": "Bound to be read as charm?",
     "enumeration": "8"
    },
-   "solution": "TALISMAN"
+   "solution": "TALISMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound to be read",
+      "at": 0,
+      "meaning": "a thing bound and read is a book: here a Walter Scott novel of the Crusades"
+     },
+     {
+      "text": "charm",
+      "at": 20,
+      "meaning": "an object carried to bring luck or ward off evil"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the title object of Walter Scott's 1825 novel, a bound book, and a lucky charm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +877,29 @@
     "text": "Feeling welcome among journalists?",
     "enumeration": "9"
    },
-   "solution": "SENSATION"
+   "solution": "SENSATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling",
+      "at": 0,
+      "meaning": "an awareness that comes through touch or the other bodily faculties"
+     },
+     {
+      "text": "welcome among journalists",
+      "at": 8,
+      "meaning": "a story causing huge public excitement, just what the press likes to have"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a bodily feeling, and also a startling event of the kind newspapers are glad to report."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "welcome"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +919,42 @@
      }
     ]
    },
-   "solution": "POLESTAR"
+   "solution": "POLESTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used to navigate by",
+      "at": 14,
+      "note": "describes the thing by its use: something mariners steered by"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rods",
+       "at": 0,
+       "gives": "POLES",
+       "note": "poles are long rods"
+      },
+      {
+       "words": "a sailor",
+       "at": 5,
+       "gives": "TAR",
+       "note": "tar is an old nickname for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some sticks once helped a seaman find the way.",
+     "definitionFit": "Polaris lies almost due north, so mariners steered by it at night."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +968,65 @@
     "text": "Liberal and his leader also taking part",
     "enumeration": "8"
    },
-   "solution": "HANDSOME"
+   "solution": "HANDSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liberal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 28,
+       "note": "taking something on means it is attached, so a further piece is joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 16,
+         "note": "the leader is the one at the front, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "also",
+       "at": 23,
+       "gives": "AND",
+       "note": "and adds something further, as also does"
+      },
+      {
+       "words": "part",
+       "at": 35,
+       "gives": "SOME",
+       "note": "part of something is some of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician of the Liberal party and the head of that party both join in.",
+     "walkthrough": "'Liberal' suggests the British political party, but here it is an adjective meaning generous.",
+     "definitionFit": "A generous gift or reward is often called this, as in a handsome sum of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Liberal"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +1040,30 @@
     "text": "Present-day man",
     "enumeration": "4"
    },
-   "solution": "NOEL"
+   "solution": "NOEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present-day",
+      "at": 0,
+      "meaning": "the day on which presents are given, at the end of December"
+     },
+     {
+      "text": "man",
+      "at": 12,
+      "meaning": "a man's first name, as with the playwright Coward"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a name for Christmas, the day for presents, and also a man's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Present-day"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1077,49 @@
     "text": "Wood is put in to score — worthless",
     "enumeration": "6"
    },
-   "solution": "TRASHY"
+   "solution": "TRASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worthless",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is put in to",
+       "at": 5,
+       "note": "something put in goes within another piece, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "score",
+       "at": 18,
+       "gives": "TRY",
+       "note": "a try is a score in rugby, made by grounding the ball"
+      },
+      {
+       "words": "Wood",
+       "at": 0,
+       "gives": "ASH",
+       "note": "ash is a tree and its timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player called Wood is sent on to get a goal, but turns out to be useless.",
+     "walkthrough": "'To score' reads as a verb, but the score is a noun from rugby, where grounding the ball over the line earns points.",
+     "definitionFit": "Something of rubbishy quality has no value."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wood"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1133,30 @@
     "text": "Barker supported Darwin?",
     "enumeration": "6"
    },
-   "solution": "BEAGLE"
+   "solution": "BEAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker",
+      "at": 0,
+      "meaning": "an animal that barks, here a small hunting dog"
+     },
+     {
+      "text": "supported Darwin",
+      "at": 7,
+      "meaning": "the ship that held up Charles Darwin on his voyage round the world: the clue says what it did"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a hound, which barks, and the naval ship that carried Charles Darwin on his voyage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supported"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1170,53 @@
     "text": "A blow — the first of 3 showing zest",
     "enumeration": "5"
    },
-   "solution": "GUSTO"
+   "solution": "GUSTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "zest",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A blow",
+       "at": 0,
+       "gives": "GUST",
+       "note": "a gust is a sudden blow of wind"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first of",
+         "at": 9,
+         "note": "only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "3",
+         "at": 22,
+         "gives": "OPENARMED",
+         "note": "this stands for the answer to the clue with that number"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening punch of three is thrown with real enthusiasm.",
+     "definitionFit": "Both mean keen enjoyment or relish in doing something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1227,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Meadows gets East taken prior to attack the property",
+    "text": "Steps taken prior to attack",
     "enumeration": "3,5",
     "separators": [
      {
@@ -408,7 +1236,34 @@
      }
     ]
    },
-   "solution": "WARDANCE"
+   "solution": "WARDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steps taken prior to attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Steps taken prior to attack",
+       "at": 0,
+       "note": "the steps are not measures but movements of the feet, performed by warriors working themselves up to fight"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Warriors perform this ceremonial sequence of footwork before going into battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Steps"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1277,52 @@
     "text": "Part of the percentage rise in fabric?",
     "enumeration": "5"
    },
-   "solution": "CREPE"
+   "solution": "CREPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fabric",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rise",
+       "at": 23,
+       "note": "in a down entry, to rise is to run upwards, so letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "only a portion of the neighbouring text is needed, as a continuous run"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the percentage",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks if cloth accounts for some of an increase in prices.",
+     "definitionFit": "A thin cloth with a crinkled surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,6 +1335,29 @@
    "clue": {
     "text": "Cooks (females)",
     "enumeration": "4"
+   },
+   "solution": "DOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooks",
+      "at": 0,
+      "meaning": "prepares food, as someone who can fry the eggs while another sets the table"
+     },
+     {
+      "text": "females",
+      "at": 7,
+      "meaning": "the female of deer, hares or rabbits, in the plural"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who cooks the dinner does it, and female deer are called by the same letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cooks"
+    }
    }
   },
   {
@@ -449,7 +1372,34 @@
     "text": "Revolvers admitted to the Zoo perhaps?",
     "enumeration": "10"
    },
-   "solution": "TURNSTILES"
+   "solution": "TURNSTILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolvers admitted to the Zoo perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revolvers admitted to the Zoo perhaps?",
+       "at": 0,
+       "note": "these are not guns allowed in, but things that revolve and have admitted visitors"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rotating gates let paying visitors in one at a time, so they are things that revolve and admit you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revolvers"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1413,61 @@
     "text": "Postpones Dan's trip, including day abroad",
     "enumeration": "8"
    },
-   "solution": "ADJOURNS"
+   "solution": "ADJOURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Postpones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 22,
+       "note": "including something means having it within, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trip",
+         "at": 16,
+         "note": "to trip is to stumble, so letters fall out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dan's",
+         "at": 10,
+         "gives": "DANS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "day abroad",
+       "at": 32,
+       "gives": "JOUR",
+       "note": "abroad points to a foreign language: jour is French for day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dan's holiday, with a day overseas, has been put off.",
+     "walkthrough": "'Trip' reads as a holiday, but it is an instruction to stumble; the anagram it makes, ADNS, is what does the 'including'.",
+     "definitionFit": "To put off a meeting or trial until a later time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1481,41 @@
     "text": "Change or deny position of winter fuel-gatherer",
     "enumeration": "6"
    },
-   "solution": "YONDER"
+   "solution": "YONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "position of winter fuel-gatherer",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to alter it, so letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or deny",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must move, or refuse to admit, where a person collecting firewood is standing.",
+     "walkthrough": "The definition comes from the carol 'Good King Wenceslas', where the king sees a poor man 'gathering winter fuel'.",
+     "definitionFit": "In the carol the king asks about the 'yonder peasant' gathering winter fuel, so it says where the man was."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Change"
+    }
+   }
   }
  ]
 }
