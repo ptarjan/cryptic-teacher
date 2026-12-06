@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 10-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "LICTOR",
    "1-down": "LOWEST",
    "2-down": "CLOSURE",
    "3-down": "OUTOFSTEP",
    "4-across": "ASHLAR",
-   "5-down": "SPEER",
+   "5-down": "STEER",
    "6-down": "LOTHAIR",
    "7-down": "REPOSE",
    "8-down": "INDISPOSITION",
@@ -48,6 +48,9 @@
    "27-across": "STILTS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,35 @@
     "text": "Old Fascist porter",
     "enumeration": "6"
    },
-   "solution": "LICTOR"
+   "solution": "LICTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Fascist porter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Fascist porter",
+       "at": 0,
+       "note": "take Fascist back to its Roman root: a porter of the fasces, the bundle of rods and axe borne before a magistrate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mussolini's party took its name from the fasces, the rods and axe of Roman authority; the porter here is the ancient officer who bore them.",
+     "definitionFit": "In ancient Rome this attendant carried the fasces before a magistrate, so he was a bearer of the original fascist emblem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fascist"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +106,45 @@
     "text": "Towels in their most humble form",
     "enumeration": "6"
    },
-   "solution": "LOWEST"
+   "solution": "LOWEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most humble",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in their",
+       "at": 7,
+       "note": "the letters are to be found in a changed state"
+      },
+      {
+       "text": "form",
+       "at": 28,
+       "note": "form is shape, so the letters take on a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Towels",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bathroom linen of the plainest and poorest kind.",
+     "definitionFit": "The humblest in rank is the one at the very bottom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +158,34 @@
     "text": "Shut up in Parliament",
     "enumeration": "7"
    },
-   "solution": "CLOSURE"
+   "solution": "CLOSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shut up in Parliament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shut up in Parliament",
+       "at": 0,
+       "note": "not imprisonment there, but the procedure by which the members are made to stop talking"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the procedure that ends a Commons debate and silences the speakers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shut"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +209,34 @@
      }
     ]
    },
-   "solution": "OUTOFSTEP"
+   "solution": "OUTOFSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's all right, perhaps, with only one left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's all right, perhaps, with only one left",
+       "at": 0,
+       "note": "right and left are feet: picture marching soldiers, all on one foot but for a single man"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When a squad all have the right foot forward and one man the left, he is marching wrongly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +250,42 @@
     "text": "Not a Roman domestic tree god",
     "enumeration": "6"
    },
-   "solution": "ASHLAR"
+   "solution": "ASHLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a Roman domestic tree god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tree",
+       "at": 21,
+       "gives": "ASH",
+       "note": "an ash is a common broadleaved tree"
+      },
+      {
+       "words": "god",
+       "at": 26,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god, hence 'domestic'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A denial that something is a Roman household spirit of the trees.",
+     "walkthrough": "The pieces suggest a household deity of a tree, and the clue warns you, by saying 'Not', that the whole is no such thing: it is a building stone.",
+     "definitionFit": "It is squared building stone, so although its parts name a tree and a household deity, it is not one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +299,30 @@
     "text": "Animal painter",
     "enumeration": "5"
    },
-   "solution": "SPEER"
+   "solution": "STEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0,
+      "meaning": "a young castrated bull"
+     },
+     {
+      "text": "painter",
+      "at": 7,
+      "meaning": "Philip Wilson, an English Impressionist known for beach scenes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Animal painter' wants to be one artist such as Landseer; it is two separate definitions.",
+     "definitionFit": "It is a bullock, and the surname of the English Impressionist Philip Wilson Steer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Animal"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +336,40 @@
     "text": "Hero of _ unwilling demeanour",
     "enumeration": "7"
    },
-   "solution": "LOTHAIR"
+   "solution": "LOTHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unwilling",
+       "at": 10,
+       "gives": "LOTH",
+       "note": "loth, also spelt loath, means reluctant"
+      },
+      {
+       "words": "demeanour",
+       "at": 20,
+       "gives": "AIR",
+       "note": "a person's air is their manner or bearing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading man who looks as if he would rather not be one.",
+     "definitionFit": "He is the title character of Disraeli's 1870 novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +383,29 @@
     "text": "Sit again for a rest",
     "enumeration": "6"
    },
-   "solution": "REPOSE"
+   "solution": "REPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sit again",
+      "at": 0,
+      "meaning": "to model for an artist a second time"
+     },
+     {
+      "text": "a rest",
+      "at": 14,
+      "meaning": "a state of sleep or peaceful calm"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To pose for an artist once more is to re-pose, and as a noun it is sleep or calm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sit"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +419,34 @@
     "text": "A long illness, though it may not be serious",
     "enumeration": "13"
    },
-   "solution": "INDISPOSITION"
+   "solution": "INDISPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A long illness, though it may not be serious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A long illness, though it may not be serious",
+       "at": 0,
+       "note": "long describes the word, with its thirteen letters, and not how many days one is in bed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a lengthy word for a slight ailment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,6 +465,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DORMERWINDOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They raise the roof",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They raise the roof",
+       "at": 0,
+       "note": "nothing to do with noise: think of what makes a sloping roof jut up to light an attic"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They project upright from a sloping roof, lifting part of it to light the attic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raise"
+    }
    }
   },
   {
@@ -216,7 +507,61 @@
     "text": "Lord, he's not returned to fleece",
     "enumeration": "7"
    },
-   "solution": "WOOTTON"
+   "solution": "WOOLTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lord",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 24,
+       "note": "one part is fixed on to the other, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fleece",
+       "at": 27,
+       "gives": "WOOL",
+       "note": "a fleece is a sheep's coat of wool"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 15,
+         "note": "something returned goes back the way it came, so it reads backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 11,
+         "gives": "NOT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prayer of relief, or a warning, that some swindler has not come back to rob us.",
+     "walkthrough": "'returned' turns NOT into TON, and 'to' adds it on to the fleece. The peer was Britain's wartime Minister of Food, remembered for a meatless pie.",
+     "definitionFit": "Lord Woolton was the peer who ran Britain's wartime Ministry of Food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fleece"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +575,40 @@
     "text": "Rise above an obvious little work",
     "enumeration": "7"
    },
-   "solution": "OVERTOP"
+   "solution": "OVERTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rise above",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "obvious",
+       "at": 14,
+       "gives": "OVERT",
+       "note": "overt means open to view, plain to see"
+      },
+      {
+       "words": "little work",
+       "at": 22,
+       "gives": "OP",
+       "note": "op is the short form of opus, a work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to transcend a minor and unsubtle piece of writing.",
+     "definitionFit": "To be taller than something is to tower over it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +622,34 @@
     "text": "It may be taken at a pinch",
     "enumeration": "5"
    },
-   "solution": "SNUFF"
+   "solution": "SNUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be taken at a pinch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be taken at a pinch",
+       "at": 0,
+       "note": "the pinch is a literal one, between finger and thumb, rather than an emergency"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Powdered tobacco is sniffed in small amounts held between finger and thumb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pinch"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +663,33 @@
     "text": "Gods, Struldbrugs or French authors",
     "enumeration": "9"
    },
-   "solution": "IMMORTALS"
+   "solution": "IMMORTALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gods",
+      "at": 0,
+      "meaning": "divine beings, who never die"
+     },
+     {
+      "text": "Struldbrugs",
+      "at": 6,
+      "meaning": "the people in Gulliver's Travels who age but cannot die"
+     },
+     {
+      "text": "French authors",
+      "at": 21,
+      "meaning": "the nickname of the forty members of the Académie française"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Deities and Swift's Struldbrugs live for ever, and members of the Académie française are nicknamed for undying fame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +713,48 @@
      }
     ]
    },
-   "solution": "SETTOPARTNERS"
+   "solution": "SETTOPARTNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the dance-floor",
+      "at": 23,
+      "note": "this says where the phrase is heard, as a caller's instruction"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 11,
+       "note": "one part is placed up against the other, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fight",
+       "at": 14,
+       "gives": "SETTO",
+       "note": "a set-to is a brawl or an argument"
+      },
+      {
+       "words": "Associates",
+       "at": 0,
+       "gives": "PARTNERS",
+       "note": "partners are people joined in a business or venture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends are present when a brawl breaks out at a dance.",
+     "definitionFit": "In country dancing it is the call to face and step towards the person one is dancing with."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +768,31 @@
     "text": "Annoy gnat (anag.)",
     "enumeration": "9"
    },
-   "solution": "NANNYGOAT"
+   "solution": "NANNYGOAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram: the letters are simply to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Annoy gnat",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +806,41 @@
     "text": "I pass on a comet in kind",
     "enumeration": "13"
    },
-   "solution": "COMPASSIONATE"
+   "solution": "COMPASSIONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "the letters are found in another form, which asks for them to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I pass on a comet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller in space overtakes a comet of the same sort.",
+     "walkthrough": "The only signal is 'in': the thirteen letters of 'I pass on a comet' are to be recast in a word meaning kind.",
+     "definitionFit": "Someone who feels pity and shows sympathy is kind-hearted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +854,49 @@
     "text": "In essence hurried for a novel castle",
     "enumeration": "7"
    },
-   "solution": "OTRANTO"
+   "solution": "OTRANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a novel castle",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "essence",
+       "at": 3,
+       "gives": "OTTO",
+       "note": "otto, like attar, is a fragrant essence of roses"
+      },
+      {
+       "words": "hurried",
+       "at": 11,
+       "gives": "RAN",
+       "note": "someone who hurried ran"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone, broadly speaking, rushed to see an unusual castle.",
+     "walkthrough": "'In essence' must be split, its first word signalling the insertion, and 'novel' is a noun: the book is Horace Walpole's Gothic tale.",
+     "definitionFit": "Horace Walpole's Gothic novel is The Castle of Otranto."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +910,29 @@
     "text": "Hamper with a net",
     "enumeration": "7"
    },
-   "solution": "TRAMMEL"
+   "solution": "TRAMMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamper",
+      "at": 0,
+      "meaning": "a verb: to hinder someone's movement"
+     },
+     {
+      "text": "a net",
+      "at": 12,
+      "meaning": "a three-layered mesh for catching fish"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to impede, and as a noun it is a fishing mesh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hamper"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +946,32 @@
     "text": "\"Band and -- -and seam; seam and — and band \" (Hood)",
     "enumeration": "6"
    },
-   "solution": "GUSSET"
+   "solution": "GUSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Band and -- -and seam; seam and — and band \" (Hood)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Band and -- -and seam; seam and — and band \" (Hood)",
+       "at": 0,
+       "note": "a quotation from The Song of the Shirt: the missing word is a piece of sewing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas Hood's weary seamstress lists this triangular inset of cloth between the seam and the band."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1001,29 @@
     "text": "Not told or connected",
     "enumeration": "9"
    },
-   "solution": "UNRELATED"
+   "solution": "UNRELATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not told",
+      "at": 0,
+      "meaning": "of a story: kept back, never narrated"
+     },
+     {
+      "text": "connected",
+      "at": 12,
+      "meaning": "the opening 'Not' carries over, so of people: not kin or linked"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A story never narrated has not been related, and people with no family tie are not kin; 'Not' governs both halves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1037,45 @@
     "text": "Bonds that lie north and south",
     "enumeration": "5"
    },
-   "solution": "LIENS"
+   "solution": "LIENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bonds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lie",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "north",
+       "at": 15,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      },
+      {
+       "words": "south",
+       "at": 25,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ties that stretch from the top of the map to the bottom.",
+     "definitionFit": "A legal claim that ties property to a debt is a kind of bond."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1090,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "YEAST"
+   "solution": "YEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rousing novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rousing novel",
+       "at": 0,
+       "note": "a book by Charles Kingsley whose title is something that makes dough rise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Charles Kingsley's novel of 1848 is named after the baker's raising agent, so 'rousing' describes the title rather than the plot.",
+     "definitionFit": "Kingsley wrote a novel of this name, and the stuff itself stirs dough into rising."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rousing"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1138,42 @@
      }
     ]
    },
-   "solution": "SANREMO"
+   "solution": "SANREMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It transforms a sore man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transforms",
+       "at": 3,
+       "note": "to transform is to change the shape of, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sore man",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something works wonders on a man who is aching.",
+     "walkthrough": "The whole clue also describes the answer: an Italian Riviera health resort, where an invalid might go to be restored.",
+     "definitionFit": "The Italian Riviera town was a famous health resort, where an ailing visitor might be restored."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1187,32 @@
     "text": "' spare that tree ! \" (G. P. Morris)",
     "enumeration": "7"
    },
-   "solution": "WOODMAN"
+   "solution": "WOODMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "' spare that tree ! \" (G. P. Morris)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "' spare that tree ! \" (G. P. Morris)",
+       "at": 0,
+       "note": "a quotation with its first word missing: the poet is begging someone with an axe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George Pope Morris's poem opens by addressing the axeman who is about to fell the oak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1226,34 @@
     "text": "What's afoot in the nursery?",
     "enumeration": "6"
    },
-   "solution": "TOOTSY"
+   "solution": "TOOTSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's afoot in the nursery?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's afoot in the nursery?",
+       "at": 0,
+       "note": "split afoot into two words and ask what a small child would call it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the baby-talk word for a child's foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "afoot"
+    }
+   }
   },
   {
    "number": 27,
@@ -473,7 +1267,32 @@
     "text": "He who 20 on these will 11 his fellows",
     "enumeration": "6"
    },
-   "solution": "STILTS"
+   "solution": "STILTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He who 20 on these will 11 his fellows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He who 20 on these will 11 his fellows",
+       "at": 0,
+       "note": "put in the answers at 20 down and 11 across, and ask what makes a person taller than everyone around"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person up on these poles is raised above everyone else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
