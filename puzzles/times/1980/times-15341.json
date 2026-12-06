@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "BOGUS",
    "1-down": "BLACKHOLE",
@@ -48,6 +48,9 @@
    "8-down": "ROMAN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,56 @@
     "text": "Humphrey's artless look to us appears phony",
     "enumeration": "5"
    },
-   "solution": "BOGUS"
+   "solution": "BOGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "phony",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "artless look",
+         "at": 11,
+         "note": "something artless can be read as lacking 'art', so those three letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Humphrey's",
+         "at": 0,
+         "gives": "BOGART",
+         "note": "Humphrey Bogart, the film star of Casablanca"
+        },
+        {
+         "gives": "ART"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are not taken in by Humphrey's expression of wide-eyed innocence.",
+     "walkthrough": "'artless look' is read literally: Bogart appears without ART, leaving BOG.",
+     "definitionFit": "Both words describe something sham or counterfeit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "artless"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +133,30 @@
      }
     ]
    },
-   "solution": "BLACKHOLE"
+   "solution": "BLACKHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star collapsed",
+      "at": 0,
+      "meaning": "what astronomers say a massive star becomes once gravity has crushed it"
+     },
+     {
+      "text": "punishment cell",
+      "at": 18,
+      "meaning": "a military lock-up or dungeon, like the notorious one in Calcutta in 1756"
+     }
+    ],
+    "explanation": {
+     "surface": "A celebrity breaks down while locked up in solitary.",
+     "definitionFit": "A massive star collapses into one; the Black Hole of Calcutta gave the name to a military punishment cell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +170,32 @@
     "text": "Light Merlin followed",
     "enumeration": "5"
    },
-   "solution": "GLEAM"
+   "solution": "GLEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light Merlin followed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Light Merlin followed",
+       "at": 0,
+       "note": "in a late poem by Tennyson, the wizard spends his life pursuing a mysterious shining thing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's poem 'Merlin and the Gleam' has the wizard urge others to follow it, a faint shining light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +209,73 @@
     "text": "Was runner-up in nasty tangle in these courts",
     "enumeration": "8"
    },
-   "solution": "STANNARY"
+   "solution": "STANNARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these courts",
+      "at": 33,
+      "note": "the plural points to a class of courts; the entry is the word naming that class"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "pick": 1,
+       "note": "one piece is placed within another, as something caught inside a knot"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangle",
+         "at": 23,
+         "note": "a tangle is a jumble, so letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nasty",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 11,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Was runner",
+         "at": 0,
+         "gives": "RAN",
+         "note": "someone who was a runner ran"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone came second in an ugly legal dispute.",
+     "walkthrough": "'runner-up' must be split: 'up' turns RAN into NAR, and 'in' places it within STANY, the anagram of NASTY from 'tangle'.",
+     "definitionFit": "The stannary courts of Cornwall and Devon, in south-west England, dealt with tin miners' cases."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "runner-up"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +289,35 @@
     "text": "Is it paid to, or bought from, a barman?",
     "enumeration": "9"
    },
-   "solution": "REFRESHER"
+   "solution": "REFRESHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it paid to, or bought from, a barman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is it paid to, or bought from, a barman?",
+       "at": 0,
+       "note": "a barman may serve drinks, or may be a barrister, who is a member of the Bar; one word covers a fee for the lawyer and a drink from the server"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd question about money and drinks changing hands in a pub.",
+     "definitionFit": "A refresher is an extra daily fee paid to a barrister (an English courtroom lawyer) in a long case, and also a reviving drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barman"
+    }
+   }
   },
   {
    "number": 4,
@@ -137,7 +331,43 @@
     "text": "Counsel's study sound",
     "enumeration": "4"
    },
-   "solution": "REDE"
+   "solution": "REDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counsel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "REDE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 16,
+       "note": "this says that a word is taken by its noise and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 10,
+       "gives": "READ",
+       "note": "to study a subject at university is to read it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The lawyer's office is solidly built.",
+     "definitionFit": "It is an archaic word for advice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +381,41 @@
     "text": "Arrange in advance to order in rare food",
     "enumeration": "10"
    },
-   "solution": "FOREORDAIN"
+   "solution": "FOREORDAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange in advance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to order",
+       "at": 19,
+       "note": "to order things is to arrange them, so the letters are given a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in rare food",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans ahead to get hold of unusual delicacies.",
+     "walkthrough": "'Arrange' could pass for the anagram signal, but it is part of the definition; 'to order' does that job.",
+     "definitionFit": "It means to determine or destine something beforehand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +429,48 @@
     "text": "Saint whose name could be mud ultimately",
     "enumeration": "6"
    },
-   "solution": "EDMUND"
+   "solution": "EDMUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "whose name could be",
+       "at": 6,
+       "note": "a name that 'could be' certain letters is one possible arrangement of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mud",
+       "at": 26
+      },
+      {
+       "words": "ultimately",
+       "at": 30,
+       "gives": "END",
+       "note": "ultimately means in the end, supplying that final noun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person may at last end up in disgrace.",
+     "walkthrough": "'ultimately' looks like a request for last letters, but it gives a whole word, END.",
+     "definitionFit": "He was the king of East Anglia martyred by the Danes, remembered at Bury St Edmunds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ultimately"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,10 +481,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "A shrub said to conceal forest officer",
+    "text": "A shrub said to conceal a forest officer",
     "enumeration": "9"
    },
-   "solution": "HYDRANGEA"
+   "solution": "HYDRANGEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HYDRANGEA",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 8,
+       "note": "what is said is heard, so a phrase is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to conceal a forest officer",
+       "at": 13,
+       "gives": "HIDERANGER",
+       "note": "to conceal is to hide, and a forest officer is a ranger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warden is rumoured to be lurking behind a bush.",
+     "definitionFit": "It is a garden bush with large heads of blue, pink or white flowers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +534,29 @@
     "text": "Type of road",
     "enumeration": "5"
    },
-   "solution": "ROMAN"
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type",
+      "at": 0,
+      "meaning": "a printer's word: the ordinary upright letters, as opposed to italic"
+     },
+     {
+      "text": "of road",
+      "at": 5,
+      "meaning": "describing the famously straight highways built across Britain by its ancient conquerors"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Upright printing type is called roman, and Watling Street is an example of a Roman road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Type"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +570,29 @@
     "text": "Pope, one of the greats",
     "enumeration": "9"
    },
-   "solution": "ALEXANDER"
+   "solution": "ALEXANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pope",
+      "at": 0,
+      "meaning": "the surname of the English poet who wrote The Rape of the Lock, here pointing to his first name"
+     },
+     {
+      "text": "one of the greats",
+      "at": 6,
+      "meaning": "a ruler known to history as 'the Great', in this case the Macedonian conqueror"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Alexander Pope was the English poet, and several popes took the name too; Alexander the Great was king of Macedon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pope"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +606,34 @@
     "text": "What the new ambassador to Lichtenburg would be called",
     "enumeration": "5"
    },
-   "solution": "MADAM"
+   "solution": "MADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the new ambassador to Lichtenburg would be called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the new ambassador to Lichtenburg would be called",
+       "at": 0,
+       "note": "Lichtenburg is the invented country of an Irving Berlin musical, whose heroine is sent there as ambassador; the show's title says how to address her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomats wonder who will get a posting to a small European state.",
+     "definitionFit": "In the musical Call Me Madam, hostess Sally Adams becomes ambassador to Lichtenburg, and the title gives her form of address."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "called"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +647,60 @@
     "text": "Exotic wear for doctor in family circle",
     "enumeration": "6"
    },
-   "solution": "KIMONO"
+   "solution": "KIMONO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exotic wear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "one piece is placed within another, as a thing sits in a box"
+        }
+       ],
+       "parts": [
+        {
+         "words": "family",
+         "at": 26,
+         "gives": "KIN",
+         "note": "kin are one's relatives"
+        },
+        {
+         "words": "doctor",
+         "at": 16,
+         "gives": "MO",
+         "note": "MO is the abbreviation for medical officer"
+        }
+       ]
+      },
+      {
+       "words": "circle",
+       "at": 33,
+       "gives": "O",
+       "note": "the letter O is drawn as a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician dresses in something outlandish among close relatives.",
+     "walkthrough": "'family circle' is one phrase on the surface but two separate pieces; 'in' puts the doctor only inside the family.",
+     "definitionFit": "It is the traditional Japanese robe, exotic to a British eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +714,35 @@
     "text": "The height of the French Revolution",
     "enumeration": "8"
    },
-   "solution": "MOUNTAIN"
+   "solution": "MOUNTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The height of the French Revolution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The height of the French Revolution",
+       "at": 0,
+       "note": "not the peak moment of the uprising but a physical high place, whose name was given to the radicals who sat on the top benches of the assembly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most intense period of the upheaval in France.",
+     "definitionFit": "The Mountain (La Montagne) was the extreme Jacobin party, named from its high seats in the National Convention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "height"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,6 +755,35 @@
    "clue": {
     "text": "Things we may not have found amusing?",
     "enumeration": "10"
+   },
+   "solution": "VICTORIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things we may not have found amusing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Things we may not have found amusing?",
+       "at": 0,
+       "note": "'We are not amused' is the remark credited to a British queen, so the 'we' is royal and the things are objects from her time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People recall jokes that fell flat with them.",
+     "definitionFit": "These are collectable objects from the reign of Queen Victoria, who is said to have remarked 'We are not amused'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "we"
+    }
    }
   },
   {
@@ -282,7 +804,35 @@
      }
     ]
    },
-   "solution": "OSCARWILDE"
+   "solution": "OSCARWILDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sebastian Melmoth — genius, it was declared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sebastian Melmoth — genius, it was declared",
+       "at": 0,
+       "note": "Sebastian Melmoth was a writer's alias in exile; at the New York customs he supposedly said he had nothing to declare except his genius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone named Sebastian Melmoth has been pronounced brilliant.",
+     "definitionFit": "Wilde lived in France as Sebastian Melmoth after prison, and is said to have told customs officers he had only his genius to declare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "declared"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +852,43 @@
      }
     ]
    },
-   "solution": "CHINAWARE"
+   "solution": "CHINAWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Service on board?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Feature",
+       "at": 18,
+       "gives": "CHIN",
+       "note": "the chin is one of the features of the face"
+      },
+      {
+       "words": "well -informed",
+       "at": 34,
+       "gives": "AWARE",
+       "note": "someone well-informed is aware of what is going on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An article about facilities on a ship seems knowledgeable.",
+     "walkthrough": "'board' is a dining table, not a ship, and the 'service' is the set of dishes laid on it.",
+     "definitionFit": "A dinner service of porcelain is laid on the board, an old word for table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,6 +901,49 @@
    "clue": {
     "text": "An attempt to hold one exchange percentage",
     "enumeration": "4"
+   },
+   "solution": "AGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exchange percentage",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 11,
+       "note": "to hold a thing is to have it inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An attempt",
+       "at": 0,
+       "gives": "AGO",
+       "note": "an attempt is a go, taken here with its article"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to keep a single rate of currency conversion fixed.",
+     "walkthrough": "'exchange' belongs with 'percentage' in the currency sense; it does not signal any swapping.",
+     "definitionFit": "This is the premium charged for changing one currency into another."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "exchange"
+    }
    }
   },
   {
@@ -326,8 +955,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not the least made Poe's raven",
+    "text": "\"Not the least —— made\" Poe's raven",
     "enumeration": "9"
+   },
+   "solution": "OBEISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the least —— made\" Poe's raven",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the least —— made\" Poe's raven",
+       "at": 1,
+       "note": "a quotation to complete: as Poe's bird strides into the chamber, the narrator complains that it shows no sign of respect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poe's famous bird made hardly anything.",
+     "definitionFit": "The line in Poe's The Raven is 'Not the least obeisance made he', meaning it gave no respectful bow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -342,7 +998,49 @@
     "text": "Laurel-crowned Evelyn in a carriage",
     "enumeration": "8"
    },
-   "solution": "STANHOPE"
+   "solution": "STANHOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a carriage",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "crowned",
+       "at": 7,
+       "note": "a crown sits on top, so in a down entry one piece stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Laurel",
+       "at": 0,
+       "gives": "STAN",
+       "note": "Stan Laurel was the thin half of the comedy pair Laurel and Hardy"
+      },
+      {
+       "words": "Evelyn",
+       "at": 15,
+       "gives": "HOPE",
+       "note": "Evelyn Hope is the dead girl in Robert Browning's poem of that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Evelyn rides by in triumph, wearing a victor's wreath.",
+     "walkthrough": "'Laurel-crowned' is not a wreath: the comedian's first name sits on top of the surname from Browning's poem.",
+     "definitionFit": "It is a light, open horse-drawn vehicle for one person, named after a clergyman."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Laurel"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1054,42 @@
     "text": "HM, batting for Ireland",
     "enumeration": "4"
    },
-   "solution": "ERIN"
+   "solution": "ERIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ireland",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "HM",
+       "at": 0,
+       "gives": "ER",
+       "note": "Her Majesty Queen Elizabeth signed herself ER, for Elizabeth Regina"
+      },
+      {
+       "words": "batting",
+       "at": 4,
+       "gives": "IN",
+       "note": "in cricket the side or player batting is said to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The monarch takes a turn at the crease for the Irish cricket team.",
+     "definitionFit": "This is the old poetic name for the Emerald Isle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "batting"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1109,48 @@
      }
     ]
    },
-   "solution": "STRIPTEASE"
+   "solution": "STRIPTEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 32,
+       "note": "to include something is to have it within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coloured band",
+       "at": 18,
+       "gives": "STRIPE",
+       "note": "a stripe is a band of contrasting colour"
+      },
+      {
+       "words": "drinks",
+       "at": 41,
+       "gives": "TEAS",
+       "note": "teas are cups of a hot drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show put on for a group of musicians comes with refreshments.",
+     "definitionFit": "It is a kind of show in which a performer gradually undresses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1164,45 @@
     "text": "Skilful Italian road-maker",
     "enumeration": "6"
    },
-   "solution": "ADROIT"
+   "solution": "ADROIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skilful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maker",
+       "at": 21,
+       "note": "the maker builds something new out of the given letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian",
+       "at": 8,
+       "gives": "IT"
+      },
+      {
+       "words": "road",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talented engineer from Italy builds highways.",
+     "definitionFit": "Both mean clever and deft in handling things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "maker"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1216,54 @@
     "text": "When abroad, Ray's awkward dilemma",
     "enumeration": "8"
    },
-   "solution": "QUANDARY"
+   "solution": "QUANDARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dilemma",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "When abroad",
+       "at": 0,
+       "gives": "QUAND",
+       "note": "the French word for 'when' is quand"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 19,
+         "note": "something awkward is clumsy or out of order, so letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ray's",
+         "at": 13,
+         "gives": "RAY",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ray faces a tricky predicament while travelling overseas.",
+     "walkthrough": "The comma splits 'When abroad' off as a French word; 'awkward' turns RAY into ARY.",
+     "definitionFit": "Both describe a state of not knowing which choice to make."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1277,44 @@
     "text": "Line up here for Lilac Time, say",
     "enumeration": "5"
    },
-   "solution": "QUEUE"
+   "solution": "QUEUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Line up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "QUEUE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 29,
+       "note": "to say something is to voice it, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "here for Lilac Time",
+       "at": 8,
+       "gives": "KEW",
+       "note": "Alfred Noyes's poem invites us to 'Come down to Kew in lilac-time'; Kew has London's botanic gardens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatregoers wait for tickets to the musical Lilac Time.",
+     "walkthrough": "'Lilac Time' looks like the old operetta of that title; it points instead to the flowers at Kew in Noyes's poem.",
+     "definitionFit": "To wait one behind another is to do this in British usage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lilac"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,10 +1325,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cropfamiliar to expert market-gardeners",
+    "text": "Crop familiar to expert market-gardeners",
     "enumeration": "6"
    },
-   "solution": "ONIONS"
+   "solution": "ONIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crop familiar to expert market-gardeners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crop familiar to expert market-gardeners",
+       "at": 0,
+       "note": "there is a British saying that an expert in any field knows their vegetables of one particular sort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Professional growers have long experience of one plant.",
+     "definitionFit": "To 'know your onions' is British slang for being an expert, and they are a vegetable market-gardeners grow."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "familiar"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,10 +1367,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "Due to get the drumstick instead ?-",
+    "text": "Due to get the drumstick instead?",
     "enumeration": "5"
    },
-   "solution": "OWING"
+   "solution": "OWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Due",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O WING",
+     "parts": [
+      {
+       "words": "to get the drumstick instead",
+       "at": 4,
+       "note": "a diner served the chicken's leg has had none of the other joint, and 'none' is written as a nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is somebody's turn to be served the chicken leg.",
+     "walkthrough": "Read the entry as O WING, with O as nought: no wing is served, so the drumstick comes instead.",
+     "definitionFit": "A sum that is due has still to be paid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Due"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,6 +1412,48 @@
    "length": 4,
    "clue": {
     "text": "Wrong marking in the road makes us angry"
+   },
+   "solution": "WAXY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "angry",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed within another, as a mark lies inside a lane"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the road",
+       "at": 17,
+       "gives": "WAY",
+       "note": "a way is a road or path"
+      },
+      {
+       "words": "Wrong marking",
+       "at": 0,
+       "gives": "X",
+       "note": "a cross, X, is the mark a teacher puts by a wrong answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers are infuriated by misleading paint on the highway.",
+     "definitionFit": "It is dated British slang for being in a temper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wrong"
+    }
    }
   },
   {
@@ -472,7 +1468,41 @@
     "text": "One of nine in Rome was Love",
     "enumeration": "5"
    },
-   "solution": "ERATO"
+   "solution": "ERATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of nine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in Rome was",
+       "at": 12,
+       "gives": "ERAT",
+       "note": "the Latin for 'was' is erat"
+      },
+      {
+       "words": "Love",
+       "at": 24,
+       "gives": "O",
+       "note": "a score of love in tennis is nil, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Among nine people in the Italian capital, one was called Love.",
+     "definitionFit": "She was one of the nine Muses, the one who inspired love poetry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 27,
@@ -486,7 +1516,33 @@
     "text": "So formidable was Theseus's bride",
     "enumeration": "9"
    },
-   "solution": "AMAZONIAN"
+   "solution": "AMAZONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So formidable was Theseus's bride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So formidable was Theseus's bride",
+       "at": 0,
+       "note": "Theseus married Hippolyta, queen of a race of warrior women, so the word wanted describes both her people and a fierce, powerful woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Greek hero married a rather frightening woman.",
+     "definitionFit": "Hippolyta, whom Theseus married, was an Amazon, and the adjective also describes any strong, formidable woman."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -500,7 +1556,59 @@
     "text": "Medicine for poor curate in cathedral city",
     "enumeration": "9"
    },
-   "solution": "ELECTUARY"
+   "solution": "ELECTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medicine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is placed within another, as a person is inside a town"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cathedral city",
+       "at": 28,
+       "gives": "ELY",
+       "note": "Ely is a small cathedral city in Cambridgeshire, England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 13,
+         "note": "poor can mean badly made, so letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "curate",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless clergyman living near a great church needs a remedy.",
+     "walkthrough": "'poor' rearranges CURATE as ECTUAR, and 'in' puts that inside ELY.",
+     "definitionFit": "It is an old remedy, a powder mixed with honey or syrup into a paste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 29,
@@ -511,10 +1619,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Keen-red supporter of Holy Writ",
+    "text": "Keen-eyed supporter of Holy Writ",
     "enumeration": "5"
    },
-   "solution": "EAGLE"
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen-eyed supporter of Holy Writ",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keen-eyed supporter of Holy Writ",
+       "at": 0,
+       "note": "the supporter physically holds up the Bible: many church lecterns are carved as a sharp-sighted bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alert believer champions the Bible.",
+     "definitionFit": "Church lecterns that hold the Bible are often carved in the form of this sharp-sighted bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporter"
+    }
+   }
   }
  ]
 }
