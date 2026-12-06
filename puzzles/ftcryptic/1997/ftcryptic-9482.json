@@ -46,8 +46,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "BIGAMY",
+   "1-down": "BURGLARY",
+   "2-down": "GUARDROOM",
+   "3-down": "MAIL",
+   "4-across": "IDOLATRY",
+   "5-down": "DETAINED",
+   "6-down": "LIEUTENANT",
+   "7-down": "TESSA",
+   "8-down": "YANKED",
+   "9-down": "PENAL",
+   "10-across": "REALISE",
+   "11-across": "TREASON",
+   "12-across": "LIDO",
+   "13-across": "MAGISTRATE",
+   "14-down": "PETTYTHEFT",
+   "15-across": "RIOTER",
+   "16-across": "PEANUTS",
+   "17-down": "TREACHERY",
+   "18-down": "CLEANSER",
+   "19-down": "STOREYED",
+   "21-across": "INCEST",
+   "22-down": "NAUSEA",
+   "23-down": "BOBBY",
+   "24-across": "ARBITRATOR",
+   "25-down": "BANTU",
+   "26-across": "SCAR",
+   "27-down": "NICK",
+   "28-across": "SINNERS",
+   "29-across": "BRIBERY",
+   "30-across": "ADULTERY",
+   "31-across": "OKAYED"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +100,34 @@
     "text": "*Large girl!",
     "enumeration": "6"
    },
-   "solution": "BIGAMY"
+   "solution": "BIGAMY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Large",
+       "at": 1,
+       "gives": "BIG",
+       "note": "large means big"
+      },
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "AMY",
+       "note": "Amy is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the crime of marrying someone while already married to another person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +141,35 @@
     "text": "*New arrangements bug Larry",
     "enumeration": "8"
    },
-   "solution": "BURGLARY"
+   "solution": "BURGLARY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New arrangements",
+       "at": 1,
+       "note": "a new arrangement of letters puts them in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bug Larry",
+       "at": 18,
+       "note": "all eight letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Larry is annoyed by a change of plan.",
+     "definitionFit": "It is the crime of breaking into a building to steal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +183,48 @@
     "text": "*Watch dock going up",
     "enumeration": "9"
    },
-   "solution": "GUARDROOM"
+   "solution": "GUARDROOM",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Watch",
+       "at": 1,
+       "gives": "GUARD",
+       "note": "to watch over something is to guard it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going up",
+         "at": 12,
+         "note": "in a down clue, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dock",
+         "at": 7,
+         "gives": "MOOR",
+         "note": "to dock a boat is to moor it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to look on as a harbour is built.",
+     "walkthrough": "'going up' turns MOOR into ROOM.",
+     "definitionFit": "It is where prisoners are held under military watch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +238,47 @@
     "text": "After a month in France left post",
     "enumeration": "4"
    },
-   "solution": "MAIL"
+   "solution": "MAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "post",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after sets the order, with one part following another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month in France",
+       "at": 6,
+       "gives": "MAI",
+       "note": "mai is the French word for May"
+      },
+      {
+       "words": "left",
+       "at": 24,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody quit a job following four weeks abroad.",
+     "definitionFit": "Both words name the letters and parcels that are delivered; 'post' is the usual British term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +292,54 @@
     "text": "*I do go round US city",
     "enumeration": "8"
    },
-   "solution": "IDOLATRY"
+   "solution": "IDOLATRY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 9,
+       "note": "round means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I do",
+         "at": 1,
+         "gives": "IDO",
+         "note": "taken as written"
+        },
+        {
+         "words": "go",
+         "at": 6,
+         "gives": "TRY",
+         "note": "a go is a try, an attempt"
+        }
+       ]
+      },
+      {
+       "words": "US city",
+       "at": 15,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist says they really do tour an American city.",
+     "definitionFit": "It is the worship of false gods, an offence against the Ten Commandments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +353,52 @@
     "text": "*Surrounding part-time soldiers in action",
     "enumeration": "8"
    },
-   "solution": "DETAINED"
+   "solution": "DETAINED",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Surrounding",
+       "at": 1,
+       "note": "surrounding means going around, so one part encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 35,
+       "gives": "DEED",
+       "note": "an action is a deed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "part-time soldiers",
+         "at": 13,
+         "gives": "TA",
+         "note": "the TA was the Territorial Army, Britain's volunteer reserve"
+        },
+        {
+         "words": "in",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enemy encircles reservists on the battlefield.",
+     "definitionFit": "It describes a suspect held in police custody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "action"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +412,54 @@
     "text": "*Place article in marquee",
     "enumeration": "10"
    },
-   "solution": "LIEUTENANT"
+   "solution": "LIEUTENANT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Place",
+       "at": 1,
+       "gives": "LIEU",
+       "note": "lieu means place, as in 'in lieu of'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in says one part is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "marquee",
+         "at": 18,
+         "gives": "TENT",
+         "note": "a marquee is a large tent used for parties and shows"
+        },
+        {
+         "words": "article",
+         "at": 7,
+         "gives": "AN",
+         "note": "an is an indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to put an item inside a big tent.",
+     "definitionFit": "It is a police rank, notably in American forces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +473,42 @@
     "text": "Advantage when standing up girl",
     "enumeration": "5"
    },
-   "solution": "TESSA"
+   "solution": "TESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when standing up",
+       "at": 10,
+       "note": "in a down clue, standing up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Advantage",
+       "at": 0,
+       "gives": "ASSET",
+       "note": "an advantage is an asset"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something to be gained by failing to turn up for a date.",
+     "definitionFit": "It is a female name, short for Theresa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +522,41 @@
     "text": "Pulled key and turned",
     "enumeration": "6"
    },
-   "solution": "YANKED"
+   "solution": "YANKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 15,
+       "note": "turned means twisted about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "key and",
+       "at": 7,
+       "note": "all six letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone struggles with a lock, tugging at the key and twisting it.",
+     "definitionFit": "To tug something sharply is to yank it, and both words are in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +570,35 @@
     "text": "*Write to Capone",
     "enumeration": "5"
    },
-   "solution": "PENAL"
+   "solution": "PENAL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Write",
+       "at": 1,
+       "gives": "PEN",
+       "note": "to pen a letter is to write it"
+      },
+      {
+       "words": "Capone",
+       "at": 10,
+       "gives": "AL",
+       "note": "Al Capone was the Chicago gangster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to send a letter to a Chicago gangster.",
+     "definitionFit": "It is an adjective for anything to do with legal punishment, such as a prison colony."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +612,53 @@
     "text": "Cash genuine one dollar note",
     "enumeration": "7"
    },
-   "solution": "REALISE"
+   "solution": "REALISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "genuine",
+       "at": 5,
+       "gives": "REAL",
+       "note": "genuine means real"
+      },
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "dollar",
+       "at": 17,
+       "gives": "S",
+       "note": "the dollar sign is an S with a stroke through it"
+      },
+      {
+       "words": "note",
+       "at": 24,
+       "gives": "E",
+       "note": "E is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is holding real money: a single one-dollar bill.",
+     "definitionFit": "To cash an asset is to convert it into money, as when an investor sells shares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +672,54 @@
     "text": "*Starts talking on purpose",
     "enumeration": "7"
    },
-   "solution": "TREASON"
+   "solution": "TREASON",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on sets one part directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Starts",
+         "at": 1,
+         "note": "what a word starts with is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "talking",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "purpose",
+       "at": 19,
+       "gives": "REASON",
+       "note": "a purpose is a reason for doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody deliberately begins to speak.",
+     "walkthrough": "'Starts' takes the T of 'talking'. 'on purpose' has to be split: 'on' only joins that T to the word for purpose.",
+     "definitionFit": "It is the crime of betraying one's country or sovereign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +733,42 @@
     "text": "Somewhere people swim that's top-hole!",
     "enumeration": "4"
    },
-   "solution": "LIDO"
+   "solution": "LIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhere people swim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "top",
+       "at": 29,
+       "gives": "LID",
+       "note": "a lid is the top of a jar or box"
+      },
+      {
+       "words": "hole",
+       "at": 33,
+       "gives": "O",
+       "note": "the letter O is round like a hole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned chap declares a swimming spot to be absolutely first-rate.",
+     "walkthrough": "'Top-hole' is dated British slang for excellent; here it splits at the hyphen into two parts.",
+     "definitionFit": "It is a British word for an open-air public pool, or a bathing beach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "top-hole"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +782,54 @@
     "text": "*Treats injured wise men first",
     "enumeration": "10"
    },
-   "solution": "MAGISTRATE"
+   "solution": "MAGISTRATE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 25,
+       "note": "first says which part leads, whatever the printed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wise men",
+       "at": 16,
+       "gives": "MAGI",
+       "note": "the Magi are the three wise men of the Nativity story"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "injured",
+         "at": 8,
+         "note": "injured means damaged, so the letters are knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Treats",
+         "at": 1
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic tends to hurt sages before anyone else.",
+     "walkthrough": "'injured' makes STRATE from 'Treats', and 'first' moves the wise men to the front.",
+     "definitionFit": "It is an official who judges minor cases in a lower court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Treats"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +849,35 @@
      }
     ]
    },
-   "solution": "PETTYTHEFT"
+   "solution": "PETTYTHEFT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unimportant",
+       "at": 1,
+       "gives": "PETTY",
+       "note": "unimportant matters are petty"
+      },
+      {
+       "words": "pink paper",
+       "at": 13,
+       "gives": "THEFT",
+       "note": "the Financial Times, known by its initials with 'the', is printed on pink paper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The pink paper is the one this crossword was printed in.",
+     "definitionFit": "It is the crime of stealing things of little value."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +891,60 @@
     "text": "*Writer missing point about love",
     "enumeration": "6"
    },
-   "solution": "RIOTER"
+   "solution": "RIOTER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 8,
+         "note": "missing means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Writer",
+         "at": 1
+        },
+        {
+         "words": "point",
+         "at": 16,
+         "gives": "W",
+         "note": "W is west, a point of the compass"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 28,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, shown as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author fails to understand what romance means.",
+     "walkthrough": "'missing' removes W to leave RITER, which goes 'about' the O.",
+     "definitionFit": "It is someone who breaks the law by joining in violent public disorder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +958,40 @@
     "text": "Sean put out something to eat",
     "enumeration": "7"
    },
-   "solution": "PEANUTS"
+   "solution": "PEANUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to eat",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean wrong or disordered, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sean put",
+       "at": 0,
+       "note": "all seven letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sean laid out some food.",
+     "definitionFit": "These are a common snack, often salted and roasted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +1005,54 @@
     "text": "*Make note during essay",
     "enumeration": "9"
    },
-   "solution": "TREACHERY"
+   "solution": "TREACHERY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 11,
+       "note": "during means in the course of, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "essay",
+       "at": 18,
+       "gives": "TRY",
+       "note": "to essay something is to try it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Make",
+         "at": 1,
+         "gives": "REACH",
+         "note": "to make a place or target is to reach it, as in 'make the summit'"
+        },
+        {
+         "words": "note",
+         "at": 6,
+         "gives": "E",
+         "note": "E is a note of the musical scale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student jots something down while writing a composition.",
+     "definitionFit": "It is betrayal of trust, a serious form of wrongdoing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "essay"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +1066,41 @@
     "text": "Lens care involved dirt remover",
     "enumeration": "8"
    },
-   "solution": "CLEANSER"
+   "solution": "CLEANSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dirt remover",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 10,
+       "note": "involved means tangled or complicated, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lens care",
+       "at": 0,
+       "note": "all eight letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looking after one's glasses called for a cleaning product.",
+     "definitionFit": "It is a product that takes grime off skin or surfaces."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +1114,59 @@
     "text": "Possibly destroy about a quarter having floors",
     "enumeration": "8"
    },
-   "solution": "STOREYED"
+   "solution": "STOREYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having floors",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly suggests one of several forms the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "destroy",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "a quarter",
+       "at": 23,
+       "gives": "E",
+       "note": "E is east, one of the four quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps someone will wreck some twenty-five per cent of a building with several levels.",
+     "walkthrough": "'Possibly' rearranges 'destroy', and 'about' puts the result around E.",
+     "definitionFit": "A building's storeys are its levels, so the adjective describes one with levels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,6 +1179,68 @@
    "clue": {
     "text": "Foolishly a politician rejected it in Ely",
     "enumeration": "7"
+   },
+   "solution": "EMPTILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolishly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in says one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ely",
+       "at": 38
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a politician",
+         "at": 10,
+         "gives": "MP",
+         "note": "an MP is a Member of Parliament"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rejected",
+           "at": 23,
+           "note": "rejected means sent back, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it",
+           "at": 32
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician unwisely turned something down in an English cathedral city.",
+     "walkthrough": "'rejected' turns only 'it', giving TI; 'in' then places MPTI inside Ely, a small cathedral city in Cambridgeshire.",
+     "definitionFit": "An empty remark is vacuous or senseless, so speaking in that manner is speaking without sense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rejected"
+    }
    }
   },
   {
@@ -360,7 +1255,37 @@
     "text": "*At home in France, that is",
     "enumeration": "6"
    },
-   "solution": "INCEST"
+   "solution": "INCEST",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 1,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "in France, that is",
+       "at": 9,
+       "gives": "CEST",
+       "note": "a French speaker says c'est for 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels at home, specifically in France.",
+     "walkthrough": "The comma misleads: 'in France' tells you to put 'that is' into French.",
+     "definitionFit": "It is the crime of sexual relations between close family members."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1299,58 @@
     "text": "Poor Una takes salt water for sickness",
     "enumeration": "6"
    },
-   "solution": "NAUSEA"
+   "solution": "NAUSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sickness",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "takes means acquires, so one part has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "poor means in bad shape, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Una",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "salt water",
+       "at": 15,
+       "gives": "SEA",
+       "note": "the sea is salt water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unwell Una drinks brine as a remedy.",
+     "walkthrough": "'Poor' rearranges 'Una' to NAU, which 'takes' the sea after it.",
+     "definitionFit": "It is the queasy feeling of wanting to vomit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1364,35 @@
     "text": "*Bounce past",
     "enumeration": "5"
    },
-   "solution": "BOBBY"
+   "solution": "BOBBY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bounce",
+       "at": 1,
+       "gives": "BOB",
+       "note": "to bob is to bounce up and down"
+      },
+      {
+       "words": "past",
+       "at": 8,
+       "gives": "BY",
+       "note": "to go by is to go past"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is British slang for a police officer, after Sir Robert Peel, who founded London's force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1406,57 @@
     "text": "*Narrator with no name takes part",
     "enumeration": "10"
    },
-   "solution": "ARBITRATOR"
+   "solution": "ARBITRATOR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 23,
+       "note": "takes means takes in, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no",
+         "at": 10,
+         "note": "with no means lacking, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Narrator",
+         "at": 1
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "part",
+       "at": 29,
+       "gives": "BIT",
+       "note": "a part of something is a bit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anonymous storyteller joins in.",
+     "walkthrough": "'with no' removes the first N to leave ARRATOR, which 'takes' the word for part inside.",
+     "definitionFit": "It is someone appointed to settle a legal dispute outside court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1470,41 @@
     "text": "Forbid union with Africans",
     "enumeration": "5"
    },
-   "solution": "BANTU"
+   "solution": "BANTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Africans",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forbid",
+       "at": 0,
+       "gives": "BAN",
+       "note": "to forbid something is to ban it"
+      },
+      {
+       "words": "union",
+       "at": 7,
+       "gives": "TU",
+       "note": "TU is the abbreviation for trade union"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An edict outlaws marrying people from a certain continent.",
+     "definitionFit": "It is the name for a large group of peoples of central and southern parts of that continent, the same in the plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1518,42 @@
     "text": "Result of cutting some of his carnations",
     "enumeration": "4"
    },
-   "solution": "SCAR"
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of cutting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some of",
+       "at": 18,
+       "note": "some of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his carnations",
+       "at": 26,
+       "gives": "SCAR",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener surveys what came of snipping a few flowers.",
+     "definitionFit": "A cut in the skin often heals to leave a lasting mark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1567,63 @@
     "text": "*After turning in cook loses spectacles",
     "enumeration": "4"
    },
-   "solution": "NICK"
+   "solution": "NICK",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "After turning",
+         "at": 1,
+         "note": "once something has been turned round, it reads backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses",
+         "at": 23,
+         "note": "loses means no longer has, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cook",
+         "at": 18
+        },
+        {
+         "words": "spectacles",
+         "at": 29,
+         "gives": "OO",
+         "note": "two round letters side by side look like a pair of glasses; a pair of spectacles is also cricket slang for two scores of nought"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef goes to bed and mislays their glasses.",
+     "walkthrough": "'Turning in' looks like going to bed, but 'After turning' acts on 'in', and 'loses' strips the glasses from 'cook'.",
+     "definitionFit": "It is British slang for a prison or police station, and as a verb means to steal or to arrest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 28,
@@ -458,7 +1637,43 @@
     "text": "*Shot on board",
     "enumeration": "7"
    },
-   "solution": "SINNERS"
+   "solution": "SINNERS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "on is used as in aboard, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 9,
+       "gives": "SS",
+       "note": "on board means within a ship, and SS is the abbreviation for steamship"
+      },
+      {
+       "words": "Shot",
+       "at": 1,
+       "gives": "INNER",
+       "note": "an inner is a shot that hits the target's ring next to the bull's-eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been gunned down on a ship.",
+     "definitionFit": "They are people who do wrong in moral or religious terms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shot"
+    }
+   }
   },
   {
    "number": 29,
@@ -472,7 +1687,52 @@
     "text": "*Tease Elizabeth by going outside",
     "enumeration": "7"
    },
-   "solution": "BRIBERY"
+   "solution": "BRIBERY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going outside",
+       "at": 20,
+       "note": "going outside means one part wraps around the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by",
+       "at": 17
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Tease",
+         "at": 1,
+         "gives": "RIB",
+         "note": "to tease or make fun of someone is to rib them"
+        },
+        {
+         "words": "Elizabeth",
+         "at": 7,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, the Queen's royal cipher"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody taunts Elizabeth by stepping out of doors.",
+     "definitionFit": "It is the crime of offering money or favours to influence someone corruptly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 30,
@@ -486,7 +1746,54 @@
     "text": "*Naughty Audrey, will embrace 6 briefly",
     "enumeration": "8"
    },
-   "solution": "ADULTERY"
+   "solution": "ADULTERY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will embrace",
+       "at": 17,
+       "note": "to embrace is to hold in one's arms, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Naughty",
+         "at": 1,
+         "note": "naughty means badly behaved, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Audrey",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "6 briefly",
+       "at": 30,
+       "gives": "LT",
+       "note": "6 points to the answer at 6 down, and briefly asks for its usual two-letter abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wicked Audrey is going to hug half a dozen people for a moment.",
+     "walkthrough": "'Naughty' turns 'Audrey' into ADUERY, and 'will embrace' wraps that round LT. The 6 is a reference to another clue's answer.",
+     "definitionFit": "It is a married person's infidelity, a wrong that is grounds for divorce."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
+   }
   },
   {
    "number": 31,
@@ -500,7 +1807,64 @@
     "text": "Job Centre wants lady editor given approval",
     "enumeration": "6"
    },
-   "solution": "OKAYED"
+   "solution": "OKAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given approval",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "wants",
+       "at": 11,
+       "note": "wants means needs, so one part must have the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "Centre",
+         "at": 4,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Job",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "lady",
+       "at": 17,
+       "gives": "KAY",
+       "note": "Kay is a woman's name"
+      },
+      {
+       "words": "editor",
+       "at": 22,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employment office is seeking an approved woman to run a publication.",
+     "walkthrough": "'Job Centre' is a British state employment office; here 'Centre' picks out the O of 'Job', and 'wants' adds the rest.",
+     "definitionFit": "Something that gets the green light has been authorised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Centre"
+    }
+   }
   }
  ]
 }
