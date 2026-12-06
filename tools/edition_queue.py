@@ -687,6 +687,7 @@ import plan_fork
 import plan_saved
 import refetch_purge
 import scan_queue
+import solution_serving
 import vlm_reader
 
 # vlm_asks.log read once, then by its appended lines (a plan pass parsed it whole ~45 times, ~900 MB).
@@ -2016,6 +2017,7 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
             gone += 1
     scans, reads = hold_refusal_rereads(scans, reads, out)
     scans, reads = hold_low_yield_eras(scans, reads, out)
+    scans, reads = solution_serving.tag(scans, reads)
     ended = time.monotonic()
     if out is not None and ended - began >= SLOW_PLAN:
         out.append(slow_plan_note(took, ended, began))
@@ -2925,7 +2927,10 @@ def by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()
     out = first + [u for u in out if not str(u.get("rel", "")).startswith(sol)] if first else out
     # The pages of puzzles whose hints wait to be redone (and the scans of those pages) lead: the burn cannot
     # touch such a puzzle until its page is re-read. 12-04: "annotation asked" rereads stood at 16,665 of 29,775.
-    return (sorted(out, key=lambda u: (u.get("paper"), u.get("rel")) not in _REDO) if _REDO else out)
+    out = sorted(out, key=lambda u: (u.get("paper"), u.get("rel")) not in _REDO) if _REDO else out
+    # The units of editions printing the solution of a filed puzzle that lacks its answers lead everything (Paul 12-06),
+    # ahead of the Jumbo units, "annotation asked" and _REDO; stable, the order within each group stands.
+    return sorted(out, key=lambda u: not solution_unit(u))
 
 
 def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()):
@@ -3822,7 +3827,14 @@ def newest_first(unit):
     Such a unit is never held back as a backlog's (queue's `fed`) nor as a
     whole-corpus re-read (fa.BLANKET) behind more urgent work: it is the
     most urgent there is, so its scan is not starved by ready older reads."""
-    return unit["rank"] != 0 and unit["paper"] in newest_first_papers()
+    return solution_unit(unit) or unit["rank"] != 0 and unit["paper"] in newest_first_papers()
+
+
+def solution_unit(unit):
+    """Whether `unit` (a scan or read) is of an edition that prints the solution of a filed puzzle still lacking
+    answers (solution_serving.tag's "serves"). Paul 12-06: scan reading is for getting solutions: such a unit leads
+    the plan (by_urgency) and no cap or share holds it back (non_times_unit, fix_held, the reason cap, newest_first)."""
+    return bool(unit.get("serves"))
 
 
 #: How often (seconds) the Trove articles are planned again: stat-ing
@@ -3954,7 +3966,7 @@ def non_times_unit(unit, times_papers):
     """Whether `unit` is a scan or read of a paper outside the CT_NEWEST_FIRST set `times_papers` and
     outside the Listener's and Trove's own pools (fetches are no scan or read)."""
     return (unit["kind"] in ("scan", "read") and unit["paper"] not in times_papers
-            and unit["paper"] not in ("listener", "trove"))
+            and unit["paper"] not in ("listener", "trove") and not solution_unit(unit))
 
 
 def times_startable(times_reasons, taken, reason_live, cap):
@@ -5670,7 +5682,7 @@ class _SlotBalancer:
 
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
-        return (self.idle_relax < 2 and reads_class(v) == "fix" and self.fix_live >= self.fix_quota
+        return (self.idle_relax < 2 and reads_class(v) == "fix" and not solution_unit(v) and self.fix_live >= self.fix_quota
                 and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
                                self.fix_exploring))
 
@@ -6096,7 +6108,7 @@ class _RankPicker:
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
-            if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not self.fill_bypass(u)
+            if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not self.fill_bypass(u)
                     and self.reason_live.get(u["reason"], 0) >= low_yield_cap(u["reason"], self.reason_cap, self.vlm_busy()) and self.others_wait(u["reason"])):
                 self.reason_capped.append((self.reason_live.get(u["reason"], 0), u["reason"]))
                 self.gate_hits["reason cap"] = self.gate_hits.get("reason cap", 0) + 1
