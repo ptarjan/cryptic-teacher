@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "VOLUBLE",
    "1-down": "VIBRATORS",
@@ -52,6 +52,9 @@
    "20-across": "QUAIL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,10 +65,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Book, otherwise blue, with — plenty to say",
+    "text": "Book, otherwise blue, with plenty to say",
     "enumeration": "7"
    },
-   "solution": "VOLUBLE"
+   "solution": "VOLUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with plenty to say",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "VOL",
+       "note": "vol is short for volume, a book"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "otherwise",
+         "at": 6,
+         "note": "otherwise means in another way, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-winded book that would be gloomy or smutty if it were not so talkative.",
+     "definitionFit": "A person who talks fluently and at length always has a lot to say."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +126,40 @@
     "text": "They shake us with roast rib, v. badly cooked",
     "enumeration": "9"
    },
-   "solution": "VIBRATORS"
+   "solution": "VIBRATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They shake us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly cooked",
+       "at": 33,
+       "note": "badly cooked food is a mess, so the letters end up mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roast rib, v.",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cooks upset their diners with very poorly prepared meat.",
+     "definitionFit": "They are devices that make things tremble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shake"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +179,28 @@
      }
     ]
    },
-   "solution": "LOOKOUT"
+   "solution": "LOOKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watchman",
+      "at": 0,
+      "meaning": "a person posted to keep watch"
+     },
+     {
+      "text": "beware",
+      "at": 10,
+      "meaning": "a warning shout to take care"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person on watch is a lookout; as two words it is the cry that warns someone to be careful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,10 +211,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fathead, getting chewed out .in N. America …",
+    "text": "Fathead, getting chewed out in N. America …",
     "enumeration": "9"
    },
-   "solution": "BUTTERNUT"
+   "solution": "BUTTERNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting chewed out in N. America",
+      "at": 9,
+      "note": "loosely describes something eaten out there, on that continent"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fat",
+       "at": 0,
+       "gives": "BUTTER",
+       "note": "butter is a fat"
+      },
+      {
+       "words": "head",
+       "at": 3,
+       "gives": "NUT",
+       "note": "nut is slang for the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot is being told off by an American boss.",
+     "walkthrough": "'Fathead' must be split into 'fat' and 'head', and 'chewed out', American slang for scolded, here means eaten out in America.",
+     "definitionFit": "It is the edible fruit of a North American walnut tree, so it is chewed out there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chewed"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,10 +262,45 @@
    },
    "length": 4,
    "clue": {
-    "text": ". therefore goes into",
+    "text": "… therefore goes into 26",
     "enumeration": "4"
    },
-   "solution": "ERGO"
+   "solution": "ERGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "therefore",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "goes into",
+       "at": 12,
+       "note": "what goes into something is found inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "26",
+       "at": 22,
+       "gives": "UNDERGONE",
+       "note": "this is the solution to 26 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum in division: the number must divide exactly into twenty-six.",
+     "definitionFit": "It is the Latin for 'hence', used in English to draw a conclusion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "26"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,10 +311,82 @@
    },
    "length": 7,
    "clue": {
-    "text": "A non-starter in the race-odd fit of temper",
+    "text": "A non-starter in the race — odd fit of temper",
     "enumeration": "7"
    },
-   "solution": "TANTRUM"
+   "solution": "TANTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fit of temper",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "one piece sits within another, as the word says"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the race",
+         "at": 17,
+         "gives": "TT",
+         "note": "the TT (Tourist Trophy) is a motorcycle race on the Isle of Man"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "starter",
+             "at": 6,
+             "note": "a starter comes at the beginning, so only an opening letter is wanted"
+            }
+           ],
+           "parts": [
+            {
+             "words": "non",
+             "at": 2
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "odd",
+       "at": 28,
+       "gives": "RUM",
+       "note": "rum is a British word for strange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who never left the starting line has a strange outburst.",
+     "walkthrough": "The hyphen in 'non-starter' must be broken: 'starter' picks the N of 'non', and 'in' puts AN inside TT.",
+     "definitionFit": "It is a childish outburst of rage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "non-starter"
+    }
+   }
   },
   {
    "number": 5,
@@ -161,7 +406,43 @@
      }
     ]
    },
-   "solution": "TOMBOWLING"
+   "solution": "TOMBOWLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crewman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 8,
+       "gives": "TOM",
+       "note": "Tom Brown is the schoolboy hero of Tom Brown's School Days"
+      },
+      {
+       "words": "taking over",
+       "at": 14,
+       "gives": "BOWLING",
+       "note": "in cricket, the player taking an over delivers its six balls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor called Brown assumes command of the ship.",
+     "walkthrough": "An over in cricket is a set of six balls delivered from one end, so 'taking over' has nothing to do with command.",
+     "definitionFit": "He is the dead sailor lamented in Charles Dibdin's sea song, 'the darling of our crew'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 6,
@@ -172,10 +453,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A set-back in the Hall of Fame, perhaps?-",
+    "text": "A set-back in the Hall of Fame, perhaps?",
     "enumeration": "5"
    },
-   "solution": "NICHE"
+   "solution": "NICHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A set-back in the Hall of Fame, perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A set-back in the Hall of Fame, perhaps?",
+       "at": 0,
+       "note": "the set-back is not a misfortune but a place set back into the wall, where a statue might stand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a recess set back into a wall, such as might hold the statue of a famous person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set-back"
+    }
+   }
   },
   {
    "number": 7,
@@ -189,7 +497,34 @@
     "text": "His employment is in a way permanent",
     "enumeration": "7"
    },
-   "solution": "RAILMAN"
+   "solution": "RAILMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His employment is in a way permanent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His employment is in a way permanent",
+       "at": 0,
+       "note": "the permanent way is the British term for a train track and its bed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The permanent way is the track that trains run on, so his job is there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 8,
@@ -200,10 +535,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Crafty writer ?",
+    "text": "Crafty writer?",
     "enumeration": "5"
    },
-   "solution": "MASON"
+   "solution": "MASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crafty writer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crafty writer?",
+       "at": 0,
+       "note": "the writer is the author of The Four Feathers, whose surname is a craftsman's trade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A. E. W. Mason wrote The Four Feathers, and his surname suggests a craftsman, or a member of the Craft of freemasonry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Crafty"
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +578,40 @@
    "clue": {
     "text": "Loudly disapprove way to push up sales?"
    },
-   "solution": "BOOST"
+   "solution": "BOOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "push up sales",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Loudly disapprove",
+       "at": 0,
+       "gives": "BOO",
+       "note": "to boo is to show disapproval noisily, as a theatre audience may"
+      },
+      {
+       "words": "way",
+       "at": 18,
+       "gives": "ST",
+       "note": "a way is a street, shortened to St"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could jeering at a product be a clever marketing method?",
+     "definitionFit": "To increase trade by promotion or advertising is to give it a lift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -236,7 +631,31 @@
      }
     ]
    },
-   "solution": "GAMECHIPS"
+   "solution": "GAMECHIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murphy's thin",
+      "at": 0,
+      "meaning": "murphy is slang for a potato, here in the thin fried slices served with roast pheasant and the like"
+     },
+     {
+      "text": "counters at the tables",
+      "at": 17,
+      "meaning": "the tokens used for betting in a casino"
+     }
+    ],
+    "explanation": {
+     "surface": "A skinny man called Murphy stands by the counters.",
+     "definitionFit": "Thin fried potato slices traditionally accompany roast birds such as pheasant; the casino's plastic tokens could bear the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Murphy's"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +669,39 @@
     "text": "Wader injured at cove",
     "enumeration": "6"
    },
-   "solution": "AVOCET"
+   "solution": "AVOCET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "injured",
+       "at": 6,
+       "note": "something injured is damaged, so the letters are knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at cove",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wading bird, or a paddler, is hurt in a small bay.",
+     "definitionFit": "This long-legged black and white bird, with an upturned bill, feeds in shallow water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +712,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "-Terrorist, or a 7 at work on the undercarriage ?",
+    "text": "Terrorist, or a 7 at work on the undercarriage?",
     "enumeration": "5-3",
     "separators": [
      {
@@ -270,7 +721,31 @@
      }
     ]
    },
-   "solution": "BOGEYMAN"
+   "solution": "BOGEYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terrorist",
+      "at": 0,
+      "meaning": "one who terrifies, such as the figure used to frighten children"
+     },
+     {
+      "text": "a 7 at work on the undercarriage",
+      "at": 14,
+      "meaning": "7 down is a railway worker, and a railway carriage's wheeled undercarriage has a name that can also be spelt with a Y"
+     }
+    ],
+    "explanation": {
+     "surface": "A saboteur, or perhaps a worker, is underneath the vehicle.",
+     "definitionFit": "The frightening figure strikes terror into children; a bogey, or bogie, is a train's wheeled undercarriage, so a worker on one fits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Terrorist"
+    }
+   }
   },
   {
    "number": 13,
@@ -284,7 +759,34 @@
     "text": "Mummy's late for the study group!",
     "enumeration": "10"
    },
-   "solution": "EGYPTOLOGY"
+   "solution": "EGYPTOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mummy's late for the study group!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mummy's late for the study group!",
+       "at": 0,
+       "note": "the mummy is an embalmed body, and late means dead, so the group studies the ancient dead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Students of the ancient Nile civilisation examine mummies, who are certainly 'late' in the sense of dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mummy's"
+    }
+   }
   },
   {
    "number": 14,
@@ -298,7 +800,37 @@
     "text": "Frequently there's no end to such multiples",
     "enumeration": "5"
    },
-   "solution": "OFTEN"
+   "solution": "OFTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frequently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OF TEN",
+     "parts": [
+      {
+       "words": "there's no end to such multiples",
+       "at": 11,
+       "note": "the numbers 10, 20, 30 and so on run on for ever, and this says what they are multiples of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A run of repeated quantities commonly goes on for ever.",
+     "walkthrough": "'No end' looks like an instruction to drop a last letter, but it only says the series of numbers is infinite.",
+     "definitionFit": "Both words mean many times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 15,
@@ -318,7 +850,34 @@
      }
     ]
    },
-   "solution": "GOLFLINKS"
+   "solution": "GOLFLINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the Colonel was a 12 of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the Colonel was a 12 of course",
+       "at": 0,
+       "note": "Colonel Bogey was the imaginary opponent players measured their scores against, and 'of course' refers to a sporting course"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Colonel Bogey was an imaginary player whose score set the standard for each hole on the course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +891,48 @@
     "text": "Sweet drink on the rocks",
     "enumeration": "9"
    },
-   "solution": "LIQUORICE"
+   "solution": "LIQUORICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "in a down entry, one piece rests on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 6,
+       "gives": "LIQUOR",
+       "note": "liquor is strong alcoholic drink"
+      },
+      {
+       "words": "the rocks",
+       "at": 15,
+       "gives": "ICE",
+       "note": "rocks are ice cubes in a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sugary cocktail is served over ice.",
+     "definitionFit": "This chewy black confectionery is a sweet, the British word for candy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,7 +946,34 @@
     "text": "The way to get out of an investment",
     "enumeration": "9"
    },
-   "solution": "SALLYPORT"
+   "solution": "SALLYPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way to get out of an investment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The way to get out of an investment",
+       "at": 0,
+       "note": "an investment is also the surrounding of a fortress by a besieging army, and the defenders need an exit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the opening in a fortress from which besieged troops rush out to attack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 18,
@@ -366,7 +993,43 @@
      }
     ]
    },
-   "solution": "SAFETYPIN"
+   "solution": "SAFETYPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hidden point of this",
+      "at": 0,
+      "note": "the clue says that this object's point is kept covered, rather than naming the object"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "defensive",
+       "at": 21,
+       "gives": "SAFETY",
+       "note": "defensive play, as in snooker, is safety play"
+      },
+      {
+       "words": "chess tactic",
+       "at": 31,
+       "gives": "PIN",
+       "note": "a pin stops a chess piece from moving because it would expose a more valuable one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player wonders about the secret purpose of a cautious move.",
+     "definitionFit": "Its sharp end is covered by a guard when the fastener is closed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 19,
@@ -377,10 +1040,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fuel-carrier shot King Bashan",
+    "text": "Fuel-carrier shot King of Bashan",
     "enumeration": "7"
    },
-   "solution": "FIREDOG"
+   "solution": "FIREDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel-carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "shot",
+       "at": 13,
+       "gives": "FIRED",
+       "note": "to have shot a gun is to have fired it"
+      },
+      {
+       "words": "King of Bashan",
+       "at": 18,
+       "gives": "OG",
+       "note": "Og is the giant king of Bashan in the Old Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tanker driver or coalman has assassinated a biblical monarch.",
+     "definitionFit": "It is an andiron, a metal support that holds burning logs in a hearth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Fuel-carrier"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1091,29 @@
     "text": "Bird appears to flinch",
     "enumeration": "5"
    },
-   "solution": "QUAIL"
+   "solution": "QUAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a small game bird related to the partridge"
+     },
+     {
+      "text": "to flinch",
+      "at": 13,
+      "meaning": "to shrink back in fear"
+     }
+    ],
+    "explanation": {
+     "surface": "A nervous bird seems to start in fear.",
+     "definitionFit": "The small game bird shares its name with a verb meaning to shrink back in fear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -405,10 +1124,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Iceland's parliament has thing, about money",
+    "text": "Iceland's parliament has a thing, about money",
     "enumeration": "7"
    },
-   "solution": "ALTHING"
+   "solution": "ALTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iceland's parliament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a thing",
+       "at": 25,
+       "gives": "ATHING",
+       "note": "taken as written"
+      },
+      {
+       "words": "money",
+       "at": 40,
+       "gives": "L",
+       "note": "L stands for pound or pounds, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Icelandic politicians are obsessed with cash.",
+     "definitionFit": "The national assembly in Reykjavik, founded in 930, has this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1182,34 @@
     "text": "For which the ringer calls the tune",
     "enumeration": "8"
    },
-   "solution": "CARILLON"
+   "solution": "CARILLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For which the ringer calls the tune",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For which the ringer calls the tune",
+       "at": 0,
+       "note": "the ringer is someone playing bells, so calling the tune means choosing the melody they chime"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a set of tower bells on which melodies are played, so a ringer chooses the music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "calls"
+    }
+   }
   },
   {
    "number": 22,
@@ -433,10 +1220,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "A bit of comfort a merry man did not crave",
+    "text": "A bit of comfort a merryman did not crave",
     "enumeration": "5"
    },
-   "solution": "CRUMB"
+   "solution": "CRUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of comfort",
+      "at": 0,
+      "meaning": "a tiny amount of consolation is proverbially described as this"
+     },
+     {
+      "text": "a merryman did not crave",
+      "at": 17,
+      "meaning": "in Gilbert and Sullivan's The Yeomen of the Guard, the lovesick jester of the song would neither sup nor eat even a morsel"
+     }
+    ],
+    "explanation": {
+     "surface": "A cheerful fellow has no need of consolation.",
+     "definitionFit": "A tiny consolation is a crumb of comfort; Gilbert's lovelorn merryman 'craved no crumb' as he sighed for a lady."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "merryman"
+    }
+   }
   },
   {
    "number": 23,
@@ -450,7 +1260,51 @@
     "text": "Grub penetrates right into volcanic rock",
     "enumeration": "5"
    },
-   "solution": "LARVA"
+   "solution": "LARVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "penetrates",
+       "at": 5,
+       "note": "to penetrate is to get inside, so one piece enters another"
+      },
+      {
+       "text": "into",
+       "at": 22,
+       "note": "into shows one piece going inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "volcanic rock",
+       "at": 27,
+       "gives": "LAVA",
+       "note": "lava is the rock that a volcano pours out"
+      },
+      {
+       "words": "right",
+       "at": 16,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined maggot bores deep into stone.",
+     "definitionFit": "A grub is an insect in its young, wormlike stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -461,10 +1315,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "The —- of earth is never dead\" (Keats)",
+    "text": "\"The —— of earth is never dead\" (Keats)",
     "enumeration": "6"
    },
-   "solution": "POETRY"
+   "solution": "POETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The —— of earth is never dead\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The —— of earth is never dead\" (Keats)",
+       "at": 0,
+       "note": "a missing-word quotation: the opening line of Keats's sonnet On the Grasshopper and Cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's sonnet On the Grasshopper and Cricket opens with this line, finding verse in the insects' song."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -475,8 +1354,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Falconer's. strapping girl",
+    "text": "Falconer's strapping girl",
     "enumeration": "4"
+   },
+   "solution": "JESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falconer's strapping",
+      "at": 0,
+      "meaning": "the short leather strap fastened round a hawk's leg"
+     },
+     {
+      "text": "girl",
+      "at": 21,
+      "meaning": "a short form of a girl's name such as Jessica"
+     }
+    ],
+    "explanation": {
+     "surface": "The man with the hawks has a tall, sturdy daughter.",
+     "definitionFit": "The leather strap on a hawk's leg shares its name with a girl called Jessica for short."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strapping"
+    }
    }
   },
   {
@@ -491,7 +1395,39 @@
     "text": "Terrible round! Gene suffered",
     "enumeration": "9"
    },
-   "solution": "UNDERGONE"
+   "solution": "UNDERGONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffered",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Terrible",
+       "at": 0,
+       "note": "something terrible is in a bad state, so the letters are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "round! Gene",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golfer or boxer Gene has had a dreadful round and paid for it.",
+     "definitionFit": "Both are past participles meaning endured, as in hardship suffered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -502,10 +1438,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Employments.' Good Companions .pianist in: one attempt",
+    "text": "Jollifant, Good Companions pianist in one attempt",
     "enumeration": "5"
    },
-   "solution": "INIGO"
+   "solution": "INIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jollifant, Good Companions pianist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 35
+      },
+      {
+       "words": "one",
+       "at": 38,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "attempt",
+       "at": 42,
+       "gives": "GO",
+       "note": "a go is an attempt, as in have a go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fictional musician gets through the piece at the first try.",
+     "walkthrough": "J. B. Priestley's 1929 novel The Good Companions follows a touring concert party.",
+     "definitionFit": "Jollifant is the surname, and this the first name, of the pianist in J. B. Priestley's novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -516,10 +1490,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "No choice in this, state, it's said'",
+    "text": "No choice in this state, it's said",
     "enumeration": "7"
    },
-   "solution": "BEGGARY"
+   "solution": "BEGGARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No choice in this state, it's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No choice in this state, it's said",
+       "at": 0,
+       "note": "'it's said' points to a proverb about poor people who can't be choosers, and the state is a condition rather than a country"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says that beggars can't be choosers, so there is no choice in extreme poverty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 29,
@@ -530,10 +1531,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Insult, say with a trick",
+    "text": "Insult, say, with a trick",
     "enumeration": "7"
    },
-   "solution": "SLEIGHT"
+   "solution": "SLEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trick",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SLEIGHT",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 8,
+       "note": "to say a word is to voice it, so go by sound rather than spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Insult",
+       "at": 0,
+       "gives": "SLIGHT",
+       "note": "a slight is an insult or snub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offended, perhaps, by having a prank played on them.",
+     "definitionFit": "It is a piece of cunning or dexterity, as in the conjuror's 'of hand'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   }
  ]
 }
