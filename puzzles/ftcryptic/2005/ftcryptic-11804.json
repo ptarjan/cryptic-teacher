@@ -16,8 +16,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "6-down": {
+    "answer": "BOTTLENECK",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ERRATA",
+    "sure": 96,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "BUMPER",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SINGLE",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "PICKSUP",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SPONGE",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PLAYPOSSUM",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "GOTHIC",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +78,41 @@
    "clue": {
     "text": "Not well employed by company",
     "enumeration": "6"
+   },
+   "solution": "INFIRM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "employed by",
+       "at": 9,
+       "gives": "IN",
+       "note": "someone employed by a business is in it, as in 'in the army'"
+      },
+      {
+       "words": "company",
+       "at": 21,
+       "gives": "FIRM",
+       "note": "a firm is a business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being badly treated or poorly used by the business they work for.",
+     "definitionFit": "Someone in poor health, especially a frail or elderly person, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -43,6 +126,11 @@
    "clue": {
     "text": "Understood I'm parking legally, on legally",
     "enumeration": "8"
+   },
+   "solution": "IMPLICIT",
+   "annotationWithheld": {
+    "why": "Held as 'Understood I'm parking legally, on legally': the OCR has garbled the end. I'M + P + LICIT is plain, but 'on legally' repeats a word and has no job; no scan to check.",
+    "clue": "Understood I'm parking legally, on legally"
    }
   },
   {
@@ -56,6 +144,40 @@
    "clue": {
     "text": "Warning of a street riot",
     "enumeration": "9"
+   },
+   "solution": "FORETASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "riot",
+       "at": 20,
+       "note": "a riot is wild disorder, so the letters run out of their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of a street",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alert goes out that violence is about to break out in the road.",
+     "definitionFit": "A small early sample of something to come serves as notice that more is on its way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "riot"
+    }
    }
   },
   {
@@ -69,6 +191,53 @@
    "clue": {
     "text": "Play in afternoon, or the other way round",
     "enumeration": "4"
+   },
+   "solution": "ROMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the other way round",
+       "at": 22,
+       "note": "turned about, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "afternoon",
+         "at": 8,
+         "gives": "PM",
+         "note": "PM, post meridiem, marks the hours after noon"
+        },
+        {
+         "words": "or",
+         "at": 19,
+         "gives": "OR"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests playing in the afternoon, or perhaps having the afternoon in the play.",
+     "walkthrough": "'or' looks like an ordinary conjunction, but it supplies letters: 'the other way round' turns the whole of PM + OR.",
+     "definitionFit": "Children or puppies who play boisterously and energetically do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -82,6 +251,62 @@
    "clue": {
     "text": "French beard and pigtail, say, put on for the party",
     "enumeration": "8"
+   },
+   "solution": "BARBECUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the party",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 31,
+       "note": "one thing put on another is attached to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French beard",
+       "at": 0,
+       "gives": "BARBE",
+       "note": "barbe is the French word for beard"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CUE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 26,
+         "note": "to say something is to speak it, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pigtail",
+         "at": 17,
+         "gives": "QUEUE",
+         "note": "a queue is a plait of hair worn at the back of the head"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest dresses up for a party in a false continental beard and a pigtail.",
+     "walkthrough": "'French beard' is not a style of whiskers but the French word for one. 'say' gives CUE from the sound of QUEUE, and 'put on' attaches it.",
+     "definitionFit": "An outdoor social gathering where food is grilled over a fire takes its name from the cooking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -95,6 +320,58 @@
    "clue": {
     "text": "She plays with key in a lock",
     "enumeration": "7"
+   },
+   "solution": "ACTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She plays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece is placed inside the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 22
+        },
+        {
+         "words": "lock",
+         "at": 24,
+         "gives": "TRESS",
+         "note": "a lock of hair is a tress"
+        }
+       ]
+      },
+      {
+       "words": "key",
+       "at": 15,
+       "gives": "C",
+       "note": "C is one of the keys in music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl fiddles with a key in a keyhole.",
+     "definitionFit": "A woman who performs on the stage plays parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -107,6 +384,30 @@
    "length": 10,
    "clue": {
     "text": "Hold up close to Cork"
+   },
+   "solution": "BOTTLENECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold up",
+      "at": 0,
+      "meaning": "a delay, or the narrow spot that causes one in traffic"
+     },
+     {
+      "text": "close to Cork",
+      "at": 8,
+      "meaning": "the capital letter suggests the Irish city, but a wine stopper is meant: this is the slim part right beside it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A narrow stretch of road delays traffic, and the narrow top of a wine container is where its stopper sits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cork"
+    }
    }
   },
   {
@@ -120,6 +421,49 @@
    "clue": {
     "text": "The best stuff available around the east",
     "enumeration": "5"
+   },
+   "solution": "CREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "available around",
+       "at": 15,
+       "note": "to be found around something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stuff",
+       "at": 9,
+       "gives": "CRAM",
+       "note": "to stuff something full is to cram it"
+      },
+      {
+       "words": "the east",
+       "at": 32,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finest goods are to be found in the eastern part of the country.",
+     "walkthrough": "'stuff' reads as a noun with 'best', but it is the verb; 'available around' makes it enclose E.",
+     "definitionFit": "The richest part of milk rises to the top, so the word stands for the pick of any group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -133,6 +477,33 @@
    "clue": {
     "text": "Mistakes in Latin translation",
     "enumeration": "6"
+   },
+   "solution": "ERRATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistakes in Latin translation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mistakes in Latin translation",
+       "at": 0,
+       "note": "not a schoolchild's slips: how would a Roman say 'mistakes'?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the Latin plural for things done wrong, used in English for a list of printing slips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -146,6 +517,28 @@
    "clue": {
     "text": "Extra large fender",
     "enumeration": "6"
+   },
+   "solution": "BUMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra large",
+      "at": 0,
+      "meaning": "unusually big or abundant, as of a harvest or a holiday edition"
+     },
+     {
+      "text": "fender",
+      "at": 12,
+      "meaning": "a guard on a vehicle that takes the shock of a knock"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An unusually big crop or edition is described this way, and so is the protective bar on a car."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,6 +552,58 @@
    "clue": {
     "text": "Back strike — a rise is most important",
     "enumeration": "9"
+   },
+   "solution": "PARAMOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most important",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "going back means the piece is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strike",
+         "at": 5,
+         "gives": "RAP",
+         "note": "to rap is to strike or knock"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "rise",
+       "at": 16,
+       "gives": "MOUNT",
+       "note": "to mount is to go up or rise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supporters are urged to join an industrial stoppage because a pay increase matters above all.",
+     "walkthrough": "'Back' reads as 'support', but it turns RAP round to PAR.",
+     "definitionFit": "Something ranking above everything else, as in 'safety is of this concern'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
    }
   },
   {
@@ -172,6 +617,49 @@
    "clue": {
     "text": "The king trapped one of them",
     "enumeration": "5"
+   },
+   "solution": "THEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of them",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped",
+       "at": 9,
+       "note": "something trapped is held inside, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The king",
+       "at": 0,
+       "gives": "THER",
+       "note": "THE as written, then R for rex, Latin for king"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch has caught a member of an enemy band.",
+     "walkthrough": "'one of them' reads as a phrase, but it splits: 'one' is a letter and 'of them' is the definition.",
+     "definitionFit": "A possessive pronoun: the house of them is the house that belongs to those people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -185,6 +673,57 @@
    "clue": {
     "text": "Nothing in it, a mere tittle",
     "enumeration": "4"
+   },
+   "solution": "IOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mere tittle",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "one piece goes inside the other's letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 11,
+         "gives": "IT",
+         "note": "taken as written"
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "O looks like a zero, nothing"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some matter is dismissed as trivial gossip with no substance at all.",
+     "definitionFit": "Both are the tiniest amount: a tittle is a small mark in writing, and the other is the smallest Greek letter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -204,6 +743,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPEEDLIMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's dangerous to exceed",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "to sort things is to put them in a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "simple diet",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plain eating plan carries a health warning against overdoing it.",
+     "definitionFit": "Drivers who go faster than the legal maximum on a road put themselves and others at risk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Sort"
+    }
    }
   },
   {
@@ -223,6 +796,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLAINPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unlined",
+      "at": 38,
+      "note": "an adjective in the clue, standing for an unlined sheet, which is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lacking beauty",
+       "at": 0,
+       "gives": "PLAIN",
+       "note": "a plain person or thing is not pretty"
+      },
+      {
+       "words": "daily",
+       "at": 23,
+       "gives": "PAPER",
+       "note": "a daily is a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleaning lady, no great looker, still has no wrinkles on her face.",
+     "walkthrough": "A 'daily' is a British cleaning woman in the surface, but here it is a newspaper, as 'unlined' is about stationery, not wrinkles.",
+     "definitionFit": "Sheets of stationery with no ruled lines printed across them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "daily"
+    }
    }
   },
   {
@@ -236,6 +847,40 @@
    "clue": {
     "text": "Run sail out when away from the mainland",
     "enumeration": "7"
+   },
+   "solution": "INSULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "away from the mainland",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out of place or out of order, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run sail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is told to hoist some canvas once well offshore.",
+     "definitionFit": "It comes from the Latin for island, so it describes places or people cut off by sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -249,6 +894,28 @@
    "clue": {
     "text": "Free ticket?",
     "enumeration": "6"
+   },
+   "solution": "SINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0,
+      "meaning": "unattached, with no romantic partner"
+     },
+     {
+      "text": "ticket?",
+      "at": 5,
+      "meaning": "in Britain, a fare that takes you one way only"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An unattached person is free to date, and a British one-way fare goes by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,6 +935,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTDITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where, finally, to fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "terminal",
+       "at": 25,
+       "gives": "LAST",
+       "note": "coming at the very end, last"
+      },
+      {
+       "words": "depression",
+       "at": 34,
+       "gives": "DITCH",
+       "note": "a ditch is a long hollow dug in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where they can at last get help against an incurable low mood.",
+     "walkthrough": "'depression' wants to be the illness; it is a hollow in the ground.",
+     "definitionFit": "The final trench of defence is where soldiers make their desperate stand once all else is gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -281,6 +984,40 @@
    "clue": {
     "text": "I'd copies made of TV soaps, for example",
     "enumeration": "8"
+   },
+   "solution": "EPISODIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of TV soaps, for example",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 11,
+       "note": "made into something new, so the letters are refashioned"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd copies",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan arranged to have television dramas taped.",
+     "definitionFit": "Serial dramas on television come out in instalments, so this adjective describes them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -294,6 +1031,40 @@
    "clue": {
     "text": "Tree I'm dressing up — it's my speciality",
     "enumeration": "6"
+   },
+   "solution": "METIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "my speciality",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dressing up",
+       "at": 9,
+       "note": "dressing up changes an appearance, so the letters take on a new look"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree I'm",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with a talent for decorating is trimming the Christmas tree.",
+     "definitionFit": "A word from French for the trade or field in which a person is especially skilled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dressing"
+    }
    }
   },
   {
@@ -307,6 +1078,48 @@
    "clue": {
     "text": "The remainder live around the university",
     "enumeration": "7"
+   },
+   "solution": "RESIDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The remainder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 19,
+       "note": "one piece goes around another, so it surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "live",
+       "at": 14,
+       "gives": "RESIDE",
+       "note": "to reside somewhere is to live there"
+      },
+      {
+       "words": "the university",
+       "at": 26,
+       "gives": "U",
+       "note": "U is the abbreviation for university"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The other students have homes close to the campus.",
+     "definitionFit": "Both mean what is left over after the main part has gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -326,6 +1139,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PICKSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gradually learns",
+      "at": 0,
+      "meaning": "acquires a skill or language bit by bit, without formal lessons"
+     },
+     {
+      "text": "improves",
+      "at": 21,
+      "meaning": "gets better, as trade or the weather does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "You can acquire a language this way bit by bit, and business or weather that gets better does it too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,6 +1174,52 @@
    "clue": {
     "text": "Make sharp attack upon Reformed Church",
     "enumeration": "6"
+   },
+   "solution": "POUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make sharp attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Reformed",
+         "at": 23,
+         "note": "formed again, so the letters take a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "upon",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Church",
+       "at": 32,
+       "gives": "CE",
+       "note": "CE stands for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic is urged to lay fiercely into a Protestant denomination.",
+     "walkthrough": "'Reformed Church' reads as a denomination, but it splits: 'Reformed' rearranges 'upon' to POUN, and 'Church' is the Church of England.",
+     "definitionFit": "To spring suddenly on prey, as a cat does with its claws out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reformed"
+    }
    }
   },
   {
@@ -352,6 +1233,33 @@
    "clue": {
     "text": "It's full of holes yet still holds water",
     "enumeration": "6"
+   },
+   "solution": "SPONGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's full of holes yet still holds water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's full of holes yet still holds water",
+       "at": 0,
+       "note": "holes ought to make it leak, and a bad argument too; think of something porous beside the bath"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Its many pores are just what let this bath-time object soak up liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "holes"
+    }
    }
   },
   {
@@ -371,6 +1279,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLAYPOSSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretend to be out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pretend to be out",
+       "at": 0,
+       "note": "'out' is not away from home here but unconscious, as a certain American animal seems when threatened"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The American marsupial goes limp when threatened, so to feign sleep or death is to copy it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -384,6 +1319,40 @@
    "clue": {
     "text": "Cadet behaved badly",
     "enumeration": "5"
+   },
+   "solution": "ACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cadet behaved badly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 14,
+       "note": "done badly, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cadet",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "To behave is to conduct yourself in some way, so the clue reads as what the young trainee did."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "badly"
+    }
    }
   },
   {
@@ -397,6 +1366,41 @@
    "clue": {
     "text": "Does wrong, gets lines",
     "enumeration": "4"
+   },
+   "solution": "ODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lines",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 5,
+       "note": "if something is wrong it is not in its right order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A misbehaving pupil is punished by having to write out sentences.",
+     "walkthrough": "'lines' are a British school punishment, copying out a sentence many times; here they are poetry.",
+     "definitionFit": "Poets such as Keats wrote these lyric verses, and lines are verses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -410,6 +1414,52 @@
    "clue": {
     "text": "Liveliness of Brazilian capital and port",
     "enumeration": "4"
+   },
+   "solution": "BRIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liveliness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 24,
+         "note": "a capital is the large letter that starts a name, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brazilian",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "port",
+       "at": 36,
+       "gives": "RIO",
+       "note": "Rio de Janeiro, usually just Rio, is a major port"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors remark on the buzz of Brazil's main city and harbour.",
+     "walkthrough": "'Brazilian capital' wants to be Brasília, but it is only the capital letter.",
+     "definitionFit": "An Italian word for vigour and vivacity, often used of a musical performance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -429,6 +1479,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still in bed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Retired",
+       "at": 0,
+       "note": "to retire is to withdraw or go back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "don",
+       "at": 8,
+       "gives": "PUTON",
+       "note": "to don clothes is to put them on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old university teacher, no longer working, is having a lie-in.",
+     "walkthrough": "'don' looks like a university teacher but is the verb for dressing; 'Retired' turns PUT ON round.",
+     "definitionFit": "A person who has yet to rise in the morning remains under the covers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "don"
+    }
    }
   },
   {
@@ -442,6 +1529,42 @@
    "clue": {
     "text": "An extraordinary deed or act may get you this",
     "enumeration": "9"
+   },
+   "solution": "DECORATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An extraordinary deed or act may get you this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "extraordinary",
+       "at": 3,
+       "note": "out of the ordinary order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed or act",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Uncommon bravery can win you a medal.",
+     "walkthrough": "The whole clue defines the answer as well as building it.",
+     "definitionFit": "Heroes whose bravery stands out are awarded medals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "extraordinary"
+    }
    }
   },
   {
@@ -455,6 +1578,49 @@
    "clue": {
     "text": "Perhaps Ned does right to get confirmed",
     "enumeration": "8"
+   },
+   "solution": "ENDORSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confirmed",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "it suggests another possibility, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ned",
+       "at": 8
+      },
+      {
+       "words": "does",
+       "at": 12
+      },
+      {
+       "words": "right",
+       "at": 17,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young Ned may be wise to take confirmation in church.",
+     "definitionFit": "To give formal approval or backing, as by signing a document, is to confirm it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Perhaps"
+    }
    }
   },
   {
@@ -468,6 +1634,34 @@
    "clue": {
     "text": "This style of architecture has its points",
     "enumeration": "6"
+   },
+   "solution": "GOTHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This style of architecture has its points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This style of architecture has its points",
+       "at": 0,
+       "note": "'has its points' usually means has some merits, but here it is literal: think of medieval cathedral arches and spires"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Medieval cathedrals in this manner are known for their pointed arches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
    }
   }
  ]
