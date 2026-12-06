@@ -40099,12 +40099,72 @@ def vouched_held(pid, entries):
     return out
 
 
+def one_letter_off(a, b):
+    """Whether the words `a` and `b` are the same length and differ at exactly one place (the shape of a misread)."""
+    return bool(a and b) and len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
+
+
+def vouched_standing(old, read, hand=(), conflicts=None):
+    """{light: held answer} of the vouched held answers (vouched_held) of `old` that stand against a reading
+    `read` ({light: word}): the reading gives the light no word, or one differing from the held in exactly one
+    letter (one_letter_off: ftcryptic-12689 27-across BITTER read JITTER, 22-down WAITER read WATTER, each
+    dropping its annotation). A light of `hand` is the merge's own. A vouched answer the reading replaces with a
+    really different word is not standing: it stays open to change, and `conflicts` (when given) gets
+    {light: {"held", "read", "took": "read"}} for it, as _backed_by_held's get "held"; a one-letter reading
+    that stands is noted with "took": "held"."""
+    out = {}
+    for lid, held in vouched_held(old.get("id"), old["entries"]).items():
+        word = read.get(lid)
+        if lid in hand or word == held:
+            continue
+        if word is None or one_letter_off(held, word):
+            out[lid] = held
+            if word is not None and conflicts is not None:
+                conflicts[lid] = {"held": held, "read": word, "took": "held"}
+        elif conflicts is not None and lid not in conflicts:
+            conflicts[lid] = {"held": held, "read": word, "took": "read"}
+    return out
+
+
+def keep_vouched_answers(puzzle, old):
+    """[lights] whose vouched held answer (vouched_held) `puzzle` (a reading that improves() the held file `old`
+    and lays itself over it whole) gives back, in place: the reading's word for it is one letter off the held
+    (one_letter_off), as a misread is. Its crossing lights the reading gives another letter at the shared cell
+    take their held word back (blank, where the file held none). The annotation follows through
+    keep_held_annotations."""
+    held = old.get("entries") or ()
+    vouched = vouched_held(old.get("id"), held)
+    if not vouched:
+        return []
+    hand = provenance.hand_lights(old)
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    was = {entry_id(e): e.get("solution") for e in held}
+
+    def cells(e):
+        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+        return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
+    back = [k for k, w in vouched.items() if k not in hand and k in by_id and one_letter_off(w, by_id[k].get("solution"))]
+    for k in back:
+        by_id[k]["solution"] = vouched[k]
+    sure = {rc: ch for k in back for rc, ch in zip(cells(by_id[k]), vouched[k])}
+    for k, e in by_id.items():
+        if k in back or not e.get("solution") or e["solution"] == was.get(k):
+            continue
+        if any(sure.get(rc, ch) != ch for rc, ch in zip(cells(e), e["solution"])):
+            e["solution"] = was.get(k)
+            if not e["solution"]:
+                e.pop("annotation", None)
+    return sorted(back)
+
+
 def keep_held_annotations(puzzle, old):
     """[lights] whose held annotation `puzzle` (a reading that improves() the held file `old` and lays itself over
     it whole) takes back: the clue's words and the answer the same as the held entry's, the reading having no
     annotation of its own. A whole-file replace had dropped every annotation of the file (the reading has none);
-    a changed clue or answer loses it as ever (the annotation was written against them)."""
+    a changed clue or answer loses it as ever (the annotation was written against them). A vouched held answer
+    the reading reads one letter otherwise is put back first (keep_vouched_answers), so its annotation follows."""
     from fetch_puzzle import clue_words
+    keep_vouched_answers(puzzle, old)
     was = {entry_id(e): e for e in old.get("entries") or ()}
     kept = []
     for e in puzzle["entries"]:
@@ -41942,11 +42002,18 @@ def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
         del new[lid]
         if conflicts is not None:
             conflicts[lid] = {"held": was, "read": now, "took": "held"}
+    # A vouched held answer (an annotation stands behind it) the reading lacks, or reads one letter otherwise (the
+    # shape of a misread: BITTER read JITTER, WAITER read WATTER), is kept like a hand-read one, and its letters
+    # are sure to the crossings. A really different word stays open to change, the clash noted as ever.
+    standing = vouched_standing(old, new, hand, conflicts)
+    for lid in standing:
+        new.pop(lid, None)
     letters = {rc: ch for e in puzzle["entries"] if entry_id(e) in new for rc, ch in zip(cells(e), e["solution"])}
-    sure = {rc: ch for e in old["entries"] if entry_id(e) in hand and e.get("solution") for rc, ch in zip(cells(e), e["solution"])}
+    sure = {rc: ch for e in old["entries"] if (entry_id(e) in hand or entry_id(e) in standing) and e.get("solution")
+            for rc, ch in zip(cells(e), e["solution"])}
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("solution")
-        if lid in hand and was or lid in kept:
+        if lid in hand and was or lid in kept or lid in standing:
             continue
         now = new.get(lid, was)
         if now != was and now and any(sure.get(rc, ch) != ch for rc, ch in zip(cells(e), now)):
