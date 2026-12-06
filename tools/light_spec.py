@@ -387,7 +387,56 @@ def build_spec(puzzle):
             if printed and printed.get("clue") and not printed.get("synthesised"):
                 printed["clue"] = ocr_clues.alone(printed["clue"], f"{lg[0] or ''}-{d}",
                                                   printed.get("enumeration"))
+    _split_linked_counts(puzzle, parsed, notes)
     return parsed["across"], parsed["down"], notes, damage
+
+
+def _split_linked_counts(puzzle, parsed, notes):
+    """Place the break of a linked pair's one count where the grid says.
+
+    "18, 23 What prizewinners must do (4-2,3,3,5)" prints one count for two
+    lights, its figures the words of both answers: _parse_direction gives the
+    leader the first figure and the partner the rest, which is right only when
+    the leader's answer is one word. When that leaves the lists no grid can
+    hold (clues_only.implausible_lengths) and exactly one break between the
+    figures leaves them one, that break is the pair's. Any doubt (a list that
+    holds already, none or several breaks) leaves the first reading."""
+    import clues_only
+    import itertools
+    groups = []
+    for d in ("across", "down"):
+        for e in puzzle.get(d, []):
+            field = e.get("number")
+            if not (isinstance(field, str) and "," in field):
+                continue
+            nums = [int(x) for x in field.split(",") if x.strip().isdigit()]
+            tok = _tokens(e.get("enumeration"))
+            if len(nums) != 2 or len(tok) < 3:
+                continue
+            lead = next((lg for lg in parsed[d] if lg[0] == nums[0] and lg[2] == "linked"), None)
+            mate = next((lg for od in (d, "down" if d == "across" else "across") for lg in parsed[od]
+                         if lg[0] == nums[1] and lg[2].startswith("linked")), None)
+            if lead is not None and mate is not None:
+                groups.append((d, nums, tok, lead, mate))
+    if not groups or len(groups) > 3:
+        return
+
+    def holds():
+        return clues_only.implausible_lengths([lg[1] for lg in parsed["across"]],
+                                              [lg[1] for lg in parsed["down"]]) is None
+    if holds():
+        return
+    fits = []
+    for ks in itertools.product(*(range(1, len(g[2])) for g in groups)):
+        for (d, nums, tok, lead, mate), k in zip(groups, ks):
+            lead[1], mate[1] = sum(tok[:k]), sum(tok[k:])
+        if holds():
+            fits.append(ks)
+    ks = fits[0] if len(fits) == 1 else (1,) * len(groups)
+    for (d, nums, tok, lead, mate), k in zip(groups, ks):
+        lead[1], mate[1] = sum(tok[:k]), sum(tok[k:])
+        if len(fits) == 1 and k != 1:
+            notes.append(f"{d} {nums}: the count's break after figure {k} is the one that makes a grid")
 
 
 def coverage(a, d):

@@ -777,7 +777,11 @@ def order_lines(lines: list[str]) -> list[str]:
         if not line or is_garbage_line(line):
             out.append(line)
             continue
-        if closed and (m := LEAD_GARBAGE_RE.match(line)) and _in_order(int(m["num"]), last, m["junk"]):
+        # A linked group's own figures ("20, 21 Yield before attack") are the
+        # clue's number, never the marks before it.
+        linked = (lm := LEADING_NUMBER_RE.match(line)) and re.search(r"[,&]|\band\b", lm.group(1))
+        if closed and not linked and (m := LEAD_GARBAGE_RE.match(line)) \
+                and _in_order(int(m["num"]), last, m["junk"]):
             line = line[m.start("num"):]
         own = _opening_number(line) if closed else None
         pieces, tail = cut_ordered(line, own if own is not None else last if closed else None)
