@@ -4,6 +4,7 @@ import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
 
+fa.trove_solution_ocr.corpus_words = lambda: frozenset()  # no corpus answer vouches for a test's word
 fails = 0
 
 

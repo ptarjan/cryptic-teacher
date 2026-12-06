@@ -26505,7 +26505,10 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
+_SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemma: fewer words only (softy_stale reads a kept
+                # reading with one again once).
+                "b5ac30c470fb9645": "432a5818529a9b11",
+                # wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
                 # CLASS_TRUST (read_solution classifies every print's grid where the classifier's own letters agree with the accepted
                 # lights'; no CELLS_CLASSIFIED/PRINT_CLASSIFIED grid reads otherwise) and the reframed reading of a refused grid: a kept
                 # reading of another print short of lights is read once more (printed_stale, "trusted"), the rest stand.
@@ -26942,11 +26945,11 @@ def raw_stale(kept, d, number):
 
 def softy_stale(kept):
     """Whether solved()'s kept reading `kept` took an answer wordnet() no longer inflects (consonant + y takes -ies, -ied,
-    -ier, -iest: OLIGOPOLYS, STUDYED, no words; a possessive WordNet holds as a lemma, LADYS) and no other list holds,
+    -ier, -iest: OLIGOPOLYS, STUDYED, no words; a possessive WordNet holds as a lemma, LADYS) and no list but cmudict's names holds,
     before that rule (no "softy" mark): read again once, the kept code key the same (_SOLVED_PINS). Every paper alike."""
     t = trove_solution_ocr
     return not kept.get("softy") and any(
-        re.search(r"[^aeiouy]y(s|ed|er|est)$", a.lower()) and not t.known(a) and not t.listed(a)
+        re.search(r"[^aeiouy]y(s|ed|er|est)$", a.lower()) and not t.known(a) and (not t.listed(a) or t.name_only(a))
         for a in (kept.get("answers") or {}).values())
 
 

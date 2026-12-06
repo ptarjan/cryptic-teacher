@@ -23,20 +23,26 @@ def same(label, want, got):
 WORDS = ["QUIXOTRY", "ZEPHYRUS", "JUMBLEXT", "WHIZKIDS", "FJORDING", "SPHYNXES"]
 
 
+OWNER_CLUES = ["Weather vane atop spire", "Dog chasing tail round oven", "Fruit sold by Ned", "Cheese on toast",
+               "Old boat sinking fast", "Hasty retreat in rain", "Mountain pass guard", "River crossing point"]
+MY_CLUES = ["Gardener's tool, heavy", "Sailor sees island", "Fine wine, drunk quietly", "Stone from quarry near here",
+            "Quick reply from Sue", "Tea party in town", "Metal worker upset", "Winter sport in Alps"]
+
+
 def puzzle(pid, words, clue_tag):
     entries = []
     for i, w in enumerate(words):
         entries.append({"number": str(i + 1), "direction": "across", "position": {"x": 0, "y": 2 * i}, "length": len(w),
-                        "clue": {"text": f"{clue_tag} clue number {i} {'abcdefgh'[i]} ({len(w)})"}, "solution": w})
+                        "clue": {"text": f"{clue_tag[i % len(clue_tag)]} ({len(w)})"}, "solution": w})
     return {"id": pid, "entries": entries, "source": {"acquiredBy": fa.TOOL}}
 
 
 tmp = Path(tempfile.mkdtemp())
-owner = puzzle("tst-6", WORDS + ["MAXIMILLY", "QUARTZOID"], "owner")  # two lights more: the held file is not a whole twin
+owner = puzzle("tst-6", WORDS + ["MAXIMILLY", "QUARTZOID"], OWNER_CLUES)  # two lights more: the held file is not a whole twin
 
 
 def held(words, path=None, **extra):
-    p = {**puzzle("tst-5", words, "mine"), **extra}
+    p = {**puzzle("tst-5", words, MY_CLUES), **extra}
     path = path or tmp / "tst-5.json"
     path.write_text(json.dumps(p))
     return path
