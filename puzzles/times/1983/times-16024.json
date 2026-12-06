@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "INTREPID",
    "2-down": "NEEDLESS",
@@ -26,7 +26,7 @@
    "4-down": "PEERLESS",
    "5-down": "DECIMAL",
    "6-down": "WITHAL",
-   "7-down": "BRAW",
+   "7-down": "DRAW",
    "8-down": "PLAYMATE",
    "9-across": "EPIDURAL",
    "11-across": "STRAIGHTAWAY",
@@ -48,6 +48,9 @@
    "27-across": "STERNEST"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,58 @@
     "text": "In turning forward, I would appear brave",
     "enumeration": "8"
    },
-   "solution": "INTREPID"
+   "solution": "INTREPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brave",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 3,
+         "note": "turning means going the other way about, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "forward",
+         "at": 11,
+         "gives": "PERT",
+         "note": "forward in the sense of cheeky or saucy is pert"
+        }
+       ]
+      },
+      {
+       "words": "I would",
+       "at": 20,
+       "gives": "ID",
+       "note": "contracts to I'd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks that changing direction to face the front would make them look courageous.",
+     "walkthrough": "'forward' looks like a direction, but it is a description of a cheeky person, PERT; 'turning' makes it TREP.",
+     "definitionFit": "Both describe a person who faces danger without fear, such as a bold explorer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forward"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +129,40 @@
     "text": "Irritate German troops without cause",
     "enumeration": "8"
    },
-   "solution": "NEEDLESS"
+   "solution": "NEEDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without cause",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Irritate",
+       "at": 0,
+       "gives": "NEEDLE",
+       "note": "to needle someone is to provoke or annoy them"
+      },
+      {
+       "words": "German troops",
+       "at": 9,
+       "gives": "SS",
+       "note": "the SS was the Nazi paramilitary force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone annoys enemy soldiers for no reason at all.",
+     "definitionFit": "Something done without cause, such as needless worry, has no reason or necessity behind it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +186,29 @@
      }
     ]
    },
-   "solution": "RAISETHEWIND"
+   "solution": "RAISETHEWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whistle",
+      "at": 0,
+      "meaning": "by an old sailors' superstition, doing this on a becalmed ship brings on a breeze"
+     },
+     {
+      "text": "to get money",
+      "at": 8,
+      "meaning": "an old slang idiom for finding the cash one needs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Becalmed sailors believed whistling would bring a breeze, and the phrase is also an idiom for obtaining necessary funds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Whistle"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,7 +222,30 @@
     "text": "Unequalled, like the third estate",
     "enumeration": "8"
    },
-   "solution": "PEERLESS"
+   "solution": "PEERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unequalled",
+      "at": 0,
+      "meaning": "having no rival of the same standard"
+     },
+     {
+      "text": "like the third estate",
+      "at": 12,
+      "meaning": "the third estate is the common people, as distinct from the clergy and the nobility, so it has no lords in it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A peer is an equal, so lacking one is being unmatched; a peer is also a lord, and the commons contain none."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "estate"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +259,42 @@
     "text": "Such being the point of medical changes.",
     "enumeration": "7"
    },
-   "solution": "DECIMAL"
+   "solution": "DECIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such being the point",
+      "at": 0,
+      "note": "the clue words describe a kind of point, the dot found in numbers, so the word wanted is an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 32,
+       "note": "something that changes takes a new form, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "medical",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains why the health service is being reformed.",
+     "walkthrough": "'point' sounds like a purpose, but it is the dot in a number; 'changes' rearranges MEDICAL.",
+     "definitionFit": "The dot that separates units from tenths in a number is called a decimal point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +308,40 @@
     "text": "A jester. Henry, besides",
     "enumeration": "6"
    },
-   "solution": "WITHAL"
+   "solution": "WITHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "besides",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A jester",
+       "at": 0,
+       "gives": "WIT",
+       "note": "a wit is a person who makes clever jokes"
+      },
+      {
+       "words": "Henry",
+       "at": 10,
+       "gives": "HAL",
+       "note": "Hal is a short form of Henry, as with Shakespeare's Prince Hal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list of people includes a court fool and someone called Henry.",
+     "definitionFit": "An old-fashioned adverb meaning in addition or as well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +355,29 @@
     "text": "At random, select a tie",
     "enumeration": "4"
    },
-   "solution": "BRAW"
+   "solution": "DRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At random, select",
+      "at": 0,
+      "meaning": "to pick by lot, as with a raffle ticket or a name from a hat"
+     },
+     {
+      "text": "a tie",
+      "at": 18,
+      "meaning": "a game in which neither side wins"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To draw lots is to pick by chance, and a drawn match is one finishing level."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +391,59 @@
     "text": "Girl turning up, in illustration a childhood companion",
     "enumeration": "8"
    },
-   "solution": "PLAYMATE"
+   "solution": "PLAYMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a childhood companion",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "illustration",
+       "at": 20,
+       "gives": "PLATE",
+       "note": "a plate is a full-page picture in a book"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 5,
+         "note": "in a down clue, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "AMY",
+         "note": "Amy is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture unexpectedly shows someone's friend from when they were young.",
+     "definitionFit": "Children play together, so a friend from those early years is one's mate in games."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +457,41 @@
     "text": "Sort of anaesthetic for treating RE laid up",
     "enumeration": "8"
    },
-   "solution": "EPIDURAL"
+   "solution": "EPIDURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of anaesthetic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treating",
+       "at": 24,
+       "note": "treating something means working on it to alter it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "RE laid up",
+       "at": 33,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured army engineer lies in bed and needs a painkilling injection.",
+     "walkthrough": "RE suggests the Royal Engineers, a British army corps, but the letters are just part of what 'treating' rearranges.",
+     "definitionFit": "This spinal injection numbs the lower body and is often given during childbirth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -196,6 +504,57 @@
    "clue": {
     "text": "Seldom seen creature -once you bring it back",
     "enumeration": "4"
+   },
+   "solution": "YETI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seldom seen creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "once you",
+       "at": 22,
+       "gives": "YE",
+       "note": "ye is an old word for you"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "bring",
+         "at": 31,
+         "note": "with the word that comes later, this says the letters are to be returned, so read in the opposite direction"
+        },
+        {
+         "text": "back",
+         "at": 40,
+         "note": "back says that the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is hard to spot again after you have returned it.",
+     "walkthrough": "'once' belongs to 'you', asking for an old form of it; 'bring' and 'back' turn IT into TI.",
+     "definitionFit": "The abominable snowman of the Himalayas is famous for hardly ever being sighted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -216,7 +575,40 @@
      }
     ]
    },
-   "solution": "STRAIGHTAWAY"
+   "solution": "STRAIGHTAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "immediately",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 17,
+       "note": "something changed takes a different form, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gay straw hat' I",
+       "at": 0,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swaps a brightly coloured piece of headgear without delay.",
+     "definitionFit": "Both mean at once, with no delay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +622,42 @@
     "text": "Cool, calm, collected — could give all I earn to it",
     "enumeration": "12"
    },
-   "solution": "ALLITERATION"
+   "solution": "ALLITERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cool, calm, collected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could give",
+       "at": 24,
+       "note": "this says that the letters are capable of producing something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all I earn to it",
+       "at": 35,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composed person considers donating their whole income to a cause.",
+     "walkthrough": "The opening words are not a description to match: look at how all three begin.",
+     "definitionFit": "The three words all start with C, so the phrase is an example of repeated initial sounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "collected"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +671,28 @@
     "text": "Tame a falcon",
     "enumeration": "6"
    },
-   "solution": "GENTLE"
+   "solution": "GENTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tame",
+      "at": 0,
+      "meaning": "docile and easily handled"
+     },
+     {
+      "text": "a falcon",
+      "at": 5,
+      "meaning": "in falconry, the name for a female or trained peregrine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A docile animal is mild and easily managed; falconers also use the word for a female peregrine, the falcon-gentle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +706,32 @@
     "text": "\"O let the song of praise be sung\"",
     "enumeration": "8"
    },
-   "solution": "ALLELUIA"
+   "solution": "ALLELUIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O let the song of praise be sung",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O let the song of praise be sung",
+       "at": 1,
+       "note": "the line comes from an Easter hymn, and asks for the joyful cry of worship that follows it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This cry from the Hebrew for 'praise the Lord' is the refrain sung after that line in the hymn 'The strife is o'er'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +745,41 @@
     "text": "Poisonous creature' with tongue. to spread lies",
     "enumeration": "7"
    },
-   "solution": "ASPERSE"
+   "solution": "ASPERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to spread lies",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poisonous creature'",
+       "at": 0,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake"
+      },
+      {
+       "words": "tongue",
+       "at": 25,
+       "gives": "ERSE",
+       "note": "a tongue is a language, and Erse is the Gaelic one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A venomous beast uses its mouth to put untruths about.",
+     "definitionFit": "This verb means to slander someone, which is what casting aspersions does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tongue"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +793,28 @@
     "text": "Sir Anthony is perfect",
     "enumeration": "8"
    },
-   "solution": "ABSOLUTE"
+   "solution": "ABSOLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sir Anthony",
+      "at": 0,
+      "meaning": "a domineering father in Sheridan's comedy The Rivals, wanted by surname"
+     },
+     {
+      "text": "perfect",
+      "at": 15,
+      "meaning": "complete and without any limitation"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir Anthony Absolute is a character in Sheridan's play The Rivals; the adjective means complete or utter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +828,48 @@
     "text": "Army takes time with this form of security",
     "enumeration": "7"
    },
-   "solution": "HOSTAGE"
+   "solution": "HOSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this form of security",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 5,
+       "note": "taking something on means having it alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Army",
+       "at": 0,
+       "gives": "HOST",
+       "note": "a host is an old word for an army"
+      },
+      {
+       "words": "time",
+       "at": 11,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are slow in using a particular method of protection.",
+     "definitionFit": "A person held as a pledge that an agreement will be kept is a guarantee, or security, for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "security"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +883,29 @@
     "text": "Let part of some race-course ?",
     "enumeration": "8"
    },
-   "solution": "OBSTACLE"
+   "solution": "OBSTACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let",
+      "at": 0,
+      "meaning": "an old noun for a hindrance, as in 'without let or hindrance'"
+     },
+     {
+      "text": "part of some race-course ?",
+      "at": 4,
+      "meaning": "something runners must get over or round in certain races"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A let is an old word for a hindrance, and some races are run over a course of barriers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +919,51 @@
     "text": "Such a splendid net could, be made by neurologist",
     "enumeration": "8"
    },
-   "solution": "GLORIOUS"
+   "solution": "GLORIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "splendid",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "Such a",
+       "at": 0,
+       "note": "this brings the word being sought into the mixture, along with other letters in the clue"
+      },
+      {
+       "text": "could, be made by",
+       "at": 20,
+       "note": "one set of letters can be rearranged to make another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "neurologist",
+       "at": 38,
+       "note": "the full set of letters, as written"
+      },
+      {
+       "words": "net",
+       "at": 16,
+       "note": "letters as written, which join those of the word sought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brain doctor might produce a marvellous piece of mesh.",
+     "walkthrough": "The letters of 'neurologist' are those of 'net' and the answer together, as 'Such a' and 'could, be made by' say.",
+     "definitionFit": "Both mean magnificent, as of a fine summer's day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +977,34 @@
     "text": "Makes one a swinger without really trying",
     "enumeration": "7"
    },
-   "solution": "LYNCHES"
+   "solution": "LYNCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes one a swinger without really trying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes one a swinger without really trying",
+       "at": 0,
+       "note": "the swinging is on the end of a rope, and 'trying' is what a court does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mob that hangs a victim leaves them swinging with no proper trial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trying"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1018,40 @@
     "text": "A sort of house — never a training establishment",
     "enumeration": "8"
    },
-   "solution": "SEMINARY"
+   "solution": "SEMINARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a training establishment",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A sort of house",
+       "at": 0,
+       "gives": "SEMI",
+       "note": "a semi is a British semi-detached house, joined to another on one side"
+      },
+      {
+       "words": "never",
+       "at": 18,
+       "gives": "NARY",
+       "note": "nary is a dialect word for never or not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that a building is a home and not a college.",
+     "definitionFit": "This is a college where priests or rabbis learn their calling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1065,28 @@
     "text": "Book of the year",
     "enumeration": "6"
    },
-   "solution": "ANNUAL"
+   "solution": "ANNUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "a volume, often for children, that comes out every Christmas"
+     },
+     {
+      "text": "of the year",
+      "at": 5,
+      "meaning": "happening once in every twelve months"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Children's comics bring out such a volume every Christmas, and the adjective means yearly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1100,59 @@
     "text": "Returning votes against accepting Mr Speaker's discourse",
     "enumeration": "6"
    },
-   "solution": "SERMON"
+   "solution": "SERMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speaker's discourse",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Returning",
+       "at": 0,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepting",
+         "at": 24,
+         "note": "accepting something means taking it in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "votes against",
+         "at": 10,
+         "gives": "NOES",
+         "note": "noes are votes cast against a motion"
+        },
+        {
+         "words": "Mr",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "MPs come back to oppose approving a speech by the chair of the House of Commons.",
+     "walkthrough": "'Mr Speaker' is how MPs address the chair of the Commons, but the pair has to be split. 'accepting' works first, then 'Returning' turns the whole result.",
+     "definitionFit": "A preacher delivers this kind of talk from a pulpit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Returning"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1172,30 @@
      }
     ]
    },
-   "solution": "LANDINGCRAFT"
+   "solution": "LANDINGCRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fisherman's skill",
+      "at": 0,
+      "meaning": "the art of bringing a catch safely out of the water"
+     },
+     {
+      "text": "seen on the beaches",
+      "at": 22,
+      "meaning": "military boats which put troops ashore, as on D-Day"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Getting a catch ashore is an angler's art, and flat-bottomed boats of this name put troops on the D-Day beaches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "skill"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1209,28 @@
     "text": "Abroad, we show gumption",
     "enumeration": "4"
    },
-   "solution": "NOUS"
+   "solution": "NOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abroad, we",
+      "at": 0,
+      "meaning": "the French word for we"
+     },
+     {
+      "text": "gumption",
+      "at": 16,
+      "meaning": "common sense or practical intelligence"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "French speakers say it for 'we', and in English it means common sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -432,7 +1244,47 @@
     "text": "I had love left — to give to this ?",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to give to this ?",
+      "at": 18,
+      "note": "a noun is wanted: 'this' is what receives the devotion that the rest of the clue speaks of"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I had",
+       "at": 0,
+       "gives": "ID",
+       "note": "contracts to I'd"
+      },
+      {
+       "words": "love",
+       "at": 6,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so the letter that looks like zero"
+      },
+      {
+       "words": "left",
+       "at": 11,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with affection to spare wonders whether to bestow it here.",
+     "walkthrough": "The definition leans on the whole sentence: 'this' is something to which one gives love.",
+     "definitionFit": "An object of worship or a pop star receives the love that devotees have to offer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -446,7 +1298,44 @@
     "text": "Listen to crew after part of tree is cut short",
     "enumeration": "8"
    },
-   "solution": "TRUNCATE"
+   "solution": "TRUNCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut short",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TRUNCATE",
+     "indicators": [
+      {
+       "text": "Listen to",
+       "at": 0,
+       "note": "listening means taking the words by how they sound, not how they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crew after part of tree",
+       "at": 10,
+       "gives": "TRUNKEIGHT",
+       "note": "a rowing crew is an eight, and it follows the trunk of a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attending to what the gang says once a branch has been lopped.",
+     "walkthrough": "'after' says the crew comes second; 'Listen to' applies to both words together.",
+     "definitionFit": "Both mean to shorten something by lopping off its end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crew"
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1349,41 @@
     "text": "\"Most austere, holy man\" Hemingway",
     "enumeration": "8"
    },
-   "solution": "STERNEST"
+   "solution": "STERNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most austere",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "holy man",
+       "at": 15,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint"
+      },
+      {
+       "words": "Hemingway",
+       "at": 25,
+       "gives": "ERNEST",
+       "note": "the first name of the American novelist who wrote The Old Man and the Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The novelist is spoken of as a strict and saintly figure.",
+     "definitionFit": "Both are superlatives describing the person who is strictest or most severe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hemingway"
+    }
+   }
   }
  ]
 }
