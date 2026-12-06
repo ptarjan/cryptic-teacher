@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 16 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
   "printed": {
    "4-down": "LEGALTENDER",
    "6-across": "BEFIT",
@@ -38,6 +38,9 @@
    "28-across": "OVERTHROW"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,6 +53,29 @@
    "clue": {
     "text": "Motor-cyclist's security measure on the line",
     "enumeration": "9"
+   },
+   "solution": "SCRAMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motor-cyclist",
+      "at": 0,
+      "meaning": "a rider who races a motorbike over rough, hilly ground"
+     },
+     {
+      "text": "security measure on the line",
+      "at": 16,
+      "meaning": "a device that makes a telephone conversation unintelligible to eavesdroppers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Off-road bike racing was called scrambling in Britain, and the same name fits a gadget that garbles phone calls for secrecy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -63,6 +89,48 @@
    "clue": {
     "text": "Soft-hearted groups from the clans",
     "enumeration": "5"
+   },
+   "solution": "SEPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the clans",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hearted",
+       "at": 5,
+       "note": "having something as its heart means having it in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "groups",
+       "at": 13,
+       "gives": "SETS",
+       "note": "sets are groups"
+      },
+      {
+       "words": "Soft",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kindly bands of Highland families get together.",
+     "definitionFit": "These are divisions of Irish or Scottish families descended from a common ancestor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Soft"
+    }
    }
   },
   {
@@ -74,8 +142,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "River-bird his run? Drink to the Lorelei!",
+    "text": "River-bird his ruin? Drink to the Lorelei!",
     "enumeration": "7"
+   },
+   "solution": "RHENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink to the Lorelei",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "bird",
+       "at": 6,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruin",
+         "at": 15,
+         "note": "to ruin something is to wreck it, so its letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was a siren of the river some man's downfall? Raise a glass to her!",
+     "definitionFit": "The Lorelei is a rock and siren on the Rhine, so the local drink there is wine from that region."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -89,6 +208,35 @@
    "clue": {
     "text": "The party line shared could make people cross",
     "enumeration": "9"
+   },
+   "solution": "MANIFESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The party line shared could make people cross",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The party line shared could make people cross",
+       "at": 0,
+       "note": "the line is a political party's policy made public, and the cross is the mark a voter puts on a ballot paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Neighbours sharing one telephone line get annoyed with each other.",
+     "definitionFit": "A political party publishes its policies in this, hoping to persuade voters to put an X by its candidate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -109,7 +257,30 @@
      }
     ]
    },
-   "solution": "LEGALTENDER"
+   "solution": "LEGALTENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes perhaps",
+      "at": 0,
+      "meaning": "banknotes are an example of money that has to be accepted in payment"
+     },
+     {
+      "text": "the court vis-a-vis its ward",
+      "at": 18,
+      "meaning": "a court of law that looks after a minor is a carer of a judicial kind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Banknotes are money that must be accepted by law; a court looking after its ward tends the child in a judicial way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,8 +291,32 @@
    },
    "length": 3,
    "clue": {
-    "text": "A sign the animal has -15 legs",
+    "text": "A sign the animal has 15 legs",
     "enumeration": "3"
+   },
+   "solution": "RAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign",
+      "at": 0,
+      "meaning": "Aries is the first sign of the zodiac, pictured as a male animal"
+     },
+     {
+      "text": "the animal has 15 legs",
+      "at": 7,
+      "meaning": "15 is 15 across, whose letters can be split to say what kind of legs this farm animal has"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Aries is the zodiac sign of this animal, and as a male sheep it has sheep's shanks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "15"
+    }
    }
   },
   {
@@ -133,10 +328,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Get Well message would \" suit the occasion",
+    "text": "Get Well message would suit the occasion",
     "enumeration": "5"
    },
-   "solution": "BEFIT"
+   "solution": "BEFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suit the occasion",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE FIT",
+     "parts": [
+      {
+       "words": "Get Well message",
+       "at": 0,
+       "note": "split into two words, this is an instruction to someone to be healthy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card wishing someone a swift recovery would be just the thing to send.",
+     "definitionFit": "To be proper or appropriate for an event is to match what it calls for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -147,10 +369,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Industrial magnate has .many-a good slice",
+    "text": "Industrial magnate has many a good slice",
     "enumeration": "5"
    },
-   "solution": "BARON"
+   "solution": "BARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Industrial magnate",
+      "at": 0,
+      "meaning": "a powerful businessman, as in the press or in oil"
+     },
+     {
+      "text": "many a good slice",
+      "at": 23,
+      "meaning": "a huge joint of beef, two sirloins left uncut at the backbone, which yields plenty of helpings"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A business tycoon can be called a baron, and so can a vast double sirloin of beef."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slice"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +408,35 @@
     "text": "Floor, or numbered residence thereon",
     "enumeration": "7"
    },
-   "solution": "FLATTEN"
+   "solution": "FLATTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FLAT TEN",
+     "parts": [
+      {
+       "words": "numbered residence thereon",
+       "at": 10,
+       "note": "an apartment on one storey of a building, with its door number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An address is being given by the storey or by the apartment on it.",
+     "definitionFit": "To knock someone down to the ground is to lay them out level with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Floor"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,8 +447,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Crossed lines in jazzy fashion-inn",
+    "text": "Crossed lines in jazzy fashion",
     "enumeration": "9"
+   },
+   "solution": "TRAVERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crossed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jazzy fashion",
+       "at": 17,
+       "gives": "TRAD",
+       "note": "trad is a style of jazz, short for traditional"
+      },
+      {
+       "words": "lines",
+       "at": 8,
+       "gives": "VERSE",
+       "note": "lines of poetry are verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garish clothing has a pattern of stripes running over each other.",
+     "definitionFit": "To travel over or through an area is to go from one side to the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -191,7 +505,35 @@
     "text": "Ridiculously small 4 for a Hamburger!",
     "enumeration": "7"
    },
-   "solution": "PFENNIG"
+   "solution": "PFENNIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ridiculously small 4 for a Hamburger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ridiculously small 4 for a Hamburger",
+       "at": 0,
+       "note": "4 is 4 down, LEGAL TENDER, and the Hamburger is a citizen of Hamburg, so this is the tiniest coin in old German money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a laughably low number of something to pay for a burger.",
+     "definitionFit": "A hundredth of a Deutschmark was the least valuable coin a resident of Hamburg could spend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hamburger"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +547,46 @@
     "text": "Spoil the girl with a light wine",
     "enumeration": "7"
    },
-   "solution": "MARSALA"
+   "solution": "MARSALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light wine",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spoil",
+       "at": 0,
+       "gives": "MAR",
+       "note": "to mar something is to spoil it"
+      },
+      {
+       "words": "the girl",
+       "at": 6,
+       "gives": "SAL",
+       "note": "Sal is a girl's name, short for Sally"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans to treat a young woman to a gentle drink.",
+     "definitionFit": "This Sicilian drink is made from grapes, although being fortified it is hardly a weak one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Spoil"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,8 +597,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Unyielding, a second before fall-out? \"",
+    "text": "Unyielding, a second before fall-out?",
     "enumeration": "5"
+   },
+   "solution": "STIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unyielding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "one piece is placed in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a second",
+       "at": 12,
+       "gives": "S",
+       "note": "S is the abbreviation for second"
+      },
+      {
+       "words": "fall-out",
+       "at": 28,
+       "gives": "TIFF",
+       "note": "a tiff is a quarrel, a falling-out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands firm in the last moment before nuclear dust descends.",
+     "definitionFit": "Something rigid will not bend or give way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fall-out"
+    }
    }
   },
   {
@@ -232,7 +655,35 @@
     "text": "This pair's handler could watch from the stalls",
     "enumeration": "9"
    },
-   "solution": "LORGNETTE"
+   "solution": "LORGNETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This pair's handler could watch from the stalls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This pair's handler could watch from the stalls",
+       "at": 0,
+       "note": "the pair is of lenses on a handle, held up by someone seated in the theatre stalls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in charge of two horses looks on from the stable.",
+     "definitionFit": "These opera-glasses have two lenses and a long handle, for a theatregoer to hold up to the eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stalls"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +694,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "What the theatre critic has to dn with Bill's reaching this",
+    "text": "What the theatre critic has to do with Bill's reaching this",
     "enumeration": "6,5",
     "separators": [
      {
@@ -251,6 +702,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REPORTSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the theatre critic has to do",
+      "at": 0,
+      "meaning": "the critic's job is to write an account of what happens on the boards"
+     },
+     {
+      "text": "Bill's reaching this",
+      "at": 39,
+      "meaning": "the point in Parliament when a draft law comes back to the House from its committee"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A critic must report on the stage, and a Bill in Parliament reaches a phase of this name after committee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bill's"
+    }
    }
   },
   {
@@ -264,6 +739,43 @@
    "clue": {
     "text": "Disgust Daddy voiced",
     "enumeration": "3"
+   },
+   "solution": "PAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disgust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PAH",
+     "indicators": [
+      {
+       "text": "voiced",
+       "at": 14,
+       "note": "voiced means spoken, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Daddy",
+       "at": 8,
+       "gives": "PA",
+       "note": "Pa is an informal word for one's father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father's revulsion is expressed out loud.",
+     "definitionFit": "This exclamation is what someone utters to express contempt or revulsion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "voiced"
+    }
    }
   },
   {
@@ -277,6 +789,69 @@
    "clue": {
     "text": "A drink up on board is tasty",
     "enumeration": "9"
+   },
+   "solution": "PALATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tasty",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down clue, one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down clue, going up means reading the letters from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0
+          },
+          {
+           "words": "drink",
+           "at": 2,
+           "gives": "LAP",
+           "note": "to lap is to drink as a cat does"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "board",
+       "at": 14,
+       "gives": "TABLE",
+       "note": "a board is a table, as in bed and board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beverage served on the ship's upper deck goes down nicely.",
+     "definitionFit": "Food that is pleasant to eat agrees with the palate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -288,10 +863,44 @@
    },
    "length": 11,
    "clue": {
-    "text": "They shortened lines of wool-supplier's skeins",
+    "text": "They shorten lines of wool-supplier's skeins",
     "enumeration": "11"
    },
-   "solution": "SHEEPSHANKS"
+   "solution": "SHEEPSHANKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They shorten lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wool-supplier's",
+       "at": 22,
+       "gives": "SHEEPS",
+       "note": "a sheep supplies wool, here with the possessive S"
+      },
+      {
+       "words": "skeins",
+       "at": 38,
+       "gives": "HANKS",
+       "note": "hanks are coils of yarn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers cut lengths of yarn at a textile merchant's.",
+     "definitionFit": "These are sailors' knots used to take up slack in a rope without cutting it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,10 +911,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Key Martha twisted to -get into London's dry-goods business?",
+    "text": "Key Martha twisted to get into London's dry-goods business?",
     "enumeration": "9"
    },
-   "solution": "HAYMARKET"
+   "solution": "HAYMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London's dry-goods business",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twisted to get into",
+       "at": 11,
+       "note": "something twisted is bent out of shape, so the letters are rearranged to become something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Key Martha",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Martha turns a key in the lock to enter a draper's shop in the capital.",
+     "definitionFit": "This West End street, once a place for selling dried grass, is punningly a trade in dry goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,6 +962,35 @@
    "clue": {
     "text": "County noted for its air",
     "enumeration": "11"
+   },
+   "solution": "LONDONDERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County noted for its air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "County noted for its air",
+       "at": 0,
+       "note": "air is a tune, and noted can hint at musical notes: the county gives its name to a famous Irish melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rural area is famous for its healthy breezes.",
+     "definitionFit": "The tune of 'Danny Boy' is named after this part of Northern Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -332,7 +1005,45 @@
     "text": "No one part Is offensive",
     "enumeration": "7"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offensive",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 3,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "part",
+       "at": 7,
+       "gives": "SOME",
+       "note": "some of a thing is a part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every bit of something is perfectly polite.",
+     "definitionFit": "Something foul-smelling or disgusting gives offence to the senses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,6 +1056,30 @@
    "clue": {
     "text": "This mean sort of victory for a mean fellow",
     "enumeration": "3"
+   },
+   "solution": "CAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This mean sort of victory",
+      "at": 0,
+      "meaning": "three letters put before 'mean' make the name of a victory that ruins the victor, after the legendary founder of Thebes"
+     },
+     {
+      "text": "a mean fellow",
+      "at": 30,
+      "meaning": "a man who behaves dishonourably"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A Cadmean victory is one won at ruinous cost, so this goes before 'mean'; it is also a word for a dishonourable man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
@@ -359,7 +1094,43 @@
     "text": "Pirate said to have a rough appearance",
     "enumeration": "7"
    },
-   "solution": "CORSAIR"
+   "solution": "CORSAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pirate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CORSAIR",
+     "indicators": [
+      {
+       "text": "said to have",
+       "at": 7,
+       "note": "said means spoken, so the words are taken by their sound and not their spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rough appearance",
+       "at": 20,
+       "gives": "COARSEAIR",
+       "note": "coarse is rough, and an air is a person's look or manner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buccaneer is rumoured to look rugged.",
+     "definitionFit": "This was a sea-raider, especially one from the Barbary Coast of North Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1150,49 @@
      }
     ]
    },
-   "solution": "TRIPWIRES"
+   "solution": "TRIPWIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They set off alarms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 36,
+       "note": "to hold something is to have it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "excursions",
+       "at": 24,
+       "gives": "TRIPS",
+       "note": "trips are outings"
+      },
+      {
+       "words": "urgent message",
+       "at": 44,
+       "gives": "WIRE",
+       "note": "a wire is a telegram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People carrying an emergency dispatch cause a commotion and rush about.",
+     "walkthrough": "'Alarms and excursions' is a Shakespearean stage direction for battle bustle, but the clue splits the phrase between definition and wordplay.",
+     "definitionFit": "A foot catching one of these stretched strands triggers a warning signal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "excursions"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,6 +1205,34 @@
    "clue": {
     "text": "Such a view obscured by trees ?",
     "enumeration": "5"
+   },
+   "solution": "WOODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a view obscured by trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a view obscured by trees",
+       "at": 0,
+       "note": "proverbially, some people are unable to see the forest because its trees are in the way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's outlook over the landscape is blocked by branches.",
+     "definitionFit": "A scene full of trees is so described, and one proverbially cannot see the wood for them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "view"
+    }
    }
   },
   {
@@ -406,7 +1247,34 @@
     "text": "Mason's house of this",
     "enumeration": "5"
    },
-   "solution": "ARROW"
+   "solution": "ARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mason's house of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mason's house of this",
+       "at": 0,
+       "note": "Mason is the novelist A. E. W. Mason, and one of his detective stories is called The House of the followed by this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stoneworker's home is made from some material.",
+     "definitionFit": "A. E. W. Mason's 1924 detective novel featuring Inspector Hanaud is titled The House of the Arrow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mason's"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1288,30 @@
     "text": "Bubbly sort of woman",
     "enumeration": "5"
    },
-   "solution": "WIDOW"
+   "solution": "WIDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bubbly",
+      "at": 0,
+      "meaning": "champagne, nicknamed after the French word Veuve in the brand name Veuve Clicquot"
+     },
+     {
+      "text": "sort of woman",
+      "at": 7,
+      "meaning": "one whose husband has died"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'The Widow' is a nickname for Veuve Clicquot champagne, and a woman who outlives her husband is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bubbly"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1322,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "So much to cat makes us explode?",
+    "text": "So much to eat makes us explode?",
     "enumeration": "4-3",
     "separators": [
      {
@@ -439,6 +1330,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLOWOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So much to eat makes us explode",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So much to eat makes us explode",
+       "at": 0,
+       "note": "a word for an enormous meal is also one for a tyre bursting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diners are so full after a meal that they fear they may burst.",
+     "definitionFit": "A huge, lavish feast goes by this informal name, which also describes a sudden bursting."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "explode"
+    }
    }
   },
   {
@@ -450,8 +1370,45 @@
    },
    "length": 3,
    "clue": {
-    "text": "Company' too noisy?",
+    "text": "Company too noisy?",
     "enumeration": "3"
+   },
+   "solution": "TWO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TWO",
+     "indicators": [
+      {
+       "text": "noisy",
+       "at": 12,
+       "note": "noisy means making a sound, so a word is taken as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "too",
+       "at": 8,
+       "gives": "TOO",
+       "note": "the word itself, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Are the guests making a racket?",
+     "definitionFit": "The proverb says that this number makes company, while three is a crowd."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "too"
+    }
    }
   },
   {
@@ -466,7 +1423,33 @@
     "text": "\"Don't let the — squad fire over me\" (Burns)",
     "enumeration": "7"
    },
-   "solution": "AWKWARD"
+   "solution": "AWKWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Don't let the — squad fire over me\" (Burns)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Don't let the — squad fire over me\" (Burns)",
+       "at": 0,
+       "note": "fill the gap in a deathbed remark by the poet Robert Burns, asking that clumsy volunteer soldiers not shoot at the funeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dying poet pleads that a bungling troop should not fire a salute at the graveside.",
+     "definitionFit": "The squad of that name was a body of clumsy, half-trained recruits, and the dying poet's words are a well-known quotation."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1463,29 @@
     "text": "The time killer",
     "enumeration": "5"
    },
-   "solution": "ENEMY"
+   "solution": "ENEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The time",
+      "at": 0,
+      "meaning": "in old slang, 'How goes the ...?' was a way of asking what o'clock it was"
+     },
+     {
+      "text": "killer",
+      "at": 9,
+      "meaning": "a hostile person who is out to take your life"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'How goes the enemy?' is dated slang for asking the hour, and a deadly opponent in war is one too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1499,29 @@
     "text": "Defeat by that extra run?",
     "enumeration": "9"
    },
-   "solution": "OVERTHROW"
+   "solution": "OVERTHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeat",
+      "at": 0,
+      "meaning": "to bring down or vanquish, as with a government"
+     },
+     {
+      "text": "that extra run",
+      "at": 10,
+      "meaning": "in cricket, a run gained when a fielder's return of the ball goes past the wicket"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To topple a ruler is to vanquish them; in cricket, a fielder's wild return lets the batsmen score again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   }
  ]
 }
