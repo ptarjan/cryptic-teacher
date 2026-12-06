@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 15-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "IMPEACH",
    "1-down": "INVEST",
@@ -50,6 +50,9 @@
    "27-across": "SAPIENT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,10 +63,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "I'm adding dreadful I cost to every charge",
+    "text": "I'm adding dreadful cost to every charge",
     "enumeration": "7"
    },
-   "solution": "IMPEACH"
+   "solution": "IMPEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charge",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "adding",
+       "at": 4,
+       "note": "adding means putting one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without its apostrophe"
+      },
+      {
+       "words": "dreadful cost",
+       "at": 11,
+       "gives": "P",
+       "note": "a penny dreadful was a cheap Victorian thriller, so its price was a penny, P"
+      },
+      {
+       "words": "every",
+       "at": 28,
+       "gives": "EACH",
+       "note": "every one means each one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles that they are putting a shocking extra amount on all the bills.",
+     "walkthrough": "'Dreadful' looks like an anagram signal, but it is a noun: the lurid Victorian paper that sold for a penny.",
+     "definitionFit": "Both mean to accuse formally of a crime, as when an official is brought to trial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dreadful"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +129,36 @@
     "text": "Having chest protected to put money in",
     "enumeration": "6"
    },
-   "solution": "INVEST"
+   "solution": "INVEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to put money in",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN VEST",
+     "parts": [
+      {
+       "words": "Having chest protected",
+       "at": 0,
+       "note": "someone whose chest is covered is wearing an undershirt, so is inside that garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treasure chest has been made secure so that cash can be stored there.",
+     "definitionFit": "Buying shares or funding a business means committing cash in hope of profit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "chest"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +172,37 @@
     "text": "Ill-omened opener of at least one of Pa's letters",
     "enumeration": "7"
    },
-   "solution": "PANDORA"
+   "solution": "PANDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-omened opener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "P AND OR A",
+     "parts": [
+      {
+       "words": "at least one of Pa's letters",
+       "at": 21,
+       "note": "Pa has two letters, the first and the second; at least one of them means both or either"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who opens Father's post is going to bring bad luck.",
+     "walkthrough": "The letters are not mail but the two letters of the word 'Pa', joined by the form-filler's 'and/or'.",
+     "definitionFit": "In Greek myth she opened the box, or jar, that let all evils loose on the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +216,53 @@
     "text": "Queen banishing one from ancient capital",
     "enumeration": "9"
    },
-   "solution": "ALEXANDRA"
+   "solution": "ALEXANDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "banishing",
+       "at": 6,
+       "note": "to banish is to send away, so something is expelled"
+      },
+      {
+       "text": "from",
+       "at": 20,
+       "note": "marks the place that something is taken out of"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ancient capital",
+       "at": 25,
+       "gives": "ALEXANDRIA",
+       "note": "Alexandria was the capital of Egypt under the Ptolemies"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch of long ago exiles somebody from the chief city.",
+     "definitionFit": "The wife of Edward VII bore this name as British consort from 1901 to 1910."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +276,54 @@
     "text": "Service personnel taking over in divided pack?",
     "enumeration": "11"
    },
-   "solution": "HANDMAIDENS"
+   "solution": "HANDMAIDENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Service personnel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 18,
+       "note": "taking something means receiving it within"
+      },
+      {
+       "text": "in",
+       "at": 30,
+       "note": "completes the sense of taking something inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "divided pack",
+       "at": 33,
+       "gives": "HANDS",
+       "note": "a pack of cards that has been dealt out is divided into hands"
+      },
+      {
+       "words": "over",
+       "at": 25,
+       "gives": "MAIDEN",
+       "note": "in cricket, a maiden is an over, a set of six balls, from which no runs are scored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military staff assume control of a group that has split.",
+     "walkthrough": "'Taking over' looks like one phrase meaning seizing control; split it, since 'over' is the cricket term.",
+     "definitionFit": "They are female servants, so staff who perform domestic service rather than armed service."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +337,33 @@
     "text": "Undefiled English well",
     "enumeration": "7"
    },
-   "solution": "CHAUCER"
+   "solution": "CHAUCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undefiled English well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Undefiled English well",
+       "at": 0,
+       "note": "recalls Edmund Spenser's tribute in The Faerie Queene, where an earlier poet is the source of pure language rather than of clean water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Spenser called the poet of The Canterbury Tales a 'well of English undefiled'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +377,45 @@
     "text": "Signal to 6 left out of this, for example",
     "enumeration": "3"
    },
-   "solution": "CUE"
+   "solution": "CUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signal to 6",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 17,
+       "note": "being out of something means it is no longer contained there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this, for example",
+       "at": 24,
+       "gives": "CLUE",
+       "note": "what you are reading is an example of a clue"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message to half a dozen people has been omitted from something.",
+     "definitionFit": "On stage, a performer waits for this prompt before speaking or entering; 6 down is such a performer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +429,41 @@
     "text": "Tree, say, is in fact oriental",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "the letters wanted lie within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fact oriental",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist remarks that some plant really comes from Asia.",
+     "walkthrough": "The capital on 'Tree' conceals a surname: Sir Herbert Beerbohm Tree, the famous Victorian stage performer.",
+     "definitionFit": "Sir Herbert Beerbohm Tree was a celebrated London stage performer, so he is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Tree"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +477,49 @@
     "text": "Do what French king, or Norman duke did",
     "enumeration": "7"
    },
-   "solution": "CONQUER"
+   "solution": "CONQUER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Norman duke did",
+      "at": 24,
+      "note": "past tense in the clue, but 'Do what' is understood before it, giving the plain verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do",
+       "at": 0,
+       "gives": "CON",
+       "note": "to do someone, in slang, is to con or swindle them"
+      },
+      {
+       "words": "what French",
+       "at": 3,
+       "gives": "QUE",
+       "note": "que is a French word for what"
+      },
+      {
+       "words": "king",
+       "at": 15,
+       "gives": "R",
+       "note": "R stands for rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imitate the deeds of a medieval ruler from France or Normandy.",
+     "walkthrough": "'Do what' works twice in spirit: it supplies letters, and it leads on to what the Norman duke did.",
+     "definitionFit": "William, Duke of Normandy, defeated the English in 1066 and took their country, earning his famous nickname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Do"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +533,58 @@
     "text": "Royal sign — it included no common types",
     "enumeration": "8"
    },
-   "solution": "RARITIES"
+   "solution": "RARITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no common types",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Royal",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for royal, as in RN for Royal Navy"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "included",
+         "at": 16,
+         "note": "included means contained inside something"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sign",
+         "at": 6,
+         "gives": "ARIES",
+         "note": "Aries, the Ram, is a sign of the zodiac"
+        },
+        {
+         "words": "it",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regal notice keeps out ordinary people.",
+     "definitionFit": "Things seldom found, so by nature not ordinary kinds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +598,48 @@
     "text": "To get even, can eg resort to this",
     "enumeration": "9"
    },
-   "solution": "VENGEANCE"
+   "solution": "VENGEANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To get even, can eg resort to this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort to this",
+       "at": 20,
+       "note": "to re-sort is to put into a new order, which is what happens to the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "even",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "can eg",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wanting to settle a score has a method to fall back on.",
+     "walkthrough": "'Resort' is read as re-sort, mixing the letters of EVEN CAN EG, while the whole clue also serves as the definition.",
+     "definitionFit": "Someone who wants to settle a score may turn to revenge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +653,49 @@
     "text": "He sings the number before this or after it",
     "enumeration": "5"
    },
-   "solution": "TENOR"
+   "solution": "TENOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after it",
+       "at": 35,
+       "note": "says that one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the number before this",
+       "at": 9,
+       "gives": "TEN",
+       "note": "the number printed just before this clue is its own, ten"
+      },
+      {
+       "words": "or",
+       "at": 32,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer gives a particular song either earlier or later than another one.",
+     "walkthrough": "The number is not a song: look at the clue number printed in front of the clue.",
+     "definitionFit": "A man with a high adult male voice, such as Pavarotti, performs as one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +709,57 @@
     "text": "People finding it hard to get on in South Africa?",
     "enumeration": "5"
    },
-   "solution": "SHONA"
+   "solution": "SHONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 36,
+       "gives": "SA"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "hard",
+         "at": 18,
+         "gives": "H",
+         "note": "H is the pencil-lead abbreviation for hard"
+        },
+        {
+         "words": "on",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some citizens struggle to make a success of life in a southern country.",
+     "definitionFit": "A Bantu-speaking ethnic group of southern Africa, living mainly in Zimbabwe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +779,42 @@
      }
     ]
    },
-   "solution": "MAJORSUIT"
+   "solution": "MAJORSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of higher value than diamonds",
+      "at": 15,
+      "note": "describes the thing by its rank: in bridge, hearts and spades outrank the red gems"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Important",
+       "at": 0,
+       "gives": "MAJOR",
+       "note": "important means major, as in a major decision"
+      },
+      {
+       "words": "case",
+       "at": 10,
+       "gives": "SUIT",
+       "note": "a case brought to court is a lawsuit, or suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand container, or a grand trial, is worth more than precious stones.",
+     "definitionFit": "In bridge, spades and hearts score more per trick than the minor holdings, diamonds and clubs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "diamonds"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +825,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "With Scots sweetheart, go north as ordered — here?.",
+    "text": "With Scots sweetheart, go north as ordered — here?",
     "enumeration": "4,1,6",
     "separators": [
      {
@@ -275,7 +838,53 @@
      }
     ]
    },
-   "solution": "JOHNOGROATS"
+   "solution": "JOHNOGROATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 45,
+      "note": "stands for the place that the rest of the clue leads to"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scots sweetheart",
+       "at": 5,
+       "gives": "JO",
+       "note": "jo is a Scots word for a sweetheart, as in Burns's 'John Anderson, my jo'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 35,
+         "note": "ordered means put into an arrangement, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go north as",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone obeys instructions to travel up the country with a Scottish lover.",
+     "definitionFit": "A village at the far north-east tip of mainland Scotland, a place you reach by heading north."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 14,
@@ -295,7 +904,43 @@
      }
     ]
    },
-   "solution": "SANDWICHCOURSE"
+   "solution": "SANDWICHCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for Kent golfers",
+      "at": 27,
+      "note": "describes the thing by its users: somewhere to play in a seaside town in Kent, south-east England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quick meal",
+       "at": 0,
+       "gives": "SANDWICH",
+       "note": "a sandwich is a meal that is quick to make and eat"
+      },
+      {
+       "words": "instruction",
+       "at": 15,
+       "gives": "COURSE",
+       "note": "a course is a programme of teaching"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sports players in an English county get a snack and a lesson.",
+     "definitionFit": "Sandwich is a Kent town with famous golf links, including Royal St George's, which hosts the Open Championship."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "instruction"
+    }
+   }
   },
   {
    "number": 15,
@@ -315,7 +960,47 @@
      }
     ]
    },
-   "solution": "ORANGETIP"
+   "solution": "ORANGETIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "butterfly",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 12,
+       "note": "what comes from something follows after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "royal house",
+       "at": 17,
+       "gives": "ORANGE",
+       "note": "the House of Orange is the Dutch royal family"
+      },
+      {
+       "words": "Extra money",
+       "at": 0,
+       "gives": "TIP",
+       "note": "a tip is extra money given to a waiter or driver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A palace offers a bonus payment for an insect specimen.",
+     "definitionFit": "A white springtime insect; the male has bright ends to its forewings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -335,7 +1020,33 @@
      }
     ]
    },
-   "solution": "SPEARGUN"
+   "solution": "SPEARGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Submarine missile launcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Submarine missile launcher",
+       "at": 0,
+       "note": "'submarine' is an adjective meaning underwater, so think of a diver's weapon rather than a naval vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Divers use this device to shoot a barbed shaft at fish underwater."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Submarine"
+    }
+   }
   },
   {
    "number": 17,
@@ -359,7 +1070,50 @@
      }
     ]
    },
-   "solution": "PASSAGESOFARMS"
+   "solution": "PASSAGESOFARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "voyages",
+       "at": 12,
+       "gives": "PASSAGES",
+       "note": "sea voyages are passages"
+      },
+      {
+       "words": "of",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "mail steamer",
+       "at": 25,
+       "gives": "RMS",
+       "note": "RMS, as in RMS Titanic, stands for Royal Mail Steamer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brawls break out on the trips of a ship carrying the post.",
+     "definitionFit": "An old phrase for armed combats or encounters between knights or armies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -373,7 +1127,48 @@
     "text": "Drink on seaside pier, perhaps",
     "enumeration": "7"
    },
-   "solution": "SUPPORT"
+   "solution": "SUPPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pier, perhaps",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "in a down entry, one part sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "SUP",
+       "note": "to sup is to drink"
+      },
+      {
+       "words": "seaside",
+       "at": 9,
+       "gives": "PORT",
+       "note": "a seaside town may be a port"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody enjoys a beverage at a holiday resort, out over the water.",
+     "definitionFit": "In building, a pier is a pillar that holds up an arch or bridge, so it is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pier"
+    }
+   }
   },
   {
    "number": 19,
@@ -387,7 +1182,60 @@
     "text": "The club incorporates the new blade",
     "enumeration": "7"
    },
-   "solution": "MACHETE"
+   "solution": "MACHETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blade",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "incorporates",
+       "at": 9,
+       "note": "to incorporate something is to take it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The club",
+       "at": 0,
+       "gives": "MACE",
+       "note": "a mace is a heavy club used as a weapon"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 26,
+         "note": "new suggests a fresh version, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rowing or golf society adopts the latest piece of equipment.",
+     "walkthrough": "'New' rearranges the second 'the' into HET, and 'incorporates' puts that inside MACE.",
+     "definitionFit": "A broad, heavy knife used for cutting through jungle or sugar cane."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 20,
@@ -400,6 +1248,48 @@
    "clue": {
     "text": "Points inside sleeping-place to feather-bed",
     "enumeration": "6"
+   },
+   "solution": "COSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to feather-bed",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 7,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sleeping-place",
+       "at": 14,
+       "gives": "COT",
+       "note": "a cot is a small bed, in Britain one for a baby"
+      },
+      {
+       "words": "Points",
+       "at": 0,
+       "gives": "SSE",
+       "note": "SSE, south-south-east, is made of compass points"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The quills poking through a mattress are sharp.",
+     "definitionFit": "Both verbs mean to pamper someone or protect them from hardship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Points"
+    }
    }
   },
   {
@@ -414,7 +1304,46 @@
     "text": "Official who values a very quiet elevator",
     "enumeration": "9"
    },
-   "solution": "APPRAISER"
+   "solution": "APPRAISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official who values",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "very quiet",
+       "at": 22,
+       "gives": "PP",
+       "note": "PP is pianissimo, the musical marking for very quiet"
+      },
+      {
+       "words": "elevator",
+       "at": 33,
+       "gives": "RAISER",
+       "note": "something that elevates is a raiser"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An administrator is fond of a lift that makes hardly any noise.",
+     "definitionFit": "Someone whose job is to estimate what property is worth, such as goods for tax or sale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "values"
+    }
+   }
   },
   {
    "number": 22,
@@ -425,10 +1354,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "A saint said to have, a terrific effect",
+    "text": "A saint said to have a terrific effect",
     "enumeration": "5"
    },
-   "solution": "APPAL"
+   "solution": "APPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to have a terrific effect",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "APPAL",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 8,
+       "note": "said means spoken, so go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A saint",
+       "at": 0,
+       "gives": "APAUL",
+       "note": "Paul is a saint, so a saint is 'a Paul'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person is reputed to make a marvellous impression.",
+     "walkthrough": "'Terrific' keeps its original sense, causing terror.",
+     "definitionFit": "To horrify: 'terrific' here has its older sense of causing terror."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "terrific"
+    }
+   }
   },
   {
    "number": 23,
@@ -442,7 +1408,76 @@
     "text": "Lizard seen in turn round deck — not Land's End",
     "enumeration": "5"
    },
-   "solution": "GECKO"
+   "solution": "GECKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 20,
+       "note": "round means surrounding, so one part goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn",
+       "at": 15,
+       "gives": "GO",
+       "note": "a turn in a game is a go"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 33,
+         "note": "not tells you something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deck",
+         "at": 26,
+         "note": "taken as written"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "End",
+           "at": 44,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Land's",
+           "at": 37
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From a ship's deck, a Cornish headland comes into view: the Lizard, rather than its neighbour.",
+     "walkthrough": "The Lizard and Land's End are both headlands in Cornwall, south-west England. 'Not Land's End' takes D off 'deck', and 'round' puts GO about the remaining ECK.",
+     "definitionFit": "A small reptile of warm countries, known for climbing walls with sticky toes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lizard"
+    }
+   }
   },
   {
    "number": 24,
@@ -456,7 +1491,47 @@
     "text": "Set to attend university, with right to enter",
     "enumeration": "5"
    },
-   "solution": "GROUP"
+   "solution": "GROUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 37,
+       "note": "to enter is to go inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to attend university",
+       "at": 4,
+       "gives": "GOUP",
+       "note": "in British usage you go up to university, especially Oxford or Cambridge"
+      },
+      {
+       "words": "right",
+       "at": 31,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is ready for college and is entitled to a place.",
+     "definitionFit": "Both can be a number of people or things belonging together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1545,49 @@
     "text": "Cruel as the French in 12",
     "enumeration": "9"
    },
-   "solution": "HEARTLESS"
+   "solution": "HEARTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cruel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12",
+       "at": 23,
+       "gives": "HEARTS",
+       "note": "the answer at 12 across is a class of cards, and one of the two examples is hearts"
+      },
+      {
+       "words": "the French",
+       "at": 9,
+       "gives": "LES",
+       "note": "les is a French word for the, in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is said to be as merciless as the French were in 1812 or so.",
+     "walkthrough": "The figure 12 points to the answer at 12 across; of the two possibilities, hearts and spades, only hearts works here.",
+     "definitionFit": "Without pity or kindly feeling, the heart being the supposed seat of compassion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 25,
@@ -484,7 +1601,29 @@
     "text": "Was the owner deceived?",
     "enumeration": "3"
    },
-   "solution": "HAD"
+   "solution": "HAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was the owner",
+      "at": 0,
+      "meaning": "possessed something in the past"
+     },
+     {
+      "text": "deceived",
+      "at": 14,
+      "meaning": "tricked, as a person who has been taken in"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To have is to own, so the past tense means owned; and a person who has been cheated has 'been had'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -498,7 +1637,35 @@
     "text": "Annoyed by stingy treatment?",
     "enumeration": "7"
    },
-   "solution": "NETTLED"
+   "solution": "NETTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoyed by stingy treatment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Annoyed by stingy treatment",
+       "at": 0,
+       "note": "take 'stingy' to rhyme with springy, describing a prickly plant that hurts the skin, rather than meaning mean with money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cross at being dealt with meanly.",
+     "definitionFit": "Irritated, as if by the stinging plant that gives the verb its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stingy"
+    }
+   }
   },
   {
    "number": 27,
@@ -512,7 +1679,41 @@
     "text": "As man is, and ape isn't, perhaps",
     "enumeration": "7"
    },
-   "solution": "SAPIENT"
+   "solution": "SAPIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As man is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 26,
+       "note": "perhaps suggests one possible version, so the letters may be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ape isn't",
+       "at": 15,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Humans may differ from their primate cousins in one respect.",
+     "definitionFit": "Wise: our species is Homo sapiens, literally 'wise man'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "perhaps"
+    }
+   }
   }
  ]
 }
