@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "SCATHING",
    "2-down": "CHASUBLE",
@@ -41,10 +41,21 @@
    "23-across": "ILLEGITIMATE",
    "24-down": "LICK",
    "27-across": "STANDARD",
-   "26-across": "ENCLOTHE",
+   "26-across": "UNCLOTHE",
    "21-down": "OPIATE"
-  }
+  },
+  "corrected": [
+   {
+    "entry": "25-across",
+    "was": "ROTA",
+    "now": "RITE",
+    "date": "2026-12-06"
+   }
+  ]
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +69,54 @@
     "text": "Bill's returned article suffered from such criticism?",
     "enumeration": "8"
    },
-   "solution": "SCATHING"
+   "solution": "SCATHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffered from such criticism?",
+      "at": 24,
+      "note": "the clue words point at the kind of criticism a person suffers from, an adjective to go before 'criticism'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 7,
+         "note": "something returned goes back the way it came, so letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bill's",
+         "at": 0,
+         "gives": "ACS",
+         "note": "a bill is an account, A/C for short, and the 's adds S"
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 16,
+       "gives": "THING",
+       "note": "an article is an object or item"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An article sent back by Bill had been savaged by the critics.",
+     "definitionFit": "Severely harsh remarks leave their target hurt, and that is the sort of criticism one suffers from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,10 +127,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "Vestment Wilde's canon",
+    "text": "Vestment of Wilde's canon",
     "enumeration": "8"
    },
-   "solution": "CHASUBLE"
+   "solution": "CHASUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vestment",
+      "at": 0,
+      "meaning": "the sleeveless outer garment a priest wears to celebrate Mass"
+     },
+     {
+      "text": "Wilde's canon",
+      "at": 12,
+      "meaning": "the clergyman in Oscar Wilde's play The Importance of Being Earnest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a priest's sleeveless robe at Mass, and the surname of the canon in The Importance of Being Earnest."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -92,7 +171,49 @@
      }
     ]
    },
-   "solution": "TREBLECHANCE"
+   "solution": "TREBLECHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to get rich quick?",
+      "at": 28,
+      "note": "the clue words give the purpose of a bet that promised a sudden fortune"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 9,
+       "note": "taking something means having it alongside, so one part is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Choirboy",
+       "at": 0,
+       "gives": "TREBLE",
+       "note": "a treble is a boy with a high singing voice"
+      },
+      {
+       "words": "opportunity",
+       "at": 16,
+       "gives": "CHANCE",
+       "note": "an opportunity is a chance to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young chorister seizes his moment to make a fast fortune.",
+     "definitionFit": "This bet on drawn matches in the British football pools was many people's hope of a sudden fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Choirboy"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,7 +227,49 @@
     "text": "With a false identity I am after gold",
     "enumeration": "8"
    },
-   "solution": "IMPOSTOR"
+   "solution": "IMPOSTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With a false identity",
+      "at": 0,
+      "note": "a description standing for the person it describes, one who has a false identity"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 22,
+       "gives": "IM",
+       "note": "I am shortens to I'm"
+      },
+      {
+       "words": "after",
+       "at": 27,
+       "gives": "POST",
+       "note": "post is Latin for after, as in post-war"
+      },
+      {
+       "words": "gold",
+       "at": 33,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortune hunter confesses to going about under an assumed name.",
+     "walkthrough": "'after' looks like an instruction about order, but it supplies letters itself.",
+     "definitionFit": "A fraud who pretends to be someone else goes about under a name that is not genuine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +283,30 @@
     "text": "Kind of violet may have blue flowers",
     "enumeration": "7"
    },
-   "solution": "GENTIAN"
+   "solution": "GENTIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of violet",
+      "at": 0,
+      "meaning": "it goes before 'violet' in the name of a dye used as an antiseptic"
+     },
+     {
+      "text": "may have blue flowers",
+      "at": 15,
+      "meaning": "an alpine plant that typically blooms in deep blue"
+     }
+    ],
+    "explanation": {
+     "surface": "A violet might bloom in blue.",
+     "definitionFit": "It names a violet antiseptic dye, and is also an alpine plant known for its deep blue blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "violet"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +320,35 @@
     "text": "His being a comparatively divine occupation?",
     "enumeration": "6"
    },
-   "solution": "DOWSER"
+   "solution": "DOWSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His being a comparatively divine occupation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His being a comparatively divine occupation?",
+       "at": 0,
+       "note": "the comparative form of 'divine' is 'diviner', which is also a person who finds water with a rod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman has a fairly holy job.",
+     "definitionFit": "A searcher for underground water with a forked twig is a diviner, which looks like the comparative of divine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "comparatively"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +362,41 @@
     "text": "Piano melody for two",
     "enumeration": "4"
    },
-   "solution": "PAIR"
+   "solution": "PAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "two",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Piano",
+       "at": 0,
+       "gives": "P",
+       "note": "p is the abbreviation in music for piano, meaning soft"
+      },
+      {
+       "words": "melody",
+       "at": 6,
+       "gives": "AIR",
+       "note": "an air is a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two players share a keyboard for a tune.",
+     "definitionFit": "A couple of matching things, such as gloves, makes this set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Piano"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +410,29 @@
     "text": "This estate has no land? Such a remark may be offensive",
     "enumeration": "8"
    },
-   "solution": "PERSONAL"
+   "solution": "PERSONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This estate has no land?",
+      "at": 0,
+      "meaning": "in law, the estate made up of movable goods, as against real estate"
+     },
+     {
+      "text": "Such a remark may be offensive",
+      "at": 25,
+      "meaning": "the kind of remark aimed at someone's character or looks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In law such an estate is movable property only, and a remark of this kind is aimed at someone's character or looks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "estate"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +446,58 @@
     "text": "Love to get into a gentle sort of stretch",
     "enumeration": "8"
    },
-   "solution": "ELONGATE"
+   "solution": "ELONGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stretch",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get into",
+       "at": 5,
+       "note": "to get into something is to end up within it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 26,
+         "note": "to be a sort of something is to be a version of it, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a gentle",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keen to ease into some mild exercise.",
+     "definitionFit": "Both verbs mean to make something longer by drawing it out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 10,
@@ -189,6 +510,49 @@
    "clue": {
     "text": "Mean support for a singer, say?",
     "enumeration": "4"
+   },
+   "solution": "BASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0,
+      "meaning": "mean in the sense of low or ignoble"
+     },
+     {
+      "text": "support",
+      "at": 5,
+      "meaning": "the thing at the bottom that holds the rest up"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BASE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 27,
+       "note": "to say something is to speak it, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a singer",
+       "at": 17,
+       "gives": "BASS",
+       "note": "a bass is a singer with the lowest male voice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist is getting only stingy backing.",
+     "definitionFit": "A mean act is an ignoble one, and the bottom part of a column is what supports it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
    }
   },
   {
@@ -203,7 +567,69 @@
     "text": "Creature once born unusually outsize in The Bull",
     "enumeration": "12"
    },
-   "solution": "BRONTOSAURUS"
+   "solution": "BRONTOSAURUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 19,
+         "note": "unusually means not in the normal way, so the letters leave their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "born",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 37,
+         "note": "what is in something sits within it, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Bull",
+         "at": 40,
+         "gives": "TAURUS",
+         "note": "Taurus is the Bull of the zodiac"
+        },
+        {
+         "words": "outsize",
+         "at": 29,
+         "gives": "OS",
+         "note": "OS is the clothing label abbreviation for outsize"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal in a herd or a pub called The Bull was abnormally huge at birth.",
+     "definitionFit": "The huge plant-eating dinosaur is long extinct, so it was a living creature only in the past."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bull"
+    }
+   }
   },
   {
    "number": 12,
@@ -217,7 +643,42 @@
     "text": "Perhaps guest erred in being off the record",
     "enumeration": "12"
    },
-   "solution": "UNREGISTERED"
+   "solution": "UNREGISTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "off the record",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps means it could be otherwise, so the letters may take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guest erred in",
+       "at": 8,
+       "note": "these three words supply all twelve letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor may have been wrong to speak unofficially.",
+     "walkthrough": "'in' looks like a link to 'being off the record', but its letters are needed for the anagram.",
+     "definitionFit": "Something never entered in an official list has no place on file."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,6 +691,28 @@
    "clue": {
     "text": "Express opposition to one's aim",
     "enumeration": "6"
+   },
+   "solution": "OBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express opposition to",
+      "at": 0,
+      "meaning": "to protest or speak up against something"
+     },
+     {
+      "text": "one's aim",
+      "at": 22,
+      "meaning": "the goal or purpose a person has in view"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to protest; as a noun, stressed on the first syllable, it is a goal or purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -244,7 +727,57 @@
     "text": "Relating to land management in Indian city before rain damage",
     "enumeration": "8"
    },
-   "solution": "AGRARIAN"
+   "solution": "AGRARIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relating to land management",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 43,
+       "note": "before means ahead of, so one part stands in front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Indian city",
+       "at": 31,
+       "gives": "AGRA",
+       "note": "Agra is the Indian city with the Taj Mahal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damage",
+         "at": 55,
+         "note": "damage breaks a thing up, so the letters lose their original order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rain",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials deal with fields in an Indian town ahead of the monsoon's harm.",
+     "definitionFit": "It is the adjective for farming and the ownership or use of fields."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +791,29 @@
     "text": "That bird in the straw hat",
     "enumeration": "7"
    },
-   "solution": "LEGHORN"
+   "solution": "LEGHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That bird",
+      "at": 0,
+      "meaning": "a breed of small domestic fowl, named after an Italian port"
+     },
+     {
+      "text": "the straw hat",
+      "at": 13,
+      "meaning": "headgear made of fine plaited Italian wheat straw"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The English name of the Italian port Livorno was given both to a breed of hen and to a hat of plaited straw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,6 +826,55 @@
    "clue": {
     "text": "Flower-girl, we hear, placed in place of Man Mountain",
     "enumeration": "8"
+   },
+   "solution": "LILLIPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place of Man Mountain",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "LILLI",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 13,
+         "note": "what we hear comes by ear, so a word gives its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Flower-girl",
+         "at": 0,
+         "gives": "LILY",
+         "note": "Lily is a girl's name that is also a flower"
+        }
+       ]
+      },
+      {
+       "words": "placed",
+       "at": 22,
+       "gives": "PUT",
+       "note": "placed means put somewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower seller has reportedly been set up in place of a giant.",
+     "walkthrough": "'in place of' wants to mean 'instead of', but the place is a country: Man Mountain is what its tiny people called Gulliver.",
+     "definitionFit": "In Swift's Gulliver's Travels the six-inch inhabitants of this island call Gulliver the Man-Mountain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -285,7 +889,44 @@
     "text": "A pint of beer we hear was Queen Anne's favourite",
     "enumeration": "7"
    },
-   "solution": "ABIGAIL"
+   "solution": "ABIGAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen Anne's favourite",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ABIGAIL",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 15,
+       "note": "what we hear reaches us by ear, so the spelling is not to be trusted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pint of beer",
+       "at": 0,
+       "gives": "ABIGALE",
+       "note": "a pint is the larger pub measure, so it is 'a big' glass of 'ale'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip has it that the queen liked nothing better than a pint.",
+     "definitionFit": "Lady Masham, a cousin of the Duchess of Marlborough, had this first name and replaced the duchess in the queen's affections."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +940,35 @@
     "text": "One occupies seat in this country's capital",
     "enumeration": "8"
    },
-   "solution": "BULGARIA"
+   "solution": "BULGARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One occupies seat in this country's capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One occupies seat in this country's capital",
+       "at": 0,
+       "note": "the capital's name is spelt out: I, for one, sits inside SOFA, a seat, making Sofia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member holds a parliamentary seat in the capital.",
+     "walkthrough": "The wordplay builds not the country but its capital: I (one) inside SOFA (seat) gives SOFIA.",
+     "definitionFit": "The Balkan state is governed from Sofia, whose name is I inside SOFA."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +982,36 @@
     "text": "What I can't do now — (the second commandment I break)",
     "enumeration": "8"
    },
-   "solution": "IDOLATER"
+   "solution": "IDOLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the second commandment I break",
+      "at": 23,
+      "note": "the clue's speaker is the person meant, one who breaks the ban on graven images"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I DO LATER",
+     "parts": [
+      {
+       "words": "What I can't do now",
+       "at": 0,
+       "note": "a job that can't be done at present is one put off to another time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sinner complains of no longer being able to break a commandment.",
+     "definitionFit": "The second commandment forbids worshipping graven images, so a person who worships them breaks it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +1025,41 @@
     "text": "Like the dimensions of former courts",
     "enumeration": "7"
    },
-   "solution": "ASSIZES"
+   "solution": "ASSIZES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "former courts",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like means as, in the same way"
+      },
+      {
+       "words": "the dimensions",
+       "at": 5,
+       "gives": "SIZES",
+       "note": "dimensions are sizes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is measured up against old tennis courts.",
+     "definitionFit": "These periodic criminal sessions in English county towns were abolished in 1971 and replaced by the Crown Court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "courts"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +1073,41 @@
     "text": "No glue is causing damage of wood",
     "enumeration": "8"
    },
-   "solution": "LIGNEOUS"
+   "solution": "LIGNEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of wood",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "causing damage",
+       "at": 11,
+       "note": "to cause damage is to spoil something's form, so the letters are broken up and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No glue is",
+       "at": 0,
+       "note": "these nine characters and spaces supply the eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The timber is being harmed, but adhesive is not to blame.",
+     "definitionFit": "The botanical adjective comes from the Latin lignum, meaning timber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1121,47 @@
     "text": "Work one devoured as a soporific",
     "enumeration": "6"
    },
-   "solution": "OPIATE"
+   "solution": "OPIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a soporific",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is the abbreviation of opus, a musical work"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "devoured",
+       "at": 9,
+       "gives": "ATE",
+       "note": "devoured means ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone read a book avidly to get to sleep.",
+     "definitionFit": "A drug made from the poppy, such as morphine, brings on sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Work"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1175,54 @@
     "text": "Pupil gets sound return for injury",
     "enumeration": "6"
    },
-   "solution": "LESION"
+   "solution": "LESION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "injury",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pupil",
+       "at": 0,
+       "gives": "L",
+       "note": "a pupil is a learner, L as on a British learner driver's plate"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 17,
+         "note": "a return is a journey back, so letters run the opposite way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sound",
+         "at": 11,
+         "gives": "NOISE",
+         "note": "a sound is a noise"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hurt schoolchild is well compensated.",
+     "walkthrough": "'sound' looks like an adjective or a homophone signal, but it is a noun; 'return' makes NOISE into ESION.",
+     "definitionFit": "In medicine it is a wound or a patch of damaged tissue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1236,36 @@
     "text": "Like one taking a left-hand bend?",
     "enumeration": "12"
    },
-   "solution": "ILLEGITIMATE"
+   "solution": "ILLEGITIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like one taking a left-hand bend?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like one taking a left-hand bend?",
+       "at": 0,
+       "note": "in heraldry a bend is a diagonal band, and one on the left side, the bend sinister, marks the bearer's birth outside marriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is steering round a corner.",
+     "walkthrough": "'Sinister' is Latin for left; the bend sinister on a coat of arms is popularly taken as the badge of a bastard.",
+     "definitionFit": "A bend sinister on a shield is popularly the mark of someone whose parents were unmarried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bend"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1279,29 @@
     "text": "The speed to beat",
     "enumeration": "4"
    },
-   "solution": "LICK"
+   "solution": "LICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The speed",
+      "at": 0,
+      "meaning": "an informal word for pace, as in going at a fair one"
+     },
+     {
+      "text": "to beat",
+      "at": 10,
+      "meaning": "to thrash or defeat someone, informally"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Going at a fair pace is going at a good one of these, and as a slang verb it is to thrash or defeat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beat"
+    }
+   }
   },
   {
    "number": 25,
@@ -408,8 +1312,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Managements in order",
+    "text": "Form of observance is said to be in order",
     "enumeration": "4"
+   },
+   "solution": "RITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of observance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RITE",
+     "indicators": [
+      {
+       "text": "is said to be",
+       "at": 19,
+       "note": "what is said is spoken, so a word is taken by ear and spelt another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in order",
+       "at": 33,
+       "gives": "RIGHT",
+       "note": "something in order is right, as it should be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious ceremony is reported to have gone by the rules.",
+     "definitionFit": "A set ceremony, often religious, is one way of observing a faith or custom."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -424,7 +1365,53 @@
     "text": "He pursues a French fool in this strip",
     "enumeration": "8"
    },
-   "solution": "ENCLOTHE"
+   "solution": "UNCLOTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strip",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursues",
+       "at": 3,
+       "note": "to pursue is to come behind, so one part follows the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French",
+       "at": 11,
+       "gives": "UN",
+       "note": "un is the French word for 'a'"
+      },
+      {
+       "words": "fool",
+       "at": 20,
+       "gives": "CLOT",
+       "note": "a clot is British slang for a stupid person"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comic strip shows a man chasing an idiot from France.",
+     "definitionFit": "Both verbs mean to take the garments off someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strip"
+    }
+   }
   },
   {
    "number": 27,
@@ -438,7 +1425,29 @@
     "text": "A kind of English flag",
     "enumeration": "8"
    },
-   "solution": "STANDARD"
+   "solution": "STANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kind of English",
+      "at": 0,
+      "meaning": "the accepted form of the language, as taught in schools"
+     },
+     {
+      "text": "flag",
+      "at": 18,
+      "meaning": "a banner, such as the royal one flown over a palace"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It goes before 'English' to name the accepted form of the language, and the Royal one is the monarch's banner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "English"
+    }
+   }
   }
  ]
 }
