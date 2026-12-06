@@ -19,6 +19,7 @@ for line, want in [("26 = Sailor boy in his hammock awaiting Santa? (4)", "26 Sa
                    ("27 | use 19 across (7)", "27 I use 19 across (7)"),
                    ("20, 21 = Yield before attack (4,2,6)", "20, 21 Yield before attack (4,2,6)"),
                    ("25 “Missile man (3)", "25 “Missile man (3)"),
+                   ("4 |(6)", "4 |(6)"),
                    ("5 Acid test (4)", "5 Acid test (4)")]:
     check(line, ppb.restore_edges(line), want)
 check("quote opens a clue", bool(ppb.LEADING_NUMBER_RE.match("25 “Missile man (3)")), True)

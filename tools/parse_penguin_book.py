@@ -229,7 +229,7 @@ LOST_CLOSE_COUNT_RE = re.compile(r"\((\d{1,2}(?:\s?[,\-]\s?\d{1,2})*)\s*$")
 MARK_AFTER_NUMBER_RE = re.compile(
     r"^(?P<num>\d{1,2}(?:\s*[,&]\s*\d{1,2})*)\s+"
     r"(?:(?P<bar>\|)(?=\s*[a-z])|[=_\u00ab\u00bb~\u2022*|]+[\u201c\u201d]?[=_\u00ab\u00bb~\u2022*]*)"
-    r"\s*(?=[A-Za-z\u201c\u2018\"'(])")
+    r"\s*(?=[A-Za-z\u201c\u2018\"']|\((?!\d))")
 
 
 def restore_edges(line: str) -> str:
