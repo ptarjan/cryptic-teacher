@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 22-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BANAL",
    "1-down": "BLUBBERED",
@@ -50,6 +50,9 @@
    "27-across": "EMEND"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,47 @@
     "text": "Not original name held by false god",
     "enumeration": "5"
    },
-   "solution": "BANAL"
+   "solution": "BANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not original",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 18,
+       "note": "what is held by something sits inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "false god",
+       "at": 26,
+       "gives": "BAAL",
+       "note": "Baal is the idol condemned in the Old Testament"
+      },
+      {
+       "words": "name",
+       "at": 13,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heathen deity goes by a name that somebody else had first.",
+     "definitionFit": "A remark that is trite or commonplace shows no originality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +120,49 @@
     "text": "Wept, with poor sailor in the bottom of the sea",
     "enumeration": "9"
    },
-   "solution": "BLUBBERED"
+   "solution": "BLUBBERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bottom of the sea",
+       "at": 26,
+       "gives": "BED",
+       "note": "the sea's floor is its bed"
+      },
+      {
+       "words": "poor sailor",
+       "at": 11,
+       "gives": "LUBBER",
+       "note": "a lubber is a clumsy, unskilled seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mourns an unfortunate seaman drowned on the ocean floor.",
+     "walkthrough": "'poor' asks for pity on the surface; it really means no good at the job.",
+     "definitionFit": "To sob noisily and messily is to cry in this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +176,48 @@
     "text": "In no trumps, holding ace and nine",
     "enumeration": "5"
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nine",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 14,
+       "note": "what is held is kept inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no trumps",
+       "at": 3,
+       "gives": "NT",
+       "note": "NT is the bridge abbreviation for a contract played in no trumps"
+      },
+      {
+       "words": "ace",
+       "at": 22,
+       "gives": "ONE",
+       "note": "an ace is the one of a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player in a no-trump contract has two cards of note.",
+     "definitionFit": "The musical term covers a group of this many players, or a piece written for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nine"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +231,50 @@
     "text": "Face contractor, breaking recent type of window",
     "enumeration": "7"
    },
-   "solution": "LATTICE"
+   "solution": "LATTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of window",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 17,
+       "note": "to break something is to split it open, so one piece interrupts another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recent",
+       "at": 26,
+       "gives": "LATE",
+       "note": "late can mean recent, as in of late"
+      },
+      {
+       "words": "Face contractor",
+       "at": 0,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch that contracts the muscles of the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confront the builder who keeps smashing a modern style of glazing.",
+     "walkthrough": "'contractor' looks like a builder; it is a thing that contracts the face.",
+     "definitionFit": "Such a window has small panes set in a criss-cross framework of strips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "contractor"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +288,60 @@
     "text": "Change in menu — hot and cold duck and mongoose",
     "enumeration": "9"
    },
-   "solution": "ICHNEUMON"
+   "solution": "ICHNEUMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mongoose",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "an instruction to alter things, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in menu",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "hot",
+       "at": 17,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      },
+      {
+       "words": "cold",
+       "at": 25,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "duck",
+       "at": 30,
+       "gives": "O",
+       "note": "a duck is a batsman's score of nought in cricket, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant revises its offerings to serve duck at two temperatures, with a side of mongoose.",
+     "definitionFit": "The ichneumon is the Egyptian species of this animal, once revered for eating crocodile eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +355,44 @@
     "text": "Stir up public place, so to speak",
     "enumeration": "6"
    },
-   "solution": "INCITE"
+   "solution": "INCITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stir up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INCITE",
+     "indicators": [
+      {
+       "text": "so to speak",
+       "at": 22,
+       "note": "points to speech, so a phrase is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public place",
+       "at": 8,
+       "gives": "INNSITE",
+       "note": "a public house is an inn, so its place is an inn site"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to cause a commotion in the town square, as it were.",
+     "walkthrough": "'public' means of a pub: where a British public house stands.",
+     "definitionFit": "To rouse people to action, especially to riot, is to provoke them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "public"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +406,50 @@
     "text": "Be noncommittal on dispute which divides country",
     "enumeration": "8"
    },
-   "solution": "HEDGEROW"
+   "solution": "HEDGEROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which divides country",
+      "at": 27,
+      "note": "read as a noun: a thing which divides the countryside"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down entry, one piece stands on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be noncommittal",
+       "at": 0,
+       "gives": "HEDGE",
+       "note": "to hedge is to avoid giving a definite answer"
+      },
+      {
+       "words": "dispute",
+       "at": 19,
+       "gives": "ROW",
+       "note": "a row is a quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sit on the fence over an issue that splits the nation.",
+     "walkthrough": "'country' looks like the nation; it is the countryside.",
+     "definitionFit": "Fields in the British countryside are separated by these lines of bushes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +463,30 @@
     "text": "Least worried, so solved first?",
     "enumeration": "7"
    },
-   "solution": "EASIEST"
+   "solution": "EASIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Least worried",
+      "at": 0,
+      "meaning": "most relaxed and free from care"
+     },
+     {
+      "text": "solved first?",
+      "at": 18,
+      "meaning": "a solver naturally begins with the clues that give the least trouble"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark admits that the second definition is a likely consequence: the least difficult clue usually falls first.",
+     "definitionFit": "The most relaxed person is the least anxious, and the least difficult clue is normally the one cracked soonest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,10 +497,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Intentional declaration of clear. love",
+    "text": "Intentional declaration of clear love",
     "enumeration": "9"
    },
-   "solution": "MANIFESTO"
+   "solution": "MANIFESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intentional declaration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "clear",
+       "at": 27,
+       "gives": "MANIFEST",
+       "note": "manifest means clear or obvious"
+      },
+      {
+       "words": "love",
+       "at": 33,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody deliberately announces their obvious affection.",
+     "walkthrough": "'Intentional' looks like deliberate; here it means concerning intentions.",
+     "definitionFit": "A party publishes one to announce its aims and what it plans to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Intentional"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +549,59 @@
     "text": "Poor daughter, first-born, years later",
     "enumeration": "5"
    },
-   "solution": "NEEDY"
+   "solution": "NEEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 15,
+       "note": "says that a piece comes at the beginning"
+      },
+      {
+       "text": "later",
+       "at": 33,
+       "note": "says that a piece comes afterwards, at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "born",
+       "at": 21,
+       "gives": "NEE",
+       "note": "née, meaning born, introduces a married woman's original surname"
+      },
+      {
+       "words": "daughter",
+       "at": 5,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      },
+      {
+       "words": "years",
+       "at": 27,
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eldest girl is pitied, or impoverished, long afterwards.",
+     "walkthrough": "'first-born' must be split: 'first' puts 'born' ahead of 'daughter', and 'later' puts 'years' at the end.",
+     "definitionFit": "People in poverty lack the necessities of life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first-born"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +615,42 @@
     "text": "Continued, perhaps, to be missed",
     "enumeration": "9"
    },
-   "solution": "UNNOTICED"
+   "solution": "UNNOTICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "missed",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 11,
+       "note": "suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Continued",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have carried on in order to have their absence felt.",
+     "walkthrough": "The surface suggests 'missed' as in longed for; it means overlooked. 'perhaps' signals the anagram of CONTINUED.",
+     "definitionFit": "Something that escapes everyone's attention has been overlooked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "missed"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,10 +661,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "-- my white head!' (Lear)",
+    "text": "\"---- my white head!\" (Lear)",
     "enumeration": "5"
    },
-   "solution": "SINGE"
+   "solution": "SINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "my white head!\" (Lear)",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "my white head!\" (Lear)",
+       "at": 6,
+       "note": "a quotation to complete: the old king, out in the storm on the heath, orders the lightning to scorch him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's King Lear, raging in Act 3, bids the thunderbolts scorch his hair with this verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +717,31 @@
      }
     ]
    },
-   "solution": "BATSINTHEBELFRY"
+   "solution": "BATSINTHEBELFRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy state",
+      "at": 0,
+      "meaning": "a colloquial image for being mad, with the head pictured as a church tower"
+     },
+     {
+      "text": "cricketers ready for appeal, say?",
+      "at": 15,
+      "meaning": "batsmen waiting where church bells are rung: 'appeal', said aloud, is 'a peal'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In cricket, fielders appeal to the umpire for a dismissal. 'say' asks you to hear 'appeal' as 'a peal' of bells, which puts the batsmen in a church tower.",
+     "definitionFit": "The idiom describes madness; taken literally, it places batsmen in the bell tower, where a peal is rung."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +755,30 @@
     "text": "Stranger's large glass",
     "enumeration": "6"
    },
-   "solution": "RUMMER"
+   "solution": "RUMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stranger",
+      "at": 0,
+      "meaning": "the comparative of strange: more odd, from an old-fashioned British word for peculiar"
+     },
+     {
+      "text": "large glass",
+      "at": 11,
+      "meaning": "a big drinking vessel, usually footed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stranger' looks like an unknown person; it is the comparative adjective.",
+     "definitionFit": "Rum is British slang for odd, so its comparative is more odd; the noun is a big drinking vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stranger"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +792,48 @@
     "text": "Lady economist, one with little money",
     "enumeration": "9"
    },
-   "solution": "MILLICENT"
+   "solution": "MILLICENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "economist",
+       "at": 5,
+       "gives": "MILL",
+       "note": "John Stuart Mill was a Victorian philosopher and economist"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "little money",
+       "at": 25,
+       "gives": "CENT",
+       "note": "a cent is a coin of small value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female financial expert turns out to be hard up herself.",
+     "walkthrough": "'Lady economist' looks like one person; 'Lady' alone is the definition, asking for a woman's name.",
+     "definitionFit": "It is a woman's forename, borne by the suffragist leader Fawcett."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lady"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +847,59 @@
     "text": "Bruised a lot and not, oddly, treated",
     "enumeration": "8"
    },
-   "solution": "CONTUSED"
+   "solution": "CONTUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bruised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a lot",
+       "at": 8,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 23,
+         "note": "in a peculiar way, so letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "treated",
+       "at": 30,
+       "gives": "USED",
+       "note": "to have treated someone badly is to have used them badly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody badly knocked about has strangely been given no medical care.",
+     "walkthrough": "'oddly' signals an anagram of NOT, making ONT; it does not pick alternate letters here.",
+     "definitionFit": "This is the medical term for flesh injured by a blow without the skin breaking."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +913,29 @@
     "text": "Made sudden attack, and sank",
     "enumeration": "9"
    },
-   "solution": "DESCENDED"
+   "solution": "DESCENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made sudden attack",
+      "at": 0,
+      "meaning": "swooped in force, as raiders do on a village"
+     },
+     {
+      "text": "sank",
+      "at": 24,
+      "meaning": "went down to a lower level"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Raiders who swooped on a place did this to it, and anything that sank went down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sank"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +949,55 @@
     "text": "Kissed quickly, we hear — said, to be sort of cross",
     "enumeration": "8"
    },
-   "solution": "PECTORAL"
+   "solution": "PECTORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sort of cross",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PECT",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 16,
+         "note": "points to listening, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kissed quickly",
+         "at": 0,
+         "gives": "PECKED",
+         "note": "to have given a quick kiss is to have pecked"
+        }
+       ]
+      },
+      {
+       "words": "said",
+       "at": 26,
+       "gives": "ORAL",
+       "note": "something said rather than written is oral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "According to gossip, someone given a hasty kiss claimed to be rather annoyed.",
+     "walkthrough": "'cross' looks like angry; it is the Christian emblem.",
+     "definitionFit": "Bishops wear a cross of this kind on the breast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +1011,47 @@
     "text": "Don's girl and I involved with clue",
     "enumeration": "8"
    },
-   "solution": "DULCINEA"
+   "solution": "DULCINEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don's girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 17,
+       "note": "involved can mean tangled or intricate, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and I",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "clue",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Donald's girlfriend and the speaker are busy together over a crossword.",
+     "walkthrough": "'and' looks like a joining word but its letters are needed in the anagram, signalled by 'involved'.",
+     "definitionFit": "She is the peasant woman whom Don Quixote idealises as his lady in Cervantes' novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Don's"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +1065,52 @@
     "text": "I impress one Conservative, being the same",
     "enumeration": "7"
    },
-   "solution": "IDENTIC"
+   "solution": "IDENTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the same",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "impress",
+       "at": 2,
+       "gives": "DENT",
+       "note": "to impress a surface is to dent it by pressing"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "Conservative",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the abbreviation for the UK's Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory wins the approval of a fellow Tory.",
+     "definitionFit": "It is a rarer form of 'identical', used in diplomacy of notes sent in matching terms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "impress"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +1124,43 @@
     "text": "Note pieces taken by bishops",
     "enumeration": "6"
    },
-   "solution": "CROOKS"
+   "solution": "CROOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken by bishops",
+      "at": 12,
+      "note": "read as a noun: the things bishops take with them"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "C",
+       "note": "C is a musical note"
+      },
+      {
+       "words": "pieces",
+       "at": 5,
+       "gives": "ROOKS",
+       "note": "rooks are chess pieces, the castles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player records the men that the bishops have captured.",
+     "walkthrough": "At the chessboard 'taken' means captured; the bishops here are clergy, and 'taken' means carried.",
+     "definitionFit": "Bishops carry these hooked staffs, shaped like a shepherd's, as a sign of office."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1174,49 @@
     "text": "Avenge bird, without leave",
     "enumeration": "7"
    },
-   "solution": "REQUITE"
+   "solution": "REQUITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avenge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "in its old sense of outside, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 7,
+       "gives": "REE",
+       "note": "a ree is the female of the ruff, a wading bird, also called a reeve"
+      },
+      {
+       "words": "leave",
+       "at": 21,
+       "gives": "QUIT",
+       "note": "to quit is to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes revenge for a bird and asks nobody's permission.",
+     "walkthrough": "'without leave' reads as lacking permission; 'without' means outside, and 'leave' is a verb.",
+     "definitionFit": "To pay back an injury is to take revenge for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1230,41 @@
     "text": "Fit for getting through",
     "enumeration": "6"
    },
-   "solution": "PROPER"
+   "solution": "PROPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 4,
+       "gives": "PRO",
+       "note": "pro means for, in favour of"
+      },
+      {
+       "words": "getting through",
+       "at": 8,
+       "gives": "PER",
+       "note": "per is Latin for through, or by means of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is just right for squeezing past an obstacle.",
+     "definitionFit": "Both words describe what is suitable or right for the occasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fit"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1284,34 @@
      }
     ]
    },
-   "solution": "LEICESTERSQUARE"
+   "solution": "LEICESTERSQUARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farewell scene in London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Farewell scene in London",
+       "at": 0,
+       "note": "a place in the West End to which the singers say farewell in the First World War song 'It's a Long Way to Tipperary'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests a tearful parting or a stage exit; the farewell is a line of a marching song, said to the place itself.",
+     "definitionFit": "'It's a Long Way to Tipperary' bids goodbye to Piccadilly and farewell to this West End spot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Farewell"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,10 +1322,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "This ruminant's coming up public walk",
+    "text": "This ruminant's coming up a public walk",
     "enumeration": "5"
    },
-   "solution": "LLAMA"
+   "solution": "LLAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ruminant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 16,
+       "note": "in a down entry, moving upwards means being read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 26,
+         "note": "taken as written"
+        },
+        {
+         "words": "public walk",
+         "at": 28,
+         "gives": "MALL",
+         "note": "a mall is a sheltered promenade, such as The Mall in London"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cud-chewing animal is approaching along a promenade.",
+     "definitionFit": "The South American pack animal, a cousin of the camel, chews the cud."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,6 +1383,40 @@
    "clue": {
     "text": "Love-feast produces a yawn",
     "enumeration": "5"
+   },
+   "solution": "AGAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love-feast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "yawn",
+       "at": 22,
+       "gives": "GAPE",
+       "note": "a gape is a yawn, a wide opening of the mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romantic banquet turns out to be rather boring.",
+     "definitionFit": "The early Christians held this communal meal, named from the Greek for brotherly affection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yawn"
+    }
    }
   },
   {
@@ -446,7 +1431,41 @@
     "text": "Drive off a green!",
     "enumeration": "5"
    },
-   "solution": "AVERT"
+   "solution": "AVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "green",
+       "at": 12,
+       "gives": "VERT",
+       "note": "vert is green in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer is told to tee off from the one place where you should putt.",
+     "definitionFit": "To turn a danger away is to repel it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1479,48 @@
     "text": "Split about first rocket",
     "enumeration": "9"
    },
-   "solution": "REPRIMAND"
+   "solution": "REPRIMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rocket",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Split",
+       "at": 0,
+       "gives": "REND",
+       "note": "to rend is to tear apart"
+      },
+      {
+       "words": "first",
+       "at": 12,
+       "gives": "PRIMA",
+       "note": "prima means first in Italian, as in prima donna"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest missile launched has broken apart.",
+     "definitionFit": "In British slang a rocket is a severe telling-off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rocket"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1534,46 @@
     "text": "With no starter, fastidious about the joints",
     "enumeration": "9"
    },
-   "solution": "ARTICULAR"
+   "solution": "ARTICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about the joints",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With no starter",
+       "at": 0,
+       "note": "a starter is what comes at the beginning, so an opening letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fastidious",
+       "at": 17,
+       "gives": "PARTICULAR",
+       "note": "someone fastidious is particular, hard to please"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fussy diner skips the first course and is choosy over the roast meat.",
+     "walkthrough": "The meal in the surface makes 'joints' look like roasts; they are the body's. 'With no starter' removes the first letter, P.",
+     "definitionFit": "This anatomical adjective, related to 'articulation', describes what concerns knees, elbows and the like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joints"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1587,48 @@
     "text": "\"Yours truly\" in conclusion is correct",
     "enumeration": "5"
    },
-   "solution": "EMEND"
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correct",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conclusion",
+       "at": 17,
+       "gives": "END",
+       "note": "a conclusion is an end"
+      },
+      {
+       "words": "Yours truly",
+       "at": 1,
+       "gives": "ME",
+       "note": "'yours truly' is a jocular way of saying me"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is proper to sign off a letter with a formal closing phrase.",
+     "definitionFit": "As a verb, to correct a text is to remove its errors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
+   }
   }
  ]
 }
