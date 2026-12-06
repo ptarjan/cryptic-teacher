@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 10 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
   "printed": {
    "1-down": "SIDECAR",
    "11-across": "CRETAN",
@@ -32,6 +32,9 @@
    "24-down": "PLATO"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,6 +53,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHAKINGHANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Action on meeting",
+      "at": 0,
+      "meaning": "the customary greeting when two people are introduced"
+     },
+     {
+      "text": "signs of alarm",
+      "at": 23,
+      "meaning": "a visible tremble at the ends of a frightened person's arms"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a greeting gesture between people who meet, and trembling fingers also betray fear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -64,7 +89,30 @@
     "text": "Cocktail for some TT type?",
     "enumeration": "7"
    },
-   "solution": "SIDECAR"
+   "solution": "SIDECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cocktail",
+      "at": 0,
+      "meaning": "a mixed drink of brandy, orange liqueur and lemon juice"
+     },
+     {
+      "text": "for some TT type",
+      "at": 9,
+      "meaning": "the TT is the Isle of Man motorcycle race, so this is what carries a rider's passenger"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "TT also means teetotaller, who would not want the cocktail.",
+     "definitionFit": "It is a brandy drink, and also the passenger attachment on some motorcycles in the Isle of Man TT."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "TT"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,6 +125,29 @@
    "clue": {
     "text": "A corner in fish",
     "enumeration": "5"
+   },
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A corner",
+      "at": 0,
+      "meaning": "the place where two lines meet"
+     },
+     {
+      "text": "fish",
+      "at": 12,
+      "meaning": "a verb here: to try to catch something with rod and line"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Two lines meeting form a corner, and to use a rod and line is to fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
    }
   },
   {
@@ -91,7 +162,47 @@
     "text": "Solitary state supplying oil — is not a new blend",
     "enumeration": "9"
    },
-   "solution": "ISOLATION"
+   "solution": "ISOLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solitary state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new blend",
+       "at": 40,
+       "note": "a blend is a mixture, so a new one mixes the letters afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oil",
+       "at": 25,
+       "note": "taken as written"
+      },
+      {
+       "words": "is not a",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only one country exports petroleum, and the mixture is nothing new.",
+     "walkthrough": "The 'state' looks like an oil-exporting country; it is a condition.",
+     "definitionFit": "Being cut off from all others is the condition of being alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 4,
@@ -103,6 +214,42 @@
    "length": 4,
    "clue": {
     "text": "Swallow thus a rise in tobacco?"
+   },
+   "solution": "GULP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swallow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "thus a rise in",
+       "at": 8,
+       "note": "a rise in a down clue means the letters climb, read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tobacco",
+       "at": 23,
+       "gives": "PLUG",
+       "note": "a plug is a stick of chewing tobacco"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smokers must put up with yet another price increase.",
+     "definitionFit": "Both are verbs for taking something down the throat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -115,6 +262,75 @@
    "length": 8,
    "clue": {
     "text": "Cary is wrong about doctor breaking in — causes bitterness"
+   },
+   "solution": "ACRIMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bitterness",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is wrong",
+         "at": 5,
+         "note": "what is wrong is not in its right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cary",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 27,
+         "note": "to break something is to split it, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 36,
+         "note": "taken as written"
+        },
+        {
+         "words": "doctor",
+         "at": 20,
+         "gives": "MO",
+         "note": "MO is short for medical officer, an army doctor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cary makes a false burglary accusation against a doctor, which leaves bad feeling.",
+     "definitionFit": "Ill feeling and harshness of manner or speech is meant by both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -128,6 +344,29 @@
    "clue": {
     "text": "Stars an Athenian statesman",
     "enumeration": "5"
+   },
+   "solution": "DRACO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stars",
+      "at": 0,
+      "meaning": "a northern constellation, pictured as a dragon"
+     },
+     {
+      "text": "an Athenian statesman",
+      "at": 6,
+      "meaning": "a lawgiver of ancient Athens, known for very harsh penalties"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Dragon is a constellation, and the Athenian lawgiver gave us the adjective 'draconian'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stars"
+    }
    }
   },
   {
@@ -141,6 +380,50 @@
    "clue": {
     "text": "Crete is involved with tea distribution and so on",
     "enumeration": "8"
+   },
+   "solution": "ETCETERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and so on",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is involved with",
+       "at": 6,
+       "note": "to be involved is to be tangled up together"
+      },
+      {
+       "text": "distribution",
+       "at": 27,
+       "note": "distribution means spreading things around, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crete",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "tea",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek island takes part in supplying the world's favourite brew, among other things.",
+     "definitionFit": "The Latin phrase means 'and the rest', ending a list in the same way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -154,6 +437,60 @@
    "clue": {
     "text": "Sailor held up by soldiers gets free",
     "enumeration": "6"
+   },
+   "solution": "GRATIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 7,
+       "note": "what is held is gripped inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 18,
+       "gives": "GIS",
+       "note": "GIs are American soldiers"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 12,
+         "note": "in a down clue, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sailor",
+         "at": 0,
+         "gives": "TAR",
+         "note": "tar is an old nickname for a sailor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman detained by troops manages to escape.",
+     "definitionFit": "Something given without charge costs nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -173,6 +510,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOGCOLLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth neckwear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cloth neckwear",
+       "at": 0,
+       "note": "'the cloth' is the clergy, so this is what a priest wears round the throat, not something made of fabric"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the stiff white band worn by clergymen, who are known collectively as the cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cloth"
+    }
    }
   },
   {
@@ -186,6 +551,46 @@
    "clue": {
     "text": "Behead the skipper, for making a bloomer",
     "enumeration": "5"
+   },
+   "solution": "ASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Behead",
+       "at": 0,
+       "note": "to behead is to cut off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the skipper",
+       "at": 7,
+       "gives": "MASTER",
+       "note": "a ship's skipper is its master"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mutinous crew is told to execute the captain because of a blunder.",
+     "definitionFit": "A bloomer is something that blooms, and this daisy-like plant does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
@@ -200,7 +605,51 @@
     "text": "Trace wreck north of the island",
     "enumeration": "6"
    },
-   "solution": "CRETAN"
+   "solution": "CRETAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the island",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wreck",
+         "at": 6,
+         "note": "to wreck something is to smash it up, so the letters are broken into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Trace",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "north",
+       "at": 12,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Divers are to locate a sunken ship lying off the island's northern shore.",
+     "definitionFit": "The adjective describes anything belonging to the largest Greek island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wreck"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,6 +662,64 @@
    "clue": {
     "text": "Shameless way to go into poor Tim's case",
     "enumeration": "8"
+   },
+   "solution": "IMMODEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shameless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go into",
+       "at": 14,
+       "note": "what goes into something is placed within it"
+      },
+      {
+       "text": "case",
+       "at": 36,
+       "note": "a case is an outer covering, so this part goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 25,
+         "note": "poor suggests badly made, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tim's",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "way",
+       "at": 10,
+       "gives": "MODE",
+       "note": "a way of doing something is a mode"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brazenly starts discussing the affairs of unfortunate Tim.",
+     "definitionFit": "Lacking modesty, a person behaves without any sense of shame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -227,7 +734,29 @@
     "text": "Kick into wind again?",
     "enumeration": "6"
    },
-   "solution": "RECOIL"
+   "solution": "RECOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kick",
+      "at": 0,
+      "meaning": "the backward jerk of a gun when it is fired"
+     },
+     {
+      "text": "wind again",
+      "at": 10,
+      "meaning": "wind rhymes with kind here: to twist into loops once more"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gun's kick is its backward jerk on firing, and to loop a rope afresh is to wind it again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +770,41 @@
     "text": "Agreement witches made with hill-dweller",
     "enumeration": "8"
    },
-   "solution": "COVENANT"
+   "solution": "COVENANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "witches",
+       "at": 10,
+       "gives": "COVEN",
+       "note": "a group of witches is a coven"
+      },
+      {
+       "words": "hill-dweller",
+       "at": 28,
+       "gives": "ANT",
+       "note": "an ant lives in an anthill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sorceresses strike a bargain with someone living up a mountain.",
+     "definitionFit": "It is a formal or solemn contract between parties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hill-dweller"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,6 +817,29 @@
    "clue": {
     "text": "Some say, severe critics of strikers",
     "enumeration": "8"
+   },
+   "solution": "KNOCKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some say, severe critics",
+      "at": 0,
+      "meaning": "an informal word, used by some, for people who run others down"
+     },
+     {
+      "text": "strikers",
+      "at": 28,
+      "meaning": "people or things that hit, as at a door"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To knock is slang for to find fault, and literally it is to hit or rap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strikers"
+    }
    }
   },
   {
@@ -267,6 +853,40 @@
    "clue": {
     "text": "Firm gets £1.000 for these mixtures",
     "enumeration": "9"
+   },
+   "solution": "COMPOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these mixtures",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is short for company"
+      },
+      {
+       "words": "£1.000",
+       "at": 10,
+       "gives": "MPOUNDS",
+       "note": "a thousand is M in Roman numerals, and the £ sign is read as pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company is paid a tidy sum for its blended products.",
+     "definitionFit": "Substances formed by combining two or more ingredients are mixtures in everyday speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -280,6 +900,48 @@
    "clue": {
     "text": "Just after striking, without any reservations",
     "enumeration": "8"
+   },
+   "solution": "OUTRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without any reservations",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 5,
+       "note": "one piece comes later than the other, so the order in the clue is swapped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "striking",
+       "at": 11,
+       "gives": "OUT",
+       "note": "workers on strike are out"
+      },
+      {
+       "words": "Just",
+       "at": 0,
+       "gives": "RIGHT",
+       "note": "just in the sense of fair or morally correct is right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fresh from a walkout, workers turn up with nothing booked.",
+     "definitionFit": "To reject something wholly, with no holding back, shows the shared adverb sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "striking"
+    }
    }
   },
   {
@@ -294,7 +956,47 @@
     "text": "Poe's visitor takes duck with us-very hungry",
     "enumeration": "8"
    },
-   "solution": "RAVENOUS"
+   "solution": "RAVENOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very hungry",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poe's visitor",
+       "at": 0,
+       "gives": "RAVEN",
+       "note": "in Edgar Allan Poe's poem the caller at the chamber door is a raven"
+      },
+      {
+       "words": "duck",
+       "at": 20,
+       "gives": "O",
+       "note": "a duck in cricket is a score of nought, so O"
+      },
+      {
+       "words": "us",
+       "at": 30,
+       "gives": "US",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A starving guest of Edgar Allan Poe joins us for a roast bird.",
+     "definitionFit": "Someone in this state is starving and could devour anything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +1010,58 @@
     "text": "Field-marshal demands fifty thousand more replacements",
     "enumeration": "6"
    },
-   "solution": "ROMMEL"
+   "solution": "ROMMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field-marshal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "replacements",
+         "at": 42,
+         "note": "re-placing things means putting them in different places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thousand",
+         "at": 28,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand"
+        },
+        {
+         "words": "more",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "fifty",
+       "at": 22,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander calls for a huge number of fresh troops.",
+     "definitionFit": "The German commander nicknamed the Desert Fox held this rank in the Second World War."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "replacements"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,6 +1074,34 @@
    "clue": {
     "text": "Collision caused by mischievous child",
     "enumeration": "6"
+   },
+   "solution": "IMPACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IMP ACT",
+     "parts": [
+      {
+       "words": "caused by mischievous child",
+       "at": 10,
+       "note": "a little rascal's deed would be described by two short words, the rascal and then the deed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty youngster is to blame for a crash.",
+     "definitionFit": "When two things crash, the striking of one against the other is this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -334,6 +1115,48 @@
    "clue": {
     "text": "Act on note given by warder",
     "enumeration": "7"
+   },
+   "solution": "TURNKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warder",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "in a down clue, on means one piece sits above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Act",
+       "at": 0,
+       "gives": "TURN",
+       "note": "an act in a variety show is a turn"
+      },
+      {
+       "words": "note",
+       "at": 7,
+       "gives": "KEY",
+       "note": "a note in music is loosely a key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to follow up a message passed along by a prison guard.",
+     "definitionFit": "An old word for a jailer, from opening and locking the cells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -348,7 +1171,34 @@
     "text": "Handiwork?",
     "enumeration": "8"
    },
-   "solution": "MANICURE"
+   "solution": "MANICURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handiwork",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handiwork",
+       "at": 0,
+       "note": "take the word literally, as work carried out on the hands, not by them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a beauty treatment for the fingers and nails, so literally work on the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handiwork"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +1212,41 @@
     "text": "Social class in actors' quarter",
     "enumeration": "5"
    },
-   "solution": "CASTE"
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "actors'",
+       "at": 16,
+       "gives": "CAST",
+       "note": "the actors in a play are its cast"
+      },
+      {
+       "words": "quarter",
+       "at": 24,
+       "gives": "E",
+       "note": "E for east, one of the four quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre folk live in a district with its own social hierarchy.",
+     "definitionFit": "It is a hereditary rank in society, as in traditional Hindu India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 23,
@@ -373,10 +1257,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Jumpy type seen in Keat?",
+    "text": "Jumpy type seen in Kent?",
     "enumeration": "6"
    },
-   "solution": "HOPPER"
+   "solution": "HOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jumpy type",
+      "at": 0,
+      "meaning": "a creature or person that goes along in little leaps"
+     },
+     {
+      "text": "seen in Kent",
+      "at": 11,
+      "meaning": "Kent, in south-east England, is famous for growing the plant that flavours beer, so think of someone gathering it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One who hops is jumpy, and a picker of hops for brewing was a familiar sight in Kent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jumpy"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1297,62 @@
     "text": "Turn up a record to find the philosopher",
     "enumeration": "5"
    },
-   "solution": "PLATO"
+   "solution": "PLATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the philosopher",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn up",
+         "at": 0,
+         "note": "in a down clue, turning up sends letters from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 8,
+           "note": "taken as written"
+          },
+          {
+           "words": "record",
+           "at": 10,
+           "gives": "LP",
+           "note": "an LP is a long-playing record"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unearths an old document in search of a great thinker.",
+     "definitionFit": "He was the ancient Greek thinker who wrote The Republic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 25,
@@ -403,6 +1365,47 @@
    "clue": {
     "text": "Medal given without a smile",
     "enumeration": "4"
+   },
+   "solution": "BEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smile",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "given without",
+       "at": 6,
+       "note": "without in its old sense means outside, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medal",
+       "at": 0,
+       "gives": "BEM",
+       "note": "the BEM is the British Empire Medal"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An award is presented with a stony face.",
+     "definitionFit": "To grin broadly and radiantly is the shared sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -417,7 +1420,45 @@
     "text": "Irish town court meeting hasn't started",
     "enumeration": "5"
    },
-   "solution": "ENNIS"
+   "solution": "ENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hasn't started",
+       "at": 25,
+       "note": "not having a start means the opening letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "court meeting",
+       "at": 11,
+       "gives": "TENNIS",
+       "note": "a meeting on court, with rackets, is a game of tennis"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Legal proceedings in a town in Ireland are running late.",
+     "definitionFit": "It is the county town of Clare, in the west of Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 27,
@@ -430,6 +1471,43 @@
    "clue": {
     "text": "Fresh support for Us settler",
     "enumeration": "9"
+   },
+   "solution": "GREENBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Us settler",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "fresh or inexperienced is green"
+      },
+      {
+       "words": "support",
+       "at": 6,
+       "gives": "BACK",
+       "note": "to support is to back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new wave of help arrives for an American pioneer.",
+     "walkthrough": "The settler is not a pioneer: it is what settles a bill in the US.",
+     "definitionFit": "A dollar bill is called this, and it settles debts in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "settler"
+    }
    }
   },
   {
@@ -441,7 +1519,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "S The last thing to tell a child",
+    "text": "The last thing to tell a child",
     "enumeration": "7,5",
     "separators": [
      {
@@ -449,6 +1527,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEDTIMESTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last thing to tell a child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last thing to tell a child",
+       "at": 0,
+       "note": "'last thing' means at the end of the day, so this is told just before the child goes to sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a tale read aloud last thing at night, as the youngster settles down to sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
    }
   }
  ]
