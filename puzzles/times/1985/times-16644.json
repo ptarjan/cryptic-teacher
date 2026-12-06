@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "HAVOC",
    "1-down": "HIMALAYAN",
@@ -51,6 +51,9 @@
    "28-across": "NIPPY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,58 @@
     "text": "The laugh is half against the commander — what confusion!",
     "enumeration": "5"
    },
-   "solution": "HAVOC"
+   "solution": "HAVOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confusion",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 13,
+         "note": "only fifty per cent of what it goes with is kept, the front part"
+        }
+       ],
+       "parts": [
+        {
+         "words": "laugh",
+         "at": 4,
+         "gives": "HAHA",
+         "note": "ha-ha is the written form of a laugh"
+        }
+       ]
+      },
+      {
+       "words": "against",
+       "at": 18,
+       "gives": "V",
+       "note": "V is short for versus, which means against"
+      },
+      {
+       "words": "commander",
+       "at": 30,
+       "gives": "OC",
+       "note": "OC is the army abbreviation for Officer Commanding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are laughing, partly at their leader's expense, and chaos follows.",
+     "definitionFit": "Both words describe chaos and disorder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +132,40 @@
     "text": "Greet Asian in mountainous setting",
     "enumeration": "9"
    },
-   "solution": "HIMALAYAN"
+   "solution": "HIMALAYAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in mountainous setting",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greet",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is a word said to greet someone"
+      },
+      {
+       "words": "Asian",
+       "at": 6,
+       "gives": "MALAYAN",
+       "note": "a Malayan comes from the Malay Peninsula in Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say hello to a local person up in the hills.",
+     "definitionFit": "The adjective describes anything found among the highest peaks in the world."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +179,41 @@
     "text": "Sculptors have given us carvings of her",
     "enumeration": "5"
    },
-   "solution": "VENUS"
+   "solution": "VENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sculptors have given us carvings of her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "carvings of",
+       "at": 24,
+       "note": "a carving is cut out of a larger block, so a run of letters is cut from the clue's words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "given us",
+       "at": 15
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Artists have left us statues of a woman.",
+     "walkthrough": "The whole clue defines the answer, while 'carvings of' also tells you to cut it out of 'given us'.",
+     "definitionFit": "The Roman goddess of love is the subject of famous statues such as the one from Milo."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +227,40 @@
     "text": "Carried on getting bottled fruit",
     "enumeration": "9"
    },
-   "solution": "CORIANDER"
+   "solution": "CORIANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "getting bottled",
+       "at": 11,
+       "note": "to be bottled is slang for being drunk, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carried on",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kept on receiving preserved fruit.",
+     "definitionFit": "The seeds used as a spice are, botanically, the dried fruits of the plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bottled"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +280,35 @@
      }
     ]
    },
-   "solution": "STILLROOM"
+   "solution": "STILLROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiet place for spirit manifestations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quiet place for spirit manifestations",
+       "at": 0,
+       "note": "not a haunted chamber: think of the spirits people drink, and where in a great house they were once made"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests a séance, but the spirit is alcohol. The answer's two halves also mean 'quiet' and 'place'.",
+     "definitionFit": "In a large house this was where liquors were distilled, so spirits did appear there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 4,
@@ -140,7 +322,29 @@
     "text": "Bribed, and got half",
     "enumeration": "7"
    },
-   "solution": "SQUARED"
+   "solution": "SQUARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bribed",
+      "at": 0,
+      "meaning": "paid someone off to keep them quiet or compliant"
+     },
+     {
+      "text": "got half",
+      "at": 12,
+      "meaning": "in golf, a half is a tied hole or match, so the scores end level"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Slang for having paid someone off, and a sporting term for having tied a match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +358,51 @@
     "text": "In 'the opening psalm one recollects Triton",
     "enumeration": "7"
    },
-   "solution": "INTROIT"
+   "solution": "INTROIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opening psalm",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "recollects",
+         "at": 26,
+         "note": "to re-collect is to gather again, so the letters are put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Triton",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first psalm reminds a churchgoer of a Greek sea god.",
+     "definitionFit": "It is the psalm or anthem sung as the priest approaches the altar to begin Mass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recollects"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +416,54 @@
     "text": "This admirer could get soft on a bird",
     "enumeration": "5"
    },
-   "solution": "LOVER"
+   "solution": "LOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This admirer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "could get",
+       "at": 13,
+       "note": "the answer would need to gain something to become another word, so here that thing is taken away"
+      },
+      {
+       "text": "on",
+       "at": 28,
+       "note": "the extra piece would sit on top of the answer in its down column, and is not part of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 31,
+       "gives": "PLOVER",
+       "note": "a plover is a wading bird"
+      },
+      {
+       "words": "soft",
+       "at": 23,
+       "gives": "P",
+       "note": "P is short for piano, the musical instruction to play softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man might grow fond of a young woman.",
+     "walkthrough": "The wordplay runs backwards: put P on the answer and you get PLOVER. 'could get' and 'on' mean the P is left off.",
+     "definitionFit": "Someone who adores another person romantically."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 7,
@@ -192,7 +487,29 @@
      }
     ]
    },
-   "solution": "OUTOFGEAR"
+   "solution": "OUTOFGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unclothed",
+      "at": 0,
+      "meaning": "gear is slang for clothes, so someone without it is naked"
+     },
+     {
+      "text": "in 18?",
+      "at": 10,
+      "meaning": "the answer at 18 across is also a position of a car's gearstick"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Being naked is being without one's clothes, and a car in neutral has no drive engaged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -206,7 +523,49 @@
     "text": "Little fellow, missing tea say, likes a bite' in the evening",
     "enumeration": "5"
    },
-   "solution": "MIDGE"
+   "solution": "MIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "likes a bite' in the evening",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 15,
+       "note": "something is absent, so it is taken away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little fellow",
+       "at": 0,
+       "gives": "MIDGET",
+       "note": "midget is a dated and now offensive word for a very small person"
+      },
+      {
+       "words": "tea say",
+       "at": 23,
+       "gives": "T",
+       "note": "said aloud, tea is the letter T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy who skips his tea wants a snack later on.",
+     "definitionFit": "The tiny insect comes out at dusk and bites people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bite"
+    }
+   }
   },
   {
    "number": 9,
@@ -226,7 +585,41 @@
      }
     ]
    },
-   "solution": "MINORSUIT"
+   "solution": "MINORSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"clubs\", for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lower",
+       "at": 26,
+       "gives": "MINOR",
+       "note": "lower in rank or importance is minor"
+      },
+      {
+       "words": "case",
+       "at": 32,
+       "gives": "SUIT",
+       "note": "a case brought to court is a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A printer's note says that the word 'clubs' has no capital letter.",
+     "definitionFit": "In the card game bridge, clubs and diamonds rank below hearts and spades and score less."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 10,
@@ -240,7 +633,50 @@
     "text": "Veto, perhaps, daughter's declared preference",
     "enumeration": "5"
    },
-   "solution": "VOTED"
+   "solution": "VOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "declared preference",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 6,
+         "note": "perhaps hints at other possibilities, so the letters may take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Veto",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "daughter's",
+       "at": 15,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent considers forbidding what their daughter says she wants.",
+     "definitionFit": "Someone at a ballot has stated which candidate or option they favour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -254,7 +690,53 @@
     "text": "Like girl relapsing with fever",
     "enumeration": "5"
    },
-   "solution": "LASSA"
+   "solution": "LASSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fever",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "relapsing",
+       "at": 10,
+       "note": "relapsing means slipping back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Like",
+         "at": 0,
+         "gives": "AS",
+         "note": "as can mean like, in comparisons"
+        },
+        {
+         "words": "girl",
+         "at": 5,
+         "gives": "SAL",
+         "note": "Sal is a girl's name, short for Sally"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resembles a girl whose illness has come back.",
+     "definitionFit": "This West African viral disease is named after the Nigerian town where it was first identified."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
+   }
   },
   {
    "number": 12,
@@ -273,6 +755,43 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROOKRIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the way to get rid of the colonies",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cheat",
+       "at": 0,
+       "gives": "ROOK",
+       "note": "to rook someone is to swindle them"
+      },
+      {
+       "words": "rob",
+       "at": 10,
+       "gives": "RIFLE",
+       "note": "to rifle a place is to ransack and steal from it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cynical advice on how to shed an empire: swindle and plunder.",
+     "walkthrough": "The colonies are not overseas territories but groups of nesting birds.",
+     "definitionFit": "It was a small-bore gun for shooting the crow-like birds that nest together in colonies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "colonies"
+    }
    }
   },
   {
@@ -287,7 +806,30 @@
     "text": "Seeded, we hear, and bore fruit",
     "enumeration": "7"
    },
-   "solution": "YIELDED"
+   "solution": "YIELDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seeded, we hear",
+      "at": 0,
+      "meaning": "said aloud, 'seeded' sounds the same as 'ceded', meaning gave up"
+     },
+     {
+      "text": "bore fruit",
+      "at": 21,
+      "meaning": "produced a crop"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'we hear' changes 'seeded' into 'ceded', and that is the first definition.",
+     "definitionFit": "The word covers both surrendering, or ceding, and producing a harvest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Seeded"
+    }
+   }
   },
   {
    "number": 14,
@@ -301,7 +843,58 @@
     "text": "Take a census after the Fourth of June, being good at figures",
     "enumeration": "9"
    },
-   "solution": "ENUMERATE"
+   "solution": "ENUMERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a census",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "nth",
+       "n": 4,
+       "indicators": [
+        {
+         "text": "Fourth of",
+         "at": 24,
+         "note": "pick the letter in that numbered position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "June",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "good at figures",
+       "at": 46,
+       "gives": "NUMERATE",
+       "note": "numerate means able to handle numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone skilled with numbers should count the population from early June.",
+     "definitionFit": "A census counts people one by one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -315,7 +908,47 @@
     "text": "Anguish shown by people in the wrong",
     "enumeration": "7"
    },
-   "solution": "TORMENT"
+   "solution": "TORMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anguish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wrong",
+       "at": 31,
+       "gives": "TORT",
+       "note": "a tort is a civil wrong in law"
+      },
+      {
+       "words": "people",
+       "at": 17,
+       "gives": "MEN",
+       "note": "men can stand for people in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guilty people display their distress.",
+     "definitionFit": "Both nouns mean severe mental or physical suffering."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -329,7 +962,42 @@
     "text": "Boxer may exemplify this rise by a celebrity",
     "enumeration": "9"
    },
-   "solution": "REBELLION"
+   "solution": "REBELLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxer may exemplify this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rise",
+       "at": 25,
+       "gives": "REBEL",
+       "note": "to rise up against authority is to rebel"
+      },
+      {
+       "words": "celebrity",
+       "at": 35,
+       "gives": "LION",
+       "note": "a lion is a famous person much sought after socially"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prizefighter shows how someone can climb to fame.",
+     "definitionFit": "The Boxer uprising in China in 1900 is an example of one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Boxer"
+    }
+   }
   },
   {
    "number": 17,
@@ -343,7 +1011,72 @@
     "text": "Poor Terry has bad ache in his tummy — an unexpected attack",
     "enumeration": "9"
    },
-   "solution": "TREACHERY"
+   "solution": "TREACHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an unexpected attack",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 11,
+       "note": "to have something can mean to contain it, so one piece is kept within another"
+      },
+      {
+       "text": "in his tummy",
+       "at": 24,
+       "note": "the tummy is in the middle of the body, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "something poor is badly made, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Terry",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 15,
+         "note": "something bad has gone wrong, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ache",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unlucky Terry is suddenly struck by a stomach pain.",
+     "definitionFit": "A stab in the back from someone trusted comes without warning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -357,7 +1090,49 @@
     "text": "Not in the' fight, being nervous about its end",
     "enumeration": "7"
    },
-   "solution": "NEUTRAL"
+   "solution": "NEUTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in the' fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nervous",
+       "at": 25,
+       "gives": "NEURAL",
+       "note": "neural means relating to the nerves"
+      },
+      {
+       "words": "its end",
+       "at": 39,
+       "gives": "T",
+       "note": "'its' points back to the fight, whose last letter is T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stays out of a fight, worried how it will finish.",
+     "walkthrough": "'nervous' means 'of the nerves' here, not anxious, and 'about' puts NEURAL round the final letter of 'fight'.",
+     "definitionFit": "A country that takes no side in a war stays out of the fighting."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nervous"
+    }
+   }
   },
   {
    "number": 19,
@@ -377,7 +1152,35 @@
      }
     ]
    },
-   "solution": "LIPREAD"
+   "solution": "LIPREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get the message at the point of departure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get the message at the point of departure",
+       "at": 0,
+       "note": "no airport here: think of where spoken words leave the speaker, and how they can be understood by sight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'point of departure' is the speaker's mouth, where the words set off.",
+     "definitionFit": "Deaf people may understand speech by watching the mouth that the words come from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "departure"
+    }
+   }
   },
   {
    "number": 20,
@@ -391,7 +1194,40 @@
     "text": "He produced expensive eggs repacked in free bag",
     "enumeration": "7"
    },
-   "solution": "FABERGE"
+   "solution": "FABERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He produced expensive eggs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repacked",
+       "at": 27,
+       "note": "repacked means put together again in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free bag",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer sells dear eggs, which now come in a complimentary bag.",
+     "definitionFit": "Carl of that surname was the jeweller who made ornate Easter eggs for the Russian tsars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "eggs"
+    }
+   }
   },
   {
    "number": 20,
@@ -404,6 +1240,35 @@
    "clue": {
     "text": "Is this merchant in the skin game?",
     "enumeration": "7"
+   },
+   "solution": "FURRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this merchant in the skin game?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this merchant in the skin game?",
+       "at": 0,
+       "note": "a skin game is a swindle, but take it as the business of selling animal pelts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'skin game' is slang for a swindle; here it is read literally as a trade in skins.",
+     "definitionFit": "A dealer in pelts trades in animal skins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skin"
+    }
    }
   },
   {
@@ -418,7 +1283,54 @@
     "text": "Act, say, as museum custodian — the natural history one?",
     "enumeration": "9"
    },
-   "solution": "BEEKEEPER"
+   "solution": "BEEKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the natural history one?",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "BEE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 5,
+         "note": "to say something is to speak it, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Act",
+         "at": 0,
+         "gives": "BE",
+         "note": "to act, as in to play a role, is to be"
+        }
+       ]
+      },
+      {
+       "words": "museum custodian",
+       "at": 13,
+       "gives": "KEEPER",
+       "note": "a keeper has charge of a museum's collection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to play a guard at the Natural History Museum.",
+     "definitionFit": "This custodian looks after living insects, which makes the job one of natural history."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 21,
@@ -432,7 +1344,53 @@
     "text": "Reactionary piece has vigour, in it",
     "enumeration": "5"
    },
-   "solution": "BIGOT"
+   "solution": "BIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reactionary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 18,
+       "note": "to have something can mean to contain it, so one piece is kept within another"
+      },
+      {
+       "text": "in it",
+       "at": 30,
+       "note": "one piece is found inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piece",
+       "at": 12,
+       "gives": "BIT",
+       "note": "a bit is a small piece"
+      },
+      {
+       "words": "vigour",
+       "at": 22,
+       "gives": "GO",
+       "note": "go means energy, as in full of go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conservative newspaper article is forcefully written.",
+     "definitionFit": "Someone stubbornly intolerant of new or different views."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 22,
@@ -446,7 +1404,43 @@
     "text": "Sounds a good eating place in Surrey",
     "enumeration": "5"
    },
-   "solution": "EGHAM"
+   "solution": "EGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place in Surrey",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EGHAM",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "what follows is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good eating",
+       "at": 9,
+       "gives": "EGGHAM",
+       "note": "egg and ham are tasty foods, run together here as egg, ham"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant in the English countryside comes well recommended.",
+     "definitionFit": "It is a town in Surrey, the county south-west of London, close to Runnymede."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 23,
@@ -460,7 +1454,47 @@
     "text": "See soldier about induction",
     "enumeration": "5"
    },
-   "solution": "LOGIC"
+   "solution": "LOGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "induction",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      },
+      {
+       "words": "soldier",
+       "at": 4,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "C",
+       "note": "C is short for circa, meaning about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recruit is sent to speak to a soldier about joining up.",
+     "definitionFit": "Inferring a general rule from particular cases is one form of reasoning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "induction"
+    }
+   }
   },
   {
    "number": 24,
@@ -474,7 +1508,30 @@
     "text": "Hoist in hold",
     "enumeration": "5"
    },
-   "solution": "GRASP"
+   "solution": "GRASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoist in",
+      "at": 0,
+      "meaning": "naval slang for taking something in mentally, understanding it"
+     },
+     {
+      "text": "hold",
+      "at": 9,
+      "meaning": "to grip firmly in the hand"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hoist' and 'hold' suggest loading a ship's cargo, but 'Hoist in' is sailors' slang for understand.",
+     "definitionFit": "The verb covers both taking in an idea and gripping something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hoist"
+    }
+   }
   },
   {
    "number": 25,
@@ -488,7 +1545,56 @@
     "text": "Some plots where immature berry gets hard",
     "enumeration": "5"
    },
-   "solution": "GRAPH"
+   "solution": "GRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some plots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "immature",
+         "at": 17,
+         "note": "something immature is not fully developed, so a word stops short of its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "berry",
+         "at": 26,
+         "gives": "GRAPE",
+         "note": "a grape is, botanically, a berry"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "hard",
+       "at": 37,
+       "gives": "H",
+       "note": "H marks hard pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On certain patches of garden the unripe fruit turns hard.",
+     "definitionFit": "Points plotted on axes make up such a diagram."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plots"
+    }
+   }
   },
   {
    "number": 26,
@@ -502,7 +1608,46 @@
     "text": "Murder in Biblical spa, in blind folly",
     "enumeration": "9"
    },
-   "solution": "ELIMINATE"
+   "solution": "ELIMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Biblical spa",
+       "at": 10,
+       "gives": "ELIM",
+       "note": "Elim is the place in Exodus with twelve wells, where the Israelites camped"
+      },
+      {
+       "words": "in",
+       "at": 24,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "blind folly",
+       "at": 27,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of reckless folly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is recklessly killed at an ancient health resort.",
+     "definitionFit": "To have someone killed is, euphemistically, to get rid of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -516,7 +1661,39 @@
     "text": "As a mixture, the fish could make a third more",
     "enumeration": "9"
    },
-   "solution": "THERMIDOR"
+   "solution": "THERMIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a mixture, the fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 23,
+       "note": "the letters have the potential to be made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "third more",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mixed with other ingredients, the fish would stretch to feed more people.",
+     "definitionFit": "Lobster is cooked this way, its flesh mixed with a creamy sauce and put back in the shell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -530,7 +1707,30 @@
     "text": "Biting — and apt to pinch too?",
     "enumeration": "5"
    },
-   "solution": "NIPPY"
+   "solution": "NIPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biting",
+      "at": 0,
+      "meaning": "as cold weather can be, sharp and chilly"
+     },
+     {
+      "text": "apt to pinch",
+      "at": 13,
+      "meaning": "likely to give someone a small squeeze or nip, as a crab might"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Chilly weather is called this, and a creature given to nips could be too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Biting"
+    }
+   }
   }
  ]
 }
