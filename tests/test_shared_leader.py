@@ -186,6 +186,10 @@ check("the lost second clue's pointer is found",
       [(groups.entry_id(p), groups.entry_id(t), how) for p, t, how in see_clue.unheld_pointers(lost["entries"])],
       [("3-down", "1-across", "full"), ("4-down", "1-across", "full")])
 check("held pointers are not found", see_clue.unheld_pointers(entries), [])
+named = copy.deepcopy(lost)
+named["entries"][0]["clue"]["text"] = "First lead, as 4 down says (3,2)"
+check("a head whose clue names the pointer's light is no lost clue (one clue serves both); another pointer still is",
+      [(groups.entry_id(p), how) for p, t, how in see_clue.unheld_pointers(named["entries"])], [("3-down", "full")])
 two = copy.deepcopy(puzzle)
 two["entries"][1]["clue"]["text"] = "See 1, 3"
 check("a pointer at two numbers is not one", see_clue.unheld_pointers(two["entries"]), [])

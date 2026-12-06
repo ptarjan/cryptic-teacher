@@ -1594,25 +1594,15 @@ def check_semicolon_counts(puzzle, flags):
 # Each is a reread or a hand look, never a model call; the table only ever shrinks, and a puzzle
 # not in it is allowed none.
 UNHELD_POINTERS_PENDING = {
-    'canberra-850109': ('22-down',),
     'canberra-880129': ('22-across',),
     'cryptic-23228': ('13-down', '14-down', '18-down', '19-across', '25-down', '7-down'),
-    'ftcryptic-9033': ('25-across', '26-across'),
     'ftcryptic-12528': ('19-down', '4-down'),
+    'ftcryptic-9033': ('25-across', '26-across'),
     'independent-7718': ('7-across',),
     'independent-8885': ('27-across',),
-    'sundaytel-455': ('20-across',),
     'sundaytel-1369': ('21-down',),
-    'times-1898': ('4-down',),
-    'times-2742': ('18-down', '26-across'),
-    'times-4297': ('7-down',),
-    'times-4656': ('14-across', '17-down'),
-    'times-4680': ('21-down',),
-    'times-5429': ('15-down', '17-down'),
-    'times-5575': ('13-across',),
-    'times-5634': ('16-down', '17-down', '20-down'),
-    'times-5740': ('14-down',),
-    'times-5975': ('19-down', '21-across'),
+    'sundaytel-455': ('20-across',),
+    'times-2742': ('18-down',),
     'times-6579': ('23-down',),
 }
 

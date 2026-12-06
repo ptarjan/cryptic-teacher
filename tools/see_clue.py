@@ -168,7 +168,9 @@ def unheld_pointers(entries):
     "See 28" with no group). `how` is "full" when N leads a group whose cells fill the answer's count (the pointer
     belongs to no answer at all: POINTER_UNHELD), "lone" when N has no group and its count is its
     own light's (link_see_pointers' class, never a refusal). A pointer at a light whose count the
-    cells do not fill is not listed: link_see_pointers' proofs link it."""
+    cells do not fill is not listed: link_see_pointers' proofs link it. A head whose clue names the pointer's light is no
+    lost second clue (times-4297's 7 "See 15" under "15, 22 The one book that was written by 7"): the print holds one clue
+    serving both, so such a pointer is not listed."""
     if not any(pointer(e) for e in entries):
         return []
     by_id = {groups.entry_id(e): e for e in entries}
@@ -187,6 +189,8 @@ def unheld_pointers(entries):
             if _is_blank_or_pointer(t):
                 continue
             for h in groups.holders(t) or [t]:
+                if spans((h.get("clue") or {}).get("text"), e["number"], e["direction"]):
+                    continue  # the head's own clue names this light ("written by 7" over a "See 15" at 7): one clue serves both, none is lost
                 total = _total(h.get("clue"))
                 cells = sum((by_id.get(g) or {}).get("length") or 0 for g in h.get("group") or [groups.entry_id(t)])
                 if total and total == cells:
