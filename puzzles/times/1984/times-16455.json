@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "2-down": "LACTATE",
    "6-down": "CLEAR",
@@ -44,6 +44,9 @@
    "29-across": "KNOTTY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +59,29 @@
    "clue": {
     "text": "Wood board for soldier",
     "enumeration": "6"
+   },
+   "solution": "BILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood",
+      "at": 0,
+      "meaning": "a thick stick or chunk of timber, as cut for the fire"
+     },
+     {
+      "text": "board for soldier",
+      "at": 5,
+      "meaning": "board as in bed and board: the lodging found for troops, often in private houses"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A thick stick of firewood shares its name with the quarters in which a soldier is lodged and fed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -75,6 +101,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLACKBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recorder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "order not to handle",
+       "at": 11,
+       "gives": "BLACK",
+       "note": "in British union language, to black goods is to tell members to boycott them"
+      },
+      {
+       "words": "the case",
+       "at": 31,
+       "gives": "BOX",
+       "note": "a case is a container, a box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge is instructed to stay away from a trial.",
+     "walkthrough": "A Recorder is a part-time judge in England, so 'case' sounds like a court matter; both words are really about objects.",
+     "definitionFit": "The device that logs an aircraft's flight data for crash investigators goes by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Recorder"
+    }
    }
   },
   {
@@ -89,7 +151,46 @@
     "text": "Make the milk and turn in late",
     "enumeration": "7"
    },
-   "solution": "LACTATE"
+   "solution": "LACTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make the milk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece goes inside another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 26
+      },
+      {
+       "words": "turn",
+       "at": 18,
+       "gives": "ACT",
+       "note": "a turn is a short stage performance, an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone prepares a bedtime drink and goes to bed after hours.",
+     "definitionFit": "Mammals do this when feeding their young: the verb means to produce milk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +204,40 @@
     "text": "Kind of punishment when the Army expel bad characters",
     "enumeration": "9"
    },
-   "solution": "EXEMPLARY"
+   "solution": "EXEMPLARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bad characters",
+       "at": 39,
+       "note": "characters are letters, and bad ones are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Army expel",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dishonourable discharge: the military throws out its villains.",
+     "definitionFit": "A penalty made severe as a warning to others is described by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,6 +250,34 @@
    "clue": {
     "text": "How Doyle spotted the band",
     "enumeration": "8"
+   },
+   "solution": "SPECKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Doyle spotted the band",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Doyle spotted the band",
+       "at": 0,
+       "note": "spotted is not 'noticed' but 'marked with spots': recall the adjective in the title of a Sherlock Holmes story about a deadly snake"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Conan Doyle's Holmes story about a snake calls its band by this adjective, meaning covered in small spots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
    }
   },
   {
@@ -129,6 +291,40 @@
    "clue": {
     "text": "The philosophy of an oddly gay misanthrope",
     "enumeration": "14"
+   },
+   "solution": "PYTHAGOREANISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The philosophy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 21,
+       "note": "in a strange way, so the letters fall into an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gay misanthrope",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The outlook of a people-hater who is strangely cheerful.",
+     "definitionFit": "This is the school of thought founded by the Greek thinker famous for right-angled triangles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gay"
+    }
    }
   },
   {
@@ -143,7 +339,41 @@
     "text": "Net caught King of Britain",
     "enumeration": "5"
    },
-   "solution": "CLEAR"
+   "solution": "CLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Net",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "caught",
+       "at": 4,
+       "gives": "C",
+       "note": "C is the cricket scorebook abbreviation for caught"
+      },
+      {
+       "words": "King of Britain",
+       "at": 11,
+       "gives": "LEAR",
+       "note": "Lear, legendary ruler of Britain and Shakespeare's tragic king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British monarch is trapped in a mesh.",
+     "definitionFit": "Both can mean to earn as profit once all deductions are made."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Net"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,6 +386,42 @@
    "clue": {
     "text": "Ambassador has a note for the ' Official Receiver",
     "enumeration": "7"
+   },
+   "solution": "LEGATEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official Receiver",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ambassador",
+       "at": 0,
+       "gives": "LEGATE",
+       "note": "a legate is an envoy, especially the Pope's"
+      },
+      {
+       "words": "a note",
+       "at": 15,
+       "gives": "E",
+       "note": "E is one of the musical notes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat carries a message for the person winding up a bankrupt firm.",
+     "walkthrough": "In Britain the Official Receiver handles bankruptcies; here it is just someone legally entitled to receive.",
+     "definitionFit": "Someone left something in a will is formally entitled to receive it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Receiver"
+    }
    }
   },
   {
@@ -170,7 +436,33 @@
     "text": "Garment seen around Alpine centres",
     "enumeration": "6"
    },
-   "solution": "DIRNDL"
+   "solution": "DIRNDL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment seen around Alpine centres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garment seen around Alpine centres",
+       "at": 0,
+       "note": "the centres can be women's waists as well as towns: think of the full-skirted traditional dress of Austria and Bavaria"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The traditional women's dress of the Alps, with a full skirt gathered tightly round the waist."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "centres"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +482,41 @@
      }
     ]
    },
-   "solution": "WINDOWDRESSING"
+   "solution": "WINDOWDRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making things look good",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Maybe French",
+       "at": 0,
+       "gives": "WINDOW",
+       "note": "'maybe' marks an example: French is one kind of glazed opening, the sort that doubles as a garden door"
+      },
+      {
+       "words": "sauce",
+       "at": 13,
+       "gives": "DRESSING",
+       "note": "a sauce poured over salad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something from a Paris kitchen disguises a poor dish.",
+     "definitionFit": "Arranging a shop display attractively came to mean presenting anything in a flattering way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +530,34 @@
     "text": "Subtle player who went for the gold",
     "enumeration": "9"
    },
-   "solution": "ALCHEMIST"
+   "solution": "ALCHEMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subtle player who went for the gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subtle player who went for the gold",
+       "at": 0,
+       "note": "Subtle is a name: a swindler in a Ben Jonson comedy, who claims he can turn base metal into gold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Subtle is the title character of Jonson's play, a fraud who pretends to make gold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Subtle"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +571,29 @@
     "text": "Moth collector?",
     "enumeration": "5"
    },
-   "solution": "EGGER"
+   "solution": "EGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moth",
+      "at": 0,
+      "meaning": "a large brown insect whose caterpillars spin firm cocoons"
+     },
+     {
+      "text": "collector?",
+      "at": 5,
+      "meaning": "someone who robs birds' nests for a hobby"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the name of a brown moth, and also a person who collects birds' eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "collector"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,6 +606,43 @@
    "clue": {
     "text": "Broke, though said to have picked a winner",
     "enumeration": "7"
+   },
+   "solution": "KNAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNAPPED",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 14,
+       "note": "spoken, so a word is taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to have picked a winner",
+       "at": 19,
+       "gives": "NAPPED",
+       "note": "in British racing a nap is a tipster's best bet, so the verb means to have named a horse as a sure thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless gambler claims to have backed the right horse.",
+     "definitionFit": "Flints and stones are shaped by breaking bits off with a hammer, which this verb describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Broke"
+    }
    }
   },
   {
@@ -245,7 +657,59 @@
     "text": "Air put in a retread somehow runs out",
     "enumeration": "7"
    },
-   "solution": "AERATED"
+   "solution": "AERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air put in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 21,
+       "note": "in some way or other, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 34,
+         "note": "something is to leave, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a retread",
+         "at": 11
+        },
+        {
+         "words": "runs",
+         "at": 29,
+         "gives": "R",
+         "note": "R is the cricket scoring abbreviation for runs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remoulded tyre is pumped up, but the air leaks away.",
+     "walkthrough": "'out' removes one R from A RETREAD, leaving AETREAD for 'somehow' to rearrange.",
+     "definitionFit": "Read it as 'with air put in': something charged with gas, like a fizzy drink."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +723,57 @@
     "text": "It's the end when a jewel ring is sent back",
     "enumeration": "5"
    },
-   "solution": "OMEGA"
+   "solution": "OMEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is sent back",
+       "at": 31,
+       "note": "something returned travels the opposite way, so it is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "words": "jewel",
+         "at": 20,
+         "gives": "GEM",
+         "note": "a jewel is a precious stone, a gem"
+        },
+        {
+         "words": "ring",
+         "at": 26,
+         "gives": "O",
+         "note": "the letter O is shaped like a ring"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engagement is over once the fiancé gets the ring returned.",
+     "walkthrough": "'is sent back' turns the whole run A, GEM, O.",
+     "definitionFit": "The last letter of the Greek alphabet stands for the end, as in 'alpha and ...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -272,6 +786,43 @@
    "clue": {
     "text": "Lumber room, where the ash perhaps dropped?",
     "enumeration": "8"
+   },
+   "solution": "WOODSHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lumber room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the ash perhaps",
+       "at": 19,
+       "gives": "WOOD",
+       "note": "'perhaps' marks an example: ash is one kind of timber"
+      },
+      {
+       "words": "dropped",
+       "at": 35,
+       "gives": "SHED",
+       "note": "let fall, as a tree does with its leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was it in the junk room that a smoker flicked a cigarette?",
+     "walkthrough": "The British lumber room is a store for old furniture; here lumber is timber, and ash is a tree.",
+     "definitionFit": "An outbuilding for storing timber is a room for lumber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ash"
+    }
    }
   },
   {
@@ -286,7 +837,42 @@
     "text": "Said Southerner represents the party line",
     "enumeration": "9"
    },
-   "solution": "SPOKESMAN"
+   "solution": "SPOKESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "represents the party line",
+      "at": 16,
+      "note": "the clue gives a verb phrase where the answer is a noun: understand 'one who represents'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Said",
+       "at": 0,
+       "gives": "SPOKE",
+       "note": "said means talked, in the past tense"
+      },
+      {
+       "words": "Southerner",
+       "at": 5,
+       "gives": "SMAN",
+       "note": "S for south, then a man who comes from there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Arab from the south speaks for his political party.",
+     "definitionFit": "Someone who talks to the press on a party's behalf gives its official view."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Said"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +886,64 @@
     "text": "Unsound in pointless game of bumps",
     "enumeration": "8"
    },
-   "solution": "HILLOCKY"
+   "solution": "HILLOCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of bumps",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "pointless",
+         "at": 11,
+         "note": "without a point, so a compass point is dropped: E, for east"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game",
+         "at": 21,
+         "gives": "HOCKEY",
+         "note": "hockey is a game played with sticks"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "Unsound",
+       "at": 0,
+       "gives": "ILL",
+       "note": "not in good health, so ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unsteady joins a silly playground game of knocking into people.",
+     "walkthrough": "'game of bumps' wants to be read together, but it splits: 'pointless' and 'in' work on the game alone, and 'of bumps' is the definition.",
+     "definitionFit": "Ground covered in small mounds is made up of bumps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pointless"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +963,34 @@
      }
     ]
    },
-   "solution": "DUTYFREE"
+   "solution": "DUTYFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A runner with these gifts would be wasted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A runner with these gifts would be wasted",
+       "at": 0,
+       "note": "the runner is a smuggler and the gifts are presents bought at an airport: no one need sneak such things past customs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goods of this kind carry no customs charge, so a smuggler's efforts would be pointless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +1004,29 @@
     "text": "Spoke caused to go round",
     "enumeration": "7"
    },
-   "solution": "UTTERED"
+   "solution": "UTTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoke",
+      "at": 0,
+      "meaning": "said something, gave voice to it"
+     },
+     {
+      "text": "caused to go round",
+      "at": 6,
+      "meaning": "put forged money into circulation, in legal language"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb means both said something and, in law, put false coins or notes into circulation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spoke"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1040,40 @@
     "text": "Look! A pink giraffe in the middle",
     "enumeration": "5"
    },
-   "solution": "OKAPI"
+   "solution": "OKAPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "giraffe",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 21,
+       "note": "the centre is what counts, so the outermost letters are ignored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look! A pink",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out an oddly coloured animal in the centre of the herd.",
+     "definitionFit": "This striped African forest animal is the giraffe's only close relative and belongs to the same family."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1087,62 @@
     "text": "A cliff tragedy leading to distress",
     "enumeration": "7"
    },
-   "solution": "AFFLICT"
+   "solution": "AFFLICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distress",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tragedy",
+         "at": 8,
+         "note": "a disaster wrecks things, so letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A cliff",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 16,
+         "note": "what leads comes at the front, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fatal fall from a height causes grief.",
+     "walkthrough": "'tragedy' rearranges A CLIFF into AFFLIC; 'leading to' looks like a link, but it gives the first letter of 'to'.",
+     "definitionFit": "As a verb, each means to cause someone pain or suffering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1156,40 @@
     "text": "Gem shaped as crab",
     "enumeration": "6"
    },
-   "solution": "SCARAB"
+   "solution": "SCARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shaped",
+       "at": 4,
+       "note": "moulded into a form, so letters are worked into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as crab",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jewel is carved to look like a crustacean.",
+     "definitionFit": "Ancient Egyptians wore these gemstones, cut in the form of a beetle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "crab"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1203,34 @@
     "text": "Sleeps, presumably in cradle",
     "enumeration": "7"
    },
-   "solution": "CATNAPS"
+   "solution": "CATNAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeps, presumably in cradle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sleeps, presumably in cradle",
+       "at": 0,
+       "note": "which animal owns a cradle? Think of the string game played on the fingers, then of that pet's short dozes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Short dozes are named after the pet whose cradle is a string game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cradle"
+    }
+   }
   },
   {
    "number": 24,
@@ -410,7 +1250,29 @@
      }
     ]
    },
-   "solution": "ALLIN"
+   "solution": "ALLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Freestyle",
+      "at": 0,
+      "meaning": "describes wrestling with few or no restrictions"
+     },
+     {
+      "text": "shot",
+      "at": 10,
+      "meaning": "exhausted, worn out"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes wrestling with few rules, and in British slang someone worn out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,7 +1286,29 @@
     "text": "Ready money is indispensable",
     "enumeration": "7"
    },
-   "solution": "NEEDFUL"
+   "solution": "NEEDFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready money",
+      "at": 0,
+      "meaning": "slang, with 'the' in front, for the cash required"
+     },
+     {
+      "text": "indispensable",
+      "at": 15,
+      "meaning": "necessary, not to be done without"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Slang uses it for the cash required, and as an adjective it means necessary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ready"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1322,32 @@
     "text": "Like Cobbett's journeys",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Cobbett's journeys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Cobbett's journeys",
+       "at": 0,
+       "note": "William Cobbett rode round the English countryside in the 1820s; the adjective comes from the title of his book about it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "William Cobbett's travel book is called this followed by 'Rides', after the countryside he toured."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -452,7 +1361,34 @@
     "text": "One who is too often self-conscious",
     "enumeration": "9"
    },
-   "solution": "INSOMNIAC"
+   "solution": "INSOMNIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who is too often self-conscious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who is too often self-conscious",
+       "at": 0,
+       "note": "not shy at all: conscious here means awake, and this person is so more than they would like"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who cannot sleep is conscious far too much of the time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "self-conscious"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,7 +1402,45 @@
     "text": "Repartee that can become hurtful in time",
     "enumeration": "8"
    },
-   "solution": "BADINAGE"
+   "solution": "BADINAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repartee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hurtful",
+       "at": 25,
+       "gives": "BAD",
+       "note": "hurtful means harmful, bad"
+      },
+      {
+       "words": "in",
+       "at": 33
+      },
+      {
+       "words": "time",
+       "at": 36,
+       "gives": "AGE",
+       "note": "a long time is an age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Witty exchanges may eventually turn nasty.",
+     "definitionFit": "Both are words for quick, playful, teasing conversation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 29,
@@ -480,7 +1454,29 @@
     "text": "Hard to explain, like a Board with branch sites",
     "enumeration": "6"
    },
-   "solution": "KNOTTY"
+   "solution": "KNOTTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard to explain",
+      "at": 0,
+      "meaning": "complicated and difficult, like a tricky problem"
+     },
+     {
+      "text": "like a Board with branch sites",
+      "at": 17,
+      "meaning": "a plank showing the hard round marks where the tree's limbs grew"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tricky problem is described this way, and so is a plank marked where branches once grew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Board"
+    }
+   }
   }
  ]
 }
