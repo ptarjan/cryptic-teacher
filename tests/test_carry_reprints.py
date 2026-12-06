@@ -84,4 +84,20 @@ run((
     ("carry counts what plan found", found, 1),
 ))
 C.plan = real_plan
+
+# A model fill and the paper's key may differ in up to two lights, the key winning;
+# mismatch() stays strict by default.
+wrong = puzzle("book-3", "model", ["CAT", "DOG", "EEL"], model="opus", date="2026-12-01", check="3 entries")
+key = puzzle("telegraph-3", "published", ["CAT", "DOT", "EEL"])
+key2 = puzzle("telegraph-4", "published", ["CAT", "DOT", "EEK"])
+key3 = puzzle("telegraph-5", "published", ["COT", "DOT", "EEK"])
+took = R.carried(wrong, key)
+run((
+    ("strict by default", bool(R.mismatch(wrong, key)), True),
+    ("one differing light allowed", R.mismatch(wrong, key, 2), None),
+    ("two differing lights allowed", R.mismatch(wrong, key2, 2), None),
+    ("three differing lights refused", bool(R.mismatch(wrong, key3, 2)), True),
+    ("the key's answers win", [e["solution"] for e in took["entries"]], ["CAT", "DOT", "EEL"]),
+    ("the key's solutions block", took["solutions"], {"origin": "published"}),
+))
 sys.exit(1 if fails else 0)

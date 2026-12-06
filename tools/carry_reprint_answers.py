@@ -23,7 +23,11 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import reprints
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from fetch_puzzle import grade_model_fill, read_puzzle_file, write_puzzle_file
+
+
+#: A model fill and the paper's key may differ in this many lights; the key wins.
+MAX_DIFFERING = 2
 
 
 def pairs(only=()):
@@ -40,7 +44,7 @@ def plan(only=()):
         if None in paths:
             continue
         pa, pb = (read_puzzle_file(p) for p in paths)
-        if why := reprints.mismatch(pa, pb):
+        if why := reprints.mismatch(pa, pb, MAX_DIFFERING):
             notes.append(f"{a} / {b}: not one grid, left ({why})")
             continue
         origins = [p["solutions"]["origin"] for p in (pa, pb)]
@@ -63,7 +67,13 @@ def carry(only=(), write=False, err=sys.stderr):
     done = []
     for tid, (sid, new, path) in sorted(todo.items()):
         if write:
-            before = set(provenance.check(read_puzzle_file(path)))
+            old = read_puzzle_file(path)
+            if (new["solutions"].get("origin") == "published"
+                    and (old.get("solutions") or {}).get("origin") == "model"):
+                # the key wins over a model fill: grade the misses, which records them
+                # and drops the annotation of each light the model had wrong
+                grade_model_fill(new, provenance.model_answers(old), held=old)
+            before = set(provenance.check(old))
             if set(provenance.check(new)) - before:
                 print(f"{tid}: provenance findings after carrying from {sid}, left", file=err)
                 continue

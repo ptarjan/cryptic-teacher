@@ -67,21 +67,26 @@ def light(entry):
     return entry["number"], entry["direction"]
 
 
-def mismatch(original, reprint):
+def mismatch(original, reprint, answer_slack=0):
     """Why `reprint` is not a print of `original`'s grid and answers, or None:
     the two must hold the same lights at the same cells, and answer each light
-    alike wherever both answer it."""
+    alike wherever both answer it. `answer_slack` lets that many lights answer
+    differently (carry_reprint_answers: a model fill against the paper's key);
+    the default is the strict test every other caller wants."""
     if original["dimensions"] != reprint["dimensions"]:
         return f"dimensions {reprint['dimensions']} against {original['dimensions']}"
     held = {light(e): e for e in original["entries"]}
     if set(held) != {light(e) for e in reprint["entries"]}:
         return "a different set of lights"
+    differ = 0
     for e in reprint["entries"]:
         o = held[light(e)]
         if (o["position"], o["length"]) != (e["position"], e["length"]):
             return f"{e['number']}-{e['direction']} at another cell"
         if o.get("solution") and e.get("solution") and o["solution"] != e["solution"]:
-            return f"{e['number']}-{e['direction']} answered {e['solution']} against {o['solution']}"
+            differ += 1
+            if differ > answer_slack:
+                return f"{e['number']}-{e['direction']} answered {e['solution']} against {o['solution']}"
     return None
 
 
@@ -131,7 +136,8 @@ def carried(target, source):
     and a model solve stays origin model with its model, date and detail; a
     model or write-up check line says where the answers came from. A model
     copy whose other print is published takes that key (mismatch() has shown
-    the two agree where both answer). Call mismatch() first."""
+    the two agree where both answer, or differ in a light or two, where the
+    key wins). Call mismatch() first."""
     origin = (target.get("solutions") or {}).get("origin")
     given = (source.get("solutions") or {})
     if origin == "unsolved":
@@ -140,6 +146,8 @@ def carried(target, source):
     elif not (origin == "model" and given.get("origin") == "published"):
         return None  # a model fill takes the paper's own key, nothing else replaces answers
     held = {light(e): e for e in source["entries"]}
+    # where the model was wrong the key's answer goes in; the caller grades the miss
+    # (fetch_puzzle.grade_model_fill drops the annotation written for the wrong answer)
     entries = [{**e, "solution": held[light(e)]["solution"]} if held[light(e)].get("solution") else e
                for e in target["entries"]]
     if not any(e.get("solution") for e in entries):
