@@ -760,7 +760,9 @@ const { CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, as
             const note = (/<p class="wp-source">([\s\S]*?)<\/p>/.exec(body) || [])[1] || "";
             const said = stripTags(note, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
               .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-            assert(src && said.includes(src.clue.text),
+            // The page curls quotes the data keeps straight (app-core.js escClue).
+            const straight = (t) => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+            assert(src && straight(said).includes(straight(src.clue.text)),
               `${id} ${entryId(e)}: the indicators rung does not show the source clue ` +
               `${e.wordplaySource}'s printed words: ` + body);
             const marked = (e.annotation.indicators || []).filter((x) => body.includes(`<mark class="ind">`)
