@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 22-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "TOFFS",
    "1-down": "TOOTHLESS",
@@ -48,6 +48,9 @@
    "26-across": "COCKFIGHT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,61 @@
     "text": "Swells loudly in otherwise soft composition",
     "enumeration": "5"
    },
-   "solution": "TOFFS"
+   "solution": "TOFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "otherwise",
+         "at": 17,
+         "note": "otherwise means in a different way, so letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soft composition",
+         "at": 27,
+         "gives": "SOFT",
+         "note": "the letters that compose the word 'soft'"
+        }
+       ]
+      },
+      {
+       "words": "loudly",
+       "at": 7,
+       "gives": "F",
+       "note": "F, for forte, is the musical mark for loudly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music that is mostly quiet rises to a loud passage.",
+     "walkthrough": "'Swells' looks like a verb about the music but is a plural noun. 'otherwise' rearranges SOFT to TOFS, and 'in' puts F inside.",
+     "definitionFit": "Both are dated British slang for rich, smartly dressed upper-class people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swells"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,10 +129,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Having so lost 'the damaged set?",
+    "text": "Having so lost the damaged set?",
     "enumeration": "9"
    },
-   "solution": "TOOTHLESS"
+   "solution": "TOOTHLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having so lost the damaged set?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 19,
+       "note": "damaged means broken up, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so lost the",
+       "at": 7
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody has been deprived of a broken collection of something.",
+     "walkthrough": "'damaged' rearranges SO LOST THE. Read again, the whole clue describes someone whose bad 'set' in the mouth has gone.",
+     "definitionFit": "A set can be a full mouthful of molars and incisors; someone who has lost a decayed one has none left."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,10 +178,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Eg, swift. or' speedy type",
+    "text": "Eg, swift or speedy type",
     "enumeration": "5"
    },
-   "solution": "FLIER"
+   "solution": "FLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eg, swift",
+      "at": 0,
+      "meaning": "a swift is a bird, an example of a thing on the wing"
+     },
+     {
+      "text": "speedy type",
+      "at": 13,
+      "meaning": "somebody or something that moves very fast"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A swift is a bird, which travels by air, and something very fast is also said to fly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "swift"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +217,59 @@
     "text": "Pensive at heart, if not altogether sombre",
     "enumeration": "7"
    },
-   "solution": "SUNLESS"
+   "solution": "SUNLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sombre",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "altogether",
+       "at": 25,
+       "note": "read as 'all together', this joins the pieces into one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "at heart",
+         "at": 8,
+         "note": "the heart of a word is its central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pensive",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "if not",
+       "at": 18,
+       "gives": "UNLESS",
+       "note": "'if not' means unless: 'I'll go if not stopped'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thoughtful underneath, though not completely gloomy.",
+     "walkthrough": "'if not altogether' reads as 'though not entirely', but 'if not' is a piece and 'altogether' joins it to the S 'at heart' in 'Pensive'.",
+     "definitionFit": "A place without daylight is dark and gloomy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "altogether"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +280,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Firm 'bringing' in one of French style for the board",
+    "text": "Firm bringing in one of French style for the board",
     "enumeration": "4-5",
     "separators": [
      {
@@ -123,7 +289,61 @@
      }
     ]
    },
-   "solution": "SIDETABLE"
+   "solution": "SIDETABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the board",
+      "at": 37,
+      "note": "this describes what the furniture is used for, so it stands for the furniture itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bringing in",
+       "at": 5,
+       "note": "what is brought in ends up inside, so one piece takes another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "STABLE",
+       "note": "firm, as an adjective, means stable or steady"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "of French style",
+         "at": 21,
+         "gives": "DE",
+         "note": "the French word for 'of' is de"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company hires a Frenchman with flair to impress its directors.",
+     "walkthrough": "'Firm' is an adjective, not a company, and 'bringing in' signals the insertion. 'Board' means meals, not directors.",
+     "definitionFit": "Board can mean food and meals, and this is a piece of dining-room furniture from which they are served."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
+   }
   },
   {
    "number": 4,
@@ -137,7 +357,49 @@
     "text": "Forge Sydney's name on last letter",
     "enumeration": "6"
    },
-   "solution": "SMITHY"
+   "solution": "SMITHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down entry, a piece on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sydney's name",
+       "at": 6,
+       "gives": "SMITH",
+       "note": "Sydney Smith was an English clergyman famous for his wit"
+      },
+      {
+       "words": "last letter",
+       "at": 23,
+       "gives": "Y",
+       "note": "the last letter of 'Sydney' is Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fakes a signature at the end of Sydney's correspondence.",
+     "walkthrough": "'Forge' looks like a verb for faking a signature; it is a noun. The 'letter' is one of the alphabet, the last in 'Sydney'.",
+     "definitionFit": "It is the workshop where a blacksmith heats and hammers metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Forge"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +413,55 @@
     "text": "Lines from one who follows Eliot to some extent",
     "enumeration": "8"
    },
-   "solution": "DOGGEREL"
+   "solution": "DOGGEREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one who follows",
+       "at": 11,
+       "gives": "DOGGER",
+       "note": "to dog is to follow closely, so a person who does that is a dogger"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to some extent",
+         "at": 33,
+         "note": "only part of a word is wanted, so the rest is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eliot",
+         "at": 27,
+         "note": "taken as written"
+        },
+        {
+         "gives": "IOT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor poet's verses are partly modelled on those of T. S. Eliot.",
+     "walkthrough": "'to some extent' drops IOT from 'Eliot', keeping EL.",
+     "definitionFit": "It is crude, badly written verse, and a poem is made of these."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +475,35 @@
     "text": "But it's much lower than royal, in the main",
     "enumeration": "7"
    },
-   "solution": "TOPSAIL"
+   "solution": "TOPSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it's much lower than royal, in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it's much lower than royal, in the main",
+       "at": 0,
+       "note": "the main is the sea, and a royal is a canvas set near the head of a ship's mast; think of one set below it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something usually ranks far beneath royalty.",
+     "definitionFit": "On a square-rigged ship at sea this canvas is set well below the royal, despite having 'top' in its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "royal"
+    }
+   }
   },
   {
    "number": 7,
@@ -185,7 +523,42 @@
      }
     ]
    },
-   "solution": "BROWNBEAR"
+   "solution": "BROWNBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this beast",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rugby chap",
+       "at": 0,
+       "gives": "BROWN",
+       "note": "Tom Brown is the pupil at Rugby, an English public school, in Tom Brown's School Days"
+      },
+      {
+       "words": "put up with",
+       "at": 11,
+       "gives": "BEAR",
+       "note": "to put up with something is to bear it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby player had to tolerate a brute.",
+     "walkthrough": "'Rugby' is the English school, not the sport: its famous fictional pupil is Tom Brown.",
+     "definitionFit": "This is a large furry mammal, such as the grizzly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rugby"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +572,81 @@
     "text": "Number one guerrilla leader is in the uprising",
     "enumeration": "5"
    },
-   "solution": "EIGHT"
+   "solution": "EIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 28,
+       "note": "something that is in another thing is placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uprising",
+         "at": 38,
+         "note": "in a down entry, rising means reading from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 7,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 21,
+           "note": "the leader of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "guerrilla",
+           "at": 11
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief rebel fighter is taking part in the revolt.",
+     "walkthrough": "'Number one' splits: 'Number' is the definition. 'uprising' turns THE into EHT, and 'is in' puts I and the 'leader' G inside.",
+     "definitionFit": "It is the whole figure between seven and nine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Number"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,10 +657,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fixing one's bearings - (in the wrong direction, young man?)",
+    "text": "Fixing one's bearings (in the wrong direction, young man?)",
     "enumeration": "9"
    },
-   "solution": "ORIENTING"
+   "solution": "ORIENTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixing one's bearings",
+      "at": 0,
+      "meaning": "working out which way one is facing"
+     },
+     {
+      "text": "in the wrong direction, young man?",
+      "at": 23,
+      "meaning": "the advice was 'Go West, young man', so this is turning to face the east instead"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To orient is to find one's position, and literally to turn towards the east, the opposite of the famous advice 'Go West, young man'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +696,59 @@
     "text": "What's the point in protesting? Try one out",
     "enumeration": "5"
    },
-   "solution": "PRONG"
+   "solution": "PRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 40,
+       "note": "out means removed, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "protesting",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Try",
+         "at": 32,
+         "gives": "TEST",
+         "note": "to try something is to test it"
+        },
+        {
+         "words": "one",
+         "at": 36,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who doubts that demonstrations achieve anything is urged to take part in one.",
+     "walkthrough": "'out' removes both TEST and I from 'protesting', leaving the answer's letters in order.",
+     "definitionFit": "A fork's sharp, projecting tine is one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 11,
@@ -247,7 +768,34 @@
      }
     ]
    },
-   "solution": "HORSESHOEMAGNET"
+   "solution": "HORSESHOEMAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of \"the luck of the draw\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source of \"the luck of the draw\"?",
+       "at": 0,
+       "note": "take luck and draw separately: one part is a good-luck charm, and the whole object draws metal to itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A curved iron shoe hung on a door is a lucky charm, and a U-shaped attractor draws iron towards it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +809,42 @@
     "text": "Seen from the Spanish angle, it's mischievous",
     "enumeration": "6"
    },
-   "solution": "ELFISH"
+   "solution": "ELFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mischievous",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 10,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      },
+      {
+       "words": "angle",
+       "at": 22,
+       "gives": "FISH",
+       "note": "to angle is to fish with a rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looked at from Spain's point of view, something seems naughty.",
+     "walkthrough": "'Spanish angle' reads as a viewpoint, but it splits: 'the Spanish' is one piece and 'angle' is a verb.",
+     "definitionFit": "Elves are the pranksters of folklore, so behaving like one is being playfully naughty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "angle"
+    }
+   }
   },
   {
    "number": 13,
@@ -275,7 +858,41 @@
     "text": "Bizarre facts ain't as they might appear",
     "enumeration": "9"
    },
-   "solution": "FANTASTIC"
+   "solution": "FANTASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bizarre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as they might appear",
+       "at": 20,
+       "note": "the letters might appear in another form, so they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "facts ain't",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strange pieces of information may be misleading.",
+     "walkthrough": "'Bizarre' could itself signal an anagram, but it is the definition; 'as they might appear' rearranges FACTS AIN'T.",
+     "definitionFit": "Something wildly strange seems to come out of fantasy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bizarre"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +903,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Having taken to 80 per cent of English novelists?",
+    "text": "Having taken in 80 per cent of English novelists?",
     "enumeration": "4-4",
     "separators": [
      {
@@ -295,7 +912,49 @@
      }
     ]
    },
-   "solution": "WELLREAD"
+   "solution": "WELLREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having taken in 80 per cent of English novelists?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "80 per cent of",
+       "at": 16,
+       "note": "four fifths of a five-letter word is all but its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English novelists",
+       "at": 31,
+       "gives": "WELLS",
+       "note": "H. G. Wells wrote The War of the Worlds"
+      },
+      {
+       "words": "English novelists",
+       "at": 31,
+       "gives": "READE",
+       "note": "Charles Reade wrote The Cloister and the Hearth"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has got through most of the novels in English literature.",
+     "walkthrough": "Two five-letter novelists, Wells and Reade, each keep '80 per cent of' their letters, losing S and E. The whole clue also defines the answer.",
+     "definitionFit": "A person who has absorbed the books of most English authors is widely educated in literature."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -309,7 +968,34 @@
     "text": "Ill-defined success ?",
     "enumeration": "9"
    },
-   "solution": "DIAGNOSIS"
+   "solution": "DIAGNOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-defined success ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ill-defined success ?",
+       "at": 0,
+       "note": "read ill as sickness: a success in saying exactly what the illness is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A doctor who has identified a patient's disease has defined the ill successfully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ill-defined"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,8 +1006,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "Being abrasive 'in planning ? Not exactly",
+    "text": "Being abrasive in planning? Not exactly",
     "enumeration": "8"
+   },
+   "solution": "ROUGHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being abrasive",
+      "at": 0,
+      "meaning": "making a surface coarse or uneven"
+     },
+     {
+      "text": "planning? Not exactly",
+      "at": 18,
+      "meaning": "sketching out a scheme only approximately"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rough a surface is to make it coarse, and to rough out a scheme is to sketch it approximately."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "abrasive"
+    }
    }
   },
   {
@@ -342,7 +1051,57 @@
      }
     ]
    },
-   "solution": "SANDSHOE"
+   "solution": "SANDSHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beachwear",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got into",
+       "at": 20,
+       "note": "getting into something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 7,
+         "note": "changed means altered, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "So she",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "and",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman takes off her clothes and puts on a swimsuit.",
+     "walkthrough": "'changed' rearranges SO SHE as SSHOE, and 'got into' puts AND inside it.",
+     "definitionFit": "This is light canvas footwear for the seaside."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -362,7 +1121,32 @@
      }
     ]
    },
-   "solution": "SPINOFF"
+   "solution": "SPINOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra benefit",
+      "at": 0,
+      "meaning": "an incidental advantage from some other activity"
+     },
+     {
+      "text": "using fast bowlers?",
+      "at": 17,
+      "meaning": "in cricket the bowling is either quick or slow and turning; with the quick bowlers on, the turning kind is not in use"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket captain gains an additional advantage by choosing his quick bowlers.",
+     "walkthrough": "Cricket's bowlers are either fast or slow spinners, so using the fast ones means the other kind is not on.",
+     "definitionFit": "An incidental advantage; and in cricket, when the quick bowlers are on, the slow ones who turn the ball are not."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Extra"
+    }
+   }
   },
   {
    "number": 19,
@@ -376,7 +1160,39 @@
     "text": "Port renamed, as my RN acquaintances reveal",
     "enumeration": "6"
    },
-   "solution": "SMYRNA"
+   "solution": "SMYRNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port renamed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "reveal",
+       "at": 37,
+       "note": "to reveal is to show, so the words display a run of letters within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as my RN acquaintances",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends in the Royal Navy tell the speaker that a harbour has a new name.",
+     "definitionFit": "This ancient harbour city on the Aegean is now called Izmir, in Turkey."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -390,7 +1206,41 @@
     "text": "US claim settlement in Oklahoma, say",
     "enumeration": "7"
    },
-   "solution": "MUSICAL"
+   "solution": "MUSICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oklahoma, say",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "settlement",
+       "at": 9,
+       "note": "a settlement is an arrangement, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US claim",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American legal dispute, or a homesteader's plot, is settled in a state such as Oklahoma.",
+     "walkthrough": "'Oklahoma' looks like the American state, but it is the title of a stage show. 'settlement' rearranges US CLAIM.",
+     "definitionFit": "Rodgers and Hammerstein's Oklahoma! is a famous example of a stage show with songs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Oklahoma"
+    }
+   }
   },
   {
    "number": 21,
@@ -410,7 +1260,30 @@
      }
     ]
    },
-   "solution": "DUGOUT"
+   "solution": "DUGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crafty sort",
+      "at": 0,
+      "meaning": "a craft is a boat, so this is a kind of boat: a canoe hollowed from a log"
+     },
+     {
+      "text": "shelter for troops",
+      "at": 15,
+      "meaning": "a roofed hollow in the earth, where soldiers hide from shellfire"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a canoe made from a hollowed log; the other is an underground refuge in the trenches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Crafty"
+    }
+   }
   },
   {
    "number": 22,
@@ -430,7 +1303,29 @@
      }
     ]
    },
-   "solution": "LEADINGQUESTION"
+   "solution": "LEADINGQUESTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Which card first ?",
+      "at": 0,
+      "meaning": "what a card player asks about the opening play of a trick"
+     },
+     {
+      "text": "Answer to that is obvious",
+      "at": 19,
+      "meaning": "something asked in a way that prompts the desired reply"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To lead is to play the first card, so a player might ask this; in court, one like this suggests its own reply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -444,7 +1339,61 @@
     "text": "Shrub — one that's in rising demand",
     "enumeration": "5"
    },
-   "solution": "LILAC"
+   "solution": "LILAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that's in",
+       "at": 12,
+       "note": "something that is in another thing is placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 22,
+         "note": "in a down entry, rising means reading from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "demand",
+         "at": 29,
+         "gives": "CALL",
+         "note": "a demand for something is a call for it"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "More and more gardeners want to buy a certain bush.",
+     "walkthrough": "'rising' turns CALL into LLAC, and 'that's in' puts I inside it.",
+     "definitionFit": "It is a garden bush with fragrant purple or white flowers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "demand"
+    }
+   }
   },
   {
    "number": 23,
@@ -457,6 +1406,39 @@
    "clue": {
     "text": "Images one studies",
     "enumeration": "5"
+   },
+   "solution": "ICONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Images",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "studies",
+       "at": 11,
+       "gives": "CONS",
+       "note": "to con is an old word meaning to study, so he cons is he studies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are sacred pictures, or the little symbols on a computer screen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -471,7 +1453,49 @@
     "text": "Fortune to put together in game of chance",
     "enumeration": "5"
    },
-   "solution": "LOTTO"
+   "solution": "LOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game of chance",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put together",
+       "at": 11,
+       "note": "put together means joined, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fortune",
+       "at": 0,
+       "gives": "LOT",
+       "note": "one's lot in life is one's fortune or fate"
+      },
+      {
+       "words": "to",
+       "at": 8,
+       "gives": "TO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes to build up a pile of money by gambling.",
+     "walkthrough": "'put together' looks like amassing money, with 'to' as part of the verb; in fact it joins LOT and TO.",
+     "definitionFit": "It is a bingo-like pastime decided by numbers drawn at random."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fortune"
+    }
+   }
   },
   {
    "number": 25,
@@ -482,7 +1506,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Reward for German not yielding to affection",
+    "text": "Reward for German not yielding to affliction",
     "enumeration": "4,5",
     "separators": [
      {
@@ -491,7 +1515,40 @@
      }
     ]
    },
-   "solution": "IRONCROSS"
+   "solution": "IRONCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reward for German",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not yielding",
+       "at": 18,
+       "gives": "IRON",
+       "note": "iron, as in an iron will, means firm and unbending"
+      },
+      {
+       "words": "affliction",
+       "at": 34,
+       "gives": "CROSS",
+       "note": "a cross to bear is a burden or affliction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German is honoured for bearing up bravely under suffering.",
+     "definitionFit": "It was a German military medal awarded for bravery."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -502,10 +1559,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "Stand 4 battle? spurs match",
+    "text": "Stand-up battle? Spurs' match …",
     "enumeration": "9"
    },
-   "solution": "COCKFIGHT"
+   "solution": "COCKFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spurs' match",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stand-up",
+       "at": 0,
+       "gives": "COCK",
+       "note": "to cock is to stick up or stand up, as a dog's ears do"
+      },
+      {
+       "words": "battle",
+       "at": 9,
+       "gives": "FIGHT",
+       "note": "a battle is a fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tottenham Hotspur, the London football club, play a bruising game.",
+     "walkthrough": "'Spurs' suggests Tottenham Hotspur, the London football club, but these are the sharp spurs on a bird's legs.",
+     "definitionFit": "Gamebirds are set on each other in this contest, often with metal spikes fixed to their legs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spurs"
+    }
+   }
   },
   {
    "number": 27,
@@ -518,6 +1611,28 @@
    "clue": {
     "text": "… is not even the right place for combat",
     "enumeration": "5"
+   },
+   "solution": "LISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is not even",
+      "at": 2,
+      "meaning": "leans to one side, as a damaged ship does"
+     },
+     {
+      "text": "the right place for combat",
+      "at": 14,
+      "meaning": "the enclosed ground where knights jousted at a tournament"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A ship that tilts is not level, and knights jousting fought in an enclosed arena of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
