@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "REMIT",
    "1-down": "RESTRAINT",
@@ -45,6 +45,9 @@
    "27-across": "MINUS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +61,60 @@
     "text": "Many in the back row relax",
     "enumeration": "5"
    },
-   "solution": "REMIT"
+   "solution": "REMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relax",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece is placed inside another, as a thing is in a box"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "going back, so the letters concerned are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "row",
+         "at": 17,
+         "gives": "TIER",
+         "note": "a row of seats is a tier"
+        }
+       ]
+      },
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of the audience at the rear of the theatre are taking it easy.",
+     "definitionFit": "To ease off or slacken is an older sense of the verb, as when a fever or an effort lessens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +128,48 @@
     "text": "Control exercise taken in lounge",
     "enumeration": "9"
    },
-   "solution": "RESTRAINT"
+   "solution": "RESTRAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in",
+       "at": 17,
+       "note": "received within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lounge",
+       "at": 26,
+       "gives": "REST",
+       "note": "to lounge is to relax or rest"
+      },
+      {
+       "words": "exercise",
+       "at": 8,
+       "gives": "TRAIN",
+       "note": "to exercise is to train"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep an eye on the workout happening in the sitting room.",
+     "definitionFit": "Holding oneself or others in check is a form of keeping command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lounge"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +183,11 @@
     "text": "Take to wife runaway girl",
     "enumeration": "5"
    },
-   "solution": "MARRY"
+   "solution": "MARRY",
+   "annotationWithheld": {
+    "why": "Held as 'Take to wife runaway girl': MARRY looks like R (run) in MARY (girl), but nothing in 'runaway' puts R inside, so the clue is probably misread from the scan.",
+    "clue": "Take to wife runaway girl"
+   }
   },
   {
    "number": 3,
@@ -100,7 +201,40 @@
     "text": "Outfitters having rails to get in order",
     "enumeration": "7"
    },
-   "solution": "TAILORS"
+   "solution": "TAILORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outfitters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get in order",
+       "at": 27,
+       "note": "means to arrange, so the letters must be put into the right sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rails to",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clothing shop has some hanging rails that need tidying.",
+     "walkthrough": "'to' looks like part of 'to get in order', but its two letters are needed for the anagram.",
+     "definitionFit": "They make and sell suits, so they fit people out with clothes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -113,6 +247,42 @@
    "clue": {
     "text": "A course favouring a lightweight",
     "enumeration": "9"
+   },
+   "solution": "PROGRAMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "favouring",
+       "at": 9,
+       "gives": "PRO",
+       "note": "someone in favour of a thing is pro it"
+      },
+      {
+       "words": "a lightweight",
+       "at": 19,
+       "gives": "GRAMME",
+       "note": "a very small unit of weight, in its older British spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racetrack or golf links suits someone slight.",
+     "definitionFit": "A planned series of studies or events can be called by either name, as with a course of lectures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lightweight"
+    }
    }
   },
   {
@@ -126,6 +296,45 @@
    "clue": {
     "text": "Pop idol with a place for veneration",
     "enumeration": "6"
+   },
+   "solution": "PAGODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place for veneration",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pop",
+       "at": 0,
+       "gives": "PA",
+       "note": "pop and pa are both names for a father"
+      },
+      {
+       "words": "idol",
+       "at": 4,
+       "gives": "GOD",
+       "note": "an idol is worshipped as a god"
+      },
+      {
+       "words": "a",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chart star has a shrine where fans come to worship.",
+     "definitionFit": "It is a Buddhist or Hindu temple, often a tower with many tiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pop"
+    }
    }
   },
   {
@@ -140,7 +349,41 @@
     "text": "Check excessive drag",
     "enumeration": "8"
    },
-   "solution": "OVERHAUL"
+   "solution": "OVERHAUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "excessive",
+       "at": 6,
+       "gives": "OVER",
+       "note": "over can mean beyond the proper amount, as in overweight"
+      },
+      {
+       "words": "drag",
+       "at": 16,
+       "gives": "HAUL",
+       "note": "to drag something heavy is to haul it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer wants to limit the air resistance.",
+     "definitionFit": "To go through a machine thoroughly, examining it for faults, is to give it this treatment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drag"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,6 +396,46 @@
    "clue": {
     "text": "He aims to clarify things in cutting advert",
     "enumeration": "7"
+   },
+   "solution": "REFINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He aims to clarify things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cutting",
+       "at": 29,
+       "note": "one piece slices into another, splitting it apart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advert",
+       "at": 37,
+       "gives": "REFER",
+       "note": "a verb here, not a commercial: to advert to a thing is to refer to it"
+      },
+      {
+       "words": "in",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trims a commercial so that its message comes across better.",
+     "definitionFit": "Someone who purifies oil or sugar makes the substance clear by removing impurities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "advert"
+    }
    }
   },
   {
@@ -167,7 +450,32 @@
     "text": "\"The road was a ribbon of — over the purple moor\" (Noyes)",
     "enumeration": "9"
    },
-   "solution": "MOONLIGHT"
+   "solution": "MOONLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The road was a ribbon of — over the purple moor\" (Noyes)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The road was a ribbon of — over the purple moor\" (Noyes)",
+       "at": 0,
+       "note": "a quotation with one word missing: the night-time scene that opens a famous poem about a highwayman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The line comes from the opening of Alfred Noyes's poem 'The Highwayman', and this word fills the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -180,6 +488,29 @@
    "clue": {
     "text": "Wooden senior citizen",
     "enumeration": "5"
+   },
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wooden",
+      "at": 0,
+      "meaning": "made from the timber of one particular small tree"
+     },
+     {
+      "text": "senior citizen",
+      "at": 7,
+      "meaning": "a person of advanced years"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a small tree whose name can describe things made of its timber, and also an older person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wooden"
+    }
    }
   },
   {
@@ -194,7 +525,57 @@
     "text": "Frenzied cur restrained by only one leather strap",
     "enumeration": "9"
    },
-   "solution": "SURCINGLE"
+   "solution": "SURCINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leather strap",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "restrained by",
+       "at": 13,
+       "note": "something restrained is held within, so one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "only one",
+       "at": 27,
+       "gives": "SINGLE",
+       "note": "just one and no more is single"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Frenzied",
+         "at": 0,
+         "note": "wildly agitated, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cur",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mad dog is being held back by a solitary lead.",
+     "definitionFit": "This is the girth that goes round a horse's body to hold a blanket or saddle in place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -207,6 +588,48 @@
    "clue": {
     "text": "Fare about a pound? That's too much",
     "enumeration": "5"
+   },
+   "solution": "FLOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's too much",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "means around here, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fare",
+       "at": 0,
+       "gives": "FOOD",
+       "note": "fare is what is served to eat"
+      },
+      {
+       "words": "a pound",
+       "at": 11,
+       "gives": "L",
+       "note": "L stands for a pound sterling, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger protests at being charged roughly a pound for the journey.",
+     "definitionFit": "An overwhelming excess, as of water or of complaints, is more than anyone can cope with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fare"
+    }
    }
   },
   {
@@ -227,7 +650,42 @@
      }
     ]
    },
-   "solution": "RAYMONDCHANDLER"
+   "solution": "RAYMONDCHANDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rum concoction",
+       "at": 31,
+       "note": "rum means odd, and a concoction is a mixture, so the ingredients are mixed oddly"
+      }
+     ],
+     "parts": [
+      {
+       "words": "almond, cherry, and",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author has mixed a fruity, nutty cocktail with rum in it.",
+     "walkthrough": "'rum' looks like a third ingredient, but it is British slang for strange and adds no letters; 'and' is mixed in instead.",
+     "definitionFit": "He was the American crime novelist who created the private eye Philip Marlowe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rum"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +699,40 @@
     "text": "Zulu warriors, quiet but troublesome",
     "enumeration": "6"
    },
-   "solution": "IMPISH"
+   "solution": "IMPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "troublesome",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Zulu warriors",
+       "at": 0,
+       "gives": "IMPI",
+       "note": "an impi is a body of Zulu fighting men"
+      },
+      {
+       "words": "quiet",
+       "at": 15,
+       "gives": "SH",
+       "note": "sh is what you say to ask for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "African fighters make little noise yet cause plenty of bother.",
+     "definitionFit": "A mischievous child gives trouble to everyone around."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +746,43 @@
     "text": "Cows may be fed on this preparation of peat and sugar",
     "enumeration": "9"
    },
-   "solution": "PASTURAGE"
+   "solution": "PASTURAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cows may be fed on this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "preparation of",
+       "at": 24,
+       "note": "to prepare ingredients is to mix them up, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peat",
+       "at": 39
+      },
+      {
+       "words": "sugar",
+       "at": 48
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer mixes bog soil with something sweet to make cattle feed.",
+     "definitionFit": "It means grazing land or the grass on it, which cattle eat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -268,6 +795,41 @@
    "clue": {
     "text": "Away with the Tories without qualifications!",
     "enumeration": "8"
+   },
+   "solution": "OUTRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without qualifications",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Away",
+       "at": 0,
+       "gives": "OUT",
+       "note": "not at home"
+      },
+      {
+       "words": "the Tories",
+       "at": 10,
+       "gives": "RIGHT",
+       "note": "the British Conservative Party, on one side of the political spectrum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A protester wants the Conservatives gone, as they are unfit to govern.",
+     "definitionFit": "Something stated or owned completely has no conditions or reservations attached."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "qualifications"
+    }
    }
   },
   {
@@ -282,7 +844,44 @@
     "text": "Old Greek fighter seen in the right places",
     "enumeration": "9"
    },
-   "solution": "THERSITES"
+   "solution": "THERSITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Greek fighter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 26
+      },
+      {
+       "words": "right",
+       "at": 30,
+       "gives": "R"
+      },
+      {
+       "words": "places",
+       "at": 36,
+       "gives": "SITES",
+       "note": "places are locations or sites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran Athenian soldier mixes with all the best people.",
+     "definitionFit": "He was the ugly, foul-mouthed soldier in the Greek army at Troy, in Homer's Iliad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +895,34 @@
     "text": "Bacon's old predecessor?",
     "enumeration": "8"
    },
-   "solution": "PORRIDGE"
+   "solution": "PORRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bacon's old predecessor?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bacon's old predecessor?",
+       "at": 0,
+       "note": "not the statesman or the painter: think of a traditional British breakfast, and which course came first"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bowl of hot oats was the traditional first course of a British breakfast, before the bacon and eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bacon's"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +936,59 @@
     "text": "He's willing to try a corrupt backer",
     "enumeration": "8"
    },
-   "solution": "TESTATOR"
+   "solution": "TESTATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's willing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "try",
+       "at": 16,
+       "gives": "TEST",
+       "note": "to try something out is to test it"
+      },
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backer",
+         "at": 30,
+         "note": "taken as something that goes back, so letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corrupt",
+         "at": 22,
+         "gives": "ROT",
+         "note": "to corrupt is to make bad or to rot"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is prepared to take a chance on a crooked sponsor.",
+     "walkthrough": "'willing' means making a will here, not being ready to do something. 'backer' turns ROT into TOR.",
+     "definitionFit": "The person is leaving property by a will, so is 'willing' it to others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "willing"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +1002,44 @@
     "text": "Try a little meat temptingly presented",
     "enumeration": "7"
    },
-   "solution": "ATTEMPT"
+   "solution": "ATTEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a little",
+       "at": 4,
+       "note": "only a part of the words is wanted, not the whole"
+      },
+      {
+       "text": "presented",
+       "at": 29,
+       "note": "the part wanted is displayed in plain view"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meat temptingly",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a taste of some appetisingly served beef or lamb.",
+     "definitionFit": "Either word means to make an effort at doing something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +1053,42 @@
     "text": "Found the French male in a strong position",
     "enumeration": "6"
    },
-   "solution": "CASTLE"
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a strong position",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Found",
+       "at": 0,
+       "gives": "CAST",
+       "note": "to found metal is to pour it into a mould, or cast it"
+      },
+      {
+       "words": "the French male",
+       "at": 6,
+       "gives": "LE",
+       "note": "the masculine form of 'the' in French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has discovered that the Frenchman holds a commanding advantage.",
+     "walkthrough": "'Found' is not the past of 'find' but a present-tense verb from the foundry. 'male' tells you which French word for 'the' to use.",
+     "definitionFit": "A fortified building is a stronghold, built to be defended."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1102,34 @@
     "text": "A problem for the letter-sorter",
     "enumeration": "7"
    },
-   "solution": "ANAGRAM"
+   "solution": "ANAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A problem for the letter-sorter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A problem for the letter-sorter",
+       "at": 0,
+       "note": "not a postal worker: the letters are those of the alphabet, and a solver must put them in order"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a puzzle in which the letters of a word have to be rearranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter-sorter"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1143,53 @@
     "text": "A six-footer can make a fellow sit up!",
     "enumeration": "6"
    },
-   "solution": "MANTIS"
+   "solution": "MANTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A six-footer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a fellow",
+       "at": 22,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 35,
+         "note": "in a down entry, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sit",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very tall person can make someone pay attention.",
+     "walkthrough": "'six-footer' suggests a very tall person, but it counts feet to walk on, not feet in height.",
+     "definitionFit": "It is an insect, and like every insect it has six feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "six-footer"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1203,36 @@
     "text": "Compensates for the shoppers' convenience?",
     "enumeration": "15"
    },
-   "solution": "COUNTERBALANCES"
+   "solution": "COUNTERBALANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compensates for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COUNTER BALANCES",
+     "parts": [
+      {
+       "words": "the shoppers' convenience",
+       "at": 16,
+       "note": "scales standing where customers are served in a shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes up for whatever is done to please customers.",
+     "definitionFit": "One thing makes up for another by offsetting it with an equal weight or effect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "convenience"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1246,51 @@
     "text": "It's very foolish allowing credit on a ship",
     "enumeration": "5"
    },
-   "solution": "CRASS"
+   "solution": "CRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very foolish",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "in a down entry, one piece sits on top of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 27,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "a",
+       "at": 37
+      },
+      {
+       "words": "ship",
+       "at": 39,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Letting cruise passengers pay later is a stupid policy.",
+     "definitionFit": "A grossly stupid blunder or remark may be described by either phrase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1304,49 @@
     "text": "Old Stoic without the 's' was honest",
     "enumeration": "5"
    },
-   "solution": "CLEAN"
+   "solution": "CLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "honest",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 10,
+       "note": "lacking, so some letters are to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old Stoic",
+       "at": 0,
+       "gives": "CLEANTHES",
+       "note": "Cleanthes was an ancient Greek philosopher who led the Stoic school after Zeno"
+      },
+      {
+       "words": "the 's'",
+       "at": 18,
+       "gives": "THES",
+       "note": "the word 'the' and the letter s, both to be used as letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient philosopher, spelt with a letter missing, told the truth.",
+     "walkthrough": "It is not only the S that goes: 'the' is taken literally too, so THES is lost from the philosopher's name.",
+     "definitionFit": "Someone with nothing to hide, who has committed no crime, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "the"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,10 +1357,58 @@
    },
    "length": 5,
    "clue": {
-    "text": "Left a weapon outside 88 as warning",
+    "text": "Left a weapon outside as warning",
     "enumeration": "5"
    },
-   "solution": "ALARM"
+   "solution": "ALARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warning",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "one piece goes round the others, so they end up within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weapon",
+       "at": 7,
+       "gives": "ARM",
+       "note": "an arm is a weapon, as in arms race"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Left",
+         "at": 0,
+         "gives": "L"
+        },
+        {
+         "words": "a",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaves a gun or sword by the door to frighten people off.",
+     "definitionFit": "Both are a signal that danger is at hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1422,41 @@
     "text": "A cleaner put off by vulgar man",
     "enumeration": "9"
    },
-   "solution": "DETERGENT"
+   "solution": "DETERGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cleaner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "put off",
+       "at": 10,
+       "gives": "DETER",
+       "note": "to put someone off is to deter them"
+      },
+      {
+       "words": "vulgar man",
+       "at": 21,
+       "gives": "GENT",
+       "note": "gent is a short form of gentleman that is thought rather vulgar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charlady has been repelled by a coarse fellow.",
+     "definitionFit": "It is a substance for washing things, not a person who does it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cleaner"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1476,42 @@
      }
     ]
    },
-   "solution": "SWEETPEAS"
+   "solution": "SWEETPEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "are never eaten together",
+      "at": 23,
+      "note": "put the two parts side by side and the result is grown for show, not for the table"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dessert",
+       "at": 0,
+       "gives": "SWEET",
+       "note": "in Britain the sweet is the pudding course"
+      },
+      {
+       "words": "vegetables",
+       "at": 12,
+       "gives": "PEAS",
+       "note": "peas are green vegetables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pudding and the greens do not belong on the same plate.",
+     "definitionFit": "These are garden flowers with poisonous seeds, so nobody dines on them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "together"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1525,29 @@
     "text": "Lacking dash",
     "enumeration": "5"
    },
-   "solution": "MINUS"
+   "solution": "MINUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking",
+      "at": 0,
+      "meaning": "without, as of someone who has lost a thing"
+     },
+     {
+      "text": "dash",
+      "at": 8,
+      "meaning": "the short horizontal line used as a sign in arithmetic"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who has lost a shoe is without it, and the subtraction sign is a short horizontal stroke."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dash"
+    }
+   }
   }
  ]
 }
