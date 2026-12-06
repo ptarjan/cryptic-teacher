@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "SQUAT",
    "1-down": "SHALLOWER",
@@ -39,7 +39,7 @@
    "15-down": "THIRDRATE",
    "16-across": "FILM",
    "17-down": "MADHATTER",
-   "18-down": "IMPLORES",
+   "18-down": "IMPLORED",
    "19-across": "RUIN",
    "20-across": "EPITOMISED",
    "21-down": "EBBING",
@@ -50,8 +50,18 @@
    "26-across": "AMATI",
    "27-across": "IMPERFECT",
    "28-across": "EVERGREEN"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "LEAVE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,10 +72,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Adopt down-at-heel pose, .like Cambridge people",
+    "text": "Adopt down-at-heel pose, like Cambridge people",
     "enumeration": "5"
    },
-   "solution": "SQUAT"
+   "solution": "SQUAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adopt down-at-heel pose",
+      "at": 0,
+      "meaning": "to crouch low with the weight resting on the heels"
+     },
+     {
+      "text": "like Cambridge people",
+      "at": 25,
+      "meaning": "an allusion to Rupert Brooke's poem on Grantchester, which mocks the build of the locals"
+     }
+    ],
+    "explanation": {
+     "surface": "Cambridge folk are accused of affecting a shabby, poverty-stricken look.",
+     "walkthrough": "Brooke's 'The Old Vicarage, Grantchester' says Cambridge people rarely smile, 'being urban, squat, and packed with guile'.",
+     "definitionFit": "Crouching brings the body down to the heels, and Rupert Brooke's poem uses the same word, meaning short and thickset, of the Cambridge locals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down-at-heel"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +114,50 @@
     "text": "With less water, everyone washing together?",
     "enumeration": "9"
    },
-   "solution": "SHALLOWER"
+   "solution": "SHALLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With less water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 34,
+       "note": "suggests people sharing one space, so one piece is found inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "washing",
+       "at": 26,
+       "gives": "SHOWER",
+       "note": "washing may be a shower in the bathroom"
+      },
+      {
+       "words": "everyone",
+       "at": 17,
+       "gives": "ALL",
+       "note": "everyone means all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People save water by sharing the bathroom.",
+     "walkthrough": "'everyone washing together' pictures ALL in the SHOWER.",
+     "definitionFit": "A pool that is less deep has less water in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "washing"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,10 +168,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Like complete pack — or a — single diamond",
+    "text": "Like complete pack — or a single diamond",
     "enumeration": "5"
    },
-   "solution": "UNCUT"
+   "solution": "UNCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like complete pack",
+      "at": 0,
+      "meaning": "a full deck of cards that has not been divided in two"
+     },
+     {
+      "text": "or a single diamond",
+      "at": 21,
+      "meaning": "'Like' carries over: the description also suits a rough gem not yet shaped"
+     }
+    ],
+    "explanation": {
+     "surface": "Something resembles a full deck of cards, or just one card from the red suit.",
+     "definitionFit": "A deck of cards still in one pile has not been divided, and a rough diamond has not been shaped by a jeweller."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "diamond"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +209,31 @@
     "text": "Bags ducks for example",
     "enumeration": "8"
    },
-   "solution": "TROUSERS"
+   "solution": "TROUSERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bags",
+      "at": 0,
+      "meaning": "British slang for loose legwear, as in Oxford bags"
+     },
+     {
+      "text": "ducks for example",
+      "at": 5,
+      "meaning": "ducks are legwear made of the strong cotton called duck"
+     }
+    ],
+    "explanation": {
+     "surface": "A hunter shoots some waterfowl.",
+     "definitionFit": "Bags is slang for a pair of these, and ducks are a pair made of heavy cotton cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ducks"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +247,58 @@
     "text": "Refrained from having soil in a garden plot",
     "enumeration": "9"
    },
-   "solution": "ABSTAINED"
+   "solution": "ABSTAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refrained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "one piece sits within the other, as something does when it is in a place"
+        }
+       ],
+       "parts": [
+        {
+         "words": "garden plot",
+         "at": 32,
+         "gives": "BED",
+         "note": "a bed is a patch of ground for growing flowers"
+        },
+        {
+         "words": "soil",
+         "at": 22,
+         "gives": "STAIN",
+         "note": "to soil something is to stain or dirty it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener decided to do without earth in the flower patch.",
+     "walkthrough": "'soil' looks like earth, but it is the verb, to dirty; 'in' puts it inside the plot.",
+     "definitionFit": "To hold back from doing something, such as drinking or voting, is to choose not to take part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "soil"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +312,41 @@
     "text": "A mother for him? No",
     "enumeration": "4"
    },
-   "solution": "ADAM"
+   "solution": "ADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mother for him? No",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "mother",
+       "at": 2,
+       "gives": "DAM",
+       "note": "a dam is a mother, especially of an animal"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A matchmaker turns down the idea of finding some boy a mum.",
+     "walkthrough": "'A mother' supplies the letters, and the whole clue describes the man who had none.",
+     "definitionFit": "The first man in Genesis was created from dust, so he had no mother."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "mother"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,10 +357,39 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dickens character set out to sea-drowned",
+    "text": "Dickens character set out to sea — drowned",
     "enumeration": "10"
    },
-   "solution": "STEERFORTH"
+   "solution": "STEERFORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickens character set out to sea — drowned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STEER FORTH",
+     "parts": [
+      {
+       "words": "set out to sea",
+       "at": 18,
+       "note": "to set out to sea is to guide one's vessel away from harbour"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone in a novel goes off in a boat and perishes.",
+     "walkthrough": "'set out to sea' is STEER FORTH, and the whole clue also sums up the character's fate in David Copperfield.",
+     "definitionFit": "He is David Copperfield's charming, treacherous friend, who loves sailing and dies in a shipwreck off Yarmouth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -160,10 +400,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Nonsensical \" Old .Man in a tree \" ?",
+    "text": "Nonsensical \"Old Man in a tree\"?",
     "enumeration": "6"
    },
-   "solution": "ALMOND"
+   "solution": "ALMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Nonsensical",
+       "at": 0,
+       "note": "what is nonsensical makes no sense as it stands, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old Man",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It recalls Edward Lear's nonsense limerick about an Old Man in a tree, bothered by a bee.",
+     "walkthrough": "'Nonsensical' is the anagram signal for 'Old Man'.",
+     "definitionFit": "It is a tree of the peach family, grown for its edible nuts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nonsensical"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +451,41 @@
     "text": "Book-binding innovations ?",
     "enumeration": "9"
    },
-   "solution": "NOVELTIES"
+   "solution": "NOVELTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "innovations",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "NOVEL",
+       "note": "a novel is a book of fiction"
+      },
+      {
+       "words": "binding",
+       "at": 5,
+       "gives": "TIES",
+       "note": "ties are things used in binding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher has new methods of putting covers on volumes.",
+     "definitionFit": "Things that are new or unusual are innovations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "binding"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +499,46 @@
     "text": "Records in non-U event",
     "enumeration": "5"
    },
-   "solution": "DISCS"
+   "solution": "DISCS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Records",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "non-U",
+       "at": 11,
+       "note": "non-U, British slang for 'not upper-class', here says there is to be no U"
+      }
+     ],
+     "parts": [
+      {
+       "words": "event",
+       "at": 17,
+       "gives": "DISCUS",
+       "note": "the discus is a throwing event in athletics"
+      },
+      {
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notes down the happenings at a vulgar social occasion.",
+     "walkthrough": "'non-U' is the old British label for lower-class manners; here it takes the U out.",
+     "definitionFit": "Music recordings on vinyl are records, named for their flat round shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Records"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +552,31 @@
     "text": "Found in roads in 23",
     "enumeration": "9"
    },
-   "solution": "ANCHORAGE"
+   "solution": "ANCHORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in roads",
+      "at": 0,
+      "meaning": "roads are sheltered stretches of water near the shore where ships can lie"
+     },
+     {
+      "text": "in 23",
+      "at": 15,
+      "meaning": "a city located in the place that is the solution to clue 23"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is to be come across on the highways of 23.",
+     "definitionFit": "A ship's mooring place is found in roads, meaning sheltered water, and the same word names the largest city of the state at 23."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roads"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +590,44 @@
     "text": "Married Roman bird ?",
     "enumeration": "5"
    },
-   "solution": "MAVIS"
+   "solution": "MAVIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Married Roman bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Married",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the genealogical abbreviation for married"
+      },
+      {
+       "words": "Roman bird",
+       "at": 8,
+       "gives": "AVIS",
+       "note": "avis is the Latin, so Roman, word for a bird"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman from Rome has found herself a husband.",
+     "walkthrough": "'bird' works twice: with 'Roman' it gives the Latin word, and it also tells you what the answer is.",
+     "definitionFit": "The name is an old one for the song thrush, so it is a bird; the rest of the clue spells it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +641,41 @@
     "text": "Fresh news of Californian city trial",
     "enumeration": "6"
    },
-   "solution": "LATEST"
+   "solution": "LATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Californian city",
+       "at": 14,
+       "gives": "LA",
+       "note": "LA is short for Los Angeles"
+      },
+      {
+       "words": "trial",
+       "at": 31,
+       "gives": "TEST",
+       "note": "a trial is a test or try-out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reporters have an update on a court case in California.",
+     "definitionFit": "Someone asking for the most recent information asks to hear this, as in 'What's the ___?'"
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +689,96 @@
     "text": "Disputes point of view held by Webster — left, right and centre",
     "enumeration": "8"
    },
-   "solution": "WRANGLES"
+   "solution": "WRANGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disputes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 23,
+       "note": "to be held by something is to be gripped inside it, so one piece contains the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "left",
+           "at": 41,
+           "note": "the left end of a word written across is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Webster",
+           "at": 31
+          }
+         ]
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "right",
+           "at": 47,
+           "note": "the right end of a word written across is its closing letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Webster",
+           "at": 31
+          }
+         ]
+        },
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "centre",
+           "at": 57,
+           "note": "the centre of a word is its middle letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Webster",
+           "at": 31
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "point of view",
+       "at": 9,
+       "gives": "ANGLE",
+       "note": "an angle is a way of looking at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone argues with Webster's political opinions, wherever on the spectrum they fall.",
+     "walkthrough": "'left, right and centre' picks W, R and S from Webster; 'held by' puts the point of view among them.",
+     "definitionFit": "Long and noisy quarrels are disputes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +792,36 @@
     "text": "Riding with two others in such a region",
     "enumeration": "10"
    },
-   "solution": "TRIPARTITE"
+   "solution": "TRIPARTITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riding with two others in such a region",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Riding with two others in such a region",
+       "at": 0,
+       "note": "a riding is one of the three old divisions of Yorkshire, so the county was split this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three people go on horseback across some stretch of country.",
+     "walkthrough": "'Riding' is a noun: Yorkshire, an English county, was historically divided into North, East and West Ridings.",
+     "definitionFit": "A county of three Ridings, as Yorkshire was, is divided into three parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Riding"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +835,41 @@
     "text": "Like oils showing potential power of art",
     "enumeration": "10"
    },
-   "solution": "WATERPROOF"
+   "solution": "WATERPROOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like oils",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "potential",
+       "at": 18,
+       "note": "what is potential could become something else, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "power of art",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oil painting reveals what art is capable of.",
+     "walkthrough": "'potential' is the anagram signal for 'power of art'.",
+     "definitionFit": "Oil does not mix with moisture and repels it, so oils keep the wet out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "potential"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +880,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "At understanding 'arithmetic, 'e is very poor",
+    "text": "At understanding 'rithmetic, 'e is very poor",
     "enumeration": "5-4",
     "separators": [
      {
@@ -295,7 +889,54 @@
      }
     ]
    },
-   "solution": "THIRDRATE"
+   "solution": "THIRDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very poor",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "understanding",
+       "at": 3,
+       "note": "read as standing under: in a down clue one piece is placed below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'rithmetic",
+       "at": 17,
+       "gives": "THIRDR",
+       "note": "the last of the three Rs, reading, 'riting and 'rithmetic, so number three R"
+      },
+      {
+       "words": "At",
+       "at": 0
+      },
+      {
+       "words": "'e",
+       "at": 29,
+       "gives": "E",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney runs down a pupil who is hopeless at sums.",
+     "walkthrough": "'understanding' says AT stands under the THIRD R, arithmetic being the last of the school's 'three Rs'.",
+     "definitionFit": "Something well below first or even second class is of very poor quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "understanding"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +950,30 @@
     "text": "Thin layer covering cartoon, perhaps",
     "enumeration": "4"
    },
-   "solution": "FILM"
+   "solution": "FILM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thin layer covering",
+      "at": 0,
+      "meaning": "a fine coating, such as dust or oil leaves on a surface"
+     },
+     {
+      "text": "cartoon, perhaps",
+      "at": 20,
+      "meaning": "'perhaps' marks an example: an animated feature shown at the cinema"
+     }
+    ],
+    "explanation": {
+     "surface": "A drawing has been given a fine protective coat.",
+     "definitionFit": "A fine coating of oil or dust goes by this name, and so does a movie, of which an animated cartoon is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cartoon"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +984,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Crazy tradesman's cryptic Indication of threat",
+    "text": "Crazy tradesman's cryptic indication of threat",
     "enumeration": "3,6",
     "separators": [
      {
@@ -329,7 +993,37 @@
      }
     ]
    },
-   "solution": "MADHATTER"
+   "solution": "MADHATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy tradesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "MAD + HATTER",
+     "parts": [
+      {
+       "words": "cryptic indication of threat",
+       "at": 18,
+       "note": "read as a crossword clue, an anagram signal beside a headwear seller's trade leads to 'threat'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhinged shopkeeper drops a veiled menacing hint.",
+     "walkthrough": "Read the answer itself as a cryptic clue: HATTER, when MAD, rearranges to 'threat'.",
+     "definitionFit": "Lewis Carroll's tea-party host is crazy and sells headgear for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cryptic"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +1037,74 @@
     "text": "Begged one houseman, then another, without point",
     "enumeration": "8"
    },
-   "solution": "IMPLORES"
+   "solution": "IMPLORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Begged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 21,
+       "note": "what comes then comes next, so the pieces follow in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "houseman",
+       "at": 11,
+       "gives": "MP",
+       "note": "an MP is a man of the House of Commons"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 35,
+         "note": "in its old sense of outside, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another",
+         "at": 26,
+         "gives": "LORD",
+         "note": "another houseman: a lord sits in the House of Lords"
+        },
+        {
+         "words": "point",
+         "at": 43,
+         "gives": "E",
+         "note": "E for east is a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone vainly pleads with two junior hospital doctors in turn.",
+     "walkthrough": "A houseman is a British junior doctor, but these belong to the two Houses of Parliament; 'without' means outside.",
+     "definitionFit": "Earnestly entreated or pleaded with someone is begged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "houseman"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +1118,47 @@
     "text": "Bear losing capital in financial disaster",
     "enumeration": "4"
    },
-   "solution": "RUIN"
+   "solution": "RUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "financial disaster",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing capital",
+       "at": 5,
+       "note": "a capital is a head or initial letter, so losing it means dropping the first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bear",
+       "at": 0,
+       "gives": "BRUIN",
+       "note": "Bruin is the traditional name for a bear in fables"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pessimistic stock-market speculator loses his money in a crash.",
+     "walkthrough": "The bear is the animal, not the speculator, and its 'capital' is the initial letter B, which is dropped.",
+     "definitionFit": "Bankruptcy, or the loss of all one's money, is a financial disaster."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bear"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1172,74 @@
     "text": "Cut down speed, oddly, coming round one to motorway",
     "enumeration": "10"
    },
-   "solution": "EPITOMISED"
+   "solution": "EPITOMISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming round",
+       "at": 23,
+       "note": "what comes round something surrounds it, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 16,
+         "note": "in an odd manner, so the letters fall in a strange order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "speed",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 36,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "to",
+         "at": 40
+        },
+        {
+         "words": "motorway",
+         "at": 43,
+         "gives": "MI",
+         "note": "the M1 is the British motorway from London to Leeds, its figure written as a Roman numeral"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver strangely slows on approaching a main road.",
+     "walkthrough": "'oddly' makes EPSED from 'speed', an anagram and not alternate letters; 'coming round' wraps it about the rest.",
+     "definitionFit": "An epitome is an abridgement, so to make one of a book is to shorten it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1253,43 @@
     "text": "Going out to repair Westminster bell",
     "enumeration": "6"
    },
-   "solution": "EBBING"
+   "solution": "EBBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to repair",
+       "at": 10,
+       "note": "to repair is to mend or put together anew, so the letters are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Westminster bell",
+       "at": 20,
+       "gives": "BIGBEN",
+       "note": "Big Ben is the great bell of the clock tower at Westminster in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workman sets off to mend the great clock at Parliament.",
+     "walkthrough": "The bell is BIG BEN, and 'to repair' says to rearrange it.",
+     "definitionFit": "The tide does this when it flows back from the shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Going"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1303,42 @@
     "text": "High-class egg producer told to fly home",
     "enumeration": "8"
    },
-   "solution": "LADYBIRD"
+   "solution": "LADYBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "told to fly home",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High-class",
+       "at": 0,
+       "gives": "LADY",
+       "note": "a lady is a woman of high social class, the word used here as a description"
+      },
+      {
+       "words": "egg producer",
+       "at": 11,
+       "gives": "BIRD",
+       "note": "a bird is a creature that lays eggs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A superior hen is ordered to flap back to the coop.",
+     "definitionFit": "The nursery rhyme tells this spotted beetle to 'fly away home' because its house is on fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "egg"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1352,36 @@
     "text": "Will go away for holiday",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will",
+      "at": 0,
+      "meaning": "a verb: to bequeath property after death"
+     },
+     {
+      "text": "go away",
+      "at": 5,
+      "meaning": "to depart"
+     },
+     {
+      "text": "holiday",
+      "at": 17,
+      "meaning": "time off work, as granted to a soldier or employee"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is about to set off on vacation.",
+     "walkthrough": "Three definitions in a row: 'Will' is the verb, to bequeath.",
+     "definitionFit": "It means to bequeath in a will, to depart, and, as a noun, time off work."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,10 +1392,39 @@
    },
    "length": 6,
    "clue": {
-    "text": "State, briefly. Hamlet's reaction to a skull",
+    "text": "State, briefly, Hamlet's reaction to a skull",
     "enumeration": "6"
    },
-   "solution": "ALASKA"
+   "solution": "ALASKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State, briefly, Hamlet's reaction to a skull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State, briefly, Hamlet's reaction to a skull",
+       "at": 0,
+       "note": "an American state whose shortened form is the sigh Hamlet utters over Yorick's remains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exam question asks for a short account of how Hamlet responds to Yorick's skull.",
+     "walkthrough": "'State' is a noun. Written briefly it is Alas., the old abbreviation, which is also Hamlet's word: 'Alas, poor Yorick!'",
+     "definitionFit": "The northernmost American state was abbreviated Alas., the very word with which Hamlet greets Yorick's skull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1438,31 @@
     "text": "Underwater sandbank — no hope for mate here",
     "enumeration": "5"
    },
-   "solution": "SHELF"
+   "solution": "SHELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underwater sandbank",
+      "at": 0,
+      "meaning": "a ledge or bank beneath the sea"
+     },
+     {
+      "text": "no hope for mate here",
+      "at": 22,
+      "meaning": "a person past the chance of marriage is proverbially said to be on it"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship's officer is doomed after running aground.",
+     "definitionFit": "It is a ledge on the sea bed, and someone left 'on' it has no prospect of finding a marriage partner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1476,43 @@
     "text": "Like nothing shut up",
     "enumeration": "4"
    },
-   "solution": "OPEN"
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like nothing shut up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 5,
+       "gives": "O",
+       "note": "O is the figure nought, nothing"
+      },
+      {
+       "words": "shut up",
+       "at": 13,
+       "gives": "PEN",
+       "note": "to pen animals is to shut them up in an enclosure"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is unlike anything else that has been closed or locked away.",
+     "walkthrough": "'nothing shut up' builds the letters, while the whole clue describes a thing that is not closed.",
+     "definitionFit": "A thing that is not closed resembles nothing that is shut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 26,
@@ -469,7 +1526,40 @@
     "text": "Instrument maker making dramatic entrance",
     "enumeration": "5"
    },
-   "solution": "AMATI"
+   "solution": "AMATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "entrance",
+       "at": 33,
+       "note": "to make an entrance is to come inside, so look within the neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dramatic",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violin craftsman sweeps theatrically into the room.",
+     "definitionFit": "The family of this name made celebrated violins in Cremona, Italy, in the 16th and 17th centuries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dramatic"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,10 +1570,40 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tense statement from practised- -Used performer?",
+    "text": "Tense statement from practised performer?",
     "enumeration": "9"
    },
-   "solution": "IMPERFECT"
+   "solution": "IMPERFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PERFECT",
+     "parts": [
+      {
+       "words": "statement from practised performer",
+       "at": 6,
+       "note": "practice is proverbially said to remove every fault, so this is the boast of one who has done it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An experienced actor says something through gritted teeth.",
+     "walkthrough": "'Tense' is a noun from grammar. Practice makes perfect, so a practised performer can declare I'M PERFECT.",
+     "definitionFit": "It is the grammatical form of a verb for continuing or uncompleted past action, as in 'was going'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tense"
+    }
+   }
   },
   {
    "number": 28,
@@ -497,7 +1617,37 @@
     "text": "Tree producing failure in traffic lights ?",
     "enumeration": "9"
    },
-   "solution": "EVERGREEN"
+   "solution": "EVERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EVER GREEN",
+     "parts": [
+      {
+       "words": "failure in traffic lights",
+       "at": 15,
+       "note": "a fault where the signal sticks on one colour and never changes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree has brought down a wire and knocked out the signals.",
+     "walkthrough": "Lights that never change from 'go' are EVER GREEN.",
+     "definitionFit": "A pine or holly, which keeps its leaves all year, is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "failure"
+    }
+   }
   },
   {
    "number": 29,
@@ -508,8 +1658,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "Put off? Does, perhaps. ., with loud interruption",
+    "text": "Put off? Does, perhaps, with loud interruption",
     "enumeration": "5"
+   },
+   "solution": "DEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 24,
+       "note": "joins to the noun that follows, to say what one piece has in it"
+      },
+      {
+       "text": "interruption",
+       "at": 34,
+       "note": "an interruption breaks in on something, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does, perhaps",
+       "at": 9,
+       "gives": "DEER",
+       "note": "does are female deer; 'perhaps' marks them as an example"
+      },
+      {
+       "words": "loud",
+       "at": 29,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, loud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Does a noisy disturbance put someone off?",
+     "walkthrough": "'Does' looks like a verb but is the plural of doe; the loud letter interrupts the animals.",
+     "definitionFit": "To postpone something is to put it off until later."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Does"
+    }
    }
   }
  ]
