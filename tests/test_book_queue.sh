@@ -25,7 +25,7 @@ trap 'rm -rf "$tree"' EXIT
 # Cached book text lives under tools/downloads.py's root; keep the real one out of it.
 export CT_DOWNLOADS="$tree/downloads"
 mkdir -p "$tree/tools/data" "$tree/puzzles/book/2000"
-cp "$REPO/tools/book_queue.py" "$REPO/tools/downloads.py" "$REPO/tools/json_merge.py" \
+cp "$REPO/tools/book_queue.py" "$REPO/tools/downloads.py" "$REPO/tools/dir_cache.py" "$REPO/tools/json_merge.py" \
   "$REPO/tools/media_manifest.py" "$REPO/tools/local_config.py" "$tree/tools/"
 # The book texts' manifest (media_manifest.BOOK_TEXTS), as its one-off build leaves it.
 mkdir -p "$CT_DOWNLOADS/.manifest" "$CT_DOWNLOADS/ia-books"
