@@ -14,6 +14,8 @@ assert gs.lags("telegraph", D(1970, 6, 20)) == (2, 9)
 assert gs.lags("ftcryptic", D(1980, 3, 8)) == (7, 14)
 assert gs.lags("ftcryptic", D(2003, 5, 12)) == (1, 14)  # the 2000s prize puzzle: a fortnight on
 assert gs.lags("ftcryptic", D(1980, 3, 10)) == (1,)
+assert gs.lags("ftcryptic", D(1995, 5, 8)) == (1, 14) and gs.lags("ftcryptic", D(1999, 11, 1)) == (1, 14)  # 1990s Mondays too
+assert gs.lags("ftcryptic", D(1994, 12, 12)) == (1,)
 assert gs.lags("independent", D(1996, 1, 24)) == (1,) and gs.lags("independent", D(1996, 1, 27)) == (7,)
 assert gs.lags("sundaytel", D(1966, 7, 3)) == (7,) and gs.lags("sundaytimes", D(1960, 4, 24)) == (7,)
 
