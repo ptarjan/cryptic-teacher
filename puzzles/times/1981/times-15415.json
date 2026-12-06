@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-27",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "EMPHASIS",
    "2-down": "MUNDANE",
@@ -46,6 +46,9 @@
    "23-across": "STANDING"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,62 @@
     "text": "Last of the strange mishaps caused by stress",
     "enumeration": "8"
    },
-   "solution": "EMPHASIS"
+   "solution": "EMPHASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stress",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Last of",
+         "at": 0,
+         "note": "asks for only the final letter of what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 12,
+         "note": "something strange is out of its usual form, so letters are put in an odd order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mishaps",
+         "at": 20,
+         "note": "taken as written, the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final one in a run of odd accidents is blamed on nervous strain.",
+     "definitionFit": "To stress a word is to give it extra force or prominence, and the noun names that weight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stress"
+    }
+   }
   },
   {
    "number": 2,
@@ -73,7 +131,46 @@
     "text": "Nun made to appear unusually worldly",
     "enumeration": "7"
    },
-   "solution": "MUNDANE"
+   "solution": "MUNDANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worldly",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to appear unusually",
+       "at": 9,
+       "note": "to look out of the ordinary, so letters are shown in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nun",
+       "at": 0,
+       "note": "taken as written, part of the letters to rearrange"
+      },
+      {
+       "words": "made",
+       "at": 4,
+       "note": "taken as written, the rest of the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious sister has been dressed up so that she seems oddly secular.",
+     "definitionFit": "From the Latin for world, it means earthly rather than spiritual."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +184,49 @@
     "text": "Such a random drive finds by chance a bunker",
     "enumeration": "9"
    },
-   "solution": "HAPHAZARD"
+   "solution": "HAPHAZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a random drive",
+      "at": 0,
+      "note": "the adjective describes the drive"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chance",
+       "at": 29,
+       "gives": "HAP",
+       "note": "hap is an old word for luck or chance"
+      },
+      {
+       "words": "a bunker",
+       "at": 36,
+       "gives": "HAZARD",
+       "note": "in golf, a sand bunker is a hazard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer's wild tee shot happens to end up in the sand.",
+     "definitionFit": "A golf shot hit at random, with no plan or control, can be so described."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +240,35 @@
     "text": "Some Guardsmen find it cold",
     "enumeration": "6"
    },
-   "solution": "STREAM"
+   "solution": "STREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some Guardsmen find it cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some Guardsmen find it cold",
+       "at": 0,
+       "note": "one British Army regiment of Guards has a name that begins with the word cold; 'it' is the rest of that name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Coldstream Guards are a British Army regiment, so in their name this watercourse is found to be 'cold'.",
+     "definitionFit": "A brook is what follows 'Cold' in the name of the Coldstream Guards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +288,35 @@
      }
     ]
    },
-   "solution": "SPANISHCHESTNUT"
+   "solution": "SPANISHCHESTNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tasty old tale from the bull-ring?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tasty old tale from the bull-ring?",
+       "at": 0,
+       "note": "a stale story has a nickname that is also something to eat, and bullfighting points to its country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old, over-told joke or tale is also an edible nut; the bull-ring supplies the nationality, and 'tasty' says it is food.",
+     "definitionFit": "It is an edible nut, and reads as a stale story from the land of bullfights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tale"
+    }
+   }
   },
   {
    "number": 6,
@@ -132,7 +327,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hell-bound consumed?",
+    "text": "Hell-hound consumed?",
     "enumeration": "3-3",
     "separators": [
      {
@@ -141,7 +336,35 @@
      }
     ]
    },
-   "solution": "HOTDOG"
+   "solution": "HOTDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hell-hound consumed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hell-hound consumed?",
+       "at": 0,
+       "note": "a canine from a fiery place would be at a high temperature, and 'consumed' says this one is eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hound from hell would be a very heated animal; 'consumed' turns it into something to eat, a sausage in a bun.",
+     "definitionFit": "A frankfurter in a roll is consumed as a snack, and a hound living in hellfire would be scorching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consumed"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +384,37 @@
      }
     ]
    },
-   "solution": "HALFTIME"
+   "solution": "HALFTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the middle of the game",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "HALF + TIME",
+     "parts": [
+      {
+       "words": "Me",
+       "at": 0,
+       "note": "these two letters are the second part, fifty per cent, of a four-letter word for what a clock shows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player describes being right at the centre of a match.",
+     "walkthrough": "ME is two of the four letters of 'time', so it is half of that word.",
+     "definitionFit": "The interval comes midway through a match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Me"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +428,35 @@
     "text": "His drawing-room is for work not leisure",
     "enumeration": "7"
    },
-   "solution": "DENTIST"
+   "solution": "DENTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His drawing-room is for work not leisure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His drawing-room is for work not leisure",
+       "at": 0,
+       "note": "to draw is also to pull out, so this is a room where things are extracted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A drawing-room is a comfortable sitting room; here it is a surgery, where teeth are drawn.",
+     "definitionFit": "Someone who draws, or extracts, teeth for a living works in a surgery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawing-room"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +476,34 @@
      }
     ]
    },
-   "solution": "GREENEYED"
+   "solution": "GREENEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appearance of Iago's monster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appearance of Iago's monster",
+       "at": 0,
+       "note": "in Shakespeare's Othello, Iago warns against jealousy and calls it a monster with a certain look"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Iago in Othello warns: 'O, beware, my lord, of jealousy; it is the green-eyed monster'.",
+     "definitionFit": "Shakespeare's villain gives jealousy, the monster he warns Othello of, irises of this colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Appearance"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +517,29 @@
     "text": "Gunman in hiding — a sportsman?",
     "enumeration": "6"
    },
-   "solution": "SNIPER"
+   "solution": "SNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gunman in hiding",
+      "at": 0,
+      "meaning": "a marksman who shoots from a concealed place"
+     },
+     {
+      "text": "a sportsman?",
+      "at": 19,
+      "meaning": "someone out shooting a long-billed wading bird for sport"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A concealed marksman is one; so, by the word's origin, is a hunter who shoots the marsh birds called snipe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sportsman"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,10 +550,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "Cilia and Ena form a union",
+    "text": "Cilla and Ena form a union",
     "enumeration": "8"
    },
-   "solution": "ALLIANCE"
+   "solution": "ALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "union",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 14,
+       "note": "to form is to shape something, so letters are moulded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cilla",
+       "at": 0,
+       "note": "taken as written, part of the letters to rearrange"
+      },
+      {
+       "words": "Ena",
+       "at": 10,
+       "note": "taken as written, the rest of the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two women join forces and set up a league.",
+     "definitionFit": "Parties or countries that join together for a common purpose make a league or partnership."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +605,47 @@
     "text": "Give horse a drink in Japan",
     "enumeration": "8"
    },
-   "solution": "NAGASAKI"
+   "solution": "NAGASAKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Japan",
+      "at": 19,
+      "note": "the definition gives only where the place is found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "horse",
+       "at": 5,
+       "gives": "NAG",
+       "note": "a nag is an old or worn-out horse"
+      },
+      {
+       "words": "a",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "drink",
+       "at": 13,
+       "gives": "SAKI",
+       "note": "saki is an older spelling of sake, the rice wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is watering an animal on a trip to the Far East.",
+     "definitionFit": "The port city on Kyushu island is to be found in that country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +659,48 @@
     "text": "He painted one in Saturn's moon",
     "enumeration": "6"
    },
-   "solution": "TITIAN"
+   "solution": "TITIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He painted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one thing sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saturn's moon",
+       "at": 18,
+       "gives": "TITAN",
+       "note": "Titan is the largest of Saturn's satellites"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has produced a picture set on a distant satellite.",
+     "definitionFit": "The Venetian Renaissance master was a famous artist, so 'he painted' describes him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +714,42 @@
     "text": "Condition rotten last month? Yes",
     "enumeration": "5"
    },
-   "solution": "DECAY"
+   "solution": "DECAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition rotten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "last month?",
+       "at": 17,
+       "gives": "DEC",
+       "note": "Dec is the calendar abbreviation for the final month of the year"
+      },
+      {
+       "words": "Yes",
+       "at": 29,
+       "gives": "AY",
+       "note": "ay is an old or dialect word for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked whether they were in poor health a few weeks ago, and agrees.",
+     "walkthrough": "'Last month' is not the one just gone but the final one of the calendar.",
+     "definitionFit": "Something in a rotten condition is decomposing; the noun names that state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 13,
@@ -278,6 +762,47 @@
    "clue": {
     "text": "Opinionated type got mad with its alteration",
     "enumeration": "9"
+   },
+   "solution": "DOGMATIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opinionated type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alteration",
+       "at": 34,
+       "note": "a change is being made, so letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "got mad",
+       "at": 17,
+       "note": "taken as written, part of the letters to rearrange"
+      },
+      {
+       "words": "its",
+       "at": 30,
+       "note": "taken as written, the rest of the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person with strong views was furious about a change.",
+     "walkthrough": "'Mad' could itself call for an anagram, but it is part of the letters being altered.",
+     "definitionFit": "Someone who lays down opinions as if they were beyond question is one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
    }
   },
   {
@@ -292,7 +817,35 @@
     "text": "Examination in this subject could be an acid test",
     "enumeration": "9"
    },
-   "solution": "CHEMISTRY"
+   "solution": "CHEMISTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examination in this subject could be an acid test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Examination in this subject could be an acid test",
+       "at": 0,
+       "note": "an acid test is normally a crucial trial; here it is a school exam in which real acids come up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Acid test' usually means a decisive trial; taken literally, it is a test involving acids, set in a school science.",
+     "definitionFit": "The science of substances and their reactions is a school subject whose exams deal with acids."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "acid"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +859,35 @@
     "text": "Does this plant grow apace?",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this plant grow apace?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this plant grow apace?",
+       "at": 0,
+       "note": "apace means quickly, and the plant's name sounds as if it must get along fast and successfully"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Apace' means swiftly: the name of this small blue wild flower suggests going fast, and doing so successfully.",
+     "definitionFit": "It is a small blue-flowered wild plant whose name suggests rapid, healthy progress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "apace"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +901,53 @@
     "text": "Harsh speech raises help to ethnic group",
     "enumeration": "8"
    },
-   "solution": "DIATRIBE"
+   "solution": "DIATRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harsh speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raises",
+         "at": 13,
+         "note": "lifts up; in a down answer, letters turned upwards read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "help",
+         "at": 20,
+         "gives": "AID",
+         "note": "aid means help"
+        }
+       ]
+      },
+      {
+       "words": "ethnic group",
+       "at": 28,
+       "gives": "TRIBE",
+       "note": "a tribe is a people sharing ancestry and customs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fierce address brings in more support for a minority community.",
+     "definitionFit": "It is a bitter verbal attack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raises"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,6 +966,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable words on the occasion of retirement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable words on the occasion of retirement",
+       "at": 0,
+       "note": "retirement suggests a farewell speech at the end of a career, but people also retire upstairs every evening"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The scene is an office send-off, but to retire is also to go to bed, and this is what one says then.",
+     "definitionFit": "It is the parting wish people exchange when they retire to bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retirement"
+    }
    }
   },
   {
@@ -353,7 +1009,42 @@
     "text": "Where in Linden Lea to find a sea-monster not easy",
     "enumeration": "7"
    },
-   "solution": "ORCHARD"
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in Linden Lea",
+      "at": 0,
+      "note": "asks for a place in William Barnes's poem, where the apple tree leans low"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a sea-monster",
+       "at": 28,
+       "gives": "ORC",
+       "note": "orc is an old name for a sea monster, related to orca"
+      },
+      {
+       "words": "not easy",
+       "at": 42,
+       "gives": "HARD",
+       "note": "something not easy is hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone struggles to spot a marine beast in a quiet English meadow.",
+     "walkthrough": "'Linden Lea' is a Dorset poem by William Barnes, set to music by Vaughan Williams; its refrain is about the apple tree.",
+     "definitionFit": "The song's refrain has an apple tree leaning low, and apple trees grow in a plot for fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +1058,35 @@
     "text": "Facial adornment of My Fair Lady? Not as staged!",
     "enumeration": "5"
    },
-   "solution": "BEARD"
+   "solution": "BEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Facial adornment of My Fair Lady? Not as staged!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Facial adornment of My Fair Lady? Not as staged!",
+       "at": 0,
+       "note": "not the heroine of the musical, but a lady at a fair: a sideshow attraction with unusual growth on the face"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not as staged' rules out the musical; a 'fair lady' is then the hairy-chinned woman exhibited at old fairgrounds.",
+     "definitionFit": "Hair on the chin adorned the face of the woman shown as a curiosity at fairgrounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fair"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,8 +1097,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Holder of stock than ran expensive in France",
+    "text": "Holder of stock that ran expensive in France",
     "enumeration": "7"
+   },
+   "solution": "RANCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holder of stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ran",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "expensive in France",
+       "at": 25,
+       "gives": "CHER",
+       "note": "cher is the French word for expensive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor owns French shares that became costly.",
+     "walkthrough": "'Stock' looks like shares, but it is livestock.",
+     "definitionFit": "A livestock farmer keeps herds, so holds stock in the cattle sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
    }
   },
   {
@@ -393,6 +1147,34 @@
    "clue": {
     "text": "Not the kind carried by the powder-monkey",
     "enumeration": "6"
+   },
+   "solution": "TALCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the kind carried by the powder-monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the kind carried by the powder-monkey",
+       "at": 0,
+       "note": "a powder-monkey was a boy who carried gunpowder on a warship; this is a far gentler powder"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A powder-monkey carried gunpowder to a warship's cannon; the kind wanted here is dusted on the skin after a bath.",
+     "definitionFit": "It is the soft powder used on skin, unlike the explosive kind ships' boys carried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "kind"
+    }
    }
   },
   {
@@ -407,7 +1189,47 @@
     "text": "A little cash on account for 1 ac",
     "enumeration": "6"
    },
-   "solution": "ACCENT"
+   "solution": "ACCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 ac",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "one piece is added on to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "account",
+       "at": 17,
+       "gives": "AC"
+      },
+      {
+       "words": "A little cash",
+       "at": 0,
+       "gives": "CENT",
+       "note": "a cent is a coin of very small value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small sum is being paid towards a bill.",
+     "walkthrough": "'1 ac' sends you to the first across answer, EMPHASIS, which is the definition here.",
+     "definitionFit": "The answer at 1 across is EMPHASIS, and to put emphasis on a syllable is to stress it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1243,35 @@
     "text": "Position a chairman has, nevertheless",
     "enumeration": "8"
    },
-   "solution": "STANDING"
+   "solution": "STANDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position a chairman has, nevertheless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Position a chairman has, nevertheless",
+       "at": 0,
+       "note": "a chairman sounds like someone sitting down, yet has status, described with a word for being on one's feet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'chair man' ought to be seated; 'nevertheless' points out that what he has, his status, is a word for being upright.",
+     "definitionFit": "It means rank or reputation, such as a chairman has, though it also means being on one's feet rather than seated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Position"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,10 +1282,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Nothing doing in court proceedings si",
+    "text": "Nothing doing in court proceedings",
     "enumeration": "8"
    },
-   "solution": "INACTION"
+   "solution": "INACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing doing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "court proceedings",
+       "at": 17,
+       "gives": "ACTION",
+       "note": "an action is a lawsuit, a case brought before a court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trial is going nowhere, or the courts are idle.",
+     "walkthrough": "'In' looks like a container, but it simply supplies its own letters.",
+     "definitionFit": "When nothing is being done, the state of affairs is idleness."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1333,35 @@
     "text": "Here the charges are necessarily small",
     "enumeration": "6"
    },
-   "solution": "CRECHE"
+   "solution": "CRECHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here the charges are necessarily small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here the charges are necessarily small",
+       "at": 0,
+       "note": "charges need not be prices: a charge is also a person placed in someone's care, and these ones are very young"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Charges' suggests low prices, but a charge is also a person in someone's care, here a small child.",
+     "definitionFit": "A day nursery looks after infants, so the charges in its care are bound to be little."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1375,47 @@
     "text": "Odd way old Ted might walk?",
     "enumeration": "6"
    },
-   "solution": "TODDLE"
+   "solution": "TODDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odd way old Ted might walk?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd way",
+       "at": 0,
+       "note": "an odd way of arranging letters is an unusual order for them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old",
+       "at": 8,
+       "note": "taken as written, part of the letters to rearrange"
+      },
+      {
+       "words": "Ted",
+       "at": 12,
+       "note": "taken as written, the rest of the letters to rearrange"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An elderly man called Ted has an unsteady gait.",
+     "walkthrough": "The whole clue is also the definition: an aged Ted might well go with short, tottering steps.",
+     "definitionFit": "It means to go with short unsteady steps, as a frail elderly person might."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -477,7 +1429,35 @@
     "text": "Glasses falling?",
     "enumeration": "8"
    },
-   "solution": "TUMBLERS"
+   "solution": "TUMBLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glasses falling?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Glasses falling?",
+       "at": 0,
+       "note": "a kind of drinking vessel whose name sounds like things that take a fall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name of these stemless drinking glasses suggests, by its other sense, people or things taking a fall.",
+     "definitionFit": "They are flat-bottomed drinking glasses, and by name things that fall over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Glasses"
+    }
+   }
   }
  ]
 }
