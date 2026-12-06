@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,31 @@
     "text": "Welcome sign of nervousness?",
     "enumeration": "9"
    },
-   "solution": "HANDSHAKE"
+   "solution": "HANDSHAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welcome",
+      "at": 0,
+      "meaning": "a greeting, such as one made by clasping palms"
+     },
+     {
+      "text": "sign of nervousness?",
+      "at": 8,
+      "meaning": "trembling fingers give away an anxious person"
+     }
+    ],
+    "explanation": {
+     "surface": "Is a warm greeting really a sign of nerves?",
+     "definitionFit": "People clasp palms to greet a visitor, and a nervous person's trembling fingers are literally a shake of the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Welcome"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +71,50 @@
     "text": "Yes, the Royal Marines are in it. Really?",
     "enumeration": "4"
    },
-   "solution": "ARMY"
+   "solution": "ARMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yes, the Royal Marines are in it. Really?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are in it",
+       "at": 23,
+       "note": "being in something means sitting inside it, so one part is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes",
+       "at": 0,
+       "gives": "AY",
+       "note": "ay is an old or dialect word for yes"
+      },
+      {
+       "words": "Royal Marines",
+       "at": 9,
+       "gives": "RM",
+       "note": "RM is the abbreviation for the Royal Marines, Britain's seaborne soldiers"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is doubtful about which fighting force the Royal Marines belong to.",
+     "walkthrough": "'are in it' puts RM inside AY. The sceptical 'Really?' is there because Britain's Royal Marines, though soldiers, belong to the Royal Navy.",
+     "definitionFit": "The Marines are soldiers, so you might suppose they belong to this land force, though in fact they come under the Navy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Yes"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +128,68 @@
     "text": "I order tea to be included in uninteresting food course",
     "enumeration": "7"
    },
-   "solution": "DIETARY"
+   "solution": "DIETARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food course",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be included in",
+       "at": 12,
+       "note": "something included in another thing goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uninteresting",
+       "at": 30,
+       "gives": "DRY",
+       "note": "a dull lecture or book is dry"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "order",
+           "at": 2,
+           "note": "to order things is to arrange them, so letters are put into a new sequence"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tea",
+           "at": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer asks for tea to go with a boring meal.",
+     "walkthrough": "'to be included in' puts I and ETA (the anagram of TEA, from 'order') inside DRY.",
+     "definitionFit": "As an old-fashioned noun it means a prescribed regimen of eating, a course of food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 4,
@@ -69,10 +200,74 @@
    },
    "length": 7,
    "clue": {
-    "text": "The shout which gave an uplift after Noah's construe ti on",
+    "text": "The shout which gave an uplift after Noah's construction",
     "enumeration": "7"
    },
-   "solution": "HOSANNA"
+   "solution": "HOSANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 31,
+       "note": "the piece before this word in the clue follows the other one in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "construction",
+         "at": 44,
+         "note": "constructing means building something, so the letters are built into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Noah's",
+         "at": 37,
+         "gives": "NOAHS",
+         "note": "the name with its S, taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uplift",
+         "at": 24,
+         "note": "in a down entry, lifting something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cry raised everyone's spirits once the ark was built.",
+     "walkthrough": "'construction' rearranges NOAHS into HOSAN; 'after' it comes AN turned by 'uplift' into NA.",
+     "definitionFit": "It is the cry of praise the crowd shouted in the Bible as Jesus entered Jerusalem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uplift"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +281,29 @@
     "text": "A stronghold never to surrender",
     "enumeration": "4"
    },
-   "solution": "KEEP"
+   "solution": "KEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stronghold",
+      "at": 0,
+      "meaning": "the strongest central tower of a castle"
+     },
+     {
+      "text": "never to surrender",
+      "at": 13,
+      "meaning": "to hold on to something and not give it up"
+     }
+    ],
+    "explanation": {
+     "surface": "A fortress will hold out for ever.",
+     "definitionFit": "The strongest tower of a castle, and also to hold on to something for good."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +323,76 @@
      }
     ]
    },
-   "solution": "THEGONDOLIERS"
+   "solution": "THEGONDOLIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "theatrical boatmen",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rows",
+       "at": 31,
+       "gives": "TIERS",
+       "note": "tiers are rows of seats, one above another"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "takes",
+         "at": 3,
+         "note": "taking something on means having it join you, so one part gains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He",
+         "at": 0
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "rearranged",
+           "at": 17,
+           "note": "rearranging is putting things in a different order, here letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "on gold",
+           "at": 9,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man loads up with gold, and the oarsmen are acting on stage.",
+     "walkthrough": "'in' puts HE and GONDOL (ON GOLD 'rearranged') inside TIERS. 'Rows' looks like rowing, to suit the boatmen, but means lines of seats.",
+     "definitionFit": "Gilbert and Sullivan's comic opera of this name is about two Venetian boatmen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rows"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +412,42 @@
      }
     ]
    },
-   "solution": "SPANISHARMADA"
+   "solution": "SPANISHARMADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it didn't scare Francis",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manoeuvred",
+       "at": 17,
+       "note": "manoeuvring is moving things skilfully about, here letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adam ran as ship",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Adam dodged about like a vessel without frightening Francis.",
+     "walkthrough": "'manoeuvred' makes an anagram of ADAM RAN AS SHIP. Francis is Sir Francis Drake, the Elizabethan sea captain.",
+     "definitionFit": "Sir Francis Drake is said to have calmly finished his game of bowls as this invasion fleet approached England in 1588."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Francis"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +467,34 @@
      }
     ]
    },
-   "solution": "CHIMNEYSWEEPS"
+   "solution": "CHIMNEYSWEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradesmen who have been known to get black looks when they brush up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tradesmen who have been known to get black looks when they brush up",
+       "at": 0,
+       "note": "the black looks are sooty faces, and they brush upwards with long-handled brushes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They push brushes up flues to clear the soot, and come out with blackened faces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +508,41 @@
     "text": "A secondary way with actors making a radio transmission",
     "enumeration": "9"
    },
-   "solution": "BROADCAST"
+   "solution": "BROADCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a radio transmission",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A secondary way",
+       "at": 0,
+       "gives": "BROAD",
+       "note": "a B road is a British secondary route, less important than an A road"
+      },
+      {
+       "words": "actors",
+       "at": 21,
+       "gives": "CAST",
+       "note": "the cast of a play is its actors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Performers have a second method of putting out a radio programme.",
+     "definitionFit": "A programme sent out over the airwaves for anyone to hear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 10,
@@ -174,7 +556,30 @@
     "text": "Telling job for the shop keeper",
     "enumeration": "9"
    },
-   "solution": "RETAILING"
+   "solution": "RETAILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telling",
+      "at": 0,
+      "meaning": "recounting a story to others"
+     },
+     {
+      "text": "job for the shop keeper",
+      "at": 8,
+      "meaning": "selling goods to the public"
+     }
+    ],
+    "explanation": {
+     "surface": "Shopkeeping is a job that says a lot.",
+     "definitionFit": "To recount a story in detail, and to sell goods direct to the public."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Telling"
+    }
+   }
   },
   {
    "number": 11,
@@ -188,7 +593,49 @@
     "text": "Communist capital for article added to equipment",
     "enumeration": "4"
    },
-   "solution": "RIGA"
+   "solution": "RIGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Communist capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "added to",
+       "at": 30,
+       "note": "adding one thing to another puts it on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "equipment",
+       "at": 39,
+       "gives": "RIG",
+       "note": "a rig is gear or apparatus"
+      },
+      {
+       "words": "article",
+       "at": 22,
+       "gives": "A",
+       "note": "A is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soviet money pays for an extra piece of kit.",
+     "walkthrough": "'added to' puts A after RIG. The clue is from the Soviet era, when Latvia was part of the USSR.",
+     "definitionFit": "Latvia's chief city, which was under Soviet rule when this clue appeared."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 12,
@@ -202,7 +649,42 @@
     "text": "The most important pole carrying household supplies",
     "enumeration": "5"
    },
-   "solution": "MAINS"
+   "solution": "MAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carrying household supplies",
+      "at": 24,
+      "note": "the clue describes what these pipes and cables do, where a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The most important",
+       "at": 0,
+       "gives": "MAIN",
+       "note": "the main thing is the chief one"
+      },
+      {
+       "words": "pole",
+       "at": 19,
+       "gives": "S",
+       "note": "S is the abbreviation for south, one of the Earth's poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief pole has a home's goods slung from it.",
+     "definitionFit": "These are the pipes and cables that bring gas, water and electricity to homes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 13,
@@ -216,7 +698,29 @@
     "text": "How often people were expected to marry in former times",
     "enumeration": "4"
    },
-   "solution": "ONCE"
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How often people were expected to marry",
+      "at": 0,
+      "meaning": "a single time, with one spouse for life"
+     },
+     {
+      "text": "in former times",
+      "at": 40,
+      "meaning": "in the past, at an earlier date"
+     }
+    ],
+    "explanation": {
+     "surface": "In the old days, how many weddings was a person supposed to have?",
+     "definitionFit": "People used to wed a single time for life, and the same word means formerly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -230,7 +734,50 @@
     "text": "Thin, unobtrusive agent working on behalf of the Women's Institute",
     "enumeration": "5"
    },
-   "solution": "WISPY"
+   "solution": "WISPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "working on behalf of",
+       "at": 24,
+       "note": "working for someone means serving beneath them, so in a down entry one part sits under the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Women's Institute",
+       "at": 49,
+       "gives": "WI",
+       "note": "WI is the abbreviation for the Women's Institute, a British community organisation"
+      },
+      {
+       "words": "unobtrusive agent",
+       "at": 6,
+       "gives": "SPY",
+       "note": "a spy is a secret agent who avoids notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skinny undercover operative is secretly employed by a women's club.",
+     "walkthrough": "'working on behalf of' sets SPY below WI, the British club famous for jam and cakes.",
+     "definitionFit": "Hair or smoke that is fine and sparse is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Thin"
+    }
+   }
   },
   {
    "number": 15,
@@ -244,7 +791,30 @@
     "text": "One source of party strength",
     "enumeration": "5"
    },
-   "solution": "UNITY"
+   "solution": "UNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0,
+      "meaning": "the number 1, as mathematicians may call it"
+     },
+     {
+      "text": "source of party strength",
+      "at": 4,
+      "meaning": "a political party does well when its members all agree"
+     }
+    ],
+    "explanation": {
+     "surface": "Here is something that makes a political party strong.",
+     "definitionFit": "In mathematics it is the number 1, and in politics it is the togetherness that keeps a party strong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 16,
@@ -258,7 +828,60 @@
     "text": "New unit invested by any with a view to old age",
     "enumeration": "7"
    },
-   "solution": "ANNUITY"
+   "solution": "ANNUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a view to old age",
+      "at": 25,
+      "note": "this phrase describes the purpose of a thing, where a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invested by",
+       "at": 9,
+       "note": "to invest once meant to surround or besiege, so one part is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "something made new takes a fresh form, so letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unit",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Savers are buying into a new unit trust for their retirement.",
+     "walkthrough": "'invested by' puts NUIT (the anagram of UNIT, from 'New') inside ANY.",
+     "definitionFit": "A yearly income bought in advance, usually to provide a pension in retirement."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "invested"
+    }
+   }
   },
   {
    "number": 17,
@@ -272,7 +895,35 @@
     "text": "Not an elephantine complaint?",
     "enumeration": "7"
    },
-   "solution": "AMNESIA"
+   "solution": "AMNESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an elephantine complaint?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not an elephantine complaint?",
+       "at": 0,
+       "note": "elephants are said never to forget, so this is an ailment they would not suffer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is hardly an enormous grievance.",
+     "definitionFit": "Elephants proverbially never forget, so loss of memory is an illness they cannot have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 18,
@@ -286,7 +937,32 @@
     "text": "Fall is when he works",
     "enumeration": "7"
    },
-   "solution": "CROPPER"
+   "solution": "CROPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall",
+      "at": 0,
+      "meaning": "a heavy tumble, as in the phrase 'come a ...'"
+     },
+     {
+      "text": "when he works",
+      "at": 8,
+      "meaning": "a harvester is busy in autumn, the season Americans call fall"
+     }
+    ],
+    "explanation": {
+     "surface": "Autumn is this man's working season.",
+     "walkthrough": "'Fall' is a tumble for the first definition, but also the American autumn, when a harvester works.",
+     "definitionFit": "To come a cropper is to take a heavy tumble, and a person who harvests crops works in autumn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fall"
+    }
+   }
   },
   {
    "number": 19,
@@ -300,7 +976,35 @@
     "text": "It can be a step up for the sailor",
     "enumeration": "7"
    },
-   "solution": "RATLINE"
+   "solution": "RATLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be a step up for the sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can be a step up for the sailor",
+       "at": 0,
+       "note": "the step up is a literal foothold in a ship's rigging, not a promotion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman may be in line for promotion.",
+     "definitionFit": "These small ropes across a ship's shrouds form the rungs by which sailors climb the rigging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "step"
+    }
+   }
   },
   {
    "number": 20,
@@ -320,7 +1024,42 @@
      }
     ]
    },
-   "solution": "SETSAIL"
+   "solution": "SETSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leave the port",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Social cliques",
+       "at": 0,
+       "gives": "SETS",
+       "note": "sets are exclusive social groups, as in the jet set"
+      },
+      {
+       "words": "begin to fail in health",
+       "at": 15,
+       "gives": "AIL",
+       "note": "to ail is to be or become unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fashionable people are falling ill, so they had better give up the fortified wine.",
+     "walkthrough": "'Port' suggests drink to be given up on health grounds, but it is a harbour.",
+     "definitionFit": "A ship beginning a voyage departs from harbour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,7 +1073,43 @@
     "text": "Directions permit the patient to",
     "enumeration": "7"
    },
-   "solution": "SWALLOW"
+   "solution": "SWALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Directions permit the patient to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Directions",
+       "at": 0,
+       "gives": "SW",
+       "note": "S and W are the compass points south and west"
+      },
+      {
+       "words": "permit",
+       "at": 11,
+       "gives": "ALLOW",
+       "note": "to allow something is to permit it"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The label on the medicine says what the patient may do.",
+     "walkthrough": "The clue stops mid-sentence, and the answer completes it.",
+     "definitionFit": "The instructions on a medicine bottle let the patient gulp it down."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Directions"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +1123,31 @@
     "text": "Commotion intended to create a revolution",
     "enumeration": "4"
    },
-   "solution": "STIR"
+   "solution": "STIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commotion",
+      "at": 0,
+      "meaning": "a fuss or public excitement"
+     },
+     {
+      "text": "intended to create a revolution",
+      "at": 10,
+      "meaning": "what you do to a drink with a spoon, to send it round and round; the clue words describe the action's purpose"
+     }
+    ],
+    "explanation": {
+     "surface": "Agitators cause an uproar, hoping to bring down the government.",
+     "definitionFit": "A fuss or excitement, and also what a spoon does to send tea round in circles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "revolution"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +1161,43 @@
     "text": "For the beauty-conscious a last one may be the return of skin blemishes",
     "enumeration": "5"
    },
-   "solution": "STRAW"
+   "solution": "STRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the beauty-conscious a last one may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the return of",
+       "at": 43,
+       "note": "returning is going back, so something is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skin blemishes",
+       "at": 57,
+       "gives": "WARTS",
+       "note": "warts are small hard lumps on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vain person finds spots coming back too much to bear.",
+     "walkthrough": "'the return of' turns WARTS round. 'A last one' points to the proverbial final burden that broke the camel's back.",
+     "definitionFit": "The last straw is the final trouble that makes things unbearable, as ugly skin might be to the vain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 23,
@@ -376,7 +1211,45 @@
     "text": "Sign which makes women lose their head",
     "enumeration": "4"
    },
-   "solution": "OMEN"
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lose their head",
+       "at": 23,
+       "note": "losing the head means dropping the first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "women",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some signal sends women into a panic.",
+     "walkthrough": "'lose their head' removes the W from WOMEN.",
+     "definitionFit": "A portent is a signal of something to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1263,29 @@
     "text": "Beat the unbeatable",
     "enumeration": "4"
    },
-   "solution": "BEST"
+   "solution": "BEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0,
+      "meaning": "to defeat or get the better of someone"
+     },
+     {
+      "text": "the unbeatable",
+      "at": 5,
+      "meaning": "whoever or whatever nobody can surpass"
+     }
+    ],
+    "explanation": {
+     "surface": "Defeat an opponent nobody can defeat.",
+     "definitionFit": "As a verb it means to defeat someone, and as a noun it is whatever cannot be surpassed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1299,30 @@
     "text": "Outstanding manager?",
     "enumeration": "4"
    },
-   "solution": "ROSS"
+   "solution": "BOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding",
+      "at": 0,
+      "meaning": "like the raised knob that stands out from a shield or a ceiling; an adjective for a noun"
+     },
+     {
+      "text": "manager?",
+      "at": 12,
+      "meaning": "the person in charge at work"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A raised stud that stands out from a shield shares its name with the person in charge at work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Outstanding"
+    }
+   }
   },
   {
    "number": 26,
@@ -424,7 +1342,34 @@
      }
     ]
    },
-   "solution": "ARTERIALROADS"
+   "solution": "ARTERIALROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt they lead from the very heart of the country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt they lead from the very heart of the country",
+       "at": 0,
+       "note": "blood vessels lead from a heart, and here the same word describes major traffic routes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arteries carry blood from the heart, so main highways named after them should run from the heart of a country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 27,
@@ -438,7 +1383,37 @@
     "text": "If it isn't a confession that one has no monopoly of wisdom!",
     "enumeration": "9"
    },
-   "solution": "OTHERWISE"
+   "solution": "OTHERWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If it isn't",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OTHER WISE",
+     "parts": [
+      {
+       "words": "a confession that one has no monopoly of wisdom",
+       "at": 12,
+       "note": "someone admits that there are clever people besides themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists they are not modestly admitting that others may be clever too.",
+     "walkthrough": "Split the answer in two and it suggests that some other person is wise.",
+     "definitionFit": "It means if that is not the case, as in 'go now; if not, you will be late'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "confession"
+    }
+   }
   }
  ]
 }
