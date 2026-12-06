@@ -16,8 +16,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "PUFFIN",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CHAT",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "CUCKOO",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SWIFT",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DRESSING",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SNIPE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MARTIN",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "TREEHOUSE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CHESTNUT",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "CHICKEN",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "MONTEZUMA",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +93,71 @@
    "clue": {
     "text": "Female bird devouring endless insects, a large aquatic bird",
     "enumeration": "7"
+   },
+   "solution": "PELICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "large aquatic bird",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "devouring",
+       "at": 12,
+       "note": "to devour is to swallow whole, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Female bird",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a female swan"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endless",
+           "at": 22,
+           "note": "lacking its end, so a word loses its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "insects",
+           "at": 30,
+           "gives": "LICE",
+           "note": "lice are small parasitic insects"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hen bird gobbles up an infinite supply of bugs.",
+     "definitionFit": "A big-billed waterbird that scoops up fish in a throat pouch."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -43,6 +171,29 @@
    "clue": {
     "text": "Bird smokin'",
     "enumeration": "6"
+   },
+   "solution": "PUFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a seabird with a brightly coloured bill"
+     },
+     {
+      "text": "smokin'",
+      "at": 5,
+      "meaning": "drawing on a cigarette, with the final g dropped just as it is here"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A colourful-billed seabird, and also an informal g-dropping way to say drawing on a cigarette."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -56,6 +207,59 @@
    "clue": {
     "text": "Road housing family with two sons exhibiting gangling quality",
     "enumeration": "9"
+   },
+   "solution": "LANKINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gangling quality",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "housing",
+         "at": 5,
+         "note": "to house something is to give it room inside, so one part contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Road",
+         "at": 0,
+         "gives": "LANE",
+         "note": "a lane is a narrow road"
+        },
+        {
+         "words": "family",
+         "at": 13,
+         "gives": "KIN",
+         "note": "kin are one's relatives"
+        }
+       ]
+      },
+      {
+       "words": "two sons",
+       "at": 25,
+       "gives": "SS",
+       "note": "S is the abbreviation for son, taken twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street is home to a family whose two boys are tall and awkward.",
+     "definitionFit": "Someone gangling is tall, thin and ungainly; this is the noun for that."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "housing"
+    }
    }
   },
   {
@@ -69,6 +273,28 @@
    "clue": {
     "text": "Bird talk",
     "enumeration": "4"
+   },
+   "solution": "CHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a small songbird related to the thrushes"
+     },
+     {
+      "text": "talk",
+      "at": 5,
+      "meaning": "to converse informally, or such a conversation"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A small songbird such as the stonechat, and also a casual conversation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -82,6 +308,40 @@
    "clue": {
     "text": "Bird using head to devise plan",
     "enumeration": "8"
+   },
+   "solution": "NUTHATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "head",
+       "at": 11,
+       "gives": "NUT",
+       "note": "nut is slang for the head"
+      },
+      {
+       "words": "devise plan",
+       "at": 19,
+       "gives": "HATCH",
+       "note": "to hatch is to think up a plot or scheme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever feathered creature thinks up a scheme.",
+     "definitionFit": "A small woodland songbird that climbs tree trunks and wedges its food in bark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -95,6 +355,60 @@
    "clue": {
     "text": "Met boy during month in retirement",
     "enumeration": "7"
+   },
+   "solution": "CROSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Met",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 8,
+       "note": "during means in the course of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in retirement",
+         "at": 21,
+         "note": "to retire is to withdraw or go back, so this is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "month",
+         "at": 15,
+         "gives": "DEC",
+         "note": "Dec is short for December"
+        }
+       ]
+      },
+      {
+       "words": "boy",
+       "at": 4,
+       "gives": "ROSS",
+       "note": "Ross is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired person spends some weeks getting to know a lad.",
+     "definitionFit": "Two roads or lines that intersected came together at a point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Met"
+    }
    }
   },
   {
@@ -108,6 +422,28 @@
    "clue": {
     "text": "Daft bird",
     "enumeration": "6"
+   },
+   "solution": "CUCKOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daft",
+      "at": 0,
+      "meaning": "crazy or silly, in informal use"
+     },
+     {
+      "text": "bird",
+      "at": 5,
+      "meaning": "a spring visitor that lays in other birds' nests"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Informally crazy, and also the spring migrant that lays eggs in others' nests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -121,6 +457,44 @@
    "clue": {
     "text": "Doctor carves bone in keeping of custom",
     "enumeration": "10"
+   },
+   "solution": "OBSERVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keeping of custom",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Doctor",
+       "at": 0,
+       "note": "to doctor something is to tamper with it, so letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "carves",
+       "at": 7
+      },
+      {
+       "words": "bone",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon cuts into a skeleton according to tradition.",
+     "definitionFit": "Following a rite, law or tradition, as with a religious holiday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
    }
   },
   {
@@ -134,6 +508,28 @@
    "clue": {
     "text": "Flying bird",
     "enumeration": "5"
+   },
+   "solution": "SWIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flying",
+      "at": 0,
+      "meaning": "moving at great speed"
+     },
+     {
+      "text": "bird",
+      "at": 7,
+      "meaning": "a fast, scythe-winged summer visitor that rarely lands"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Moving very fast, and also the scythe-winged bird that spends its life in the air."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -147,6 +543,35 @@
    "clue": {
     "text": "Saucy activity after rising?",
     "enumeration": "8"
+   },
+   "solution": "DRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saucy activity after rising?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saucy activity after rising?",
+       "at": 0,
+       "note": "two senses meet: a sauce poured on salad, and putting on clothes after getting out of bed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Saucy' suggests something naughty; it is literally about sauce, while 'rising' is getting up in the morning.",
+     "definitionFit": "It is a sauce for salad, and it is putting your clothes on after getting up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Saucy"
+    }
    }
   },
   {
@@ -160,6 +585,63 @@
    "clue": {
     "text": "Great insect swallowed by 7, I see",
     "enumeration": "9"
+   },
+   "solution": "FANTASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "swallowed by",
+         "at": 13,
+         "note": "what is swallowed ends up inside, so one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "7",
+         "at": 26,
+         "gives": "FAST",
+         "note": "the answer at 7 down, read as an adjective, means fast"
+        },
+        {
+         "words": "insect",
+         "at": 6,
+         "gives": "ANT",
+         "note": "an ant is a common insect"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 29
+      },
+      {
+       "words": "see",
+       "at": 31,
+       "gives": "C",
+       "note": "the letter C is pronounced like this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone watches as a fine bug is eaten.",
+     "definitionFit": "Both are enthusiastic words of praise for something wonderful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -173,6 +655,28 @@
    "clue": {
     "text": "Criticise bird",
     "enumeration": "5"
+   },
+   "solution": "SNIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticise",
+      "at": 0,
+      "meaning": "to make sly, sharp attacks on someone"
+     },
+     {
+      "text": "bird",
+      "at": 10,
+      "meaning": "a long-billed wader of marshes, hunted as game"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To take verbal potshots at someone, and also a long-billed marsh wader."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -186,6 +690,61 @@
    "clue": {
     "text": "Bird half way back is wading bird",
     "enumeration": "4"
+   },
+   "solution": "IBIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wading bird",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "way back",
+         "at": 10,
+         "note": "going back along the way, so letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half",
+           "at": 5,
+           "note": "only half of a word is wanted, here its opening half"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Bird",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Halfway home, a flying creature turns out to be a wader.",
+     "walkthrough": "'half way' reads as one phrase, but the two words belong to separate steps: 'half' and then 'way back'.",
+     "definitionFit": "A long-legged wader with a down-curved bill, sacred in ancient Egypt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -199,6 +758,58 @@
    "clue": {
     "text": "Pets note our invites?",
     "enumeration": "10"
+   },
+   "solution": "FAVOURITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 5,
+       "gives": "FA",
+       "note": "fa is a note in the sol-fa scale"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "split off from the word it begins, this places one part within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vites",
+         "at": 16,
+         "gives": "VITES",
+         "note": "what is left of 'invites' once its first two letters are split off"
+        },
+        {
+         "words": "our",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Household animals take notice of the invitations we have sent.",
+     "walkthrough": "The trick is an unmarked split: 'invites' is to be read as two words, the first an instruction.",
+     "definitionFit": "A teacher's pet is the pupil they like best, so pets are the specially preferred ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "invites"
+    }
    }
   },
   {
@@ -212,6 +823,58 @@
    "clue": {
     "text": "Boffins put mutant insects outside first",
     "enumeration": "10"
+   },
+   "solution": "SCIENTISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boffins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 27,
+       "note": "being outside means standing round the edge, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mutant",
+         "at": 12,
+         "note": "a mutant has been changed in form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "insects",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "first",
+       "at": 35,
+       "gives": "IST",
+       "note": "first is written 1st, and the figure 1 looks like the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Laboratory experts release genetically altered bugs as their opening move.",
+     "walkthrough": "'outside' puts SCIENTS (the anagram of INSECTS, from 'mutant') round 1ST.",
+     "definitionFit": "Boffin is British slang for a research expert, the person in the lab coat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -225,6 +888,57 @@
    "clue": {
     "text": "As 20s do, biting a firm bird",
     "enumeration": "7"
+   },
+   "solution": "PEACOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "biting",
+       "at": 11,
+       "note": "to bite is to close the jaws round something, so one part grips another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As 20s do",
+       "at": 0,
+       "gives": "PECK",
+       "note": "the farmyard birds at 20 across feed by pecking"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "words": "firm",
+         "at": 20,
+         "gives": "CO",
+         "note": "Co is short for company, a business"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hungry youngsters sink their teeth into some rather tough poultry.",
+     "definitionFit": "The male of a showy pheasant family, famous for its fanned tail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -238,6 +952,28 @@
    "clue": {
     "text": "Boy bird",
     "enumeration": "6"
+   },
+   "solution": "MARTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boy",
+      "at": 0,
+      "meaning": "a male first name"
+     },
+     {
+      "text": "bird",
+      "at": 4,
+      "meaning": "a member of the swallow family, such as the house or sand kind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A male first name, as in Scorsese, and also a relative of the swallow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -257,6 +993,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TREEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spruced-up residence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spruced-up residence?",
+       "at": 0,
+       "note": "a spruce is a conifer, so this home is somewhere up in the branches"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A den built in the branches is a dwelling up a spruce, or similar trunk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spruced-up"
+    }
    }
   },
   {
@@ -270,6 +1034,64 @@
    "clue": {
     "text": "Fragrant female entering country over the sea",
     "enumeration": "8"
+   },
+   "solution": "PERFUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 33,
+       "note": "in a down entry, what is over something else comes before it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering",
+         "at": 16,
+         "note": "to enter is to go in, so one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "country",
+         "at": 25,
+         "gives": "PERU",
+         "note": "Peru is a country in South America"
+        },
+        {
+         "words": "female",
+         "at": 9,
+         "gives": "F"
+        }
+       ]
+      },
+      {
+       "words": "the sea",
+       "at": 38,
+       "gives": "MED",
+       "note": "the Med is the Mediterranean Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweet-smelling woman arrives in a land overseas.",
+     "definitionFit": "Given a pleasant scent, so sweet-smelling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -283,6 +1105,29 @@
    "clue": {
     "text": "Gag nag",
     "enumeration": "8"
+   },
+   "solution": "CHESTNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gag",
+      "at": 0,
+      "meaning": "a joke, especially an old and stale one"
+     },
+     {
+      "text": "nag",
+      "at": 4,
+      "meaning": "a horse, here one of a reddish-brown colour"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An old, stale joke, and also a reddish-brown horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nag"
+    }
    }
   },
   {
@@ -296,6 +1141,47 @@
    "clue": {
     "text": "Second taken to cut apple in time for eggs?",
     "enumeration": "6"
+   },
+   "solution": "EASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time for eggs?",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken to cut",
+       "at": 7,
+       "note": "to cut something is to go into it, so one part splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apple",
+       "at": 20,
+       "gives": "EATER",
+       "note": "an eater is an apple for eating raw rather than cooking"
+      },
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moment goes on slicing fruit before the eggs are due.",
+     "definitionFit": "The spring festival when people give and eat chocolate eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "apple"
+    }
    }
   },
   {
@@ -309,6 +1195,29 @@
    "clue": {
     "text": "Gutless bird",
     "enumeration": "7"
+   },
+   "solution": "CHICKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gutless",
+      "at": 0,
+      "meaning": "lacking guts in the sense of courage: cowardly"
+     },
+     {
+      "text": "bird",
+      "at": 8,
+      "meaning": "a common farmyard fowl"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Informally cowardly, and also the farmyard fowl kept for eggs and meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gutless"
+    }
    }
   },
   {
@@ -322,6 +1231,46 @@
    "clue": {
     "text": "I'm surprised by eating fruit",
     "enumeration": "6"
+   },
+   "solution": "BLIMEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm surprised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 17,
+       "note": "to eat is to take in, so one part swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by",
+       "at": 14
+      },
+      {
+       "words": "fruit",
+       "at": 24,
+       "gives": "LIME",
+       "note": "a lime is a green citrus fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is startled at the effect of a healthy snack.",
+     "definitionFit": "A mild British exclamation of astonishment, from 'God blind me'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -335,6 +1284,49 @@
    "clue": {
     "text": "Bird, French bird with new tail",
     "enumeration": "6"
+   },
+   "solution": "CANARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "with new tail",
+       "at": 18,
+       "note": "the tail is the final letter, which is exchanged for a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French bird",
+       "at": 6,
+       "gives": "CANARD",
+       "note": "canard is the French word for a duck"
+      },
+      {
+       "gives": "D",
+       "note": "the old final letter, which goes"
+      },
+      {
+       "gives": "Y",
+       "note": "the new final letter; the clue leaves you to find it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Gallic fowl has regrown its rear plumage.",
+     "definitionFit": "A small yellow songbird of the finch family, often caged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -354,6 +1346,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FIRSTCLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in embrace of",
+       "at": 7,
+       "note": "to be embraced is to be held all round, so one part is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eve",
+       "at": 21,
+       "gives": "FIRSTLASS",
+       "note": "in the Bible Eve was the first woman, so the first lass"
+      },
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to be found in a woman's arms.",
+     "definitionFit": "The top grade of travel or degree, hence of the highest quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
    }
   },
   {
@@ -367,6 +1401,44 @@
    "clue": {
     "text": "Bird like a 20, headless",
     "enumeration": "5"
+   },
+   "solution": "RAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "headless",
+       "at": 16,
+       "note": "without its head, so a word loses its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like a 20",
+       "at": 5,
+       "gives": "CRAVEN",
+       "note": "the answer at 20 across is also a coward, and craven means cowardly"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decapitated fowl is compared with another.",
+     "definitionFit": "The biggest of the crow family, glossy black, kept at the Tower of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -380,6 +1452,43 @@
    "clue": {
     "text": "Bird's tail, say",
     "enumeration": "4"
+   },
+   "solution": "RHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHEA",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 13,
+       "note": "to say something is to speak it, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tail",
+       "at": 7,
+       "gives": "REAR",
+       "note": "the tail is the back end, the rear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a feathered creature is offered as an example.",
+     "definitionFit": "A large flightless South American relative of the ostrich."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -393,6 +1502,44 @@
    "clue": {
     "text": "Bird discussing wind",
     "enumeration": "4"
+   },
+   "solution": "TERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TERN",
+     "indicators": [
+      {
+       "text": "discussing",
+       "at": 5,
+       "note": "discussing is talking, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wind",
+       "at": 16,
+       "gives": "TURN",
+       "note": "to wind, as with a clock's key, is to turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talkative feathered creature chats about the weather.",
+     "walkthrough": "'wind' looks like a breeze, but it is the verb that rhymes with 'kind'.",
+     "definitionFit": "A slender seabird like a small gull, with a forked tail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -406,6 +1553,40 @@
    "clue": {
     "text": "Bird male, Latin one?",
     "enumeration": "5"
+   },
+   "solution": "MAVIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "male",
+       "at": 5,
+       "gives": "M"
+      },
+      {
+       "words": "Latin one",
+       "at": 11,
+       "gives": "AVIS",
+       "note": "'one' stands for a bird, and the Latin word for bird is avis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cock bird might be of Mediterranean stock.",
+     "definitionFit": "An old or dialect name for the song thrush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Latin"
+    }
    }
   },
   {
@@ -419,6 +1600,35 @@
    "clue": {
     "text": "Defeated Aztec causing an upset?",
     "enumeration": "9"
+   },
+   "solution": "MONTEZUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeated Aztec causing an upset?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Defeated Aztec causing an upset?",
+       "at": 0,
+       "note": "the emperor overcome by Cortés, whose proverbial 'revenge' is the upset stomach visitors to Mexico suffer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'upset' looks like a shock sporting result; it is a stomach upset, the traveller's diarrhoea named as this ruler's revenge.",
+     "definitionFit": "The Aztec emperor conquered by Cortés gives his name to the 'revenge' of tourists' tummy trouble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -432,6 +1642,64 @@
    "clue": {
     "text": "Daddy abandoning tot joining dirty great family",
     "enumeration": "7"
+   },
+   "solution": "DYNASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great family",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 21,
+       "note": "joining means linking up, so one part is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandoning",
+         "at": 6,
+         "note": "to abandon something is to leave it behind, so letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Daddy",
+         "at": 0
+        },
+        {
+         "words": "tot",
+         "at": 17,
+         "gives": "ADD",
+         "note": "to tot (up) is to add"
+        }
+       ]
+      },
+      {
+       "words": "dirty",
+       "at": 29,
+       "gives": "NASTY",
+       "note": "something dirty can be called nasty, as in a nasty trick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father leaves his small child for a huge, grubby clan.",
+     "definitionFit": "A line of powerful rulers or magnates from one house, such as the Tudors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tot"
+    }
    }
   },
   {
@@ -445,6 +1713,55 @@
    "clue": {
     "text": "Given attempt to conceal girl, hides here",
     "enumeration": "7"
+   },
+   "solution": "TANNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hides here",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Given",
+       "at": 0,
+       "note": "given introduces the arrangement that follows: one part being provided with another"
+      },
+      {
+       "text": "to conceal",
+       "at": 14,
+       "note": "to conceal something is to cover it up, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attempt",
+       "at": 6,
+       "gives": "TRY",
+       "note": "an attempt is a try"
+      },
+      {
+       "words": "girl",
+       "at": 25,
+       "gives": "ANNE",
+       "note": "Anne is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trying to keep a girl out of sight uses this hiding place.",
+     "walkthrough": "'hides' looks like a verb continuing the concealment; here hides are animal skins.",
+     "definitionFit": "A place where animal skins are turned into leather, so hides are found in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hides"
+    }
    }
   }
  ]
