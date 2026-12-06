@@ -2948,7 +2948,18 @@ def by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()
     # lacking them, or its reason is a blank or short solution read, a missed heading, an unread fetched page) lead everything
     # (Paul 12-06), ahead of the Jumbo units, "annotation asked" and _REDO; stable, the order within each group stands. A
     # solution reread that only corrects held answers (CORRECTS_HELD) is not one: it stays with the other fixes.
-    return sorted(out, key=lambda u: not (solution_unit(u) or (u.get("paper"), u.get("rel")) in serves))
+    # Of those, the reads that give a puzzle with NO answers its whole set (supplies_answerless) go first: 12-06, 305 such reads
+    # (138 Telegraph, 160 FT; 0 VLM asks, one read each) stood at plan places 149-10,702 behind ~1,960 rereads of puzzles that
+    # held most of their answers and ~950 FT prize-heading reads, and 23 Telegraph puzzles whose solution page was fetched
+    # that morning were still unread 90 minutes on.
+    return sorted(out, key=lambda u: 0 if supplies_answerless(u) else 1 if solution_unit(u) or (u.get("paper"), u.get("rel")) in serves else 2)
+
+
+def supplies_answerless(unit):
+    """Whether read `unit` is a solution unit predicted to file a puzzle that holds every clue and no answers whole off a
+    solution heading a scan links now (fa.LIKELY[0], "answers linked": answers_only, no VLM ask), so one read ends the puzzle's
+    cold solve. The other solution units complete or correct answers a puzzle holds in part."""
+    return unit.get("kind") == "read" and fa.LIKELY[0] in (unit.get("likely") or ()) and solution_unit(unit)
 
 
 def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()):

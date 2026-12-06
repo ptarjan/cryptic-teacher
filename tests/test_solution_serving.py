@@ -131,6 +131,23 @@ check("gpu_fill: with none ready the others fill, so the GPU stays fed",
       [u["rel"][2:] for u in eq.gpu_fill(cands, set(), set(), _none, _none, 0, False, 0, 3, prefer=[x for x in supply if x[0]["rel"] == "m/none"])],
       ["2003-05-24", "2003-05-31", "2003-06-07"])
 
+# A read whose heading is linked now for a puzzle with NO answers (answers linked) leads the other solution units, whatever its
+# rank or date: 12-06, 23 Telegraph puzzles whose solution page had just been scanned stood at plan places 3,000+ behind ~1,960
+# "blank lights" rereads of puzzles already mostly answered.
+linked = unit("read", "telegraph", "n/1977-03-11", "1977-03-11", rank=1, reason="Gale Telegraph page printing the solution of an unanswered puzzle",
+              serves=1, likely={fa.LIKELY[0]: 1})
+linked_old = unit("read", "telegraph", "n/1959-01-02", "1959-01-02", rank=2, reason="inputs changed", likely={fa.LIKELY[0]: 1})
+short_grid = unit("read", "times", "o/2012-05-04", "2012-05-04", rank=0, reason=held["reason"], serves=1)
+short_likely = unit("read", "times", "o/2012-05-05", "2012-05-05", rank=0, reason="inputs changed", likely={fa.LIKELY[2]: 1})
+mend_blank = unit("read", "times", "o/2012-05-06", "2012-05-06", rank=0, reason="inputs changed", likely={fa.LIKELY[3]: 1})
+check("supplies_answerless: only a solution unit predicted by answers linked",
+      [eq.supplies_answerless(u) for u in (linked, linked_old, short_grid, short_likely, mend_blank, unit("scan", "telegraph", "n/1977-03-12", "1977-03-12", serves=1))],
+      [True, True, False, False, False, False])
+order = [u["rel"] for u in eq.by_urgency([(0, 0, 0, short_grid), (0, 1, 0, short_likely), (1, 2, 0, mend_blank), (2, 3, 0, linked_old), (1, 4, 0, linked)])]
+check("answers linked reads lead every other solution unit, then the order stands", sorted(order[:2]), sorted([linked["rel"], linked_old["rel"]]))
+check("the other solution units follow, the one that mends blank clues last", (sorted(order[2:4]), order[4]),
+      (sorted([short_grid["rel"], short_likely["rel"]]), mend_blank["rel"]))
+
 shutil.rmtree(_home, ignore_errors=True)
 if failed:
     sys.exit(1)
