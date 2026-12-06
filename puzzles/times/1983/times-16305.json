@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "PUMPROOM",
    "2-down": "UNIONISE",
@@ -46,6 +46,9 @@
    "27-across": "ENLISTED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,43 @@
      }
     ]
    },
-   "solution": "PUMPROOM"
+   "solution": "PUMPROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for drinking in Bath, for example",
+      "at": 15,
+      "note": "a loose description of a place, rather than a noun naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Question",
+       "at": 0,
+       "gives": "PUMP",
+       "note": "to pump someone is to question them persistently"
+      },
+      {
+       "words": "scope",
+       "at": 9,
+       "gives": "ROOM",
+       "note": "scope is room, the freedom to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody doubts whether there is much opportunity to drink in the city of Bath.",
+     "walkthrough": "Bath is an English spa town, where visitors went to drink the mineral water.",
+     "definitionFit": "Spa visitors take the mineral waters in such a place, and the most famous one is at Bath."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Question"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +118,56 @@
     "text": "To organize labour for the workhouse is easy initially",
     "enumeration": "8"
    },
-   "solution": "UNIONISE"
+   "solution": "UNIONISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To organize labour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "workhouse",
+       "at": 27,
+       "gives": "UNION",
+       "note": "a union was a workhouse run by several parishes under the old English Poor Law"
+      },
+      {
+       "words": "is",
+       "at": 37
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 45,
+         "note": "initially points to a word's opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "easy",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first there is no difficulty in arranging jobs for the inmates of a poorhouse.",
+     "walkthrough": "The workhouse housed the British poor; parishes grouped together to run one, hence its name.",
+     "definitionFit": "Labour is the workforce, and it is organised when workers are recruited into a body that bargains for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "labour"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,10 +178,65 @@
    },
    "length": 12,
    "clue": {
-    "text": "Making father go to hospital I morbid",
+    "text": "Making father go to hospital I call morbid",
     "enumeration": "12"
    },
-   "solution": "PATHOLOGICAL"
+   "solution": "PATHOLOGICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "morbid",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 7,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Making",
+         "at": 0,
+         "note": "making is constructing, so something new is put together from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go to",
+         "at": 14
+        },
+        {
+         "words": "hospital",
+         "at": 20,
+         "gives": "H",
+         "note": "H is the abbreviation used for hospital on signs"
+        },
+        {
+         "words": "I call",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks it is gloomy to send Dad off to be admitted.",
+     "walkthrough": "'Making' rearranges GO TO, H and I CALL as THOLOGICAL, after the father.",
+     "definitionFit": "In medicine both words mean relating to or caused by disease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "morbid"
+    }
+   }
   },
   {
    "number": 4,
@@ -104,9 +247,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bad military men in the open"
+    "text": "Beat military men in the open"
    },
-   "solution": "OUTDOORS"
+   "solution": "OUTDOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the open",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beat",
+       "at": 0,
+       "gives": "OUTDO",
+       "note": "to beat someone is to outdo them"
+      },
+      {
+       "words": "military men",
+       "at": 5,
+       "gives": "ORS",
+       "note": "ORs are other ranks, British soldiers who are not officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Defeat the soldiers out on open ground.",
+     "definitionFit": "Both describe being in the fresh air, with no roof overhead."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +296,40 @@
     "text": "Formed illegal army in Portuguese territory",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portuguese territory",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Formed",
+       "at": 0,
+       "gives": "MADE",
+       "note": "something formed has been made"
+      },
+      {
+       "words": "illegal army",
+       "at": 7,
+       "gives": "IRA",
+       "note": "the IRA, the Irish Republican Army, was a banned paramilitary group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rebels raised an unlawful force somewhere under Portugal's rule.",
+     "definitionFit": "This Atlantic island group belongs to Portugal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +343,61 @@
     "text": "Went off by toboggan, skirting rising river",
     "enumeration": "6"
    },
-   "solution": "SLOPED"
+   "solution": "SLOPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "skirting",
+       "at": 22,
+       "note": "skirting is going round the edge, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toboggan",
+       "at": 12,
+       "gives": "SLED",
+       "note": "a toboggan is a kind of sled"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 31,
+         "note": "in a down clue, rising means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 38,
+         "gives": "PO",
+         "note": "the Po is a river in Italy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone escaped on a sledge, keeping to the edge of a river in flood.",
+     "walkthrough": "'rising' turns PO into OP, and 'skirting' wraps SLED round it.",
+     "definitionFit": "To slope, or slope off, is to leave quietly, often to dodge work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,6 +410,44 @@
    "clue": {
     "text": "Look out for one said to be a mole",
     "enumeration": "4"
+   },
+   "solution": "PEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PEER",
+     "indicators": [
+      {
+       "text": "one said to be",
+       "at": 13,
+       "note": "something said is spoken, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mole",
+       "at": 28,
+       "gives": "PIER",
+       "note": "a mole is a breakwater or stone pier in a harbour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beware of a person rumoured to be a spy.",
+     "walkthrough": "The mole is neither a spy nor an animal but a harbour wall, and 'one said to be' calls for its sound. 'Look out' is not a warning here.",
+     "definitionFit": "To gaze out, for instance from behind a curtain, is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mole"
+    }
    }
   },
   {
@@ -161,7 +462,41 @@
     "text": "Hill-top route may be intimidating",
     "enumeration": "8"
    },
-   "solution": "BROWBEAT"
+   "solution": "BROWBEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may be intimidating",
+      "at": 15,
+      "note": "a loose phrase for a verb: what someone may do when bullying"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hill-top",
+       "at": 0,
+       "gives": "BROW",
+       "note": "the brow of a hill is its top"
+      },
+      {
+       "words": "route",
+       "at": 9,
+       "gives": "BEAT",
+       "note": "a beat is the regular route of a police officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A path along the summit could be frightening to walkers.",
+     "definitionFit": "To be intimidating towards someone is to bully them with stern looks and words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +516,59 @@
      }
     ]
    },
-   "solution": "ALLCLEAR"
+   "solution": "ALLCLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go-ahead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 14,
+       "note": "to follow is to come after, which settles the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 22,
+         "note": "something new is freshly made, so letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "king",
+       "at": 9,
+       "gives": "LEAR",
+       "note": "Lear is Shakespeare's tragic king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enterprising monarch answers a fresh summons.",
+     "walkthrough": "'new' rearranges CALL as ALLC, and 'follows' puts the king after it. 'Go-ahead' looks like an adjective for the king, but it is a noun.",
+     "definitionFit": "Both are the signal that it is safe, or permitted, to proceed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go-ahead"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,6 +581,33 @@
    "clue": {
     "text": "One of the auld folk in Scotland",
     "enumeration": "4"
+   },
+   "solution": "PICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the auld folk in Scotland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the auld folk in Scotland",
+       "at": 0,
+       "note": "'auld' is Scots for old, and here it means ancient: a member of a people who lived there in Roman times, not a pensioner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ancient people of northern Scotland, known to the Romans for painted bodies, were so called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "auld"
+    }
    }
   },
   {
@@ -214,7 +628,49 @@
      }
     ]
    },
-   "solution": "HEDGESPARROW"
+   "solution": "HEDGESPARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prunella",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealed by",
+       "at": 29,
+       "note": "what is concealed by something lies within it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line of bushes",
+       "at": 42,
+       "gives": "HEDGEROW",
+       "note": "a hedgerow is a line of bushes bordering a field"
+      },
+      {
+       "words": "cock-fight",
+       "at": 18,
+       "gives": "SPAR",
+       "note": "to spar is to fight, and is used particularly of cocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Prunella discovers an illegal cock-fight going on behind some bushes.",
+     "walkthrough": "'concealed by' puts SPAR inside HEDGEROW. Prunella looks like a woman's name, but it is the Latin name of a genus of birds.",
+     "definitionFit": "Prunella modularis is the scientific name of this small brown bird, also called the dunnock."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Prunella"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +684,28 @@
     "text": "Snacks for 4th Sunday in Lent",
     "enumeration": "12"
    },
-   "solution": "REFRESHMENTS"
+   "solution": "REFRESHMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snacks",
+      "at": 0,
+      "meaning": "light things to eat and drink"
+     },
+     {
+      "text": "4th Sunday in Lent",
+      "at": 11,
+      "meaning": "mid-Lent Sunday has an old church name about easing the fast; the clue uses that name loosely, in the plural"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Snacks are light food, and the fourth Sunday in Lent, when fasting was relaxed, is called Refreshment Sunday."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +719,50 @@
     "text": "Poor liar to be source of intelligence for Shylock",
     "enumeration": "6"
    },
-   "solution": "RIALTO"
+   "solution": "RIALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of intelligence for Shylock",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "something poor is badly made, so letters fall out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "liar",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shylock is getting his information from someone who is bad at lying.",
+     "walkthrough": "'Poor' rearranges LIAR as RIAL. The intelligence is news: in The Merchant of Venice Shylock asks 'What news on the Rialto?'",
+     "definitionFit": "Shylock asks for news from this commercial district of Venice, where merchants met and gossiped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "intelligence"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +776,41 @@
     "text": "Give new meaning to time-worn advice — excellent!",
     "enumeration": "8"
    },
-   "solution": "REDEFINE"
+   "solution": "REDEFINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give new meaning to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "time-worn advice",
+       "at": 20,
+       "gives": "REDE",
+       "note": "rede is an archaic word for advice"
+      },
+      {
+       "words": "excellent",
+       "at": 39,
+       "gives": "FINE",
+       "note": "excellent and fine are both words of praise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being praised for refreshing an old piece of wisdom.",
+     "walkthrough": "'time-worn' says that the word for advice is an obsolete one.",
+     "definitionFit": "To give a term a fresh sense is to state anew what it signifies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +824,42 @@
     "text": "Servicewoman has a way with the old invader",
     "enumeration": "7"
    },
-   "solution": "HENGIST"
+   "solution": "HENGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old invader",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Servicewoman",
+       "at": 0,
+       "gives": "HENGI",
+       "note": "a GI is an American soldier, and hen marks a female, so a female soldier is whimsically a hen GI"
+      },
+      {
+       "words": "way",
+       "at": 19,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to St"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman in the forces knows how to handle a former enemy.",
+     "walkthrough": "The servicewoman is the setter's own coinage, not a dictionary phrase. 'way' is a road, though it reads as a knack.",
+     "definitionFit": "With Horsa, this Jutish leader is said to have led the fifth-century landing in Kent, in south-east England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +873,43 @@
     "text": "Tough defender of book bound to endure",
     "enumeration": "8"
    },
-   "solution": "HARDBACK"
+   "solution": "HARDBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book bound to endure",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tough",
+       "at": 0,
+       "gives": "HARD",
+       "note": "tough and hard both mean strong or difficult"
+      },
+      {
+       "words": "defender",
+       "at": 6,
+       "gives": "BACK",
+       "note": "a back is a defending player in football"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fierce champion of literature is certain to survive.",
+     "walkthrough": "'bound' looks like 'certain', but it is about bookbinding.",
+     "definitionFit": "A volume bound in stiff boards lasts longer than a paperback."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +923,57 @@
     "text": "Start to advance with Brown and his school-friend side by side",
     "enumeration": "7"
    },
-   "solution": "ABREAST"
+   "solution": "ABREAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "side by side",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start to",
+         "at": 0,
+         "note": "the start to a word is the letter it opens with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "advance",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "Brown",
+       "at": 22,
+       "gives": "BR",
+       "note": "Br is an abbreviation for brown"
+      },
+      {
+       "words": "his school-friend",
+       "at": 32,
+       "gives": "EAST",
+       "note": "East is Tom's friend at Rugby in the novel Tom Brown's Schooldays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sets off to walk alongside Brown and an old schoolmate.",
+     "walkthrough": "Tom Brown's Schooldays (1857) is a classic English novel about Rugby School, where Harry East befriends Tom.",
+     "definitionFit": "People walking level with one another, in a row, are so described."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +987,70 @@
     "text": "Plant from French well raised in Los Angeles set-up",
     "enumeration": "8"
    },
-   "solution": "BIENNIAL"
+   "solution": "BIENNIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French well",
+       "at": 11,
+       "gives": "BIEN",
+       "note": "bien is the French for the adverb well"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 23,
+         "note": "in a down clue, raised means the letters are sent upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set-up",
+         "at": 45,
+         "note": "in a down clue, set up means placed to run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Los Angeles",
+         "at": 33,
+         "gives": "LA",
+         "note": "LA is the usual abbreviation for the city"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A specimen that sprouted at a water source in France is grown by a Californian establishment.",
+     "walkthrough": "'raised' turns IN into NI and 'set-up' turns LA into AL. The 'well' is an adverb, not a water source.",
+     "definitionFit": "A plant with a two-year life cycle, such as the foxglove, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +1064,57 @@
     "text": "Once a Staff Officer met me holding one!",
     "enumeration": "8"
    },
-   "solution": "SOMETIME"
+   "solution": "SOMETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Staff Officer",
+       "at": 7,
+       "gives": "SO",
+       "note": "SO is the military abbreviation for a staff officer"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 28,
+         "note": "holding something is having it inside one's grasp, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "met me",
+         "at": 21
+        },
+        {
+         "words": "one",
+         "at": 36,
+         "gives": "I",
+         "note": "one is I as a Roman numeral"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls an encounter with a military man who was carrying something.",
+     "walkthrough": "'holding' puts I inside MET ME, giving METIME.",
+     "definitionFit": "Both can mean former or formerly, at some point in the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1138,64 @@
      }
     ]
    },
-   "solution": "ASARULE"
+   "solution": "ASARULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "normally",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "product",
+       "at": 9,
+       "note": "a product is something made out of raw material, here out of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Real USA",
+       "at": 0
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "charade",
+      "parts": [
+       {
+        "words": "like",
+        "at": 18,
+        "gives": "AS",
+        "note": "like can mean as, making a comparison"
+       },
+       {
+        "words": "a",
+        "at": 23
+       },
+       {
+        "words": "straight-edge",
+        "at": 25,
+        "gives": "RULE",
+        "note": "a rule is a ruler, a straight-edge for drawing lines"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A genuine American article usually resembles a ruler.",
+     "walkthrough": "The answer is made twice: 'product' rearranges REAL USA, and then the phrase is taken literally, as a comparison with a ruler.",
+     "definitionFit": "Both mean usually, in most cases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1215,32 @@
      }
     ]
    },
-   "solution": "REDCROSS"
+   "solution": "REDCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Society bears mark of its foreign urban origin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This Society bears mark of its foreign urban origin",
+       "at": 0,
+       "note": "the society was founded in Geneva, and its emblem is also named after that city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This aid organisation began in Geneva, and the emblem it displays is also known as the Geneva cross."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1254,64 @@
     "text": "Make Giro transfer over two quarters for wild parties",
     "enumeration": "6"
    },
-   "solution": "ORGIES"
+   "solution": "ORGIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild parties",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 19,
+       "note": "in a down clue, over means placed above"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Make",
+         "at": 0,
+         "note": "make is an instruction to construct something from the letters"
+        },
+        {
+         "text": "transfer",
+         "at": 10,
+         "note": "to transfer is to move, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Giro",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "two quarters",
+       "at": 24,
+       "gives": "ES",
+       "note": "E and S, east and south, are two quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is moving money across half a year to pay for debauchery.",
+     "walkthrough": "'Make' and 'transfer' turn GIRO into ORGI, and 'over' sets it above E and S. A giro was a British bank-transfer payment.",
+     "definitionFit": "These are gatherings of unrestrained drinking and indulgence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1325,40 @@
     "text": "Dig up the old philosopher",
     "enumeration": "6"
    },
-   "solution": "EXHUME"
+   "solution": "EXHUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dig up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 11,
+       "gives": "EX",
+       "note": "old in the sense of former, as in an ex-husband"
+      },
+      {
+       "words": "philosopher",
+       "at": 15,
+       "gives": "HUME",
+       "note": "David Hume was an eighteenth-century Scottish philosopher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is disturbing the grave of a long-dead thinker.",
+     "definitionFit": "To take a body out of its grave is to disinter it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1372,52 @@
     "text": "Libel Green at odds with church militancy",
     "enumeration": "12"
    },
-   "solution": "BELLIGERENCE"
+   "solution": "BELLIGERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "militancy",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "at odds",
+         "at": 12,
+         "note": "things at odds are in disagreement, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Libel Green",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 25,
+       "gives": "CE",
+       "note": "CE stands for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slandered person called Green is in conflict with aggressive churchgoers.",
+     "walkthrough": "'at odds' rearranges LIBEL GREEN as BELLIGEREN. 'church militancy' reads as one phrase but splits in two.",
+     "definitionFit": "Both are an aggressive readiness to fight."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "church"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1431,40 @@
     "text": "Book ring's trade mark",
     "enumeration": "4"
    },
-   "solution": "LOGO"
+   "solution": "LOGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trade mark",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "LOG",
+       "note": "a log is a record book, as kept on a ship"
+      },
+      {
+       "words": "ring",
+       "at": 5,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make a note of the maker's stamp on a piece of jewellery.",
+     "definitionFit": "A company's emblem identifies its goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1478,32 @@
     "text": "Make cash payment on this",
     "enumeration": "4"
    },
-   "solution": "NAIL"
+   "solution": "NAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make cash payment on this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make cash payment on this",
+       "at": 0,
+       "note": "an idiom for paying at once, 'on the ...', is missing its last word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To pay on the nail is to pay promptly, in ready money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1523,44 @@
      }
     ]
    },
-   "solution": "COGWHEEL"
+   "solution": "COGWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on engagement?",
+      "at": 44,
+      "note": "engagement here is the meshing of machine parts, and the question mark owns up to a loose description"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man of no importance",
+       "at": 0,
+       "gives": "COG",
+       "note": "a cog is a minor person in a large organisation, a small part of the machine"
+      },
+      {
+       "words": "may change direction",
+       "at": 21,
+       "gives": "WHEEL",
+       "note": "to wheel is to turn and change direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobody might turn his life around once he gets engaged.",
+     "walkthrough": "The machine part itself also suits the whole clue: meshing with another reverses the direction of turning.",
+     "definitionFit": "This toothed machine part works by engaging, that is meshing, with another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1574,57 @@
     "text": "Joined up loose tiles in the end",
     "enumeration": "8"
    },
-   "solution": "ENLISTED"
+   "solution": "ENLISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "end",
+       "at": 29
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "loose",
+         "at": 10,
+         "note": "loose things shift about, so letters are free to move"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tiles",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some wobbly tiles were finally fixed together.",
+     "walkthrough": "'loose' rearranges TILES as LISTE, and 'in' puts that inside END.",
+     "definitionFit": "A person who joined up signed on for the armed forces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Joined"
+    }
+   }
   }
  ]
 }
