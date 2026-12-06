@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "TORCH",
    "1-down": "THESAURUS",
@@ -51,6 +51,9 @@
    "29-across": "STONE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,59 @@
     "text": "Heating supplier starting row in Talbot House",
     "enumeration": "5"
    },
-   "solution": "TORCH"
+   "solution": "TORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heating supplier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "one piece is placed within the other, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talbot House",
+       "at": 33,
+       "gives": "TOCH",
+       "note": "Talbot House, a First World War soldiers' club in Belgium, was known by the signallers' name Toc H"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting",
+         "at": 17,
+         "note": "only the opening letter, the one that begins the word, is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "row",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fuel company is stirring up a quarrel inside a stately home.",
+     "walkthrough": "'Row' reads as a quarrel, but only the letter that 'starting' picks is used, and 'in' sets it inside Toc H. That Christian fellowship took its name from signallers' code for TH.",
+     "definitionFit": "A blowtorch, or any flaming brand, gives off fierce heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +133,49 @@
     "text": "He's taken in to sign a reference book",
     "enumeration": "9"
    },
-   "solution": "THESAURUS"
+   "solution": "THESAURUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reference book",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in to",
+       "at": 5,
+       "note": "something taken in to another is received inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sign",
+       "at": 17,
+       "gives": "TAURUS",
+       "note": "Taurus, the Bull, is a sign of the zodiac"
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HES",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is brought indoors to autograph a dictionary.",
+     "walkthrough": "'Sign' looks like a verb but is one of the zodiac's twelve; 'taken in to' puts HE'S inside it.",
+     "definitionFit": "Roget's famous volume of synonyms is one that writers consult."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +189,41 @@
     "text": "Drama school right for a position-seeker",
     "enumeration": "5"
    },
-   "solution": "RADAR"
+   "solution": "RADAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a position-seeker",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drama school",
+       "at": 0,
+       "gives": "RADA",
+       "note": "RADA is the Royal Academy of Dramatic Art in London"
+      },
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stage training is just the thing for somebody after a job.",
+     "walkthrough": "The 'position' sounds like a job, but it is a location. RADA is London's famous acting college.",
+     "definitionFit": "The system uses radio waves to detect where aircraft or ships are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "position-seeker"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +237,42 @@
     "text": "Tune for wind duo",
     "enumeration": "8"
    },
-   "solution": "HORNPIPE"
+   "solution": "HORNPIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tune",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wind duo",
+       "at": 9,
+       "gives": "HORN",
+       "note": "a horn is the first of two wind instruments"
+      },
+      {
+       "words": "wind duo",
+       "at": 9,
+       "gives": "PIPE",
+       "note": "a pipe is the second wind instrument, a simple flute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music written for two woodwind players.",
+     "walkthrough": "The 'duo' is a pair of instruments rather than players.",
+     "definitionFit": "The lively sailors' dance gives its name to the music it is danced to."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "duo"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +286,42 @@
     "text": "Insular type had beer in strange resort",
     "enumeration": "9"
    },
-   "solution": "HEBRIDEAN"
+   "solution": "HEBRIDEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insular type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange resort",
+       "at": 25,
+       "note": "to re-sort strangely is to put letters into an odd new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "had beer in",
+       "at": 13,
+       "note": "taken as written, all nine letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A narrow-minded tourist sat drinking in an unfamiliar holiday town.",
+     "walkthrough": "'Resort' is read as re-sort: with 'strange' it calls for an anagram. 'Insular' is meant literally, of an island.",
+     "definitionFit": "Someone from the Hebrides, the islands off western Scotland, is literally an islander."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +335,29 @@
     "text": "Hired man's pledge of marriage",
     "enumeration": "4"
    },
-   "solution": "HAND"
+   "solution": "HAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hired man",
+      "at": 0,
+      "meaning": "a labourer, for instance on a farm or a ship"
+     },
+     {
+      "text": "pledge of marriage",
+      "at": 12,
+      "meaning": "what a suitor asks for, or a bride gives"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 's is 'is', joining the two definitions.",
+     "definitionFit": "A farm labourer is one sense; the thing a suitor asks for and the bride gives in wedlock is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +371,42 @@
     "text": "Mole makes sudden dash to river, possibly",
     "enumeration": "10"
    },
-   "solution": "BREAKWATER"
+   "solution": "BREAKWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sudden dash",
+       "at": 11,
+       "gives": "BREAK",
+       "note": "a break is a sudden rush, as in a break for freedom"
+      },
+      {
+       "words": "river, possibly",
+       "at": 26,
+       "gives": "WATER",
+       "note": "a river is one example of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small furry animal scampers off, perhaps towards the riverbank.",
+     "walkthrough": "The surface recalls Mole in The Wind in the Willows, but this mole is made of masonry.",
+     "definitionFit": "A mole is a massive stone pier built to protect a harbour from the waves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mole"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +420,44 @@
     "text": "Urge to be seen, say",
     "enumeration": "6"
    },
-   "solution": "INCITE"
+   "solution": "INCITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INCITE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 17,
+       "note": "to say something is to voice it, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be seen",
+       "at": 5,
+       "gives": "INSIGHT",
+       "note": "something to be seen is in sight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a craving for public attention.",
+     "walkthrough": "'Urge' looks like a noun but is a verb, and 'say' asks for the sound of IN SIGHT.",
+     "definitionFit": "To stir someone up to do something is to urge them on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Urge"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +471,66 @@
     "text": "Lively film is about gold? That's a point",
     "enumeration": "9"
    },
-   "solution": "EBULLIENT"
+   "solution": "EBULLIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 12,
+       "note": "what is about something is all round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film",
+       "at": 7,
+       "gives": "ET",
+       "note": "E.T. is Steven Spielberg's 1982 film"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "gold",
+         "at": 21,
+         "gives": "BULL",
+         "note": "gold is the centre of an archery target, the bull"
+        },
+        {
+         "words": "That's",
+         "at": 27,
+         "gives": "IE",
+         "note": "i.e. is short for the Latin for 'that is'"
+        },
+        {
+         "words": "a point",
+         "at": 34,
+         "gives": "N",
+         "note": "N is north, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concedes that an energetic movie deals with treasure.",
+     "walkthrough": "'Is about' puts ET around the rest. In archery the 'gold' is the target's centre, which is the bull.",
+     "definitionFit": "A person bubbling over with high spirits is lively."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gold"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +544,54 @@
     "text": "Between them, partners share a single office",
     "enumeration": "5"
    },
-   "solution": "NONES"
+   "solution": "NONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "office",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Between them",
+       "at": 0,
+       "note": "what lies between two things has one on either side"
+      },
+      {
+       "text": "share",
+       "at": 23,
+       "note": "the two hold something jointly, with it in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "partners",
+       "at": 14,
+       "gives": "NS",
+       "note": "North and South are partners at the bridge table"
+      },
+      {
+       "words": "a single",
+       "at": 29,
+       "gives": "ONE",
+       "note": "a single thing is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two business colleagues have to work in the same room.",
+     "walkthrough": "'Between them' and 'share' put ONE between bridge partners North and South. The 'office' is a church service.",
+     "definitionFit": "An office is a daily church service, and this is the one said at the ninth hour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "office"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +605,30 @@
     "text": "Toleration uncharacteristic of Feste's youth",
     "enumeration": "9"
    },
-   "solution": "ENDURANCE"
+   "solution": "ENDURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toleration",
+      "at": 0,
+      "meaning": "the capacity to put up with something"
+     },
+     {
+      "text": "uncharacteristic of Feste's youth",
+      "at": 11,
+      "meaning": "Feste, the clown in Twelfth Night, sings 'Youth's a stuff will not...' last, so lasting is the quality youth lacks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Feste is the fool in Shakespeare's Twelfth Night, whose song 'O mistress mine' says that youth does not last.",
+     "definitionFit": "Putting up with hardship is one sense; lasting through time, which Feste sings that youth will not do, is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "youth"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +642,31 @@
     "text": "What makes a spread? This can!",
     "enumeration": "5"
    },
-   "solution": "CHURN"
+   "solution": "CHURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What makes a spread?",
+      "at": 0,
+      "meaning": "the spread is butter, and this is the machine it is made in"
+     },
+     {
+      "text": "This can!",
+      "at": 21,
+      "meaning": "read 'can' as a noun: a large metal container for milk"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Can' looks like a verb, but it is a noun: the big metal vessel in which British farmers sent off milk.",
+     "definitionFit": "Butter is made by agitating cream in one, and a tall metal milk can goes by the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +680,72 @@
     "text": "Short lines in article put in wrong order",
     "enumeration": "6"
    },
-   "solution": "ABRUPT"
+   "solution": "ABRUPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "pick": 1,
+       "note": "one piece goes within what the rest of the wordplay makes"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "article",
+         "at": 15,
+         "gives": "A",
+         "note": "a is the indefinite article"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "in wrong order",
+           "at": 27,
+           "note": "letters out of their proper sequence have to be rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "put",
+           "at": 23,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "lines",
+       "at": 6,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national railway, hence railway lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor has jumbled a few brief lines of a newspaper piece.",
+     "walkthrough": "The first 'in' puts BR inside A plus UPT, which 'in wrong order' makes from PUT. BR is British Rail, Britain's old state railway.",
+     "definitionFit": "Someone who is short with you is curt and brusque."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +759,61 @@
     "text": "Take off, then let's sort out the pins",
     "enumeration": "8"
    },
-   "solution": "SKITTLES"
+   "solution": "SKITTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pins",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 10,
+       "note": "one piece is followed by the next in sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take off",
+       "at": 0,
+       "gives": "SKIT",
+       "note": "a take-off is a parody, a comic sketch"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort out",
+         "at": 21,
+         "note": "sorting out means putting into a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let's",
+         "at": 15,
+         "gives": "LETS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone undresses and suggests tidying a box of dressmaking pins.",
+     "walkthrough": "'Take off' reads as a verb but is a parody. 'Then' adds TLES, which 'sort out' makes from LET'S.",
+     "definitionFit": "In this pub form of bowling, players knock down wooden targets that share the game's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pins"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +827,49 @@
     "text": "Rook carries warning to Jack's place",
     "enumeration": "10"
    },
-   "solution": "FORECASTLE"
+   "solution": "FORECASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack's place",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 5,
+       "note": "in a down clue, what carries something stands beneath it, bearing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warning",
+       "at": 13,
+       "gives": "FORE",
+       "note": "fore is the golfer's shout of warning"
+      },
+      {
+       "words": "Rook",
+       "at": 0,
+       "gives": "CASTLE",
+       "note": "the rook in chess is also called by this name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A black bird flies off with a message of danger for Jack.",
+     "walkthrough": "As this is a down answer, 'carries' sets the golfer's shout on top of the chess piece. Jack is a sailor.",
+     "definitionFit": "The forward part of a ship housed the crew, and a jack tar is a sailor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Jack's"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +883,30 @@
     "text": "In return, one-fourteenth of the preceding number",
     "enumeration": "10"
    },
-   "solution": "RECIPROCAL"
+   "solution": "RECIPROCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In return",
+      "at": 0,
+      "meaning": "describes something given back mutually, like a favour for a favour"
+     },
+     {
+      "text": "one-fourteenth of the preceding number",
+      "at": 11,
+      "meaning": "the number before this clue is its own number, 14, and dividing one by it gives a fourteenth"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'preceding number' is the 14 printed before the clue, so one-fourteenth is what 1 divided by that number comes to.",
+     "definitionFit": "A mutual gesture is made in return; mathematically, one-fourteenth is the inverse of 14."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "preceding"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +920,42 @@
     "text": "Tense understudy gets cramp",
     "enumeration": "9"
    },
-   "solution": "CONSTRICT"
+   "solution": "CONSTRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cramp",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "understudy",
+       "at": 6,
+       "gives": "CON",
+       "note": "split it as 'under study': to con is to study, and the other piece goes beneath it"
+      },
+      {
+       "words": "Tense",
+       "at": 0,
+       "gives": "STRICT",
+       "note": "tense here is strict, in the sense of tight or strained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous stand-in actor suffers a muscle spasm.",
+     "walkthrough": "'Understudy' must be split: in this down answer, STRICT stands under CON, an old word for study.",
+     "definitionFit": "To squeeze or restrict something is to cramp it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "understudy"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,6 +968,28 @@
    "clue": {
     "text": "Tower maintenance",
     "enumeration": "4"
+   },
+   "solution": "KEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0,
+      "meaning": "the strong central part of a castle"
+     },
+     {
+      "text": "maintenance",
+      "at": 6,
+      "meaning": "the cost of board and lodging, as in earning it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A castle's central stronghold is one sense; a person's board and lodging, as in 'earn your ...', is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -315,7 +1004,48 @@
     "text": "In a word, a light article on the Church, maybe",
     "enumeration": "9"
    },
-   "solution": "PERCHANCE"
+   "solution": "PERCHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "maybe",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In a word, a light",
+       "at": 0,
+       "gives": "PERCH",
+       "note": "'a light' written as one word is alight, meaning to settle or land as a bird does"
+      },
+      {
+       "words": "article",
+       "at": 19,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "words": "the Church",
+       "at": 30,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Summing up a frivolous newspaper piece, possibly about religion.",
+     "walkthrough": "'In a word' is an instruction: run 'a light' together to get alight, to land like a bird.",
+     "definitionFit": "The old-fashioned adverb, as in Hamlet's 'to sleep, ... to dream', means possibly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +1059,30 @@
     "text": "Some developments occur in this state of ignorance",
     "enumeration": "8"
    },
-   "solution": "DARKNESS"
+   "solution": "DARKNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some developments occur in this",
+      "at": 0,
+      "meaning": "the developments are photographic, done with the lights out"
+     },
+     {
+      "text": "state of ignorance",
+      "at": 32,
+      "meaning": "figuratively, being unenlightened"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Developments' suggests events, but photographic film is meant.",
+     "definitionFit": "Photographic film is developed with no light, and to be unenlightened is to be ignorant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "developments"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +1096,29 @@
     "text": "Emulate Chibiabos and spill the beans?",
     "enumeration": "4"
    },
-   "solution": "SING"
+   "solution": "SING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emulate Chibiabos",
+      "at": 0,
+      "meaning": "Chibiabos is the musician in Longfellow's Hiawatha, known for his sweet voice"
+     },
+     {
+      "text": "spill the beans",
+      "at": 22,
+      "meaning": "slang for informing on others to the police"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Chibiabos is Hiawatha's friend, 'the sweetest of all' vocalists, in Longfellow's poem.",
+     "definitionFit": "Chibiabos performs songs in Hiawatha; a criminal who confesses and informs does the same in slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1132,59 @@
     "text": "Complain about new Thespian backer",
     "enumeration": "10"
    },
-   "solution": "BENEFACTOR"
+   "solution": "BENEFACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "backer",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Complain",
+         "at": 0,
+         "gives": "BEEF",
+         "note": "to beef is slang for to grumble"
+        },
+        {
+         "words": "new",
+         "at": 15,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "Thespian",
+       "at": 19,
+       "gives": "ACTOR",
+       "note": "a thespian performs on the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grumbling at whoever is now funding the theatre company.",
+     "walkthrough": "'About' reads as the subject of the grumble, but it means around: BEEF goes round N, before the stage performer.",
+     "definitionFit": "A patron who gives money to support a person or cause is a backer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1198,61 @@
     "text": "Cut down gentle little imp initially raised by wolves",
     "enumeration": "6"
    },
-   "solution": "MOWGLI"
+   "solution": "MOWGLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "raised by wolves",
+      "at": 37,
+      "note": "the phrase describes a fictional child rather than naming one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cut down",
+       "at": 0,
+       "gives": "MOW",
+       "note": "to mow is to cut down grass"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 27,
+         "note": "the opening letter of each word is needed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gentle",
+         "at": 9
+        },
+        {
+         "words": "little",
+         "at": 16
+        },
+        {
+         "words": "imp",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mild little rascal, brought up in the wild at first, is killed.",
+     "walkthrough": "'Initially' belongs to the three words before it, not to the wolves after it.",
+     "definitionFit": "Kipling's boy hero of The Jungle Book was brought up by a wolf pack."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1266,48 @@
     "text": "Three small boys, saint-like perhaps",
     "enumeration": "8"
    },
-   "solution": "PATRONAL"
+   "solution": "PATRONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saint-like perhaps",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Three small boys",
+       "at": 0,
+       "gives": "PAT",
+       "note": "Pat is a short form of Patrick"
+      },
+      {
+       "words": "Three small boys",
+       "at": 0,
+       "gives": "RON",
+       "note": "Ron is a short form of Ronald"
+      },
+      {
+       "words": "Three small boys",
+       "at": 0,
+       "gives": "AL",
+       "note": "Al is a short form of Alan or Albert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trio of little lads are behaving like angels.",
+     "walkthrough": "The boys are 'small' because their names are shortened.",
+     "definitionFit": "The adjective describes a guardian saint, as in the feast of a church's patron; 'perhaps' because other patrons exist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1321,65 @@
     "text": "Violinist missing in one sequel — not a convert",
     "enumeration": "5"
    },
-   "solution": "PAGAN"
+   "solution": "PAGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not a convert",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 10,
+       "note": "what is missing has to be taken away"
+      },
+      {
+       "text": "sequel",
+       "at": 25,
+       "note": "a sequel comes after, so the loss is at the tail"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Violinist",
+       "at": 0,
+       "gives": "PAGANINI",
+       "note": "Niccolò Paganini was the great Italian virtuoso violinist"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 18,
+         "gives": "IN",
+         "note": "taken as written"
+        },
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "one is the Roman numeral I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fiddle player who was left out of a follow-up has not been won over.",
+     "walkthrough": "'Missing' takes away IN and I (one); 'sequel' says they come at the end of the violinist's name.",
+     "definitionFit": "Someone who has not been converted to Christianity is a heathen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sequel"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1393,52 @@
     "text": "Draught, say, of Sindbad's first boat",
     "enumeration": "6"
    },
-   "solution": "SKETCH"
+   "solution": "SKETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draught, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 27,
+         "note": "the letter at the front of the word is the one to take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sindbad's",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "boat",
+       "at": 33,
+       "gives": "KETCH",
+       "note": "a ketch is a two-masted sailing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How deep in the water the legendary sailor's earliest vessel lay.",
+     "walkthrough": "'Draught' suggests the depth of a ship's hull; here it is an older spelling of draft, a drawing.",
+     "definitionFit": "A draught, or draft, is a rough preliminary drawing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Draught"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1452,35 @@
     "text": "Time for some movement",
     "enumeration": "5"
    },
-   "solution": "TEMPO"
+   "solution": "TEMPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for some movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time for some movement",
+       "at": 0,
+       "note": "the movement is a section of a symphony, and the time is how fast it goes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a call to get going, but 'movement' is a section of a musical work.",
+     "definitionFit": "A musical movement is played at a particular speed, or time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,6 +1493,49 @@
    "clue": {
     "text": "Student in special clothing suitable for some 27",
     "enumeration": "4"
+   },
+   "solution": "KILT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suitable for some 27",
+      "at": 28,
+      "note": "the phrase describes a garment by those who wear it, so it stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "special clothing",
+       "at": 11,
+       "gives": "KIT",
+       "note": "kit is the clothing for a particular activity, such as football kit"
+      },
+      {
+       "words": "Student",
+       "at": 0,
+       "gives": "L",
+       "note": "L is a learner, from the L-plates on British learner drivers' cars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college pupil has dressed up in an outfit that certain ethnic groups would wear.",
+     "walkthrough": "The '27' points to another answer: think of the clans of the Scottish Highlands.",
+     "definitionFit": "The tartan garment is proper dress for Highland clansmen in Scotland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -454,7 +1550,30 @@
     "text": "Breaking down, as lots are said to be",
     "enumeration": "5"
    },
-   "solution": "GOING"
+   "solution": "GOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breaking down",
+      "at": 0,
+      "meaning": "failing or giving way, as when a machine's parts wear out"
+     },
+     {
+      "text": "as lots are said to be",
+      "at": 15,
+      "meaning": "what the auctioneer calls twice just before the hammer falls"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'lots' are items at an auction, where the auctioneer's call says it twice and then 'gone'.",
+     "definitionFit": "A failing engine or eyesight is on its way out; an auctioneer says the word of each lot about to be sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lots"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1587,34 @@
     "text": "Boys of the old brigades who got lost in Assyria?",
     "enumeration": "9"
    },
-   "solution": "TRIBESMEN"
+   "solution": "TRIBESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boys of the old brigades who got lost in Assyria?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Boys of the old brigades who got lost in Assyria?",
+       "at": 0,
+       "note": "the ancient groups that vanished were ten in number, deported from Israel by the Assyrians"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Assyrians carried off ten groups of Israelites, who were never traced. 'Boys of the Old Brigade' is a Victorian soldiers' song.",
+     "definitionFit": "Males of the Ten Lost Tribes of Israel, exiled to Assyria in the eighth century BC, fit the description."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brigades"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1628,42 @@
     "text": "Met in turn, possibly, to secure food",
     "enumeration": "9"
    },
-   "solution": "NUTRIMENT"
+   "solution": "NUTRIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 13,
+       "note": "suggests one possible arrangement among several for the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Met in turn",
+       "at": 0,
+       "note": "taken as written, all nine letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People were perhaps seen one after another so that they could get something to eat.",
+     "walkthrough": "'To secure' only joins: the anagram signalled by 'possibly' obtains the definition.",
+     "definitionFit": "Whatever nourishes the body counts as food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Met"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1677,31 @@
     "text": "Weight of cobbler's raw material",
     "enumeration": "5"
    },
-   "solution": "STONE"
+   "solution": "STONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weight",
+      "at": 0,
+      "meaning": "the British unit of fourteen pounds, used for body weight"
+     },
+     {
+      "text": "cobbler's raw material",
+      "at": 10,
+      "meaning": "take the cobbler as a person who lays cobbles in a street"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A cobbler mends shoes, but here lays cobbles. Britons give body weight in this unit of fourteen pounds.",
+     "definitionFit": "It is the British unit equal to fourteen pounds, and the substance cobbles are made from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cobbler's"
+    }
+   }
   }
  ]
 }
