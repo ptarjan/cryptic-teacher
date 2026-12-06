@@ -103,7 +103,7 @@ run((("different fix is refused", refused, True),))
 # Does a re-keyed source_clue_wrong row stay only where the original's file
 # shows its printed clue, an unmoved row never being judged?
 import discard_clue_rows
-discard_clue_rows.shown_texts = lambda pid: {"1-across": "A fine clue here (5)"}
+discard_clue_rows.shown_texts = lambda pid: {"1-across": "A fine clue here"}
 why = "Scan reads: A fine clue here, the page prints it so"
 rows = {"t-1/1-across": ["A fyne clue here", "A fine clue here", why],
         "t-1/2-across": ["A fyne clue", "A fine clue", why]}
