@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "TIMEBOMB",
    "2-down": "ISADORA",
@@ -49,6 +49,9 @@
    "27-across": "ENTRACTE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +71,34 @@
      }
     ]
    },
-   "solution": "TIMEBOMB"
+   "solution": "TIMEBOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave this egg long enough it'll go off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leave this egg long enough it'll go off",
+       "at": 0,
+       "note": "'egg' is old services slang for an explosive device, and 'go off' means explode rather than turn rotten"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an explosive device set to detonate after a delay, so left alone for long enough it explodes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "egg"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +112,45 @@
     "text": "Name of dancer who is having trouble with Academy",
     "enumeration": "7"
    },
-   "solution": "ISADORA"
+   "solution": "ISADORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name of dancer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 19,
+       "gives": "IS"
+      },
+      {
+       "words": "trouble",
+       "at": 29,
+       "gives": "ADO",
+       "note": "ado is trouble or fuss"
+      },
+      {
+       "words": "Academy",
+       "at": 42,
+       "gives": "RA",
+       "note": "RA is the Royal Academy, the London art institution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dancer is in difficulties with their school.",
+     "definitionFit": "Duncan, the American pioneer of modern dance, had this first name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +164,11 @@
     "text": "Mobile Red units are involved",
     "enumeration": "9"
    },
-   "solution": "EMBROILED"
+   "solution": "EMBROILED",
+   "annotationWithheld": {
+    "why": "Mobile Red units are involved: the answer is an anagram of MOBILE RED, but 'involved' would have to be both the definition and the anagram indicator, and 'units' has no job",
+    "clue": "Mobile Red units are involved"
+   }
   },
   {
    "number": 4,
@@ -110,7 +182,30 @@
     "text": "Angler's more than right to be so stupid?",
     "enumeration": "6"
    },
-   "solution": "OBTUSE"
+   "solution": "OBTUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angler's more than right",
+      "at": 0,
+      "meaning": "'Angler' is a pun on a thing with an angle, here one of more than 90 degrees"
+     },
+     {
+      "text": "so stupid",
+      "at": 31,
+      "meaning": "dull-witted or slow to understand"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In geometry it describes an angle above ninety degrees; of a person it means slow-witted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Angler's"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +229,30 @@
      }
     ]
    },
-   "solution": "BIRDSOFPARADISE"
+   "solution": "BIRDSOFPARADISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brilliant fliers",
+      "at": 0,
+      "meaning": "winged creatures of New Guinea known for their brilliant plumage"
+     },
+     {
+      "text": "the houris",
+      "at": 18,
+      "meaning": "the beautiful maidens of the Muslim heaven, with a slang word for young women in play"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The first are New Guinea species with dazzling plumage; the second are heavenly maidens, 'bird' being British slang for a young woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brilliant"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +266,52 @@
     "text": "Classic sum CBI worked out in metric form",
     "enumeration": "6"
    },
-   "solution": "IAMBIC"
+   "solution": "IAMBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "metric form",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Classic sum",
+       "at": 0,
+       "gives": "IAM",
+       "note": "'sum' is Latin, a classical language, for 'I am'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "worked out",
+         "at": 16,
+         "note": "something worked out has been sorted into a solution, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "CBI",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Confederation of British Industry, the employers' body, has done a fine calculation in metric units.",
+     "walkthrough": "'sum' looks like arithmetic but is a Latin verb; 'worked out' rearranges CBI to BIC.",
+     "definitionFit": "Verse in this metre alternates unstressed and stressed syllables, so 'metric' refers to poetic metre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sum"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +325,56 @@
     "text": "Made deduction in fees initially, then went wrong",
     "enumeration": "8"
    },
-   "solution": "INFERRED"
+   "solution": "INFERRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made deduction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 15,
+       "gives": "IN"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 23,
+         "note": "initially means at the start, so only an opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fees",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "went wrong",
+       "at": 39,
+       "gives": "ERRED",
+       "note": "to have gone wrong is to have erred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone first knocked money off the charges and then blundered.",
+     "definitionFit": "To reach a conclusion by reasoning from evidence is to deduce, here in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deduction"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +388,34 @@
     "text": "Newly arrived Italian creations",
     "enumeration": "7"
    },
-   "solution": "BAMBINI"
+   "solution": "BAMBINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newly arrived Italian creations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Newly arrived Italian creations",
+       "at": 0,
+       "note": "it sounds like fashion just in from Milan, but these arrivals were born, and the word for them is Italian"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Italian word for babies: little people recently born."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creations"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +429,41 @@
     "text": "Study position of Lakeville",
     "enumeration": "9"
    },
-   "solution": "CONSTANCE"
+   "solution": "CONSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lakeville",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word for to study or learn"
+      },
+      {
+       "words": "position",
+       "at": 6,
+       "gives": "STANCE",
+       "note": "a stance is a position or way of standing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to find out where the town of Lakeville is.",
+     "definitionFit": "'Ville' is French for town, and this German town stands on the lake of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +477,49 @@
     "text": "Opening Walker's carriage with doctor inside",
     "enumeration": "6"
    },
-   "solution": "GAMBIT"
+   "solution": "GAMBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 38,
+       "note": "one piece is placed within another, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walker's carriage",
+       "at": 8,
+       "gives": "GAIT",
+       "note": "how a person on foot carries themselves is their gait"
+      },
+      {
+       "words": "doctor",
+       "at": 31,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Walker is opening up a carriage that has a doctor sitting in it.",
+     "walkthrough": "'carriage' is bearing, not a vehicle; 'inside' puts the doctor's degree within it.",
+     "definitionFit": "In chess it is a first-phase manoeuvre, usually sacrificing a pawn for position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +533,46 @@
     "text": "It's a private right if a concubine",
     "enumeration": "8"
    },
-   "solution": "RIFLEMAN"
+   "solution": "RIFLEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a private",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      },
+      {
+       "words": "if",
+       "at": 21,
+       "gives": "IF"
+      },
+      {
+       "words": "a concubine",
+       "at": 24,
+       "gives": "LEMAN",
+       "note": "leman is an archaic word for a lover or mistress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keeping a mistress is presented as a matter of personal privilege.",
+     "walkthrough": "'private' looks like an adjective describing 'right'; it is a noun, the soldier.",
+     "definitionFit": "An ordinary soldier in an infantry regiment armed with long-barrelled guns has this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "private"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +586,46 @@
     "text": "In the Aegean giant firm has deficit with us",
     "enumeration": "8"
    },
-   "solution": "COLOSSUS"
+   "solution": "COLOSSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the Aegean giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "firm",
+       "at": 20,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      },
+      {
+       "words": "deficit",
+       "at": 29,
+       "gives": "LOSS",
+       "note": "a deficit is a loss"
+      },
+      {
+       "words": "us",
+       "at": 42,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge Greek company is running at a shortfall in its dealings with us.",
+     "definitionFit": "The huge statue at Rhodes, an island in that sea, was one of the Seven Wonders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "giant"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +639,60 @@
     "text": "Going round the bend, tries to be awkward and obstructive",
     "enumeration": "6"
    },
-   "solution": "RESIST"
+   "solution": "RESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obstructive",
+      "at": 46,
+      "note": "the clue's 'to be' is understood again here: to be obstructive is a verb phrase"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Going round",
+       "at": 0,
+       "note": "going round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be awkward",
+         "at": 28,
+         "note": "awkward means clumsy or out of shape, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tries",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "the bend",
+       "at": 12,
+       "gives": "S",
+       "note": "the letter S has the shape of a double bend, as in S-bend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone losing their sanity sets out to be difficult and get in the way.",
+     "walkthrough": "'Going round' splits off from 'the bend': RE-IST, the anagram of TRIES from 'to be awkward', surrounds the S.",
+     "definitionFit": "To be obstructive is to oppose or hold out against what others want."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +706,30 @@
     "text": "Timely English successor to Norman build-up",
     "enumeration": "5"
    },
-   "solution": "EARLY"
+   "solution": "EARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timely",
+      "at": 0,
+      "meaning": "in good time, not late"
+     },
+     {
+      "text": "English successor to Norman build-up",
+      "at": 7,
+      "meaning": "the Gothic building style that followed Norman in England is this word plus 'English'"
+     }
+    ],
+    "explanation": {
+     "surface": "An English heir arrives at just the right moment to follow a military accumulation by Normans.",
+     "definitionFit": "Being in good time fits the first; the second names the first Gothic style of English architecture, as in Salisbury Cathedral."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "build-up"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +743,34 @@
     "text": "Magic sword was a mere take-in in the end",
     "enumeration": "9"
    },
-   "solution": "EXCALIBUR"
+   "solution": "EXCALIBUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Magic sword was a mere take-in in the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Magic sword was a mere take-in in the end",
+       "at": 0,
+       "note": "'a mere take-in' seems to mean just a trick, but a mere is a lake, and the lake took the weapon in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "King Arthur's enchanted weapon was finally thrown into the lake, where a hand drew it under."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mere"
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +784,29 @@
     "text": "Love-sickness?",
     "enumeration": "9"
    },
-   "solution": "AFFECTION"
+   "solution": "AFFECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0,
+      "meaning": "fondness or tender feeling"
+     },
+     {
+      "text": "sickness",
+      "at": 5,
+      "meaning": "an old medical sense: a disease or disorder of some part of the body"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Fondness is the everyday sense; the older medical one is a disease or bodily disorder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sickness"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +820,62 @@
     "text": "Taunt Laura heartlessly, cruelly — what a brute!",
     "enumeration": "9"
    },
-   "solution": "TARANTULA"
+   "solution": "TARANTULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a brute",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cruelly",
+       "at": 25,
+       "note": "cruelly suggests rough treatment, so letters are knocked into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Taunt",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartlessly",
+         "at": 12,
+         "note": "without a heart means the central letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Laura",
+         "at": 6,
+         "note": "taken as written before anything is lost"
+        },
+        {
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bully is condemned for mocking Laura without pity.",
+     "walkthrough": "'heartlessly' leaves LARA, and 'cruelly' rearranges TAUNT and LARA together.",
+     "definitionFit": "A brute is a beast, and this is a large hairy spider many find alarming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heartlessly"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +889,30 @@
     "text": "Big blow for a welsher",
     "enumeration": "8"
    },
-   "solution": "LEVANTER"
+   "solution": "LEVANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big blow",
+      "at": 0,
+      "meaning": "a strong easterly wind of the Mediterranean"
+     },
+     {
+      "text": "a welsher",
+      "at": 13,
+      "meaning": "one who runs off without paying gambling debts"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who avoids paying debts suffers a serious setback.",
+     "definitionFit": "One is a strong east wind in the Mediterranean; the other absconds leaving bets unpaid, from the verb 'levant'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +926,54 @@
     "text": "Test eggs Browne sent back for winter feast",
     "enumeration": "9"
    },
-   "solution": "CANDLEMAS"
+   "solution": "CANDLEMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "winter feast",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Test eggs",
+       "at": 0,
+       "gives": "CANDLE",
+       "note": "to candle eggs is to check them by holding them against a light"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sent back",
+         "at": 17,
+         "note": "what is sent back travels the other way, so it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Browne",
+         "at": 10,
+         "gives": "SAM",
+         "note": "Sam Browne was the British officer who gave his name to a military belt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Browne returns some eggs to be tried out for a Christmas banquet.",
+     "walkthrough": "'sent back' turns SAM into MAS.",
+     "definitionFit": "The Christian festival falls on 2 February, when church lights are blessed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "feast"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +987,47 @@
     "text": "Candidate shows his case in midweek",
     "enumeration": "7"
    },
-   "solution": "NOMINEE"
+   "solution": "NOMINEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Candidate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "his case",
+       "at": 16,
+       "gives": "NOM",
+       "note": "NOM is short for nominative, the grammatical case"
+      },
+      {
+       "words": "in",
+       "at": 25,
+       "gives": "IN"
+      },
+      {
+       "words": "midweek",
+       "at": 28,
+       "gives": "EE",
+       "note": "the middle letters of the word 'week' are EE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone standing for office presents their arguments on a Wednesday.",
+     "walkthrough": "'case' is grammatical, and 'midweek' is not Wednesday but the middle of the word 'week'.",
+     "definitionFit": "Someone put forward for election or a post is standing for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +1041,43 @@
     "text": "This fruit is heard to lean down low",
     "enumeration": "5"
    },
-   "solution": "DRUPE"
+   "solution": "DRUPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DRUPE",
+     "indicators": [
+      {
+       "text": "is heard",
+       "at": 11,
+       "note": "what is heard reaches the ear, so a word is taken for its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to lean down low",
+       "at": 20,
+       "gives": "DROOP",
+       "note": "to lean down low is to droop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fruit on a heavy branch can be heard bending towards the ground.",
+     "definitionFit": "Botanists use the word for a fleshy fruit with a stone, such as a plum or cherry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lean"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +1091,58 @@
     "text": "Sensible to have part outside under redevelopment",
     "enumeration": "7"
    },
-   "solution": "PRUDENT"
+   "solution": "PRUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sensible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 22,
+       "note": "one piece lies on the outside and so encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part",
+       "at": 17,
+       "gives": "PT"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "redevelopment",
+         "at": 36,
+         "note": "redevelopment means building again in a new form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "under",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is wise to leave some of the exterior of a building to be rebuilt.",
+     "walkthrough": "'outside' wraps PT round RUDEN, which 'redevelopment' makes from UNDER.",
+     "definitionFit": "Both describe someone who acts with good judgement and care."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1156,47 @@
     "text": "Narrow way, river to island",
     "enumeration": "6"
    },
-   "solution": "STRAIT"
+   "solution": "STRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 7,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street"
+      },
+      {
+       "words": "river",
+       "at": 12,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "island",
+       "at": 21,
+       "gives": "AIT",
+       "note": "an ait is a small island in a river, especially the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slim channel leads by water to an island.",
+     "walkthrough": "'Narrow way' looks like the whole definition, but 'way' is needed for letters.",
+     "definitionFit": "The old adjective means tight or confined, as in the biblical gate and path."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1210,41 @@
     "text": "Writer gets Russian assent to letter",
     "enumeration": "6"
    },
-   "solution": "LAMBDA"
+   "solution": "LAMBDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letter",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "LAMB",
+       "note": "Charles Lamb was the English essayist who wrote as Elia"
+      },
+      {
+       "words": "Russian assent",
+       "at": 12,
+       "gives": "DA",
+       "note": "da is Russian for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author's correspondence wins agreement from Moscow.",
+     "definitionFit": "It is the eleventh character of the Greek alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,6 +1257,41 @@
    "clue": {
     "text": "He fancied Penelope — Ann is out, unfortunately",
     "enumeration": "8"
+   },
+   "solution": "ANTINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He fancied Penelope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfortunately",
+       "at": 34,
+       "note": "unfortunately suggests things have gone wrong, so letters fall into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ann is out",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man keen on Penelope has sadly lost his chance with Ann.",
+     "walkthrough": "'out' looks like the anagram signal, but it is fodder; 'unfortunately' does that work.",
+     "definitionFit": "In Homer's Odyssey he is the most insolent of the suitors courting the absent hero's wife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -427,7 +1306,54 @@
     "text": "Gangsters forbid song to be heard",
     "enumeration": "8"
    },
-   "solution": "BANDITTI"
+   "solution": "BANDITTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gangsters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "forbid",
+       "at": 10,
+       "gives": "BAN",
+       "note": "to forbid something is to ban it"
+      },
+      {
+       "op": "homophone",
+       "spelt": "DITTI",
+       "indicators": [
+        {
+         "text": "to be heard",
+         "at": 22,
+         "note": "something to be heard is for the ear, so a word is taken for its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "song",
+         "at": 17,
+         "gives": "DITTY",
+         "note": "a ditty is a short simple song"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mobsters will not allow a certain tune to be played.",
+     "definitionFit": "An Italian-style plural for armed robbers who work in a band."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "song"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1367,60 @@
     "text": "Charm of a hybrid tea, say",
     "enumeration": "6"
    },
-   "solution": "AMULET"
+   "solution": "AMULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9,
+       "gives": "A"
+      },
+      {
+       "words": "hybrid",
+       "at": 11,
+       "gives": "MULE",
+       "note": "a mule is a cross between a donkey and a horse"
+      },
+      {
+       "op": "homophone",
+       "spelt": "T",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 23,
+         "note": "to say something is to voice it, so a word is taken for its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 18,
+         "gives": "TEA",
+         "note": "the drink, whose name matches that of a single letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admires the appeal of a garden rose, the hybrid tea.",
+     "walkthrough": "The hybrid tea is a rose, so the two words must be split apart; 'say' asks for speech, not an example.",
+     "definitionFit": "It is a small object worn to ward off evil or bring luck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hybrid"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,7 +1434,30 @@
     "text": "Midshipman has some pot!",
     "enumeration": "6"
    },
-   "solution": "REEFER"
+   "solution": "REEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Midshipman",
+      "at": 0,
+      "meaning": "old naval slang, from the junior officer's duty of overseeing the shortening of sail"
+     },
+     {
+      "text": "some pot",
+      "at": 15,
+      "meaning": "pot is cannabis, here rolled into a cigarette"
+     }
+    ],
+    "explanation": {
+     "surface": "A young naval officer is found in possession of cannabis.",
+     "definitionFit": "Naval slang gives the young officer, who attended to the taking in of sails; drug slang gives a cannabis cigarette."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pot"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,7 +1471,41 @@
     "text": "Break in play at centre is wrong",
     "enumeration": "8"
    },
-   "solution": "ENTRACTE"
+   "solution": "ENTRACTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is wrong",
+       "at": 24,
+       "note": "what is wrong is out of its proper order, so letters need moving about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at centre",
+       "at": 14
+      }
+     ]
+    },
+    "spelling": "ENTR'ACTE",
+    "explanation": {
+     "surface": "A pause in a match on the middle of the pitch is a mistake.",
+     "definitionFit": "It is a theatre interval, French for 'between acts'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   }
  ]
 }
