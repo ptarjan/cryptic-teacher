@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "TELEGRAPH",
    "1-down": "TIGERMOTH",
@@ -48,8 +48,18 @@
    "25-down": "RIDGE",
    "26-across": "CHOWDER",
    "27-across": "ARIADNE"
+  },
+  "looked": {
+   "29-across": {
+    "answer": "SILENCERS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,29 @@
     "text": "Communicate daily?",
     "enumeration": "9"
    },
-   "solution": "TELEGRAPH"
+   "solution": "TELEGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Communicate",
+      "at": 0,
+      "meaning": "a verb: to send a message over a distance by wire"
+     },
+     {
+      "text": "daily?",
+      "at": 12,
+      "meaning": "a daily is a newspaper, and this points to one particular British title"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To send a message by wire is to communicate, and the Daily Telegraph is a British national newspaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +115,39 @@
      }
     ]
    },
-   "solution": "TIGERMOTH"
+   "solution": "TIGERMOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 17,
+       "note": "unusual means out of the ordinary, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girth to me",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot or bird looks remarkably fat to the speaker.",
+     "definitionFit": "A brightly patterned winged insect, which also gave its name to a British training biplane."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +161,52 @@
     "text": "Climber uses a spike when ascending",
     "enumeration": "5"
    },
-   "solution": "LIANA"
+   "solution": "LIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when ascending",
+       "at": 21,
+       "note": "in a down clue, ascending means being read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "words": "spike",
+         "at": 15,
+         "gives": "NAIL",
+         "note": "a nail is a metal spike"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer hammers in a piece of gear on the way up.",
+     "walkthrough": "'when ascending' turns A NAIL upside down. The climber is a plant, not a mountaineer.",
+     "definitionFit": "A woody tropical plant that grows up trees in the jungle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Climber"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +220,49 @@
     "text": "Denied making a profit on port",
     "enumeration": "8"
    },
-   "solution": "GAINSAID"
+   "solution": "GAINSAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in a down clue, one piece stands on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a profit",
+       "at": 14,
+       "gives": "GAIN",
+       "note": "a gain is a profit"
+      },
+      {
+       "words": "port",
+       "at": 26,
+       "gives": "SAID",
+       "note": "Port Said is a harbour city in Egypt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wine merchant insisted there had been no money in fortified wine.",
+     "walkthrough": "The port is Egypt's Port Said, not the wine.",
+     "definitionFit": "To contradict a statement is to speak against it and say it is untrue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +276,54 @@
     "text": "Island fish agreement brought up",
     "enumeration": "8"
    },
-   "solution": "ANGLESEY"
+   "solution": "ANGLESEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 7,
+       "gives": "ANGLE",
+       "note": "a verb here: to angle is to fish with a rod and line"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought up",
+         "at": 22,
+         "note": "in a down clue, brought up means written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agreement",
+         "at": 12,
+         "gives": "YES",
+         "note": "saying yes expresses agreement"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treaty over an isle's fishing rights is raised for discussion.",
+     "walkthrough": "'brought up' makes YES into SEY.",
+     "definitionFit": "It lies off the north-west coast of Wales, across the Menai Strait."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +337,28 @@
     "text": "Old poet's Hebrew measures",
     "enumeration": "6"
    },
-   "solution": "HOMERS"
+   "solution": "HOMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old poet's",
+      "at": 0,
+      "meaning": "belonging to the ancient Greek credited with the Iliad and the Odyssey"
+     },
+     {
+      "text": "Hebrew measures",
+      "at": 11,
+      "meaning": "ancient biblical units of capacity"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The epic poet of the Iliad, in the possessive, matches the plural of an ancient Jewish unit of volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +372,61 @@
     "text": "Vital necessity in the middle of Nelson's retreats",
     "enumeration": "5"
    },
-   "solution": "LAIRS"
+   "solution": "LAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retreats",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "the middle of",
+         "at": 19,
+         "note": "only the central letters of a word are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nelson's",
+         "at": 33,
+         "gives": "NELSON",
+         "note": "the admiral's name, taken without its possessive ending"
+        }
+       ]
+      },
+      {
+       "words": "Vital necessity",
+       "at": 0,
+       "gives": "AIR",
+       "note": "air is something we cannot live without"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Admiral Nelson's withdrawals had something essential at their heart.",
+     "walkthrough": "'Retreats' looks like military withdrawals, following the admiral, but means hideaways.",
+     "definitionFit": "Animals' dens, or people's hideaways, are private places to withdraw to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreats"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,7 +440,42 @@
     "text": "Detest a hotel in the resort",
     "enumeration": "6"
    },
-   "solution": "LOATHE"
+   "solution": "LOATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in the resort",
+       "at": 15,
+       "note": "read it as re-sort, so the letters are to be sorted again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hotel",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holidaymaker cannot stand the place where they are staying.",
+     "walkthrough": "'resort' is a holiday town on the surface; read as 're-sort' it rearranges A HOTEL.",
+     "definitionFit": "Both verbs mean to hate intensely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +489,30 @@
     "text": "Off-hand air of player ?",
     "enumeration": "9"
    },
-   "solution": "IMPROMPTU"
+   "solution": "IMPROMPTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off-hand",
+      "at": 0,
+      "meaning": "done on the spur of the moment, without preparation"
+     },
+     {
+      "text": "air of player ?",
+      "at": 9,
+      "meaning": "an air is a tune, and the player is a musician performing a short piece"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something off-hand is improvised, and Schubert and Chopin wrote short piano pieces of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +526,44 @@
     "text": "Meat supplied by post, say",
     "enumeration": "5"
    },
-   "solution": "STEAK"
+   "solution": "STEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STEAK",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 23,
+       "note": "to say a word is to speak it, so go by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "post",
+       "at": 17,
+       "gives": "STAKE",
+       "note": "a stake is a post driven into the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mail-order butcher, perhaps, delivers the joint.",
+     "walkthrough": "The 'post' looks like the mail, but is a wooden stake.",
+     "definitionFit": "A thick slice cut from beef, for example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +577,30 @@
     "text": "Result of jars in bars?",
     "enumeration": "7"
    },
-   "solution": "GRATING"
+   "solution": "GRATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of jars",
+      "at": 0,
+      "meaning": "to jar is to make a harsh, scraping noise, and this is the effect produced"
+     },
+     {
+      "text": "bars?",
+      "at": 18,
+      "meaning": "a framework of metal rods, such as covers a drain or window"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something that jars makes a harsh, rasping sound, and a framework of bars covers a drain or window."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jars"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +620,53 @@
      }
     ]
    },
-   "solution": "MEATPIE"
+   "solution": "MEATPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets eaten ?",
+      "at": 15,
+      "note": "a loose description: it names a thing by what happens to it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "poor suggests badly made, so the letters are put into a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tame",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "bird",
+       "at": 10,
+       "gives": "PIE",
+       "note": "pie is an old name for the magpie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unfortunate pet bird ends up as somebody's dinner.",
+     "walkthrough": "'Poor' rearranges TAME into MEAT. The definition only says what becomes of the dish.",
+     "definitionFit": "A savoury pastry dish is the sort of food that is there to be consumed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +680,47 @@
     "text": "A centre for anglers' requirements in some ways",
     "enumeration": "5"
    },
-   "solution": "ROADS"
+   "solution": "ROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some ways",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "centre for",
+       "at": 2,
+       "note": "being the centre of something means sitting in its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anglers' requirements",
+       "at": 13,
+       "gives": "RODS",
+       "note": "people who fish need rods"
+      },
+      {
+       "words": "A",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop that, in certain respects, caters to people who fish.",
+     "walkthrough": "'centre for' makes A the middle of RODS.",
+     "definitionFit": "A way is a route or street, so several of them are thoroughfares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +734,42 @@
     "text": "The mundane task of fortification ?",
     "enumeration": "9"
    },
-   "solution": "EARTHWORK"
+   "solution": "EARTHWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fortification ?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mundane",
+       "at": 4,
+       "gives": "EARTH",
+       "note": "mundane in its literal sense: of this world, our planet"
+      },
+      {
+       "words": "task",
+       "at": 12,
+       "gives": "WORK",
+       "note": "a task is a piece of work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Building up defences is a dull chore.",
+     "walkthrough": "'Mundane' looks like 'humdrum', but comes from the Latin for world and is taken literally.",
+     "definitionFit": "A bank of piled-up soil was a common military defence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mundane"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +783,39 @@
     "text": "Sketches are rough — lot in use",
     "enumeration": "8"
    },
-   "solution": "OUTLINES"
+   "solution": "OUTLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sketches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rough",
+       "at": 13,
+       "note": "rough suggests disorder, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lot in use",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drawings are only roughly done, yet plenty are being used.",
+     "definitionFit": "Rough drawings showing only the main shape or plan of something."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -285,7 +829,47 @@
     "text": "Game goes to pieces by tee 5",
     "enumeration": "9"
    },
-   "solution": "THREESOME"
+   "solution": "THREESOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes to pieces by",
+       "at": 5,
+       "note": "going to pieces is breaking apart, so the letters are scattered and reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tee",
+       "at": 23
+      },
+      {
+       "words": "5",
+       "at": 27,
+       "gives": "HOMERS",
+       "note": "the number refers to the answer at 5 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer's round falls apart at the fifth hole.",
+     "walkthrough": "The 5 looks like a hole number but sends you to the answer at 5 down; 'goes to pieces by' scrambles it with TEE.",
+     "definitionFit": "In golf it is a match in which one player competes against two others."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +883,44 @@
     "text": "Mark brought back the spinners",
     "enumeration": "4"
    },
-   "solution": "SPOT"
+   "solution": "SPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought back",
+       "at": 5,
+       "note": "something brought back is returned, so it is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spinners",
+       "at": 22,
+       "gives": "TOPS",
+       "note": "tops are toys that spin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Captain Mark recalled the slow bowlers to the attack in a cricket match.",
+     "walkthrough": "The 'spinners' look like cricket's slow bowlers, with Mark their captain; they are toys.",
+     "definitionFit": "A small stain or blemish; a pimple, for example, marks the skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spinners"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +934,59 @@
     "text": "Insipid Hardy character without least variation",
     "enumeration": "9"
    },
-   "solution": "TASTELESS"
+   "solution": "TASTELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insipid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 24,
+       "note": "without in its old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hardy character",
+       "at": 8,
+       "gives": "TESS",
+       "note": "Tess is the heroine of Thomas Hardy's novel Tess of the d'Urbervilles"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variation",
+         "at": 38,
+         "note": "variation means change, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "least",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character in a Thomas Hardy novel is bland and never changes in the slightest.",
+     "walkthrough": "'without' seems to mean 'lacking' but means 'outside', and what it goes round is ASTEL, the result of 'variation'.",
+     "definitionFit": "Insipid food has no flavour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +1000,37 @@
     "text": "Canvas inconsistent with Blue Peter?",
     "enumeration": "8"
    },
-   "solution": "STAYSAIL"
+   "solution": "STAYSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canvas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STAY SAIL",
+     "parts": [
+      {
+       "words": "inconsistent with Blue Peter",
+       "at": 7,
+       "note": "a ship flies the Blue Peter flag when about to leave port, so this is an order to hold back the departure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painting does not match the long-running British children's television programme.",
+     "walkthrough": "Blue Peter is a British children's TV show, but it is named after the flag a ship hoists when ready to depart.",
+     "definitionFit": "Canvas is a term for a ship's sails, and this one is set on a rope supporting the mast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Canvas"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +1044,42 @@
     "text": "Sort of blue that goes quietly red",
     "enumeration": "8"
    },
-   "solution": "PRUSSIAN"
+   "solution": "PRUSSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of blue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quietly",
+       "at": 23,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "red",
+       "at": 31,
+       "gives": "RUSSIAN",
+       "note": "red is a nickname for a Soviet communist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shade of blue discreetly changes colour.",
+     "walkthrough": "Red is not a colour here but a Soviet citizen.",
+     "definitionFit": "The name of a deep blue pigment first made in Berlin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,6 +1092,39 @@
    "clue": {
     "text": "Animal found in marsh areas",
     "enumeration": "4"
+   },
+   "solution": "HARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 7,
+       "note": "the letters wanted can be seen inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marsh areas",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature lives in the wetlands.",
+     "definitionFit": "A long-eared mammal, like a large rabbit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -368,7 +1139,54 @@
     "text": "Move to turn one rider's requirement into others",
     "enumeration": "8"
    },
-   "solution": "STIRRUPS"
+   "solution": "STIRRUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "others",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Move",
+       "at": 0,
+       "gives": "STIR",
+       "note": "to stir is to move"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn",
+         "at": 5,
+         "note": "turning something round has it read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one rider's requirement",
+         "at": 13,
+         "gives": "SPUR",
+         "note": "a spur is worn on a rider's heel to urge the horse on"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scheme for converting one piece of riding kit into several more.",
+     "walkthrough": "'to turn' makes SPUR into RUPS. 'Others' means other things that a rider requires.",
+     "definitionFit": "These foot supports hang from a saddle, so they are further things a rider needs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Move"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1200,42 @@
     "text": "Conductor for Schubert's works, say ?",
     "enumeration": "6"
    },
-   "solution": "LEADER"
+   "solution": "LEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conductor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEADER",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 32,
+       "note": "to say a word is to speak it, so go by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Schubert's works",
+       "at": 14,
+       "gives": "LIEDER",
+       "note": "lieder are German art songs, of which Schubert wrote hundreds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is needed to direct an orchestra through a programme of Schubert.",
+     "definitionFit": "The person directing an orchestra or band is in charge of it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -395,6 +1248,56 @@
    "clue": {
     "text": "Looks amazed if artistes drop it carelessly",
     "enumeration": "6"
+   },
+   "solution": "STARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks amazed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "carelessly",
+       "at": 33,
+       "note": "carelessly means without order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "drop",
+         "at": 25,
+         "note": "to drop something is to let go of it, so some letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artistes",
+         "at": 16
+        },
+        {
+         "words": "it",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An onlooker is stunned when clumsy performers let something fall.",
+     "walkthrough": "'drop' takes I and T out of ARTISTES, and 'carelessly' rearranges what remains.",
+     "definitionFit": "A person who gazes fixedly with wide eyes may well be astonished."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -409,7 +1312,28 @@
     "text": "Now in Scotland, in England soon",
     "enumeration": "9"
    },
-   "solution": "PRESENTLY"
+   "solution": "PRESENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now in Scotland",
+      "at": 0,
+      "meaning": "in Scottish usage the word means at this moment"
+     },
+     {
+      "text": "in England soon",
+      "at": 17,
+      "meaning": "in standard English usage the word means before long"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Scots use the adverb for 'at this moment', while in England it traditionally means 'before long'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1347,29 @@
     "text": "Forwards cards ?",
     "enumeration": "5"
    },
-   "solution": "PACKS"
+   "solution": "PACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forwards",
+      "at": 0,
+      "meaning": "a noun: the groups of rugby players who form the scrum"
+     },
+     {
+      "text": "cards ?",
+      "at": 9,
+      "meaning": "full sets of fifty-two for playing with"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rugby teams' groups of forwards have this name, as do complete decks of playing cards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Forwards"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1383,49 @@
     "text": "Slippery slope for a creditor -look round!",
     "enumeration": "5"
    },
-   "solution": "SCREE"
+   "solution": "SCREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slippery slope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 36,
+       "note": "one piece goes round another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "look",
+       "at": 31,
+       "gives": "SEE",
+       "note": "to see is to look"
+      },
+      {
+       "words": "creditor",
+       "at": 21,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for creditor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lender is warned to watch out before sliding into trouble.",
+     "walkthrough": "The slippery slope is a real hillside, not the figure of speech the creditor suggests.",
+     "definitionFit": "A hillside covered in loose stones slides underfoot as you walk on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Slippery"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1439,47 @@
     "text": "Game bird loses part of crest",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crest",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 10,
+       "note": "to lose something is to be left without it, so some letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Game bird",
+       "at": 0,
+       "gives": "PARTRIDGE",
+       "note": "a partridge is a bird shot for sport"
+      },
+      {
+       "words": "part",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shot-at bird has some of its head feathers missing.",
+     "walkthrough": "'loses part' is literal: PARTRIDGE sheds the letters PART.",
+     "definitionFit": "The long, narrow top of a hill or range of mountains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1493,42 @@
     "text": "Dog gets the foreign fish dish",
     "enumeration": "7"
    },
-   "solution": "CHOWDER"
+   "solution": "CHOWDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish dish",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dog",
+       "at": 0,
+       "gives": "CHOW",
+       "note": "a chow is a thick-coated Chinese breed"
+      },
+      {
+       "words": "the foreign",
+       "at": 9,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lucky pet is served an exotic seafood meal.",
+     "walkthrough": "'Foreign' seems to describe the fish dish, but it goes with 'the'.",
+     "definitionFit": "A thick soup or stew, often made with clams or other seafood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foreign"
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1542,53 @@
     "text": "Cretan princess has song to finish on return",
     "enumeration": "7"
    },
-   "solution": "ARIADNE"
+   "solution": "ARIADNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cretan princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "song",
+       "at": 20,
+       "gives": "ARIA",
+       "note": "an aria is a solo song in an opera"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on return",
+         "at": 35,
+         "note": "returning means coming back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to finish",
+         "at": 25,
+         "gives": "END",
+         "note": "to end is to finish"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal from Crete must complete a musical piece when she gets home.",
+     "walkthrough": "'on return' makes END into DNE.",
+     "definitionFit": "In Greek myth she was the daughter of King Minos of Crete, and helped Theseus escape the labyrinth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -490,10 +1599,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "To direct a ship we need '\"a good man always",
+    "text": "To direct a ship we need a good man always",
     "enumeration": "5"
    },
-   "solution": "STEER"
+   "solution": "STEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To direct a ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a good man",
+       "at": 25,
+       "gives": "ST",
+       "note": "ST is short for saint, a good man"
+      },
+      {
+       "words": "always",
+       "at": 36,
+       "gives": "EER",
+       "note": "e'er is a poetic short form of ever, meaning always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel should only ever have a reliable person at the helm.",
+     "definitionFit": "Turning the wheel or rudder is how a helmsman guides a vessel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -506,6 +1648,34 @@
    "clue": {
     "text": "They minimize reports of killings",
     "enumeration": "9"
+   },
+   "solution": "SILENCERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They minimize reports of killings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They minimize reports of killings",
+       "at": 0,
+       "note": "a report is also the bang of a gun, so these are devices that muffle the noise of a shooting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fitted to a gun, they muffle the bang, or report, when someone is shot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reports"
+    }
    }
   }
  ]
