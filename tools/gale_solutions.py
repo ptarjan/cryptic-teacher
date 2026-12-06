@@ -24,13 +24,13 @@ PRODUCT = {"telegraph": "TGRH", "ftcryptic": "FTHA", "independent": "INDA", "sun
 ORDER = ["telegraph", "ftcryptic", "independent", "sundaytel", "sundaytimes", "times"]
 #: Measured from the solutions the readers took (2026-12-06 gap audit): days from a puzzle to its printed solution.
 FT_FORTNIGHT_FROM = 1995  # the year of the first FT Monday puzzle whose solution ran a fortnight on (1995-05-08)
-SATURDAY_LAGS ={"telegraph": (2, 9), "independent": (7,), "ftcryptic": (7, 14), "times": (2,)}
+SATURDAY_LAGS = {"telegraph": (2, 9), "independent": (7,), "ftcryptic": (7, 14), "times": (2,)}
 
 
 def lags(series, day):
     """The day offsets at which `series`' puzzle of `day` may have its solution printed: the next day's
     issue; a Saturday's the week or fortnight after (the Monday for the dailies); the Sunday papers' a week
-    after; the FT's Monday prize puzzle of 1995-2010 a fortnight on (the first in the 2026-12-06 gap audit is 1995-05-08)."""
+    after; the FT's Monday prize puzzle from 1995 a fortnight on (the first in the 2026-12-06 gap audit is 1995-05-08)."""
     if series in ("sundaytel", "sundaytimes"):
         return (7,)
     if day.weekday() == 5:
