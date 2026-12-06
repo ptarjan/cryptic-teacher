@@ -113,8 +113,10 @@ def rekey(pairs):
     import sharded_table
     from json_merge import dump_lines
     for name in REKEYED_BY_KEY:
-        rows = json.loads(sub(json.dumps(sharded_table.load(name))), object_pairs_hook=unique_keys)
-        sharded_table.save(name, rows)
+        before = sharded_table.load(name)
+        rows = json.loads(sub(json.dumps(before)), object_pairs_hook=unique_keys)
+        moved = {sub(json.dumps(k))[1:-1] for k in before if k.split("/", 1)[0] in pairs}
+        sharded_table.save(name, shown_rows(rows, moved))
     ninas = root / "tools" / "data" / "ninas.json"
     ninas.write_text(dump_lines(json.loads(sub(ninas.read_text(encoding="utf-8")))),
                      encoding="utf-8")
@@ -135,6 +137,26 @@ def rekey(pairs):
         if target is None:
             sys.exit(f"fold_reprints: no puzzle file for {new}, which blog facts moved to")
         blog_store.put(blog_store.sidecar_of(target), blog_store.encode(row))
+
+
+def shown_rows(rows, moved):
+    """`rows` less the `moved` keys (a folded id's rows, now keyed by its
+    original) whose original's file does not show the row's printed clue: the
+    row corrected the folded copy's own scan, and the original's text is
+    another reading that tests/test_source_answer_wrong.py would refuse the
+    row against. The original's clue is left as it is."""
+    import discard_clue_rows
+    import validate_committed
+    shown = {}
+    out = {}
+    for key, row in rows.items():
+        if key in moved:
+            pid, eid = key.split("/", 1)
+            texts = shown.setdefault(pid, discard_clue_rows.shown_texts(pid))
+            if eid not in texts or validate_committed.clue_row_disk_problems(texts[eid], *row):
+                continue
+        out[key] = row
+    return out
 
 
 def unique_keys(pairs):

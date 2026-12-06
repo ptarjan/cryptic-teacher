@@ -99,4 +99,17 @@ try:
 except SystemExit:
     refused = True
 run((("different fix is refused", refused, True),))
+
+# Does a re-keyed source_clue_wrong row stay only where the original's file
+# shows its printed clue, an unmoved row never being judged?
+import discard_clue_rows
+discard_clue_rows.shown_texts = lambda pid: {"1-across": "A fine clue here (5)"}
+why = "Scan reads: A fine clue here, the page prints it so"
+rows = {"t-1/1-across": ["A fyne clue here", "A fine clue here", why],
+        "t-1/2-across": ["A fyne clue", "A fine clue", why]}
+run((
+    ("moved row the file shows is kept", sorted(F.shown_rows({"t-1/1-across": rows["t-1/1-across"]}, {"t-1/1-across"})), ["t-1/1-across"]),
+    ("moved row for another clue text is dropped", F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, {"t-1/2-across"}), {}),
+    ("unmoved row is left", sorted(F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, set())), ["t-1/2-across"]),
+))
 sys.exit(1 if fails else 0)

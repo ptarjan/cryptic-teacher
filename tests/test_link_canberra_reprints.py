@@ -36,8 +36,10 @@ for oid, texts in (("times-1", a), ("times-2", b)):
         index.setdefault(k, set()).add(oid)
 
 check("same clues, punctuation and case differ", L.best_original(puzzle([t.upper() + "." for t in a]), index, counts), "times-1")
-check("half the clues, rest unknown", L.best_original(puzzle(a[:5] + [f"Unseen clue {i} with enough text" for i in range(5)]), index, counts), "times-1")
-check("a fifth shared is refused", L.best_original(puzzle(a[:2] + [f"Unseen clue {i} with enough text" for i in range(8)]), index, counts), None)
+# norm() keeps letters only, so the unseen clues differ by letters, not digits.
+unseen = [f"Unseen clue {w} with enough text" for w in "klmnopqrst"]
+check("half the clues, rest unknown", L.best_original(puzzle(a[:5] + unseen[:5]), index, counts), "times-1")
+check("a fifth shared is refused", L.best_original(puzzle(a[:2] + unseen[:8]), index, counts), None)
 check("no shared clue", L.best_original(puzzle(["Nothing in common with any held clue"]), index, counts), None)
 check("an even split between two originals is refused", L.best_original(puzzle(a[:5] + b[:5]), index, counts), None)
 check("rounds: a re-run folds in the next round",
