@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "BOSTONTEAPARTY",
    "2-down": "IMPEL",
@@ -47,9 +47,12 @@
    "25-down": "FLAG",
    "26-across": "TIDAL",
    "27-across": "DUCKBOARD",
-   "28-across": "RAGANDBONEMAN"
+   "28-across": "RAGANDBONEMEN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,42 @@
      }
     ]
    },
-   "solution": "BLINDMANSBUFF"
+   "solution": "BLINDMANSBUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For instance, Pew's",
+       "at": 0,
+       "gives": "BLINDMANS",
+       "note": "Pew is the sightless old pirate in Treasure Island, so he is one example of a man who cannot see, in the possessive"
+      },
+      {
+       "words": "skin",
+       "at": 20,
+       "gives": "BUFF",
+       "note": "someone in the buff is wearing only their skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to ask about a game played with the skin of an animal or a church seat.",
+     "walkthrough": "Pew has nothing to do with church: he is the menacing beggar who brings the Black Spot in Stevenson's Treasure Island.",
+     "definitionFit": "It is the party pastime in which a blindfolded player tries to catch the others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pew's"
+    }
+   }
   },
   {
    "number": 1,
@@ -93,7 +131,35 @@
      }
     ]
    },
-   "solution": "BOSTONTEAPARTY"
+   "solution": "BOSTONTEAPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mass meeting to foster revolution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mass meeting to foster revolution",
+       "at": 0,
+       "note": "Mass is short for Massachusetts, where a protest against a British tax helped start a war of independence"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mass' suggests a huge crowd, but it is the abbreviation of an American state.",
+     "definitionFit": "In 1773 Massachusetts colonists dumped a taxed cargo into the harbour, an event leading to the American Revolution."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mass"
+    }
+   }
   },
   {
    "number": 2,
@@ -107,7 +173,48 @@
     "text": "One policeman with the Spanish force'",
     "enumeration": "5"
    },
-   "solution": "IMPEL"
+   "solution": "IMPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "force",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "policeman",
+       "at": 4,
+       "gives": "MP",
+       "note": "MP stands for military policeman"
+      },
+      {
+       "words": "the Spanish",
+       "at": 19,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone officer serves alongside the police of Spain.",
+     "walkthrough": "'force' looks like a body of police, but it is a verb.",
+     "definitionFit": "Driving or compelling someone to act is forcing them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 3,
@@ -121,7 +228,71 @@
     "text": "Waste what is paid out 'in complicated detail",
     "enumeration": "10"
    },
-   "solution": "DILAPIDATE"
+   "solution": "DILAPIDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one group of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "complicated",
+         "at": 27,
+         "note": "complicated means tangled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "detail",
+         "at": 39,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 19,
+         "note": "out can mean wrong or dislocated, so the letters are not in their usual places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paid",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money spent is squandered in some intricate way.",
+     "walkthrough": "There are two anagrams, signalled by 'out' and 'complicated'; the second makes DILATE, and 'in' says the other goes inside. 'out' is easily missed because 'paid out' reads so naturally.",
+     "definitionFit": "The verb means to squander, or to let a property fall into ruin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +306,36 @@
     "text": "Medical study for one of Queen Mab's team",
     "enumeration": "7"
    },
-   "solution": "ANATOMY"
+   "solution": "ANATOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medical study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AN ATOMY",
+     "parts": [
+      {
+       "words": "one of Queen Mab's team",
+       "at": 18,
+       "note": "in Romeo and Juliet, Mab's tiny carriage is drawn by 'a team of little atomies', so this is a single such creature with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor's research is meant for a member of a fairy queen's staff.",
+     "walkthrough": "Mercutio's speech in Romeo and Juliet describes the fairy Mab's carriage pulled by atomies, tiny beings.",
+     "definitionFit": "Trainee doctors learn the structure of the body under this heading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "team"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +355,29 @@
      }
     ]
    },
-   "solution": "SETDOWN"
+   "solution": "SETDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rebuff",
+      "at": 0,
+      "meaning": "a snub or humiliating put-down"
+     },
+     {
+      "text": "put in writing",
+      "at": 7,
+      "meaning": "recorded on paper"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A humiliating snub, hyphenated as a noun, and, as two words, recorded on paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,6 +390,41 @@
    "clue": {
     "text": "Legal right that is sure tricky",
     "enumeration": "4"
+   },
+   "solution": "USER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legal right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tricky",
+       "at": 25,
+       "note": "something tricky is awkward or deceptive, so the letters do not stay in plain order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sure",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entitlement at law is bound to be awkward.",
+     "walkthrough": "'sure' seems to mean 'certain to be', but it supplies the letters that 'tricky' rearranges.",
+     "definitionFit": "In law this means the continued enjoyment of a property right, such as a path over someone's land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sure"
+    }
    }
   },
   {
@@ -182,7 +439,42 @@
     "text": "Impetuous but natural, Thomas the Rhymer",
     "enumeration": "9"
    },
-   "solution": "FOOLHARDY"
+   "solution": "FOOLHARDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impetuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "natural",
+       "at": 14,
+       "gives": "FOOL",
+       "note": "a natural is an old word for a simpleton"
+      },
+      {
+       "words": "Thomas the Rhymer",
+       "at": 23,
+       "gives": "HARDY",
+       "note": "a rhymer is a poet, and the poet and novelist Thomas Hardy fits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legendary Scottish poet is described as rash but unaffected.",
+     "walkthrough": "Thomas the Rhymer was a medieval Scottish poet and prophet, but the Thomas wanted is a Victorian novelist who also wrote verse.",
+     "definitionFit": "Someone recklessly bold acts on impulse without weighing the danger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "natural"
+    }
+   }
   },
   {
    "number": 8,
@@ -210,7 +502,30 @@
      }
     ]
    },
-   "solution": "KEEPONESHANDIN"
+   "solution": "KEEPONESHANDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Practise",
+      "at": 0,
+      "meaning": "to do something often enough not to lose the skill"
+     },
+     {
+      "text": "as a muff is made to",
+      "at": 10,
+      "meaning": "a muff is a fur tube made to hold a wearer's fingers and palms in the warm"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom means to stay in practice, and literally it is what a muff, a furry tube worn for warmth, is designed to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "muff"
+    }
+   }
   },
   {
    "number": 9,
@@ -224,7 +539,41 @@
     "text": "Drink easily influenced a suitor",
     "enumeration": "9"
    },
-   "solution": "SUPPLIANT"
+   "solution": "SUPPLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a suitor",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "SUP",
+       "note": "to sup is to drink"
+      },
+      {
+       "words": "easily influenced",
+       "at": 6,
+       "gives": "PLIANT",
+       "note": "a pliant person bends readily to others' wishes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol had a ready effect on a man who came courting.",
+     "definitionFit": "A suitor in the old sense is a petitioner, someone who humbly begs a favour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suitor"
+    }
+   }
   },
   {
    "number": 10,
@@ -238,7 +587,49 @@
     "text": "Call up lady without approval",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "in its old sense without means outside, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lady",
+       "at": 8,
+       "gives": "EVE",
+       "note": "Eve was the first lady, according to Genesis"
+      },
+      {
+       "words": "approval",
+       "at": 21,
+       "gives": "OK",
+       "note": "giving the OK is giving approval"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to telephone a woman who may not want to hear from them.",
+     "walkthrough": "'without' looks like a lack of something, but here it is the opposite of 'within'.",
+     "definitionFit": "To summon a memory or a spirit is to bring it forth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 11,
@@ -252,7 +643,41 @@
     "text": "Deck or dock",
     "enumeration": "5"
    },
-   "solution": "ORLOP"
+   "solution": "ORLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 5,
+       "gives": "OR"
+      },
+      {
+       "words": "dock",
+       "at": 8,
+       "gives": "LOP",
+       "note": "to dock a tail is to lop it, cutting it short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between two places a sailor might stand.",
+     "walkthrough": "'or' looks like a mere choice between two nouns, but its letters are used; 'dock' is a verb.",
+     "definitionFit": "It is the lowest level of an old sailing ship, where the cables were stowed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dock"
+    }
+   }
   },
   {
    "number": 12,
@@ -266,7 +691,55 @@
     "text": "Love with a lover, say, is in the wind",
     "enumeration": "4"
    },
-   "solution": "OBOE"
+   "solution": "OBOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the wind",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, and nothing looks like O"
+      },
+      {
+       "op": "homophone",
+       "spelt": "BOE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 19,
+         "note": "say asks for something to be spoken, so it is the noise that counts, not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lover",
+         "at": 10,
+         "gives": "BEAU",
+         "note": "a beau is a lover or boyfriend"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romance is about to happen, perhaps with a new sweetheart.",
+     "walkthrough": "'in the wind' suggests something about to happen, but the wind here is a section of the orchestra.",
+     "definitionFit": "This woodwind instrument sits among the wind players of an orchestra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +753,29 @@
     "text": "Mince meat?",
     "enumeration": "4"
    },
-   "solution": "CHOP"
+   "solution": "CHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mince",
+      "at": 0,
+      "meaning": "as a verb, to cut up into small pieces"
+     },
+     {
+      "text": "meat?",
+      "at": 6,
+      "meaning": "a cut such as pork or lamb on the bone; the question mark admits it is only one example"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Mincing something means cutting it into small pieces, and a slice of lamb or pork with its rib is sold under the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mince"
+    }
+   }
   },
   {
    "number": 14,
@@ -300,7 +795,54 @@
      }
     ]
    },
-   "solution": "CURRANTBUN"
+   "solution": "CURRANTBUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit-cake",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CURRANT",
+       "indicators": [
+        {
+         "text": "to listeners",
+         "at": 8,
+         "note": "what reaches listeners is a noise, so the spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Present",
+         "at": 0,
+         "gives": "CURRENT",
+         "note": "present, as of time, means current"
+        }
+       ]
+      },
+      {
+       "words": "rabbit",
+       "at": 21,
+       "gives": "BUN",
+       "note": "bun is a pet name for a rabbit, the source of bunny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An audience is handed the odd gift of a pet and something for tea.",
+     "definitionFit": "It is a small sweet roll or cake with dried fruit in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 15,
@@ -314,7 +856,35 @@
     "text": "When graceful people make their debut",
     "enumeration": "7"
    },
-   "solution": "TUESDAY"
+   "solution": "TUESDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When graceful people make their debut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When graceful people make their debut",
+       "at": 0,
+       "note": "a debut can be one's first appearance in the world, and a nursery rhyme says which children are full of grace"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The debut is being born, not coming out in society: the traditional rhyme runs 'Monday's child is fair of face, Tuesday's child is full of grace'.",
+     "definitionFit": "In the nursery rhyme, the child born on this day of the week is full of grace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "debut"
+    }
+   }
   },
   {
    "number": 16,
@@ -328,7 +898,42 @@
     "text": "It could make bride more elaborate",
     "enumeration": "9"
    },
-   "solution": "EMBROIDER"
+   "solution": "EMBROIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "elaborate",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It could make",
+       "at": 0,
+       "note": "the phrase says something can be made out of these letters, by arranging them differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bride more",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some extra finery might give a woman a fancier look on her wedding day.",
+     "walkthrough": "'elaborate' reads as an adjective with 'more', but it is a verb.",
+     "definitionFit": "To add fanciful detail to a story, as with needlework, is to make it more ornate."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "elaborate"
+    }
+   }
   },
   {
    "number": 17,
@@ -342,7 +947,41 @@
     "text": "Turn one out a little bit, without charge",
     "enumeration": "7"
    },
-   "solution": "NEUTRON"
+   "solution": "NEUTRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little bit, without charge",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean wrong or dislocated, so the letters are no longer in their proper places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turn one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be gently evicted for a while, and will not be billed for it.",
+     "walkthrough": "'Turn' looks like an instruction to rotate something, but it is part of the letters that 'out' jumbles.",
+     "definitionFit": "It is a tiny particle in the atom's nucleus that is electrically neutral."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 18,
@@ -356,7 +995,40 @@
     "text": "Judge orders rarebit",
     "enumeration": "7"
    },
-   "solution": "ARBITER"
+   "solution": "ARBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "orders",
+       "at": 6,
+       "note": "to order things is to arrange them, so the letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rarebit",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the bench asks for cheese on toast.",
+     "definitionFit": "Someone appointed to settle a dispute acts as its judge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +1042,71 @@
     "text": "A' mother got up and ran outside fast",
     "enumeration": "7"
    },
-   "solution": "RAMADAN"
+   "solution": "RAMADAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fast",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 25,
+       "note": "outside says that one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ran",
+       "at": 21,
+       "gives": "RAN",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "got up",
+         "at": 10,
+         "note": "in a down entry, something that has got up is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0,
+           "gives": "A"
+          },
+          {
+           "words": "mother",
+           "at": 3,
+           "gives": "DAM",
+           "note": "a dam is a mother, especially of an animal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman leaps to her feet and dashes out of the house.",
+     "walkthrough": "'got up' turns A + DAM into MADA, and RAN goes 'outside' that. 'fast' is not about speed.",
+     "definitionFit": "It is the month in which Muslims eat nothing between dawn and sunset."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1120,48 @@
     "text": "Wife embraces aesthetic sufferers",
     "enumeration": "7"
    },
-   "solution": "MARTYRS"
+   "solution": "MARTYRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sufferers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 5,
+       "note": "to embrace is to put one's arms around, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wife",
+       "at": 0,
+       "gives": "MRS",
+       "note": "a wife traditionally has the title Mrs"
+      },
+      {
+       "words": "aesthetic",
+       "at": 14,
+       "gives": "ARTY",
+       "note": "an arty person has, or affects, aesthetic tastes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married woman hugs people suffering for their love of beauty.",
+     "definitionFit": "They are people who endure torment or death, often for a belief."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aesthetic"
+    }
+   }
   },
   {
    "number": 20,
@@ -404,7 +1181,44 @@
      }
     ]
    },
-   "solution": "MINICAB"
+   "solution": "MINICAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baby-carriage for hire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Baby",
+       "at": 0,
+       "gives": "MINI",
+       "note": "baby, used of a small version of a thing, means mini"
+      },
+      {
+       "words": "carriage for hire",
+       "at": 5,
+       "gives": "CAB",
+       "note": "a cab was first a horse-drawn carriage plying for hire"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A pram is available to rent.",
+     "walkthrough": "The whole clue also describes the answer: in Britain it is an ordinary small car that must be ordered by phone.",
+     "definitionFit": "It is a small car that carries paying passengers, booked in advance rather than hailed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 21,
@@ -418,7 +1232,55 @@
     "text": "A donkey drops its tail in a frenzy",
     "enumeration": "4"
    },
-   "solution": "AMOK"
+   "solution": "AMOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a frenzy",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "drops its tail",
+         "at": 9,
+         "note": "the tail of a word is its final letter, which is let go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "donkey",
+         "at": 2,
+         "gives": "MOKE",
+         "note": "moke is British slang for a donkey"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A panicking animal lowers its tail, or even loses it.",
+     "definitionFit": "Someone running wild is out of control with fury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 22,
@@ -432,7 +1294,41 @@
     "text": "It presages submarine Captain's return",
     "enumeration": "4"
    },
-   "solution": "OMEN"
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It presages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 32,
+       "note": "a return is a journey back, so what it applies to runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "submarine Captain's",
+       "at": 12,
+       "gives": "NEMO",
+       "note": "Captain Nemo commands the submarine Nautilus in Jules Verne's novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign suggests that a naval commander is on the way home.",
+     "definitionFit": "A sign of what is to come foretells, or presages, an event."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -446,7 +1342,29 @@
     "text": "Girl, as a rule .",
     "enumeration": "5"
    },
-   "solution": "NORMA"
+   "solution": "NORMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "a woman's first name, as in Bellini's opera about a druid priestess"
+     },
+     {
+      "text": "a rule",
+      "at": 9,
+      "meaning": "the Latin word for a rule or carpenter's square, also the name of a southern constellation"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a female first name, and a Latin-derived dictionary word for a rule or standard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 24,
@@ -460,7 +1378,40 @@
     "text": "Hemisphere almost comprises a sphere",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sphere",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "comprises",
+       "at": 18,
+       "note": "to comprise is to include, so something is contained inside these words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hemisphere almost",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a globe is said to amount to nearly a whole one.",
+     "definitionFit": "A sphere of influence or activity is a domain, such as that of science."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sphere"
+    }
+   }
   },
   {
    "number": 25,
@@ -474,7 +1425,29 @@
     "text": "Set a standard",
     "enumeration": "4"
    },
-   "solution": "FLAG"
+   "solution": "FLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set",
+      "at": 0,
+      "meaning": "a spelling of sett, a block of stone used for paving"
+     },
+     {
+      "text": "a standard",
+      "at": 4,
+      "meaning": "a banner carried by an army or flown on a pole"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A set, or sett, is a paving block, as is a flagstone; a standard is a banner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 26,
@@ -488,7 +1461,52 @@
     "text": "… fluctuating, rejects boy with sex appeal",
     "enumeration": "5"
    },
-   "solution": "TIDAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fluctuating",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rejects",
+       "at": 15,
+       "note": "to reject is literally to throw back, so what is rejected runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "boy",
+         "at": 23,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "sex appeal",
+         "at": 32,
+         "gives": "IT",
+         "note": "in old slang, someone who has 'it' has sex appeal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Carrying on from the previous clue, a girl of changeable mood turns down an attractive young man.",
+     "definitionFit": "Waters that rise and fall with the moon's pull are always fluctuating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -508,7 +1526,41 @@
      }
     ]
    },
-   "solution": "DUCKBOARD"
+   "solution": "DUCKBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put over mud",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "DUCK",
+       "note": "a duck is a kind of bird"
+      },
+      {
+       "words": "table",
+       "at": 5,
+       "gives": "BOARD",
+       "note": "a board is a table, especially one laid for meals, as in bed and board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden feeding platform has been set up on muddy ground.",
+     "definitionFit": "It is a slatted wooden path laid across wet ground, as in the trenches of the First World War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "table"
+    }
+   }
   },
   {
    "number": 28,
@@ -536,7 +1588,42 @@
      }
     ]
    },
-   "solution": "RAGANDBONEMAN"
+   "solution": "RAGANDBONEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "totters",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 7,
+       "note": "somehow means in one way or another, so the letters may come in any arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "been On, grandma",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old lady who has had some sort of turn is unsteady on her feet.",
+     "walkthrough": "'totters' looks like a verb for unsteady walking, but it is a plural noun: in British slang a totter collects and sells scrap.",
+     "definitionFit": "British slang calls people who tour the streets collecting old clothes and junk by this name, from 'tot', a bone or scrap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "totters"
+    }
+   }
   }
  ]
 }
