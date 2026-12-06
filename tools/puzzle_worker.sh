@@ -949,6 +949,67 @@ worker_look_reopen() {   # id entry...
   return 1
 }
 
+# Commit puzzle $1's file as it stands in the tree (what a second look wrote into
+# it) under subject $2 and body $3; put it back when staging or the commit fails.
+worker_commit_look() {   # id subject body
+  local id="$1" out
+  local -a specs
+  puzzle_specs "$id" specs
+  [ -n "$(git --no-optional-locks status --porcelain -- "${specs[@]}")" ] || return 0
+  index_lock
+  if ! out=$(git add -A -- "${specs[@]}" 2>&1); then
+    git reset -q -- "${specs[@]}"
+    index_unlock
+    alert "$WORKER_JOB could not stage '$2', so $id is put back: $(printf '%s' "$out" | tail -3)"
+    discard_puzzle "$id"
+    return 1
+  fi
+  worker_commit "$2"$'\n\n'"$3" "${specs[@]}" || { discard_puzzle "$id"; return 1; }
+}
+
+# Solve again the lights the second look flagged on the published puzzle $1, its
+# answers left in place (tools/resolve_flagged.py): the lights are blanked in the
+# working tree only and the burn's own solve-and-annotate run (worker_annotate,
+# worker_apply) does the work, its packet showing those lights open with neutral
+# words. What is committed is HEAD's file with a new answer and its new hint only
+# where they hold (agree with every crossing, validate); every other light keeps
+# its answer and hint, and every flagged light is settled, so none is asked
+# twice. A run cut off or refused settles them kept; the media disk away leaves
+# them pending. The puzzle is never committed with a blank light.
+worker_resolve_flagged() {   # id
+  local id="$1" runs sidfile fill log verdict lights rc moved=""
+  runs=$(worker_runs second_look) || return 1
+  sidfile="$runs/$id.sid" fill="$runs/$id.fill"
+  log="$(mktemp "${TMPDIR:-/tmp}/cryptic-resolve.XXXXXX")"
+  verdict="$(mktemp "${TMPDIR:-/tmp}/cryptic-resolve.XXXXXX")"
+  lights=$(python3 tools/resolve_flagged.py begin "$id" 2>/dev/null) || { rm -f "$log" "$verdict"; return 1; }
+  [ -n "$lights" ] || { rm -f "$log" "$verdict"; return 0; }
+  echo "  [$id] second look: solving $lights again, the answers left in place"
+  worker_annotate "$id" "$log" "$sidfile" "Annotate the cryptic crossword $id in this repo, whose clues and answers are in tools/_puzzle_$id.json. Your annotations go in tools/_ann_<ID>.json, which does not exist yet: create it with Write, do not Read it first. Follow tools/annotate_prompt.md exactly (it is your system prompt's appendix; do not open the file), including running 'python3 tools/annotate_check.py <ID>' until it reports clean. Do not commit — the calling script commits." "" "$fill"
+  rc=$?
+  if [ "$rc" -ne 0 ]; then   # cut off: nothing of it ships, the lights stay flagged for another try
+    discard_puzzle "$id"
+    worker_forget "$sidfile"
+    rm -f "$log" "$verdict"
+    return 1
+  fi
+  worker_apply "$id" "$fill" "$log" "$verdict" "$sidfile"
+  rc=$?
+  case $rc in
+    0) moved=$(python3 tools/resolve_flagged.py merge "$id" 2>/dev/null) || { discard_puzzle "$id"; rc=9; } ;;
+    4|5) discard_puzzle "$id"; worker_forget "$sidfile"; rm -f "$log" "$verdict"; return 1 ;;   # the disk is away, or a preamble: pending
+    *) moved=$(python3 tools/resolve_flagged.py keep "$id" 2>/dev/null) || { discard_puzzle "$id"; rc=9; } ;;   # worker_apply put HEAD's file back
+  esac
+  if [ "$rc" -ne 9 ]; then
+    worker_commit_look "$id" "Second look: solved $id's flagged lights again" "Answers left in place; a new answer only where it fits every crossing and its hint validates (solutions.looked). $moved"
+  fi
+  discard_puzzle "$id"   # its rows and the run's leftovers go; the commit holds what ships
+  rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json" "$log" "$verdict"
+  worker_forget "$sidfile"
+  echo "  [$id] second look: ${moved:-nothing settled}"
+  [ "$rc" -ne 9 ]
+}
+
 # The blind second look at puzzles already published (tools/second_look.py ID
 # --sweep): the burn's last stage, behind every other queue, and off unless the
 # file `second_look.py --switch` names exists (checked again before each puzzle,
@@ -957,10 +1018,12 @@ worker_look_reopen() {   # id entry...
 # its answers: what the second solver made of each light goes in the file
 # (solutions.looked, flags included) and is committed, nothing is blanked, since a
 # blank light unpublishes the puzzle. A call that fails leaves the puzzle as it
-# was. At most $1 puzzles a call (CT_SECOND_LOOK_SWEEP_MAX, 30).
+# was. At most $1 puzzles a call (CT_SECOND_LOOK_SWEEP_MAX, 30). Then the
+# flagged lights of published puzzles, this sweep's and the live hook's on
+# re-annotated ones (the second look's log), are solved again
+# (worker_resolve_flagged), at most CT_SECOND_LOOK_RESOLVE_MAX (10) puzzles.
 worker_second_look_sweep() {   # [max]
-  local switch max="${1:-${CT_SECOND_LOOK_SWEEP_MAX:-30}}" id out n=0
-  local -a specs
+  local switch max="${1:-${CT_SECOND_LOOK_SWEEP_MAX:-30}}" id n=0 r=0
   switch=$(python3 tools/second_look.py --switch 2>/dev/null) || return 0
   [ -n "$switch" ] && [ -e "$switch" ] || return 0
   echo "=== second look at published puzzles $(date '+%H:%M') ==="
@@ -968,21 +1031,15 @@ worker_second_look_sweep() {   # [max]
     [ -e "$switch" ] || { echo "second look sweep: its switch is gone, stopping"; break; }
     if declare -F past_deadline >/dev/null && past_deadline; then echo "second look sweep: past the deadline, stopping"; break; fi
     python3 tools/second_look.py "$id" --sweep >/dev/null 2>&1 || true
-    puzzle_specs "$id" specs
-    [ -n "$(git --no-optional-locks status --porcelain -- "${specs[@]}")" ] || continue
-    index_lock
-    if ! out=$(git add -A -- "${specs[@]}" 2>&1); then
-      git reset -q -- "${specs[@]}"
-      index_unlock
-      alert "$WORKER_JOB could not stage the second look at $id, so it is put back: $(printf '%s' "$out" | tail -3)"
-      discard_puzzle "$id"
-      continue
-    fi
-    worker_commit "Second look $id"$'\n\n'"A blind second solve of its cryptic and double definitions, from the clue and crossings alone; its answers stand and the flags are recorded (solutions.looked)." \
-      "${specs[@]}" || discard_puzzle "$id"
-    n=$((n + 1))
+    worker_commit_look "$id" "Second look $id" "A blind second solve of its cryptic and double definitions, from the clue and crossings alone; its answers stand and the flags are recorded (solutions.looked)." && n=$((n + 1))
   done
   echo "second look sweep: $n puzzles looked at"
+  for id in $(python3 tools/resolve_flagged.py --ids "${CT_SECOND_LOOK_RESOLVE_MAX:-10}" 2>/dev/null); do
+    [ -e "$switch" ] || { echo "second look sweep: its switch is gone, stopping"; break; }
+    if declare -F past_deadline >/dev/null && past_deadline; then echo "second look sweep: past the deadline, stopping"; break; fi
+    worker_resolve_flagged "$id" && r=$((r + 1))
+  done
+  echo "second look sweep: $r puzzles' flagged lights solved again"
 }
 
 # What failed in validation log $1: its ERROR lines, or, when a validator that

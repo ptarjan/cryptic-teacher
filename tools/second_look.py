@@ -33,10 +33,12 @@ ships as it is; the light stays unlooked. The log is one JSON line per puzzle in
 The sweep of the published puzzles is the burn's last stage
 (tools/puzzle_worker.sh worker_second_look_sweep, candidates from
 tools/prereset_plan.py --second-look) and stays off until the file named by
-switch_path() exists. A published puzzle keeps its answers: the sweep records
-`looked` and the flags (the log names them) and does not blank a flagged light,
-since a blank light unpublishes the puzzle until it is solved again. Re-solving
-a flagged published light with the puzzle left published is not built.
+switch_path() exists. A published puzzle (published(): HEAD holds every
+answer) is never blanked, by the sweep or by the live hook on a re-annotated
+one: its `looked` and flags are recorded, the log names them (`held`), and its
+answers stay. tools/resolve_flagged.py then solves the flagged lights again
+with the answers in place (the sweep's last step, worker_resolve_flagged): a new
+answer is taken only where it fits every crossing and its hint validates.
 """
 import json
 import os

@@ -202,12 +202,15 @@ def promoted(record, ran):
     return puzzle
 
 
-def reopen(puzzle, ids, ran=None):
-    """`puzzle` with the lights of `ids` blanked and listed in solutions.reopened."""
+def reopen(puzzle, ids, ran=None, force=False):
+    """`puzzle` with the lights of `ids` blanked and listed in solutions.reopened.
+    `force` (tools/resolve_flagged.py, a published puzzle's flagged lights) skips
+    the check that --which lists them: the blank is only in the working file,
+    never committed."""
     if ran is not None:
         puzzle = with_runs_answers(puzzle, ran)
     # What may go back is read off the file the run left, as --which reads it.
-    allowed = set(reopenable(ran if ran is not None else puzzle))
+    allowed = set(ids) if force else set(reopenable(ran if ran is not None else puzzle))
     refused = [i for i in ids if i not in allowed]
     if refused:
         raise SystemExit(f"reopen_answers: {puzzle['id']}: {', '.join(refused)} cannot be "

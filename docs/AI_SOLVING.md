@@ -221,7 +221,13 @@ answers were not yet published. On 08-29 the annotation rules moved from
   its solve is told only that a second solver was unsure or differed and that
   keeping the answer is fine; the second solver's word is never shown, so a
   right answer stands. Each light is looked at once (`solutions.looked`). A
-  call that fails ships the puzzle as it is. `python3 tools/second_look.py
+  call that fails ships the puzzle as it is. A puzzle already published (its
+  committed file has every answer) is never blanked: its flags are recorded and
+  `tools/resolve_flagged.py` solves the flagged lights again with the answers
+  left in place, through the burn's own solve-and-annotate run; a new answer
+  replaces the old, with its hint, only where it fits every crossing and the
+  file validates, and either way the light is settled and never asked again.
+  `python3 tools/second_look.py
   --report` counts lights looked at, flagged, re-solved and changed (old to
   new); the log is `.second_look.jsonl`. The same pass over puzzles already
   published is the burn's last stage (`worker_second_look_sweep`), off unless

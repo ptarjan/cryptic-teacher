@@ -101,6 +101,47 @@ check "with the switch it asks the planner and looks at each candidate, swept" \
 check "a changed puzzle is committed on its own and nothing is reopened" \
   "$(grep -c '^COMMIT Second look' "$calls") $(grep -c '^REOPEN' "$calls")" "2 0"
 
+echo "a published puzzle's flagged lights are solved again, its answers left in place"
+worker_runs() { echo "$d"; }
+BEGIN="12-across" ANNOTATE=0 APPLY=0 MERGE=0
+python3() {
+  echo "python3 $*" >>"$calls"
+  case "$2" in
+    begin) echo "$BEGIN" ;;
+    merge) [ "$MERGE" -ne 0 ] && return 1; echo "changed: 12-across:AAA->BBB"; return 0 ;;
+    keep) echo "changed: "; return 0 ;;
+  esac
+  return 0
+}
+worker_annotate() { echo "ANNOTATE $1 fill=${6:-}" >>"$calls"; return "$ANNOTATE"; }
+worker_apply() { echo "APPLY $1" >>"$calls"; return "$APPLY"; }
+reset; BEGIN="12-across" ANNOTATE=0 APPLY=0 MERGE=0
+worker_resolve_flagged "$id" >"$d/said"
+check "begin, the burn's solve run, apply, then merge" \
+  "$(grep -c '^python3 tools/resolve_flagged.py begin' "$calls") $(grep -c '^ANNOTATE .* fill=.*fill$' "$calls") $(grep -c '^APPLY' "$calls") $(grep -c '^python3 tools/resolve_flagged.py merge' "$calls")" "1 1 1 1"
+check "the merged file is committed, then the tree is put back to it" \
+  "$(grep -c '^COMMIT Second look: solved' "$calls") $(grep -c "^DISCARD $id" "$calls")" "1 1"
+m=$(grep -n '^python3 tools/resolve_flagged.py merge' "$calls" | cut -d: -f1); c=$(grep -n '^COMMIT' "$calls" | cut -d: -f1)
+check "the blank is never committed: the commit comes after the merge" "$([ -n "$m" ] && [ -n "$c" ] && [ "$m" -lt "$c" ] && echo yes)" yes
+reset; BEGIN="12-across" ANNOTATE=0 APPLY=0 MERGE=0; APPLY=1
+worker_resolve_flagged "$id" >"$d/said"
+check "a refused fill settles the lights kept and commits that, not a blank" \
+  "$(grep -c '^python3 tools/resolve_flagged.py keep' "$calls") $(grep -c '^python3 tools/resolve_flagged.py merge' "$calls") $(grep -c '^COMMIT' "$calls")" "1 0 1"
+reset; BEGIN="12-across" ANNOTATE=0 APPLY=0 MERGE=0; APPLY=4
+worker_resolve_flagged "$id" >"$d/said"
+check "the media disk away leaves them pending: nothing settled or committed" \
+  "$(grep -c 'resolve_flagged.py \(keep\|merge\)' "$calls") $(grep -c '^COMMIT' "$calls") $(grep -c "^DISCARD $id" "$calls")" "0 0 1"
+reset; BEGIN="12-across" ANNOTATE=0 APPLY=0 MERGE=0; ANNOTATE=1
+worker_resolve_flagged "$id" >"$d/said"
+check "a run cut off ships nothing, the puzzle is put back" \
+  "$(grep -c '^APPLY' "$calls") $(grep -c '^COMMIT' "$calls") $(grep -c "^DISCARD $id" "$calls")" "0 0 1"
+reset; BEGIN="12-across" ANNOTATE=0 APPLY=0 MERGE=0; MERGE=1
+worker_resolve_flagged "$id" >"$d/said"
+check "a merge that fails commits nothing" "$(grep -c '^COMMIT' "$calls")" 0
+reset; BEGIN="" ANNOTATE=0 APPLY=0 MERGE=0
+worker_resolve_flagged "$id" >"$d/said"
+check "no pending light: no run is bought" "$(grep -c '^ANNOTATE' "$calls")" 0
+
 echo "the burn calls the sweep last, and does not define it"
 check "prereset_backfill.sh calls worker_second_look_sweep once" "$(grep -c '^worker_second_look_sweep' tools/prereset_backfill.sh)" 1
 check "after the dry-run exit" \
