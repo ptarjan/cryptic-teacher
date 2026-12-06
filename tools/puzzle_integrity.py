@@ -1744,17 +1744,26 @@ def check_new_punctuation(old, new, flags):
                           + ": file the reading that prints it right (punctuation.faults)")))
 
 
+#: Puzzles whose page was read and prints one clue on two lights of one list,
+#: each with its own count: {puzzle id: the lights}. book-10093's "One that's
+#: concerned with at least six clubs, perhaps" is (6) CADDIE and (4) SLAM.
+PRINTED_TWICE = {"book-10093": {"1-across", "25-across"}}
+
+
 def check_duplicated_clues(puzzle, flags):
     """An OCR-read puzzle (provenance.OCR_CHANNELS) holds no clue on two
     lights of one list (fetch_puzzle.duplicated_clues, `one_list`), where it
     is a misread that lost the others' clues, unless
-    fetch_puzzle.SOURCE_CLUE_WRONG prints one of them; one clue under ACROSS
+    fetch_puzzle.SOURCE_CLUE_WRONG prints one of them or PRINTED_TWICE says
+    the page prints both; one clue under ACROSS
     and DOWN is printed in each list. Elsewhere each light's clue is served
     as text, and a clue on two lights is the setter's."""
     if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return
     for ids in duplicated_clues(puzzle.get("entries") or [], one_list=True):
         if any(corrected_clue(puzzle.get("id"), i) is not None for i in ids):
+            continue
+        if set(ids) == PRINTED_TWICE.get(puzzle.get("id")):
             continue
         flags.append(("SHAPE", puzzle.get("id"), f"{', '.join(ids)}: one clue read onto "
                       f"{len(ids)} lights, so the others' clues were lost: file it on the light "
