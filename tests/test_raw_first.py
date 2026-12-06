@@ -1,6 +1,6 @@
 """fa.read_stretched_or_raw: a solution crop is read as printed first and as faint_stretch makes it only where lights stay unaccepted,
 by block agreement (up to SURE_BLOCKS), then lights accepted; the two pictures are never mixed or mistaken for each other. The
-RAW_SAMPLE scope, raw_stale and the reason file's due. Recognisers and framings are stubbed: pure."""
+raw_scope, raw_stale and the reason file's due. Recognisers and framings are stubbed: pure."""
 import importlib.util
 import os
 import tempfile
@@ -105,22 +105,14 @@ same("a poor first picture beats a poorer one unread", (["raw"], False), (got[2]
 got = run("no stretch", {"raw": short, "stretched": more}, {"raw": 0.99, "stretched": 0.99}, cut=blank)
 same("a crop the stretch leaves alone is read once, as printed", (["raw"], short[0], False), (got[2], got[0], got[5]))
 
-# --- scope: the Gale FT readings under the stretch alone, a sample of the rest
-
-
-def sampled(n):
-    return fa.raw_sampled("2008-08-27", n)
-
-
-same("the sample is about one page in RAW_SAMPLE", True, 60 <= sum(sampled(n) for n in range(6300)) <= 150)
-same("the same page is sampled every time", sampled(12856), sampled(12856))
-n_in = next(n for n in range(10000, 20000) if sampled(n))
-n_out = next(n for n in range(10000, 20000) if not sampled(n))
-same("a Gale FT read under the stretch is in scope whatever its hash", (True, True), (
-    fa.raw_scope("galeft", "2008-08-27", n_in, True), fa.raw_scope("galeft", "2008-08-27", n_out, True)))
-same("a Gale FT read before it, or another paper's, only if sampled", (True, False, True, False), (
-    fa.raw_scope("galeft", "2008-08-27", n_in, False), fa.raw_scope("galeft", "2008-08-27", n_out, False),
-    fa.raw_scope("galetelegraph", "2008-08-27", n_in, True), fa.raw_scope("galetelegraph", "2008-08-27", n_out, True)))
+# --- scope: every kept reading made without both pictures (no "raw" mark), whatever its paper or hash
+n_in, n_out = 12856, 12857
+fa.CROPS = tmp / "crops"
+(fa.CROPS / "solution_reads").mkdir(parents=True)
+(fa.CROPS / "solution_reads" / "2008-08-27_12856.json").write_text('{"raw": true}')
+(fa.CROPS / "solution_reads" / "2008-08-27_12857.json").write_text('{"faint": true}')
+same("a kept reading with the raw mark is out of scope, one without it or none is in", (False, True, True), (
+    fa.raw_scope("2008-08-27", n_in), fa.raw_scope("2008-08-27", n_out), fa.raw_scope("2008-08-27", 99999)))
 
 refused = {"refused": fa.BLOCKS_REFUSED, "blocks": 0.7, "lights": 30, "accepted": 0}
 same("a grid refused for its blocks is short", True, fa.raw_short(refused))
@@ -130,11 +122,10 @@ same("a whole grid, a grid under the bar not refused, and no stats are not", (Fa
     fa.raw_short(None)))
 
 edition = tmp / "GaleFT2008UKEnglish" / "2008-08-27"
-same("a kept reading refused, read under the stretch, is stale until it is read again", (True, False), (
-    fa.raw_stale({"stats": refused, "faint": True}, edition, n_out), fa.raw_stale({"stats": refused, "faint": True, "raw": True}, edition, n_out)))
+same("a kept reading short of lights is stale until it carries the raw mark, whatever its paper", (True, False, True), (
+    fa.raw_stale({"stats": refused, "faint": True}, edition, n_out), fa.raw_stale({"stats": refused, "faint": True, "raw": True}, edition, n_out),
+    fa.raw_stale({"stats": refused}, tmp / "GaleTelegraph2000UKEnglish" / "2000-01-01", n_in)))
 same("a whole kept reading is not", False, fa.raw_stale({"stats": {"blocks": 1.0, "lights": 3, "accepted": 3}, "faint": True}, edition, n_out))
-same("a kept reading from before the stretch is stale only if sampled", (True, False), (
-    fa.raw_stale({"stats": refused}, edition, n_in), fa.raw_stale({"stats": refused}, edition, n_out)))
 
 # --- the reason file's due
 spec = importlib.util.spec_from_file_location("raw_first", os.path.join(ROOT, "tools", "reasons", "20261231_2359_raw_first.py"))
@@ -154,11 +145,10 @@ try:
     same("a Gale FT grid refused for its blocks, read under the stretch, of a puzzle held short is due", True, bool(mod.due(row(n_out))))
     same("... as is one whose blocks match with a light unaccepted", True, bool(mod.due(
         row(n_out, solution={"blocks": 0.99, "lights": 30, "accepted": 20}))))
-    same("a Gale FT row read before the stretch is due only if sampled", (True, False), (
-        bool(mod.due(row(n_in, read="2026-11-01T00:00:00+00:00"))), bool(mod.due(row(n_out, read="2026-11-01T00:00:00+00:00")))))
-    same("another paper's row only if sampled", (True, False), (
-        bool(mod.due(row(n_in, edition="GaleTelegraph2000UKEnglish/2000-01-01"))),
-        bool(mod.due(row(n_out, edition="GaleTelegraph2000UKEnglish/2000-01-01")))))
+    same("a row of any paper whose kept reading has no raw mark is due, one whose kept reading has it is not", (True, False, True, False), (
+        bool(mod.due(row(n_out, read="2026-11-01T00:00:00+00:00"))), bool(mod.due(row(n_in, read="2026-11-01T00:00:00+00:00"))),
+        bool(mod.due(row(n_out, edition="GaleTelegraph2000UKEnglish/2000-01-01"))),
+        bool(mod.due(row(n_in, edition="GaleTelegraph2000UKEnglish/2000-01-01")))))
     same("a whole grid is not", False, bool(mod.due(row(n_out, solution={"blocks": 1.0, "lights": 30, "accepted": 30}))))
     same("a grid refused for another cause is not", False, bool(mod.due(row(n_out, solution={"refused": "no ink under the heading"}))))
     same("a row read after the push is not", False, bool(mod.due(row(n_out, read="2999-01-01T00:00:00+00:00"))))

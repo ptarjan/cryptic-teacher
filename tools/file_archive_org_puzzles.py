@@ -26478,7 +26478,7 @@ _SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it t
                   "8be6e96f377be368": "432a5818529a9b11",
                   # read_stretched_or_raw (every paper's solution crop read as printed, faint_stretch's picture where that reads better;
                   # was a Gale FT's stretched picture alone): a read of a crop read short or refused for its blocks reads otherwise, due
-                  # once as RAW_FIRST (raw_stale reads such a kept one again, raw_scope); the rest stand.
+                  # once as RAW_FIRST (raw_stale reads such a kept one again); the rest stand.
                   "282105088f7942e0": "432a5818529a9b11"}
 #: {solution key a ledger row holds: the solution_key() whose code reads the same answers}, for a key move
 #: that no pin caught before rows were written under the new key (a pin now would move solution_key()
@@ -26731,23 +26731,14 @@ def reframe_stale(kept):
     return not kept.get("reframed") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
 
 
-#: One page in RAW_SAMPLE of the readings that never read a faint_stretch picture is read again for it (raw_scope), the first ~110 of
-#: the ~6,400 grids short of lights; the Gale FT's read under the stretch alone since REREAD_FT_FAINT (11-15) all are.
-RAW_SAMPLE = 63
-
-
-def raw_sampled(name, number):
-    """Whether solution `number` of edition dir `name` (a kept reading's file stem is name_number) is in the RAW_SAMPLE sample, by its
-    own hash: the same page every time, whatever else is read."""
-    return int(hashlib.sha256(f"{name}_{number}".encode()).hexdigest()[:8], 16) % RAW_SAMPLE == 0
-
-
-def raw_scope(key, name, number, stretched):
-    """Whether a reading short of lights of paper `key`'s solution `number` of edition dir `name` is read again for
-    read_stretched_or_raw: a Gale FT's read under faint_stretch alone (`stretched`: its kept reading has the "faint" mark, its row was
-    read since REREAD_FT_FAINT; the crop as printed is new for it), else the RAW_SAMPLE sample (read the crop as printed before, they gain only
-    the stretched attempt)."""
-    return (key == "galeft" and bool(stretched)) or raw_sampled(name, number)
+def raw_scope(name, number):
+    """Whether solution `number` of edition dir `name` has no kept reading made with both pictures (solved()'s file
+    name_number.json without its "raw" mark, or none): every paper and year alike, a reading short of lights is read again once for
+    read_stretched_or_raw (the crop as printed, then faint_stretch's picture where lights stay unaccepted)."""
+    try:
+        return not json.loads((CROPS / "solution_reads" / f"{name}_{number}.json").read_text()).get("raw")
+    except (OSError, ValueError, AttributeError):
+        return True
 
 
 def raw_short(stats):
@@ -26760,9 +26751,9 @@ def raw_short(stats):
 
 def raw_stale(kept, d, number):
     """Whether solved()'s kept reading `kept` of edition dir `d`'s solution grid `number` was read before the crop as printed was read
-    first and faint_stretch's picture second (no "raw" mark), is raw_short, and is in raw_scope: read again once, the kept code key the
-    same (_SOLVED_PINS)."""
-    return not kept.get("raw") and raw_short(kept.get("stats")) and raw_scope(paper_of(d).key, d.name, number, kept.get("faint"))
+    first and faint_stretch's picture second (no "raw" mark), is raw_short: read again once, the kept code key the
+    same (_SOLVED_PINS). Every paper alike."""
+    return not kept.get("raw") and raw_short(kept.get("stats"))
 
 
 def guessed_stale(kept):
@@ -26945,7 +26936,7 @@ _SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a mi
                 # FT_WINNERS: ft_headings reads the FT prize's winners heading: a scan's heading only, the same read.
                 "6e36558eb67047c5": "26cc0e7582bbd31f",
                 # read_stretched_or_raw: only a crop read short or refused for its blocks reads otherwise, and solved() reads such a kept
-                # one of raw_scope again (raw_stale).
+                # one without the "raw" mark again (raw_stale).
                 "24ed82616fcdc1bd": "a3a5f0012035b095"}
 
 

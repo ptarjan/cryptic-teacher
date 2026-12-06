@@ -12,15 +12,15 @@ counted before the recogniser runs (crop_blocks, ~3 s): a picture whose blocks l
 reading that is whole reads no second picture. Each picture is its own file and every crop cache keys it by its bytes.
 Keys: read_solution's code moved (solution_key raw 66c1c669c58ac5a2 -> 282105088f7942e0, solved's 116f8ece7ff28861 -> 24ed82616fcdc1bd),
 both pinned to the keys they stood at (432a5818529a9b11, a3a5f0012035b095): no row is due by key; scan keys unchanged.
-Due (answers only, solution_fix): a row read before the stamp with a linked solution grid refused for its blocks, or read with its blocks
-matching (SOLUTION_BLOCKS) and a light unaccepted, for a puzzle filed with answers still blank (filed_state; whole puzzles skipped), no
-specific fix due; and either a Gale FT row read since the stretch landed (fa.REREAD_FT_FAINT: the crop as printed is new for it) or one of
-the RAW_SAMPLE sample (~110 pages of the other papers, which read the crop as printed before and gain only the stretched attempt).
-solved() reads such a kept reading again once (raw_stale); the rest of its kept readings stand."""
+Due (answers only, solution_fix; every paper and year, no sample): a row read before the stamp with a linked solution grid refused for
+its blocks, or read with its blocks matching (SOLUTION_BLOCKS) and a light unaccepted, for a puzzle filed with answers still blank
+(filed_state; whole puzzles skipped), no specific fix due, whose kept reading (CROPS/solution_reads) has no "raw" mark: a row may be read
+after an earlier stamp yet keep a reading made before the crop as printed was read (solved() kept it), and a page already read with both
+pictures is not due again. solved() reads such a kept reading again once (raw_stale); the rest of its kept readings stand."""
 from fix_reasons import Reason
 
 TEXT = "solution grid read as printed first and as faint_stretch makes it where lights stay unaccepted, the better reading kept"
-REREAD = "2026-12-06T11:50:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-06T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 
 
 def due(row):
@@ -31,14 +31,12 @@ def due(row):
     paper = fa.paper_of(row.get("edition", ""))
     full = edition_commit.full_row(row) or row
     for r in (row, full):
-        # The verdicts of a read since the stretch landed were read under it alone (a full read's are its own read's).
-        stretched = not fa.scan_queue.read_before(r, fa.scan_queue.when(fa.REREAD_FT_FAINT))
         for v in r.get("verdicts") or ():
             s = v.get("solution")
             if not v.get("solutionFrom") or not v.get("id") or v.get("refused") or not isinstance(s, dict) or not fa.raw_short(s):
                 continue
             name = str(v["solutionFrom"]).split(" leaf ")[0]
-            if not fa.raw_scope(paper.key, name, v.get("number"), stretched):
+            if not fa.raw_scope(name, v.get("number")):
                 continue
             filed = fa.filed_state(fa.filing_series(paper), v.get("number"))
             if filed is not None and not filed[0] and not fa.specific_fix_reason(row):
