@@ -405,6 +405,7 @@ def part4(argv1):
     import fetch_puzzle
     from clue_index import ClueIndex
 
+    ab.renumber = lambda *_a: 0  # the real book's twin list would move position 3
     tmp = Path(argv1) / "twice"
     tmp.mkdir()
     (tmp / "text.txt").write_text("x")

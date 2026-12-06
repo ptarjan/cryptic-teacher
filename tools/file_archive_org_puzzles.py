@@ -40082,7 +40082,7 @@ def vouched_held(pid, entries):
     """{light: held answer} of the `entries`' answers that something besides a grid's reading stands behind,
     which no reading of a grid may drop for not giving it back (a misread filter, a far-lag clear):
     - an annotation: written against the clue's words and this answer, its wordplay and definition built the
-      word (a stale one never reaches disk, fetch_puzzle.drop_stale_annotations);
+      word (a stale one never reaches disk, fetch_puzzle.drop_stale_annotations; an empty one says nothing);
     - a source_answer_wrong row's corrected word for puzzle `pid` (fetch_puzzle.SOURCE_ANSWER_WRONG: evidence
       that settles it, the paper's key or a scan being the wrong one).
     An answer that row lists as served (the wrong word) is vouched by neither. Hand-read lights are the
@@ -40094,7 +40094,7 @@ def vouched_held(pid, entries):
         if not a or len(a) != e.get("length"):
             continue
         served, corrected = (SOURCE_ANSWER_WRONG.get((pid, lid)) or (None, None, None))[:2]
-        if a != served and (a == corrected or isinstance(e.get("annotation"), dict) and e["annotation"]):
+        if a != served and (a == corrected or isinstance(e.get("annotation"), dict) and any(e["annotation"].values())):
             out[lid] = a
     return out
 
