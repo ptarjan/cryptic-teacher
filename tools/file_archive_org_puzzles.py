@@ -41929,8 +41929,13 @@ def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
         return _fill_writeup_blanks(old, new, cells)
     changed = {}
     # A light read by eye off the print (solutions.hand, tools/hand_answers.py) is certain: no reading
-    # changes or drops it.
-    hand = provenance.hand_lights(old)
+    # changes or drops it. So is one holding a source_answer_wrong row's corrected word: the row's evidence says
+    # the print or its scan is the wrong one, and a second misreading of it is no news (ftcryptic-12689 22-down,
+    # WAITER filed over WANDER, reread as WATTER).
+    from fetch_puzzle import SOURCE_ANSWER_WRONG
+    hand = dict(provenance.hand_lights(old))
+    hand.update({lid: None for e in old["entries"] for lid in [entry_id(e)]
+                 if e.get("solution") and (SOURCE_ANSWER_WRONG.get((old.get("id"), lid)) or (None, None))[1] == e["solution"]})
     # A new answer the held crossings back stands aside: the held answer is kept, its letters not the reading's.
     kept = _backed_by_held(old, new, cells, hand)
     for lid, (was, now) in kept.items():

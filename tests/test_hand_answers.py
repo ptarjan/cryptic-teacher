@@ -69,6 +69,20 @@ reading["entries"][2]["solution"] = None
 archive.merge_answers(held, reading, reread=True, drop={"2-down"})
 check("a reread does not drop a hand light", held["entries"][2]["solution"] == "TEA")
 
+# Nor does it change or drop a source_answer_wrong row's corrected word.
+import fetch_puzzle
+held = copy.deepcopy(p)
+del held["solutions"]["hand"]
+fetch_puzzle.SOURCE_ANSWER_WRONG[(held["id"], "2-down")] = ("TIN", "TEA", "test")
+reading = copy.deepcopy(held)
+reading["entries"][2]["solution"] = "TOO"
+archive.merge_answers(held, reading, reread=True)
+check("a reread does not change a corrected answer", held["entries"][2]["solution"] == "TEA")
+reading["entries"][2]["solution"] = None
+archive.merge_answers(held, reading, reread=True, drop={"2-down"})
+check("a reread does not drop a corrected answer", held["entries"][2]["solution"] == "TEA")
+del fetch_puzzle.SOURCE_ANSWER_WRONG[(held["id"], "2-down")]
+
 # A reading's answer that crosses a hand letter on another is not taken.
 other = puzzle()
 other["entries"][0]["solution"] = None
