@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 13 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
   "printed": {
    "5-across": "LAUDER",
    "6-down": "AMPLIFIER",
@@ -35,6 +35,9 @@
    "30-across": "ASSESSES"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +50,57 @@
    "clue": {
     "text": "Not well versed in pretext-almost bewildered",
     "enumeration": "8"
+   },
+   "solution": "INEXPERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not well versed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bewildered",
+       "at": 34,
+       "note": "bewildered means thrown into confusion, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 27,
+         "note": "almost means not quite all, so a final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in pretext",
+         "at": 16,
+         "note": "taken as written"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a clumsy excuse and nearly loses the thread.",
+     "walkthrough": "'almost' takes the last T from IN PRETEXT, and 'bewildered' rearranges INPRETEX. The 'in' looks attached to 'versed' but belongs to the letters being mixed.",
+     "definitionFit": "Someone lacking skill or practice in a subject is unversed in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -58,8 +112,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Do his guards: ly help to supply his winter needs?",
+    "text": "Do his guards help to supply his winter needs?",
     "enumeration": "8"
+   },
+   "solution": "INTERNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do his guards help to supply his winter needs?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "help to supply",
+       "at": 14,
+       "note": "to help supply something is to provide part of it, so the letters lie within a longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter needs",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A prisoner's keepers may or may not see the prisoner through the cold months.",
+     "walkthrough": "The whole clue describes the prisoner, while 'help to supply' shows that the letters run across 'winter needs'.",
+     "definitionFit": "A person held in a wartime camp relies on guards for warmth and food in winter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -71,8 +161,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "The Span: sh give their oath orally? Not here",
+    "text": "The Spanish give their oath orally? Not here",
     "enumeration": "9"
+   },
+   "solution": "ELSEWHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not here",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      },
+      {
+       "op": "homophone",
+       "spelt": "SEWHERE",
+       "indicators": [
+        {
+         "text": "orally",
+         "at": 28,
+         "note": "orally means by mouth, so a word is taken by how it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "give their oath",
+         "at": 12,
+         "gives": "SWEAR",
+         "note": "to give an oath is to swear"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Spain do not make spoken vows in this place.",
+     "definitionFit": "Something in another place is not in this one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -86,6 +224,39 @@
    "clue": {
     "text": "Problem knotting ropes",
     "enumeration": "5"
+   },
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "knotting",
+       "at": 8,
+       "note": "knotting means tangling, so the letters are twisted into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ropes",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A baffling question is a problem that puzzles you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -99,6 +270,46 @@
    "clue": {
     "text": "University greatly fearing loss of it head",
     "enumeration": "7"
+   },
+   "solution": "READING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loss of it head",
+       "at": 27,
+       "note": "losing a head means going without the first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "greatly fearing",
+       "at": 11,
+       "gives": "DREADING",
+       "note": "greatly fearing something is dreading it"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college is terrified that its principal will go.",
+     "walkthrough": "'head' suggests the principal of the university, but 'loss of it head' takes the D off DREADING.",
+     "definitionFit": "The English town of this name, west of London, has a university."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -110,10 +321,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "One praising Harry !",
+    "text": "One praising Harry",
     "enumeration": "6"
    },
-   "solution": "LAUDER"
+   "solution": "LAUDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One praising",
+      "at": 0,
+      "meaning": "a person who extols or pays tribute to others"
+     },
+     {
+      "text": "Harry",
+      "at": 13,
+      "meaning": "Sir Harry, the Scottish music-hall singer of 'Roamin' in the Gloamin''"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To laud is to extol, so this is an extoller; Sir Harry Lauder was a famous Scottish music-hall entertainer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Harry"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +360,60 @@
     "text": "What makes imperial Fascist leader into a big noise?",
     "enumeration": "9"
    },
-   "solution": "AMPLIFIER"
+   "solution": "AMPLIFIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What makes imperial Fascist leader into a big noise?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 5,
+       "note": "makes means fashions something new, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "imperial",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 28,
+         "note": "a leader comes at the front, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fascist",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "How does a dictator with dreams of empire become an important person?",
+     "walkthrough": "'leader' picks F from Fascist, and 'makes' rearranges IMPERIAL and F. The whole clue also describes equipment that would turn a ranting dictator up.",
+     "definitionFit": "It boosts sound electronically, so a dictator speaking through one at a rally becomes very loud."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noise"
+    }
+   }
   },
   {
    "number": 7,
@@ -138,10 +424,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Useless points for US dan",
+    "text": "Useless points for US dandies",
     "enumeration": "5"
    },
-   "solution": "DUDES"
+   "solution": "DUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US dandies",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Useless",
+       "at": 0,
+       "gives": "DUD",
+       "note": "something useless or failing to work is dud"
+      },
+      {
+       "words": "points",
+       "at": 8,
+       "gives": "ES",
+       "note": "E and S are compass points, east and south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smart American dressers are awarded scores of no value.",
+     "definitionFit": "In American slang of the 1880s, these were city fops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +475,54 @@
     "text": "Outstanding design about life maybe",
     "enumeration": "6"
    },
-   "solution": "RELIEF"
+   "solution": "RELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding design",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 19,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 30,
+         "note": "maybe means possibly so, hence one possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "life",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A superb piece of art seems to take life as its subject.",
+     "walkthrough": "'Outstanding' is literal: it stands out from the surface. 'maybe' rearranges LIFE as LIEF.",
+     "definitionFit": "A carved pattern that is raised from its background literally stands out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Outstanding"
+    }
+   }
   },
   {
    "number": 9,
@@ -166,8 +533,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Kind of party' a journalist put on",
+    "text": "Kind of party a journalist put on",
     "enumeration": "6"
+   },
+   "solution": "STAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put on",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kind of party",
+       "at": 0,
+       "gives": "STAG",
+       "note": "a stag party is a bridegroom's men-only night out"
+      },
+      {
+       "words": "a journalist",
+       "at": 14,
+       "gives": "ED",
+       "note": "an editor, ed for short, is a journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter hosted a certain sort of do.",
+     "definitionFit": "A play that was put on was presented in a theatre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -182,7 +584,66 @@
     "text": "Hence ivory, way back on river banks",
     "enumeration": "5"
    },
-   "solution": "TUSKS"
+   "solution": "TUSKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hence ivory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "placed on either side, so some letters stand along the edges of others"
+      },
+      {
+       "text": "banks",
+       "at": 31,
+       "note": "banks lie on both sides of something, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 17,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 13,
+         "gives": "ST",
+         "note": "a way is a street, shortened to ST"
+        }
+       ]
+      },
+      {
+       "words": "river",
+       "at": 25,
+       "gives": "USK",
+       "note": "the Usk is a river in South Wales"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ivory trail leads away along the sides of a river.",
+     "walkthrough": "'back' turns ST into TS, and 'on' and 'banks' place those two letters either side of the Welsh river USK.",
+     "definitionFit": "Elephants' long teeth are where the material comes from: hence, ivory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "banks"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,10 +654,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Does, perversely, Ida plan the directly opposite? 19IS",
+    "text": "Does, perversely, Ida plan to be directly opposite?",
     "enumeration": "9"
    },
-   "solution": "ANTIPODAL"
+   "solution": "ANTIPODAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "directly opposite",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Does, perversely",
+       "at": 0,
+       "note": "acting perversely means behaving contrary to the normal way, so letters fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ida plan to",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ida seems set on being as contrary as possible.",
+     "definitionFit": "Points at the two ends of a diameter of the Earth are as far across from each other as possible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 12,
@@ -209,6 +704,31 @@
    "clue": {
     "text": "Dishing out mead, say? That's worthwhile",
     "enumeration": "9"
+   },
+   "solution": "REWARDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dishing out mead, say",
+      "at": 0,
+      "meaning": "'mead', when said, sounds like 'meed', an old word for a deserved prize, here being handed out"
+     },
+     {
+      "text": "worthwhile",
+      "at": 30,
+      "meaning": "giving satisfaction that repays the effort"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The drink is a decoy: 'say' asks for the sound of 'mead', which is 'meed', a recompense.",
+     "definitionFit": "Giving someone a meed is paying them their due; an activity that brings satisfaction is worth the effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mead"
+    }
    }
   },
   {
@@ -223,7 +743,29 @@
     "text": "Children's edition",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children",
+      "at": 0,
+      "meaning": "offspring, as a will or family tree describes them"
+     },
+     {
+      "text": "edition",
+      "at": 11,
+      "meaning": "one number of a magazine or newspaper"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In law, offspring are a person's issue; a single number of a magazine is one too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "edition"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,7 +779,32 @@
     "text": "\"Soup of the—, beautiful Soup!\" (Carroll)",
     "enumeration": "7"
    },
-   "solution": "EVENING"
+   "solution": "EVENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Soup of the—, beautiful Soup!\" (Carroll)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Soup of the—, beautiful Soup!\" (Carroll)",
+       "at": 0,
+       "note": "a quotation with a gap: the refrain of the Mock Turtle's song in Alice's Adventures in Wonderland"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Mock Turtle's refrain parodies a popular song, 'Star of the Evening', by putting soup in place of the star."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -248,8 +815,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "Might it encourage an crease in what little money have?",
+    "text": "Might it encourage an increase in what little money I have?",
     "enumeration": "9"
+   },
+   "solution": "INCENTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might it encourage an increase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 31,
+       "gives": "IN"
+      },
+      {
+       "words": "what little money",
+       "at": 34,
+       "gives": "CENT",
+       "note": "a cent is a very small sum of money"
+      },
+      {
+       "words": "I have",
+       "at": 52,
+       "gives": "IVE",
+       "note": "I have shortens to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly broke wonders how to grow their savings.",
+     "definitionFit": "Something offered to spur people on, such as a bonus, might encourage greater output."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,6 +869,48 @@
    "clue": {
     "text": "Learner follows what he learns to do? Rubbish",
     "enumeration": "6"
+   },
+   "solution": "DRIVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 8,
+       "note": "follows means comes after, so one part is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what he learns to do",
+       "at": 16,
+       "gives": "DRIVE",
+       "note": "someone with a learner's plate on the car is being taught to drive"
+      },
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the letter on the plate a British learner motorist must display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil's copying of his lessons gets a scornful verdict.",
+     "definitionFit": "Silly, worthless talk is dismissed as rubbish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Learner"
+    }
    }
   },
   {
@@ -277,7 +925,72 @@
     "text": "Perch rising in seven different containers",
     "enumeration": "9"
    },
-   "solution": "ENVELOPES"
+   "solution": "ENVELOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "containers",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 22,
+         "note": "different means changed, so the letters take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seven",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 6,
+         "note": "rising in a down entry means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Perch",
+         "at": 0,
+         "gives": "POLE",
+         "note": "perch and pole are both names for the same old measure of five and a half yards"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fish come up in an assortment of vessels.",
+     "walkthrough": "'Perch' wants to be a fish; it is the old unit of length.",
+     "definitionFit": "Letters are contained in them for posting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Perch"
+    }
+   }
   },
   {
    "number": 18,
@@ -288,10 +1001,71 @@
    },
    "length": 8,
    "clue": {
-    "text": "The: recommend .a change of dress about six",
+    "text": "They recommend a change of dress about six",
     "enumeration": "8"
    },
-   "solution": "ADVISERS"
+   "solution": "ADVISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They recommend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 33,
+         "note": "about means around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "change of",
+           "at": 17,
+           "note": "a change of something is a new version, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dress",
+           "at": 27,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "six",
+         "at": 39,
+         "gives": "VI",
+         "note": "VI is six in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The suggestion is to put on evening clothes at around six o'clock.",
+     "definitionFit": "People who give counsel recommend what to do."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -302,8 +1076,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "eg Laertes failed?",
+    "text": "eg Laertes foiled?",
     "enumeration": "6"
+   },
+   "solution": "FENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eg Laertes foiled?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "eg Laertes foiled?",
+       "at": 0,
+       "note": "foiled does not mean thwarted here: it means equipped with a foil, the light sword, as in the duel with Hamlet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Laertes fights Hamlet in a sword match at the end of Shakespeare's play, so is an example of a swordsman with a foil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foiled"
+    }
    }
   },
   {
@@ -317,6 +1119,48 @@
    "clue": {
     "text": "Corps includes American for administration",
     "enumeration": "6"
+   },
+   "solution": "REGIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "administration",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 6,
+       "note": "includes means contains, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Corps",
+       "at": 0,
+       "gives": "REME",
+       "note": "REME is the British Army's corps of Royal Electrical and Mechanical Engineers"
+      },
+      {
+       "words": "American",
+       "at": 15,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army unit takes on a US recruit to do the paperwork.",
+     "definitionFit": "A government in power, such as a president's, can be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -331,7 +1175,63 @@
     "text": "A river to which poor Verdi came",
     "enumeration": "7"
    },
-   "solution": "ARRIVED"
+   "solution": "ARRIVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "came",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to which",
+       "at": 8,
+       "note": "to which says that something further is attached to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "river",
+       "at": 2,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 17,
+         "note": "poor means in bad shape, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Verdi",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The unfortunate composer reaches a riverbank.",
+     "definitionFit": "Somebody who came has reached the place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 21,
@@ -345,7 +1245,48 @@
     "text": "Stops getting that old thing in the Faculty",
     "enumeration": "7"
    },
-   "solution": "ARRESTS"
+   "solution": "ARRESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means one part is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Faculty",
+       "at": 32,
+       "gives": "ARTS",
+       "note": "Arts is one of the faculties of a university"
+      },
+      {
+       "words": "that old thing",
+       "at": 14,
+       "gives": "RES",
+       "note": "res is the word for 'thing' in Latin, an old language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone prevents an ageing don joining the university staff.",
+     "definitionFit": "To halt a process, such as decay or growth, is to stop it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 22,
@@ -356,8 +1297,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "Scot's come up with a from Greece, of course",
+    "text": "Scot's come up with a letter from Greece, of course",
     "enumeration": "6"
+   },
+   "solution": "SCAMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come up",
+         "at": 7,
+         "note": "come up in a down entry means the letters climb, reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scot's",
+         "at": 0,
+         "gives": "MACS",
+         "note": "a Scot is a Mac, so Scot's gives MACS"
+        }
+       ]
+      },
+      {
+       "words": "a letter from Greece",
+       "at": 20,
+       "gives": "PI",
+       "note": "pi is a letter of the Greek alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Scotland naturally produces mail posted in Athens.",
+     "walkthrough": "'of course' sounds like 'naturally', but it is a course of a meal. 'come up' turns MACS into SCAM.",
+     "definitionFit": "Large prawns, often served in breadcrumbs, can be one part of a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -371,6 +1361,29 @@
    "clue": {
     "text": "Range 66 feet",
     "enumeration": "5"
+   },
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Range",
+      "at": 0,
+      "meaning": "a line of mountains"
+     },
+     {
+      "text": "66 feet",
+      "at": 6,
+      "meaning": "an old surveyor's measure, 22 yards, the length of a cricket pitch"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Linked mountains form a range or chain; as an imperial measure it is 22 yards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Range"
+    }
    }
   },
   {
@@ -382,8 +1395,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Emrattled French town goes to the wall",
+    "text": "Embattled French town goes to the wall",
     "enumeration": "5"
+   },
+   "solution": "ARRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embattled French town",
+      "at": 0,
+      "meaning": "a town in northern France fought over in the First World War, notably in 1917"
+     },
+     {
+      "text": "goes to the wall",
+      "at": 22,
+      "meaning": "it is hung against the side of a room, as with the tapestry that hid Polonius"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The French town saw a major battle in 1917; its name came to mean a tapestry hung on a wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wall"
+    }
    }
   },
   {
@@ -395,10 +1432,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Girl, a bad one, corked a biscuit",
+    "text": "Girl, a bad one, cooked a biscuit",
     "enumeration": "9"
    },
-   "solution": "GARIBALDI"
+   "solution": "GARIBALDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a biscuit",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 17,
+         "note": "cooked means prepared or doctored, so the letters are turned into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Girl, a bad",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty girl does some baking.",
+     "walkthrough": "'bad' tempts you to mix something, but it is part of the mixture; 'cooked' does the work.",
+     "definitionFit": "This British biscuit, a thin one with a layer of currants, is named after the Italian patriot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    }
+   }
   },
   {
    "number": 26,
@@ -411,6 +1494,46 @@
    "clue": {
     "text": "Emblem of endless worry",
     "enumeration": "5"
+   },
+   "solution": "BADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emblem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endless",
+       "at": 10,
+       "note": "endless means lacking an end, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worry",
+       "at": 18,
+       "gives": "BADGER",
+       "note": "to badger someone is to worry or pester them"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A symbol stands for anxiety that never stops.",
+     "walkthrough": "'endless' takes the R off BADGER.",
+     "definitionFit": "A sign worn to show membership or rank is an emblem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -424,6 +1547,49 @@
    "clue": {
     "text": "Man mother's meeting on November 11th",
     "enumeration": "9"
+   },
+   "solution": "MARTINMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "November 11th",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meeting",
+       "at": 13,
+       "note": "meeting means coming together, so two parts touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "MARTIN",
+       "note": "Martin is a man's name"
+      },
+      {
+       "words": "mother's",
+       "at": 4,
+       "gives": "MAS",
+       "note": "ma is mother, so mother's gives MAS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has an appointment with someone's mother on Armistice Day.",
+     "walkthrough": "The date suggests Armistice Day, but an older church festival is wanted.",
+     "definitionFit": "The feast of St Martin falls on this date."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
    }
   },
   {
@@ -437,6 +1603,49 @@
    "clue": {
     "text": "Cheat out of a pound this time",
     "enumeration": "5"
+   },
+   "solution": "DUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this time",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 6,
+       "note": "out of is read as outside of, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheat",
+       "at": 0,
+       "gives": "DUPE",
+       "note": "to cheat someone is to dupe them"
+      },
+      {
+       "words": "a pound",
+       "at": 13,
+       "gives": "L",
+       "note": "L, from the Latin libra, stands for a pound sterling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to swindle someone of a small sum on this occasion.",
+     "walkthrough": "'out of' puts DUPE outside L. 'time' is musical time, not the occasion.",
+     "definitionFit": "In music, two beats to the bar is a kind of time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -448,8 +1657,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fashionable favourites re turn on foot?",
+    "text": "Fashionable favourites return on foot?",
     "enumeration": "6"
+   },
+   "solution": "INSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on foot?",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fashionable",
+       "at": 0,
+       "gives": "IN",
+       "note": "what is fashionable is in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 23,
+         "note": "return means come back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "favourites",
+         "at": 12,
+         "gives": "PETS",
+         "note": "favourites are pets, as in teacher's pets"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stylish popular figures walk home.",
+     "walkthrough": "'return' turns PETS into STEP.",
+     "definitionFit": "The arched upper part between toes and ankle is found on the foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -464,7 +1722,30 @@
     "text": "Jenny's rates?",
     "enumeration": "8"
    },
-   "solution": "ASSESSES"
+   "solution": "ASSESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jenny's",
+      "at": 0,
+      "meaning": "a jenny is a female donkey; imagine a feminine form made with -ess, as in lioness, then more than one of them"
+     },
+     {
+      "text": "rates",
+      "at": 8,
+      "meaning": "judges the value of something"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A female ass might fancifully be an 'assess', so jennies would be several; to rate property is to evaluate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jenny's"
+    }
+   }
   }
  ]
 }
