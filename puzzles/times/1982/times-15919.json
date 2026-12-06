@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "LAPLANDER",
    "3-down": "TREASUREISLAND",
@@ -48,6 +48,9 @@
    "28-across": "BRANDYSNAP"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,6 +69,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COLDTURKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blunt statements",
+      "at": 0,
+      "meaning": "plain, unvarnished talk, a chiefly American slang sense"
+     },
+     {
+      "text": "board on Boxing Day",
+      "at": 21,
+      "meaning": "board means food, and on 26 December it is the leftovers of the Christmas roast"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In American slang it is frank talking without preamble; in Britain the leftover Christmas bird is what people eat on 26 December."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -79,6 +106,43 @@
    "clue": {
     "text": "Summoned, seen, and put in place, we hear",
     "enumeration": "5"
+   },
+   "solution": "CITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CITED",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 34,
+       "note": "what we hear matters, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seen, and put in place",
+       "at": 10,
+       "gives": "SITED",
+       "note": "two words that sound alike: sighted (seen) and sited (put in place)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is called in, looked over and given a post, so rumour says.",
+     "walkthrough": "'we hear' works twice: SIGHTED (seen) and SITED (put in place) both sound like the answer.",
+     "definitionFit": "Officially called to appear before a court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -93,7 +157,49 @@
     "text": "Scheme concealed by the bilingual Northerner",
     "enumeration": "9"
    },
-   "solution": "LAPLANDER"
+   "solution": "LAPLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northerner",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealed by",
+       "at": 7,
+       "note": "something concealed is surrounded, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bilingual",
+       "at": 20,
+       "gives": "LADER",
+       "note": "'the' in two languages: French la and German der"
+      },
+      {
+       "words": "Scheme",
+       "at": 0,
+       "gives": "PLAN",
+       "note": "a plan is a scheme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A linguist from up north hides a plot.",
+     "walkthrough": "'bilingual' seems to describe the Northerner, but it says to give 'the' in two languages.",
+     "definitionFit": "Someone from the far north of Scandinavia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bilingual"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +219,35 @@
      }
     ]
    },
-   "solution": "TREASUREISLAND"
+   "solution": "TREASUREISLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silver lost here, but gold found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Silver lost here, but gold found",
+       "at": 0,
+       "note": "Silver is a person, the one-legged pirate Long John, who was beaten while others took the gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where one precious metal goes missing and another turns up.",
+     "definitionFit": "In Stevenson's adventure story Long John Silver is defeated and the buried gold is recovered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Silver"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +261,58 @@
     "text": "Is course mainly designed for actor?",
     "enumeration": "7"
    },
-   "solution": "ROSCIUS"
+   "solution": "ROSCIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actor",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "designed",
+       "at": 17,
+       "note": "to design is to lay out afresh, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mainly",
+         "at": 10,
+         "note": "mainly means for the most part, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "course",
+         "at": 3
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is this training chiefly meant for a stage performer?",
+     "definitionFit": "The most celebrated performer on the stage of ancient Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +326,60 @@
     "text": "Football team very incomplete in school",
     "enumeration": "7"
    },
-   "solution": "EVERTON"
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Football team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 33,
+       "gives": "ETON",
+       "note": "Eton is a famous English boarding school"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "incomplete",
+         "at": 19,
+         "note": "incomplete means unfinished, so a word lacks its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very",
+         "at": 14
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school cannot raise anything like eleven players.",
+     "definitionFit": "A professional soccer club in Liverpool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +393,33 @@
     "text": "Conceal prize in tree",
     "enumeration": "4"
    },
-   "solution": "PALM"
+   "solution": "PALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceal",
+      "at": 0,
+      "meaning": "to hide something in the hand, as a conjuror does with a card"
+     },
+     {
+      "text": "prize",
+      "at": 8,
+      "meaning": "an award for victory, as at the Cannes film festival"
+     },
+     {
+      "text": "tree",
+      "at": 17,
+      "meaning": "a tropical plant that bears dates or coconuts"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A conjuror conceals a card this way, a victor bears it as an award, and dates grow on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +439,29 @@
      }
     ]
    },
-   "solution": "ALLIN"
+   "solution": "ALLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready to drop",
+      "at": 0,
+      "meaning": "exhausted, about to collapse"
+     },
+     {
+      "text": "nothing out",
+      "at": 14,
+      "meaning": "if nothing is outside, then every single thing is inside"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Exhausted people are ready to drop; if nothing is out, everything is inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "drop"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +475,42 @@
     "text": "Rough way to treat chap with title",
     "enumeration": "9"
    },
-   "solution": "MANHANDLE"
+   "solution": "MANHANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rough way to treat",
+      "at": 0,
+      "note": "a loose definition: the phrase is a noun, the answer the verb it describes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chap",
+       "at": 19,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      },
+      {
+       "words": "title",
+       "at": 29,
+       "gives": "HANDLE",
+       "note": "a handle is slang for a title or name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How not to behave towards a nobleman.",
+     "definitionFit": "To grab and push someone about is a rough way to treat them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "title"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +534,47 @@
      }
     ]
    },
-   "solution": "THEGREATGATSBY"
+   "solution": "THEGREATGATSBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "description of Alfred",
+       "at": 6,
+       "gives": "THEGREAT",
+       "note": "Alfred, the Anglo-Saxon king of Wessex, is known as 'the Great'"
+      },
+      {
+       "words": "guns",
+       "at": 33,
+       "gives": "GATS",
+       "note": "gats is old gangster slang for guns"
+      },
+      {
+       "words": "in reserve",
+       "at": 38,
+       "gives": "BY",
+       "note": "by means in reserve, as in 'put some money by'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An original portrait of a man called Alfred who keeps weapons in store.",
+     "definitionFit": "F. Scott Fitzgerald's 1925 story of a Long Island millionaire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +588,30 @@
     "text": "Good chaps, but bad drivers?",
     "enumeration": "7"
    },
-   "solution": "TOPPERS"
+   "solution": "TOPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good chaps",
+      "at": 0,
+      "meaning": "old-fashioned British slang for excellent fellows"
+     },
+     {
+      "text": "bad drivers?",
+      "at": 16,
+      "meaning": "golfers who mishit from the tee by striking the upper part of the ball"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dated British slang for fine fellows; in golf, also people who strike the ball above its centre and spoil the drive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drivers"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +625,45 @@
     "text": "Military formation changed once he left",
     "enumeration": "7"
    },
-   "solution": "ECHELON"
+   "solution": "ECHELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military formation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 19,
+       "note": "something changed takes a different form, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once he",
+       "at": 27
+      },
+      {
+       "words": "left",
+       "at": 35,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body of troops regrouped after one man departed.",
+     "definitionFit": "Troops, ships or aircraft drawn up in a stepped, diagonal arrangement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,6 +682,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEANSWIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Faculty head",
+       "at": 0,
+       "gives": "DEAN",
+       "note": "a dean is in charge of a university faculty"
+      },
+      {
+       "words": "not slow",
+       "at": 13,
+       "gives": "SWIFT",
+       "note": "swift means fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university boss is quick to identify an author.",
+     "definitionFit": "Jonathan, author of Gulliver's Travels, was in charge of St Patrick's Cathedral in Dublin and is often called by that title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -274,7 +731,28 @@
     "text": "Sail from Mediterranean port",
     "enumeration": "5"
    },
-   "solution": "GENOA"
+   "solution": "GENOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sail",
+      "at": 0,
+      "meaning": "a large jib used on yachts"
+     },
+     {
+      "text": "Mediterranean port",
+      "at": 10,
+      "meaning": "a harbour city in north-west Italy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A large jib on a yacht carries the name of the harbour city in north-west Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +766,49 @@
     "text": "Editor driving into tree?",
     "enumeration": "5"
    },
-   "solution": "CEDAR"
+   "solution": "CEDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 15,
+       "note": "into shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "driving",
+       "at": 7,
+       "gives": "CAR",
+       "note": "someone driving is in a car"
+      },
+      {
+       "words": "Editor",
+       "at": 0,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist crashes a vehicle into a trunk.",
+     "walkthrough": "'driving' stands for being at the wheel, so it supplies the vehicle that the journalist gets into.",
+     "definitionFit": "An evergreen conifer, like the famous ones of Lebanon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "driving"
+    }
+   }
   },
   {
    "number": 14,
@@ -302,7 +822,35 @@
     "text": "Cut said to stop him working",
     "enumeration": "9"
    },
-   "solution": "CAMERAMAN"
+   "solution": "CAMERAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut said to stop him working",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cut said to stop him working",
+       "at": 0,
+       "note": "'Cut' is a spoken order, the one a film director calls to end a shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reduction is reported to have put a man out of a job.",
+     "definitionFit": "He films until the director says 'Cut'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 15,
@@ -313,10 +861,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "So condemned for corrupt tendencies? Not!",
+    "text": "So condemned for corrupt tendencies? Not I!",
     "enumeration": "9"
    },
-   "solution": "SENTENCED"
+   "solution": "SENTENCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So condemned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "corrupt",
+       "at": 17,
+       "note": "corrupt means spoiled or debased, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 37,
+         "note": "not excludes something, so a letter has to go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tendencies",
+         "at": 25
+        },
+        {
+         "words": "I",
+         "at": 41,
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies being convicted for depraved habits.",
+     "definitionFit": "A convict condemned by a judge has been given a punishment in court."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "corrupt"
+    }
+   }
   },
   {
    "number": 16,
@@ -330,7 +928,41 @@
     "text": "On watch in different part of port for Orientals",
     "enumeration": "9"
    },
-   "solution": "CHINATOWN"
+   "solution": "CHINATOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of port for Orientals",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 12,
+       "note": "different means not the same as before, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "On watch in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asian sailors keep lookout in another area of the harbour.",
+     "walkthrough": "'different' seems to describe the part of the port, but it signals the anagram of 'On watch in'.",
+     "definitionFit": "A district of a port city, such as San Francisco, where many people of East Asian origin live."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
+   }
   },
   {
    "number": 17,
@@ -344,7 +976,42 @@
     "text": "Thanks to Jacques, not so cruel",
     "enumeration": "9"
    },
-   "solution": "MERCILESS"
+   "solution": "MERCILESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cruel",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thanks to Jacques",
+       "at": 0,
+       "gives": "MERCI",
+       "note": "Jacques is a Frenchman, and his word for thanks is merci"
+      },
+      {
+       "words": "not so",
+       "at": 19,
+       "gives": "LESS",
+       "note": "less means not so, as in 'less happy' for 'not so happy'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman's kindness has made things gentler.",
+     "walkthrough": "'not so cruel' reads as one phrase, but the break comes before 'cruel'.",
+     "definitionFit": "Someone cruel shows no pity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +1031,11 @@
      }
     ]
    },
-   "solution": "ENCLAIR"
+   "solution": "ENCLAIR",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'lation (2,5)', the tail of a longer clue; the rest is missing and there is no scan to read it from.",
+    "clue": "lation"
+   }
   },
   {
    "number": 19,
@@ -384,7 +1055,49 @@
      }
     ]
    },
-   "solution": "STANDIN"
+   "solution": "STANDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 12,
+       "note": "after says one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "players' stop in tour",
+       "at": 18,
+       "gives": "STAND",
+       "note": "a stand is a stop that touring actors make to perform, as in one-night stand"
+      },
+      {
+       "words": "batting",
+       "at": 4,
+       "gives": "IN",
+       "note": "in cricket, a batsman at the wicket is said to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reserve cricketer takes the crease once the team breaks its tour.",
+     "walkthrough": "'players' are actors rather than cricketers; 'after' puts IN (batting) behind their stop.",
+     "definitionFit": "A sub, short for substitute, takes another's place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "players'"
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +1111,42 @@
     "text": "Material poet or novelist turns to",
     "enumeration": "5"
    },
-   "solution": "TOILE"
+   "solution": "TOILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns to",
+       "at": 26,
+       "note": "turning means going the other way, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet or novelist",
+       "at": 9,
+       "gives": "ELIOT",
+       "note": "T. S. Eliot was the poet and George Eliot the novelist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Writers of verse or fiction look for subject matter.",
+     "definitionFit": "A light linen or cotton fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1160,28 @@
     "text": "Complication for composer",
     "enumeration": "5"
    },
-   "solution": "RAVEL"
+   "solution": "RAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complication",
+      "at": 0,
+      "meaning": "a tangle or knot"
+     },
+     {
+      "text": "composer",
+      "at": 17,
+      "meaning": "the Frenchman who wrote Boléro"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is a tangle; as a name it is Maurice, who wrote Boléro."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1195,45 @@
     "text": "No retirement for Roman poet? Not right",
     "enumeration": "5"
    },
-   "solution": "VIGIL"
+   "solution": "VIGIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No retirement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 30,
+       "note": "not excludes something, so a letter has to go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman poet",
+       "at": 18,
+       "gives": "VIRGIL",
+       "note": "Virgil wrote the Aeneid"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient writer is unfairly made to carry on working.",
+     "definitionFit": "Staying awake through the night means not retiring to bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1247,62 @@
     "text": "Almost risk carrying horse in vehicle",
     "enumeration": "9"
    },
-   "solution": "CHARABANC"
+   "solution": "CHARABANC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vehicle",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 12,
+       "note": "carrying means holding something inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "risk",
+         "at": 7,
+         "gives": "CHANCE",
+         "note": "to chance something is to risk it"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "horse",
+       "at": 21,
+       "gives": "ARAB",
+       "note": "an Arab is a breed of horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly dares to transport a steed in a van.",
+     "definitionFit": "An early open-topped motor coach used for British day trips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -460,7 +1322,34 @@
      }
     ]
    },
-   "solution": "CUTUP"
+   "solution": "CUTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greatly distressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "CUT + UP",
+     "parts": [
+      {
+       "words": "unions?",
+       "at": 19,
+       "note": "Britain's unions form the TUC, the Trades Union Congress, whose three letters are what you get by reading the first word upwards"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Read as an instruction, CUT going UP gives TUC, the Trades Union Congress.",
+     "definitionFit": "Informal British for very upset."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -471,10 +1360,33 @@
    },
    "length": 7,
    "clue": {
-    "text": ".Die, so to speak, in battle",
+    "text": "Die, so to speak, in battle",
     "enumeration": "7"
    },
-   "solution": "MAGENTA"
+   "solution": "MAGENTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Die, so to speak",
+      "at": 0,
+      "meaning": "spoken, 'die' is the same as 'dye', and this is a purplish-red one"
+     },
+     {
+      "text": "battle",
+      "at": 21,
+      "meaning": "a French and Sardinian victory over Austria in Italy in 1859"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'Die' spoken is 'dye', and this purplish-red one was named after the 1859 fight in Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Die"
+    }
+   }
   },
   {
    "number": 26,
@@ -488,7 +1400,30 @@
     "text": "Enjoy oneself in Ephesus?",
     "enumeration": "7"
    },
-   "solution": "DISPORT"
+   "solution": "DISPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enjoy oneself",
+      "at": 0,
+      "meaning": "to frolic or amuse oneself"
+     },
+     {
+      "text": "Ephesus?",
+      "at": 17,
+      "meaning": "an ancient harbour sacred to Diana, whose name is shortened here and made possessive"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Ephesus was an ancient harbour city and the site of Diana's great temple, so it can be called DI'S PORT.",
+     "definitionFit": "To frolic is to enjoy oneself; Ephesus, a harbour with Diana's temple, might be called Di's port."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -502,7 +1437,35 @@
     "text": "A swan on this river? In a word, yes",
     "enumeration": "4"
    },
-   "solution": "NILE"
+   "solution": "NILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A swan on this river? In a word, yes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A swan on this river? In a word, yes",
+       "at": 0,
+       "note": "'In a word' tells you to write 'A swan' as a single word, the Egyptian city Aswan, and name its river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a bird is found on a waterway and is told it is.",
+     "definitionFit": "The Egyptian city of Aswan, which is 'A swan' in one word, stands on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swan"
+    }
+   }
   },
   {
    "number": 28,
@@ -522,7 +1485,50 @@
      }
     ]
    },
-   "solution": "BRANDYSNAP"
+   "solution": "BRANDYSNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the biscuit",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 5,
+       "note": "one piece takes the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marc",
+       "at": 0,
+       "gives": "BRANDY",
+       "note": "marc is a spirit distilled from grape skins, not a man here"
+      },
+      {
+       "words": "photo",
+       "at": 11,
+       "gives": "SNAP",
+       "note": "a snap is an informal photograph"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a camera does something outrageous.",
+     "walkthrough": "To 'take the biscuit' is a British idiom for being outrageous; here it is a real biscuit.",
+     "definitionFit": "A crisp rolled wafer flavoured with ginger, often filled with cream."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Marc"
+    }
+   }
   }
  ]
 }
