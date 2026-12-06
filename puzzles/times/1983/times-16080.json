@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-down": "KINGMAKER",
    "2-down": "NEUTRON",
@@ -46,6 +46,9 @@
    "30-across": "TERROR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,6 +61,34 @@
    "clue": {
     "text": "One had a wife hit the nail on the head",
     "enumeration": "6"
+   },
+   "solution": "KENITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One had a wife hit the nail on the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One had a wife hit the nail on the head",
+       "at": 0,
+       "note": "in the Book of Judges, Jael, wife of Heber, hammered a tent peg through the head of the sleeping general Sisera; the clue wants Heber's tribe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Heber belonged to this biblical tribe, and Jael, whom he married, drove a tent peg through Sisera's skull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nail"
+    }
    }
   },
   {
@@ -69,7 +100,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sandi booked as 'successful draughts player",
+    "text": "Sandi booked as successful draughts player",
     "enumeration": "4-5",
     "separators": [
      {
@@ -78,7 +109,30 @@
      }
     ]
    },
-   "solution": "KINGMAKER"
+   "solution": "KINGMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sandi booked as",
+      "at": 0,
+      "meaning": "Edgar Wallace's 1922 novel about Commissioner Sanders of West Africa, known as Sandi, calls Sanders this in its title"
+     },
+     {
+      "text": "successful draughts player",
+      "at": 16,
+      "meaning": "in draughts (checkers), a piece reaching the far side is crowned"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Edgar Wallace's novel is Sandi the King-Maker, and a good draughts player gets pieces crowned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "booked"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,10 +143,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "This star creates run on 'extra terrestrial materials",
+    "text": "This star creates run on extra-terrestrial materials",
     "enumeration": "7"
    },
-   "solution": "NEUTRON"
+   "solution": "NEUTRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "materials",
+       "at": 43,
+       "note": "materials are raw stuff to be made up into something, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "run on",
+       "at": 18,
+       "note": "taken as written, as anagram fodder"
+      },
+      {
+       "words": "extra-terrestrial",
+       "at": 25,
+       "gives": "ET",
+       "note": "ET is the usual short form, as in the film"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity starts a buying frenzy for stuff from outer space.",
+     "walkthrough": "'materials' marks RUN ON and ET as the stuff to be rearranged.",
+     "definitionFit": "A collapsed, very dense kind of stellar body is named after this particle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,10 +198,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "That artist -so dated!",
+    "text": "O that artist — so dated!",
     "enumeration": "10"
    },
-   "solution": "TRECENTIST"
+   "solution": "TRECENTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O that artist — so dated!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O that artist — so dated!",
+       "at": 0,
+       "note": "'dated' here is labelled with a date and not old-fashioned: the painter's name carries the century they worked in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An Italian painter of the fourteenth century is named from that century's own number, the 1300s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dated"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +242,63 @@
     "text": "A universal international system in 9 fit for artisans",
     "enumeration": "8"
    },
-   "solution": "BANAUSIC"
+   "solution": "BANAUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fit for artisans",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one part is placed within another, which closes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 36,
+       "gives": "BANC",
+       "note": "the solution to 9 down, a word for a judge's bench"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "universal",
+         "at": 2,
+         "gives": "U",
+         "note": "U is the British film certificate for universal, suitable for all"
+        },
+        {
+         "words": "international system",
+         "at": 12,
+         "gives": "SI",
+         "note": "SI is the Système International, the metric system of units"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worldwide scheme run in nine countries suits skilled workers.",
+     "definitionFit": "It comes from the Greek for a mechanic, and describes what suits manual workers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,6 +311,71 @@
    "clue": {
     "text": "Oriental spirit captured in a neat arrangement of these marbles",
     "enumeration": "9"
+   },
+   "solution": "AEGINETAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these marbles",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured in",
+       "at": 16,
+       "note": "a captive is held on both sides, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arrangement",
+         "at": 35,
+         "note": "an arrangement is a new ordering of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a neat",
+         "at": 28,
+         "note": "taken as written, as anagram fodder"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Oriental",
+         "at": 0,
+         "gives": "E",
+         "note": "E is for east or eastern"
+        },
+        {
+         "words": "spirit",
+         "at": 9,
+         "gives": "GIN",
+         "note": "gin is an alcoholic spirit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The soul of the East shows in a tidy display of glass balls.",
+     "walkthrough": "'arrangement' turns A NEAT into AETAN, and 'captured in' puts E and GIN inside it.",
+     "definitionFit": "Sculptures from the Greek island of Aegina, now in Munich, are known by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "marbles"
+    }
    }
   },
   {
@@ -147,7 +390,34 @@
     "text": "Deranged running thus? But nothing wrong with me",
     "enumeration": "4"
    },
-   "solution": "AMOK"
+   "solution": "AMOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deranged running thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM OK",
+     "parts": [
+      {
+       "words": "nothing wrong with me",
+       "at": 27,
+       "note": "someone says they are perfectly well, leaving out the word I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody accused of dashing about like a lunatic insists on being perfectly sane.",
+     "definitionFit": "To run this way is to rush about in a murderous frenzy, the word coming from Malay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -158,10 +428,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fair-visaged, 'one namesake of this king?",
+    "text": "Fair-visaged, one namesake of this king?",
     "enumeration": "7"
    },
-   "solution": "SOLOMON"
+   "solution": "SOLOMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair-visaged, one namesake of this king?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fair-visaged, one namesake of this king?",
+       "at": 0,
+       "note": "two nursery rhymes meet: Monday's child is fair of face, and Grundy was born on a Monday"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The wise biblical king shares a first name with Grundy, born on Monday and therefore fair of face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +470,40 @@
     "text": "Many a goldfish in this castle",
     "enumeration": "5"
    },
-   "solution": "CORFE"
+   "solution": "CORFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this castle",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "a goldfish",
+       "at": 5,
+       "gives": "ORFE",
+       "note": "the orfe is a golden fish kept in ornamental ponds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fortress has plenty of fish swimming in its moat.",
+     "definitionFit": "It is a famous ruined fortress in Dorset, in southern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +517,42 @@
     "text": "Whence justice is dispensed (or money, we hear?)",
     "enumeration": "4"
    },
-   "solution": "BANC"
+   "solution": "BANC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence justice is dispensed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BANC",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 39,
+       "note": "this goes by the ear, so spelling does not matter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 32,
+       "gives": "BANK",
+       "note": "a bank is where money is dispensed, the parenthesis sharing the clue's opening words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is this a place that hands out verdicts, or perhaps cash?",
+     "definitionFit": "It is the law's term for the bench on which judges sit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +566,65 @@
     "text": "Now, some say, a new name for things intuitively perceived",
     "enumeration": "7"
    },
-   "solution": "NOUMENA"
+   "solution": "NOUMENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "things intuitively perceived",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "NOU",
+       "indicators": [
+        {
+         "text": "some say",
+         "at": 5,
+         "note": "this is how certain people pronounce a word, so go by ear and not by spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Now",
+         "at": 0,
+         "gives": "NOW",
+         "note": "some speakers, Scots for instance, make it rhyme with 'too'"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 17,
+         "note": "something new is made over, so the letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 21,
+         "note": "taken as written, as anagram fodder"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People claim there is a fresh term for whatever we grasp by instinct.",
+     "walkthrough": "'some say' is a nod to the Scots pronunciation of 'now', giving NOU; 'new' then turns NAME into MENA.",
+     "definitionFit": "In philosophy, Kant's especially, these are objects known by the mind's intuition and not through the senses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +638,48 @@
     "text": "Cab for Lady Griddlebone's wooer after losing game",
     "enumeration": "7"
    },
-   "solution": "GROWLER"
+   "solution": "GROWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cab",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after losing",
+       "at": 33,
+       "note": "to lose something is to be left without it, so some letters go missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lady Griddlebone's wooer",
+       "at": 8,
+       "gives": "GROWLTIGER",
+       "note": "in T. S. Eliot's Old Possum's Book of Practical Cats, Growltiger courts the Lady Griddlebone"
+      },
+      {
+       "words": "game",
+       "at": 46,
+       "gives": "TIG",
+       "note": "tig is a British name for the children's chasing game tag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor who has been beaten in a match needs a taxi home.",
+     "definitionFit": "This was the Victorian nickname for a four-wheeled hansom's rival, from the noise of its wheels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "losing"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +693,54 @@
     "text": "After drink 'e takes the trail, withered but hanging on",
     "enumeration": "10"
    },
-   "solution": "MARCESCENT"
+   "solution": "MARCESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withered but hanging on",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "what is named next comes second, so this only sets the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 6,
+       "gives": "MARC",
+       "note": "marc is a brandy distilled from grape skins"
+      },
+      {
+       "words": "'e",
+       "at": 12,
+       "gives": "E",
+       "note": "the dropped-aitch 'he' is just this letter"
+      },
+      {
+       "words": "the trail",
+       "at": 21,
+       "gives": "SCENT",
+       "note": "the scent is the trail that hounds follow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fortified by a drink, an exhausted Cockney sets off along the path and refuses to give up.",
+     "definitionFit": "Botanists use it of leaves that die yet stay attached to the plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "withered"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +754,33 @@
     "text": "Self-announced pirate?",
     "enumeration": "4"
    },
-   "solution": "SMEE"
+   "solution": "SMEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-announced pirate?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Self-announced pirate?",
+       "at": 0,
+       "note": "Captain Hook's bosun in Peter Pan, whose name sounds like a clipped way of saying who is at the door"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hook's bosun in Peter Pan has a name that sounds like a visitor's slurred \"it's me\"."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,10 +791,44 @@
    },
    "length": 10,
    "clue": {
-    "text": "It records heights of poet's Tosca, version",
+    "text": "It records heights of poet's Tosca version",
     "enumeration": "10"
    },
-   "solution": "STATOSCOPE"
+   "solution": "STATOSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It records heights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version",
+       "at": 35,
+       "note": "a version is a different form of something, so the letters are recast"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet's Tosca",
+       "at": 22,
+       "note": "taken as written, as anagram fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recording captures the finest moments of a bard's adaptation of Puccini.",
+     "definitionFit": "This sensitive barometer shows small changes of altitude, in aircraft for instance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heights"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +842,34 @@
     "text": "Like the energy one is still lacking",
     "enumeration": "7"
    },
-   "solution": "KINETIC"
+   "solution": "KINETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the energy one is still lacking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the energy one is still lacking",
+       "at": 0,
+       "note": "take 'still' as motionless: anyone who is not moving has none of this type of energy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such energy comes from motion, so a person keeping still has none."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,6 +882,72 @@
    "clue": {
     "text": "Old King caught Joshua's father craftily holding daggers",
     "enumeration": "9"
+   },
+   "solution": "CUNOBELIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "caught",
+       "at": 9,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 41,
+         "note": "to hold something is to have it inside"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "craftily",
+           "at": 32,
+           "note": "craft can be devious, so the letters are handled in a tricky order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Joshua's father",
+           "at": 16,
+           "gives": "NUN",
+           "note": "the Bible calls the leader Joshua son of Nun"
+          }
+         ]
+        },
+        {
+         "words": "daggers",
+         "at": 49,
+         "gives": "OBELI",
+         "note": "obeli are the dagger-shaped marks used in printing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch surprises a patriarch slyly clutching weapons.",
+     "walkthrough": "The daggers are printer's marks, not weapons; 'craftily' makes UNN, which 'holding' wraps round them.",
+     "definitionFit": "He ruled much of southern Britain before the Romans came, and became Shakespeare's Cymbeline."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "daggers"
+    }
    }
   },
   {
@@ -300,7 +962,33 @@
     "text": "No small 11 caused this great disaster",
     "enumeration": "7"
    },
-   "solution": "TITANIC"
+   "solution": "TITANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No small 11 caused this great disaster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No small 11 caused this great disaster",
+       "at": 0,
+       "note": "the solution to 11 across is also a word for a small iceberg; the one in this story was anything but small"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The liner sank in 1912 after striking an iceberg, and the name also means huge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "11"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,10 +999,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Mad character in: church, right talkative bird",
+    "text": "Mad character in church, right talkative bird",
     "enumeration": "9"
    },
-   "solution": "CHATTERER"
+   "solution": "CHATTERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talkative bird",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 17,
+         "gives": "CE",
+         "note": "CE is the Church of England"
+        },
+        {
+         "words": "Mad character",
+         "at": 0,
+         "gives": "HATTER",
+         "note": "the Mad Hatter gives the tea party in Alice in Wonderland"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 25,
+       "gives": "R",
+       "note": "R is for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric in the pews is a real gossip.",
+     "definitionFit": "One who prattles is talkative, and the word also names birds such as the waxwing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1068,35 @@
     "text": "Paul invested therewith?",
     "enumeration": "7"
    },
-   "solution": "ROBESON"
+   "solution": "ROBESON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ROBES ON",
+     "parts": [
+      {
+       "words": "invested therewith",
+       "at": 5,
+       "note": "to invest someone can be to clothe them in ceremonial dress, so they are wearing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did Paul put his money into it?",
+     "definitionFit": "The American bass singer and actor famous for Ol' Man River had this surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "invested"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,8 +1107,30 @@
    },
    "length": 7,
    "clue": {
-    "text": "Richard had parts to play in Wiltshire'",
+    "text": "Richard had parts to play in Wiltshire",
     "enumeration": "7"
+   },
+   "solution": "BURBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Richard had parts to play",
+      "at": 0,
+      "meaning": "the Elizabethan actor who first performed Hamlet, Othello and Lear"
+     },
+     {
+      "text": "in Wiltshire",
+      "at": 26,
+      "meaning": "a village in this English county, near Marlborough"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Richard was Shakespeare's leading actor, and a Wiltshire village bears the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -355,7 +1145,54 @@
     "text": "Like big guns led by King Cole to find her",
     "enumeration": "7"
    },
-   "solution": "NATASHA"
+   "solution": "NATASHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "led by",
+       "at": 14,
+       "note": "whatever leads goes in front, so this sets the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King Cole",
+       "at": 21,
+       "gives": "NAT",
+       "note": "Nat King Cole was the American singer and jazz pianist"
+      },
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like and as both make comparisons"
+      },
+      {
+       "words": "big guns",
+       "at": 5,
+       "gives": "HA",
+       "note": "HA stands for heavy artillery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The old king of the nursery rhyme heads a powerful search party looking for a woman.",
+     "definitionFit": "The pronoun stands for a woman, and this is a Russian female name, as in War and Peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "King"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1206,29 @@
     "text": "Fast horse for sale's sound",
     "enumeration": "7"
    },
-   "solution": "SPANKER"
+   "solution": "SPANKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast horse",
+      "at": 0,
+      "meaning": "a horse that moves along at a smart pace"
+     },
+     {
+      "text": "sale's sound",
+      "at": 15,
+      "meaning": "'sale' said aloud is 'sail', and one type of sail is wanted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a brisk horse; the other is a fore-and-aft sail on a ship's after mast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1242,34 @@
     "text": "So address the Great Man \"tuan\" continuously",
     "enumeration": "4"
    },
-   "solution": "MARO"
+   "solution": "MARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So address the Great Man \"tuan\" continuously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So address the Great Man \"tuan\" continuously",
+       "at": 0,
+       "note": "run 'Man' and 'tuan' together as one word and you have a native of Mantua; the great one is the poet Virgil, and his surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Virgil, born near Mantua, was Publius Vergilius with this as his family name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tuan"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,10 +1280,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Lucia's. operatic alias-right guardian of wisdom's fountain",
+    "text": "Lucia's operatic alias — right guardian of wisdom's fountain",
     "enumeration": "5"
    },
-   "solution": "MIMIR"
+   "solution": "MIMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guardian of wisdom's fountain",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lucia's operatic alias",
+       "at": 0,
+       "gives": "MIMI",
+       "note": "in Puccini's La Bohème the heroine says they call her Mimì, but her name is Lucia"
+      },
+      {
+       "words": "right",
+       "at": 25,
+       "gives": "R",
+       "note": "R is for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lucia's stage name is just the thing for a keeper of a sacred spring.",
+     "walkthrough": "'Lucia' suggests Donizetti's Lucia di Lammermoor, but this is Puccini's seamstress.",
+     "definitionFit": "In Norse myth this giant watched over the well of knowledge, from which Odin drank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,6 +1337,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OBJETSDART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savage's beloved (if second-best) things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Savage's beloved (if second-best) things",
+       "at": 0,
+       "note": "Walter Savage Landor wrote 'Nature I loved, and next to Nature' something else; the clue wants articles of that second kind"
+      }
+     ]
+    },
+    "spelling": "OBJETS D'ART",
+    "explanation": {
+     "definitionFit": "Walter Savage Landor ranked painting and sculpture second in his affections, behind Nature, and these are small pieces of such work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Savage's"
+    }
    }
   },
   {
@@ -429,6 +1379,41 @@
    "clue": {
     "text": "Reverse of healthy place for David's victim",
     "enumeration": "4"
+   },
+   "solution": "ELAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place for David's victim",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reverse of",
+       "at": 0,
+       "note": "the reverse is the opposite direction, so read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "healthy",
+       "at": 11,
+       "gives": "HALE",
+       "note": "hale means fit and well, as in hale and hearty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unwholesome spot awaits whoever David has struck down.",
+     "definitionFit": "Goliath fell to David's sling in this biblical valley."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -440,10 +1425,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "Neglect a thousand-to one possibility",
+    "text": "Neglect a thousand-to-one possibility",
     "enumeration": "4"
    },
-   "solution": "OMIT"
+   "solution": "OMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neglect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibility",
+       "at": 26,
+       "note": "a possibility is one way things might turn out, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thousand",
+       "at": 10,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "to",
+       "at": 19,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ignore something with the longest of odds.",
+     "walkthrough": "'possibility' rearranges M, TO and I.",
+     "definitionFit": "To leave something undone is to neglect it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1488,54 @@
     "text": "Hits object back that's reeking noxiously",
     "enumeration": "7"
    },
-   "solution": "MIASMAL"
+   "solution": "MIASMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reeking noxiously",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 12,
+       "note": "going back means the run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hits",
+         "at": 0,
+         "gives": "LAMS",
+         "note": "to lam someone is to thrash them"
+        },
+        {
+         "words": "object",
+         "at": 5,
+         "gives": "AIM",
+         "note": "an object or aim is a purpose"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strikes back at a foul-smelling thing.",
+     "walkthrough": "'back' turns the whole run LAMSAIM, giving MIASMAL.",
+     "definitionFit": "A miasma is a foul, unhealthy vapour, and this is its adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 28,
@@ -468,8 +1546,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Honor est a aNile, anagrammatically won here",
+    "text": "Honor est a Nilo, anagrammatically won here",
     "enumeration": "7"
+   },
+   "solution": "ABOUKIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honor est a Nilo, anagrammatically won here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Honor est a Nilo, anagrammatically won here",
+       "at": 0,
+       "note": "the Latin, 'honour is from the Nile', rearranges to Horatio Nelson; name the bay where that admiral beat the French in 1798"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nelson won the Battle of the Nile in this Egyptian bay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -484,7 +1588,60 @@
     "text": "Oolite found by line, say, and weight",
     "enumeration": "8"
    },
-   "solution": "ROESTONE"
+   "solution": "ROESTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oolite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found by",
+       "at": 7,
+       "note": "something found by another lies next to it, so the parts sit together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "ROE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 22,
+         "note": "to say is to speak, so a word is taken by ear"
+        }
+       ],
+       "parts": [
+        {
+         "words": "line",
+         "at": 16,
+         "gives": "ROW",
+         "note": "a line of things is a row"
+        }
+       ]
+      },
+      {
+       "words": "weight",
+       "at": 31,
+       "gives": "STONE",
+       "note": "a stone is a British unit of weight, fourteen pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geologist locates a piece of limestone with a measuring line and a weight.",
+     "definitionFit": "This is an old name for limestone made of tiny rounded grains resembling fish eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -498,7 +1655,11 @@
     "text": "Dreaded wolf — one runs by marsh and river",
     "enumeration": "6"
    },
-   "solution": "TERROR"
+   "solution": "TERROR",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Dreaded wolf - one runs by marsh and river'. The wordplay FEN (marsh) + R (river) + I (one) + R (runs) gives FENRIR, the wolf of Norse myth, fitting every crossing; the held answer TERROR has no parse and differs by three letters, so cannot be filed as a typo.",
+    "clue": "Dreaded wolf — one runs by marsh and river"
+   }
   }
  ]
 }
