@@ -15,11 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 5 answers the paper printed",
+  "printed": {
+   "1-across": "BLISS",
+   "2-down": "INNER",
+   "8-down": "NASTY",
+   "20-down": "PANTILE",
+   "27-across": "CHRONICLE"
+  },
   "hand": {
    "20-down": "2026-12-06"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "BAGATELLE",
+    "sure": 98,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "FRENCHMAN",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "GUNPOWDER",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "RETRIEVER",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CASSIUS",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SAMARITAN",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SHOEMAKER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "TRAFFIC",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "CHIEFTAIN",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "FLINTLOCK",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "NADIR",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,10 +100,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's. perfect 'joy for a composer",
+    "text": "It's perfect joy for a composer",
     "enumeration": "5"
    },
-   "solution": "BLISS"
+   "solution": "BLISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfect joy",
+      "at": 5,
+      "meaning": "supreme happiness, as in the state of newly-weds"
+     },
+     {
+      "text": "composer",
+      "at": 23,
+      "meaning": "Sir Arthur, the English musician who wrote A Colour Symphony"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Complete happiness is the everyday noun; Sir Arthur Bliss was a twentieth-century English musician and Master of the Queen's Music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,8 +135,30 @@
    },
    "length": 9,
    "clue": {
-    "text": "A' little music played on board",
+    "text": "A little music played on board",
     "enumeration": "9"
+   },
+   "solution": "BAGATELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little music",
+      "at": 0,
+      "meaning": "a short, light piece, such as Beethoven's Für Elise"
+     },
+     {
+      "text": "played on board",
+      "at": 15,
+      "meaning": "a game in which balls are struck or shot into holes on a table"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a short light piece of music, and also a game in which balls are sent into numbered holes on a board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -60,7 +173,46 @@
     "text": "Meal not started, so this man's not satisfied",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this man's not satisfied",
+      "at": 21,
+      "note": "the word goes before 'man' in a humorous phrase for the stomach or appetite"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not started",
+       "at": 5,
+       "note": "not started means lacking its beginning, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meal",
+       "at": 0,
+       "gives": "DINNER",
+       "note": "dinner is a meal"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is hungry and cross because the meal has not begun.",
+     "walkthrough": "'Not started' takes the D off DINNER. The 'man' is the 'inner man', a humorous name for the stomach, which goes hungry.",
+     "definitionFit": "The 'inner man' is a jocular phrase for the stomach, unsatisfied when there is no food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -73,6 +225,35 @@
    "clue": {
     "text": "A representative of the cycle factory ?",
     "enumeration": "9"
+   },
+   "solution": "SPOKESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A representative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SPOKES MAN",
+     "parts": [
+      {
+       "words": "of the cycle factory",
+       "at": 17,
+       "note": "someone employed there might make the wires that run from hub to rim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bicycle works has sent someone to speak for it.",
+     "definitionFit": "Someone who speaks on behalf of a group represents it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -84,8 +265,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Country-dweller we accuse of. unauthorized absenteeism",
+    "text": "Country-dweller we accuse of unauthorized absenteeism",
     "enumeration": "9"
+   },
+   "solution": "FRENCHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country-dweller we accuse of unauthorized absenteeism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Country-dweller we accuse of unauthorized absenteeism",
+       "at": 0,
+       "note": "not a rustic: someone living in a particular country, whose nation the British link by name with slipping away without permission"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Country-dweller' suggests a farmer, but the country is a nation. 'We' are the British, who call going off without permission 'taking French leave'.",
+     "definitionFit": "The English phrase 'French leave' for absence without permission blames it on the people of France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Country-dweller"
+    }
    }
   },
   {
@@ -99,6 +308,42 @@
    "clue": {
     "text": "Bowman a proverbially fit type ? Right",
     "enumeration": "7"
+   },
+   "solution": "FIDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a proverbially fit type",
+       "at": 7,
+       "gives": "FIDDLE",
+       "note": "the saying for someone in good health is 'fit as a fiddle'"
+      },
+      {
+       "words": "Right",
+       "at": 33,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archer is being sized up as a man in fine physical shape.",
+     "walkthrough": "'Bowman' suggests an archer, but this bow is drawn across strings.",
+     "definitionFit": "A violinist plays with a bow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bowman"
+    }
    }
   },
   {
@@ -112,6 +357,49 @@
    "clue": {
     "text": "Deserter in Farrar's book, capricious in behaviour",
     "enumeration": "7"
+   },
+   "solution": "ERRATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capricious in behaviour",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "pick": 1,
+       "note": "in means within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Farrar's book",
+       "at": 12,
+       "gives": "ERIC",
+       "note": "Eric, or, Little by Little is a Victorian school story by F. W. Farrar"
+      },
+      {
+       "words": "Deserter",
+       "at": 0,
+       "gives": "RAT",
+       "note": "a rat is someone who deserts their side, as rats leave a sinking ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runaway character in a Victorian novel behaves unpredictably.",
+     "definitionFit": "Someone unpredictable and inconsistent behaves by whim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -125,6 +413,41 @@
    "clue": {
     "text": "Provide for some intricate recipes",
     "enumeration": "5"
+   },
+   "solution": "CATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 12,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intricate recipes",
+       "at": 17,
+       "gives": "CATER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cookery writer is asked to include a few complicated dishes.",
+     "definitionFit": "To supply what is needed, especially food at an event, is to do this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -138,6 +461,41 @@
    "clue": {
     "text": "Decoration for an old lime perhaps",
     "enumeration": "9"
+   },
+   "solution": "MEDALLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 27,
+       "note": "perhaps suggests that things might be otherwise, so the letters may be in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old lime",
+       "at": 15,
+       "note": "these nine letters are the ones used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aged tree, or a fruit, is being given some ornament.",
+     "definitionFit": "A large medal or round ornament is worn as an award or as jewellery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lime"
+    }
    }
   },
   {
@@ -152,7 +510,56 @@
     "text": "Unlike a good man in New York",
     "enumeration": "5"
    },
-   "solution": "NASTY"
+   "solution": "NASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike a good man in New York",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 21,
+       "gives": "NY"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 7
+        },
+        {
+         "words": "good man",
+         "at": 9,
+         "gives": "ST",
+         "note": "St is the abbreviation for saint"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone does not behave as a decent person in New York would.",
+     "definitionFit": "Someone spiteful or unpleasant is the opposite of a saintly person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -165,6 +572,35 @@
    "clue": {
     "text": "This was planted, but not in a garden plot",
     "enumeration": "9"
+   },
+   "solution": "GUNPOWDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This was planted, but not in a garden plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This was planted, but not in a garden plot",
+       "at": 0,
+       "note": "the plot is a conspiracy, and the planting was done secretly under Parliament in 1605"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The plot is Guy Fawkes's: in 1605 he and fellow conspirators planted barrels under the House of Lords, which Britons still mark with bonfires on 5 November.",
+     "definitionFit": "Guy Fawkes's barrels of explosive were planted beneath Parliament in the conspiracy of 1605."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
    }
   },
   {
@@ -176,8 +612,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "But in ancient' Rome it reversed these seasons",
+    "text": "But in ancient Rome it reversed these seasons",
     "enumeration": "5"
+   },
+   "solution": "TIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these seasons",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 23,
+       "note": "reversed means turned round, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "But in ancient Rome",
+         "at": 0,
+         "gives": "SED",
+         "note": "sed is the Latin for 'but'"
+        },
+        {
+         "words": "it",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in ancient Rome turned the calendar's seasons back to front.",
+     "walkthrough": "'But in ancient Rome' asks for the Latin word. SED and IT, taken together as SEDIT, are turned round by 'reversed'.",
+     "definitionFit": "Tide is an old word for a time of year, as in Yuletide or Whitsuntide."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "But"
+    }
    }
   },
   {
@@ -191,6 +673,52 @@
    "clue": {
     "text": "Short introduction to the Gaelic language",
     "enumeration": "5"
+   },
+   "solution": "TERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "introduction to",
+         "at": 6,
+         "note": "an introduction is an opening, so only the initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "Gaelic language",
+       "at": 26,
+       "gives": "ERSE",
+       "note": "Erse is an old name for Irish or Scottish Gaelic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief primer for learners of Gaelic.",
+     "walkthrough": "'Short' seems to describe the introduction, but it is the definition; 'introduction to' picks the opening letter of 'the'.",
+     "definitionFit": "A curt reply is brief and uses few words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "introduction"
+    }
    }
   },
   {
@@ -204,6 +732,68 @@
    "clue": {
     "text": "Of the side recently including right and left openers",
     "enumeration": "9"
+   },
+   "solution": "LATERALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of the side",
+      "at": 0,
+      "note": "read loosely as an adverb: in a sideways manner"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 21,
+       "note": "including means containing, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recently",
+       "at": 12,
+       "gives": "LATELY",
+       "note": "lately means in recent times"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 46,
+         "note": "openers are the ones that start, so initial letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 31
+        },
+        {
+         "words": "and",
+         "at": 37
+        },
+        {
+         "words": "left",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket team's latest line-up, with one right-handed and one left-handed opening batsman.",
+     "walkthrough": "'Openers' are cricket's first two batsmen on the surface, but here they are the first letters of 'right', 'and' and 'left' (the 'and' counts too), which 'including' puts inside LATELY.",
+     "definitionFit": "Lateral means relating to the side, and the adverb means sideways."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "openers"
+    }
    }
   },
   {
@@ -217,6 +807,43 @@
    "clue": {
     "text": "See the old poet ? He made a bit !",
     "enumeration": "7"
+   },
+   "solution": "LORIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made a bit",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word for look or behold"
+      },
+      {
+       "words": "the old poet",
+       "at": 4,
+       "gives": "RIMER",
+       "note": "rimer is an old spelling of rhymer, a writer of verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at the elderly poet, who earned a little money.",
+     "walkthrough": "'Made a bit' sounds like earning some cash, but the bit is the metal mouthpiece of a horse's bridle.",
+     "definitionFit": "This old trade was making bits, spurs and other metal parts of a horse's harness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -230,6 +857,35 @@
    "clue": {
     "text": "His runs may lead to the recovery of the game",
     "enumeration": "9"
+   },
+   "solution": "RETRIEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His runs may lead to the recovery of the game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His runs may lead to the recovery of the game",
+       "at": 0,
+       "note": "not a cricketer saving a match: the game is shot birds, and the runs are made on four legs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is a batsman whose runs (cricket's points) save the match; here 'game' means shot birds and the runner is a dog.",
+     "definitionFit": "This gun dog runs to fetch birds that have been shot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -243,6 +899,33 @@
    "clue": {
     "text": "Caesar wished he were fatter",
     "enumeration": "7"
+   },
+   "solution": "CASSIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caesar wished he were fatter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Caesar wished he were fatter",
+       "at": 0,
+       "note": "in Shakespeare's play, Caesar says this of a conspirator with a lean and hungry look; 'he' is not Caesar"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare's Julius Caesar the dictator distrusts this lean and hungry conspirator and says 'Would he were fatter!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "he"
+    }
    }
   },
   {
@@ -254,8 +937,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "A good sort, avoiding the bypass'",
+    "text": "A good sort, avoiding the bypass",
     "enumeration": "9"
+   },
+   "solution": "SAMARITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good sort, avoiding the bypass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good sort, avoiding the bypass",
+       "at": 0,
+       "note": "no road is involved: in a Gospel parable, two people passed by on the other side and a third did not"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bypass' looks like a ring road, but it recalls the parable in Luke: a priest and a Levite 'passed by on the other side' of a robbed man, and a 'good' stranger stopped.",
+     "definitionFit": "In the biblical parable the good man is the one who did not pass by the injured traveller."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bypass"
+    }
    }
   },
   {
@@ -269,6 +981,34 @@
    "clue": {
     "text": "Prolific old woman given accommodation by him",
     "enumeration": "9"
+   },
+   "solution": "SHOEMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prolific old woman given accommodation by him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prolific old woman given accommodation by him",
+       "at": 0,
+       "note": "the nursery-rhyme woman with so many children that she didn't know what to do; think who made her unusual home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The old woman of the nursery rhyme, with so many children, lived in a shoe, which a craftsman must have made."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "accommodation"
+    }
    }
   },
   {
@@ -282,6 +1022,48 @@
    "clue": {
     "text": "Former metal weight measure, now obsolete",
     "enumeration": "7"
+   },
+   "solution": "EXTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "now obsolete",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in an ex-husband"
+      },
+      {
+       "words": "metal",
+       "at": 7,
+       "gives": "TIN",
+       "note": "tin is a metal"
+      },
+      {
+       "words": "weight measure",
+       "at": 13,
+       "gives": "CT",
+       "note": "ct is short for carat, the unit for weighing gems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old unit for weighing metal that nobody uses any more.",
+     "walkthrough": "The whole clue reads as one description of a forgotten unit, but the definition is only 'now obsolete'.",
+     "definitionFit": "Something that has died out, such as a custom or a species, no longer exists or is used."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Former"
+    }
    }
   },
   {
@@ -295,6 +1077,30 @@
    "clue": {
     "text": "The jam trade ?",
     "enumeration": "7"
+   },
+   "solution": "TRAFFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The jam",
+      "at": 0,
+      "meaning": "a hold-up of vehicles on the road, not a fruit preserve"
+     },
+     {
+      "text": "trade",
+      "at": 8,
+      "meaning": "dealing in goods, often of an illegal kind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A line of stuck vehicles makes a jam; the same word means buying and selling, as with drugs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
    }
   },
   {
@@ -308,6 +1114,41 @@
    "clue": {
     "text": "Pepper ordered by me in pot",
     "enumeration": "7"
+   },
+   "solution": "PIMENTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pepper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 7,
+       "note": "ordered means put into an arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me in pot",
+       "at": 18,
+       "note": "these seven letters are the ones used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I have sent for a pepper, served in a pot.",
+     "definitionFit": "It is a sweet red capsicum, used to stuff olives."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -322,7 +1163,36 @@
     "text": "Roofing material for a Wendy-house ?",
     "enumeration": "7"
    },
-   "solution": "PANTILE"
+   "solution": "PANTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roofing material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PAN TILE",
+     "parts": [
+      {
+       "words": "for a Wendy-house",
+       "at": 17,
+       "note": "a Wendy house is a British name for a child's playhouse, from the one built for Wendy in J. M. Barrie's Peter play; its roof might be covered in his name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wondering how to roof a child's playhouse.",
+     "walkthrough": "A Wendy house is what Britons call a children's playhouse, after the girl in Peter Pan; Peter's surname heads what would cover its roof.",
+     "definitionFit": "It is a curved slab of fired clay, S-shaped in section, laid overlapping on roofs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -333,8 +1203,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "Burns's haggis \"Great — o' the pudding' -race\"",
+    "text": "Burns's haggis \"Great — o' the puddin'-race\"",
     "enumeration": "9"
+   },
+   "solution": "CHIEFTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burns's haggis \"Great — o' the puddin'-race\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Burns's haggis \"Great — o' the puddin'-race\"",
+       "at": 0,
+       "note": "a quotation with a gap, from Robert Burns's poem Address to a Haggis, recited at Burns Night suppers in Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Burns hails the haggis as the leader of its clan, the missing word in his poem Address to a Haggis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -348,6 +1244,42 @@
    "clue": {
     "text": "Short girl in charge of the Maths section",
     "enumeration": "5"
+   },
+   "solution": "CONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the Maths section",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Short girl",
+       "at": 0,
+       "gives": "CON",
+       "note": "Con is a shortened form of the girl's name Constance or Connie"
+      },
+      {
+       "words": "in charge",
+       "at": 11,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small young woman runs the mathematics department.",
+     "walkthrough": "'Section' is not a department: in geometry it is the curve made by slicing through a cone.",
+     "definitionFit": "In geometry this adjective describes the sections cut from a cone, such as ellipses and parabolas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "section"
+    }
    }
   },
   {
@@ -361,6 +1293,62 @@
    "clue": {
     "text": "Wrongdoer initially lurking out in marshy land",
     "enumeration": "5"
+   },
+   "solution": "FELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrongdoer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marshy land",
+       "at": 35,
+       "gives": "FEN",
+       "note": "a fen is low, wet ground"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 10,
+         "note": "initially means at the start, so opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lurking",
+         "at": 20
+        },
+        {
+         "words": "out",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A criminal is hiding in a swamp.",
+     "definitionFit": "Someone who has committed a serious crime has done wrong."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -374,6 +1362,50 @@
    "clue": {
     "text": "No imaginary mountain-top domain",
     "enumeration": "5"
+   },
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "domain",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No imaginary",
+       "at": 0,
+       "gives": "REAL",
+       "note": "something that is not imaginary is real"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 22,
+         "note": "top means the beginning, so only the initial letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mountain",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kingdom among the peaks that is not a fantasy.",
+     "definitionFit": "A kingdom or sphere of control is called by either word."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -387,6 +1419,11 @@
    "clue": {
     "text": "Audibly permitted",
     "enumeration": "5"
+   },
+   "solution": "ALOUD",
+   "annotationWithheld": {
+    "why": "'Audibly permitted': the answer ALOUD (sounds like ALLOWED) is defined by 'Audibly', which is also the only homophone indicator, so one word does two jobs",
+    "clue": "Audibly permitted"
    }
   },
   {
@@ -400,6 +1437,53 @@
    "clue": {
     "text": "Book of northern love-letters",
     "enumeration": "5"
+   },
+   "solution": "NOVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "northern",
+       "at": 8,
+       "gives": "N",
+       "note": "N is the abbreviation for northern or north"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters",
+         "at": 22,
+         "note": "letters says to treat the word as loose characters, to be put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "love",
+         "at": 17,
+         "note": "these four letters are the ones used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A published collection of romantic correspondence from the north.",
+     "walkthrough": "Love-letters are not correspondence here: 'letters' treats LOVE as four characters, rearranged to OVEL.",
+     "definitionFit": "A long work of prose fiction is published as a volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -413,6 +1497,35 @@
    "clue": {
     "text": "In which a bright spark secured a report",
     "enumeration": "9"
+   },
+   "solution": "FLINTLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which a bright spark secured a report",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which a bright spark secured a report",
+       "at": 0,
+       "note": "the bright spark is a literal one, not a clever person, and the report is a bang"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'bright spark' is a British name for a clever person, perhaps a reporter; here it is a real spark that sets off an old gun, and 'report' is the noise of the shot.",
+     "definitionFit": "In this old gun, a stone struck steel to make the spark that fired the charge with a bang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
    }
   },
   {
@@ -427,7 +1540,33 @@
     "text": "One of the historical records followed by Ezra",
     "enumeration": "9"
    },
-   "solution": "CHRONICLE"
+   "solution": "CHRONICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the historical records followed by Ezra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the historical records followed by Ezra",
+       "at": 0,
+       "note": "Ezra is a book of the Old Testament, and the pair of books just before it record history"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Old Testament's two books of Chronicles come immediately before Ezra, and one such history is a single record."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
+   }
   },
   {
    "number": 28,
@@ -440,6 +1579,33 @@
    "clue": {
     "text": "How low can you get ?",
     "enumeration": "5"
+   },
+   "solution": "NADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How low can you get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How low can you get",
+       "at": 0,
+       "note": "an indignant question, taken literally as asking for the lowest point there is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the lowest possible point, opposite to the zenith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "low"
+    }
    }
   }
  ]
