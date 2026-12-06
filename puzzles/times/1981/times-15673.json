@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 25 answers the paper printed; printed-crossing fills: 18-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "MANDARIN",
    "1-down": "MAYFLY",
@@ -47,6 +47,9 @@
    "27-across": "PSALTERS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,34 @@
     "text": "Orangeman with office in the East?",
     "enumeration": "8"
    },
-   "solution": "MANDARIN"
+   "solution": "MANDARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orangeman with office in the East?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orangeman with office in the East?",
+       "at": 0,
+       "note": "an Orangeman suggests an Ulster Protestant, but read it as a citrus fruit that shares its name with a high official of old China"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word names both a small citrus fruit and a senior bureaucrat of imperial China."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Orangeman"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +104,40 @@
     "text": "Insect will perhaps take to the wing …",
     "enumeration": "6"
    },
-   "solution": "MAYFLY"
+   "solution": "MAYFLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "will perhaps",
+       "at": 7,
+       "gives": "MAY",
+       "note": "something that will perhaps happen may happen"
+      },
+      {
+       "words": "take to the wing",
+       "at": 20,
+       "gives": "FLY",
+       "note": "to take to the wing is to fly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bug might be about to lift off.",
+     "definitionFit": "It is a short-lived winged creature seen over rivers in late spring."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +151,40 @@
     "text": "…and not en route for this country",
     "enumeration": "6"
    },
-   "solution": "NORWAY"
+   "solution": "NORWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this country",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and not",
+       "at": 1,
+       "gives": "NOR",
+       "note": "nor means and not"
+      },
+      {
+       "words": "en route",
+       "at": 9,
+       "gives": "WAY",
+       "note": "en route is French for on the way, and supplies the last word of that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is not heading for a particular nation.",
+     "definitionFit": "It is a Scandinavian kingdom whose capital is Oslo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +198,55 @@
     "text": "An interval intended, we hear, for expiation",
     "enumeration": "9"
    },
-   "solution": "ATONEMENT"
+   "solution": "ATONEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expiation",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An interval",
+       "at": 0,
+       "gives": "ATONE",
+       "note": "in music, a tone is an interval between notes, and 'an' becomes 'a' before it"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MENT",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 22,
+         "note": "what we hear is a matter of sound, so spelling gives way to pronunciation"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intended",
+         "at": 12,
+         "gives": "MEANT",
+         "note": "intended is meant"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A break has apparently been set aside for making amends.",
+     "walkthrough": "The interval is musical: A TONE. 'We hear' covers only 'intended', where MEANT is heard as MENT.",
+     "definitionFit": "Both nouns mean making amends for a wrong or a sin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "interval"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +260,40 @@
     "text": "Pause to give 6 an errand",
     "enumeration": "12"
    },
-   "solution": "INTERMISSION"
+   "solution": "INTERMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "6",
+       "at": 14,
+       "gives": "INTER",
+       "note": "the solution to 6 down"
+      },
+      {
+       "words": "an errand",
+       "at": 16,
+       "gives": "MISSION",
+       "note": "an errand is a mission, a task one is sent to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stops to send half a dozen people off on a job.",
+     "definitionFit": "It is the break between parts of a film or play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +313,53 @@
      }
     ]
    },
-   "solution": "DIKDIK"
+   "solution": "DIKDIK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the antelope",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 13,
+       "note": "to return is to come back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "Two",
+         "at": 0,
+         "note": "a pair is wanted, so the same short word is used twice over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "children",
+         "at": 4,
+         "gives": "KID",
+         "note": "each child is a kid"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple of youngsters go back to the zoo for another look at an animal.",
+     "definitionFit": "It is a very small African antelope, named after the sound of its alarm call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +373,59 @@
     "text": "Bury in the eastern region initially",
     "enumeration": "5"
    },
-   "solution": "INTER"
+   "solution": "INTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 27,
+         "note": "initially means at the start, so only opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 8
+        },
+        {
+         "words": "eastern",
+         "at": 12
+        },
+        {
+         "words": "region",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place called Bury starts off in the east of England.",
+     "walkthrough": "Bury looks like the English town, helped by its capital letter, but it is a verb. 'Initially' takes the first letters of the last three words before it.",
+     "definitionFit": "Both verbs mean to lay a body in the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bury"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +439,34 @@
     "text": "Dodo-like decoration at the entrance?",
     "enumeration": "8"
    },
-   "solution": "DOORNAIL"
+   "solution": "DOORNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodo-like decoration at the entrance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dodo-like decoration at the entrance?",
+       "at": 0,
+       "note": "'dead as a dodo' has a twin saying, which uses a stud once used to ornament the way into a house"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Proverbially as dead as a dodo, it is a large-headed stud that once adorned an entrance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dodo-like"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,10 +477,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Irish scene' of a legendary cut\" — catfight",
+    "text": "Irish scene of a legendary cat-fight",
     "enumeration": "8"
    },
-   "solution": "KILKENNY"
+   "solution": "KILKENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish scene of a legendary cat-fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Irish scene of a legendary cat-fight",
+       "at": 0,
+       "note": "in an Irish tale, two cats of this town fought until only their tails were left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Two proverbial cats from this Irish city fought until nothing but their tails remained."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +519,58 @@
     "text": "Adolescent seen round a marine resort",
     "enumeration": "8"
    },
-   "solution": "YARMOUTH"
+   "solution": "YARMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resort",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen round",
+       "at": 11,
+       "note": "something seen round other letters surrounds them, so it goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adolescent",
+       "at": 0,
+       "gives": "YOUTH",
+       "note": "an adolescent is a youth"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 22
+        },
+        {
+         "words": "marine",
+         "at": 24,
+         "gives": "RM",
+         "note": "RM stands for Royal Marine, a British sea soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teenager has been spotted hanging about at the seaside.",
+     "walkthrough": "'Marine resort' looks like one phrase, but the marine is a serviceman, RM. 'Seen round' puts the teenager outside A and RM.",
+     "definitionFit": "Great Yarmouth is a seaside holiday town in Norfolk, on England's east coast."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "marine"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +584,40 @@
     "text": "Saunter south to fish",
     "enumeration": "6"
    },
-   "solution": "STROLL"
+   "solution": "STROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saunter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "south",
+       "at": 8,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      },
+      {
+       "words": "fish",
+       "at": 17,
+       "gives": "TROLL",
+       "note": "to troll is to fish by drawing a bait along through the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ambles off southwards for a spot of angling.",
+     "definitionFit": "Both verbs mean to walk along at a leisurely pace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +631,40 @@
     "text": "Study commonplace quality — deep sorrow",
     "enumeration": "12"
    },
-   "solution": "CONTRITENESS"
+   "solution": "CONTRITENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deep sorrow",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "commonplace quality",
+       "at": 6,
+       "gives": "TRITENESS",
+       "note": "triteness is the quality of being commonplace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to examine an everyday trait, profound grief.",
+     "definitionFit": "It is heartfelt remorse for having done wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +678,33 @@
     "text": "Not permitted to take this in France?",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not permitted to take this in France?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not permitted to take this in France?",
+       "at": 0,
+       "note": "in the British idiom, going absent without permission is taking the French kind of this"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To take French leave is to go absent without permission, so the French kind is never granted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "permitted"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +724,33 @@
      }
     ]
    },
-   "solution": "RIOGRANDE"
+   "solution": "RIOGRANDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whither a valedictory sailor was bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whither a valedictory sailor was bound",
+       "at": 0,
+       "note": "recalls an old sea shanty in which a departing crew say farewell and name the river they are bound for"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The farewell shanty sings 'fare you well, my bonny young girl, for we're bound for' this river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +764,47 @@
     "text": "Player maybe tries it with organ recording",
     "enumeration": "12"
    },
-   "solution": "REGISTRATION"
+   "solution": "REGISTRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recording",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Player maybe",
+       "at": 0,
+       "note": "a player may toy with things, so the letters are played about with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tries it",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "organ",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician might be having a go at taping a performance on a church instrument.",
+     "walkthrough": "'Player maybe' signals the anagram of TRIES IT and ORGAN. The surface is apt: choosing an organ's stops has the same name as the answer.",
+     "definitionFit": "Entering a name or event in an official list is recording it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "recording"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,10 +815,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Strangely carnal set, like, those at the top of the tree",
+    "text": "Strangely carnal set, like those at the top of the tree",
     "enumeration": "9"
    },
-   "solution": "ANCESTRAL"
+   "solution": "ANCESTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like those at the top of the tree",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strangely",
+       "at": 0,
+       "note": "strangely means in an odd way, so the letters fall in an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "carnal set",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiarly lustful crowd resembles the people at the height of their profession.",
+     "walkthrough": "'Top of the tree' suggests success, but this is a family tree, with the oldest generations at the top. 'Strangely' signals the anagram.",
+     "definitionFit": "The earliest forebears stand at the top of a family tree, and this adjective describes them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,6 +866,34 @@
    "clue": {
     "text": "One committing the crime — ie of a receiver",
     "enumeration": "8"
+   },
+   "solution": "OFFENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One committing the crime — ie of a receiver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One committing the crime — ie of a receiver",
+       "at": 0,
+       "note": "a wrongdoer; a receiver of stolen goods is a fence, so 'of a receiver' puns on the general word for a crime"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who commits an offence, which the clue splits punningly into 'of' and 'fence', a receiver."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "receiver"
+    }
    }
   },
   {
@@ -309,7 +908,41 @@
     "text": "Sort of car to get a country-dweller",
     "enumeration": "8"
    },
-   "solution": "COTTAGER"
+   "solution": "COTTAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a country-dweller",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "sort suggests arranging things, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car to get",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on what vehicle someone living out in the sticks should buy.",
+     "definitionFit": "It is someone who lives in a small rural house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,10 +953,49 @@
    },
    "length": 12,
    "clue": {
-    "text": "Line of battle is, part of the — book's illustration",
+    "text": "Line of battle is part of the book's illustration",
     "enumeration": "12"
    },
-   "solution": "FRONTISPIECE"
+   "solution": "FRONTISPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the book's illustration",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Line of battle",
+       "at": 0,
+       "gives": "FRONT",
+       "note": "the front is where opposing armies face each other"
+      },
+      {
+       "words": "is",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "part of",
+       "at": 18,
+       "gives": "PIECE",
+       "note": "a piece is a part of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture in a military history shows the troops drawn up for combat.",
+     "definitionFit": "It is the picture facing the title page at the start of a volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1009,28 @@
     "text": "This shell for small boat",
     "enumeration": "6"
    },
-   "solution": "COCKLE"
+   "solution": "COCKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This shell",
+      "at": 0,
+      "meaning": "the ribbed casing of an edible mollusc"
+     },
+     {
+      "text": "small boat",
+      "at": 15,
+      "meaning": "a frail, shallow craft"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a ribbed shellfish's casing, and also a name for a shallow little craft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -348,10 +1041,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Passes-: out, say, or pretends to?",
+    "text": "Passes out, say, or pretends to?",
     "enumeration": "6"
    },
-   "solution": "FEINTS"
+   "solution": "FEINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pretends to",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FEINTS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 12,
+       "note": "say means speak it, so go by pronunciation and not spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Passes out",
+       "at": 0,
+       "gives": "FAINTS",
+       "note": "someone who passes out faints"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone either loses consciousness or just puts on an act.",
+     "definitionFit": "To make a mock attack or movement is to make a pretence of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,10 +1091,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not prepared (nor .in time) to make such a speech",
+    "text": "Not prepared (nor in time) to make such a speech",
     "enumeration": "9"
    },
-   "solution": "EXTEMPORE"
+   "solution": "EXTEMPORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not prepared (nor in time) to make such a speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not prepared (nor in time) to make such a speech",
+       "at": 0,
+       "note": "a speech given off the cuff; 'nor in time' plays on the Latin origin of the word, literally 'out of the time'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A speech of this kind is improvised, and the Latin phrase behind it means 'out of the time'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1134,53 @@
     "text": "Musical form encountered in Old Testament? Just the opposite",
     "enumeration": "5"
    },
-   "solution": "MOTET"
+   "solution": "MOTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in would put one piece inside another"
+      },
+      {
+       "text": "Just the opposite",
+       "at": 43,
+       "note": "this flips the stated order, so what seemed to be the container is the contents"
+      }
+     ],
+     "parts": [
+      {
+       "words": "encountered",
+       "at": 13,
+       "gives": "MET",
+       "note": "encountered is met"
+      },
+      {
+       "words": "Old Testament",
+       "at": 28,
+       "gives": "OT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is this kind of composition met with in Scripture? Far from it.",
+     "walkthrough": "The clue says 'encountered in Old Testament', but 'Just the opposite' swaps the roles of 'in': the Old Testament goes inside MET.",
+     "definitionFit": "It is a short unaccompanied choral composition on a sacred text."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "encountered"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,10 +1191,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "This heated' chamber found in most ovens",
+    "text": "This heated chamber found in most ovens",
     "enumeration": "5"
    },
-   "solution": "STOVE"
+   "solution": "STOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This heated chamber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 20,
+       "note": "what is found in something lies within it, so look inside the neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "most ovens",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hot compartment is a feature of nearly all cookers.",
+     "definitionFit": "It is an enclosed space warmed by burning fuel, for cooking or for drying things."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1240,47 @@
     "text": "Figures, Italian, found in excavations",
     "enumeration": "6"
    },
-   "solution": "DIGITS"
+   "solution": "DIGITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 18,
+       "note": "what is found in something lies inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "excavations",
+       "at": 27,
+       "gives": "DIGS",
+       "note": "archaeological excavations are digs"
+      },
+      {
+       "words": "Italian",
+       "at": 9,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archaeologists unearth some statuettes from Italy.",
+     "definitionFit": "The numerals from 0 to 9 are called by both names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Figures"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1294,45 @@
     "text": "Headgear paraded by naturist, say?",
     "enumeration": "8"
    },
-   "solution": "BEARSKIN"
+   "solution": "BEARSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Headgear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEARSKIN",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 30,
+       "note": "say means speak it, so go by how the words are pronounced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paraded by naturist",
+       "at": 9,
+       "gives": "BARESKIN",
+       "note": "a naturist goes about nude, showing bare skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at a nudist camp shows off nothing but a hat.",
+     "walkthrough": "The soldiers who guard Buckingham Palace parade in this hat. Said aloud, as 'say' tells you, it matches what a nudist displays.",
+     "definitionFit": "It is the tall black fur hat worn by the British Foot Guards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "paraded"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1346,33 @@
     "text": "Of uncommon interest, this",
     "enumeration": "6"
    },
-   "solution": "RARITY"
+   "solution": "RARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of uncommon interest, this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of uncommon interest, this",
+       "at": 0,
+       "note": "'uncommon' is to be taken literally: the thing draws interest because so few of its kind exist"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something seldom found attracts collectors precisely because it is scarce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uncommon"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1386,41 @@
     "text": "Afterthought changes service books",
     "enumeration": "8"
    },
-   "solution": "PSALTERS"
+   "solution": "PSALTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "service books",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Afterthought",
+       "at": 0,
+       "gives": "PS",
+       "note": "a PS, or postscript, is added to a letter as an afterthought"
+      },
+      {
+       "words": "changes",
+       "at": 13,
+       "gives": "ALTERS",
+       "note": "alters means changes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A late idea leads to new volumes for use in church.",
+     "definitionFit": "They are volumes of the Psalms, used in church worship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   }
  ]
 }
