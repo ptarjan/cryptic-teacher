@@ -299,6 +299,10 @@ nice -n 19 python3 tools/trove_solution_ocr.py --fill ||
 # The Times reads match too, but before this pass's canberra files exist.
 nice -n 19 python3 tools/file_archive_org_puzzles.py --match-canberra ||
   echo "file_archive_org_puzzles --match-canberra failed (rc=$?); canberra files keep the reprintOf they had"
+# Fold each canberra file whose clues a held original prints into that
+# original (the corpus holds a puzzle once; tools/link_canberra_reprints.py).
+nice -n 19 python3 tools/link_canberra_reprints.py ||
+  echo "link_canberra_reprints failed (rc=$?); the canberra files stay as filed"
 publish "Canberra reprints named" || echo "commit failed for the Canberra reprints"
 
 finish 0
