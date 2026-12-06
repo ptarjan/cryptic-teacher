@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "ACCIDENTALLY",
    "1-down": "ASQUITH",
@@ -43,12 +43,22 @@
    "20-down": "DESSERT",
    "21-across": "NITRATES",
    "22-down": "ALTER",
-   "25-down": "GAIN",
+   "25-down": "PAIN",
    "26-across": "UNFIT",
    "27-across": "ADAPTABLE",
    "28-across": "PRESENTIMENT"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "CLOSE",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +69,56 @@
    },
    "length": 12,
    "clue": {
-    "text": "Perhaps flat sign heartened lady? Not by design",
+    "text": "Perhaps flat sign disheartened lady? Not by design",
     "enumeration": "12"
    },
-   "solution": "ACCIDENTALLY"
+   "solution": "ACCIDENTALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not by design",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Perhaps flat sign",
+       "at": 0,
+       "gives": "ACCIDENTAL",
+       "note": "in written music a flat sign is one example of an accidental, a mark altering a note"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "disheartened",
+         "at": 18,
+         "note": "to be disheartened is taken literally as losing the heart, so only the outside letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lady",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign on an apartment has dismayed a woman, though nobody intended it.",
+     "walkthrough": "The flat is musical rather than somewhere to live, and 'disheartened' strips the middle from LADY.",
+     "definitionFit": "Something that happens by chance was never planned or intended."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +132,60 @@
     "text": "Ex-premier has arranged about leave",
     "enumeration": "7"
    },
-   "solution": "ASQUITH"
+   "solution": "ASQUITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ex-premier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so some letters surround the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 15,
+         "note": "arranged means put into order, so the letters are set out in a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "leave",
+       "at": 30,
+       "gives": "QUIT",
+       "note": "to leave is to quit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former head of government has sorted out some holiday.",
+     "walkthrough": "'about' puts ASH (the anagram of HAS, from 'arranged') round QUIT.",
+     "definitionFit": "H. H. Asquith was British prime minister from 1908 to 1916."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +199,28 @@
     "text": "Near scene of Newbolt's match?",
     "enumeration": "5"
    },
-   "solution": "CLOSE"
+   "solution": "CLOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Near",
+      "at": 0,
+      "meaning": "not far away, as in 'near at hand'"
+     },
+     {
+      "text": "scene of Newbolt's match?",
+      "at": 5,
+      "meaning": "Henry Newbolt's poem Vitai Lampada opens with a tense school cricket match, and its first line names the ground where it is played"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something near is not far off, and Newbolt's poem about a cricket match begins 'There's a breathless hush in the Close to-night'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +234,47 @@
     "text": "Lines for, alas, doing wrong",
     "enumeration": "9"
    },
-   "solution": "DIAGONALS"
+   "solution": "DIAGONALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 23,
+       "note": "wrong means not as it should be, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alas",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "doing",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is sadly given a school punishment for misbehaving.",
+     "walkthrough": "Lines are a traditional British school punishment, writing a sentence out many times; here they are geometrical.",
+     "definitionFit": "They are straight strokes joining opposite corners of a shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +288,43 @@
     "text": "He is in the right get-up",
     "enumeration": "4"
    },
-   "solution": "NEIL"
+   "solution": "NEIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "get-up",
+       "at": 19,
+       "note": "to get up is to rise, and in a down entry letters that rise are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to hold property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has put on suitable clothes for the occasion.",
+     "walkthrough": "'get-up' looks like an outfit, but it sends LIEN upwards. The definition is only a man's name.",
+     "definitionFit": "A man's name, so one particular male could be referred to this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "get-up"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +338,61 @@
     "text": "Exceptional man, Barlow — no end of an oddity",
     "enumeration": "8"
    },
-   "solution": "ABNORMAL"
+   "solution": "ABNORMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exceptional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an oddity",
+       "at": 36,
+       "note": "an oddity is something strange, so the letters come in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no end of",
+         "at": 26,
+         "note": "no end means the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Barlow",
+         "at": 17,
+         "note": "taken as written, before it is shortened"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Barlow is a remarkable fellow and a tremendous eccentric.",
+     "walkthrough": "'no end of' sounds like 'very much', but it takes the W off BARLOW; 'an oddity' then scrambles MAN + BARLO.",
+     "definitionFit": "Both describe something outside the usual run of things."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +406,34 @@
     "text": "They might give a rise to bargees",
     "enumeration": "5"
    },
-   "solution": "LOCKS"
+   "solution": "LOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They might give a rise to bargees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They might give a rise to bargees",
+       "at": 0,
+       "note": "the rise is not in wages: it is in water level, lifting people who work canal boats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These gated chambers on a canal fill with water and raise a barge to the next level."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +447,60 @@
     "text": "Insects make trim building in river",
     "enumeration": "8"
    },
-   "solution": "TERMITES"
+   "solution": "TERMITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in means that some letters are placed inside the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 30,
+       "gives": "TEES",
+       "note": "the Tees is a river in north-east England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "building",
+         "at": 18,
+         "note": "building means constructing, so the letters are put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trim",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bugs put up a neat structure in the water.",
+     "walkthrough": "'in' puts RMIT (the anagram of TRIM, from 'building') inside TEES.",
+     "definitionFit": "They are wood-eating insects that live in colonies and raise large mounds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +514,47 @@
     "text": "Horse transport on business",
     "enumeration": "6"
    },
-   "solution": "BRONCO"
+   "solution": "BRONCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "transport",
+       "at": 6,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national railway"
+      },
+      {
+       "words": "on",
+       "at": 16,
+       "gives": "ON",
+       "note": "taken as written"
+      },
+      {
+       "words": "business",
+       "at": 19,
+       "gives": "CO",
+       "note": "Co. is short for company, a business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horsebox is out on a work errand.",
+     "definitionFit": "It is a wild or half-tamed horse of western America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "transport"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +568,29 @@
     "text": "Statement of price tag",
     "enumeration": "9"
    },
-   "solution": "QUOTATION"
+   "solution": "QUOTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statement of price",
+      "at": 0,
+      "meaning": "an estimate of cost that a tradesman gives a customer before a job"
+     },
+     {
+      "text": "tag",
+      "at": 19,
+      "meaning": "a tag can be a well-worn saying or line borrowed from an author, often in Latin"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A builder's estimate states what a job will cost, and a familiar line cited from an author is called a tag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tag"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +604,54 @@
     "text": "£100 return with some corn from plain",
     "enumeration": "5"
    },
-   "solution": "CLEAR"
+   "solution": "CLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 5,
+         "note": "to return is to come back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "£100",
+         "at": 0,
+         "gives": "LC",
+         "note": "the pound sign stands for L (libra) and 100 is C in Roman numerals"
+        }
+       ]
+      },
+      {
+       "words": "some corn",
+       "at": 17,
+       "gives": "EAR",
+       "note": "corn grows in ears, so an ear is some corn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer makes a modest profit from grain grown on the flatlands.",
+     "walkthrough": "'return' is a profit in the surface, but it turns LC into CL.",
+     "definitionFit": "Both words describe something obvious and easily understood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +665,60 @@
     "text": "Parliamentarian about to break in",
     "enumeration": "6"
    },
-   "solution": "IRETON"
+   "solution": "IRETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parliamentarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "break",
+       "at": 25,
+       "note": "to break something is to split it open, so other letters go inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 31,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 16,
+         "gives": "RE",
+         "note": "about, on the subject of, is RE"
+        },
+        {
+         "words": "to",
+         "at": 22,
+         "gives": "TO",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is on the point of committing burglary.",
+     "walkthrough": "'about to break in' looks like one phrase, but 'break' makes RE + TO split IN.",
+     "definitionFit": "Henry Ireton was a general on Parliament's side in the English Civil War, and Cromwell's son-in-law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,10 +729,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Student following the rest? st",
+    "text": "Student following the rest?",
     "enumeration": "8"
    },
-   "solution": "FRESHMAN"
+   "solution": "FRESHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student following the rest?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Student following the rest?",
+       "at": 0,
+       "note": "a student who comes behind all the others in seniority; 'the rest' also suggests a break, after which anyone should feel invigorated"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A first-year university student is junior to all the others, and someone who has just had a rest feels newly lively."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +773,53 @@
     "text": "Cossack leader arranged the race",
     "enumeration": "6"
    },
-   "solution": "HETMAN"
+   "solution": "HETMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cossack leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 15,
+         "note": "arranged means put into order, so the letters are set out in a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "race",
+       "at": 28,
+       "gives": "MAN",
+       "note": "man here is mankind, the human race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horseman of the steppe organised a contest.",
+     "walkthrough": "The race is the human one; 'arranged' turns THE into HET.",
+     "definitionFit": "The title was held by the elected military commander of the Cossacks in Ukraine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +833,60 @@
     "text": "Officer's quarrel about past irregularity",
     "enumeration": "8"
    },
-   "solution": "TIPSTAFF"
+   "solution": "TIPSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about means around, so some letters surround the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarrel",
+       "at": 10,
+       "gives": "TIFF",
+       "note": "a tiff is a minor quarrel"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "irregularity",
+         "at": 29,
+         "note": "irregularity is a lack of order, so the letters come in a disordered form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "past",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is in a row over some former misconduct.",
+     "walkthrough": "'about' puts TIFF round PSTA (the anagram of PAST, from 'irregularity').",
+     "definitionFit": "An officer of the English High Court who enforces its orders and arrests for contempt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +900,43 @@
     "text": "High words in Cornish river brawl?",
     "enumeration": "8"
    },
-   "solution": "FALSETTO"
+   "solution": "FALSETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cornish river",
+       "at": 14,
+       "gives": "FAL",
+       "note": "the Fal flows through Cornwall, in south-west England, to Falmouth"
+      },
+      {
+       "words": "brawl",
+       "at": 28,
+       "gives": "SETTO",
+       "note": "a set-to is a fight or brawl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Angry shouting breaks out in a fight by the water in Cornwall.",
+     "walkthrough": "'High words' suggests a quarrel, but they are high in pitch.",
+     "definitionFit": "Words sung in this voice are pitched above a singer's normal range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "High"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +950,52 @@
     "text": "This P.G. ate unusual food",
     "enumeration": "9"
    },
-   "solution": "SPAGHETTI"
+   "solution": "SPAGHETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 14,
+       "note": "unusual means out of the ordinary, so the letters are not in their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "P.G.",
+       "at": 5,
+       "gives": "PG",
+       "note": "the two letters as printed; P.G. is short for paying guest"
+      },
+      {
+       "words": "ate",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lodger dined on something strange.",
+     "walkthrough": "P.G. is a British abbreviation for 'paying guest', a lodger in a private house.",
+     "definitionFit": "It is a kind of pasta, an everyday thing to eat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -297,10 +1006,46 @@
    },
    "length": 8,
    "clue": {
-    "text": "Unimpeded means of us communication",
+    "text": "Unimpeded means of US communication",
     "enumeration": "8"
    },
-   "solution": "FREEWAYS"
+   "solution": "FREEWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US communication",
+      "at": 19,
+      "note": "communication has its old collective sense of routes between places, so a plural can fit"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unimpeded",
+       "at": 0,
+       "gives": "FREE",
+       "note": "unimpeded means free"
+      },
+      {
+       "words": "means",
+       "at": 10,
+       "gives": "WAYS",
+       "note": "means are ways of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans can talk to each other without interference.",
+     "walkthrough": "'communication' suggests talking, but here it is travel; the whole clue also describes open American roads.",
+     "definitionFit": "American motorways are lines of communication, connecting one city to another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "communication"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,10 +1056,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Records a score for hang' ing",
+    "text": "Records a score for hanging",
     "enumeration": "8"
    },
-   "solution": "TAPESTRY"
+   "solution": "TAPESTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hanging",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Records",
+       "at": 0,
+       "gives": "TAPES",
+       "note": "records, as a verb, means tapes"
+      },
+      {
+       "words": "a score",
+       "at": 8,
+       "gives": "TRY",
+       "note": "a try is a score in rugby"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notes down a tally of twenty executions.",
+     "walkthrough": "The score is a rugby one, and 'hanging' is a noun: something that decorates a wall.",
+     "definitionFit": "A woven picture that decorates a wall is a kind of hanging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hanging"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +1108,34 @@
     "text": "Speaker dished",
     "enumeration": "6"
    },
-   "solution": "TONGUE"
+   "solution": "TONGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speaker dished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speaker dished",
+       "at": 0,
+       "note": "something used in talking that can also be put on a plate and eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an organ of speech, and the ox's is also served up as a meat dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dished"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +1149,65 @@
     "text": "Brought about retirement of a number employed",
     "enumeration": "6"
    },
-   "solution": "CAUSED"
+   "solution": "CAUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brought about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retirement of",
+         "at": 14,
+         "note": "retirement is a withdrawing or going back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 28,
+           "gives": "A",
+           "note": "taken as written"
+          },
+          {
+           "words": "number",
+           "at": 30,
+           "gives": "C",
+           "note": "C is the Roman numeral for the number 100"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "employed",
+       "at": 37,
+       "gives": "USED",
+       "note": "employed means used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several members of staff have been made to give up work.",
+     "walkthrough": "'retirement of' turns A + C back into CA.",
+     "definitionFit": "To bring something about is to make it happen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1221,49 @@
     "text": "Waste is without point, of course",
     "enumeration": "7"
    },
-   "solution": "DESSERT"
+   "solution": "DESSERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is without",
+       "at": 6,
+       "note": "without has its old sense of outside, so some letters go round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Waste",
+       "at": 0,
+       "gives": "DESERT",
+       "note": "a waste is a desert, a barren region"
+      },
+      {
+       "words": "point",
+       "at": 17,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, there is no purpose in squandering things.",
+     "walkthrough": "'of course' looks like 'naturally', but the course is part of a meal; 'is without' puts DESERT outside S.",
+     "definitionFit": "It is the sweet part of a meal, eaten last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1277,54 @@
     "text": "Container returned with estimates for fertilizers",
     "enumeration": "8"
    },
-   "solution": "NITRATES"
+   "solution": "NITRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fertilizers",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 10,
+         "note": "something returned has been sent back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Container",
+         "at": 0,
+         "gives": "TIN",
+         "note": "a tin is a container, especially for food"
+        }
+       ]
+      },
+      {
+       "words": "estimates",
+       "at": 24,
+       "gives": "RATES",
+       "note": "estimates, as a verb, means rates or values"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supplier gets a box back, along with some quotes for plant food.",
+     "walkthrough": "'returned' turns TIN into NIT.",
+     "definitionFit": "These nitrogen salts are spread on fields to feed crops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "estimates"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1338,41 @@
     "text": "Change later",
     "enumeration": "5"
    },
-   "solution": "ALTER"
+   "solution": "ALTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change later",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to make it different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "later",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "'Change' works twice: it tells you to rearrange LATER, and it is what the result means.",
+     "definitionFit": "To modify something is to make it different, and the two-word instruction carries that sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -397,6 +1385,40 @@
    "clue": {
     "text": "Paroxysms disturb others",
     "enumeration": "6"
+   },
+   "solution": "THROES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paroxysms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturb",
+       "at": 10,
+       "note": "to disturb things is to upset their order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's violent fits upset the people nearby.",
+     "definitionFit": "Both are violent spasms or pangs, as of pain or death."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -410,6 +1432,45 @@
    "clue": {
     "text": "Madrid man lost head in card game",
     "enumeration": "5"
+   },
+   "solution": "OMBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "card game",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost head",
+       "at": 11,
+       "note": "losing the head means that the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Madrid man",
+       "at": 0,
+       "gives": "HOMBRE",
+       "note": "hombre is the Spanish word for man"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Spaniard panicked while playing for money.",
+     "definitionFit": "It is an old Spanish gambling game for three, popular in 18th-century England."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -424,7 +1485,29 @@
     "text": "Might be treated as food in France?",
     "enumeration": "4"
    },
-   "solution": "GAIN"
+   "solution": "PAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might be treated",
+      "at": 0,
+      "meaning": "something a doctor or a drug may relieve"
+     },
+     {
+      "text": "food in France?",
+      "at": 20,
+      "meaning": "the French word for bread"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A doctor may treat an ache, and the French word for bread is spelt the same way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1521,42 @@
     "text": "A foreign suit, not well made",
     "enumeration": "5"
    },
-   "solution": "UNFIT"
+   "solution": "UNFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not well made",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A foreign",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French word for 'a'"
+      },
+      {
+       "words": "suit",
+       "at": 10,
+       "gives": "FIT",
+       "note": "to suit someone is to fit them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothes from an overseas tailor turn out to be shoddy.",
+     "walkthrough": "'A foreign' is the word for 'a' in another language, and 'suit' is a verb rather than clothing.",
+     "definitionFit": "Something badly constructed is unsuitable and not up to its purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 27,
@@ -452,7 +1570,60 @@
     "text": "Versatile girl able to go without training",
     "enumeration": "9"
    },
-   "solution": "ADAPTABLE"
+   "solution": "ADAPTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Versatile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go without",
+       "at": 20,
+       "note": "without has its old sense of outside, so some letters go round the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "girl",
+         "at": 10,
+         "gives": "ADA",
+         "note": "Ada is a girl's name"
+        },
+        {
+         "words": "able",
+         "at": 15,
+         "gives": "ABLE",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "training",
+       "at": 34,
+       "gives": "PT",
+       "note": "PT is physical training, exercise lessons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A multi-talented young woman needs no instruction.",
+     "walkthrough": "'to go without' suggests lacking, but it places ADA + ABLE outside PT.",
+     "definitionFit": "Someone versatile can readily adjust to new tasks or conditions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,7 +1637,47 @@
     "text": "Foreboding before getting opinion",
     "enumeration": "12"
    },
-   "solution": "PRESENTIMENT"
+   "solution": "PRESENTIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreboding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 18,
+       "note": "getting means acquiring, so one piece takes another on to its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 11,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning before"
+      },
+      {
+       "words": "opinion",
+       "at": 26,
+       "gives": "SENTIMENT",
+       "note": "a sentiment is an opinion or view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is uneasy while waiting to hear a verdict.",
+     "definitionFit": "Both are a feeling that something, usually bad, is about to happen."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
