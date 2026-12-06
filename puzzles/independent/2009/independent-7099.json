@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-06",
-  "check": "24 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 14 answers the paper printed",
+  "check": "24 entries, 49 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
   "printed": {
    "1-down": "CUSPID",
    "2-down": "STUB",
@@ -37,6 +37,9 @@
    "23-across": "SAGO"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,7 +53,53 @@
     "text": "Love having second filling in tooth",
     "enumeration": "6"
    },
-   "solution": "CUSPID"
+   "solution": "CUSPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tooth",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 5,
+       "note": "having means possessing, so one piece holds another within it"
+      },
+      {
+       "text": "filling",
+       "at": 19,
+       "note": "a filling goes inside something, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "CUPID",
+       "note": "Cupid is the Roman god of love, and stands for love itself"
+      },
+      {
+       "words": "second",
+       "at": 12,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to be back at the dentist for another filling.",
+     "definitionFit": "A pointed canine in the dentist's vocabulary, so one kind of the thing named."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +113,47 @@
     "text": "Part of cheque-book showing loan — about time",
     "enumeration": "4"
    },
-   "solution": "STUB"
+   "solution": "STUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of cheque-book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "loan",
+       "at": 28,
+       "gives": "SUB",
+       "note": "a sub is British slang for a loan or an advance of pay"
+      },
+      {
+       "words": "time",
+       "at": 41,
+       "gives": "T",
+       "note": "T is the physics abbreviation for time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A record in the cheque-book shows that a loan was made, and not before time.",
+     "definitionFit": "The counterfoil left in the book after a cheque is torn out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +167,84 @@
     "text": "Legitimate King deposed after agreement deposing one? Marvellous",
     "enumeration": "10"
    },
-   "solution": "DELIGHTFUL"
+   "solution": "DELIGHTFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marvellous",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after says this part comes second in the running order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "deposing",
+         "at": 40,
+         "note": "to depose is to remove from office, so something is thrown out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agreement",
+         "at": 30,
+         "gives": "DEAL",
+         "note": "a deal is an agreement"
+        },
+        {
+         "words": "one",
+         "at": 49,
+         "gives": "A",
+         "note": "the article 'a' means one"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "deposed",
+         "at": 16,
+         "note": "someone deposed has been removed from power, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Legitimate",
+         "at": 0,
+         "gives": "RIGHTFUL",
+         "note": "rightful means legitimate, as of an heir"
+        },
+        {
+         "words": "King",
+         "at": 11,
+         "gives": "R",
+         "note": "R is short for Rex, Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawful monarch is overthrown by a pact, and somebody cheers.",
+     "definitionFit": "Both are warm praise for something that gives great pleasure, such as a marvellous evening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Marvellous"
+    }
+   }
   },
   {
    "number": 4,
@@ -91,6 +257,49 @@
    "clue": {
     "text": "Old photographer and lawyer from us going to war in France",
     "enumeration": "8"
+   },
+   "solution": "DAGUERRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old photographer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 36,
+       "note": "going to brings one piece right up to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lawyer from us",
+       "at": 21,
+       "gives": "DA",
+       "note": "a DA, or district attorney, is an American lawyer: read 'us' as US"
+      },
+      {
+       "words": "war in France",
+       "at": 45,
+       "gives": "GUERRE",
+       "note": "guerre is the French word for war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran cameraman and one of our lawyers set off for the French battlefields.",
+     "walkthrough": "The small 'us' hides the country, US.",
+     "definitionFit": "Louis, the Frenchman who announced his early photographic process in 1839."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "us"
+    }
    }
   },
   {
@@ -105,7 +314,50 @@
     "text": "A Director, barely competent, in line to be moved",
     "enumeration": "10"
    },
-   "solution": "ADJUSTABLE"
+   "solution": "ADJUSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in line to be moved",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "Director",
+       "at": 2,
+       "gives": "D"
+      },
+      {
+       "words": "barely",
+       "at": 12,
+       "gives": "JUST",
+       "note": "just can mean barely, as in 'only just made it'"
+      },
+      {
+       "words": "competent",
+       "at": 19,
+       "gives": "ABLE",
+       "note": "able means competent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scarcely capable boss is about to be shunted to another job.",
+     "definitionFit": "Something whose position can be shifted is ready for moving, like a shelf or a strap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "moved"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +381,70 @@
      }
     ]
    },
-   "solution": "DEUSEXMACHINA"
+   "solution": "DEUSEXMACHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resort to divine intervention",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "Unusually",
+           "at": 0,
+           "note": "unusually means not in the normal way, so the letters take a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "amused",
+           "at": 10
+          }
+         ]
+        },
+        {
+         "words": "former",
+         "at": 23,
+         "gives": "EX",
+         "note": "ex means former, as in an ex-husband"
+        }
+       ]
+      },
+      {
+       "words": "Communist country's",
+       "at": 30,
+       "gives": "CHINA",
+       "note": "China is a country ruled by its Communist Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wry observer smiles at an old Eastern Bloc state turning to prayer.",
+     "walkthrough": "'Unusually' turns AMUSED into DEUSMA, and 'about' puts that round EX. 'Former' looks attached to the Communist country, but they are separate pieces.",
+     "definitionFit": "Latin for 'god from the machine': the dramatist's trick of a god arriving to sort out the plot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "former"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +464,65 @@
      }
     ]
    },
-   "solution": "BLACKDIAMONDS"
+   "solution": "BLACKDIAMONDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coal",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being mixed",
+       "at": 15,
+       "note": "things being mixed are stirred together, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Minds",
+       "at": 0
+      },
+      {
+       "words": "bad",
+       "at": 6
+      },
+      {
+       "words": "coal",
+       "at": 10
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 32,
+         "note": "last of asks for the final letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dark",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to poor fuel being blended with the remains of a darker sort.",
+     "walkthrough": "'Being mixed' stirs MINDS BAD COAL together with the K that 'last of' takes from 'dark'. Of the two coals, only the second is the definition.",
+     "definitionFit": "A nickname for the fuel: it is dark, valuable, dug from mines and made of carbon like the gem."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Minds"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,6 +535,41 @@
    "clue": {
     "text": "American actor showing some theatrical daring",
     "enumeration": "4"
+   },
+   "solution": "ALDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American actor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 23,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "theatrical daring",
+       "at": 28,
+       "gives": "ALDA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer from the States takes a bold risk on stage.",
+     "definitionFit": "Alan, the New York-born star who played Hawkeye in the television series M*A*S*H."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -181,6 +589,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DIEFLEDERMAUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "operetta",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "recklessly",
+       "at": 19,
+       "note": "recklessly means wildly and without care, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Surfed",
+       "at": 0
+      },
+      {
+       "words": "emailed",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone careless online stumbles upon a piece of light musical theatre.",
+     "definitionFit": "Johann Strauss's comic stage work of 1874, whose German title means 'The Bat'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -195,7 +640,58 @@
     "text": "Supply no end of punchline for joke",
     "enumeration": "4"
    },
-   "solution": "QUIP"
+   "solution": "QUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "joke",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 7,
+       "note": "no means without, so something is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Supply",
+       "at": 0,
+       "gives": "EQUIP",
+       "note": "to equip is to supply with what is needed"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 10,
+         "note": "end of asks for the final letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "punchline",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comic tells an endless stream of gags.",
+     "definitionFit": "A short witty remark, the kind a comedian makes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Supply"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,6 +704,58 @@
    "clue": {
     "text": "Go roughly due South to get religious sayings",
     "enumeration": "10"
+   },
+   "solution": "BEATITUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious sayings",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0,
+       "gives": "BEATIT",
+       "note": "'beat it' is slang for go away"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roughly",
+         "at": 3,
+         "note": "roughly means not precisely, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "due",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "South",
+       "at": 15,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller heads more or less southwards in search of holy wisdom.",
+     "walkthrough": "'Roughly due South' looks like a compass bearing, but 'roughly' only jumbles DUE into UDE.",
+     "definitionFit": "The 'Blessed are...' declarations of Jesus in the Sermon on the Mount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
    }
   },
   {
@@ -222,7 +770,36 @@
     "text": "Response leads to dance evening every Friday, it seems",
     "enumeration": "8"
    },
-   "solution": "FEEDBACK"
+   "solution": "FEEDBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Response",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FEED BACK",
+     "parts": [
+      {
+       "words": "leads to dance evening every Friday, it seems",
+       "at": 9,
+       "note": "the initial letters are D, E, E and F, which seem to be a word for nourishment turned round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reply apparently results in a weekly night of dancing.",
+     "walkthrough": "'Leads to' asks for initial letters: D, E, E, F. Those are what an instruction to write FEED backwards would produce, which is why 'it seems' is there.",
+     "definitionFit": "Comments sent in reply, such as customers' reactions to a product."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leads"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,7 +813,69 @@
     "text": "Queen occupying a place for the night funded by Scotsman (this one?)",
     "enumeration": "10"
    },
-   "solution": "ABERDONIAN"
+   "solution": "ABERDONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this one",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "occupying",
+         "at": 6,
+         "note": "occupying means being inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "place for the night",
+         "at": 18,
+         "gives": "BED",
+         "note": "a bed is a place to spend the night"
+        },
+        {
+         "words": "Queen",
+         "at": 0,
+         "gives": "R",
+         "note": "Queen gives R"
+        }
+       ]
+      },
+      {
+       "words": "funded by",
+       "at": 38,
+       "gives": "ON",
+       "note": "on means paid for by, as in 'the drinks are on me'"
+      },
+      {
+       "words": "Scotsman",
+       "at": 48,
+       "gives": "IAN",
+       "note": "Ian is a typical Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot pays for the monarch's overnight stay.",
+     "walkthrough": "'This one' points back to 'Scotsman': the answer is an example of one. The joke is that people from this city are traditionally mocked as tight with money.",
+     "definitionFit": "A native of Aberdeen, the Scottish city, could be the Scotsman the brackets point to."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -249,6 +888,48 @@
    "clue": {
     "text": "Problem abruptly disposed of, with relocation of daughter",
     "enumeration": "6"
+   },
+   "solution": "HURDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "with relocation of",
+       "at": 30,
+       "note": "relocation is moving to another place, so part of a word shifts position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "abruptly disposed of",
+       "at": 8,
+       "gives": "HURLED",
+       "note": "something hurled is flung away suddenly"
+      },
+      {
+       "words": "daughter",
+       "at": 49,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family difficulty is swiftly solved when the girl is moved elsewhere.",
+     "walkthrough": "'With relocation of' moves the D of HURLED to an earlier place.",
+     "definitionFit": "An obstacle to be overcome, as in 'the first difficulty we faced'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,6 +949,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAGNETICFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area of unseen force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 37,
+       "note": "possibly says the letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deflecting aim",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invisible power in the region may be throwing shots off target.",
+     "walkthrough": "'Force deflecting aim' reads as one phrase, but the definition stops at 'force'.",
+     "definitionFit": "The region round a magnet where its invisible pull or push is felt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -292,7 +1007,64 @@
      }
     ]
    },
-   "solution": "GOEASYON"
+   "solution": "GOEASYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be kind to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "internally",
+       "at": 49,
+       "note": "internally means on the inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "radio comedian",
+       "at": 11,
+       "gives": "GOON",
+       "note": "a Goon was a performer in The Goon Show, a 1950s BBC radio comedy"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 27,
+         "note": "without means lacking, so something is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sick",
+         "at": 44,
+         "gives": "QUEASY",
+         "note": "queasy means feeling sick"
+        },
+        {
+         "gives": "QU"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Listeners are asked to be gentle with a broadcaster who is clearly ill inside.",
+     "walkthrough": "'Without question' is not an idiom here: 'without' takes QU from QUEASY, leaving EASY, and 'internally' puts that inside GOON.",
+     "definitionFit": "To treat someone gently or leniently, as in 'they're new, so don't be harsh'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +1078,47 @@
     "text": "Long document from councillor blocking original concept",
     "enumeration": "6"
    },
-   "solution": "SCREED"
+   "solution": "SCREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long document",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "blocking",
+       "at": 30,
+       "note": "something blocking a passage is stuck inside it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "original concept",
+       "at": 39,
+       "gives": "SEED",
+       "note": "the seed of something is the idea from which it grows"
+      },
+      {
+       "words": "councillor",
+       "at": 19,
+       "gives": "CR",
+       "note": "Cr is an abbreviation for councillor, a local politician"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local politician sends in page upon page to stop a fresh idea.",
+     "definitionFit": "A lengthy, often tedious, piece of writing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -319,6 +1131,61 @@
    "clue": {
     "text": "Very many not agitated about return of transport system",
     "enumeration": "8"
+   },
+   "solution": "MILLIARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very many",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not agitated",
+       "at": 10,
+       "gives": "MILD",
+       "note": "mild means gentle or calm, so not agitated"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 29,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "transport system",
+         "at": 39,
+         "gives": "RAIL",
+         "note": "rail is a system of transport, by train"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of people are quite calm that the trains or trams are coming back.",
+     "walkthrough": "'Return of' turns RAIL into LIAR, and 'about' puts MILD round it. 'About' reads as 'concerning' but means 'around'.",
+     "definitionFit": "An old British word for a thousand million, which is a huge number."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -332,6 +1199,62 @@
    "clue": {
     "text": "Request that is including new volume with it",
     "enumeration": "6"
+   },
+   "solution": "INVITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Request",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 16,
+       "note": "including means containing, so one piece holds others inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 8,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, 'that is'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "new",
+         "at": 26,
+         "gives": "N"
+        },
+        {
+         "words": "volume",
+         "at": 30,
+         "gives": "V",
+         "note": "V is the physics abbreviation for volume"
+        },
+        {
+         "words": "it",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader's order has an additional new book thrown in.",
+     "definitionFit": "To ask for politely, as when a speaker asks for questions from the audience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "volume"
+    }
    }
   },
   {
@@ -346,7 +1269,56 @@
     "text": "Is lad in ballet producing a harsh noise?",
     "enumeration": "10"
    },
-   "solution": "DISSONANCE"
+   "solution": "DISSONANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a harsh noise",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ballet",
+       "at": 10,
+       "gives": "DANCE",
+       "note": "ballet is a form of dance"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0
+        },
+        {
+         "words": "lad",
+         "at": 3,
+         "gives": "SON",
+         "note": "a son is a lad, as a parent might say"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a boy on stage in tights making an awful racket?",
+     "definitionFit": "A jarring clash of sounds, the opposite of harmony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1332,45 @@
     "text": "Topless bloke or woman",
     "enumeration": "4"
    },
-   "solution": "ELLA"
+   "solution": "ELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woman",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Topless",
+       "at": 0,
+       "note": "topless means lacking its top, so in a down clue the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bloke",
+       "at": 8,
+       "gives": "FELLA",
+       "note": "a fella is an informal word for a man, as bloke is"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare-chested person is sighted, man or woman.",
+     "definitionFit": "A female first name, as borne by the singer Fitzgerald."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Topless"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,6 +1383,60 @@
    "clue": {
     "text": "John retorted about English meat",
     "enumeration": "4"
+   },
+   "solution": "VEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meat",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retorted",
+         "at": 5,
+         "note": "retorted can literally mean turned back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "John",
+         "at": 0,
+         "gives": "LAV",
+         "note": "a john is American slang for a toilet, which the British call the lav"
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 20,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called John answers back over the quality of British beef.",
+     "walkthrough": "'John' is the toilet, not a man. 'Retorted' turns LAV into VAL, which goes 'about' the E.",
+     "definitionFit": "The flesh of a calf, sold by butchers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "John"
+    }
    }
   },
   {
@@ -387,7 +1451,56 @@
     "text": "Very much swallowing a good dessert",
     "enumeration": "4"
    },
-   "solution": "SAGO"
+   "solution": "SAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dessert",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 10,
+       "note": "something swallowed ends up inside, so one piece takes in others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Very much",
+       "at": 0,
+       "gives": "SO",
+       "note": "so can mean very much, as in 'I love you so'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 21
+        },
+        {
+         "words": "good",
+         "at": 23,
+         "gives": "G",
+         "note": "G is an abbreviation for good, as in school marks"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is heartily eating a tasty pudding.",
+     "definitionFit": "A starch from palm trees, cooked with milk as a pudding once common in British schools."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -401,7 +1514,39 @@
     "text": "Autocracy? Submit also under duress",
     "enumeration": "10"
    },
-   "solution": "ABSOLUTISM"
+   "solution": "ABSOLUTISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Autocracy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "under duress",
+       "at": 23,
+       "note": "something under duress is forced, so the letters are bent out of shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Submit also",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Under a tyrant, you too must give in by force.",
+     "definitionFit": "Government by one ruler whose power has no limits."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
