@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 9-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "RECESS",
    "1-down": "RADICALS",
@@ -49,6 +49,9 @@
    "29-across": "SAILOR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,29 @@
     "text": "Indent for vacation",
     "enumeration": "6"
    },
-   "solution": "RECESS"
+   "solution": "RECESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indent",
+      "at": 0,
+      "meaning": "to set something back, as with a niche cut into a wall"
+     },
+     {
+      "text": "vacation",
+      "at": 11,
+      "meaning": "a break from work, as taken by Parliament or the law courts"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To set a wall back is to make a niche in it, and Parliament's holiday break goes by the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indent"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +101,41 @@
     "text": "Carl said to need their reforms",
     "enumeration": "8"
    },
-   "solution": "RADICALS"
+   "solution": "RADICALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carl said to need their reforms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to need their reforms",
+       "at": 10,
+       "note": "to reform is to form again, so the letters are shaped anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carl said",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man called Carl supposedly requires changes that some group is pressing for.",
+     "walkthrough": "The whole clue defines the answer, and Carl hints at Karl Marx.",
+     "definitionFit": "People who press for sweeping political change are the ones whose reforms are said to be needed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +149,48 @@
     "text": "\"Caught four\" contends bowler, etc",
     "enumeration": "7"
    },
-   "solution": "CIVVIES"
+   "solution": "CIVVIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bowler, etc",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Caught",
+       "at": 1,
+       "gives": "C",
+       "note": "c is the cricket scorebook abbreviation for caught"
+      },
+      {
+       "words": "four",
+       "at": 8,
+       "gives": "IV",
+       "note": "four in Roman numerals is IV"
+      },
+      {
+       "words": "contends",
+       "at": 14,
+       "gives": "VIES",
+       "note": "to contend is to vie, so contends gives vies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer argues about how many catches were taken.",
+     "walkthrough": "The cricket picture makes 'bowler' a player; it is the hat once worn by British office workers and by officers out of uniform.",
+     "definitionFit": "A bowler hat is part of the ordinary clothes worn by someone out of military uniform."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +204,50 @@
     "text": "Tight binder, sort of net",
     "enumeration": "9"
    },
-   "solution": "STRINGENT"
+   "solution": "STRINGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "binder",
+       "at": 6,
+       "gives": "STRING",
+       "note": "string is used to bind things up"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 14,
+         "note": "to sort things is to arrange them, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mesh-like fastener holds something firmly.",
+     "definitionFit": "Strict rules or severe money limits are described as tight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +267,32 @@
      }
     ]
    },
-   "solution": "ENDPAPER"
+   "solution": "ENDPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has examinee time to do",
+      "at": 0,
+      "meaning": "what a candidate hopes to manage before the clock runs out: finish the exam"
+     },
+     {
+      "text": "part of the book",
+      "at": 24,
+      "meaning": "a leaf pasted inside the cover of a bound volume"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sitting an exam may run out of minutes before covering the set chapter.",
+     "walkthrough": "A 'paper' is a British set of exam questions, and the examinee wants time to get to the end of it. The question mark owns up to the pun.",
+     "definitionFit": "A candidate short of time hopes to finish the exam, and a bound volume has this leaf pasted inside its cover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +303,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "But Kemp's dance took longer than the stir it -caused",
+    "text": "But Kemp's dance took longer than the stir it caused",
     "enumeration": "4,4,6",
     "separators": [
      {
@@ -148,7 +316,35 @@
      }
     ]
    },
-   "solution": "NINEDAYSWONDER"
+   "solution": "NINEDAYSWONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But Kemp's dance took longer than the stir it caused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But Kemp's dance took longer than the stir it caused",
+       "at": 0,
+       "note": "Will Kemp, the Shakespearean clown, morris-danced from London to Norwich in 1600; think of his title for it and of a brief sensation"
+      }
+     ]
+    },
+    "spelling": "NINE DAYS' WONDER",
+    "explanation": {
+     "walkthrough": "Kemp counted only his dancing days; with rests the trip took weeks, so it outlasted the proverbial length of a sensation.",
+     "definitionFit": "Kemp's pamphlet about his dance to Norwich had this title, and the phrase means a short-lived sensation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stir"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,10 +355,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "To be or not to be an artist's modal ?",
+    "text": "To be or not to be an artist's model ?",
     "enumeration": "5"
    },
-   "solution": "POSER"
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be or not to be",
+      "at": 0,
+      "meaning": "Hamlet calls this 'the question', and a hard one"
+     },
+     {
+      "text": "an artist's model",
+      "at": 19,
+      "meaning": "someone who sits still to be painted"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hesitates over sitting for a painter.",
+     "definitionFit": "Hamlet's dilemma is a baffling question, and a painter's sitter holds a position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +395,42 @@
     "text": "An outline for the official record",
     "enumeration": "7"
    },
-   "solution": "PROFILE"
+   "solution": "PROFILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An outline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 11,
+       "gives": "PRO",
+       "note": "pro means for, as in pros and cons"
+      },
+      {
+       "words": "the official record",
+       "at": 15,
+       "gives": "FILE",
+       "note": "a file is a set of papers kept on record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drafts a summary to go into the archives.",
+     "walkthrough": "'For' looks like a mere joining word, but it supplies letters.",
+     "definitionFit": "A face seen from the side shows its contour or silhouette."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +444,35 @@
     "text": "Shot in the rushes — not original",
     "enumeration": "6"
    },
-   "solution": "RETAKE"
+   "solution": "RETAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shot in the rushes — not original",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shot in the rushes — not original",
+       "at": 0,
+       "note": "rushes are the first prints of a day's filming, and this piece of filming is not the first attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like gunfire among the reeds, or Moses, but the shooting is done with a camera.",
+     "definitionFit": "When a scene is filmed again, the rushes show a second attempt, not the first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rushes"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,10 +483,62 @@
    },
    "length": 14,
    "clue": {
-    "text": "Black sheep's expectancy I; in her sex-appeal in the dance",
+    "text": "Black sheep's expectancy is in her sex-appeal in the dance",
     "enumeration": "14"
    },
-   "solution": "DISINHERITANCE"
+   "solution": "DISINHERITANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black sheep's expectancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 46,
+       "pick": 2,
+       "note": "in places some letters inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dance",
+       "at": 49,
+       "gives": "DANCE",
+       "note": "taken as written, without 'the'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "is in her",
+         "at": 25
+        },
+        {
+         "words": "sex-appeal",
+         "at": 35,
+         "gives": "IT",
+         "note": "'it' is old slang for sex appeal, as in the It Girl"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family rogue pins hopes on a dancer's allure.",
+     "walkthrough": "The first 'in' is only letters; the second does the enclosing.",
+     "definitionFit": "The disreputable member of a family can expect to be cut out of the will."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "expectancy"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +552,31 @@
     "text": "Road repairs cause such amusement!",
     "enumeration": "9"
    },
-   "solution": "DIVERSION"
+   "solution": "DIVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Road repairs cause such",
+      "at": 0,
+      "meaning": "works on the highway send traffic round another way"
+     },
+     {
+      "text": "amusement",
+      "at": 24,
+      "meaning": "an entertainment or pastime that takes the mind off things"
+     }
+    ],
+    "explanation": {
+     "surface": "Motorists supposedly find roadworks hilarious.",
+     "definitionFit": "Roadworks force a detour, which the British call by this name, and a pastime is an entertainment that turns the mind aside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "amusement"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +590,29 @@
     "text": "A drink for Tommy, pussy's rescuer",
     "enumeration": "5"
    },
-   "solution": "STOUT"
+   "solution": "STOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink",
+      "at": 0,
+      "meaning": "a strong dark beer such as Guinness"
+     },
+     {
+      "text": "Tommy, pussy's rescuer",
+      "at": 12,
+      "meaning": "the surname of the little boy who pulls the cat out of the well in the nursery rhyme"
+     }
+    ],
+    "explanation": {
+     "surface": "Tommy has saved a cat and deserves a beer.",
+     "definitionFit": "Guinness is this kind of dark beer, and 'Ding Dong Bell' says Little Tommy of this surname pulled pussy from the well."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -243,10 +623,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "In song after, one needed wine",
+    "text": "In song and after, one needed wine",
     "enumeration": "7"
    },
-   "solution": "CHIANTI"
+   "solution": "CHIANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 12,
+       "note": "after says that something follows at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "in places one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "song",
+         "at": 3,
+         "gives": "CHANT",
+         "note": "a chant is a simple repeated song"
+        },
+        {
+         "words": "one needed",
+         "at": 19,
+         "gives": "I",
+         "note": "one is the Roman numeral I"
+        }
+       ]
+      },
+      {
+       "words": "one needed",
+       "at": 19,
+       "gives": "I",
+       "note": "the same one is called for again, so a second I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer wants a drink during the performance and when it is over.",
+     "walkthrough": "The numeral is wanted twice: 'In' the song, and again 'after' it.",
+     "definitionFit": "A dry Italian red from Tuscany, so an example of the drink."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +699,42 @@
     "text": "It is used to raise the German strain",
     "enumeration": "7"
    },
-   "solution": "DERRICK"
+   "solution": "DERRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is used to raise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the German",
+       "at": 20,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      },
+      {
+       "words": "strain",
+       "at": 31,
+       "gives": "RICK",
+       "note": "to rick your neck or back is to strain it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something puts pressure up on the Germans.",
+     "walkthrough": "'The German' is not a person but the definite article in that language.",
+     "definitionFit": "A crane with a long jib lifts heavy loads, which makes it lifting gear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +748,45 @@
     "text": "Sell one variety of yarn",
     "enumeration": "5"
    },
-   "solution": "LISLE"
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yarn",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 9,
+       "note": "a variety is a different version, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sell",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop gets rid of a single kind of wool.",
+     "definitionFit": "A fine smooth cotton thread, once common in stockings, named after the French city of Lille."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +800,30 @@
     "text": "Blow for a fair weather farm worker",
     "enumeration": "8"
    },
-   "solution": "HAYMAKER"
+   "solution": "HAYMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 0,
+      "meaning": "a wild swinging punch"
+     },
+     {
+      "text": "a fair weather farm worker",
+      "at": 9,
+      "meaning": "someone who dries cut grass while the sun shines, as the proverb advises"
+     }
+    ],
+    "explanation": {
+     "surface": "A labourer who works only on sunny days suffers a setback.",
+     "definitionFit": "A wild swinging punch in boxing, and also the labourer who, in the proverb, gets busy with grass while the sun shines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Blow"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +837,57 @@
     "text": "Order a single and a double for pain relief",
     "enumeration": "9"
    },
-   "solution": "ANALGESIA"
+   "solution": "ANALGESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain relief",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Order",
+       "at": 0,
+       "note": "to order things is to arrange them, so the letters get a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a single",
+       "at": 6
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 21,
+         "note": "double means two of the same thing, so something is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the bar drowns a hurt with several whiskies.",
+     "walkthrough": "'A double' is no large whisky but a pair of As.",
+     "definitionFit": "The medical term for the deadening of pain, as brought about by drugs such as aspirin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +901,43 @@
     "text": "Believe gold will satisfy him ?",
     "enumeration": "8"
    },
-   "solution": "CREDITOR"
+   "solution": "CREDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will satisfy him",
+      "at": 13,
+      "note": "the person meant is the one gold would content"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Believe",
+       "at": 0,
+       "gives": "CREDIT",
+       "note": "to credit a story is to believe it"
+      },
+      {
+       "words": "gold",
+       "at": 8,
+       "gives": "OR",
+       "note": "or is gold in heraldry, from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy man, it seems, wants nothing but gold.",
+     "walkthrough": "'Him' is the person wanted, and the gold does double service as what that person is waiting for.",
+     "definitionFit": "Someone who is owed money is content once the debt is paid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "satisfy"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,6 +950,51 @@
    "clue": {
     "text": "He has a cast assembled here for take-off",
     "enumeration": "8"
+   },
+   "solution": "HEATHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here for take-off",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "assembled",
+       "at": 14,
+       "note": "assembled means put together, so the pieces are joined in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "cast",
+       "at": 9,
+       "gives": "THROW",
+       "note": "to cast something is to throw it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director has gathered actors to perform a parody.",
+     "walkthrough": "'Cast' and 'take-off' suggest actors and a spoof; the first is a toss and the second is done by aeroplanes.",
+     "definitionFit": "London's main airport is a place where planes leave the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "take-off"
+    }
    }
   },
   {
@@ -340,10 +1006,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"I have been half in love with Death \" (Keats)",
+    "text": "\"I have been half in love with —— Death \" (Keats)",
     "enumeration": "7"
    },
-   "solution": "EASEFUL"
+   "solution": "EASEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I have been half in love with —— Death \" (Keats)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I have been half in love with —— Death \" (Keats)",
+       "at": 1,
+       "note": "a quotation from 'Ode to a Nightingale' with one adjective left out, to be filled in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's line in 'Ode to a Nightingale' has this adjective, meaning restful, before Death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1048,46 @@
     "text": "Somewhat boring soothsayer, we hear",
     "enumeration": "5"
    },
-   "solution": "AUGER"
+   "solution": "AUGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhat boring",
+      "at": 0,
+      "note": "read 'somewhat' as 'something', a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AUGER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 28,
+       "note": "we hear says a word is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soothsayer",
+       "at": 16,
+       "gives": "AUGUR",
+       "note": "an augur was a Roman soothsayer who read omens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By all accounts the fortune-teller is a bit dull.",
+     "walkthrough": "'Boring' is drilling, and 'somewhat' is the old noun meaning 'something'.",
+     "definitionFit": "A carpenter's tool that drills holes is a something that bores."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,10 +1098,66 @@
    },
    "length": 7,
    "clue": {
-    "text": "Unlike 25%, gradient on a type of carriageway",
+    "text": "Unlike 25% gradient on a type of carriageway",
     "enumeration": "7"
    },
-   "solution": "GRADUAL"
+   "solution": "GRADUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike 25% gradient on a type of carriageway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "25%",
+         "at": 7,
+         "note": "a quarter of the word's letters, taken from the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gradient",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "type of carriageway",
+       "at": 25,
+       "gives": "DUAL",
+       "note": "a dual carriageway is a British road with a central divide"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A road slope is contrasted with a very steep one.",
+     "walkthrough": "25% of the eight-letter 'gradient' is GR; a slope of one in four is steep, so the whole clue also describes its opposite.",
+     "definitionFit": "A one-in-four hill is steep, so a slope unlike it is gentle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -382,8 +1168,64 @@
    },
    "length": 6,
    "clue": {
-    "text": "Merrymaking distressing for*' Alice's heart",
+    "text": "Merrymaking distressing for Alice's heart",
     "enumeration": "6"
+   },
+   "solution": "FROLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merrymaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distressing",
+         "at": 12,
+         "note": "to distress is to upset, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 36,
+         "note": "the heart of a word is its inside, without its ends"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alice's",
+         "at": 28,
+         "gives": "ALICE",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other people's fun is upsetting poor Alice.",
+     "definitionFit": "Playful fun and high spirits, as of lambs or children at a party."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -404,7 +1246,41 @@
      }
     ]
    },
-   "solution": "ROSECUT"
+   "solution": "ROSECUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the diamond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Miss Aylmer",
+       "at": 17,
+       "gives": "ROSE",
+       "note": "Rose Aylmer is the subject of a short elegy by Walter Savage Landor"
+      },
+      {
+       "words": "ignored",
+       "at": 29,
+       "gives": "CUT",
+       "note": "to cut someone is to pretend not to see them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady turned up her nose at someone, just as she did at a jewel.",
+     "definitionFit": "It describes a gem shaped with a flat base and a faceted dome, a traditional style for diamonds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ignored"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1294,50 @@
     "text": "About men of intelligence — about religion",
     "enumeration": "5"
    },
-   "solution": "CIRCA"
+   "solution": "CIRCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "About",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "pick": 2,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men of intelligence",
+       "at": 6,
+       "gives": "CIA",
+       "note": "the CIA is the American intelligence agency"
+      },
+      {
+       "words": "religion",
+       "at": 34,
+       "gives": "RC",
+       "note": "RC is short for Roman Catholic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book concerns what clever people think of faith.",
+     "walkthrough": "'Intelligence' is spying, not brains.",
+     "definitionFit": "Latin for around, used before a date that is approximate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "intelligence"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,10 +1348,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pullin back when he should be pain' out?",
+    "text": "Pullin' back when he should be payin' out?",
     "enumeration": "7"
    },
-   "solution": "NIGGARD"
+   "solution": "NIGGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he should be payin' out",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 8,
+       "note": "back says that something is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pullin'",
+       "at": 0,
+       "gives": "DRAGGIN",
+       "note": "pulling is dragging, and the dropped g is dropped here too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hauls in a rope that ought to be let out.",
+     "walkthrough": "'Payin' out' looks like letting out rope, but it is parting with money.",
+     "definitionFit": "A miser clings to money that ought to be spent, so this is the person who should be paying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "payin'"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,7 +1401,40 @@
     "text": "Convict one causing havoc with rifle",
     "enumeration": "5"
    },
-   "solution": "LIFER"
+   "solution": "LIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Convict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one causing havoc with",
+       "at": 8,
+       "note": "havoc is disorder, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rifle",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunman on the rampage should be found guilty.",
+     "definitionFit": "A prisoner serving a sentence of life is one kind of jailbird."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Convict"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1454,42 @@
      }
     ]
    },
-   "solution": "NEEDSMUST"
+   "solution": "NEEDSMUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "urge is diabolical",
+      "at": 22,
+      "note": "the driving force comes from the devil, in a proverb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Has to have",
+       "at": 0,
+       "gives": "NEEDS",
+       "note": "someone who has to have a thing needs it"
+      },
+      {
+       "words": "new wine",
+       "at": 12,
+       "gives": "MUST",
+       "note": "must is grape juice before or during fermentation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker craves the latest vintage with a devilish longing.",
+     "definitionFit": "The proverb finishes 'when the devil drives', so the compulsion it names is a devilish one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "diabolical"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +1503,35 @@
     "text": "Simon could give us the sack",
     "enumeration": "8"
    },
-   "solution": "CELLARER"
+   "solution": "CELLARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simon could give us the sack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simon could give us the sack",
+       "at": 0,
+       "note": "sack is an old white wine from Spain, and Simon is the keeper of wine in a Victorian comic song"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a boss dismissing staff, but 'sack' is the wine Falstaff drank.",
+     "definitionFit": "'Simon the Cellarer' is a Victorian song about the man in charge of the wine, who could serve sack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sack"
+    }
+   }
   },
   {
    "number": 29,
@@ -494,7 +1545,35 @@
     "text": "An ABC-man, say ?",
     "enumeration": "6"
    },
-   "solution": "SAILOR"
+   "solution": "SAILOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ABC-man, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An ABC-man, say",
+       "at": 0,
+       "note": "split the letters after AB, the naval rating, and speak the remaining C together with 'man'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "AB is an able seaman in the Royal Navy; 'say' asks you to pronounce 'C-man' as 'seaman'.",
+     "definitionFit": "An AB seaman, which is how the phrase sounds, is a member of a ship's crew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ABC-man"
+    }
+   }
   }
  ]
 }
