@@ -107,4 +107,45 @@ typos, problems = run(p, fill(down="DIG"))
 check("a crossing light the paper printed keeps its printed letters",
       not typos and any("crossing 1-down has C there" in x for x in problems))
 
+# An unsolved grid prints nothing: the typo to correct is a cached write-up's.
+import corroborate as C
+
+
+def unsolved():
+    """COPE across over a free DIG across; no key, no model solve yet."""
+    def entry(n, y, length):
+        return {"number": n, "direction": "across", "length": length, "position": {"x": 0, "y": y},
+                "clue": {"text": "x"}}
+    return {"id": "independent-99999", "source": {"retrievedFrom": "newspaper"}, "solutions": {"origin": "unsolved"},
+            "entries": [entry(1, 0, 4), entry(2, 2, 3), entry(3, 4, 3)]}
+
+
+def blog(first="COPE"):
+    rec = C.Record("fifteensquared", "blog", answers={(1, "across"): first, (2, "across"): "DIG", (3, "across"): "EAT"})
+    return [lambda puzzle: [rec]]
+
+
+def blog_run(raw, first="COPE"):
+    p = unsolved()
+    answers, _ = S.split_fill(raw)
+    return S.answer_typos(p, raw, answers, blog(first)), p, answers
+
+
+raw = {"1-across": {"answer": "DOPE", "definition": "drug", "answerTypo": ["DOPE", WHY]},
+       "2-across": {"answer": "DIG", "definition": "x"}, "3-across": {"answer": "EAT", "definition": "x"}}
+(typos, problems), p, answers = blog_run(raw)
+check("a blog's typo on an unsolved grid is accepted as [blog's, corrected, evidence]",
+      problems == [] and typos == {"1-across": ("COPE", "DOPE", WHY)})
+check("the fill's answer then passes the blog check", S.check_sources(p, answers, blog(), typos) == [])
+check("and without the accepted typo the blog still refuses it", S.check_sources(p, answers, blog()) != [])
+
+(typos, problems), _, _ = blog_run({**raw, "1-across": {**raw["1-across"], "answerTypo": ["DOPE", "OCR misread"]}})
+check("the evidence floor holds for a blog's typo", not typos and any("40 characters" in x for x in problems))
+
+(typos, problems), _, _ = blog_run({**raw, "1-across": {"answer": "MALE", "definition": "x", "answerTypo": ["MALE", WHY]}})
+check("more than a slip from the blog's answer is refused", not typos and any("at most 2" in x for x in problems))
+
+(typos, problems), _, _ = blog_run(raw, first="DOPE")
+check("a blog that agrees has no typo to file", not typos and problems)
+
 raise SystemExit(1 if fails else 0)

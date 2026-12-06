@@ -198,6 +198,11 @@ answers were not yet published. On 08-29 the annotation rules moved from
   wordplay plainly builds a real word one or two letters from a printed
   non-word. The validator refuses it if a crossing disagrees. Clue misprints
   and OCR misreads get the same treatment (`printedClue`, `setterError`).
+  On an unsolved grid (no key printed) a solver's fill may give the same
+  `answerTypo` against a cached write-up's typo (HYDROGENBOMDS for
+  HYDROGENBOMBS): `apply_solution.answer_typos` judges it as any other (at
+  most two letters, crossings agree, 40 characters of evidence) and files the
+  row with the write-up's letters as the answer served.
 - **Scans read by a vote (10-01 to 10-02).** Archive editions are read by
   several OCR engines and a vision-language model, and a clue is filed only
   when the readings agree or the VLM picks among them.

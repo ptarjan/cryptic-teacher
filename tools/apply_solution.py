@@ -286,14 +286,28 @@ def check_printed(puzzle, fill, typos=()):
             if eid not in typos and normalise(fill.get(eid, "")) != normalise(answer)]
 
 
-def answer_typos(puzzle, raw, fill):
+def blog_served(filled, eid, fixed, sources=None):
+    """The one answer a cached write-up (corroborate's sources) gives `eid` of
+    `filled` that is not `fixed`, for a light the paper printed nothing of (an
+    unsolved grid): what the blog's typo is judged as. None unless every
+    disagreeing write-up of the right length gives the same letters."""
+    entry = {entry_id(e): e for e in filled["entries"]}[eid]
+    got = {rec.answers.get((entry["number"], entry["direction"]))
+           for rec in corroborate.records_for(filled, sources)}
+    got = {g for g in got if g and g != fixed and len(g) == entry.get("length")}
+    return got.pop() if len(got) == 1 else None
+
+
+def answer_typos(puzzle, raw, fill, sources=None):
     """({entry id: (printed, corrected, evidence)}, problems) for the `answerTypo`
     fields of the fill `raw` (entry id -> {"answer", "definition", "answerTypo":
     [corrected, evidence]}), `fill` being its answers: a held answer read wrong
     off a scan is corrected in the fill, judged by answer_typo.judge as an
     annotation's is. Only a scan's (provenance.OCR_CHANNELS) held answers can be
     misread; the answer must equal the correction; the crossings are judged
-    against the fill's letters where the light is blank. Writes nothing."""
+    against the fill's letters where the light is blank. A light the paper
+    printed nothing of (an unsolved grid) is a cached write-up's typo to
+    correct (blog_served), judged the same. Writes nothing."""
     claims = {eid: v["answerTypo"] for eid, v in raw.items()
               if isinstance(v, dict) and "answerTypo" in v}
     if not claims:
@@ -326,7 +340,8 @@ def answer_typos(puzzle, raw, fill):
                             f"answerTypo's {fixed}: the fill gives the corrected letters")
             continue
         key = f"{puzzle['id']}/{eid}"
-        served = rows[key][0] if key in rows else answer_typo.letters(printed.get(eid))
+        served = (rows[key][0] if key in rows else answer_typo.letters(printed.get(eid))
+                  or blog_served(filled, eid, fixed, sources))
         found = answer_typo.judge(filled, eid, claims[eid], served, fixes)
         problems += [f"{eid}: answerTypo {p}" for p in found]
         if not found:
@@ -378,7 +393,7 @@ def check_writeup(puzzle):
             "do not solve over a published key"]
 
 
-def check_sources(puzzle, fill, sources=None):
+def check_sources(puzzle, fill, sources=None, typos=()):
     """Every answer another source prints for this puzzle that the fill does
     not have, as problems. A fill that agrees with its own crossings can still
     differ from the blog in an unchecked cell, and a written fill outranks a
@@ -392,7 +407,7 @@ def check_sources(puzzle, fill, sources=None):
         if d.field != "answer" or d.rule == "grid":
             continue
         for value, src in d.candidates.items():
-            if value != d.primary:
+            if value != d.primary and not (d.entry in typos and value == typos[d.entry][0]):
                 problems.append(f"{d.entry}: the fill has {d.primary}, but "
                                 f"{' and '.join(sorted(src))} gives {value}. A blog that wrote the "
                                 "puzzle up is right far more often than a cold solve: re-parse this clue")
@@ -750,7 +765,7 @@ def main():
         print(f"{args.number}: the definition of {', '.join(left_out)} sits mid-clue and is refused; "
               f"every other check passed, so the rest is filed and that light left blank (solutions.partial)")
     if not problems:
-        problems = check_sources(puzzle, fill)
+        problems = check_sources(puzzle, fill, typos=typos)
     print(f"{args.number}: {len(puzzle['entries'])} entries, {len(fill)} answers given, "
           f"{crossings} crossing cells")
     if problems:

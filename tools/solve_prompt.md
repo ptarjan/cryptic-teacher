@@ -27,7 +27,7 @@ Where the preamble alters an answer before entry, `answer` is as entered, the gr
 length, and `from` as clued:
 `{"answer": "FORCES", "from": "FORCEPS"}`.
 
-A printed answer one letter misread off a scan: give the right one, plus
+A printed answer (or the blog's) one letter misread off a scan or mistyped: give the right one, plus
 `"answerTypo": ["DOPE", "<evidence, 40+ characters>"]`.
 
 Spaces, hyphens, apostrophes are stripped. Write it after each pass; a run ending
