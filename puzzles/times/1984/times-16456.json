@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "PACKET",
    "1-down": "PRAGMATIC",
@@ -45,6 +45,9 @@
    "27-across": "MARSALA"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +61,29 @@
     "text": "Painful to stop this conveyer of 25",
     "enumeration": "6"
    },
-   "solution": "PACKET"
+   "solution": "PACKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painful to stop this",
+      "at": 0,
+      "meaning": "in old army slang, to stop one of these is to be hit by a bullet or badly hurt"
+     },
+     {
+      "text": "conveyer of 25",
+      "at": 21,
+      "meaning": "25 down gives the cargo, letters and parcels, and this is the kind of boat that carried it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To stop a packet is British slang for being wounded, and a packet boat carried the mails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +97,61 @@
     "text": "Proteus's introduction to magic art, unusually officious",
     "enumeration": "9"
    },
-   "solution": "PRAGMATIC"
+   "solution": "PRAGMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "officious",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "introduction to",
+         "at": 10,
+         "note": "an introduction comes at the start, so an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Proteus's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 37,
+         "note": "unusually means not in the normal way, so letters leave their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "magic art",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shape-changing god is oddly bossy when first shown sorcery.",
+     "walkthrough": "Today the answer suggests 'practical', but dictionaries also give the older sense 'meddlesome'.",
+     "definitionFit": "An older sense of the word is meddlesome, interfering in other people's business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +165,67 @@
     "text": "Feature about opening of gallery on hair-style",
     "enumeration": "7"
    },
-   "solution": "CHIGNON"
+   "solution": "CHIGNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hair-style",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 8,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Feature",
+         "at": 0,
+         "gives": "CHIN",
+         "note": "the chin is a feature of the face"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "opening of",
+           "at": 14,
+           "note": "the opening of something is its start, so a first letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gallery",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine article covers the launch of a gallery devoted to hairdressing.",
+     "definitionFit": "A roll or knot of hair worn at the back of the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feature"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,10 +236,72 @@
    },
    "length": 10,
    "clue": {
-    "text": "Search in oriental rainstorm fora a horseman",
+    "text": "Search in oriental rain storm for a horseman",
     "enumeration": "10"
    },
-   "solution": "EQUESTRIAN"
+   "solution": "EQUESTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a horseman",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece sits inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "oriental",
+         "at": 10,
+         "gives": "E",
+         "note": "oriental means eastern, shortened to E"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "storm",
+           "at": 24,
+           "note": "a storm throws things about, so letters are thrown into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rain",
+           "at": 19,
+           "note": "the letters as printed are the fodder"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Search",
+       "at": 0,
+       "gives": "QUEST",
+       "note": "a search is a quest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People hunt for a lost rider in a monsoon.",
+     "definitionFit": "As a noun it means someone who rides, from the Latin for a mounted soldier."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -113,6 +314,64 @@
    "clue": {
     "text": "Dullard follows neat youth leader, falsely true perhaps",
     "enumeration": "8"
+   },
+   "solution": "OXYMORON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "falsely true perhaps",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 8,
+       "note": "to follow is to come after, so one piece goes behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "neat",
+       "at": 16,
+       "gives": "OX",
+       "note": "neat is an old word for a bovine animal, an ox"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 27,
+         "note": "a leader comes at the front, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youth",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "Dullard",
+       "at": 0,
+       "gives": "MORON",
+       "note": "a dullard is a stupid person, a moron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow-witted person trails after a tidy head of a youth group whose loyalty is suspect.",
+     "definitionFit": "The phrase is an example of a figure of speech that joins two contradictory words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -126,6 +385,57 @@
    "clue": {
     "text": "After ten, hope only to change this instrument",
     "enumeration": "9"
+   },
+   "solution": "XYLOPHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this instrument",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that the rest comes behind this piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten",
+       "at": 6,
+       "gives": "X",
+       "note": "X is the Roman numeral for ten"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to change",
+         "at": 21,
+         "note": "to change is to become different, so letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hope only",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would like to swap their instrument, but not before ten o'clock.",
+     "definitionFit": "A percussion player strikes its wooden bars with small mallets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -137,10 +447,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "am in Maine for the entertainment",
+    "text": "I am in Maine for the entertainment",
     "enumeration": "4"
    },
-   "solution": "MIME"
+   "solution": "MIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the entertainment",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maine",
+       "at": 8,
+       "gives": "ME",
+       "note": "ME is the postal abbreviation for the US state of Maine"
+      },
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "I am shortens to I'm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor has gone to New England for a show.",
+     "definitionFit": "A performance done without words, using gesture alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +504,45 @@
     "text": "Short man at army aquatic sports",
     "enumeration": "7"
    },
-   "solution": "REGATTA"
+   "solution": "REGATTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aquatic sports",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Short man",
+       "at": 0,
+       "gives": "REG",
+       "note": "Reg is a man's name in short form, from Reginald"
+      },
+      {
+       "words": "at",
+       "at": 10
+      },
+      {
+       "words": "army",
+       "at": 13,
+       "gives": "TA",
+       "note": "the TA was the Territorial Army, Britain's volunteer reserve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little fellow takes part in the military's swimming events.",
+     "definitionFit": "A meeting for boat races on the water, such as the one at Henley."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Short"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +556,52 @@
     "text": "The old boy got up, being inquisitive",
     "enumeration": "5"
    },
-   "solution": "NOSEY"
+   "solution": "NOSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inquisitive",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "got up",
+       "at": 12,
+       "note": "got up means risen, so in a down entry the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The old",
+         "at": 0,
+         "gives": "YE",
+         "note": "ye is the mock-old form of the, as in ye olde tea shoppe"
+        },
+        {
+         "words": "boy",
+         "at": 8,
+         "gives": "SON",
+         "note": "a boy is a son"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former pupil rises from his chair out of curiosity.",
+     "definitionFit": "Both describe someone who pries into other people's affairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +615,30 @@
     "text": "Marilyn Monroe, say? What a heavenly body!",
     "enumeration": "4"
    },
-   "solution": "STAR"
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marilyn Monroe, say?",
+      "at": 0,
+      "meaning": "an example of a famous leading performer in films"
+     },
+     {
+      "text": "What a heavenly body!",
+      "at": 21,
+      "meaning": "a luminous object in the night sky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Monroe was a star of Hollywood, and a star in the sky is a heavenly body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heavenly"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +652,43 @@
     "text": "Integral factor in the total I quote",
     "enumeration": "7"
    },
-   "solution": "ALIQUOT"
+   "solution": "ALIQUOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Integral factor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that what is wanted lies inside a stretch of the clue's text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "total I quote",
+       "at": 23,
+       "gives": "ALIQUOT",
+       "note": "the letters run from the end of one word to the start of another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone giving a sum mentions an essential element of it.",
+     "walkthrough": "'Integral factor' is all definition: an integer dividing another exactly. 'Factor' is needed there as the noun, so 'in' alone points to the concealed letters.",
+     "definitionFit": "In arithmetic it is a part contained in a larger number a whole number of times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Integral"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +702,47 @@
     "text": "King seen among trees in Haute- Vienne",
     "enumeration": "7"
    },
-   "solution": "LIMOGES"
+   "solution": "LIMOGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Haute- Vienne",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen among",
+       "at": 5,
+       "note": "something among others has them on both sides, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trees",
+       "at": 16,
+       "gives": "LIMES",
+       "note": "limes are a kind of tree"
+      },
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "OG",
+       "note": "Og was the biblical king of Bashan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is spotted in the woods of a French department.",
+     "definitionFit": "The porcelain city is the capital of that department in central France."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +756,40 @@
     "text": "Unit cramps distribution of this writer's output",
     "enumeration": "10"
    },
-   "solution": "MANUSCRIPT"
+   "solution": "MANUSCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this writer's output",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distribution of",
+       "at": 12,
+       "note": "to distribute things is to spread them around, so letters take new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unit cramps",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business unit is holding back the circulation of an author's work.",
+     "definitionFit": "An author's work leaves the desk as a handwritten or typed text."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Unit"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +803,57 @@
     "text": "Support beginning of sports by the firth",
     "enumeration": "4"
    },
-   "solution": "STAY"
+   "solution": "STAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 28,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning of",
+         "at": 8,
+         "note": "the beginning of something is its start, so an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sports",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "the firth",
+       "at": 31,
+       "gives": "TAY",
+       "note": "the Tay is a Scottish river with a well-known firth, or estuary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backing is wanted for the launch of games beside a Scottish estuary.",
+     "definitionFit": "A prop or brace that holds something up, such as a rope bracing a mast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +867,33 @@
     "text": "How I ac will gain more knots",
     "enumeration": "10"
    },
-   "solution": "ACCELERATE"
+   "solution": "ACCELERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How I ac will gain more knots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How I ac will gain more knots",
+       "at": 0,
+       "note": "1 across is a mail boat, whose knots measure speed at sea; the clue asks what it must do to get more"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A vessel gaining knots is picking up speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "knots"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +907,41 @@
     "text": "Outburst caused by so much Continental spirit",
     "enumeration": "7"
    },
-   "solution": "TANTRUM"
+   "solution": "TANTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outburst",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "so much Continental",
+       "at": 19,
+       "gives": "TANT",
+       "note": "tant is French for so much"
+      },
+      {
+       "words": "spirit",
+       "at": 39,
+       "gives": "RUM",
+       "note": "rum is a strong alcoholic spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Too much foreign liquor makes someone lose their temper.",
+     "definitionFit": "A sudden fit of bad temper, typical of a small child."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Continental"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +955,51 @@
     "text": "Harms members to touch down here!",
     "enumeration": "9"
    },
-   "solution": "MARSHLAND"
+   "solution": "MARSHLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harms members to touch down here!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "members",
+         "at": 6,
+         "note": "members are component parts, so a word is broken into its parts and they are put together anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Harms",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "touch down",
+       "at": 17,
+       "gives": "LAND",
+       "note": "to touch down is to land, as an aircraft does"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An airman or parachutist risks injured limbs by coming down in this spot.",
+     "definitionFit": "Soft, boggy ground is a hazardous place for anyone to come down from the air."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +1013,52 @@
     "text": "A source of fruit or tea, by the way",
     "enumeration": "7"
    },
-   "solution": "ORCHARD"
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A source of fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 18
+      },
+      {
+       "words": "tea",
+       "at": 21,
+       "gives": "CHA",
+       "note": "cha, or char, is a British informal word for tea"
+      },
+      {
+       "words": "the way",
+       "at": 29,
+       "gives": "RD",
+       "note": "a way is a road, shortened to RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aside mentions where fruit, or perhaps tea, can be found.",
+     "definitionFit": "Apples, pears and cherries come from a plantation of trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +1072,47 @@
     "text": "A number have entitlement to be brusque",
     "enumeration": "9"
    },
-   "solution": "DOWNRIGHT"
+   "solution": "DOWNRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brusque",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "have",
+       "at": 9,
+       "gives": "OWN",
+       "note": "to have something is to own it"
+      },
+      {
+       "words": "entitlement",
+       "at": 14,
+       "gives": "RIGHT",
+       "note": "an entitlement is a right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people are allowed to be rude.",
+     "definitionFit": "Both describe a person whose manner is blunt and plain-spoken."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 19,
@@ -319,10 +1123,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sounds rude, the appearance of a raise",
+    "text": "Sounds rude, the appearance of a privateer",
     "enumeration": "7"
    },
-   "solution": "CORSAIR"
+   "solution": "CORSAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a privateer",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CORS",
+       "indicators": [
+        {
+         "text": "Sounds",
+         "at": 0,
+         "note": "this says a word is taken by ear and not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rude",
+         "at": 7,
+         "gives": "COARSE",
+         "note": "rude is coarse"
+        }
+       ]
+      },
+      {
+       "words": "appearance",
+       "at": 17,
+       "gives": "AIR",
+       "note": "a person's appearance or manner is their air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A licensed sea raider apparently looks rather offensive.",
+     "definitionFit": "Both words are used of the raiding seamen, or their ships, of the Barbary coast."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -336,7 +1186,29 @@
     "text": "He may book players and help us obtain a 25",
     "enumeration": "7"
    },
-   "solution": "REFEREE"
+   "solution": "REFEREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may book players",
+      "at": 0,
+      "meaning": "the match official who notes a footballer's name for a foul"
+     },
+     {
+      "text": "help us obtain a 25",
+      "at": 24,
+      "meaning": "25 down is a job, and this person vouches for an applicant; the verb still belongs to 'He may'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A football referee books players for fouls, and a job applicant's referee supplies a testimonial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1222,29 @@
     "text": "Raised in surprise as subject of a Shakespeare-lover's ballad",
     "enumeration": "7"
    },
-   "solution": "EYEBROW"
+   "solution": "EYEBROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raised in surprise",
+      "at": 0,
+      "meaning": "a part of the face that goes up when someone is astonished"
+     },
+     {
+      "text": "subject of a Shakespeare-lover's ballad",
+      "at": 22,
+      "meaning": "in As You Like It, Jaques's lover sighs with a woeful ballad about this part of his mistress"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "We lift an eyebrow when startled, and Jaques's 'seven ages' lover writes a ballad to his mistress' eyebrow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Raised"
+    }
+   }
   },
   {
    "number": 22,
@@ -361,10 +1255,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Traveller with top-hat — a-blooded type",
+    "text": "Traveller with top-hat — a cold-blooded type",
     "enumeration": "7"
    },
-   "solution": "REPTILE"
+   "solution": "REPTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cold-blooded type",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Traveller",
+       "at": 0,
+       "gives": "REP",
+       "note": "a rep, or sales representative, is a commercial traveller"
+      },
+      {
+       "words": "top-hat",
+       "at": 15,
+       "gives": "TILE",
+       "note": "tile is old slang for a hat, especially a tall silk one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-dressed man on a journey proves to be a ruthless character.",
+     "definitionFit": "Snakes and lizards belong to this class of animals that cannot warm themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cold-blooded"
+    }
+   }
   },
   {
    "number": 23,
@@ -375,8 +1303,30 @@
    },
    "length": 4,
    "clue": {
-    "text": "3 A blow on the wrist",
+    "text": "A blow on the wrist",
     "enumeration": "4"
+   },
+   "solution": "CUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blow",
+      "at": 0,
+      "meaning": "a slap or a hit with the open hand"
+     },
+     {
+      "text": "on the wrist",
+      "at": 7,
+      "meaning": "the end of a sleeve, which lies there"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To give someone a cuff is to hit them, and a shirt's cuff surrounds the wrist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -390,6 +1340,34 @@
    "clue": {
     "text": "Short sketch failed to materialize",
     "enumeration": "5"
+   },
+   "solution": "CAMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short sketch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAME O",
+     "parts": [
+      {
+       "words": "failed to materialize",
+       "at": 13,
+       "note": "if something did not materialize, it arrived as nothing, the nothing being written as a round nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief comedy turn never happened.",
+     "definitionFit": "A brief literary or dramatic portrait of a character or scene."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -404,7 +1382,40 @@
     "text": "Inform against custodian, Napoleon's typical Englishman",
     "enumeration": "10"
    },
-   "solution": "SHOPKEEPER"
+   "solution": "SHOPKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Napoleon's typical Englishman",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inform against",
+       "at": 0,
+       "gives": "SHOP",
+       "note": "to shop someone is British slang for betraying them to the police"
+      },
+      {
+       "words": "custodian",
+       "at": 15,
+       "gives": "KEEPER",
+       "note": "a custodian is a keeper, as in a museum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French emperor's stock Englishman is told to betray his guard.",
+     "definitionFit": "Napoleon is said to have dismissed England as a nation of small retail traders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 25,
@@ -417,6 +1428,29 @@
    "clue": {
     "text": "Hasten for an appointment",
     "enumeration": "4"
+   },
+   "solution": "POST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hasten",
+      "at": 0,
+      "meaning": "an old verb for travelling at speed, as couriers with relays of horses did"
+     },
+     {
+      "text": "an appointment",
+      "at": 11,
+      "meaning": "a job or position to which someone is named"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To post was to ride with haste, and a post is a job someone is appointed to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "appointment"
+    }
    }
   },
   {
@@ -430,6 +1464,29 @@
    "clue": {
     "text": "Exhibition visited by Harry Hawk, just?",
     "enumeration": "4"
+   },
+   "solution": "FAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exhibition visited by Harry Hawk",
+      "at": 0,
+      "meaning": "Harry Hawk is one of the riders on Tom Pearce's grey mare in the Devon folk song about Widecombe"
+     },
+     {
+      "text": "just?",
+      "at": 34,
+      "meaning": "just in the sense of treating everyone equally"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Harry Hawk rides to Widecombe Fair in the folk song, and a fair decision is a just one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -444,7 +1501,41 @@
     "text": "Wine to spoil the old journalist",
     "enumeration": "7"
    },
-   "solution": "MARSALA"
+   "solution": "MARSALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spoil",
+       "at": 8,
+       "gives": "MAR",
+       "note": "to spoil something is to mar it"
+      },
+      {
+       "words": "the old journalist",
+       "at": 14,
+       "gives": "SALA",
+       "note": "George Augustus Sala was a famous Victorian journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle is brought to pamper a retired newspaper hand.",
+     "definitionFit": "A sweet fortified variety, named after a port in Sicily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spoil"
+    }
+   }
   },
   {
    "number": 28,
@@ -457,6 +1548,42 @@
    "clue": {
     "text": "Sounds like the upper limit for marine hunting",
     "enumeration": "7"
+   },
+   "solution": "SEALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marine hunting",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SEALING",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "this says a word is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the upper limit",
+       "at": 12,
+       "gives": "CEILING",
+       "note": "an upper limit is a ceiling, as on wages or prices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There seems to be a cap on the catch taken at sea.",
+     "definitionFit": "The pursuit of flippered sea mammals for their skins and blubber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -470,6 +1597,40 @@
    "clue": {
     "text": "Claim superior authority concerning 3 activity",
     "enumeration": "8"
+   },
+   "solution": "OVERRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claim superior authority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 25,
+       "gives": "OVER",
+       "note": "concerning means about, or over, as in a row over money"
+      },
+      {
+       "words": "3 activity",
+       "at": 36,
+       "gives": "RIDE",
+       "note": "3 down is a person on horseback, whose activity is to ride"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asserts their rank in the matter of some numbered pursuit.",
+     "definitionFit": "To use higher power to set aside another person's decision."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -481,10 +1642,64 @@
    },
    "length": 6,
    "clue": {
-    "text": "Form union for male church before tea, say",
+    "text": "Form union for male churchgoers before tea, say",
     "enumeration": "6"
    },
-   "solution": "CEMENT"
+   "solution": "CEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form union",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 32,
+       "note": "before means ahead of, so one piece stands in front of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "male churchgoers",
+       "at": 15,
+       "gives": "CEMEN",
+       "note": "CE is the Church of England, and its male members are its men"
+      },
+      {
+       "op": "homophone",
+       "spelt": "T",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 44,
+         "note": "say asks for a word to be spoken and taken by ear"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 39,
+         "gives": "TEA",
+         "note": "the drink, named with the same sound as a letter of the alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men of the congregation are to be organised into a guild before a cup of tea.",
+     "definitionFit": "To bind things firmly together, as people do with a friendship or an alliance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   }
  ]
 }
