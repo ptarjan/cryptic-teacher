@@ -3640,6 +3640,11 @@ def head_over(word):
     return bool(clue_text.heading_of(str(word[4]).strip()))
 
 
+def wide_over(wide, ws):
+    """Whether the row `ws` (word boxes) stands over the row `wide` = (y, x) (UnderEdges.above) gives: its middle is over y."""
+    return bool(wide and ws and (min(w[1] for w in ws) + max(w[3] for w in ws)) / 2 < wide[0])
+
+
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3661,16 +3666,21 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     gap, gutter = at_line(GAP, height), at_line(ACROSS_GUTTER, height)
     notices = NOTICE_BOXES.get() if len(main) > 1 else ()
     joined_gaps = JOINED_GAPS.get() if len(main) > 1 else ()
+    # UNDER_OVERHANG: (y, x) when the first column's lines run past the second column's left edge: the rows over y are the
+    # first column's alone, uncut at the edge, to x.
+    wide = getattr(getattr(left, "under", None), "above", None) if left else None
     for ws in lines:
         # INDY_BANNER: the Independent's help-line banner under the clue columns, one box across them.
         if ws and INDY_BANNER_LINE.search(" ".join(str(w[4]) for w in ws)):
             continue
+        wide_row = wide_over(wide, ws)
         if getattr(left, "band", None):
             ws = band_unglued(ws, [w[1] for w in main[:-1]])
-        if left and isinstance(getattr(left, "under", None), list):
+        if left and isinstance(getattr(left, "under", None), list) and not wide_row:
             # The last column's far edge too: the prize notice beside the solution box starts there.
             ws = under_unglued(ws, [w[1] for w in main[:-1]] + [left.under[-1]], height)
-        ws = split_across(ws, [w[1] for w in main[:-1]], height)
+        if not wide_row:
+            ws = split_across(ws, [w[1] for w in main[:-1]], height)
         if len(main) < len(wins):
             # The strip's rows: read across its gutters, cut like the others.
             gaps = [w[1] for w in wins[len(main):-1]]
@@ -3682,6 +3692,12 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             ws = notice_dropped(ws, notices)
         for side, (x0, x1, right, top, *foot) in enumerate(wins):
             foot = foot[0] if foot else bottom
+            if wide_row:
+                # UNDER_OVERHANG: a row over the second column's first line is the first column's, to its far edge.
+                if side:
+                    placed[side].append([])
+                    continue
+                x1 = right = wide[1]
             # The lead column's right edge is the next column's left: no
             # overhang.
             over = reach if (side >= (len(lead) - 2 if lead else 0) or not lead) and side < len(main) else None
@@ -3694,7 +3710,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             if part:
                 text = " ".join(w[4] for w in part)
                 if side + 1 < len(main) and min(w[0] for w in part) < x1 - gutter \
-                        and max(w[2] for w in part) > x1 + gutter:
+                        and max(w[2] for w in part) > x1 + gutter and not (side == 0 and wide_over(wide, part)):
                     # A line printed across both columns, not a clue's ("Prize
                     # Crossword in The Times tomorrow", "The solution to the
                     # Collins Competition ..."): it ends the column like STOP.
@@ -21108,25 +21124,36 @@ SUNDAY_LEFT_FIRST_YEARS = ("1960", "1967")
 SUNDAY_LEFT_SPAN, SUNDAY_LEFT_BIN, SUNDAY_LEFT_LINES, SUNDAY_LEFT_PAD = (0.95, 0.55), 10, 8, 20
 
 
-def sunday_times_column(img, gbox, key, paper):
-    """(x0, None, bottom) of the one clue column left of a Gale Sunday Times 1960-67 grid (left_column's shape: it
-    runs from the grid's top to the page's foot), from where the numbers of its clue lines stand (the modal left
-    edge of the words opening on a digit within SUNDAY_LEFT_SPAN of the grid's width left of it), or None when
-    fewer than SUNDAY_LEFT_LINES such lines stand at one edge."""
+def left_numbers(boxes, gbox):
+    """The x (px) where the numbers of the one clue column left of the grid `gbox` stand, from the `boxes` (x0, y0, x1, y1,
+    text) a reading of the window left of it holds (the modal left edge of those opening on a digit within
+    SUNDAY_LEFT_SPAN of the grid's width left of it), or None when fewer than SUNDAY_LEFT_LINES such lines stand at one edge."""
     gx0, gy0, gx1, _ = gbox
     gw = gx1 - gx0
-    probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, paper.margin, None,
-                        (max(0, gx0 - gw - 60), img.height), None, None, None)
     lo, hi = gx0 - SUNDAY_LEFT_SPAN[0] * gw, gx0 - SUNDAY_LEFT_SPAN[1] * gw
-    edges = collections.Counter(int(w[0] // SUNDAY_LEFT_BIN) for ws in probe for w in ws
+    edges = collections.Counter(int(w[0] // SUNDAY_LEFT_BIN) for w in boxes
                                 if lo <= w[0] < hi and w[1] >= gy0 - LEFT_RISE and re.match(r"\W{0,2}\d", w[4]))
     if not edges:
         return None
     bin_, _ = max(edges.items(), key=lambda kv: (edges[kv[0] - 1] + kv[1] + edges[kv[0] + 1], kv[1]))
     if edges[bin_ - 1] + edges[bin_] + edges[bin_ + 1] < SUNDAY_LEFT_LINES:
         return None
-    out = SolutionLeft((max(0, bin_ * SUNDAY_LEFT_BIN - SUNDAY_LEFT_PAD), None, img.height))
-    under = sunday_times_under(img, gbox, out[0], bin_ * SUNDAY_LEFT_BIN, key, paper)
+    return bin_ * SUNDAY_LEFT_BIN
+
+
+def sunday_times_column(img, gbox, key, paper):
+    """(x0, None, bottom) of the one clue column left of a Gale Sunday Times 1960-67 grid (left_column's shape: it
+    runs from the grid's top to the page's foot), from where the numbers of its clue lines stand (left_numbers), or
+    None when fewer than SUNDAY_LEFT_LINES such lines stand at one edge."""
+    gx0, gy0, gx1, _ = gbox
+    gw = gx1 - gx0
+    probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.probe.json", None, paper.margin, None,
+                        (max(0, gx0 - gw - 60), img.height), None, None, None)
+    c1 = left_numbers([w for ws in probe for w in ws], gbox)
+    if c1 is None:
+        return None
+    out = SolutionLeft((max(0, c1 - SUNDAY_LEFT_PAD), None, img.height))
+    under = sunday_times_under(img, gbox, out[0], c1, key, paper)
     if under:
         # The DOWN list runs on in columns under the grid's foot (SUNDAY_UNDER): no solution box heading closes them.
         out.under, out.crop = under, (out[0], img.height, under[-1])
@@ -21163,14 +21190,41 @@ SUNDAY_UNDER_SPAN, SUNDAY_UNDER_LINES, SUNDAY_UNDER_BIN = (0.25, 0.95), 4, 10
 SUNDAY_UNDER_SLACK = 30
 
 
-def sunday_times_under(img, gbox, x0, c1, key, paper):
-    """The edges (x) of the DOWN columns under the grid of a Gale Sunday Times 1960-67 page whose first clue column
-    numbers stand at `c1`: [second column's left, third's, last's far edge] (the third only when its numbers stand a
-    column's width on), or None when no column's numbers stand under the grid's foot."""
+class UnderEdges(list):
+    """sunday_times_under's edges. `above` = (y, x) when the first column's lines run on past the second column's left
+    edge (under_overhang): the rows whose middle stands over y are the first column's alone, to x."""
+    above = None
+
+
+#: A line that opens a clue (a number, not a count in brackets) in a reading of the columns under the grid.
+UNDER_OPENS = re.compile(r"[^\w(]{0,2}\d{1,2}(?:\s|[A-Za-z]|$)")
+
+
+def under_overhang(boxes, gbox, edge, tops):
+    """(y, x) when CUT or more lines of the first clue column, standing over the row `y` where the later columns' numbered
+    lines begin (the least of `tops`), start left of the second column's `edge` and end past it and its slack, short of
+    the grid `gbox`, else None. The second column stands only under the grid's foot, beside the solution box, so over
+    its first line the first column's lines own the width up to the grid: a window cut at the second column's left edge
+    cut each of them through its last words ("Spectacles that bring tears to | the eyes ?", Gale Sunday Times
+    1965-02-07: the column's lines to x 3057, the second column's numbers at 2952, a grid from 3102), and the words
+    right of the edge went to the second column, whose top is the grid's foot, or to no column. `x` is the first
+    column's far edge, as the plain one-column window ends it."""
+    gx0, gy0 = gbox[0], gbox[1]
+    if not tops:
+        return None
+    y = min(tops)
+    over = [w for w in boxes if w[1] >= gy0 - LEFT_RISE and (w[1] + w[3]) / 2 < y and w[0] < edge
+            and edge + SUNDAY_UNDER_SLACK < w[2] <= gx0 - 5]
+    return (y, gx0 - 5) if len(over) >= crop_window.CUT else None
+
+
+def under_edges(boxes, gbox, c1, width):
+    """The edges (x) of the DOWN columns under the grid `gbox` of a Gale Sunday Times 1960-67 page whose first clue column
+    numbers stand at `c1`, from the `boxes` (x0, y0, x1, y1, text) of a reading of the window under it, a page `width`
+    wide: UnderEdges [second column's left, third's, last's far edge] (the third only when its numbers stand a column's
+    width on), or None when no column's numbers stand under the grid's foot."""
     gx0, gy0, gx1, gy1 = gbox
-    probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.under.json", None, paper.margin, None,
-                        (x0, img.height, min(img.width, gx1)), None, None, None)
-    words = [w for ws in probe for w in ws if w[1] > gy1 and re.match(r"\W{0,2}\d", w[4])]
+    words = [w for w in boxes if w[1] > gy1 and re.match(r"\W{0,2}\d", w[4])]
     lo, hi = c1 + SUNDAY_UNDER_SPAN[0] * (gx1 - c1), c1 + SUNDAY_UNDER_SPAN[1] * (gx1 - c1)
     edges = collections.Counter(int(w[0] // SUNDAY_UNDER_BIN) for w in words if lo <= w[0] < hi)
     if not edges:
@@ -21183,11 +21237,40 @@ def sunday_times_under(img, gbox, x0, c1, key, paper):
     if pitch < 0.3 * (gx0 - c1):
         return None
     third = sum(1 for w in words if abs(w[0] - (c2 + pitch)) <= 0.12 * pitch)
-    out = [c2 - 8]
-    if third >= 1 and c2 + 2 * pitch < img.width:
+    out = UnderEdges([c2 - 8])
+    if third >= 1 and c2 + 2 * pitch < width:
         out.append(c2 + pitch - 8)
     out.append(int(out[-1] + pitch))
+    out.above = under_overhang(boxes, gbox, out[0], [w[1] for w in words if w[0] >= out[0] and UNDER_OPENS.match(w[4])])
     return out
+
+
+def under_overhang_cached(key):
+    """The (y, x) under_overhang finds on the cached readings of page `key` ("{date}_{number}": CROPS/rapid's probe and
+    under windows, the grid's crop for its foot), or None: no reading, no second column, or none cut. Reads three small
+    cache files, never the page."""
+    try:
+        probe = json.loads((CROPS / "rapid" / f"{key}.probe.json").read_text())
+        under = json.loads((CROPS / "rapid" / f"{key}.under.json").read_text())
+        with open(CROPS / "grids" / f"{key}.png", "rb") as f:
+            head = f.read(24)
+        if head[:8] != b"\x89PNG\r\n\x1a\n":
+            return None
+        gx0, gy0, gx1 = int(probe["box"][2]), int(probe["box"][1]) + LEFT_RISE, int(under["box"][2])
+        gbox = (gx0, gy0, gx1, gy0 + int.from_bytes(head[20:24], "big") - 12)
+        c1 = left_numbers([tuple(w) for w in probe["words"]], gbox)
+        edges = None if c1 is None else under_edges([tuple(w) for w in under["words"]], gbox, c1, float("inf"))
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError):
+        return None
+    return edges.above if edges else None
+
+
+def sunday_times_under(img, gbox, x0, c1, key, paper):
+    """under_edges of the reading of the window under the grid's foot, from the first column's left."""
+    gx1 = gbox[2]
+    probe = rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.under.json", None, paper.margin, None,
+                        (x0, img.height, min(img.width, gx1)), None, None, None)
+    return under_edges([w for ws in probe for w in ws], gbox, c1, img.width)
 
 
 #: The reason of a Gale Sunday Times 1960-67 page written incomplete with a clue no reading laid, its DOWN list's
@@ -23235,6 +23318,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             left.top = getattr(sides, "top", None)
     elif column:
         left = column
+        if getattr(getattr(column, "under", None), "above", None):
+            verdict["underWide"] = True  # UNDER_WIDE: the first column's rows over the second column's top read to the grid
     if lead:
         lead = ios_lead_split(every, gbox, lead, m) if paper.key == "galeindysunday" and d.name[:4] > INDY_SUNDAY_BARRED_END \
             else ft_lead_split(paper, every, gbox, lead, m)
@@ -40038,6 +40123,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
                 commit(("held", hit_number), cleared, verdict)
         return
     JOINED_HELD.set(bool(verdict.get("joinedRows")))
+    UNDER_WIDE.set(bool(verdict.get("underWide")))
     CROSS_LEVEL.set(verdict.get("crossLevel"))
     verdict["id"] = puzzle["id"]
     if commit is None:
@@ -40699,6 +40785,7 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
         keep_held_annotations(puzzle, held_file)
         return []
     JOINED_HELD.set(bool(verdict.get("joinedRows")))
+    UNDER_WIDE.set(bool(verdict.get("underWide")))
     CROSS_LEVEL.set(verdict.get("crossLevel"))
     kept = keep_held_clues(puzzle, held_file)
     keep_held_annotations(puzzle, held_file)
@@ -40965,6 +41052,13 @@ def end_completed(was, now, printed=()):
 #: JOINED_HELD: set by decide() / guard_held() while a reading whose verdict says "joinedRows" (the print's four columns
 #: were read where an earlier read joined rows across a gutter, JOINED_ROWS) is merged into a held file.
 JOINED_HELD = contextvars.ContextVar("JOINED_HELD", default=False)
+
+
+#: UNDER_WIDE: set by decide() / guard_held() while a reading whose verdict says "underWide" (a Gale Sunday Times page whose first clue
+#: column runs past the second column's left edge, read to the grid over the second column's first line, under_overhang) is merged
+#: into a held file: the held clues of the older read, which cut those lines at the second column's edge, take back the words
+#: (line_ends_restored).
+UNDER_WIDE = contextvars.ContextVar("UNDER_WIDE", default=False)
 
 
 #: A clue ending on one of these words is cut short (796 8d "Finished about": its "13" lost): a word that needs another after it.
@@ -41604,6 +41698,27 @@ def tail_restored(old, new, held=""):
     return False
 
 
+def line_ends_restored(old, new):
+    """Whether the words `new` (lower-cased tokens of a reread's clue) are the held `old` with line ends put back: every
+    held token stands in `new` in order, as itself or (a fragment of 3+ letters that is no word) as the start or end of a
+    longer word of it (a line-end hyphen's halves: "tained" for "sustained"), and the tokens `new` adds are all
+    dictionary words. Only a reading that widened the first column's rows (UNDER_WIDE) is asked: the held clue was cut at
+    a column edge the print runs past, so its lost words are whole words of the clue's own lines ("Spectacles that bring
+    tears to | the eyes ?")."""
+    if len(new) <= len(old):
+        return False
+    j, hit = 0, set()
+    for w in old:
+        k = next((k for k in range(j, len(new)) if new[k] == w), None)
+        if k is None and len(w) >= 3 and not ocr_clues.is_word(w):
+            k = next((k for k in range(j, len(new)) if len(new[k]) > len(w) and (new[k].endswith(w) or new[k].startswith(w))), None)
+        if k is None:
+            return False
+        hit.add(k)
+        j = k + 1
+    return all(ocr_clues.is_word(w) for k, w in enumerate(new) if k not in hit)
+
+
 def corrects(was, now, printed=()):
     """Whether the clue text `now` may replace the held `was` as a better
     reading of the same print. `now` has words, none OCR made up
@@ -41655,7 +41770,7 @@ def corrects(was, now, printed=()):
     old, new = [m.group().lower() for m in old_t], [m.group().lower() for m in new_t]
     if old == new:
         return lone_stops_dropped(was, now)
-    if tail_restored(old, new, was):
+    if tail_restored(old, new, was) or UNDER_WIDE.get() and line_ends_restored(old, new):
         return True
     for m in re.finditer(r"([^\W\d_]+)-\s+([^\W\d_]+)", now):
         if any(ocr_clues.within_one((m[1] + m[2]).lower(), w) for w in old):
