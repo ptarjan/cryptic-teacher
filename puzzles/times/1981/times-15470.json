@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 15 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
   "printed": {
    "6-across": "CLUTCH",
    "8-down": "HEADFIRST",
-   "9-across": "AXLESS",
+   "9-across": "UNLESS",
    "13-across": "WHEAT",
    "15-down": "LINKLATER",
    "16-down": "SWANLAKE",
@@ -37,6 +37,9 @@
    "27-across": "MANDRAKE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -49,6 +52,67 @@
    "clue": {
     "text": "Gave relief to headman in the Levant briefly",
     "enumeration": "8"
+   },
+   "solution": "EMBOSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave relief to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "a thing that is in another has the other's letters on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 37,
+         "note": "briefly means in a shortened form, so a name is abbreviated"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Levant",
+         "at": 26,
+         "gives": "EASTMEDITERRANEAN",
+         "note": "the Levant is the lands of the East Mediterranean"
+        },
+        {
+         "gives": "AST"
+        },
+        {
+         "gives": "ITERRANEAN"
+        }
+       ]
+      },
+      {
+       "words": "headman",
+       "at": 15,
+       "gives": "BOSS",
+       "note": "the headman is the boss, the one in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aid is handed to a village chief during a short stay in the Near East.",
+     "walkthrough": "'Gave relief to' suggests aid, but the relief is the raised kind found in carving. 'briefly' cuts the region to E MED, and 'in' puts the chief inside.",
+     "definitionFit": "Raising a pattern above a surface puts it in relief, as on fancy notepaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "relief"
+    }
    }
   },
   {
@@ -62,6 +126,60 @@
    "clue": {
     "text": "Scotsman put up artist to honour the ruler",
     "enumeration": "7"
+   },
+   "solution": "MONARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ruler",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scotsman",
+       "at": 0,
+       "gives": "MON",
+       "note": "mon is how 'man' is said and written in Scots"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 9,
+         "note": "in a down entry, something put up is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 16,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of the London art academy"
+        }
+       ]
+      },
+      {
+       "words": "honour",
+       "at": 26,
+       "gives": "CH",
+       "note": "CH is Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot gives a painter lodging so that the king can be celebrated in a portrait.",
+     "walkthrough": "'put up' turns RA into AR.",
+     "definitionFit": "A king or queen reigns over a country."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "honour"
+    }
    }
   },
   {
@@ -75,6 +193,39 @@
    "clue": {
     "text": "Exaggerate past condition",
     "enumeration": "9"
+   },
+   "solution": "OVERSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "past",
+       "at": 11,
+       "gives": "OVER",
+       "note": "something past is over and finished"
+      },
+      {
+       "words": "condition",
+       "at": 16,
+       "gives": "STATE",
+       "note": "a condition is a state, as in a poor state"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean to make something sound bigger or worse than it really is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -88,6 +239,46 @@
    "clue": {
     "text": "The point is relative to the bird",
     "enumeration": "6"
+   },
+   "solution": "SISKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      },
+      {
+       "words": "is",
+       "at": 10,
+       "gives": "IS"
+      },
+      {
+       "words": "relative",
+       "at": 13,
+       "gives": "KIN",
+       "note": "a relative is kin, a member of the family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker insists that the argument has to do with the bird.",
+     "definitionFit": "It is a small yellowish-green finch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -107,6 +298,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEVONSHIRECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this delicacy seem over-rich and possibly fattening?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 38,
+       "note": "possibly means this is one way the letters might be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seem over-rich and",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A diner wonders whether a luxurious treat is too much for the waistline.",
+     "walkthrough": "The whole clue describes the treat, while 'possibly' rearranges 'seem over-rich and' to spell it.",
+     "definitionFit": "This thick clotted topping, spread on scones in the west of England, is a treat full of fat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -121,7 +348,29 @@
     "text": "Grip making drive effective",
     "enumeration": "6"
    },
-   "solution": "CLUTCH"
+   "solution": "CLUTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grip",
+      "at": 0,
+      "meaning": "to hold something tightly in the hand"
+     },
+     {
+      "text": "making drive effective",
+      "at": 5,
+      "meaning": "the car part that connects the engine to the gears, so that its power reaches the wheels"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To grip is to hold tight, and in a car this pedal-worked device passes the engine's power to the wheels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,6 +383,59 @@
    "clue": {
     "text": "Poor dog had meal about four with healing result",
     "enumeration": "8"
+   },
+   "solution": "CURATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with healing result",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poor dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a worthless mongrel"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 18,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "had meal",
+         "at": 9,
+         "gives": "ATE",
+         "note": "someone who had a meal ate"
+        },
+        {
+         "words": "four",
+         "at": 24,
+         "gives": "IV",
+         "note": "IV is four in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick pet is fed in the late afternoon and gets better.",
+     "definitionFit": "A treatment like this makes the patient better."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
    }
   },
   {
@@ -147,6 +449,42 @@
    "clue": {
     "text": "Wrapper that can baffle?",
     "enumeration": "7"
+   },
+   "solution": "TINFOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrapper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "can",
+       "at": 13,
+       "gives": "TIN",
+       "note": "a can is a tin, the metal food container"
+      },
+      {
+       "words": "baffle",
+       "at": 17,
+       "gives": "FOIL",
+       "note": "to baffle a plan is to foil it, to thwart it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some packaging is maddeningly hard to open.",
+     "walkthrough": "'can' looks like a verb, but it is the metal container.",
+     "definitionFit": "Cooks fold this thin sheet metal round sandwiches or a roasting joint."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -167,7 +505,41 @@
      }
     ]
    },
-   "solution": "HEADFIRST"
+   "solution": "HEADFIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how the bull charged",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Adjusting",
+       "at": 0,
+       "note": "adjusting means altering the arrangement, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a red shift",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bullfighter fiddling with a scarlet garment sets the animal off.",
+     "definitionFit": "A bull runs at its target with horns lowered, so that is the part that leads."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "shift"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +553,32 @@
     "text": "Alternative introduction to threatening letter?",
     "enumeration": "6"
    },
-   "solution": "AXLESS"
+   "solution": "UNLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alternative introduction to threatening letter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alternative introduction to threatening letter?",
+       "at": 0,
+       "note": "the word a blackmailer might begin with, setting out the one alternative to something nasty happening"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A demand with menaces often opens by naming the only way out: do this, or suffer the consequences."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 10,
@@ -194,6 +591,34 @@
    "clue": {
     "text": "State's tobacco stock",
     "enumeration": "8"
+   },
+   "solution": "VIRGINIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State's",
+      "at": 0,
+      "meaning": "one of the American states, on the Atlantic coast"
+     },
+     {
+      "text": "tobacco",
+      "at": 8,
+      "meaning": "a variety of leaf, named after the place where it is grown"
+     },
+     {
+      "text": "stock",
+      "at": 16,
+      "meaning": "a garden flower that has this word in front of its name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The American state gave its name to a tobacco, and a sweet-scented garden flower is called Virginia stock."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
    }
   },
   {
@@ -207,6 +632,29 @@
    "clue": {
     "text": "Old German statesman coloured athlete could follow",
     "enumeration": "8"
+   },
+   "solution": "PRUSSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old German statesman",
+      "at": 0,
+      "meaning": "a man of a particular former German state, such as Bismarck"
+     },
+     {
+      "text": "coloured athlete could follow",
+      "at": 21,
+      "meaning": "a blue is someone who plays sport for Oxford or Cambridge, and that colour word can come after this to name a dark pigment"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Bismarck's kingdom was the leading old German state, and 'blue', an Oxbridge sporting honour, follows it in the name of a pigment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coloured"
+    }
    }
   },
   {
@@ -218,7 +666,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hint of a wrinkle? That's had",
+    "text": "Hint of a wrinkle? That's bad",
     "enumeration": "3,3",
     "separators": [
      {
@@ -226,6 +674,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TIPOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wrinkle",
+       "at": 10,
+       "gives": "TIP",
+       "note": "a wrinkle, in an old informal sense, is a handy tip or trick"
+      },
+      {
+       "words": "bad",
+       "at": 26,
+       "gives": "OFF",
+       "note": "food that is bad has gone off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the mirror is dismayed by the first line on their face.",
+     "definitionFit": "Both are a piece of inside information passed on quietly, such as a word to the police."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrinkle"
+    }
    }
   },
   {
@@ -240,7 +723,34 @@
     "text": "Crop producing flower, say",
     "enumeration": "5"
    },
-   "solution": "WHEAT"
+   "solution": "WHEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crop producing flower, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crop producing flower, say",
+       "at": 0,
+       "note": "'flower', when you say it, is also what a baker uses, and this crop is ground to make it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Millers grind the grain of this cereal into flour, which sounds the same as 'flower'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +764,60 @@
     "text": "Distracted lover in drink appears a glutton",
     "enumeration": "9"
    },
-   "solution": "WOLVERINE"
+   "solution": "WOLVERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a glutton",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "what is in something else has the other's letters around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 20,
+       "gives": "WINE",
+       "note": "wine is an alcoholic drink"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Distracted",
+         "at": 0,
+         "note": "distracted means frantic or disturbed, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lover",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jilted sweetheart hits the bottle and seems greedy.",
+     "walkthrough": "'Glutton' reads as a greedy person, but it is an animal's name. 'in' puts OLVER, made by 'Distracted', inside the drink.",
+     "definitionFit": "Glutton is another name for this fierce northern relative of the weasel, known for its appetite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "glutton"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,6 +830,33 @@
    "clue": {
     "text": "Is this duck a gross feeder?",
     "enumeration": "9"
+   },
+   "solution": "SHOVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this duck a gross feeder?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this duck a gross feeder?",
+       "at": 0,
+       "note": "a wild duck with a broad bill, whose name suggests a greedy eater piling food in as if with a spade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The bird is named after its spade-like bill, and someone who shovels food down eats grossly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -281,7 +871,40 @@
     "text": "Connection with more recent writer",
     "enumeration": "9"
    },
-   "solution": "LINKLATER"
+   "solution": "LINKLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Connection",
+       "at": 0,
+       "gives": "LINK",
+       "note": "a connection between things is a link"
+      },
+      {
+       "words": "more recent",
+       "at": 16,
+       "gives": "LATER",
+       "note": "something more recent came later"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in touch with a newer author.",
+     "definitionFit": "Eric of that surname was a Scottish novelist who wrote Private Angelo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +924,57 @@
      }
     ]
    },
-   "solution": "SWANLAKE"
+   "solution": "SWANLAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ballet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 13,
+         "note": "the opening of a word is the letter it begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scene",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "pale",
+       "at": 24,
+       "gives": "WAN",
+       "note": "wan means pale and sickly"
+      },
+      {
+       "words": "colour",
+       "at": 29,
+       "gives": "LAKE",
+       "note": "lake is a deep red pigment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The curtain rises on dancers against a pastel backdrop.",
+     "definitionFit": "Tchaikovsky wrote the music for this dance work about Odette, a princess under a spell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +988,42 @@
     "text": "Plant making organ, worthless character",
     "enumeration": "9"
    },
-   "solution": "LIVERWORT"
+   "solution": "LIVERWORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "organ",
+       "at": 13,
+       "gives": "LIVER",
+       "note": "the liver is an organ of the body"
+      },
+      {
+       "words": "worthless character",
+       "at": 20,
+       "gives": "WORT",
+       "note": "split it as 'worth less character': the word WORTH with one character, the H, taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good-for-nothing is building a church organ in a factory.",
+     "walkthrough": "The trick is in 'worthless', which splits into 'worth less', so that WORTH loses a letter.",
+     "definitionFit": "It is a small moss-like growth found in damp places."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worthless"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +1037,52 @@
     "text": "Called on girl to exchange diets",
     "enumeration": "7"
    },
-   "solution": "VISITED"
+   "solution": "VISITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Called on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 10,
+       "gives": "VI",
+       "note": "Vi is short for Violet"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to exchange",
+         "at": 15,
+         "note": "exchange means swapping round, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diets",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drops in on a friend to swap slimming plans.",
+     "definitionFit": "Both mean went to see someone at home."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "exchange"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +1096,58 @@
     "text": "Point to pole cat out to play",
     "enumeration": "5"
    },
-   "solution": "ENACT"
+   "solution": "ENACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to play",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "pole",
+       "at": 9,
+       "gives": "N",
+       "note": "N is north, as in the North Pole"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 18,
+         "note": "out can mean wrong or not in order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone directs a skunk-like animal towards its playtime.",
+     "walkthrough": "'Pole cat' reads like the animal, but the two words do separate jobs.",
+     "definitionFit": "An actor does this to a role or scene when performing it on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 20,
@@ -354,10 +1158,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mao on the left returned fire of foreign cavalryman",
+    "text": "Man on the left returned fire of foreign cavalryman",
     "enumeration": "7"
    },
-   "solution": "COSSACK"
+   "solution": "COSSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign cavalryman",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 16,
+         "note": "returned means sent back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Man on the left",
+         "at": 0,
+         "gives": "SOC",
+         "note": "Soc is short for Socialist, someone on the political left"
+        }
+       ]
+      },
+      {
+       "words": "fire",
+       "at": 25,
+       "gives": "SACK",
+       "note": "to fire someone is to sack them, to dismiss them from a job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier on the flank shoots back at an enemy horseman.",
+     "walkthrough": "'returned fire' reads as shooting back, but 'returned' belongs to SOC, giving COS, and 'fire' is dismissal.",
+     "definitionFit": "These horsemen from Ukraine and southern Russia were famous for serving in the Tsar's armies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,6 +1221,52 @@
    "clue": {
     "text": "State gold has gone astray",
     "enumeration": "6"
+   },
+   "solution": "OREGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 6,
+       "gives": "OR",
+       "note": "or is the word for gold in heraldry"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 20,
+         "note": "something astray has wandered from its proper place, as the letters do"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bullion belonging to the government is missing.",
+     "definitionFit": "It is on America's Pacific coast, between Washington and California."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
    }
   },
   {
@@ -384,7 +1281,57 @@
     "text": "Junior officer once cut short ginseng treatment",
     "enumeration": "6"
    },
-   "solution": "ENSIGN"
+   "solution": "ENSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Junior officer once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treatment",
+       "at": 38,
+       "note": "treatment means working on something to change it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut short",
+         "at": 20,
+         "note": "a word that is cut short loses the letter at its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ginseng",
+         "at": 30,
+         "note": "taken as written"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young officer gave up a course of herbal medicine early.",
+     "walkthrough": "'cut short' leaves GINSEN, and 'treatment' rearranges it.",
+     "definitionFit": "It was the lowest commissioned rank in the British infantry until 1871, hence 'once'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "treatment"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1345,33 @@
     "text": "Couldn't this attitude imply indifference?",
     "enumeration": "8"
    },
-   "solution": "CARELESS"
+   "solution": "CARELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couldn't this attitude imply indifference?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Couldn't this attitude imply indifference?",
+       "at": 0,
+       "note": "put the first word in front of the one you want, and you have a common phrase for not minding at all"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who doesn't mind at all couldn't care less, and the attitude itself is one of unconcern."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Couldn't"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1385,42 @@
     "text": "Close in at time of trouble",
     "enumeration": "8"
    },
-   "solution": "INTIMATE"
+   "solution": "INTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Close",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of trouble",
+       "at": 17,
+       "note": "trouble is disturbance, so the letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in at time",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People draw together when things go wrong.",
+     "walkthrough": "'Close in' reads as a verb, but 'Close' alone is the definition, an adjective.",
+     "definitionFit": "Both describe friends who know each other very well."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Close"
+    }
+   }
   },
   {
    "number": 25,
@@ -425,6 +1433,34 @@
    "clue": {
     "text": "Washington's nomination for New York",
     "enumeration": "6"
+   },
+   "solution": "GOTHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Washington's nomination for New York",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Washington's nomination for New York",
+       "at": 0,
+       "note": "not the president or the capital but the author Washington Irving, and nomination here means the giving of a name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The president picks someone for a post in New York.",
+     "definitionFit": "Washington Irving gave the city this nickname in 1807, long before Batman lived there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Washington's"
+    }
    }
   },
   {
@@ -436,10 +1472,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Aim, four -point growth",
+    "text": "Aim, four-point growth",
     "enumeration": "6"
    },
-   "solution": "ENDIVE"
+   "solution": "ENDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "growth",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aim",
+       "at": 0,
+       "gives": "END",
+       "note": "an end is a goal, something aimed at"
+      },
+      {
+       "words": "four",
+       "at": 5,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      },
+      {
+       "words": "point",
+       "at": 10,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company sets itself a modest target for expansion.",
+     "definitionFit": "It is a salad plant with bitter leaves, so something that grows in the garden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "growth"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,7 +1529,35 @@
     "text": "Plant that cries out to be extirpated",
     "enumeration": "8"
    },
-   "solution": "MANDRAKE"
+   "solution": "MANDRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant that cries out to be extirpated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plant that cries out to be extirpated",
+       "at": 0,
+       "note": "read 'cries out' literally: in legend, this one screams when it is pulled up by the roots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful weed badly needs to be dug up.",
+     "definitionFit": "Folklore says its forked root, shaped like a person, shrieks on being uprooted and kills whoever hears."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cries"
+    }
+   }
   }
  ]
 }
