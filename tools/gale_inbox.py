@@ -27,6 +27,7 @@ import collections
 import contextlib
 import copy
 import datetime
+import errno
 import hashlib
 import html
 import io
@@ -523,10 +524,41 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA"):
         merge_edition(d, tmp, m)
         shutil.rmtree(work)
         return d
-    tmp.rename(d)
+    if not move_dir(tmp, d):  # an edition appeared meanwhile: this page joins it
+        merge_edition(d, tmp, m)
+        shutil.rmtree(work)
+        return d
     work.rmdir()
     note_edition(d, [m])
     return d
+
+
+#: Renaming a directory on the SMB share is refused (EACCES) while the server still holds a handle on a
+#: file in it: the client keeps a written file's handle open for a few seconds after close (cifs
+#: closetimeo). The pages were all written a moment before, so the rename is retried, waiting longer each
+#: time (3 + 6 + 12 + 24 + 48 s), the staged directory and its pages kept; a refusal lasting past that raises.
+MOVE_WAITS = (3.0, 6.0, 12.0, 24.0, 48.0)
+
+
+def move_dir(tmp, d, sleep=time.sleep, waits=MOVE_WAITS):
+    """Rename directory `tmp` to `d`, which does not exist, retrying a PermissionError after each of `waits`
+    seconds. False when `d` exists by the time of a retry (the caller merges instead); the last
+    PermissionError is raised."""
+    for wait in (*waits, None):
+        try:
+            tmp.rename(d)
+            return True
+        except PermissionError:
+            if wait is None:
+                raise
+        except OSError as e:
+            if e.errno in (errno.EEXIST, errno.ENOTEMPTY):
+                return False
+            raise
+        sleep(wait)
+        if d.exists():
+            return False
+    return True
 
 
 def merge_edition(d, tmp, m):

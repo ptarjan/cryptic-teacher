@@ -192,6 +192,40 @@ g.lay_out_fetched(D(1988, 1, 14), "IF0501710450", _pdf.getvalue(),
 check("the same document again changes nothing", 2, json.loads((fd / "pages.json").read_text())["leaves"])
 shutil.rmtree(fd)
 
+# A directory rename the share refuses for a while is retried with growing waits, the staged pages kept;
+# a lasting refusal is raised, and an edition that appears meanwhile is merged into, not renamed over.
+class _Dir:
+    def __init__(self, refusals, exists_after=None):
+        self.n, self.refusals, self.exists_after, self.target_calls = 0, refusals, exists_after, 0
+
+    def rename(self, to):
+        self.n += 1
+        if self.n <= self.refusals:
+            raise PermissionError(13, "Permission denied")
+
+class _Target:
+    def __init__(self, there_after=None):
+        self.calls, self.there_after = 0, there_after
+
+    def exists(self):
+        self.calls += 1
+        return self.there_after is not None and self.calls >= self.there_after
+
+_waits = []
+_src = _Dir(2)
+check("a rename refused twice then allowed lands, waiting 3 s then 6 s", (True, 3, [3.0, 6.0]),
+      (g.move_dir(_src, _Target(), _waits.append), _src.n, _waits))
+_waits.clear()
+_src = _Dir(99)
+try:
+    g.move_dir(_src, _Target(), _waits.append)
+    _raised = False
+except PermissionError:
+    _raised = True
+check("a lasting refusal is raised after the last wait", (True, 6, [3.0, 6.0, 12.0, 24.0, 48.0]), (_raised, _src.n, _waits))
+_waits.clear()
+check("an edition that appears meanwhile is not renamed over", (False, 1), (g.move_dir(_Dir(5), _Target(1), _waits.append), len(_waits)))
+
 # Another paper's fetched page is laid out under its own item, its link
 # that archive's, and leaves that paper's wanted list.
 _e = {"doc": "IO0700000001", "title": "No. 12,212 across", "page": 14}
