@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "FRANK",
    "1-down": "FIREDRILL",
@@ -48,6 +48,9 @@
    "28-across": "LORDMAYOR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,29 @@
     "text": "Man of mark for the post",
     "enumeration": "5"
    },
-   "solution": "FRANK"
+   "solution": "FRANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0,
+      "meaning": "a male first name, as in singer Sinatra's"
+     },
+     {
+      "text": "mark for the post",
+      "at": 7,
+      "meaning": "to stamp a letter to show that postage has been paid"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A man may be named Frank, and to frank a letter is to stamp it as postage paid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +106,37 @@
      }
     ]
    },
-   "solution": "FIREDRILL"
+   "solution": "FIREDRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rehearsal",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FIRED RILL",
+     "parts": [
+      {
+       "words": "Set much less than the Thames alight",
+       "at": 0,
+       "note": "something far smaller than London's great river is a tiny stream, and it has been set burning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a practice, a performer makes nothing like a sensation.",
+     "walkthrough": "To 'set the Thames on fire' is British for doing something remarkable. Here 'set ... alight' is FIRED, and what is much less than the Thames is a RILL.",
+     "definitionFit": "A fire drill is a practice run for an emergency evacuation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rehearsal"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +150,50 @@
     "text": "Let in a great number in 'the passage",
     "enumeration": "5"
    },
-   "solution": "ADMIT"
+   "solution": "ADMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "pick": 2,
+       "note": "one piece goes inside another, as something within a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the passage",
+       "at": 26,
+       "gives": "ADIT",
+       "note": "an adit is a passage leading into a mine"
+      },
+      {
+       "words": "a great number",
+       "at": 7,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd is allowed into the corridor.",
+     "walkthrough": "The first 'in' belongs to the definition; the second puts M inside ADIT.",
+     "definitionFit": "Both mean to allow someone to enter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +207,33 @@
     "text": "Petruchio would kill a wife with it (keeping her 4 ac?)",
     "enumeration": "8"
    },
-   "solution": "KINDNESS"
+   "solution": "KINDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petruchio would kill a wife with it (keeping her 4 ac?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Petruchio would kill a wife with it (keeping her 4 ac?)",
+       "at": 0,
+       "note": "in The Taming of the Shrew, Petruchio denies his wife sleep under the pretence of caring for her, and names this gentle quality as his weapon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Petruchio says 'This is a way to kill a wife with kindness', having kept Katharina from sleeping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kill"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +247,34 @@
     "text": "Broadly felt it's no nightcap for an insomniac!",
     "enumeration": "9"
    },
-   "solution": "WIDEAWAKE"
+   "solution": "WIDEAWAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadly felt it's no nightcap for an insomniac!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Broadly felt it's no nightcap for an insomniac!",
+       "at": 0,
+       "note": "felt is the fabric: a broad-brimmed soft hat, whose name also describes someone who cannot sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A wideawake is a broad-brimmed felt hat, and an insomniac stays alert all night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "felt"
+    }
+   }
   },
   {
    "number": 4,
@@ -137,7 +288,34 @@
     "text": "Enough said …",
     "enumeration": "4"
    },
-   "solution": "WHEN"
+   "solution": "WHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enough said …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enough said …",
+       "at": 0,
+       "note": "the word a guest says to tell the person pouring a drink that there is enough"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Say when' asks a guest to call out once enough drink is poured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +329,43 @@
     "text": "… but little said, 'perhaps, of this spirited product",
     "enumeration": "10"
    },
-   "solution": "DISTILLATE"
+   "solution": "DISTILLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this spirited product",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 20,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little said",
+       "at": 6,
+       "note": "all ten letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardly anything may be mentioned about a lively piece of work.",
+     "walkthrough": "'Perhaps' signals the anagram of LITTLE SAID. 'But' and the dots only run on from the previous clue.",
+     "definitionFit": "Spirits such as whisky are made by distilling, so a distillate is their product."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirited"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +379,54 @@
     "text": "Fury, with the drink about to end?",
     "enumeration": "6"
    },
-   "solution": "ALECTO"
+   "solution": "ALECTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "end?",
+       "at": 30,
+       "note": "says that what comes just before it goes at the finish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drink",
+       "at": 11,
+       "gives": "ALE",
+       "note": "ale is a drink of beer"
+      },
+      {
+       "words": "about",
+       "at": 21,
+       "gives": "C",
+       "note": "c is short for circa, about"
+      },
+      {
+       "words": "to",
+       "at": 27,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rages because the booze is running out.",
+     "walkthrough": "'End' places TO last, after ALE and C.",
+     "definitionFit": "Alecto was one of the three Furies, avenging goddesses of Greek myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fury"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +440,34 @@
     "text": "A problem for a monkey in the garden",
     "enumeration": "9"
    },
-   "solution": "ARAUCARIA"
+   "solution": "ARAUCARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A problem for a monkey in the garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A problem for a monkey in the garden",
+       "at": 0,
+       "note": "a problem is a puzzle: think of the spiky tree said to baffle a climbing monkey, and find its botanical name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Araucaria is the botanical name of the monkey puzzle tree, grown in gardens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "problem"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +481,34 @@
     "text": "Chain letters ?",
     "enumeration": "5"
    },
-   "solution": "ESSES"
+   "solution": "ESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chain letters ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chain letters ?",
+       "at": 0,
+       "note": "not mail to be passed on, but a letter of the alphabet repeated as the links in a ceremonial collar"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A collar of esses is a chain of office whose links are shaped like the letter S."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +522,34 @@
     "text": "Jogging memos",
     "enumeration": "9"
    },
-   "solution": "REMINDERS"
+   "solution": "REMINDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jogging memos",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jogging memos",
+       "at": 0,
+       "note": "the jogging is not running but prompting: these notes nudge the memory"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such notes jog the memory, prompting someone not to forget."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jogging"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +563,33 @@
     "text": "Miss Mary Ann, better known as George",
     "enumeration": "5"
    },
-   "solution": "EVANS"
+   "solution": "EVANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Mary Ann, better known as George",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Mary Ann, better known as George",
+       "at": 0,
+       "note": "the real surname of the novelist who wrote Middlemarch under the pen name George Eliot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mary Ann Evans was the real name of the novelist George Eliot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "George"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +603,28 @@
     "text": "Going out with someone is becoming old-fashioned!",
     "enumeration": "6"
    },
-   "solution": "DATING"
+   "solution": "DATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going out with someone",
+      "at": 0,
+      "meaning": "seeing a boyfriend or girlfriend"
+     },
+     {
+      "text": "becoming old-fashioned!",
+      "at": 26,
+      "meaning": "starting to look behind the times"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dating is seeing someone romantically, and a style that is dating is losing its modern look."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +644,51 @@
      }
     ]
    },
-   "solution": "TINTACKS"
+   "solution": "TINTACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming under the hammer",
+      "at": 13,
+      "note": "describes the things that get hit by a hammer, so it stands for a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece sits inside another, as contents sit within a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cans",
+       "at": 8,
+       "gives": "TINS",
+       "note": "cans are tins in British English"
+      },
+      {
+       "words": "Food",
+       "at": 0,
+       "gives": "TACK",
+       "note": "tack is food, as in the sailors' biscuit hardtack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tinned food is being sold at auction.",
+     "walkthrough": "'Under the hammer' suggests an auction, but this is a real hammer. 'In' puts TACK inside TINS.",
+     "definitionFit": "Tin-tacks are short nails, so they are struck by a hammer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hammer"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +702,61 @@
     "text": "There is little room in a lot of book selections for it",
     "enumeration": "10"
    },
-   "solution": "MISCELLANY"
+   "solution": "MISCELLANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book selections for it",
+      "at": 33,
+      "note": "the selections from books that go to make it up"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "some pieces go inside another, as contents within a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lot",
+       "at": 24,
+       "gives": "MANY",
+       "note": "a lot of means many"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "There is",
+         "at": 0,
+         "gives": "IS",
+         "note": "there is something, so it is: the verb alone"
+        },
+        {
+         "words": "little room",
+         "at": 9,
+         "gives": "CELL",
+         "note": "a cell is a small room, as in a prison or monastery"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowded anthology cannot fit another piece.",
+     "walkthrough": "'In' puts IS and CELL inside MANY.",
+     "definitionFit": "A miscellany is a volume that gathers selected writings from various books."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +770,28 @@
     "text": "One word Goldwyn made two of — it's not .on",
     "enumeration": "10"
    },
-   "solution": "IMPOSSIBLE"
+   "solution": "IMPOSSIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One word Goldwyn made two of",
+      "at": 0,
+      "meaning": "film producer Sam Goldwyn is credited with the quip 'in two words', after which he split a single adjective"
+     },
+     {
+      "text": "not .on",
+      "at": 36,
+      "meaning": "'not on' is British informal for out of the question"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Goldwyn reputedly said 'In two words: im possible', and something not on cannot be done."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +805,43 @@
     "text": "Bookmaker appears to brush pile the wrong way",
     "enumeration": "9"
    },
-   "solution": "PUBLISHER"
+   "solution": "PUBLISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bookmaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the wrong way",
+       "at": 32,
+       "note": "done incorrectly, so the letters come out in a wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brush pile",
+       "at": 21,
+       "note": "all nine letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betting man seems to stroke the carpet against the nap.",
+     "walkthrough": "'The wrong way' signals the anagram of BRUSH PILE. The bookmaker takes no bets.",
+     "definitionFit": "A publisher is a firm that makes books, rather than taking bets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bookmaker"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,6 +854,42 @@
    "clue": {
     "text": "Country fair a queen holds",
     "enumeration": "4"
+   },
+   "solution": "IRAQ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 21,
+       "note": "to hold is to contain, so the words nearby have the letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fair a queen",
+       "at": 8,
+       "note": "read straight across the gaps between the words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch hosts a rural fête.",
+     "walkthrough": "'Country fair' reads as one phrase, but must be split: 'Country' is a nation.",
+     "definitionFit": "Iraq is a nation in the Middle East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
    }
   },
   {
@@ -329,6 +909,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "QUEENANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her demise isn't front page news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her demise isn't front page news",
+       "at": 0,
+       "note": "a British saying uses the death of this monarch, in 1714, as the reply to somebody telling stale news"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Queen Anne's dead' is a British retort to anyone reporting stale news."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "news"
+    }
    }
   },
   {
@@ -342,6 +949,43 @@
    "clue": {
     "text": "Mowgli's kite on the menu? How juvenile",
     "enumeration": "8"
+   },
+   "solution": "CHILDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How juvenile",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mowgli's kite",
+       "at": 0,
+       "gives": "CHIL",
+       "note": "Chil is the kite, a bird of prey, in Kipling's Jungle Books about the boy Mowgli"
+      },
+      {
+       "words": "on the menu?",
+       "at": 14,
+       "gives": "DISH",
+       "note": "a dish is an item listed on a menu"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea of eating a boy's toy kite.",
+     "walkthrough": "The kite is a bird, not a toy.",
+     "definitionFit": "Both words describe behaviour that is immature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "kite"
+    }
    }
   },
   {
@@ -356,7 +1000,34 @@
     "text": "Bowls over in underhand manner",
     "enumeration": "4"
    },
-   "solution": "LOBS"
+   "solution": "LOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowls over in underhand manner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bowls over in underhand manner",
+       "at": 0,
+       "note": "nothing sly here: in cricket, an over is six balls, and these are delivered slowly from below the shoulder"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In cricket, lobs are slow balls bowled underarm, so someone who lobs delivers an over that way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "underhand"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1047,42 @@
      }
     ]
    },
-   "solution": "SCOTCHTAPE"
+   "solution": "SCOTCHTAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under pressure it patches cot roughly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roughly",
+       "at": 30,
+       "note": "done in a rough, disorderly way, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "patches cot",
+       "at": 18,
+       "note": "all ten letters are used"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody makes a hasty repair to a baby's bed.",
+     "walkthrough": "'Roughly' signals the anagram of PATCHES COT, while the whole clue describes the thing at work.",
+     "definitionFit": "Sticky tape adheres when pressed down, so it could make a crude repair to a cot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1096,55 @@
     "text": "Seaside grass does spoil the butter, either way.",
     "enumeration": "6"
    },
-   "solution": "MARRAM"
+   "solution": "MARRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seaside grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "does spoil",
+       "at": 14,
+       "gives": "MAR",
+       "note": "to mar something is to spoil it"
+      },
+      {
+       "words": "the butter",
+       "at": 25,
+       "gives": "RAM",
+       "note": "a ram is an animal that butts"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "palindrome",
+      "indicators": [
+       {
+        "text": "either way",
+        "at": 37,
+        "note": "in both directions, so it reads the same forwards and backwards"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "Grazing by the sea ruins what the cows produce.",
+     "walkthrough": "The butter is an animal that butts, not a dairy product. 'Either way' adds that the answer is a palindrome.",
+     "definitionFit": "Marram is the tough grass that binds coastal sand dunes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "butter"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1158,42 @@
     "text": "Clothes set with skilful fitting",
     "enumeration": "8"
    },
-   "solution": "SUITABLE"
+   "solution": "SUITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fitting",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clothes set",
+       "at": 0,
+       "gives": "SUIT",
+       "note": "a suit is a matching set of clothes"
+      },
+      {
+       "words": "skilful",
+       "at": 17,
+       "gives": "ABLE",
+       "note": "skilful means able"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outfit has been expertly tailored at a fitting.",
+     "walkthrough": "'Fitting' looks like a tailor's appointment, but is an adjective.",
+     "definitionFit": "Both words describe something appropriate for the occasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fitting"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1207,43 @@
     "text": "Wind doubles on rising",
     "enumeration": "5"
    },
-   "solution": "SPOOL"
+   "solution": "SPOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on rising",
+       "at": 13,
+       "note": "rising means going up, so in a down light the word is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doubles",
+       "at": 5,
+       "gives": "LOOPS",
+       "note": "something that doubles back on itself loops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gale gets twice as strong as it picks up.",
+     "walkthrough": "'Wind' is not a breeze but the verb that rhymes with 'kind'. 'On rising' turns LOOPS upside down.",
+     "definitionFit": "To spool thread or tape is to coil it onto a reel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wind"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1257,35 @@
     "text": "Keep signalling for a big bottle",
     "enumeration": "6"
    },
-   "solution": "FLAGON"
+   "solution": "FLAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a big bottle",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FLAG ON",
+     "parts": [
+      {
+       "words": "Keep signalling",
+       "at": 0,
+       "note": "to continue waving a banner as a message, put as a verb and then a small word meaning 'without stopping'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes on waving for a large drink.",
+     "definitionFit": "A flagon is a large vessel for wine or cider."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "signalling"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1299,49 @@
     "text": "Question what is right in a measure",
     "enumeration": "5"
    },
-   "solution": "GRILL"
+   "solution": "GRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Question",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece goes inside another, as contents within a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a measure",
+       "at": 26,
+       "gives": "GILL",
+       "note": "a gill is a quarter of a pint"
+      },
+      {
+       "words": "what is right",
+       "at": 9,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts whether a new law is wholly just.",
+     "walkthrough": "'In' puts R inside GILL.",
+     "definitionFit": "To grill a suspect is to interrogate them hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 25,
@@ -459,6 +1354,49 @@
    "clue": {
     "text": "The swine supplies nothing in place of drink",
     "enumeration": "4"
+   },
+   "solution": "BOAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The swine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "one piece goes inside another, as contents within a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place of drink",
+       "at": 30,
+       "gives": "BAR",
+       "note": "a bar is a place where people drink"
+      },
+      {
+       "words": "nothing",
+       "at": 19,
+       "gives": "O",
+       "note": "O looks like a zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mean host offers guests no substitute for alcohol.",
+     "walkthrough": "'In place of' looks like 'instead of', but must be split: 'in' puts O inside BAR, the place of drink.",
+     "definitionFit": "A boar is a male pig."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "swine"
+    }
    }
   },
   {
@@ -473,7 +1411,50 @@
     "text": "Greek letter edged with gold from here?",
     "enumeration": "5"
    },
-   "solution": "OPHIR"
+   "solution": "OPHIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from here?",
+      "at": 29,
+      "note": "points to a place that was the source of something"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "edged with",
+       "at": 13,
+       "note": "something edged has a border, so one piece goes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 24,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      },
+      {
+       "words": "Greek letter",
+       "at": 0,
+       "gives": "PHI",
+       "note": "phi is the Greek letter written as a circle with a stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek character is gilded round its border.",
+     "walkthrough": "'Edged with' puts OR around PHI; the gold of the wordplay also tells you what the place was known for.",
+     "definitionFit": "Ophir is the biblical land that sent gold to King Solomon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,7 +1468,34 @@
     "text": "What Wilberforce urged-to stop the traffic",
     "enumeration": "9"
    },
-   "solution": "ABOLITION"
+   "solution": "ABOLITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Wilberforce urged-to stop the traffic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Wilberforce urged-to stop the traffic",
+       "at": 0,
+       "note": "the traffic is not cars but the slave trade, which the MP William Wilberforce campaigned to end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wilberforce campaigned in Parliament for the ending of the slave trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "traffic"
+    }
+   }
   },
   {
    "number": 28,
@@ -507,7 +1515,42 @@
      }
     ]
    },
-   "solution": "LORDMAYOR"
+   "solution": "LORDMAYOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the chief magistrate",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Turnout",
+       "at": 0,
+       "note": "to turn something out is to upset it, so the letters are tipped into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or old army",
+       "at": 8,
+       "note": "all nine letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parade by veterans is staged for the top judge.",
+     "walkthrough": "'Turnout' signals the anagram of OR OLD ARMY. 'Show' adds a nod to the yearly parade through London held by the holder of this office.",
+     "definitionFit": "The Lord Mayor of London is the City's head magistrate."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Turnout"
+    }
+   }
   },
   {
    "number": 29,
@@ -520,6 +1563,29 @@
    "clue": {
     "text": "British orchestra in East Germany?",
     "enumeration": "5"
+   },
+   "solution": "HALLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British orchestra",
+      "at": 0,
+      "meaning": "the symphony orchestra based in Manchester, named after its founder"
+     },
+     {
+      "text": "in East Germany?",
+      "at": 18,
+      "meaning": "a city on the river Saale, Handel's birthplace, which was in the former GDR"
+     }
+    ],
+    "spelling": "HALLÉ",
+    "explanation": {
+     "definitionFit": "The Hallé is Manchester's orchestra, and Halle is a city in what was East Germany."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
