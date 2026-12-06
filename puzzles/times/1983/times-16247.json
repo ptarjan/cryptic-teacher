@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "SCRAWL",
    "2-down": "CHILL",
@@ -49,6 +49,9 @@
    "28-across": "ERNEST"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,41 @@
     "text": "Point to stroke in poor penmanship",
     "enumeration": "6"
    },
-   "solution": "SCRAWL"
+   "solution": "SCRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poor penmanship",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a point of the compass"
+      },
+      {
+       "words": "stroke",
+       "at": 9,
+       "gives": "CRAWL",
+       "note": "the crawl is a swimming stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher singles out one bad pen-stroke in a pupil's untidy handwriting.",
+     "definitionFit": "A scrawl is handwriting so careless it can hardly be read."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +113,42 @@
     "text": "Many down once with this complaint",
     "enumeration": "5"
    },
-   "solution": "CHILL"
+   "solution": "CHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this complaint",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "down once",
+       "at": 5,
+       "gives": "HILL",
+       "note": "a down is an old word for high ground, as in England's South Downs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great number of people were once laid low by the same illness.",
+     "walkthrough": "'Down' looks like 'ill in bed', but it is the old noun for a piece of rising ground.",
+     "definitionFit": "A chill is a minor feverish cold, so a complaint in the medical sense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +168,41 @@
      }
     ]
    },
-   "solution": "ATTICSALT"
+   "solution": "ATTICSALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "highly-placed",
+       "at": 7,
+       "gives": "ATTIC",
+       "note": "the attic is the room at the top of the house"
+      },
+      {
+       "words": "sailor",
+       "at": 21,
+       "gives": "SALT",
+       "note": "an experienced sailor is an old salt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admiral or some other senior naval man is noted for his humour.",
+     "definitionFit": "The phrase is an old name for dry, refined humour, as associated with ancient Athens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "highly-placed"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +216,32 @@
     "text": "Article supplied by van-man, perhaps",
     "enumeration": "6"
    },
-   "solution": "LEADER"
+   "solution": "LEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Article",
+      "at": 0,
+      "meaning": "a newspaper's main opinion piece"
+     },
+     {
+      "text": "van-man, perhaps",
+      "at": 20,
+      "meaning": "the van is the vanguard, so this man is the one at the front"
+     }
+    ],
+    "explanation": {
+     "surface": "A delivery driver drops off an item.",
+     "walkthrough": "The 'van' is not a vehicle but the vanguard, the front of an advancing body.",
+     "definitionFit": "In British newspapers a leader is the editorial column; a leader is also whoever goes in front, in the van."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "van-man"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +255,33 @@
     "text": "One such resident was old Kaspar",
     "enumeration": "8"
    },
-   "solution": "COTTAGER"
+   "solution": "COTTAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One such resident was old Kaspar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One such resident was old Kaspar",
+       "at": 0,
+       "note": "in Southey's poem 'After Blenheim', old Kaspar sits in the sun before the door of his humble home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old Kaspar is recalled as one of the local residents.",
+     "definitionFit": "Robert Southey's poem says Kaspar 'before his cottage door / Was sitting in the sun', so that is the kind of home he lived in."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +301,33 @@
      }
     ]
    },
-   "solution": "COLERIDGETAYLOR"
+   "solution": "COLERIDGETAYLOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer shares names with poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Composer shares names with poet",
+       "at": 0,
+       "note": "an English composer, Samuel by first name, whose double-barrelled surname is a Romantic poet's last two names swapped round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician and a writer happen to be called the same thing.",
+     "definitionFit": "Samuel Coleridge-Taylor wrote 'Hiawatha's Wedding Feast'; Samuel Taylor Coleridge wrote 'The Ancient Mariner'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +341,51 @@
     "text": "Pesters hill-dwellers with heartless taunts",
     "enumeration": "8"
    },
-   "solution": "TORMENTS"
+   "solution": "TORMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pesters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hill-dwellers",
+       "at": 8,
+       "gives": "TORMEN",
+       "note": "a tor is a rocky hill, so men who live on one could be called tor men"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 27,
+         "note": "with its heart taken away, a word keeps only its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "taunts",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cruelly jeers at the people who live up in the hills.",
+     "definitionFit": "Both verbs mean to keep annoying or harassing someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +399,52 @@
     "text": "Check finding of uranium in entrance to mine",
     "enumeration": "5"
    },
-   "solution": "AUDIT"
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "finding of",
+       "at": 6,
+       "note": "something that is found must be lying within something else"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "entrance to mine",
+       "at": 28,
+       "gives": "ADIT",
+       "note": "an adit is a horizontal passage leading into a mine"
+      },
+      {
+       "words": "uranium",
+       "at": 17,
+       "gives": "U",
+       "note": "U is the chemical symbol for uranium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must verify a report of radioactive ore at the mouth of a mine.",
+     "definitionFit": "An audit is an official examination, especially of accounts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +458,31 @@
     "text": "Bearing taken by Shackleton?",
     "enumeration": "9"
    },
-   "solution": "ENDURANCE"
+   "solution": "ENDURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearing",
+      "at": 0,
+      "meaning": "putting up with hardship"
+     },
+     {
+      "text": "taken by Shackleton?",
+      "at": 8,
+      "meaning": "the name of the ship the explorer took to the Antarctic in 1914"
+     }
+    ],
+    "explanation": {
+     "surface": "The polar explorer works out a compass direction.",
+     "definitionFit": "Bearing something is enduring it; Endurance was also the ship Shackleton took to Antarctica, crushed by ice in 1915."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bearing"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +496,58 @@
     "text": "Caterer gets 16 TUC members to go abroad",
     "enumeration": "10"
    },
-   "solution": "VICTUALLER"
+   "solution": "VICTUALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caterer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "16",
+       "at": 13,
+       "gives": "VI",
+       "note": "the answer to 16 Down is a number, written here in Roman numerals"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "members",
+         "at": 20,
+         "note": "the members of a group are its letters, which may stand in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "TUC",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "to go abroad",
+       "at": 28,
+       "gives": "ALLER",
+       "note": "'aller' is the French for 'to go'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A catering boss takes on sixteen trade unionists for a job overseas.",
+     "walkthrough": "16 is a cross-reference, not a quantity: 16 Down is HALF-DOZEN, six. 'Members' rearranges TUC (Britain's Trades Union Congress) as CTU, and 'abroad' sends 'to go' into French.",
+     "definitionFit": "A victualler supplies food and drink; a licensed victualler is a British publican."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "16"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +561,29 @@
     "text": "Are these clothes no good?",
     "enumeration": "4"
    },
-   "solution": "DUDS"
+   "solution": "DUDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clothes",
+      "at": 10,
+      "meaning": "an informal word for garments"
+     },
+     {
+      "text": "no good",
+      "at": 18,
+      "meaning": "worthless, as of shells or cheques that fail"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wonders whether a set of garments is fit to wear.",
+     "definitionFit": "Duds is slang for what you wear; duds are also things that fail to work and so are no good."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +603,34 @@
      }
     ]
    },
-   "solution": "ALLCLEAR"
+   "solution": "ALLCLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"No casualties at Becher's\" says the signal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No casualties at Becher's\" says the signal",
+       "at": 1,
+       "note": "Becher's Brook is a notorious fence in the Grand National, Britain's big steeplechase; if nobody fell, every horse got over it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message from the racecourse reports that no horse fell at a feared fence.",
+     "definitionFit": "It is the siren that says danger is past; if no horse falls at Becher's Brook, they all clear the fence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +644,48 @@
     "text": "Complete abridging Holy Writ in the country",
     "enumeration": "6"
    },
-   "solution": "ENTIRE"
+   "solution": "ENTIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the country",
+       "at": 32,
+       "gives": "EIRE",
+       "note": "Eire is the Irish name for Ireland"
+      },
+      {
+       "words": "abridging Holy Writ",
+       "at": 9,
+       "gives": "NT",
+       "note": "a Bible cut down to one part could be the New Testament, NT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finishes making a shortened Bible out in the countryside.",
+     "definitionFit": "Both adjectives mean whole, with nothing missing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complete"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +699,40 @@
     "text": "Thought of some bride at wedding?",
     "enumeration": "4"
    },
-   "solution": "IDEA"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of some",
+       "at": 8,
+       "note": "only some of the letters that follow are wanted, taken as one run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bride at wedding",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at a wedding had one of the brides in mind.",
+     "definitionFit": "A thought, as a noun, is a notion that comes into the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Thought"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +746,64 @@
     "text": "Pound has help getting up lake — devil's own, work!",
     "enumeration": "9"
    },
-   "solution": "DIABLERIE"
+   "solution": "DIABLERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "devil's own, work",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 15,
+         "note": "in a down entry, letters that get up run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Pound",
+           "at": 0,
+           "gives": "LB",
+           "note": "lb is the abbreviation for a pound in weight"
+          },
+          {
+           "words": "help",
+           "at": 10,
+           "gives": "AID",
+           "note": "aid means help"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "lake",
+       "at": 26,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Pound is helped to dam or raise a lake, which is fiendishly hard work.",
+     "definitionFit": "The French-derived word means sorcery or devilry, literally the devil's doings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pound"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +817,29 @@
     "text": "Abandoning farm-work possibly",
     "enumeration": "8"
    },
-   "solution": "DITCHING"
+   "solution": "DITCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandoning",
+      "at": 0,
+      "meaning": "getting rid of, in informal speech"
+     },
+     {
+      "text": "farm-work possibly",
+      "at": 11,
+      "meaning": "digging or repairing drainage channels round fields"
+     }
+    ],
+    "explanation": {
+     "surface": "A labourer may be giving up work on the land.",
+     "definitionFit": "To ditch someone is to abandon them; ditching, as in hedging and ditching, is also a farm job."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +859,35 @@
      }
     ]
    },
-   "solution": "HALFDOZEN"
+   "solution": "HALFDOZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number of a doodlebug?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Number of a doodlebug?",
+       "at": 0,
+       "note": "doodlebug was the British nickname for the V-1 flying bomb of 1944; read the weapon's name as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for the serial number of a wartime flying bomb.",
+     "definitionFit": "The doodlebug was the V1, and VI is six in Roman numerals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Number"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +901,79 @@
     "text": "Doctor beginning to lead in new races — cross-country event",
     "enumeration": "8"
    },
-   "solution": "SCRAMBLE"
+   "solution": "SCRAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cross-country event",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "some letters go within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 28,
+         "note": "something made new is recast, so the letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "races",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "MB",
+         "note": "MB, Bachelor of Medicine, is a doctor's degree"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "beginning to",
+           "at": 7,
+           "note": "only the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lead",
+           "at": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic is edging ahead in a new cross-country competition.",
+     "definitionFit": "A scramble is a motorcycle race over rough ground, now usually called motocross."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +987,52 @@
     "text": "Protestant leader to object to part of speech",
     "enumeration": "8"
    },
-   "solution": "PARTICLE"
+   "solution": "PARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of speech",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 11,
+         "note": "the letter that leads a word is its first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Protestant",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "object",
+       "at": 21,
+       "gives": "ARTICLE",
+       "note": "an article is an object, a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church leader is going to protest about one section of an address.",
+     "walkthrough": "'Object' looks like the verb 'protest', but it is the noun, a thing.",
+     "definitionFit": "In grammar a particle is a small uninflected word, such as the 'up' in 'give up'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +1046,41 @@
     "text": "General meets Pole in the grounds",
     "enumeration": "4"
    },
-   "solution": "LEES"
+   "solution": "LEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the grounds",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "General",
+       "at": 0,
+       "gives": "LEE",
+       "note": "Robert E. Lee was the Confederate general in the American Civil War"
+      },
+      {
+       "words": "Pole",
+       "at": 14,
+       "gives": "S",
+       "note": "S is for south, as in the South Pole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army commander has a meeting with someone from Poland in the garden.",
+     "definitionFit": "The sediment left at the bottom of wine, like coffee grounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grounds"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,6 +1093,31 @@
    "clue": {
     "text": "Game for four but once held by three'",
     "enumeration": "6"
+   },
+   "solution": "BRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game for four",
+      "at": 0,
+      "meaning": "a card game played by two pairs of partners"
+     },
+     {
+      "text": "once held by three",
+      "at": 18,
+      "meaning": "Horatius and two companions defended the crossing over the Tiber into Rome"
+     }
+    ],
+    "explanation": {
+     "surface": "A game needing four players was at one time managed by just three.",
+     "walkthrough": "'Held' means defended: in Macaulay's poem 'Horatius', three Romans hold off an army at a river crossing.",
+     "definitionFit": "Four people play the card game bridge; Horatius and two comrades held the bridge to save Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -379,7 +1132,29 @@
     "text": "Girl we sing in church",
     "enumeration": "6"
    },
-   "solution": "GLORIA"
+   "solution": "GLORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "a female first name"
+     },
+     {
+      "text": "we sing in church",
+      "at": 5,
+      "meaning": "a hymn of praise that forms part of the Mass"
+     }
+    ],
+    "explanation": {
+     "surface": "A young woman joins the rest of us in the choir.",
+     "definitionFit": "Gloria is a woman's name, and the Gloria is the part of the Mass beginning 'Glory be to God on high'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1168,41 @@
     "text": "A worn-out tree",
     "enumeration": "5"
    },
-   "solution": "ROWAN"
+   "solution": "ROWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 7,
+       "note": "out can mean displaced or wrong, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A worn",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old tree is past its best.",
+     "walkthrough": "The hyphen disguises the join: 'worn-out' splits into letters to rearrange and the signal 'out'.",
+     "definitionFit": "The rowan, or mountain ash, has red berries."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "worn-out"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1216,48 @@
     "text": "Barker finds Moscow beer very good",
     "enumeration": "8"
    },
-   "solution": "AIREDALE"
+   "solution": "AIREDALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very good",
+       "at": 25,
+       "gives": "AI",
+       "note": "A1 means first-class, with the figure one written as I"
+      },
+      {
+       "words": "Moscow",
+       "at": 13,
+       "gives": "RED",
+       "note": "Moscow was the Soviet capital, so anything from there was Communist"
+      },
+      {
+       "words": "beer",
+       "at": 20,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow called Barker enjoys a Russian drink.",
+     "definitionFit": "An Airedale is a large terrier, and dogs bark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barker"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1271,52 @@
     "text": "Look, sir, up in the branches for this animal",
     "enumeration": "5"
    },
-   "solution": "LORIS"
+   "solution": "LORIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the branches for this animal",
+      "at": 14,
+      "note": "the noun is 'animal'; the rest says where to find it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning look"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 11,
+         "note": "in a down entry, upward letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sir",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide tells a visitor to peer into the treetops to spot a creature.",
+     "definitionFit": "A loris is a small, slow-moving, tree-dwelling primate of southern Asia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1330,30 @@
     "text": "Part of hill feature",
     "enumeration": "4"
    },
-   "solution": "BROW"
+   "solution": "BROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of hill",
+      "at": 0,
+      "meaning": "the top edge of a slope"
+     },
+     {
+      "text": "feature",
+      "at": 13,
+      "meaning": "a part of the face, the forehead or the hair above the eye"
+     }
+    ],
+    "explanation": {
+     "surface": "It is one section of a natural landmark.",
+     "definitionFit": "The brow of a hill is its summit, and a brow is a facial feature above the eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1367,42 @@
     "text": "Mark meets sleepy types employed in clearance work",
     "enumeration": "10"
    },
-   "solution": "BULLDOZERS"
+   "solution": "BULLDOZERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "employed in clearance work",
+      "at": 24,
+      "note": "a phrase standing for the things so employed"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "BULL",
+       "note": "the bull, or bull's-eye, is the mark at the centre of a target"
+      },
+      {
+       "words": "sleepy types",
+       "at": 11,
+       "gives": "DOZERS",
+       "note": "people who doze could be called dozers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Mark comes across some drowsy workers on a demolition site.",
+     "definitionFit": "They are the heavy machines used for clearing land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1416,36 @@
     "text": "Beastly present transport leaders?",
     "enumeration": "8"
    },
-   "solution": "REINDEER"
+   "solution": "REINDEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beastly present transport leaders?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beastly present transport leaders?",
+       "at": 0,
+       "note": "'beastly' means being animals, and the 'present transport' is a vehicle carrying Christmas gifts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those now in charge of the buses and trains are a nasty lot.",
+     "walkthrough": "'Present' is not 'current' but a gift, and the beasts lead by pulling at the front.",
+     "definitionFit": "These animals go in front of Santa's sleigh, which transports presents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1459,53 @@
     "text": "Man about to return home",
     "enumeration": "6"
    },
-   "solution": "ERNEST"
+   "solution": "ERNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to return",
+         "at": 10,
+         "note": "to return is to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 4,
+         "gives": "RE",
+         "note": "re means about, on the subject of"
+        }
+       ]
+      },
+      {
+       "words": "home",
+       "at": 20,
+       "gives": "NEST",
+       "note": "a nest is a bird's home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow is just on the point of going back to his house.",
+     "definitionFit": "Ernest is a man's first name, as in Hemingway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   }
  ]
 }
