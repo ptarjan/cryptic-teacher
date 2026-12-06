@@ -1702,8 +1702,8 @@ check("eq.by_urgency: a fix's rereads go first of all, ahead of Times solution r
                                         gr("g-fix", "1951", f.LINKED_COUNT_READ),
                                         (0, 0, 1, {"rel": "g-never", "date": "2001", "paper": "gale", "rank": 0,
                                                    "reason": "never read (Gale fetch)"})])])
-check("eq.by_urgency: the scan a fix's reread waits on (fixing) goes ahead of a solution reread's (serves)",
-      ["s-fixing", "s-host", "s-serves", "s-never"],
+check("eq.by_urgency: solution scans lead, then the scan a fix's reread waits on (fixing), then never-scanned (Paul 12-06)",
+      ["s-host", "s-serves", "s-fixing", "s-never"],
       [u["rel"] for u in eq.by_urgency([sc("s-never", 0, "never scanned"), sc("s-serves", 2, "scan stale"),
                                         sc("s-fixing", 2, "scan stale"), sc("s-host", 1, f.HOST_SCAN)],
                                        serves={("gale", "s-serves")}, fixing={("gale", "s-fixing")})])
