@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CATARACT",
    "1-down": "CANOPUS",
@@ -48,6 +48,9 @@
    "25-across": "PROMPTER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,10 +61,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Fails about — a sailor gets to work",
+    "text": "Falls about — a sailor gets to work",
     "enumeration": "8"
    },
-   "solution": "CATARACT"
+   "solution": "CATARACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "C",
+       "note": "C is short for circa, Latin for about"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "sailor",
+       "at": 16,
+       "gives": "TAR",
+       "note": "tar is an old word for a sailor"
+      },
+      {
+       "words": "gets to work",
+       "at": 23,
+       "gives": "ACT",
+       "note": "to get to work is to act, to start doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman stumbles around the deck before he starts his duties.",
+     "walkthrough": "'Falls about' reads as a verb phrase, collapsing with laughter; split it, and 'Falls' is a noun.",
+     "definitionFit": "A large waterfall, often named in the plural as with Niagara."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Falls"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +123,41 @@
     "text": "May work as a star",
     "enumeration": "7"
    },
-   "solution": "CANOPUS"
+   "solution": "CANOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a star",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "May",
+       "at": 0,
+       "gives": "CAN",
+       "note": "may and can both express permission"
+      },
+      {
+       "words": "work",
+       "at": 4,
+       "gives": "OPUS",
+       "note": "an opus is a work, especially a musical one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called May could get a leading role.",
+     "definitionFit": "It is the second brightest in the night sky, in the constellation Carina."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "May"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +171,41 @@
     "text": "Boston met disaster here — a sign of the end",
     "enumeration": "9"
    },
-   "solution": "TOMBSTONE"
+   "solution": "TOMBSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sign of the end",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disaster here",
+       "at": 11,
+       "note": "a disaster wrecks things, leaving the letters in disorder at this spot"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boston met",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American city or team comes to grief, an omen of doom.",
+     "definitionFit": "A grave marker bears an inscription showing that a life is over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +225,34 @@
      }
     ]
    },
-   "solution": "REENTER"
+   "solution": "REENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How actors make come-backs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How actors make come-backs",
+       "at": 0,
+       "note": "not reviving a career: think of the stage direction when a player who has gone off appears again"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An actor who has left the stage comes on to it again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "come-backs"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +266,59 @@
     "text": "Assemble with the archdeacon, coming in about one",
     "enumeration": "7"
    },
-   "solution": "CONVENE"
+   "solution": "CONVENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assemble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 40,
+       "gives": "C",
+       "note": "C is short for circa, Latin for about"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "coming in",
+         "at": 30,
+         "note": "coming in means entering, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 46,
+         "gives": "ONE",
+         "note": "taken as written"
+        },
+        {
+         "words": "archdeacon",
+         "at": 18,
+         "gives": "VEN",
+         "note": "an archdeacon is styled Venerable, abbreviated to Ven"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church meeting gathers when the senior cleric arrives around one o'clock.",
+     "walkthrough": "'about one' looks like a time of day, but each word does its own work; 'coming in' is the insertion.",
+     "definitionFit": "Both mean to gather together for a meeting."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -134,10 +329,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Lack of' practice disheartens lady monologist!",
+    "text": "Lack of practice disheartens lady monologist!",
     "enumeration": "6"
    },
-   "solution": "DISUSE"
+   "solution": "DISUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lack of practice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disheartens",
+       "at": 17,
+       "note": "to dishearten is taken literally as removing the heart, the central letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lady monologist",
+       "at": 29,
+       "gives": "DISEUSE",
+       "note": "a diseuse is a woman who performs monologues"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female solo performer loses confidence because she has not rehearsed.",
+     "walkthrough": "'disheartens' takes the middle E out of DISEUSE, a French-derived word for a woman who recites on stage.",
+     "definitionFit": "Something no longer practised or employed has fallen into neglect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disheartens"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +385,40 @@
     "text": "Lead Diana astray? That's intricate",
     "enumeration": "9"
    },
-   "solution": "DAEDALIAN"
+   "solution": "DAEDALIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intricate",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "astray",
+       "at": 11,
+       "note": "astray means off the proper path, so letters wander from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lead Diana",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leading a woman into bad ways would be a complicated business.",
+     "definitionFit": "The adjective comes from Daedalus, the craftsman of Greek myth who built the complex Labyrinth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +432,43 @@
     "text": "Help, the greenhorn said",
     "enumeration": "7"
    },
-   "solution": "SUCCOUR"
+   "solution": "SUCCOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SUCCOUR",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 20,
+       "note": "said means spoken, so a word is taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "greenhorn",
+       "at": 10,
+       "gives": "SUCKER",
+       "note": "a sucker is a naive person, easily fooled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beginner cries out for assistance.",
+     "definitionFit": "Both mean aid given to someone in distress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +482,53 @@
     "text": "Light satire let loose — get out quickly",
     "enumeration": "7"
    },
-   "solution": "SKITTLE"
+   "solution": "SKITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get out quickly",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Light satire",
+       "at": 0,
+       "gives": "SKIT",
+       "note": "a skit is a short piece of comic mockery"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "loose",
+         "at": 17,
+         "note": "loose means not fixed in place, so letters may move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mild mockery has been unleashed, so make a hasty exit.",
+     "walkthrough": "'get out quickly' sounds like running away; it is cricket, where bowlers get batsmen out. 'loose' rearranges LET to TLE.",
+     "definitionFit": "In cricket, bowlers who dismiss batsmen in rapid succession knock them over like ninepins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +548,57 @@
      }
     ]
    },
-   "solution": "NUMBERNINE"
+   "solution": "NUMBERNINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clementine's shoes",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Insensitive",
+       "at": 0,
+       "gives": "NUMB",
+       "note": "numb means without feeling"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about means surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bird",
+         "at": 12,
+         "gives": "ERNE",
+         "note": "an erne is a sea eagle"
+        },
+        {
+         "words": "in",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A callous bird is wandering around in a girl's footwear.",
+     "definitionFit": "In the song 'Oh My Darling, Clementine', the miner's daughter has feet that take this large size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +612,42 @@
     "text": "Kid many with success",
     "enumeration": "4"
    },
-   "solution": "CHIT"
+   "solution": "CHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 4,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "success",
+       "at": 14,
+       "gives": "HIT",
+       "note": "a hit is a popular success"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fool lots of people and get away with it.",
+     "walkthrough": "'Kid' looks like a verb meaning to fool; it is a noun, a child.",
+     "definitionFit": "A pert child or young girl, as in the phrase about a mere slip of a girl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Kid"
+    }
+   }
   },
   {
    "number": 10,
@@ -241,7 +675,30 @@
      }
     ]
    },
-   "solution": "PUSHTHEBOATOUT"
+   "solution": "PUSHTHEBOATOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buy some drinks",
+      "at": 0,
+      "meaning": "spending freely on a celebration, a British idiom"
+     },
+     {
+      "text": "get ready for a row!",
+      "at": 21,
+      "meaning": "taken literally: launching a small craft before using the oars"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom means to spend lavishly, say by standing a round; literally it is launching a vessel before rowing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 11,
@@ -255,7 +712,54 @@
     "text": "Whip holds firm in impetuous onset",
     "enumeration": "7"
    },
-   "solution": "SCOURGE"
+   "solution": "SCOURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 5,
+       "note": "to hold something is to keep it inside, so one piece goes within another"
+      },
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in shows that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "impetuous onset",
+       "at": 19,
+       "gives": "SURGE",
+       "note": "a surge is a sudden powerful rush"
+      },
+      {
+       "words": "firm",
+       "at": 11,
+       "gives": "CO",
+       "note": "a firm is a company, abbreviated to Co"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party disciplinarian stays steady when a rush of attackers comes.",
+     "walkthrough": "'holds firm' reads as standing fast; break it, since 'firm' is a company and 'holds' pairs with 'in' to show the insertion.",
+     "definitionFit": "Both name a lash used for flogging, or the act of flogging with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 12,
@@ -269,7 +773,47 @@
     "text": "One who wins without, say, anyone making denial",
     "enumeration": "9"
    },
-   "solution": "GAINSAYER"
+   "solution": "GAINSAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anyone making denial",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without has its old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One who wins",
+       "at": 0,
+       "gives": "GAINER",
+       "note": "a gainer is someone who wins or profits"
+      },
+      {
+       "words": "say",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A victor, for example, succeeds with nobody contradicting.",
+     "walkthrough": "'without' looks like 'lacking', but has its old sense of 'outside'.",
+     "definitionFit": "A person who contradicts or disputes a statement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 13,
@@ -283,7 +827,40 @@
     "text": "One third of a wine cask left by Mr Hawk",
     "enumeration": "7"
    },
-   "solution": "TIERCEL"
+   "solution": "TIERCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr Hawk",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One third of a wine cask",
+       "at": 0,
+       "gives": "TIERCE",
+       "note": "a tierce is an old wine measure, a third of the large cask called a pipe"
+      },
+      {
+       "words": "left",
+       "at": 25,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker called Hawk has got through most of the barrel of wine.",
+     "definitionFit": "Falconers use this term for the male bird, so 'Mr' signals the sex."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Mr"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +874,47 @@
     "text": "Satisfied to be around — fashionable and chaste",
     "enumeration": "9"
    },
-   "solution": "CONTINENT"
+   "solution": "CONTINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chaste",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be around",
+       "at": 10,
+       "note": "being around something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Satisfied",
+       "at": 0,
+       "gives": "CONTENT",
+       "note": "content means satisfied"
+      },
+      {
+       "words": "fashionable",
+       "at": 25,
+       "gives": "IN",
+       "note": "in means in fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stylish and virtuous is happy just to exist.",
+     "definitionFit": "The adjective describes a person who exercises sexual self-restraint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +928,40 @@
     "text": "Leather suffices family",
     "enumeration": "7"
    },
-   "solution": "DOESKIN"
+   "solution": "DOESKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "suffices",
+       "at": 8,
+       "gives": "DOES",
+       "note": "something that does is enough, as in 'that does nicely'"
+      },
+      {
+       "words": "family",
+       "at": 17,
+       "gives": "KIN",
+       "note": "kin are one's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Animal hide is all that one household needs.",
+     "definitionFit": "The soft hide of a female deer, used for gloves and the like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +975,42 @@
     "text": "Casual worker not working?",
     "enumeration": "7"
    },
-   "solution": "OFFHAND"
+   "solution": "OFFHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Casual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not working",
+       "at": 14,
+       "gives": "OFF",
+       "note": "a machine that is off is not running, and a person who is off is not on duty"
+      },
+      {
+       "words": "worker",
+       "at": 7,
+       "gives": "HAND",
+       "note": "a hand is a manual worker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A temporary labourer seems to be idle.",
+     "walkthrough": "'Casual worker' reads as one phrase, a temporary employee; split it after 'Casual'.",
+     "definitionFit": "Both describe a manner that is careless or without ceremony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Casual"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +1024,40 @@
     "text": "A comforter that's so different!",
     "enumeration": "7"
    },
-   "solution": "SOOTHER"
+   "solution": "SOOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A comforter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "so",
+       "at": 19,
+       "gives": "SO",
+       "note": "taken as written"
+      },
+      {
+       "words": "different",
+       "at": 22,
+       "gives": "OTHER",
+       "note": "other means different, as in 'some other way'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody admires a very unusual scarf or quilt.",
+     "definitionFit": "Someone or something that calms, such as a baby's dummy (pacifier)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1071,47 @@
     "text": "Number's caught by girl's aerial",
     "enumeration": "7"
    },
-   "solution": "ANTENNA"
+   "solution": "ANTENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aerial",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught by",
+       "at": 9,
+       "note": "something caught is held inside whatever caught it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl's",
+       "at": 19,
+       "gives": "ANNA",
+       "note": "Anna is a girl's name"
+      },
+      {
+       "words": "Number's",
+       "at": 0,
+       "gives": "TEN",
+       "note": "ten is a number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl's radio mast picks up a number being broadcast.",
+     "definitionFit": "British speakers use the first word and Americans the second for a wire that picks up radio signals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -364,10 +1122,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "One lending an car, or an eye to one's books?'",
+    "text": "One lending an ear, or an eye to one's books?",
     "enumeration": "7"
    },
-   "solution": "AUDITOR"
+   "solution": "AUDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One lending an ear",
+      "at": 0,
+      "meaning": "a person who listens, from the Latin for hearing"
+     },
+     {
+      "text": "an eye to one's books?",
+      "at": 23,
+      "meaning": "with 'One lending' carried over: a person who inspects financial accounts"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is literally a hearer or listener, and also the accountant who examines a company's accounts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1161,42 @@
     "text": "Brown's overweight for this Chinese puzzle",
     "enumeration": "7"
    },
-   "solution": "TANGRAM"
+   "solution": "TANGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chinese puzzle",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown's",
+       "at": 0,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      },
+      {
+       "words": "overweight",
+       "at": 8,
+       "gives": "GRAM",
+       "note": "read as 'over weight': in this down entry the first piece stands over a gram, a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Brown is too fat to manage an oriental brainteaser.",
+     "walkthrough": "'overweight' must be split in two: the answer runs downwards, so one piece stands over the other.",
+     "definitionFit": "It originated in China: a square cut into seven pieces to be rearranged into shapes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "overweight"
+    }
+   }
   },
   {
    "number": 20,
@@ -395,7 +1210,56 @@
     "text": "One underwriting a ship on the river? Right",
     "enumeration": "7"
    },
-   "solution": "ASSURER"
+   "solution": "ASSURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One underwriting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "in a down entry, one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "ship",
+       "at": 19,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      },
+      {
+       "words": "river",
+       "at": 31,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, northern England"
+      },
+      {
+       "words": "Right",
+       "at": 38,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insurance man covers a vessel sailing up the estuary.",
+     "definitionFit": "An insurance underwriter is the party that accepts the risk, especially on a life."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -418,6 +1282,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FROGSANDSNAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French courses",
+      "at": 0,
+      "meaning": "two creatures famously served at table in France"
+     },
+     {
+      "text": "little boys in the making",
+      "at": 19,
+      "meaning": "the ingredients in the nursery rhyme that asks what little boys are made of"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both creatures are eaten in France, and one version of the nursery rhyme lists them, with puppy-dogs' tails, as what boys are made of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
    }
   },
   {
@@ -432,7 +1320,47 @@
     "text": "Frame, for instance, in silence",
     "enumeration": "4"
    },
-   "solution": "SASH"
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silence",
+       "at": 24,
+       "gives": "SH",
+       "note": "sh is the sound that demands silence"
+      },
+      {
+       "words": "for instance",
+       "at": 7,
+       "gives": "AS",
+       "note": "as can introduce an example, like 'such as'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told, perhaps, to put a picture frame together quietly.",
+     "definitionFit": "The wooden surround that holds the glass in a sliding window."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -452,7 +1380,46 @@
      }
     ]
    },
-   "solution": "YESTERYEAR"
+   "solution": "YESTERYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the recent past",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyhow",
+       "at": 16,
+       "note": "anyhow means in a haphazard fashion, so letters fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Re-tyre",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "easy",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not long ago, putting new rubber on a wheel was no trouble.",
+     "definitionFit": "Literally last year, so a time not long gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Re-tyre"
+    }
+   }
   },
   {
    "number": 24,
@@ -466,7 +1433,53 @@
     "text": "French artist runs from a lover",
     "enumeration": "6"
    },
-   "solution": "ADORER"
+   "solution": "ADORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lover",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 19,
+       "note": "running from something means starting there, so this sets which piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 24
+      },
+      {
+       "words": "French artist",
+       "at": 0,
+       "gives": "DORE",
+       "note": "Gustave Doré was a nineteenth-century French illustrator"
+      },
+      {
+       "words": "runs",
+       "at": 14,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Parisian painter flees a romantic entanglement.",
+     "walkthrough": "'from' makes the A the starting point, with the artist and the runs following it.",
+     "definitionFit": "Someone who worships or is devoted to another person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 25,
@@ -480,7 +1493,34 @@
     "text": "He throws a line to a player in distress",
     "enumeration": "8"
    },
-   "solution": "PROMPTER"
+   "solution": "PROMPTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He throws a line to a player in distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He throws a line to a player in distress",
+       "at": 0,
+       "note": "the line is not a rope but words from a script, and the player is on a stage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a theatre, the person in the wings who supplies forgotten words to a struggling actor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   }
  ]
 }
