@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "ASBESTOS",
    "2-down": "SIROCCO",
@@ -46,6 +46,9 @@
    "27-across": "SWELLING"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,57 @@
     "text": "Most useful in a distress-signal — it doesn't burn",
     "enumeration": "8"
    },
-   "solution": "ASBESTOS"
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it doesn't burn",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "one part of the wordplay is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "distress-signal",
+         "at": 17,
+         "gives": "SOS",
+         "note": "SOS is the Morse distress call"
+        },
+        {
+         "words": "Most useful",
+         "at": 0,
+         "gives": "BEST",
+         "note": "the most useful one is the best"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flare or beacon that stays unlit turns out to be the handiest kind of emergency signal.",
+     "definitionFit": "This fibrous mineral is fireproof, and was long used for insulation because flames leave it unharmed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -73,7 +126,34 @@
     "text": "A distressing blow for the Italians",
     "enumeration": "7"
    },
-   "solution": "SIROCCO"
+   "solution": "SIROCCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A distressing blow for the Italians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A distressing blow for the Italians",
+       "at": 0,
+       "note": "the blow is a wind, hot and oppressive, reaching southern Europe from Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This hot, oppressive wind blows from North Africa across to Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +173,60 @@
      }
     ]
    },
-   "solution": "ESTATECAR"
+   "solution": "ESTATECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transport",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "in a down clue, upset means set upwards, so a piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "People",
+         "at": 0,
+         "gives": "RACE",
+         "note": "a people is a race"
+        }
+       ]
+      },
+      {
+       "words": "nation's",
+       "at": 23,
+       "gives": "STATE",
+       "note": "a nation is a state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The public is unhappy with the country's trains and buses.",
+     "definitionFit": "It is a vehicle with a long body and rear door, the British name for a station wagon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +240,51 @@
     "text": "The leader of the city required a headdress",
     "enumeration": "6"
    },
-   "solution": "TURBAN"
+   "solution": "TURBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "headdress",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 4,
+         "note": "the leader is the one at the front, so take an initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "of the city",
+       "at": 11,
+       "gives": "URBAN",
+       "note": "urban means relating to a city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mayor needed something ceremonial to wear on their head.",
+     "definitionFit": "It is a head covering made from a long wound cloth, worn by Sikh men among others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +308,39 @@
      }
     ]
    },
-   "solution": "SWORDOFDAMOCLES"
+   "solution": "SWORDOFDAMOCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imminent danger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can make",
+       "at": 16,
+       "note": "the letters can be used to make something else when put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cowards of models",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The threat of peril turns even exemplary people into frightened ones.",
+     "definitionFit": "In the Greek legend a blade hung by one hair over a courtier at a banquet, so it stands for a looming threat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +354,53 @@
     "text": "Support and first-class backing is needed for the Muses' seat of worship",
     "enumeration": "6"
    },
-   "solution": "PIERIA"
+   "solution": "PIERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Muses' seat of worship",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "PIER",
+       "note": "a pier is a pillar holding up a bridge or arch"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 24,
+         "note": "backing can mean going backwards, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first-class",
+         "at": 12,
+         "gives": "AI",
+         "note": "A1 means first-class, with the figure one written as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealthy patrons must fund a shrine to the goddesses of the arts.",
+     "definitionFit": "The region near Mount Olympus in Greece was sacred to the Muses, who were worshipped there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +420,29 @@
      }
     ]
    },
-   "solution": "POSTPAID"
+   "solution": "POSTPAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no call to stamp",
+      "at": 0,
+      "meaning": "nothing needs sticking on the envelope, as the delivery charge is already settled"
+     },
+     {
+      "text": "it's not an honorary appointment",
+      "at": 26,
+      "meaning": "an honorary position carries no salary, so this is a job that does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Mail with its delivery charge settled needs no stamp, and an appointment that is not honorary is a job with a salary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stamp"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +456,32 @@
     "text": "\"If you wrong us, shall we not -?\" (Mer, of Venice)",
     "enumeration": "7"
    },
-   "solution": "REVENGE"
+   "solution": "REVENGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"If you wrong us, shall we not -?\" (Mer, of Venice)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"If you wrong us, shall we not -?\" (Mer, of Venice)",
+       "at": 0,
+       "note": "a quotation to complete, from Shylock's speech in Shakespeare's play The Merchant of Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shylock's speech beginning 'Hath not a Jew eyes?' ends by asking about getting even, and this verb fills the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +495,58 @@
     "text": "He'll get a letter — a letter about an outfit",
     "enumeration": "9"
    },
-   "solution": "ADDRESSEE"
+   "solution": "ADDRESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll get a letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 30,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter",
+         "at": 23,
+         "gives": "DEE",
+         "note": "dee is the name of the letter D"
+        },
+        {
+         "words": "outfit",
+         "at": 39,
+         "gives": "DRESS",
+         "note": "an outfit is dress, or clothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is due some post on the subject of clothes.",
+     "definitionFit": "The person whose name is on the envelope is the one who receives the mail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +560,48 @@
     "text": "Old monarch about to assess kitchen equipment",
     "enumeration": "6"
    },
-   "solution": "GRATER"
+   "solution": "GRATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kitchen equipment",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old monarch",
+       "at": 0,
+       "gives": "GR",
+       "note": "GR stands for Georgius Rex, King George"
+      },
+      {
+       "words": "assess",
+       "at": 21,
+       "gives": "RATE",
+       "note": "to assess something is to rate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly king or queen is on the point of inspecting the palace's pots and pans.",
+     "definitionFit": "The utensil shreds cheese or vegetables on its rough, sharp-edged holes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +615,28 @@
     "text": "Watched and obeyed",
     "enumeration": "8"
    },
-   "solution": "OBSERVED"
+   "solution": "OBSERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watched",
+      "at": 0,
+      "meaning": "looked at with attention, as a birdwatcher does"
+     },
+     {
+      "text": "obeyed",
+      "at": 12,
+      "meaning": "kept to, as with a rule or custom"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone watched is kept in view, and a law that is obeyed is respected: one verb covers both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +650,35 @@
     "text": "This country is plainly not a tax-haven!",
     "enumeration": "8"
    },
-   "solution": "SCOTLAND"
+   "solution": "SCOTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SCOT LAND",
+     "parts": [
+      {
+       "words": "plainly not a tax-haven",
+       "at": 16,
+       "note": "a scot was an old tax, as in getting off scot-free, so this would be a territory where one is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A taxpayer grumbles that nobody would move here to save money.",
+     "definitionFit": "It is one of the nations of the United Kingdom, north of the English border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +692,29 @@
     "text": "Gamble heavily in dive",
     "enumeration": "6"
    },
-   "solution": "PLUNGE"
+   "solution": "PLUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gamble heavily",
+      "at": 0,
+      "meaning": "to bet or speculate recklessly, staking large sums"
+     },
+     {
+      "text": "dive",
+      "at": 18,
+      "meaning": "to leap headlong into water"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Betting recklessly and jumping headfirst into water share a verb, the gambling sense being older slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dive"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,6 +727,34 @@
    "clue": {
     "text": "Sound escaping from a box",
     "enumeration": "5"
+   },
+   "solution": "VOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound escaping from a box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound escaping from a box",
+       "at": 0,
+       "note": "the box is not a container but the larynx, in the throat, where speech is produced"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The larynx is popularly a box, and what comes out of it is the sound of speech or song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -275,6 +768,42 @@
    "clue": {
     "text": "One churchman promises to pay in place of another",
     "enumeration": "9"
+   },
+   "solution": "VICARIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in place of another",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One churchman",
+       "at": 0,
+       "gives": "VICAR",
+       "note": "a vicar is a parish priest in the Church of England"
+      },
+      {
+       "words": "promises to pay",
+       "at": 14,
+       "gives": "IOUS",
+       "note": "IOUs are written acknowledgements of debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman generously offers to settle a fellow cleric's debts.",
+     "walkthrough": "'Another' seems to mean a second churchman, but it belongs to the definition.",
+     "definitionFit": "Something experienced or done on someone else's behalf is a substitute for the real thing, as with second-hand thrills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
    }
   },
   {
@@ -289,7 +818,40 @@
     "text": "If farmers are so resolved, they make statements",
     "enumeration": "9"
    },
-   "solution": "AFFIRMERS"
+   "solution": "AFFIRMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they make statements",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are so resolved",
+       "at": 11,
+       "note": "to resolve something is to break it up into its parts, so letters get rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If farmers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Determined agricultural workers will speak out in public.",
+     "definitionFit": "People who assert something firmly, or declare it solemnly in court instead of swearing an oath, are stating it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resolved"
+    }
+   }
   },
   {
    "number": 15,
@@ -309,7 +871,41 @@
      }
     ]
    },
-   "solution": "MARESTAIL"
+   "solution": "MARESTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a variety of",
+       "at": 16,
+       "note": "a variety is a different form, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "materials",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory turns out all sorts of fabrics.",
+     "walkthrough": "'Plant' looks like a factory, but it is the growing kind.",
+     "definitionFit": "It is a waterside weed with whorls of narrow leaves on upright stems, named for its resemblance to a horse's rear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 16,
@@ -323,7 +919,43 @@
     "text": "25 against ministers",
     "enumeration": "8"
    },
-   "solution": "CONTENDS"
+   "solution": "CONTENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "25",
+      "at": 0,
+      "note": "this points to the answer at 25 across, read as a verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 3,
+       "gives": "CON",
+       "note": "con is against, as in pros and cons"
+      },
+      {
+       "words": "ministers",
+       "at": 11,
+       "gives": "TENDS",
+       "note": "a verb here: someone who ministers to the sick tends them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple of dozen rebels are opposing the government.",
+     "walkthrough": "'25' is a cross-reference to 25 across, CLAIMS, and 'ministers' is a verb.",
+     "definitionFit": "Someone who argues that a thing is so asserts it, which is what CLAIMS at 25 across means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ministers"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +969,43 @@
     "text": "A fish-wife?",
     "enumeration": "9"
    },
-   "solution": "CHARWOMAN"
+   "solution": "CHARWOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fish-wife?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fish",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "a char is a fish of the trout and salmon family"
+      },
+      {
+       "words": "wife",
+       "at": 7,
+       "gives": "WOMAN",
+       "note": "wife is an old word for any adult female, as in midwife"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "A char is a fish, and 'wife' has the old sense of any female adult, as in midwife. Nothing here says the answer is a cleaner, so the question mark covers the pun.",
+     "definitionFit": "The British cleaning lady's name is taken as if it meant a female connected with char, a trout-like fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wife"
+    }
+   }
   },
   {
    "number": 18,
@@ -357,7 +1025,34 @@
      }
     ]
    },
-   "solution": "ANTHILL"
+   "solution": "ANTHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High-rise accommodation for workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High-rise accommodation for workers",
+       "at": 0,
+       "note": "the workers are insects, and their towering home is a mound of earth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Worker insects live in this raised mound, which to them is a tower block."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "workers"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,6 +1065,34 @@
    "clue": {
     "text": "Darling heroine",
     "enumeration": "5"
+   },
+   "solution": "GRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Darling heroine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Darling heroine",
+       "at": 0,
+       "note": "Darling is a surname: the lighthouse keeper's daughter who rowed out to rescue shipwreck survivors in 1838"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Miss Darling, the lighthouse keeper's daughter, became a British national heroine after a sea rescue off Northumberland, and this was her first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Darling"
+    }
    }
   },
   {
@@ -384,7 +1107,33 @@
     "text": "A Primitive in something of a hole",
     "enumeration": "7"
    },
-   "solution": "CAVEMAN"
+   "solution": "CAVEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Primitive in something of a hole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Primitive in something of a hole",
+       "at": 0,
+       "note": "the hole is a hollow in the rock, home to a prehistoric person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stone Age people are popularly pictured living in hollows in the rock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hole"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1147,33 @@
     "text": "The never-ending round",
     "enumeration": "6"
    },
-   "solution": "CIRCLE"
+   "solution": "CIRCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The never-ending round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The never-ending round",
+       "at": 0,
+       "note": "round is a noun for a shape, and its line has no beginning or end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The figure is perfectly round, and its circumference can be followed forever without reaching an end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1187,29 @@
     "text": "'Answer sharply still",
     "enumeration": "6"
    },
-   "solution": "RETORT"
+   "solution": "RETORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Answer sharply",
+      "at": 1,
+      "meaning": "to reply with a quick or cutting remark"
+     },
+     {
+      "text": "still",
+      "at": 16,
+      "meaning": "a noun here: a glass vessel used for distilling"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sharp reply is one sense, and the long-necked laboratory vessel used for distilling is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1223,41 @@
     "text": "Leaving out love letter",
     "enumeration": "8"
    },
-   "solution": "OMISSIVE"
+   "solution": "OMISSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaving out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 12,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, which looks like the letter O"
+      },
+      {
+       "words": "letter",
+       "at": 17,
+       "gives": "MISSIVE",
+       "note": "a missive is a written message"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody fails to include a romantic note.",
+     "definitionFit": "The adjective describes someone or something that neglects or excludes things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1271,39 @@
     "text": "Not old — or ailing, come to that",
     "enumeration": "8"
    },
-   "solution": "ORIGINAL"
+   "solution": "ORIGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "come to that",
+       "at": 21,
+       "note": "letters come to be something else, so they are rearranged to reach the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or ailing",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is still young, and in good health too.",
+     "definitionFit": "An idea that is fresh and new, rather than copied from earlier work, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1317,42 @@
     "text": "Maintains a hundred and fifty trains",
     "enumeration": "6"
    },
-   "solution": "CLAIMS"
+   "solution": "CLAIMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maintains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a hundred and fifty",
+       "at": 10,
+       "gives": "CL",
+       "note": "CL is 150 in Roman numerals"
+      },
+      {
+       "words": "trains",
+       "at": 30,
+       "gives": "AIMS",
+       "note": "a verb here: someone who trains a gun on a target aims it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer looks after a large fleet of locomotives.",
+     "walkthrough": "'Maintains' is about arguing rather than upkeep, and 'trains' is a verb.",
+     "definitionFit": "Someone who maintains that a thing is true is asserting it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trains"
+    }
+   }
   },
   {
    "number": 26,
@@ -467,6 +1365,41 @@
    "clue": {
     "text": "Sudden transition of a seaman to America",
     "enumeration": "6"
+   },
+   "solution": "SALTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden transition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seaman",
+       "at": 23,
+       "gives": "SALT",
+       "note": "a salt is an experienced sailor"
+      },
+      {
+       "words": "America",
+       "at": 33,
+       "gives": "US",
+       "note": "US is short for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor abruptly moves across the Atlantic.",
+     "definitionFit": "The word is Latin for a leap, and in English means an abrupt jump or break in continuity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "transition"
+    }
    }
   },
   {
@@ -481,7 +1414,48 @@
     "text": "Make a song about spring inflation!",
     "enumeration": "8"
    },
-   "solution": "SWELLING"
+   "solution": "SWELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inflation",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make a song",
+       "at": 0,
+       "gives": "SING",
+       "note": "to make a song is to sing"
+      },
+      {
+       "words": "spring",
+       "at": 18,
+       "gives": "WELL",
+       "note": "a spring of water is a well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody kicks up a fuss over prices rising after the winter.",
+     "definitionFit": "When something is blown up or distended it grows bigger, as with a balloon or a bruise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
+   }
   }
  ]
 }
