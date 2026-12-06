@@ -80,6 +80,55 @@ check("no non-Times cap or fix share for them", (eq.non_times_unit(heading, {"ga
 order = [u["rel"] for u in eq.by_urgency([(2, 0, 0, clue), (2, 1, 0, annotated), (2, 2, 0, held), (2, 3, 0, refused)])]
 check("solution rereads lead the other rereads", sorted(order[:2]), ["c/1981-01-24", "d/1981-01-10"])
 
+# 12-06 (owner): scan reading is for getting solutions, so a read that only CORRECTS answers a puzzle holds goes back with the other
+# fixes, and one that can supply missing answers leads (the 12-06 log: ~480 solution-led starts in 47 min, nearly all corrections).
+reg = fix_reasons.registered()
+corrective = [reg[n].text for n in ("20261231_2359_other_grid", "20261231_2359_guessed_key", "20261229_2359_clash_stale",
+                                    "20261231_2359_lone_answers", "20261230_2359_solution_far_lag")]
+check("the corrective registry reasons are flagged", len(fix_reasons.of("corrects")), 8)
+check("a reason that completes a short or refused grid is not flagged",
+      (reg["20261231_2359_held_completion"].corrects, reg["20261231_2359_reframed_grid"].corrects), (False, False))
+check("CORRECTS_HELD: the flagged reasons and the renumbered one", eq.CORRECTS_HELD, frozenset((fa.RENUMBERED, *fix_reasons.of("corrects"))))
+fixers = [unit("read", "times", f"i/1981-01-{20 + k}", f"1981-01-{20 + k}", rank=2, reason=r, serves=1) for k, r in enumerate(corrective)]
+fixers.append(unit("read", "times", "i/1981-01-30", "1981-01-30", rank=2, reason=fa.RENUMBERED, serves=1))
+check("a correction of held answers is no solution unit even where its edition serves an unanswered puzzle",
+      [eq.solution_unit(u) for u in fixers], [False] * 6)
+check("nor solution work of the named papers", [eq.times_solution_work(u) for u in fixers], [False] * 6)
+check("nor a solution reason", [eq.solution_reason(r) for r in (*corrective, fa.RENUMBERED)], [False] * 6)
+check("a short or refused grid, a missed heading and an unread fetched solution page still are",
+      [eq.solution_unit(u) for u in (held, refused, heading, unit("read", "listener", eq.gale_jumbo_read.SOLUTION_PREFIX + "1", "1999-01-01", rank=0, reason=fa.JUMBO_SOLUTION))],
+      [True] * 4)
+check("a Listener reread of a fetched solution page read before its fix is not",
+      eq.solution_unit(unit("read", "listener", eq.gale_jumbo_read.SOLUTION_PREFIX + "1", "1999-01-01", rank=2, reason="Times Jumbo solution page read before its fix")), False)
+sup_likely = unit("read", "times", "j/1981-01-26", "1981-01-26", rank=2, reason="inputs changed", likely={fa.LIKELY[2]: 1})
+clue_likely = unit("read", "times", "j/1981-01-27", "1981-01-27", rank=2, reason="inputs changed", likely={fa.LIKELY[3]: 1})
+check("a read predicted to complete a puzzle left short leads; one predicted to mend blank clues does not",
+      (eq.solution_unit(sup_likely), eq.solution_unit(clue_likely)), (True, False))
+order = [u["rel"] for u in eq.by_urgency([(2, 0, 0, fixers[1]), (2, 1, 0, clue), (2, 2, 0, fixers[0]), (2, 3, 0, held), (2, 4, 0, heading)])]
+check("supplying reads lead and the corrections stay behind with the other fixes", sorted(order[:2]), sorted([held["rel"], heading["rel"]]))
+check("one slot is left to the never-read pages: held at the last slot while they wait and none runs",
+      [eq.never_read_floor_held(*a) for a in ((1, 0, True), (0, 0, True), (2, 0, True), (1, 1, True), (1, 0, False))],
+      [True, True, False, False, False])
+check("never_read_unit", [eq.never_read_unit(u) for u in (unit("read", "ft", "k/1", "2000-01-01"), held, unit("scan", "ft", "k/2", "2000-01-02"),
+                                                         unit("read", "ft", "k/3", "2000-01-03", reason="never read (Gale fetch)"))],
+      [True, False, False, True])
+
+# gpu_fill picks the reads that can supply answers first, then goes on to the others (the GPU stays fed).
+_none = lambda u: False
+fills = [unit("read", "ft", "m/2003-05-24", "2003-05-24", rank=2, reason=corrective[0]),
+         unit("read", "ft", "m/2003-05-31", "2003-05-31", rank=2, reason=fix_reasons.of("solution")[0]),
+         unit("read", "ft", "m/2003-06-07", "2003-06-07", rank=1)]
+cands = [(u, eq.key_of(u)) for u in fills]
+check("the feed asks the VLM for each of them", [eq.fills_gpu(u) for u in fills], [True] * 3)
+check("gpu_fill: in the queue's order without `prefer`", [u["rel"][2:] for u in eq.gpu_fill(cands, set(), set(), _none, _none, 0, False, 0, 2)],
+      ["2003-05-24", "2003-05-31"])
+supply = [(u, k) for u, k in cands if eq.solution_unit(u)]
+check("gpu_fill: the reads that supply answers first, the rest after", [u["rel"][2:] for u in eq.gpu_fill(cands, set(), set(), _none, _none, 0, False, 0, 3, prefer=supply)],
+      ["2003-05-31", "2003-05-24", "2003-06-07"])
+check("gpu_fill: with none ready the others fill, so the GPU stays fed",
+      [u["rel"][2:] for u in eq.gpu_fill(cands, set(), set(), _none, _none, 0, False, 0, 3, prefer=[x for x in supply if x[0]["rel"] == "m/none"])],
+      ["2003-05-24", "2003-05-31", "2003-06-07"])
+
 shutil.rmtree(_home, ignore_errors=True)
 if failed:
     sys.exit(1)

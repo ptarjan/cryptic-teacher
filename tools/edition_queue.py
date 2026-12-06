@@ -2728,6 +2728,18 @@ def fix_capped(unit, fix_live, quota, reads_wait, first_reads_done, exploring=0)
     return (reads_class(unit) == "fix" and reads_wait and fix_live >= quota and (first_reads_done or exploring >= 1))
 
 
+def never_read_unit(unit):
+    """Whether `unit` reads a page never read (NEW_WORK's "never read", "never read (Gale fetch)" ...)."""
+    return unit.get("kind") == "read" and unit.get("reason") in NEW_WORK
+
+
+def never_read_floor_held(ceiling_left, never_live, never_wait):
+    """Whether a solution read (solution_unit, no part of the fix share) waits: the last ceiling slot stays for the never-read
+    pages while some wait and none runs, so a plan of solution reads cannot take every slot (each class keeps one, as in
+    fix_quota). Past that one slot the solution reads lead: 12-06 owner, "focus the scan readings on getting solutions"."""
+    return bool(never_wait and never_live == 0 and ceiling_left <= 1)
+
+
 class ClassYield:
     """The recent finished reads per class (reads_class): [when, class, reason, wrote, secs], kept in a file
     so the hourly reload keeps them."""
@@ -2932,8 +2944,10 @@ def by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()
     # The pages of puzzles whose hints wait to be redone (and the scans of those pages) lead: the burn cannot
     # touch such a puzzle until its page is re-read. 12-04: "annotation asked" rereads stood at 16,665 of 29,775.
     out = sorted(out, key=lambda u: (u.get("paper"), u.get("rel")) not in _REDO) if _REDO else out
-    # The units of editions printing the solution of a filed puzzle that lacks its answers lead everything (Paul 12-06),
-    # ahead of the Jumbo units, "annotation asked" and _REDO; stable, the order within each group stands.
+    # The units that can supply a filed puzzle's MISSING answers (solution_unit: its edition prints the solution of a puzzle
+    # lacking them, or its reason is a blank or short solution read, a missed heading, an unread fetched page) lead everything
+    # (Paul 12-06), ahead of the Jumbo units, "annotation asked" and _REDO; stable, the order within each group stands. A
+    # solution reread that only corrects held answers (CORRECTS_HELD) is not one: it stays with the other fixes.
     return sorted(out, key=lambda u: not (solution_unit(u) or (u.get("paper"), u.get("rel")) in serves))
 
 
@@ -3389,6 +3403,8 @@ def times_solution_work(unit):
     """Whether `unit` is solution work of a newest-first paper's puzzle: its reason one of
     TIMES_SOLUTION's (below LOW_ASK), or a read whose answers a stored heading links (fa.LIKELY[0])."""
     reason = unit.get("reason") or ""
+    if reason in CORRECTS_HELD:
+        return False  # it only corrects held answers (solution_unit): it goes with the other fixes
     return (reason.startswith(TIMES_SOLUTION)
             or (unit.get("kind") == "read" and fa.LIKELY[0] in (unit.get("likely") or {})))
 
@@ -3673,7 +3689,7 @@ def vlm_feed_scans():
 
 
 def gpu_fill(read_cands, tried, busy, waits, vlm_waits, spooled, full, running_fills, max_fills,
-             scan_of=None, scanning=frozenset(), max_scans=0, ahead=0, per_fill=0):
+             scan_of=None, scanning=frozenset(), max_scans=0, ahead=0, per_fill=0, prefer=()):
     """The units to start ahead of the queue's order because the VLM stage is short of asks (spooled
     below vlm_reader.slots() + PIPELINE) while CT_NEWEST_FIRST papers' OCR-only work holds the read
     pool: the next never-read reads of other papers that ask the VLM, as many as keep running fills
@@ -3686,7 +3702,13 @@ def gpu_fill(read_cands, tried, busy, waits, vlm_waits, spooled, full, running_f
     pages' stale scans) does it return the scans those fill reads wait on (`scan_of(u)`: the scan unit or
     None), in the reads' order, one per page, so that at most `max_scans` such scans run at once (a
     running scan in `scanning` that a fill read waits on counts). Ready reads always come first: on
-    10-21, when a waiting read's scan was taken whenever met, 15 of ~25 feed starts were scans."""
+    10-21, when a waiting read's scan was taken whenever met, 15 of ~25 feed starts were scans.
+
+    `prefer`: the (unit, key) of the reads that can supply a puzzle's missing answers (solution_unit), taken before the rest
+    of `read_cands` (12-06 owner: scan reading is for getting solutions): a fill read that asks the VLM and supplies answers
+    is picked ahead of one that does not, while the picks still go on to the others, so the GPU stays fed whenever no
+    supplying read is ready. The queue's order already leads with them; this holds for reads it left out of place
+    (fresh reads laid out since the plan, interleaved with the plan's by fresh_turns)."""
     target = vlm_feed_target()
     # Lead time: a fill spends minutes on OCR before its first ask (never-read Gale reads: median 170 s,
     # p90 550 s over 5,700 reads) while the GPU drains ~4 asks/min, so a spool at the target is empty
@@ -3696,10 +3718,13 @@ def gpu_fill(read_cands, tried, busy, waits, vlm_waits, spooled, full, running_f
     if full or spooled >= ahead or coming >= ahead:
         return []
     left = min(max_fills - running_fills, max(target - spooled, -(-(ahead - coming) // per_fill) if per_fill else 0))
-    out, waiting = [], []
-    for u, k in read_cands:
+    out, waiting, seen = [], [], set()
+    for u, k in itertools.chain(prefer, read_cands):
         if left <= 0:
             break
+        if k in seen:
+            continue
+        seen.add(k)
         if not (fills_gpu(u) and k not in tried and k not in busy and not vlm_waits(u)):
             continue
         if not waits(u):
@@ -3837,23 +3862,43 @@ def newest_first(unit):
 
 
 def solution_unit(unit):
-    """Whether `unit` (a scan or read) can gain a filed puzzle's answers, so it leads the plan (by_urgency) and no cap or
-    share holds it back (non_times_unit, fix_held, the reason cap, reserve_held, newest_first, the VLM spool's hold).
-    Paul 12-06: scan reading is for getting solutions. By its reason (solution_reason: an answers-only solution reread, a
-    heading or winners read that links answers, a host scan, a fetched solution edition, a read a stored heading links) or,
-    for a unit with no specific fix reason, by its edition (solution_serving.tag's "serves": it prints the solution of a
-    filed puzzle lacking answers). 12-06 plan: the edition tag alone put 16,671 reads of any reason (clue-window and
-    annotation rereads of a host edition) ahead of ~2,000 held-completion and refused-grid rereads it did not tag."""
+    """Whether `unit` (a scan or read) can SUPPLY a filed puzzle's missing answers, so it leads the plan (by_urgency) and no cap
+    holds it back (non_times_unit, the reason cap, reserve_held, newest_first, the VLM spool's hold; fix_held keeps one slot
+    for never-read pages). Paul 12-06: scan reading is for getting solutions, so we need not cold solve them: a read that only
+    corrects answers a puzzle already holds is not one (12-06 log, 23:40-00:27: of ~480 solution-led starts nearly all were such
+    corrections; the heading reads of ~5,300 puzzles with no answers had not started). It supplies when
+    - its edition prints the solution of a puzzle held with answers blank or short (solution_serving.tag's "serves", a fact the
+      plan carries) and it is no clue or annotation fix of that edition, or
+    - its reason names a puzzle with blank or short answers (solution_reason: a short or refused solution grid read again, a
+      solution heading missed and read, a host scan of the issue printing answers), or a fetched solution page is unread, or
+    - the read is predicted to complete a puzzle its last read left short (fa.LIKELY: answers_gain).
+    A reason in CORRECTS_HELD (a held answer doubted, wrong or read off another puzzle's grid) never is, whatever its edition
+    serves: it goes behind with the other fixes."""
     kind = unit.get("kind")
     if kind not in ("scan", "read"):
         return False
-    if solution_reason(unit.get("reason") or "") or str(unit.get("rel", "")).startswith(SOLUTION_PREFIXES):
+    reason = unit.get("reason") or ""
+    if reason in CORRECTS_HELD:
+        return False
+    if solution_reason(reason) or (str(unit.get("rel", "")).startswith(SOLUTION_PREFIXES) and not listener_stamp_reread(unit)):
         return True
-    if kind == "read" and fa.LIKELY[0] in (unit.get("likely") or {}):
+    if kind == "read" and answers_gain(unit):
         return True
     return bool(unit.get("serves")) and reads_class(unit) != "fix"
 
 
+def answers_gain(unit):
+    """Whether read `unit` is predicted to complete a puzzle whose answers its last read left short (its "likely" kinds,
+    SUPPLY_LIKELY: a stored heading links its grid, the next issue's text holds the answers, the grid lacks a few lights)."""
+    return not SUPPLY_LIKELY.isdisjoint(unit.get("likely") or ())
+
+
+#: The kinds fa.likely predicts a read to file a puzzle whole by, bar the one that mends blank CLUES: each is a puzzle left
+#: with answers missing.
+SUPPLY_LIKELY = frozenset(fa.LIKELY) - {fa.LIKELY[3]}
+#: The solution rereads that only correct answers a puzzle holds already (a registry reason flagged `corrects`; fa.RENUMBERED:
+#: the answers sat under another number): solution_unit leaves them with the other fixes.
+CORRECTS_HELD = frozenset((fa.RENUMBERED, *fix_reasons.of("corrects")))
 #: The reasons of rereads that read or link a filed puzzle's answers: the answers-only solution rereads (fa.SOLUTION_FIXES, which
 #: ends with the registry's solution_fix) and the registry's heading and winners reads (fix_reasons "solution").
 SOLUTION_REASONS = frozenset(fa.SOLUTION_FIXES) | frozenset(fix_reasons.of("solution"))
@@ -3863,9 +3908,9 @@ SOLUTION_PREFIXES = (gale_jumbo_read.SOLUTION_PREFIX, gale_tls_read.SOLUTION_PRE
 
 @functools.lru_cache(maxsize=None)
 def solution_reason(reason):
-    """Whether a reread of `reason` reads or links a filed puzzle's answers (solution_unit): SOLUTION_REASONS, or TIMES_SOLUTION's
-    (the short-solution rereads, answers-linked and unmerged ones, the host scans)."""
-    return bool(reason) and (reason in SOLUTION_REASONS or reason.startswith(TIMES_SOLUTION))
+    """Whether a reread of `reason` reads or links the answers of a puzzle that lacks them (solution_unit): SOLUTION_REASONS, or
+    TIMES_SOLUTION's (the short-solution rereads, answers-linked and unmerged ones, the host scans); not CORRECTS_HELD's."""
+    return bool(reason) and reason not in CORRECTS_HELD and (reason in SOLUTION_REASONS or reason.startswith(TIMES_SOLUTION))
 
 
 #: How often (seconds) the Trove articles are planned again: stat-ing
@@ -5672,6 +5717,8 @@ class _SlotBalancer:
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
+        self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v))
+        self.never_waits = None
         self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
                                  if reads_class(v) == "fix" and not CLASS_YIELD.first_reads_done(v))
         self.fix_quota = fix_quota(*CLASS_YIELD.rates(), mem_gate.unit_ceiling())
@@ -5713,7 +5760,12 @@ class _SlotBalancer:
 
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
-        return (self.idle_relax < 2 and reads_class(v) == "fix" and not solution_unit(v) and self.fix_live >= self.fix_quota
+        if self.idle_relax >= 2 or reads_class(v) != "fix":
+            return False
+        if solution_unit(v):
+            # A solution read is no part of the fix share (it leads), but it leaves the last slot to the never-read pages.
+            return never_read_floor_held(self.ceiling_left, self.never_live, self.never_read_waits())
+        return (self.fix_live >= self.fix_quota
                 and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
                                self.fix_exploring))
 
@@ -5878,8 +5930,9 @@ class _RankPicker:
             first_at = {}  # each urgent candidate's key: its first index in cands
             for i, (_, k, _) in enumerate(cands):
                 first_at.setdefault(k, i)
+            read_cands = [(v, key_of(v)) for v in reads_q if slot_of(v) == "read"]
             self.queue_memo[:] = [sig, q, self.qkeys, self.qslots, self.last_of, cands,
-                             [(v, key_of(v)) for v in reads_q if slot_of(v) == "read"], lists,  # lists held: no id reused
+                             read_cands, lists,  # lists held: no id reused
                              frozenset(first_at), first_at,
                              # A whole-corpus re-read (fa.BLANKET) waits behind the Listener's due reads anyway, so it
                              # is not "other work due": 10-24 five held FT/Guardian --reread units kept the pool at 8
@@ -5889,9 +5942,11 @@ class _RankPicker:
                              frozenset(k for k, sl in zip(self.qkeys, self.qslots) if sl == "listener"),
                              {k: u.get("reason") for u, k, sl in zip(q, self.qkeys, self.qslots) if sl in ("read", "scan")
                               and u["paper"] in self.times_papers and not is_fix_reread(u) and reads_class(u) != "fix"
-                              and not stale_rescan(u)}]
+                              and not stale_rescan(u)},
+                             # The reads that can supply missing answers (gpu_fill's `prefer`), in the queue's order.
+                             [(v, k) for v, k in read_cands if solution_unit(v)]]
         (_, self.queue, self.qkeys, self.qslots, self.last_of, self.urgent_cands, self.read_cands, _, self.urgent_keys, self.urgent_first,
-         self.other_keys, self.listener_keys, self.times_reasons) = self.queue_memo
+         self.other_keys, self.listener_keys, self.times_reasons, self.supply_cands) = self.queue_memo
 
     def find_urgent(self):
         # Whether an untried urgent unit is not waiting for the VLM. The untried keys come from one set
@@ -5987,7 +6042,7 @@ class _RankPicker:
                         self.fill_scan, self.scanning,
                         # Paul 10-23: no fill read ready, GPU 0%: the scans they wait on start, a few at once.
                         min(vlm_feed_scans(), max(1, mem_gate.unit_ceiling() // 3)),
-                        vlm_feed_ahead(), vlm_fill_asks()
+                        vlm_feed_ahead(), vlm_fill_asks(), self.supply_cands
                         ) if (self.free.get("read", 0) > 0 and self.may_start() and not self.yielding and not self.starved) else []
         self.fill_keys = {key_of(u) for u in self.fill}
         fill_scans = sum(1 for u in self.fill if u["kind"] == "scan")
@@ -6061,6 +6116,15 @@ class _RankPicker:
                 and (v["rank"] < fa.BLANKET or newest_first(v))
                 for v, k, slot in zip(self.queue, self.qkeys, self.qslots))
         return self.reads_wait
+
+    def never_read_waits(self):
+        """Whether a never-read read (NEW_WORK) is queued, untried and with room in its pool (computed once a pass)."""
+        if self.never_waits is None:
+            self.never_waits = any(
+                never_read_unit(v) and k not in self.tried and k not in self.busy and self.free.get(slot, 0) > 0
+                and (v["rank"] < fa.BLANKET or newest_first(v))
+                for v, k, slot in zip(self.queue, self.qkeys, self.qslots))
+        return self.never_waits
 
     def idle_key(self, gates, relax=None):
         """What a walk of the queue (~12k units) that begins nothing
@@ -6229,6 +6293,7 @@ class _RankPicker:
             self.cpu_live += cpu_only_unit(u)
             self.non_times_live += non_times_unit(u, self.times_papers)
             self.fix_live += reads_class(u) == "fix"
+            self.never_live += never_read_unit(u)
             # A fix reason's first (measuring) reads take one slot past the share together: count each one
             # begun in this walk, else every new reason in one walk got its own (12-02: four 1930s Gale
             # Times first reads started in one walk at 23:58 UTC while the share held 1 slot).
@@ -6427,7 +6492,7 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         # change with it), not per unit per pass: (signature, queue, keys, slots, last index of
         # each slot, (unit, key, slot) of the urgent candidates, (unit, key) of the read-slot reads, lists,
         # the urgent candidates' keys, {key: its first index among them}).
-        self.queue_memo = [None] * 13
+        self.queue_memo = [None] * 14
         self.scan_of_rel = [None, {}]  # the scan_keys lists, their scans by (paper, rel): gpu_fill's scan_of
         self.fill_scan_logged = [0]  # the fill scans last logged: logged again when their count changes
         self.scan_keys = [None, frozenset(), None]  # the lists' (id, len), their scans' (paper, rel), the lists

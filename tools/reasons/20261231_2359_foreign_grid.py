@@ -27,4 +27,4 @@ def due(row):
     return any(v.get("id") in IDS for r in (row, full) for v in r.get("verdicts") or ())
 
 
-REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, solution_fix=True, kept=True, due=due)
+REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, corrects=True, solution_fix=True, kept=True, due=due)
