@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "MISCHIEF",
    "1-down": "MALADY",
@@ -49,6 +49,9 @@
    "27-across": "FURORE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,36 @@
     "text": "What's the harm in naming Bond's boss?",
     "enumeration": "8"
    },
-   "solution": "MISCHIEF"
+   "solution": "MISCHIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the harm",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "M IS CHIEF",
+     "parts": [
+      {
+       "words": "naming Bond's boss",
+       "at": 19,
+       "note": "a three-word statement saying which letter-named spymaster is in charge of 007"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sees no danger in revealing who runs the secret agent's department.",
+     "walkthrough": "James Bond's superior in the novels is known only by the letter M, so naming the boss takes a short sentence about M.",
+     "definitionFit": "Both words can mean damage or trouble, as in doing someone an injury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +108,50 @@
     "text": "Ill-feeling caused by girl embracing boy",
     "enumeration": "6"
    },
-   "solution": "MALADY"
+   "solution": "MALADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 27,
+       "note": "embracing means putting arms around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 22,
+       "gives": "MAY",
+       "note": "May is a girl's name"
+      },
+      {
+       "words": "boy",
+       "at": 37,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young couple's cuddle stirs up resentment.",
+     "walkthrough": "'Ill-feeling' suggests resentment, but it is the feeling of being ill.",
+     "definitionFit": "Feeling ill is what a sickness or ailment brings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ill-feeling"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +171,47 @@
      }
     ]
    },
-   "solution": "STAGPARTY"
+   "solution": "STAGPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it excludes females",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 16,
+       "note": "one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Theatrical",
+       "at": 0,
+       "gives": "STAGY",
+       "note": "stagy means exaggerated, as if performed in a theatre"
+      },
+      {
+       "words": "role",
+       "at": 11,
+       "gives": "PART",
+       "note": "an actor's role is a part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre job is on offer, but only to men.",
+     "definitionFit": "A bridegroom's celebration before the wedding is traditionally for men only."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +225,41 @@
     "text": "To say she's poor is sheer nonsense",
     "enumeration": "7"
    },
-   "solution": "HEIRESS"
+   "solution": "HEIRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To say she's poor is sheer nonsense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "nonsense",
+       "at": 27,
+       "note": "nonsense is a jumble that makes no sense, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is sheer",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "It is ridiculous to claim that a woman has no money.",
+     "walkthrough": "The last three words are the wordplay, and the whole clue describes the answer.",
+     "definitionFit": "A woman due to inherit a fortune could not sensibly be called penniless."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +273,31 @@
     "text": "Keen-sighted one makes good score of course",
     "enumeration": "5"
    },
-   "solution": "EAGLE"
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen-sighted one",
+      "at": 0,
+      "meaning": "a bird of prey famous for its eyesight"
+     },
+     {
+      "text": "good score of course",
+      "at": 23,
+      "meaning": "a fine result on a golf course: two under par for a hole"
+     }
+    ],
+    "explanation": {
+     "surface": "A person with sharp eyes naturally gets a high mark.",
+     "definitionFit": "The bird of prey has famously sharp sight; on a golf course its name means two under par at a hole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +311,55 @@
     "text": "The student's head is needed for this",
     "enumeration": "6"
    },
-   "solution": "THESIS"
+   "solution": "THESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The student's head is needed for this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 14,
+         "note": "the head of a word is the letter that leads it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "student's",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 19
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A student must use their brains for a piece of work.",
+     "walkthrough": "The first four words build the answer and the whole sentence describes it.",
+     "definitionFit": "A long academic dissertation demands brainwork from the student who writes it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +373,30 @@
     "text": "Carefully manage ideal role in Wilde play",
     "enumeration": "7"
    },
-   "solution": "HUSBAND"
+   "solution": "HUSBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carefully manage",
+      "at": 0,
+      "meaning": "a verb meaning to use resources thriftily"
+     },
+     {
+      "text": "ideal role in Wilde play",
+      "at": 17,
+      "meaning": "the part called 'ideal' in the title of an Oscar Wilde comedy of 1895"
+     }
+    ],
+    "explanation": {
+     "surface": "A perfect part in an Oscar Wilde comedy is to be handled with care.",
+     "definitionFit": "As a verb it means to use resources thriftily; Wilde's comedy calls this married man 'An Ideal' one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ideal"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +410,30 @@
     "text": "Shoot Sebastian Flyte, for example",
     "enumeration": "5"
    },
-   "solution": "SCION"
+   "solution": "SCION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoot",
+      "at": 0,
+      "meaning": "a young growth of a plant, especially one cut for grafting"
+     },
+     {
+      "text": "Sebastian Flyte, for example",
+      "at": 6,
+      "meaning": "a younger member of a noble family, like this son of a marquess in Brideshead Revisited"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to open fire on a character from a novel.",
+     "definitionFit": "A plant cutting for grafting, or a descendant of a noble house such as Evelyn Waugh's Sebastian in Brideshead Revisited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shoot"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +447,63 @@
     "text": "Three points a novice raised — she's foreign",
     "enumeration": "8"
    },
-   "solution": "SENORITA"
+   "solution": "SENORITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she's foreign",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Three points",
+       "at": 0,
+       "gives": "SEN",
+       "note": "three points of the compass: south, east and north"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 22,
+         "note": "in a down entry, raised means written from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 13
+          },
+          {
+           "words": "novice",
+           "at": 15,
+           "gives": "TIRO",
+           "note": "a tiro is a beginner"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beginner from abroad has brought up several matters.",
+     "walkthrough": "'raised' turns A + TIRO upwards into ORITA.",
+     "definitionFit": "It is the Spanish title for an unmarried woman, so to English speakers she comes from abroad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +517,40 @@
     "text": "Sketches, not in verse",
     "enumeration": "8"
    },
-   "solution": "OUTLINES"
+   "solution": "OUTLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sketches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not in",
+       "at": 10,
+       "gives": "OUT",
+       "note": "someone not in is out"
+      },
+      {
+       "words": "verse",
+       "at": 17,
+       "gives": "LINES",
+       "note": "a verse is made up of lines of poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some comic pieces are written in prose.",
+     "definitionFit": "Rough drawings show just the main shapes of a subject."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +570,30 @@
      }
     ]
    },
-   "solution": "LEADINGQUESTION"
+   "solution": "LEADINGQUESTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's chief barrister?",
+      "at": 0,
+      "meaning": "an enquiry about which lawyer is at the head of the team"
+     },
+     {
+      "text": "Perhaps it shouldn't be asked",
+      "at": 23,
+      "meaning": "in court, something put to a witness in a way that prompts the reply wanted is often not allowed"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody hesitates to enquire which lawyer is in charge.",
+     "definitionFit": "Asking who heads the legal team is a query about the top counsel; prompting a witness towards a reply is often barred in court."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +607,46 @@
     "text": "Erase page inside to reduce amount",
     "enumeration": "7"
    },
-   "solution": "DEPLETE"
+   "solution": "DEPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reduce amount",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 11,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Erase",
+       "at": 0,
+       "gives": "DELETE",
+       "note": "to erase text is to delete it"
+      },
+      {
+       "words": "page",
+       "at": 6,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wipes out an inner page to cut down a document.",
+     "definitionFit": "To run down stocks or supplies is to lessen how much is left."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +660,42 @@
     "text": "Inexperienced roadman who deserves his sign?",
     "enumeration": "7"
    },
-   "solution": "LEARNER"
+   "solution": "LEARNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inexperienced roadman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "his sign",
+       "at": 35,
+       "gives": "L",
+       "note": "L is the letter shown on the plates of a British car whose driver has not yet passed the test"
+      },
+      {
+       "words": "who deserves",
+       "at": 22,
+       "gives": "EARNER",
+       "note": "one who deserves something is an earner of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice road worker has merited a sign of their own.",
+     "walkthrough": "A 'roadman' suggests someone mending the road, but here it is a person driving on it. British trainee drivers must display a red L on the car.",
+     "definitionFit": "A trainee driver is a person on the road who lacks experience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "roadman"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +709,37 @@
     "text": "Newcastle, perhaps, for this student?",
     "enumeration": "8"
    },
-   "solution": "FRESHMAN"
+   "solution": "FRESHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this student",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FRESH MAN",
+     "parts": [
+      {
+       "words": "Newcastle, perhaps",
+       "at": 0,
+       "note": "split the city's name in two: a synonym for new, then what a castle is an example of on the chessboard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is choosing a university and might go to Newcastle.",
+     "walkthrough": "Newcastle, an English university city, is broken into 'new' and 'castle'. A castle, or rook, is one of the men in a chess set, hence 'perhaps'.",
+     "definitionFit": "Someone in the first year at university is a particular kind of undergraduate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Newcastle"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +753,35 @@
     "text": "What a state the king's in!",
     "enumeration": "8"
    },
-   "solution": "MONARCHY"
+   "solution": "MONARCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a state the king's in!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a state the king's in!",
+       "at": 0,
+       "note": "'state' seems to mean a sorry condition, but it is a country and its form of government"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The exclamation suggests a ruler in a mess; take 'state' as a nation instead.",
+     "definitionFit": "A nation with a crowned sovereign is the kind of state where a king is found."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +795,65 @@
     "text": "Ran away back to pottery centre, such as this",
     "enumeration": "5"
    },
-   "solution": "DELFT"
+   "solution": "DELFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such as this",
+      "at": 33,
+      "note": "'this' is an example of the pottery the clue has just mentioned"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "going back means reading in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran away",
+         "at": 0,
+         "gives": "FLED",
+         "note": "fled means ran away"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 25,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pottery",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runaway returned to a town famous for its ceramics.",
+     "walkthrough": "'back' turns FLED into DELF, and 'centre' takes the middle T of pottery. 'Such as this' then points to the pottery named in the clue.",
+     "definitionFit": "The Dutch town gives its name to blue and white glazed earthenware, an example of pottery."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +867,29 @@
     "text": "Election victory a local disaster",
     "enumeration": "9"
    },
-   "solution": "LANDSLIDE"
+   "solution": "LANDSLIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Election victory",
+      "at": 0,
+      "meaning": "a win at the polls by a huge margin"
+     },
+     {
+      "text": "a local disaster",
+      "at": 17,
+      "meaning": "a fall of earth or rock down a slope, ruinous to the place below"
+     }
+    ],
+    "explanation": {
+     "surface": "A win at the polls turns out badly for the neighbourhood.",
+     "definitionFit": "An overwhelming win at the polls shares its name with a hillside collapsing on the area below."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -317,6 +908,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BRUSHOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rebuff",
+      "at": 0,
+      "meaning": "a curt dismissal or snub"
+     },
+     {
+      "text": "inflicted on unfortunate fox?",
+      "at": 7,
+      "meaning": "what a hunted fox may suffer: having its tail, known by a special word, removed as a trophy"
+     }
+    ],
+    "explanation": {
+     "surface": "A hapless fox is snubbed.",
+     "walkthrough": "A fox's tail is its 'brush', a trophy of the hunt; the unlucky animal loses it.",
+     "definitionFit": "A curt dismissal turns somebody away; a hunted fox may have its tail, the 'brush', cut away as a trophy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -330,6 +946,42 @@
    "clue": {
     "text": "By no means common boys' names",
     "enumeration": "5"
+   },
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By no means common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "boys' names",
+       "at": 19,
+       "gives": "ROY",
+       "note": "Roy is the first of two male names"
+      },
+      {
+       "words": "boys' names",
+       "at": 19,
+       "gives": "AL",
+       "note": "Al is the second, short for Alan or Albert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are rare things to call a son.",
+     "walkthrough": "'Common' looks as if it describes how often the names are used, but it is about social class.",
+     "definitionFit": "A person of kingly blood is the opposite of a commoner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -344,7 +996,30 @@
     "text": "Star showing brilliance early in match",
     "enumeration": "7"
    },
-   "solution": "LUCIFER"
+   "solution": "LUCIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star showing brilliance early",
+      "at": 0,
+      "meaning": "the planet Venus when it shines before sunrise"
+     },
+     {
+      "text": "match",
+      "at": 33,
+      "meaning": "an old word for a stick struck to make a flame"
+     }
+    ],
+    "explanation": {
+     "surface": "A top player shines in the opening minutes of a game.",
+     "definitionFit": "It is Venus as the bright morning star, and an old name for a friction match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1030,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Leading device willingly sold fora a shilling",
+    "text": "Leading device willingly sold for a shilling",
     "enumeration": "4-4",
     "separators": [
      {
@@ -364,7 +1039,31 @@
      }
     ]
    },
-   "solution": "NOSERING"
+   "solution": "NOSERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leading device",
+      "at": 0,
+      "meaning": "something used for leading a bull or pig along"
+     },
+     {
+      "text": "willingly sold for a shilling",
+      "at": 15,
+      "meaning": "in Lear's The Owl and the Pussy-Cat, what the pig agrees to part with for that price"
+     }
+    ],
+    "explanation": {
+     "surface": "A top gadget goes very cheaply.",
+     "definitionFit": "A bull is led by a metal hoop through its snout; Edward Lear's pig sold the one from its snout to the Owl and the Pussy-Cat for a shilling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leading"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1077,41 @@
     "text": "Doctor Cameron to tell stories",
     "enumeration": "7"
    },
-   "solution": "ROMANCE"
+   "solution": "ROMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to tell stories",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Doctor",
+       "at": 0,
+       "note": "to doctor something is to tamper with it, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cameron",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician is going to share some tales.",
+     "walkthrough": "Dr Cameron was a character in Dr Finlay's Casebook, a British TV drama, but 'Doctor' is here a verb.",
+     "definitionFit": "As a verb it can mean to spin fanciful or exaggerated tales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1125,48 @@
     "text": "Times carrying advertisement for saws",
     "enumeration": "6"
    },
-   "solution": "ADAGES"
+   "solution": "ADAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saws",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 6,
+       "note": "in a down entry, what carries something is underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advertisement",
+       "at": 15,
+       "gives": "AD"
+      },
+      {
+       "words": "Times",
+       "at": 0,
+       "gives": "AGES",
+       "note": "ages are long periods of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper prints a promotion for cutting tools.",
+     "walkthrough": "'Times' looks like the newspaper and 'saws' like tools; a saw is also an old saying.",
+     "definitionFit": "A saw is an old word for a proverb or traditional saying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "saws"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1180,44 @@
     "text": "Philosopher, painter or poet, say",
     "enumeration": "7"
    },
-   "solution": "SPENCER"
+   "solution": "SPENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher, painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SPENCER",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 30,
+       "note": "to say something is to speak it, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet",
+       "at": 24,
+       "gives": "SPENSER",
+       "note": "Edmund Spenser wrote The Faerie Queene"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody lists a few examples of thinkers and artists.",
+     "walkthrough": "The definition gives two people of one surname, and 'say' gives a poet who spells it differently. 'Say' is not 'for example' here.",
+     "definitionFit": "Herbert was the Victorian thinker who coined 'survival of the fittest'; Stanley was the English artist of Cookham."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1231,29 @@
     "text": "Go in for record",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go in",
+      "at": 0,
+      "meaning": "to pass through a door to the inside"
+     },
+     {
+      "text": "record",
+      "at": 10,
+      "meaning": "to write an item down in a book or list"
+     }
+    ],
+    "explanation": {
+     "surface": "An athlete attempts to set a new best.",
+     "definitionFit": "To step inside a room, or to write an item in a ledger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1267,48 @@
     "text": "Puzzled birds unable to fly into part of garden",
     "enumeration": "7"
    },
-   "solution": "BEMUSED"
+   "solution": "BEMUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 28,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of garden",
+       "at": 33,
+       "gives": "BED",
+       "note": "a bed is a plot where flowers grow"
+      },
+      {
+       "words": "birds unable to fly",
+       "at": 8,
+       "gives": "EMUS",
+       "note": "emus are large flightless birds from Australia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confused flightless birds wander among the flowers.",
+     "definitionFit": "Someone bewildered or confused is at a loss to understand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Puzzled"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1322,41 @@
     "text": "Exclude gunman from Scottish island",
     "enumeration": "5"
    },
-   "solution": "BARRA"
+   "solution": "BARRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish island",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Exclude",
+       "at": 0,
+       "gives": "BAR",
+       "note": "to bar people is to keep them out"
+      },
+      {
+       "words": "gunman",
+       "at": 8,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the gunners of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed criminal is kept off a Hebridean isle.",
+     "definitionFit": "It lies in the Outer Hebrides, off Scotland's west coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gunman"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1384,39 @@
      }
     ]
    },
-   "solution": "OUTOFTHERUNNING"
+   "solution": "OUTOFTHERUNNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beaten",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 22,
+       "note": "something done badly is in the wrong order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fit enough? No — turn",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer in no condition to go on gives a poor turn.",
+     "definitionFit": "A competitor with no chance left of winning is as good as defeated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1430,42 @@
     "text": "Sort of coat, a product of mine, causes wild excitement",
     "enumeration": "6"
    },
-   "solution": "FURORE"
+   "solution": "FURORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild excitement",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sort of coat",
+       "at": 0,
+       "gives": "FUR",
+       "note": "a coat may be made of fur"
+      },
+      {
+       "words": "a product of mine",
+       "at": 14,
+       "gives": "ORE",
+       "note": "ore is rock dug out of a mine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment the speaker has made sends everyone into a frenzy.",
+     "walkthrough": "'Mine' sounds like the speaker's own, but it is a pit.",
+     "definitionFit": "A public frenzy or craze is an outburst of great commotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1479,39 @@
     "text": "Unspecified maltreatment of salesmen",
     "enumeration": "8"
    },
-   "solution": "NAMELESS"
+   "solution": "NAMELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unspecified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maltreatment of",
+       "at": 12,
+       "note": "maltreatment is rough handling, so letters get knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salesmen",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sales staff have been abused in ways nobody will describe.",
+     "definitionFit": "A person or thing left unidentified has not been spelt out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
