@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Carry answers across the known reprint pairs, so no copy is cold-solved.
+
+    python3 tools/carry_reprint_answers.py            # list what would carry
+    python3 tools/carry_reprint_answers.py --write    # write it
+    python3 tools/carry_reprint_answers.py book-43065 # only the pairs naming these ids
+
+Every pair of clue_index.REPRINTS whose two files are held, and which
+reprints.mismatch() finds one grid with agreeing answers, is looked at: where
+one copy is unsolved and the other answers, the unsolved copy takes the
+answers (reprints.carried), the answered copy's solutions block with them, so
+a model solve stays a model solve and an official key or write-up stays one.
+A model-filled copy of a puzzle whose other print is published takes that
+key. Nothing is deleted and no clue words or annotations change. A pair where
+both answer is otherwise left as it is, and named when the copies' origins
+differ so it can be settled by hand.
+"""
+import argparse
+import sys
+
+import clue_index
+import provenance
+import puzzle_integrity
+import puzzle_paths
+import reprints
+from fetch_puzzle import read_puzzle_file, write_puzzle_file
+
+
+def pairs(only=()):
+    """[(id, id)] of the REPRINTS pairs, sorted, narrowed to those naming one of `only`."""
+    out = sorted(tuple(sorted(p)) for p in clue_index.REPRINTS)
+    return [p for p in out if not only or set(p) & set(only)]
+
+
+def plan(only=()):
+    """({target id: (source id, carried puzzle, target path)}, [notes])."""
+    todo, notes = {}, []
+    for a, b in pairs(only):
+        paths = [puzzle_paths.find(i) for i in (a, b)]
+        if None in paths:
+            continue
+        pa, pb = (read_puzzle_file(p) for p in paths)
+        if why := reprints.mismatch(pa, pb):
+            notes.append(f"{a} / {b}: not one grid, left ({why})")
+            continue
+        origins = [p["solutions"]["origin"] for p in (pa, pb)]
+        before = len(todo)
+        for (t, s, path) in ((pa, pb, paths[0]), (pb, pa, paths[1])):
+            if (new := reprints.carried(t, s)) is not None:
+                todo[t["id"]] = (s["id"], new, path)
+        if len(todo) == before and origins[0] != origins[1] and "unsolved" not in origins:
+            notes.append(f"{a} ({origins[0]}) / {b} ({origins[1]}): both answer, origins differ, left")
+    return todo, notes
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("ids", nargs="*", help="only the pairs naming these ids")
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args(argv)
+    todo, notes = plan(a.ids)
+    done = 0
+    for tid, (sid, new, path) in sorted(todo.items()):
+        origin = new["solutions"]["origin"]
+        if a.write:
+            before = set(provenance.check(read_puzzle_file(path)))
+            if set(provenance.check(new)) - before:
+                print(f"{tid}: provenance findings after carrying from {sid}, left", file=sys.stderr)
+                continue
+            try:
+                write_puzzle_file(path, new)
+            except puzzle_integrity.RefusedWrite as err:
+                print(f"{tid}: write refused: {err}", file=sys.stderr)
+                continue
+        done += 1
+        print(f"{tid} <- {sid} ({origin})")
+    for n in notes:
+        print(n, file=sys.stderr)
+    print(f"{'carried' if a.write else 'would carry'} {done} of {len(todo)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

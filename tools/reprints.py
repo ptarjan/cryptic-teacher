@@ -121,6 +121,35 @@ def merged(original, reprint):
     return with_print(out, series_meta.of(reprint), reprint["number"], reprint["date"])
 
 
+def carried(target, source):
+    """`target` (an unsolved copy of a puzzle) with the answers of `source`
+    (another print of it that answers), or None where nothing is to carry.
+    Only answers travel: the clue words, annotations and every other field
+    stay the target's own, since an annotation is written against its own
+    clue words. The solutions block is the source's, so an official key stays
+    published (an answer key or write-up the source holds is the target's too)
+    and a model solve stays origin model with its model, date and detail; a
+    model or write-up check line says where the answers came from. A model
+    copy whose other print is published takes that key (mismatch() has shown
+    the two agree where both answer). Call mismatch() first."""
+    origin = (target.get("solutions") or {}).get("origin")
+    given = (source.get("solutions") or {})
+    if origin == "unsolved":
+        if any(e.get("solution") for e in target["entries"]) or given.get("origin") in (None, "unsolved", "unknown"):
+            return None
+    elif not (origin == "model" and given.get("origin") == "published"):
+        return None  # a model fill takes the paper's own key, nothing else replaces answers
+    held = {light(e): e for e in source["entries"]}
+    entries = [{**e, "solution": held[light(e)]["solution"]} if held[light(e)].get("solution") else e
+               for e in target["entries"]]
+    if not any(e.get("solution") for e in entries):
+        return None
+    solutions = dict(given)
+    if given["origin"] in ("model", "writeup") and solutions.get("check"):
+        solutions["check"] = f"{solutions['check']}; carried from {source['id']}, another print of this puzzle"
+    return {**target, "entries": entries, "solutions": solutions}
+
+
 def lost(reprint, held):
     """The lights of `reprint` the filed `held` does not keep: missing, moved,
     its answer gone or changed, its clue left without words, or its
