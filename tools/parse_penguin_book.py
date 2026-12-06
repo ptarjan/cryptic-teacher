@@ -1017,13 +1017,13 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
             # heading says it is a list of its own.
             if not any(clue_text.tolerant_heading(ln) for ln in lines):
                 more = [parse_clue_chunk(c) for c in segment_clues(lines)
-                        if ENUMERATION_RE.search(c)]
+                        if ENUMERATION_RE.search(c) or SEE_REFERENCE_RE.match(c)]
                 # Taken only when it is what the Down list lacked: a page's
                 # note or a caption that closes on a bracket is not a clue.
                 import clues_only
                 def lengths(items):
                     return [clue_text.count_total(c["enumeration"]) or None for c in items]
-                if (more and all(c["enumeration"] for c in more)
+                if (more and all(c["enumeration"] or SEE_REFERENCE_RE.match(c["clue"]) for c in more)
                         and clues_only.implausible_lengths([], lengths(down + found)) is not None
                         and clues_only.implausible_lengths([], lengths(down + found + more)) is None):
                     found += more
@@ -1042,9 +1042,16 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
             continue
         # A chunk opens only at a numbered line, so grid noise between
         # clues is dropped rather than glued to the front of one.
+        # A number set with a space between its figures ("1 3  Southern") is one
+        # number; a clue closed on its count whose number the OCR lost is kept
+        # when a numbered clue after it on the page is taken (it sits between two).
         chunks, current = [], None
-        for line in (ln.strip() for ln in tidy_leaf(leaves[i]).split("\n")):
+        for line in (clue_text.spaced_number_joined(ln.strip())
+                     for ln in tidy_leaf(leaves[i]).split("\n")):
             if LEADING_NUMBER_RE.match(line):
+                current = [line]
+            elif current is None and ENUMERATION_RE.search(line) and not is_garbage_line(line) \
+                    and len(re.findall(r"[A-Za-z]{2,}", ENUMERATION_RE.sub("", line))) >= 3:
                 current = [line]
             elif current is None or not line:
                 continue
@@ -1053,11 +1060,18 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
             if ENUMERATION_RE.search(line):
                 chunks.append(" ".join(current))
                 current = None
+        unnumbered = []
         for chunk in chunks:
             clue = parse_clue_chunk(chunk)
             n = _number(clue)
-            if n is None or n <= last or not clue["enumeration"]:
+            if n is None:
+                if clue["enumeration"] and last is not None and found is not None:
+                    unnumbered.append(clue)
                 continue
+            if n <= last or not clue["enumeration"]:
+                continue
+            found += unnumbered
+            unnumbered = []
             found.append(clue)
             last = n
     return found
