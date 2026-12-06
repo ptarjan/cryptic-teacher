@@ -79,6 +79,8 @@ def edge_candidates(img, box, nominal, reach=300, limit=3, side="both"):
 #: it; FOREIGN or more such boxes past a clean gap are a column of other
 #: print, not a clue's (one alone is a speck or a clipped count).
 EDGE, FOREIGN = 3, 2
+#: A box's text ending on a clue's count ("be put back (6)").
+CLUE_COUNT = re.compile(r"\(\s*\d{1,2}(?:\s*[,-]\s*\d{1,2})*\s*\)\W{0,2}$")
 #: A box's text opening as a numbered clue does ("20 Botch", "1. 'Sweet").
 CLUE_OPENING = re.compile(r"\s*\d{1,2}\.?\s+[\"'“‘]?[A-Z][a-z]")
 
@@ -164,6 +166,42 @@ def cut_edge(img, words, box):
             return x1 + (i + k) // 2
         i = j
     return None
+
+
+#: A cut line is at least this many line heights wide (median): the cut boxes of 1947's prize list stand 9-11, the
+#: slivers of a column's first letters 0.5-3.7.
+LINE_WIDTHS = 5
+
+
+def neighbour_edge(words, box):
+    """The x of the gutter before the column of other print a window `box` (x0, top, x1, bottom) ends inside, or None:
+    CUT or more of `words` (one reading's (x0, y0, x1, y1, text) boxes, page pixels) end at x1 as cut_edge asks, and
+    no clue opens in the column they stand in (a box starting with a clue's number, within a line's height of the
+    cut boxes' left edge), while one opens in a column left of it: the cut lines are another print's (the Sunday
+    Telegraph's prize-puzzle list "(a) Sailor's golden opportunity" beside DOWN), and widening the window to that
+    column's far edge (cut_edge) read its lines into the clues ("Numb right through It's the gateau to beat! with
+    fear"). The gutter is foreign_edge's, searched from the last clue column's numbers over the cut lines' own rows
+    (right_foreign cannot: its reach is a share of the grid's width, and the column stands further right). A cut
+    clue column has its own numbers, so the Times' down column cut at its line ends (cut_edge's case) is None."""
+    x0, top, x1, bottom = (int(v) for v in box)
+    cut = [w for w in words if w[2] >= x1 - EDGE and w[0] < x1 - EDGE]
+    if len(cut) < CUT:
+        return None
+    start = min(w[0] for w in cut)
+    line = sorted(w[3] - w[1] for w in cut)[len(cut) // 2]
+    # Lines, not slivers: a column's first letters at the edge ("ye", "six", "go") are not a column the window reached into.
+    if sorted(w[2] - w[0] for w in cut)[len(cut) // 2] < LINE_WIDTHS * line:
+        return None
+    # A line of the column ending on a printed count ("be put back (6)") is a clue's.
+    if any(CLUE_COUNT.search(str(w[4])) for w in words if start - line <= w[0] < x1 - EDGE):
+        return None
+    openers = [w[0] for w in words if CLUE_OPENING.match(str(w[4])) and w[0] < x1 - EDGE]
+    if any(x >= start - line for x in openers):
+        return None
+    left = [x for x in openers if x < start - line]
+    if not left:
+        return None
+    return foreign_edge(words, x1, x1 - max(left))
 
 
 def poor(verdict, image_ok=False):

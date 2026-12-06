@@ -23062,6 +23062,16 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # A window whose edge runs through its own clue column (no other print past it: the
         # cut boxes are clue lines) is widened to that column's far edge and read again
         # (crop_window.cut_edge: the mid-2014 Times' down column, its line ends cut off).
+        # NEIGHBOUR_CUT: unless the lines it cuts are another print's (no clue opens in their column, none ends on a count,
+        # one opens left of it: the Sunday Telegraph's prize-puzzle list beside DOWN, 1998-10-11), then the window ends at
+        # the gutter before them; widening it to their far edge (below) read them into the clues.
+        if right == was:
+            edges = [x for x in (crop_window.neighbour_edge([w for ws in lines for w in ws],
+                                                            (gbox[2] + 5, gbox[1] - rise_of(right), right[0], right[1]))
+                                 for lines in rapid.values()) if x is not None and x > gbox[2]]
+            if edges:
+                right = (max(edges), *right[1:])
+                rapid = {k: [ws for ws in lines if ws and ws[0][0] < right[0]] for k, lines in rapid.items()}
         wider = None if right != was else max(
             (x for x in (crop_window.cut_edge(img, [w for ws in lines for w in ws],
                                               (gbox[2] + 5, gbox[1] - rise_of(right), right[0], right[1]))
