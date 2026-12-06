@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "FACEACHE",
    "1-down": "FLAPPERS",
@@ -50,6 +50,9 @@
    "30-across": "ASSIGNED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,34 @@
      }
     ]
    },
-   "solution": "FACEACHE"
+   "solution": "FACEACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheeky sort of complaint?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cheeky sort of complaint",
+       "at": 0,
+       "note": "take cheeky as 'of the cheeks' and complaint as an ailment: a pain felt in that part of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Neuralgia of the cheeks is a complaint in the medical sense, not a rude grumble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheeky"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +113,30 @@
     "text": "Young girls once in a panic?",
     "enumeration": "8"
    },
-   "solution": "FLAPPERS"
+   "solution": "FLAPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young girls once",
+      "at": 0,
+      "meaning": "fashionable, unconventional young women of the 1920s"
+     },
+     {
+      "text": "in a panic",
+      "at": 17,
+      "meaning": "people getting agitated, since a panic is informally a flap"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lively young women of the 1920s had this name, and people in a flap, a panic, might be called the same."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "panic"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +150,41 @@
     "text": "Eccentric patient in car",
     "enumeration": "9"
    },
-   "solution": "CRANKCASE"
+   "solution": "CRANKCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in car",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eccentric",
+       "at": 0,
+       "gives": "CRANK",
+       "note": "a crank is a person with odd ideas"
+      },
+      {
+       "words": "patient",
+       "at": 10,
+       "gives": "CASE",
+       "note": "a doctor's case is a patient"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd person under medical care is sitting in a vehicle.",
+     "definitionFit": "The metal housing round an engine's main shaft is found in a motor vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +198,29 @@
     "text": "Mount named by Dumas",
     "enumeration": "5"
    },
-   "solution": "ATHOS"
+   "solution": "ATHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mount",
+      "at": 0,
+      "meaning": "a holy mountain in Greece, home to many monasteries"
+     },
+     {
+      "text": "named by Dumas",
+      "at": 6,
+      "meaning": "one of the Three Musketeers in the novel by Alexandre Dumas"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Greece's monastic holy mountain shares its name with one of Dumas's Three Musketeers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Mount"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +234,29 @@
     "text": "One in the family appears to be conservative",
     "enumeration": "7"
    },
-   "solution": "HUSBAND"
+   "solution": "HUSBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in the family",
+      "at": 0,
+      "meaning": "a married man"
+     },
+     {
+      "text": "to be conservative",
+      "at": 26,
+      "meaning": "to manage thriftily, conserving what one has"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A married man is one of the family, and to use resources sparingly is to be conservative with them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "conservative"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +270,29 @@
     "text": "Main type of fastener",
     "enumeration": "6"
    },
-   "solution": "STAPLE"
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main",
+      "at": 0,
+      "meaning": "chief or principal, as of a country's most important food or crop"
+     },
+     {
+      "text": "type of fastener",
+      "at": 5,
+      "meaning": "a bent piece of wire that holds papers together"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A principal food or product is the main one, and the bent wire that joins sheets of paper is a fastener."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Main"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +306,35 @@
     "text": "Revolver left behind by soccer fan",
     "enumeration": "9"
    },
-   "solution": "TURNSTILE"
+   "solution": "TURNSTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolver left behind by soccer fan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revolver left behind by soccer fan",
+       "at": 0,
+       "note": "not a gun but something that revolves, which the supporter passes on the way into the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football hooligan has dropped a gun.",
+     "definitionFit": "The rotating gate at a football ground revolves, and each spectator goes through and leaves it behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revolver"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +348,29 @@
     "text": "Beat the seeds?",
     "enumeration": "5"
    },
-   "solution": "PULSE"
+   "solution": "PULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0,
+      "meaning": "a regular throb, such as that of the heart"
+     },
+     {
+      "text": "the seeds",
+      "at": 5,
+      "meaning": "the edible seeds of peas, beans or lentils"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A heart's throb is a beat, and peas, beans and lentils are edible seeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seeds"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +384,29 @@
     "text": "Figures in rows",
     "enumeration": "6"
    },
-   "solution": "EIGHTS"
+   "solution": "EIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figures",
+      "at": 0,
+      "meaning": "numbers, several of the same digit"
+     },
+     {
+      "text": "rows",
+      "at": 11,
+      "meaning": "boat races between crews of a certain size, such as those held each summer at Oxford"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Copies of one digit are figures, and races between eight-oared boats are rows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rows"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,6 +419,30 @@
    "clue": {
     "text": "This old boy's at the end of the line",
     "enumeration": "6"
+   },
+   "solution": "BUFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This old boy's",
+      "at": 0,
+      "meaning": "an old-fashioned or foolish elderly man, in British slang"
+     },
+     {
+      "text": "at the end of the line",
+      "at": 15,
+      "meaning": "the shock-absorbing block where a railway track stops"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British slang for a fusty old man is also the sprung barrier that stops trains where a track ends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -208,7 +457,39 @@
     "text": "Confound with a heavy blow",
     "enumeration": "5"
    },
-   "solution": "ABASH"
+   "solution": "ABASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "heavy blow",
+       "at": 16,
+       "gives": "BASH",
+       "note": "a bash is a hard hit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stunned by being struck hard.",
+     "definitionFit": "To disconcert or embarrass someone is to confound them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Confound"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +509,41 @@
      }
     ]
    },
-   "solution": "SQUARELEG"
+   "solution": "SQUARELEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the field",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Honest",
+       "at": 0,
+       "gives": "SQUARE",
+       "note": "square means fair and straight, as in a square deal"
+      },
+      {
+       "words": "supporter",
+       "at": 7,
+       "gives": "LEG",
+       "note": "a leg supports the body or a table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trustworthy follower is out working on location.",
+     "definitionFit": "In cricket this is a fielding position, level with the batsman, so whoever stands there is on the field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +557,63 @@
     "text": "Change is kept to middle of traffic, that's plain",
     "enumeration": "9"
    },
-   "solution": "PIKESTAFF"
+   "solution": "PIKESTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's plain",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Change",
+         "at": 0,
+         "note": "to change something is to alter it, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is kept",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 18,
+         "note": "the centre of a word is wanted, with its edges left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "traffic",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loose coins are evidently carried out among the cars.",
+     "walkthrough": "'Change' makes an anagram of IS KEPT, giving PIKEST, and 'middle of' takes AFF from traffic. The saying 'plain as a pikestaff' means perfectly obvious.",
+     "definitionFit": "The proverbial simile 'plain as a pikestaff' makes this walker's stick the standard of plainness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +627,30 @@
     "text": "Control of sale, say, of this paper",
     "enumeration": "5"
    },
-   "solution": "SHEET"
+   "solution": "SHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control of sale, say",
+      "at": 0,
+      "meaning": "sale, when said, is also a sail, and on a boat the rope that controls one is meant"
+     },
+     {
+      "text": "this paper",
+      "at": 25,
+      "meaning": "a newspaper, or a single piece of paper"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "On a yacht, a rope that controls a sail (heard as 'sale') has this name, and so informally does a newspaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sale"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +664,41 @@
     "text": "Soldier suffered pain when extended",
     "enumeration": "7"
    },
-   "solution": "REACHED"
+   "solution": "REACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extended",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British army corps, so one of its soldiers"
+      },
+      {
+       "words": "suffered pain",
+       "at": 8,
+       "gives": "ACHED",
+       "note": "ached means hurt continuously"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serviceman hurts when stretched out.",
+     "definitionFit": "Land that stretched as far as the sea extended to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extended"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +712,29 @@
     "text": "Our mutual friend's character shown here in the churchyard?",
     "enumeration": "9"
    },
-   "solution": "HEADSTONE"
+   "solution": "HEADSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our mutual friend's character",
+      "at": 0,
+      "meaning": "Bradley, the schoolmaster in the Dickens novel Our Mutual Friend"
+     },
+     {
+      "text": "shown here in the churchyard",
+      "at": 30,
+      "meaning": "the place on a grave where a dead person's virtues are carved"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dickens's jealous schoolmaster in Our Mutual Friend has this surname, and a grave's marker in a churchyard praises the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,6 +747,53 @@
    "clue": {
     "text": "IRA formation was first to be reviled",
     "enumeration": "6"
+   },
+   "solution": "RAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reviled",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "formation",
+         "at": 4,
+         "note": "a formation is an arrangement, so letters take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "IRA",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "was first",
+       "at": 14,
+       "gives": "LED",
+       "note": "led means was in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The founding of the Irish republican force was the first to be condemned.",
+     "walkthrough": "'formation' makes an anagram of IRA, giving RAI.",
+     "definitionFit": "Someone who spoke abusively, hurling insults, both did this and reviled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "formation"
+    }
    }
   },
   {
@@ -311,7 +808,30 @@
     "text": "Topping performance",
     "enumeration": "9"
    },
-   "solution": "EXECUTION"
+   "solution": "EXECUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topping",
+      "at": 0,
+      "meaning": "killing, as in cutting off someone's head"
+     },
+     {
+      "text": "performance",
+      "at": 8,
+      "meaning": "the carrying out of a task or piece of music"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Beheading is topping someone, and carrying out a plan or piece is its performance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Topping"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +845,59 @@
     "text": "Flowed right into the new Tees dam",
     "enumeration": "8"
    },
-   "solution": "STREAMED"
+   "solution": "STREAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 13,
+       "note": "something goes into something else, so one part is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 22,
+         "note": "new means in a fresh form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tees dam",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 7,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water ran straight into a recently built barrier on a river in northern England.",
+     "walkthrough": "'new' makes an anagram of TEES DAM, giving STEAMED, and 'into' puts R inside it.",
+     "definitionFit": "Water that ran in a continuous current flowed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +911,42 @@
     "text": "So recompense retired draughtsman?",
     "enumeration": "6"
    },
-   "solution": "REWARD"
+   "solution": "REWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recompense",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retired",
+       "at": 14,
+       "note": "to retire is to go back, so a word is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "draughtsman",
+       "at": 22,
+       "gives": "DRAWER",
+       "note": "a drawer, in the sense of one who draws"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technical artist who has stopped working is to be paid.",
+     "definitionFit": "Payment given in return for a service or merit is recompense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +960,57 @@
     "text": "Eastern robber gives party — it includes airman",
     "enumeration": "6"
    },
-   "solution": "DACOIT"
+   "solution": "DACOIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern robber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "includes",
+         "at": 32,
+         "note": "to include is to have within, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 21,
+         "gives": "DO",
+         "note": "a do is informally a party"
+        },
+        {
+         "words": "airman",
+         "at": 41,
+         "gives": "AC",
+         "note": "AC is aircraftman, the lowest rank in Britain's Royal Air Force"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oriental thief throws a bash with a pilot among the guests.",
+     "definitionFit": "Armed gangs of bandits in India and Burma were made up of men called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1024,47 @@
     "text": "Excuse being quiet about the preacher's theme",
     "enumeration": "7"
    },
-   "solution": "PRETEXT"
+   "solution": "PRETEXT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 13,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, quiet"
+      },
+      {
+       "words": "about",
+       "at": 19,
+       "gives": "RE",
+       "note": "re means concerning, as in business letters"
+      },
+      {
+       "words": "the preacher's theme",
+       "at": 25,
+       "gives": "TEXT",
+       "note": "a sermon's text is the Bible passage it is based on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to forgive a reluctance to discuss the sermon.",
+     "definitionFit": "A false reason put forward to hide the real one is an excuse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Excuse"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1078,30 @@
     "text": "Pilgrims cheating at cards?",
     "enumeration": "7"
    },
-   "solution": "PALMERS"
+   "solution": "PALMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pilgrims",
+      "at": 0,
+      "meaning": "travellers back from the Holy Land, who carried a leaf as a sign of it"
+     },
+     {
+      "text": "cheating at cards",
+      "at": 9,
+      "meaning": "people who conceal a card in the hand"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Medieval pilgrims returning from the Holy Land carried palm leaves, and card cheats palm the cards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pilgrims"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1115,30 @@
     "text": "People absorbed in local activities?",
     "enumeration": "6"
    },
-   "solution": "SCOTCH"
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People",
+      "at": 0,
+      "meaning": "the inhabitants of a northern part of Britain"
+     },
+     {
+      "text": "absorbed in local activities",
+      "at": 7,
+      "meaning": "a whisky, drunk in the local, which is British for a neighbourhood pub"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Natives of Scotland are the people, and their whisky is absorbed by drinkers in the local pub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "local"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1152,47 @@
     "text": "Stupid Roman triumvir dismissed us",
     "enumeration": "5"
    },
-   "solution": "CRASS"
+   "solution": "CRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dismissed",
+       "at": 22,
+       "note": "to dismiss is to send away, so some letters leave"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman triumvir",
+       "at": 7,
+       "gives": "CRASSUS",
+       "note": "Crassus shared power with Caesar and Pompey"
+      },
+      {
+       "words": "us",
+       "at": 32,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish Roman ruler sent us away.",
+     "definitionFit": "Grossly insensitive and unthinking, as in a blunder, is stupid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dismissed"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,10 +1203,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Equipped to shoot with mimi members",
+    "text": "Equipped to shoot with members",
     "enumeration": "5"
    },
-   "solution": "ARMED"
+   "solution": "ARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equipped to shoot",
+      "at": 0,
+      "meaning": "carrying a gun"
+     },
+     {
+      "text": "with members",
+      "at": 18,
+      "meaning": "having limbs, since a member is a part of the body"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone carrying a gun is equipped to shoot, and a body with upper limbs has members."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1243,57 @@
     "text": "Sea fever — remedy includes a fast",
     "enumeration": "9"
    },
-   "solution": "CALENTURE"
+   "solution": "CALENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea fever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 19,
+       "note": "to include is to have within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "remedy",
+       "at": 12,
+       "gives": "CURE",
+       "note": "a cure is a remedy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 28
+        },
+        {
+         "words": "fast",
+         "at": 30,
+         "gives": "LENT",
+         "note": "Lent is the Christian period of fasting before Easter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going without food is part of the treatment for a sailor's illness.",
+     "definitionFit": "This tropical delirium made sailors imagine the sea was green fields and want to leap in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 26,
@@ -451,7 +1307,35 @@
     "text": "Ruthless? Never this Biblical character",
     "enumeration": "5"
    },
-   "solution": "NAOMI"
+   "solution": "NAOMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruthless? Never this Biblical character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ruthless? Never this Biblical character",
+       "at": 0,
+       "note": "split the first word: someone in the Bible who was never left without Ruth, her devoted daughter-in-law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure from scripture was always merciful.",
+     "definitionFit": "In the Book of Ruth, the widowed Ruth refuses to leave her mother-in-law, who is therefore never Ruth-less."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ruthless"
+    }
+   }
   },
   {
    "number": 27,
@@ -465,7 +1349,36 @@
     "text": "Avoid committing oneself to accelerando",
     "enumeration": "9"
    },
-   "solution": "TEMPORISE"
+   "solution": "TEMPORISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avoid committing oneself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEMPO RISE",
+     "parts": [
+      {
+       "words": "to accelerando",
+       "at": 25,
+       "note": "in music accelerando is a gradual quickening, which is an increase in speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cautious musician will not agree to speed up.",
+     "definitionFit": "Someone who delays and stalls to gain time is refusing to commit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "accelerando"
+    }
+   }
   },
   {
    "number": 28,
@@ -479,7 +1392,79 @@
     "text": "Retired doctor holds up about one drug",
     "enumeration": "5"
    },
-   "solution": "OPIUM"
+   "solution": "OPIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Retired",
+       "at": 0,
+       "note": "to retire is to go back, so everything is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holds",
+         "at": 15,
+         "note": "to hold is to grip, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 8,
+         "gives": "MO",
+         "note": "MO is the abbreviation for medical officer"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "about",
+           "at": 24,
+           "note": "about means around, so one part surrounds another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "up",
+           "at": 21,
+           "gives": "UP",
+           "note": "taken as written"
+          },
+          {
+           "words": "one",
+           "at": 30,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former physician causes a delay over one medicine.",
+     "walkthrough": "'about' puts UP round I for UIP, 'holds' puts that inside MO for MUIPO, and 'Retired' turns the lot backwards.",
+     "definitionFit": "The dried juice of a poppy is a narcotic, hence a drug."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
+   }
   },
   {
    "number": 29,
@@ -493,7 +1478,30 @@
     "text": "One betting cautiously to include the field?",
     "enumeration": "6"
    },
-   "solution": "HEDGER"
+   "solution": "HEDGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One betting cautiously",
+      "at": 0,
+      "meaning": "a gambler who also backs the other side to limit losses"
+     },
+     {
+      "text": "to include the field",
+      "at": 23,
+      "meaning": "someone employed to enclose farmland with a line of bushes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gambler who covers bets against loss is cautious, and the worker who plants or trims bushes round land encloses a field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 30,
@@ -507,7 +1515,39 @@
     "text": "Allotted as subscribed",
     "enumeration": "8"
    },
-   "solution": "ASSIGNED"
+   "solution": "ASSIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allotted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 9
+      },
+      {
+       "words": "subscribed",
+       "at": 12,
+       "gives": "SIGNED",
+       "note": "to subscribe is literally to write one's name underneath, so signed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shares have been given out in line with the applications for them.",
+     "definitionFit": "A task or share given out to someone is allotted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "subscribed"
+    }
+   }
   }
  ]
 }
