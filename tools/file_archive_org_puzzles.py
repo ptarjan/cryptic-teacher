@@ -26491,7 +26491,25 @@ def partial_lattice(gray, grid, sides=REFRAME_SIDES, keep=3):
     if best is None:
         return None
     score, agree, over, di, dj, pitch, ox, oy = best
+    # The count of agreeing cells only says which cell lies where: it stays the same over a cell's margin of slack, and it
+    # shrinks the pitch to bring one more cut cell wholly into the window. The frame is where paper and block part
+    # most sharply over every pixel of the lattice the window shows, cut cells too.
     x0, y0 = ox + dj * pitch, oy + di * pitch
+    h, w = paper.shape
+
+    def contrast(p, x, y):
+        """Mean paper of the light cells less that of the blocks, over the pixels of the lattice inside the window."""
+        xe = np.clip(np.round(x + np.arange(cols + 1) * p).astype(int), 0, w)
+        ye = np.clip(np.round(y + np.arange(rows + 1) * p).astype(int), 0, h)
+        corner = inte[np.ix_(ye, xe)]
+        ink = np.diff(np.diff(corner, axis=0), axis=1)
+        area = np.outer(np.diff(ye), np.diff(xe))
+        return ink[want].sum() / max(area[want].sum(), 1) - ink[~want].sum() / max(area[~want].sum(), 1)
+
+    slack = np.arange(-int(pitch // 4), int(pitch // 4) + 1)
+    _, pitch, x0, y0 = max((contrast(p, x, y), p, x, y) for p in pitch + np.arange(-1.0, 1.01, 0.25)
+                           for x in x0 + slack for y in y0 + slack)
+    pitch, x0, y0 = float(pitch), float(x0), float(y0)
     return score, agree / over, int(round(over)), (x0, y0, x0 + cols * pitch, y0 + rows * pitch), pitch
 
 
