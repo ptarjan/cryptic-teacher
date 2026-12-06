@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "4-across": "CONFETTI",
    "6-down": "FEAST",
@@ -39,6 +39,9 @@
    "28-across": "NUTSHELL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,6 +54,35 @@
    "clue": {
     "text": "It takes quarts, they say, to get him stoned !",
     "enumeration": "6"
+   },
+   "solution": "JASPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes quarts, they say, to get him stoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes quarts, they say, to get him stoned",
+       "at": 0,
+       "note": "'quarts', as heard, is also a mineral, and a man with this name would be 'stoned' in the sense of becoming a gem made of that mineral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hardened drinker needs an enormous amount of alcohol before he is drunk.",
+     "definitionFit": "A man's name that is also an opaque gemstone, a variety of the mineral quartz."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stoned"
+    }
    }
   },
   {
@@ -64,6 +96,61 @@
    "clue": {
     "text": "See confusion in agreements for German bangers.",
     "enumeration": "8"
+   },
+   "solution": "JALOPIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bangers",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agreements for German",
+       "at": 17,
+       "gives": "JAS",
+       "note": "a German agrees by saying ja, so several agreements are jas"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "See",
+         "at": 0,
+         "gives": "LO",
+         "note": "lo is an old word telling someone to see or look"
+        },
+        {
+         "words": "confusion",
+         "at": 4,
+         "gives": "PIE",
+         "note": "pie, a printer's term, is type jumbled up, and so any confusion"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a muddle over contracts to supply German sausages.",
+     "walkthrough": "'German bangers' suggests sausages, but 'German' belongs with 'agreements', and 'in' marks the container.",
+     "definitionFit": "Bangers is British slang for noisy, battered old cars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bangers"
+    }
    }
   },
   {
@@ -77,6 +164,60 @@
    "clue": {
     "text": "Politician points to a Conservative majority",
     "enumeration": "7"
+   },
+   "solution": "SENATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "points",
+       "at": 11,
+       "gives": "SEN",
+       "note": "S, E and N are three points of the compass"
+      },
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "majority",
+         "at": 36,
+         "note": "a majority is the greater part, so most of a word is kept and its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Conservative",
+         "at": 23,
+         "gives": "TORY",
+         "note": "a Tory is a member of the UK Conservative Party"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An MP predicts that the Tories will win the election.",
+     "definitionFit": "A member of an upper house, such as that of the US Congress, is an elected legislator."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -90,6 +231,31 @@
    "clue": {
     "text": "One who monopolizes big writer",
     "enumeration": "9"
+   },
+   "solution": "ENGROSSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who monopolizes",
+      "at": 0,
+      "meaning": "a person who takes up the whole of something, or buys up all the stock of it"
+     },
+     {
+      "text": "big writer",
+      "at": 20,
+      "meaning": "a clerk who copies legal documents in large letters"
+     }
+    ],
+    "explanation": {
+     "surface": "A major author hogs all the attention.",
+     "definitionFit": "To engross is to take over wholly, as in buying up a market, and also to write out a document in large letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "big"
+    }
    }
   },
   {
@@ -104,7 +270,35 @@
     "text": "Scattered showers, the papers give, for the match",
     "enumeration": "8"
    },
-   "solution": "CONFETTI"
+   "solution": "CONFETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scattered showers, the papers give, for the match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scattered showers, the papers give, for the match",
+       "at": 0,
+       "note": "the papers are literal scraps of paper, thrown in showers over a couple, and the match is a marriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspapers' weather forecast warns of rain during a sporting fixture.",
+     "definitionFit": "Small bits of coloured paper are thrown over a newly married couple at a wedding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,6 +311,42 @@
    "clue": {
     "text": "BBC's revised our broadcast new issue's so successful",
     "enumeration": "14"
+   },
+   "solution": "OVERSUBSCRIBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new issue's so successful",
+      "at": 28,
+      "note": "the whole phrase describes a share offer, and what such an offer is when it does very well"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 18,
+       "note": "broadcast means scattered widely, so the letters are strewn about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "BBC's revised our",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The BBC has altered the writers' programme, and the latest edition is a hit.",
+     "definitionFit": "A new issue of shares that is very popular has more applications than there are shares to sell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "issue's"
+    }
    }
   },
   {
@@ -131,7 +361,34 @@
     "text": "Barmecide's was nothing like enough",
     "enumeration": "5"
    },
-   "solution": "FEAST"
+   "solution": "FEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barmecide's was nothing like enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Barmecide's was nothing like enough",
+       "at": 0,
+       "note": "in the Arabian Nights, a prince of this family served a beggar a series of empty dishes, pretending it was a banquet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever this Barmecide provided fell well short.",
+     "definitionFit": "In the Arabian Nights the Barmecide's lavish meal for a beggar had no food at all."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +402,35 @@
     "text": "Lies in the papers ?",
     "enumeration": "7"
    },
-   "solution": "TISSUES"
+   "solution": "TISSUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lies in the papers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lies in the papers",
+       "at": 0,
+       "note": "the papers are thin soft sheets, and one such sheet is the usual word for a whole web 'of lies'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers are accused of printing falsehoods.",
+     "definitionFit": "They are thin papers, and a 'tissue of lies' is a connected set of falsehoods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "papers"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +450,31 @@
      }
     ]
    },
-   "solution": "INPLAY"
+   "solution": "INPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in touch",
+      "at": 0,
+      "meaning": "in rugby or football, touch is the area beyond the sidelines, so this ball is still live"
+     },
+     {
+      "text": "cast's situation",
+      "at": 18,
+      "meaning": "a cast is the group of actors, who appear on stage in a drama"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has lost contact with how the actors are getting on.",
+     "definitionFit": "A ball that has not crossed the touchline is still live, and actors in a cast are in a stage drama."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +502,35 @@
      }
     ]
    },
-   "solution": "TALKOFTHEDEVIL"
+   "solution": "TALKOFTHEDEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ensure Nick will appear, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ensure Nick will appear, so to speak",
+       "at": 0,
+       "note": "Old Nick is Satan, and by the proverb mentioning him is enough to bring him along, so 'to speak' is literal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must make certain that a man named Nick turns up.",
+     "definitionFit": "Old Nick is Satan, who proverbially turns up once he is mentioned in conversation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nick"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,6 +543,35 @@
    "clue": {
     "text": "Where German title-holder is finally out for the count ?",
     "enumeration": "9"
+   },
+   "solution": "LANDGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where German title-holder is finally out for the count",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where German title-holder is finally out for the count",
+       "at": 0,
+       "note": "the count is a nobleman, not a boxing referee's ten, and the place where he is finally out is where he is buried"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German boxing champion is knocked out at last in some arena.",
+     "definitionFit": "A German nobleman, ranked as a count, whose title ends in the word for a burial place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "count"
+    }
    }
   },
   {
@@ -220,7 +586,51 @@
     "text": "A backward-looking attitude for 15",
     "enumeration": "5"
    },
-   "solution": "AESOP"
+   "solution": "AESOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "15",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward-looking",
+         "at": 2,
+         "note": "looking backward means facing the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "attitude",
+         "at": 19,
+         "gives": "POSE",
+         "note": "an attitude is a pose, a position of the body"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone of fifteen is already showing a nostalgic, reactionary outlook.",
+     "definitionFit": "The ancient Greek storyteller is the most famous teller of fables, which is what the solution at 15 across means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "attitude"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,6 +649,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "POTHOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suspense device",
+      "at": 0,
+      "meaning": "a device for suspending a cooking vessel over a fire"
+     },
+     {
+      "text": "used in early writings",
+      "at": 16,
+      "meaning": "a curved stroke that children practise when first learning to write"
+     }
+    ],
+    "explanation": {
+     "surface": "A technique for building tension is found in an author's first works.",
+     "definitionFit": "It is the bent iron that hangs a cooking vessel over a fire, and also the curved stroke children copy when learning to write."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suspense"
+    }
    }
   },
   {
@@ -252,6 +687,35 @@
    "clue": {
     "text": "Japan's answer to a China orange ?",
     "enumeration": "7"
+   },
+   "solution": "SATSUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japan's answer to a China orange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Japan's answer to a China orange",
+       "at": 0,
+       "note": "a China orange is the ordinary sweet kind, so this asks for a Japanese citrus fruit; china also hints at a Japanese pottery of the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Japan has come up with a rival to a fruit grown by the Chinese.",
+     "definitionFit": "A seedless citrus fruit of Japanese origin, sharing its name with a Japanese pottery ware."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
    }
   },
   {
@@ -265,6 +729,35 @@
    "clue": {
     "text": "Counts their foreign correspondents",
     "enumeration": "5"
+   },
+   "solution": "EARLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counts their foreign correspondents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Counts their foreign correspondents",
+       "at": 0,
+       "note": "Counts are European noblemen, and their correspondents abroad are the men of equal rank in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper tallies up the reporters it has abroad.",
+     "definitionFit": "British peers whose rank corresponds to that of a count on the Continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "correspondents"
+    }
    }
   },
   {
@@ -279,7 +772,41 @@
     "text": "He aims to deceive but fails miserably",
     "enumeration": "8"
    },
-   "solution": "FABULIST"
+   "solution": "FABULIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He aims to deceive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "miserably",
+       "at": 29,
+       "note": "miserably means in a wretched state, so the letters are left in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but fails",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be con man makes a hopeless job of tricking people.",
+     "definitionFit": "Someone who makes up fables, and so a liar who tells invented tales."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "miserably"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +826,35 @@
      }
     ]
    },
-   "solution": "LOVEAPPLE"
+   "solution": "LOVEAPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old Redskin aphrodisiac",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An old Redskin aphrodisiac",
+       "at": 0,
+       "note": "the red skin is that of a salad fruit, once believed to stir desire, and the name wanted is an old one for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traditional Native American potion is said to arouse passion.",
+     "definitionFit": "It is an old name for the red-skinned tomato, once thought to arouse desire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Redskin"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +868,47 @@
     "text": "Enough rope to give mother during visit ?",
     "enumeration": "8"
    },
-   "solution": "MAINSTAY"
+   "solution": "MAINSTAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enough rope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother",
+       "at": 20,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "during",
+       "at": 27,
+       "gives": "IN",
+       "note": "during a period means in it"
+      },
+      {
+       "words": "visit",
+       "at": 34,
+       "gives": "STAY",
+       "note": "a visit to someone's home is a stay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How much freedom should a visiting mother be allowed, perhaps to hang herself?",
+     "definitionFit": "On a sailing ship it is the strong rope that supports the mainmast, so it is rope sufficient for the job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rope"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,10 +919,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Can a rich composer be 'so anti-establishment ? .",
+    "text": "Can a rich composer be so anti-establishment ?",
     "enumeration": "8"
    },
-   "solution": "ANARCHIC"
+   "solution": "ANARCHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anti-establishment",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composer be so",
+       "at": 11,
+       "note": "a composer puts things together, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can a rich",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could a wealthy writer of music really be so rebellious?",
+     "definitionFit": "Rejecting all government and authority, as a rebel against the established order does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "composer"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +970,48 @@
     "text": "A little adornment permitted under cheek",
     "enumeration": "7"
    },
-   "solution": "NECKLET"
+   "solution": "NECKLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little adornment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 29,
+       "note": "in a down answer, under puts one part below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheek",
+       "at": 35,
+       "gives": "NECK",
+       "note": "neck is informal for cheek, meaning impudence"
+      },
+      {
+       "words": "permitted",
+       "at": 19,
+       "gives": "LET",
+       "note": "let can mean allowed or permitted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small piece of jewellery may be worn just below the face.",
+     "definitionFit": "It is a small piece of jewellery, a short chain or band worn round the throat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1025,48 @@
     "text": "Old volunteers added to force, as seen from 27",
     "enumeration": "5"
    },
-   "solution": "VISTA"
+   "solution": "VISTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as seen from 27",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "added to",
+       "at": 15,
+       "note": "being added to something means being joined on at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "force",
+       "at": 24,
+       "gives": "VIS",
+       "note": "vis is the Latin word for force"
+      },
+      {
+       "words": "Old volunteers",
+       "at": 0,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, the former name of Britain's volunteer reserve soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Veteran part-time soldiers are sent to reinforce an army.",
+     "definitionFit": "It is a view, the sight before you when you stand at a viewpoint, the solution at 27 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1080,31 @@
     "text": "Neat shorts for a medium call-up",
     "enumeration": "7"
    },
-   "solution": "SPIRITS"
+   "solution": "SPIRITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat shorts",
+      "at": 0,
+      "meaning": "shorts are small strong drinks, neat when taken without water or a mixer"
+     },
+     {
+      "text": "a medium call-up",
+      "at": 16,
+      "meaning": "what a medium summons at a seance: ghosts"
+     }
+    ],
+    "explanation": {
+     "surface": "Tidy short trousers are issued to a recruit of average size.",
+     "definitionFit": "Shorts are strong drinks such as whisky or gin, and a medium at a seance calls up ghosts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shorts"
+    }
+   }
   },
   {
    "number": 22,
@@ -382,6 +1117,35 @@
    "clue": {
     "text": "By inference, he's of the master race",
     "enumeration": "6"
+   },
+   "solution": "BRITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By inference, he's of the master race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By inference, he's of the master race",
+       "at": 0,
+       "note": "the song 'Rule, Britannia!' says that this nation's people never shall be slaves, so one may infer that they are masters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It can be deduced that the man claims to be racially superior.",
+     "definitionFit": "The song 'Rule, Britannia!' says this nation never shall be slaves, which implies its people are masters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "master"
+    }
    }
   },
   {
@@ -393,8 +1157,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Did 'a turn, and changed position, say",
+    "text": "Did a turn, and changed position, say",
     "enumeration": "7"
+   },
+   "solution": "RECITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did a turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RECITED",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 34,
+       "note": "say asks for a word to be taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "changed position",
+       "at": 16,
+       "gives": "RESITED",
+       "note": "resited means given a different site or location"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spun round and ended up somewhere else.",
+     "definitionFit": "A turn is a short stage performance, and one could consist of speaking a poem from memory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -409,7 +1210,35 @@
     "text": "Lover's light burden",
     "enumeration": "5"
    },
-   "solution": "TORCH"
+   "solution": "TORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lover's light burden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lover's light burden",
+       "at": 0,
+       "note": "'light' means something that shines, and a person in unrequited love is said to carry one for the beloved"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in love has only a small weight to bear.",
+     "definitionFit": "It is a portable lamp or flame, and a lover is said to carry one for the person adored."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,10 +1249,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sort of handwriting — what's. it for ?",
+    "text": "Sort of handwriting — what's it for ?",
     "enumeration": "7"
    },
-   "solution": "ITALIAN"
+   "solution": "ITALIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of handwriting",
+      "at": 0,
+      "meaning": "the sloping style of penmanship that came in with the Renaissance"
+     },
+     {
+      "text": "what's it for",
+      "at": 22,
+      "meaning": "asks what 'it' is short for, as in gin and it, where it is a sweet vermouth"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone puzzles over the purpose of a peculiar script.",
+     "definitionFit": "The Italian hand is a style of penmanship, and 'it' in 'gin and it' is short for a vermouth from Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,7 +1290,43 @@
     "text": "Top worker fired again ? Just the opposite",
     "enumeration": "5"
    },
-   "solution": "TILER"
+   "solution": "TILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Just the opposite",
+       "at": 25,
+       "note": "the opposite is the other way round, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fired again",
+       "at": 11,
+       "gives": "RELIT",
+       "note": "something set alight a second time has been relit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has the best employee been sacked again? No, quite the reverse.",
+     "definitionFit": "The top of a house is its roof, and this craftsman works up there covering it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,6 +1339,41 @@
    "clue": {
     "text": "With the odd tip I've won, in my opinion",
     "enumeration": "9"
+   },
+   "solution": "VIEWPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "my opinion",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "With the odd",
+       "at": 0,
+       "note": "odd means strange or irregular, so the letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tip I've won",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter believes an occasional bit of racing advice has brought in some winnings.",
+     "definitionFit": "One's opinion is the position from which one sees a matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
    }
   },
   {
@@ -464,7 +1388,35 @@
     "text": "Queen Mab rode briefly in one",
     "enumeration": "8"
    },
-   "solution": "NUTSHELL"
+   "solution": "NUTSHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen Mab rode briefly in one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen Mab rode briefly in one",
+       "at": 0,
+       "note": "in Romeo and Juliet the fairy queen's chariot is made from an empty hazel, and 'in' one of these is an idiom for 'briefly'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fairy queen took a short trip in some carriage.",
+     "definitionFit": "Mercutio says Mab's chariot is an empty hazelnut, and putting something 'in a nutshell' is putting it briefly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "briefly"
+    }
+   }
   },
   {
    "number": 29,
@@ -478,7 +1430,31 @@
     "text": "Spotted how paltry this is",
     "enumeration": "6"
    },
-   "solution": "MERSEY"
+   "solution": "MEASLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spotted",
+      "at": 0,
+      "meaning": "covered in spots, from a childhood illness"
+     },
+     {
+      "text": "how paltry this is",
+      "at": 8,
+      "meaning": "miserably small or worthless"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone noticed what a miserable amount was on offer.",
+     "definitionFit": "A child with measles is covered in spots, and informally the word means contemptibly small."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spotted"
+    }
+   }
   }
  ]
 }
