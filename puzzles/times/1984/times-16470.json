@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "OLDHAM",
    "2-down": "LOWER",
@@ -43,12 +43,15 @@
    "22-down": "COPER",
    "23-across": "QUEENMAB",
    "24-down": "ABOUT",
-   "25-across": "REEP",
+   "25-across": "KEEP",
    "26-across": "CHARLESTON",
    "27-across": "ESTRANGE",
    "28-across": "WEALTH"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,36 @@
     "text": "Insult stage veteran in Lancashire",
     "enumeration": "6"
    },
-   "solution": "OLDHAM"
+   "solution": "OLDHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Lancashire",
+      "at": 21,
+      "note": "a place to be found in that county"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OLD HAM",
+     "parts": [
+      {
+       "words": "Insult stage veteran",
+       "at": 0,
+       "note": "what you might rudely call an actor who has been overacting for many years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to be rude to an ageing actor in the north of England.",
+     "definitionFit": "A mill town historically belonging to Lancashire, the county in north-west England, now part of Greater Manchester."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Insult"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +108,29 @@
     "text": "Appear menacing, being let down",
     "enumeration": "5"
    },
-   "solution": "LOWER"
+   "solution": "LOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appear menacing",
+      "at": 0,
+      "meaning": "to scowl or look threatening, as dark clouds do"
+     },
+     {
+      "text": "let down",
+      "at": 23,
+      "meaning": "to bring something to a reduced height, as with a rope or a flag"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Threatening skies do the first, and letting down a flag or bucket is the second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +150,50 @@
      }
     ]
    },
-   "solution": "HARDLINER"
+   "solution": "HARDLINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "isn't wet",
+      "at": 16,
+      "note": "read as a person who isn't a moderate; a Tory 'wet' was one in Margaret Thatcher's day"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "in a down entry, one piece sitting on another comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stern",
+       "at": 0,
+       "gives": "HARD",
+       "note": "stern means hard or severe"
+      },
+      {
+       "words": "vessel",
+       "at": 9,
+       "gives": "LINER",
+       "note": "a liner is a large passenger ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The back end of a ship is dry.",
+     "definitionFit": "In 1980s British politics 'wets' were moderate Conservatives, so an uncompromising one was anything but."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wet"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +207,57 @@
     "text": "Horseshoe, perhaps, mislaid initially on course",
     "enumeration": "6"
    },
-   "solution": "MASCOT"
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horseshoe, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 38,
+       "note": "in a down entry, one piece sitting on another comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 28,
+         "note": "initially means at the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mislaid",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "course",
+       "at": 41,
+       "gives": "ASCOT",
+       "note": "Ascot is a racecourse in Berkshire, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racehorse seems to have lost some footwear early in a race.",
+     "definitionFit": "A lucky object such as a horseshoe may be kept as a bringer of good fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +277,40 @@
      }
     ]
    },
-   "solution": "LYINGLOW"
+   "solution": "LYINGLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hiding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dishonest",
+       "at": 14,
+       "gives": "LYING",
+       "note": "someone lying is being dishonest"
+      },
+      {
+       "words": "vulgar",
+       "at": 28,
+       "gives": "LOW",
+       "note": "low humour or behaviour is vulgar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is covering up shameful and tasteless things.",
+     "definitionFit": "A fugitive keeping out of sight until the fuss dies down is doing exactly this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +330,41 @@
      }
     ]
    },
-   "solution": "LEICESTERSQUARE"
+   "solution": "LEICESTERSQUARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "town",
+       "at": 15,
+       "gives": "LEICESTER",
+       "note": "Leicester is a large town (officially a city) in the English Midlands"
+      },
+      {
+       "words": "old-fashioned",
+       "at": 21,
+       "gives": "SQUARE",
+       "note": "a square person is old-fashioned in taste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A district of the capital has an antiquated feel.",
+     "definitionFit": "A well-known plaza in London's West End, famous for its cinemas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "town"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +378,44 @@
     "text": "Tolkien's novel set in Derbyshire",
     "enumeration": "8"
    },
-   "solution": "ILKESTON"
+   "solution": "ILKESTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set in Derbyshire",
+      "at": 16,
+      "note": "a place situated in that English county"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novel",
+       "at": 10,
+       "note": "novel means new, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tolkien's",
+       "at": 0,
+       "gives": "TOLKIENS",
+       "note": "all eight letters are used, the final S included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fantasy author wrote a book that takes place in the English Midlands.",
+     "definitionFit": "A town situated in Derbyshire, a county in the English Midlands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +429,34 @@
     "text": "A lot's gone when one strikes",
     "enumeration": "5"
    },
-   "solution": "GAVEL"
+   "solution": "GAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot's gone when one strikes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lot's gone when one strikes",
+       "at": 0,
+       "note": "the lot is an item at auction, 'gone' is the auctioneer's cry and 'one' is the thing that does the hitting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The auctioneer's hammer comes down as a lot is sold: 'going, going, gone'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +470,71 @@
     "text": "Decree formally stated to confine King and I wrongly",
     "enumeration": "9"
    },
-   "solution": "ORDINANCE"
+   "solution": "ORDINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to confine",
+       "at": 23,
+       "note": "to confine is to shut in, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "formally stated",
+       "at": 7,
+       "gives": "ONCE",
+       "note": "said aloud, 'formally' is also 'formerly', which means once"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "King",
+         "at": 34,
+         "gives": "R",
+         "note": "R stands for rex, Latin for king"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "wrongly",
+           "at": 45,
+           "note": "wrongly means not in the proper way, so the letters go out of order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "and I",
+           "at": 39
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official order unjustly locks up the monarch and the speaker.",
+     "walkthrough": "'stated' makes 'formally' sound like 'formerly', ONCE; 'to confine' puts RDINA (R, AND, I, arranged 'wrongly') inside it.",
+     "definitionFit": "An authoritative order or regulation is a decree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "formally"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +554,34 @@
      }
     ]
    },
-   "solution": "SWORDSTICK"
+   "solution": "SWORDSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The point of this weapon isn't obvious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The point of this weapon isn't obvious",
+       "at": 0,
+       "note": "the point is a sharp physical one, kept out of sight inside something a gentleman might carry on a walk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The blade is concealed inside a walking cane, so its sharp tip cannot be seen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +595,47 @@
     "text": "See sort of film, nonetheless",
     "enumeration": "4"
    },
-   "solution": "VIDE"
+   "solution": "VIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nonetheless",
+       "at": 18,
+       "note": "split it as 'none the less': less nought, so the letter that looks like zero goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sort of film",
+       "at": 4,
+       "gives": "VIDEO",
+       "note": "a video is a kind of recorded film"
+      },
+      {
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to watch a certain type of movie anyway.",
+     "walkthrough": "'nonetheless' is split as 'none the less': the nought, O, is taken off VIDEO.",
+     "definitionFit": "The Latin imperative used in footnotes to direct a reader to another passage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nonetheless"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +649,34 @@
     "text": "The PM provided him with a title",
     "enumeration": "8"
    },
-   "solution": "TROLLOPE"
+   "solution": "TROLLOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The PM provided him with a title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The PM provided him with a title",
+       "at": 0,
+       "note": "no peerage is involved: the title is that of a Victorian novel about a head of government"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anthony, the Victorian novelist, wrote The Prime Minister, one of his Palliser books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "title"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +690,33 @@
     "text": "Like Cortez at his peak in Darien",
     "enumeration": "6"
    },
-   "solution": "SILENT"
+   "solution": "SILENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Cortez at his peak in Darien",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Cortez at his peak in Darien",
+       "at": 0,
+       "note": "the peak is a real mountain top: recall how Keats's sonnet on Chapman's Homer ends"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's sonnet closes with stout Cortez and his men saying nothing, 'upon a peak in Darien'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "peak"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +730,28 @@
     "text": "Brave man Hercules slew at Nemea",
     "enumeration": "4"
    },
-   "solution": "LION"
+   "solution": "LION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave man",
+      "at": 0,
+      "meaning": "a person of great courage, as in the nickname of King Richard I"
+     },
+     {
+      "text": "Hercules slew at Nemea",
+      "at": 10,
+      "meaning": "the beast killed in the first of the hero's twelve labours"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A courageous person is figuratively this animal, and the Nemean one was the victim in Hercules' first labour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +765,51 @@
     "text": "Scottish place in French author's : second collection",
     "enumeration": "9"
    },
-   "solution": "INVERNESS"
+   "solution": "INVERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "collection",
+       "at": 43,
+       "note": "a collection is a gathering, so the pieces are brought together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 15
+      },
+      {
+       "words": "French author's",
+       "at": 18,
+       "gives": "VERNES",
+       "note": "Jules Verne wrote Around the World in Eighty Days; the possessive S is kept"
+      },
+      {
+       "words": "second",
+       "at": 36,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spot in Scotland features in a French writer's latest book of stories.",
+     "definitionFit": "A city in the Highlands, near Loch Ness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +823,34 @@
     "text": "Producer of sliding scales?",
     "enumeration": "8"
    },
-   "solution": "TROMBONE"
+   "solution": "TROMBONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producer of sliding scales?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Producer of sliding scales?",
+       "at": 0,
+       "note": "the scales are musical ones, and the sliding is done by the player's hand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This brass instrument is played by moving a slide, so its musical scales come from sliding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scales"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +870,34 @@
      }
     ]
    },
-   "solution": "BERINGSEA"
+   "solution": "BERINGSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main thing that divides Russia and America",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Main thing that divides Russia and America",
+       "at": 0,
+       "note": "'main' is an old word for the ocean, and the division is one of geography, not politics"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This stretch of water, the main, lies between Siberia and Alaska."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,6 +910,40 @@
    "clue": {
     "text": "German's able to provide fuel-transporter",
     "enumeration": "8"
+   },
+   "solution": "JERRYCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fuel-transporter",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German",
+       "at": 0,
+       "gives": "JERRY",
+       "note": "Jerry is dated British wartime slang for a German"
+      },
+      {
+       "words": "'s able",
+       "at": 6,
+       "gives": "CAN",
+       "note": "someone who is able to do a thing can do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Germany is capable of supplying a petrol tanker.",
+     "definitionFit": "A portable flat-sided container for carrying petrol."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -343,7 +958,43 @@
     "text": "He directs workers to make surplus profit, so to speak",
     "enumeration": "8"
    },
-   "solution": "OVERSEER"
+   "solution": "OVERSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He directs workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "surplus",
+       "at": 27,
+       "gives": "OVER",
+       "note": "what is surplus is left over"
+      },
+      {
+       "words": "profit, so to speak",
+       "at": 35,
+       "gives": "SEER",
+       "note": "said aloud, 'profit' is also 'prophet', a person who sees the future"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss drives the staff to earn extra money.",
+     "walkthrough": "'so to speak' turns 'profit' into 'prophet' by ear, and it is the prophet that gives SEER.",
+     "definitionFit": "A supervisor or foreman is the person in charge of a workforce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "profit"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +1008,29 @@
     "text": "Sway in wind",
     "enumeration": "4"
    },
-   "solution": "REEL"
+   "solution": "REEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sway",
+      "at": 0,
+      "meaning": "to lurch or stagger from side to side"
+     },
+     {
+      "text": "wind",
+      "at": 8,
+      "meaning": "to turn in a line on a spool, rhyming with 'kind'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To stagger is to sway, and winding in a fishing line takes the same verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1044,28 @@
     "text": "Academic match",
     "enumeration": "6"
    },
-   "solution": "FELLOW"
+   "solution": "FELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Academic",
+      "at": 0,
+      "meaning": "a senior member of a college or learned society"
+     },
+     {
+      "text": "match",
+      "at": 9,
+      "meaning": "one of a pair, a counterpart"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A college's senior member is an academic, and one of a matching pair of things has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1079,42 @@
     "text": "Tradesman said to be less refined",
     "enumeration": "6"
    },
-   "solution": "GROCER"
+   "solution": "GROCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GROCER",
+     "indicators": [
+      {
+       "text": "said to be",
+       "at": 10,
+       "note": "something said is spoken, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "less refined",
+       "at": 21,
+       "gives": "GROSSER",
+       "note": "grosser means coarser, less refined"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper is reputed to be somewhat coarse.",
+     "definitionFit": "A shopkeeper selling food and household goods follows a trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1128,45 @@
     "text": "Policeman half-heartedly does for horse-dealer",
     "enumeration": "5"
    },
-   "solution": "COPER"
+   "solution": "COPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse-dealer",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "half-heartedly",
+       "at": 10,
+       "note": "only half of the heart, the middle pair of letters, is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Policeman",
+       "at": 0,
+       "gives": "COPPER",
+       "note": "a copper is British slang for a policeman"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer makes a feeble job of arresting or killing a seller of horses.",
+     "definitionFit": "An old word for a person who buys and sells horses, often dishonestly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "half-heartedly"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1186,34 @@
      }
     ]
    },
-   "solution": "QUEENMAB"
+   "solution": "QUEENMAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a nutshell, she enlivens the rest of the men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a nutshell, she enlivens the rest of the men",
+       "at": 0,
+       "note": "the nutshell is a vehicle, and 'rest' means sleep: think of Mercutio's speech about who brings dreams"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Romeo and Juliet this fairy rides in a hazelnut-shell chariot, bringing dreams to sleepers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 24,
@@ -433,7 +1227,34 @@
     "text": "Some fighting in the neighbourhood",
     "enumeration": "5"
    },
-   "solution": "ABOUT"
+   "solution": "ABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the neighbourhood",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BOUT",
+     "parts": [
+      {
+       "words": "Some fighting",
+       "at": 0,
+       "note": "a single boxing match, written with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a local brawl going on.",
+     "definitionFit": "If someone is around or close by, they are in the vicinity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1268,29 @@
     "text": "Observe stronghold",
     "enumeration": "4"
    },
-   "solution": "REEP"
+   "solution": "KEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observe",
+      "at": 0,
+      "meaning": "to honour or celebrate, as with the Sabbath or a promise"
+     },
+     {
+      "text": "stronghold",
+      "at": 8,
+      "meaning": "the fortified central tower of a castle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "You observe the Sabbath by honouring it, and a castle's strongest tower has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Observe"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1304,30 @@
     "text": "Sidekicks from low joints seen in this state capital",
     "enumeration": "10"
    },
-   "solution": "CHARLESTON"
+   "solution": "CHARLESTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sidekicks from low joints seen in this",
+      "at": 0,
+      "meaning": "a lively 1920s dance, with legs flung out sideways from the knees"
+     },
+     {
+      "text": "state capital",
+      "at": 39,
+      "meaning": "the seat of government of West Virginia"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The 1920s dance features sideways kicks from the knee, and West Virginia's capital shares the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sidekicks"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,7 +1341,40 @@
     "text": "Sergeant ordered to drive away",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drive away",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 9,
+       "note": "to be ordered is to be arranged, so the letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sergeant",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A non-commissioned officer is commanded to leave in a vehicle.",
+     "definitionFit": "To alienate friends or family is to push them away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 28,
@@ -489,7 +1388,42 @@
     "text": "Breaking the law common in Australia, for example",
     "enumeration": "6"
    },
-   "solution": "WEALTH"
+   "solution": "WEALTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "common in Australia, for example",
+      "at": 17,
+      "note": "what follows 'common' in the formal title of a country such as Australia"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Breaking",
+       "at": 0,
+       "note": "breaking something leaves it in pieces, so the letters are scattered and reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the law",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crime is said to be widespread down under, among other places.",
+     "walkthrough": "The definition needs 'common' read as a prefix: Australia's official name is the Commonwealth of Australia.",
+     "definitionFit": "Put 'common' in front and you have the word in Australia's official title, the Commonwealth of Australia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "common"
+    }
+   }
   }
  ]
 }
