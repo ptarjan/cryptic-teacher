@@ -16,8 +16,35 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 7 answers the paper printed",
+  "printed": {
+   "1-across": "DOMINICANS",
+   "1-down": "DIABOLO",
+   "3-down": "NOOILPAINTING",
+   "12-across": "OUSEL",
+   "15-down": "ARTHURIAN",
+   "18-across": "ROTUND",
+   "25-across": "BRINGUP"
+  },
+  "looked": {
+   "9-across": {
+    "answer": "AMOROSO",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "RESERVE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +58,30 @@
     "text": "Islanders kept in order?",
     "enumeration": "10"
    },
-   "solution": "DOMINICANS"
+   "solution": "DOMINICANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islanders",
+      "at": 0,
+      "meaning": "people from one of two Caribbean countries, one of them sharing Hispaniola with Haiti"
+     },
+     {
+      "text": "kept in order?",
+      "at": 10,
+      "meaning": "held within a religious order: friars of the one founded in Spain by a saint"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The name covers both people of a Caribbean nation and the Black Friars, a Catholic religious community."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +95,70 @@
     "text": "Game involves one in a bold move with ball",
     "enumeration": "7"
    },
-   "solution": "DIABOLO"
+   "solution": "DIABOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in means inside, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "move",
+           "at": 28,
+           "note": "to move is to change position, so the letters shift about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a bold",
+           "at": 21
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "ball",
+       "at": 38,
+       "gives": "O",
+       "note": "O is round like a ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sport where a player tries something daring with the ball.",
+     "walkthrough": "'move' rearranges A BOLD into DABOL, and 'in' puts the one inside it.",
+     "definitionFit": "A pastime of spinning and tossing a two-headed top on a string held between two sticks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "move"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,6 +171,48 @@
    "clue": {
     "text": "Suggests shape of wheel should be checked during tests on car",
     "enumeration": "5"
+   },
+   "solution": "MOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "should be checked during",
+       "at": 24,
+       "note": "during places something in the middle of something else, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tests on car",
+       "at": 49,
+       "gives": "MOTS",
+       "note": "MOTs are the yearly roadworthiness tests for British vehicles"
+      },
+      {
+       "words": "shape of wheel",
+       "at": 9,
+       "gives": "O",
+       "note": "O is circular, like a wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends that mechanics inspect the tyres for roundness.",
+     "definitionFit": "To put an idea forward for discussion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Suggests"
+    }
    }
   },
   {
@@ -82,7 +237,30 @@
      }
     ]
    },
-   "solution": "NOOILPAINTING"
+   "solution": "NOOILPAINTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very plain",
+      "at": 0,
+      "meaning": "far from good-looking, in a British idiom about a person's face"
+     },
+     {
+      "text": "watercolour?",
+      "at": 11,
+      "meaning": "a picture in a different medium, taken literally as one not done in the thicker kind of paint"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The British idiom describes an unattractive person; taken literally it could describe a picture in another medium."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,6 +279,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CHOWCHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Double",
+       "at": 0,
+       "note": "double means two of the same, so the piece appears twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "portion of food",
+       "at": 7,
+       "gives": "CHOW",
+       "note": "chow is slang for food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry pet gets two helpings.",
+     "definitionFit": "A thick-coated Chinese breed with a blue-black tongue."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Double"
+    }
    }
   },
   {
@@ -113,6 +327,11 @@
    "length": 6,
    "clue": {
     "text": "Write mathematical symbols roughly at near end of match"
+   },
+   "solution": "NOTATE",
+   "annotationWithheld": {
+    "why": "Held as 'Write mathematical symbols roughly at near end of match' with no letter count: its ending is copied from 23-across ('near end of match'), so the rest of the wordplay after 'roughly at' is missing.",
+    "clue": "Write mathematical symbols roughly at near end of match"
    }
   },
   {
@@ -126,6 +345,40 @@
    "clue": {
     "text": "Young woman entering room is scintillating",
     "enumeration": "4"
+   },
+   "solution": "MISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 12,
+       "note": "entering means going inside, so look within a stretch of the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "room is scintillating",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl dazzles everyone as she walks in.",
+     "definitionFit": "A girl or unmarried lady is traditionally addressed by this title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "scintillating"
+    }
    }
   },
   {
@@ -139,6 +392,58 @@
    "clue": {
     "text": "One province within country showing weakness",
     "enumeration": "9"
+   },
+   "solution": "INANITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weakness",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "within",
+         "at": 13,
+         "note": "within means inside, so one part is enclosed by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "country",
+         "at": 20,
+         "gives": "NATION",
+         "note": "a nation is a country"
+        },
+        {
+         "words": "province",
+         "at": 4,
+         "gives": "NI",
+         "note": "NI is Northern Ireland, often called 'the Province' in Britain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single region of a state is struggling.",
+     "definitionFit": "Exhaustion of the body, especially from lack of food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -152,6 +457,59 @@
    "clue": {
     "text": "Least able pupils may be near the bottom in various sets",
     "enumeration": "7"
+   },
+   "solution": "SLOWEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Least able pupils may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in means inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "various",
+         "at": 44,
+         "note": "various means of different kinds, so the letters vary their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sets",
+         "at": 52
+        }
+       ]
+      },
+      {
+       "words": "near the bottom",
+       "at": 25,
+       "gives": "LOW",
+       "note": "low means not far above the bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Struggling children get low marks across their ability groups.",
+     "walkthrough": "British schools group pupils by ability in 'sets', but here it is fodder: 'various' makes it SEST, and LOW goes 'in'.",
+     "definitionFit": "Those weakest at learning take the longest to pick things up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sets"
+    }
    }
   },
   {
@@ -165,6 +523,28 @@
    "clue": {
     "text": "Sherry presented with love?",
     "enumeration": "7"
+   },
+   "solution": "AMOROSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sherry",
+      "at": 0,
+      "meaning": "a sweetened dark oloroso, the fortified wine of Jerez in Spain"
+     },
+     {
+      "text": "presented with love?",
+      "at": 7,
+      "meaning": "performed tenderly, as an Italian direction on a musical score asks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a sweet, dark fortified wine, and in music an Italian instruction to play tenderly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,6 +558,67 @@
    "clue": {
     "text": "Fuss after small child goes without some fried food",
     "enumeration": "7"
+   },
+   "solution": "TOSTADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some fried food",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 5,
+       "note": "after places one part behind what else is built"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "goes without",
+         "at": 23,
+         "note": "without has its old sense of outside, so one part goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "child",
+         "at": 17,
+         "gives": "TOT",
+         "note": "a tot is a toddler"
+        },
+        {
+         "words": "small",
+         "at": 11,
+         "gives": "S",
+         "note": "S is the clothing-size abbreviation for small"
+        }
+       ]
+      },
+      {
+       "words": "Fuss",
+       "at": 0,
+       "gives": "ADO",
+       "note": "ado is fuss or bother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toddler misses out on the chips and a row breaks out.",
+     "walkthrough": "'small child' looks like one phrase, but 'goes without' puts the child around the small; 'after' then sets the fuss at the end.",
+     "definitionFit": "A Mexican dish of a tortilla crisped in hot oil, more often spelt with a final A."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -191,6 +632,59 @@
    "clue": {
     "text": "See the race's arranged, with place kept for me?",
     "enumeration": "13"
+   },
+   "solution": "STEEPLECHASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See the race's arranged, with place kept for me?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "kept",
+       "at": 36,
+       "note": "kept means held, so one part is retained inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 15,
+         "note": "arranged means set in order, so the letters are put into a new sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "See the race's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "place",
+       "at": 30,
+       "gives": "PL",
+       "note": "PL is the abbreviation for place, as in street names"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks for a race to be organised with a spot saved for them.",
+     "walkthrough": "'arranged' reorders SEE THE RACES into STEEECHASER, which has PL 'kept' inside. The whole clue is what the entrant might say.",
+     "definitionFit": "A horse or athlete who runs over jumps would want a spot in the line-up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -205,7 +699,40 @@
     "text": "Bird is a bit grouselike",
     "enumeration": "5"
    },
-   "solution": "OUSEL"
+   "solution": "OUSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a bit",
+       "at": 8,
+       "note": "a bit means only a portion, so just part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grouselike",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some bird rather resembles a grouse.",
+     "definitionFit": "An old spelling of ouzel, a name for the blackbird and its thrush relatives."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "grouselike"
+    }
+   }
   },
   {
    "number": 13,
@@ -225,10 +752,44 @@
      }
     ]
    },
+   "solution": "CATHERINE",
    "group": [
     "13-across",
     "14-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 6,
+       "note": "ordered means arranged, so the letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to go in a French area",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is commanded to enter some district of France.",
+     "definitionFit": "Henry VIII's first wife, a Spanish princess, wore the English crown as his consort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +807,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "OFARAGON"
   },
   {
    "number": 15,
@@ -260,7 +822,59 @@
     "text": "Song about tomorrow's new kind of romance?",
     "enumeration": "9"
    },
-   "solution": "ARTHURIAN"
+   "solution": "ARTHURIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of romance?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "note": "about means around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Song",
+         "at": 0,
+         "gives": "ARIA",
+         "note": "an aria is a solo song in an opera"
+        },
+        {
+         "words": "tomorrow's",
+         "at": 11,
+         "gives": "THUR",
+         "note": "THUR is short for Thursday, the day after this puzzle appeared"
+        }
+       ]
+      },
+      {
+       "words": "new",
+       "at": 22,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ballad about love in a style yet to come.",
+     "walkthrough": "'tomorrow' depends on the publication day: the puzzle ran on a Wednesday.",
+     "definitionFit": "Medieval tales of Camelot and its knights are called romances of this type."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "romance"
+    }
+   }
   },
   {
    "number": 16,
@@ -273,6 +887,59 @@
    "clue": {
     "text": "Support for bone broken around mid-morning",
     "enumeration": "6"
+   },
+   "solution": "SPLINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support for bone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 24,
+       "note": "around means on both sides, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "broken",
+       "at": 17,
+       "gives": "SPLIT",
+       "note": "split means broken apart"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "mid-",
+         "at": 31,
+         "note": "mid- means in the centre, so take the central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "morning",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "First aid for someone who fractured a limb at about half past ten.",
+     "walkthrough": "'broken' looks like it describes the bone or signals an anagram; it is simply a synonym, set 'around' the N from 'mid-morning'.",
+     "definitionFit": "A rigid strip strapped to a fractured limb holds it still while it heals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -292,6 +959,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FARNORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distant region",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "engulfs",
+       "at": 6,
+       "note": "engulfs means swallows up, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "FORTH",
+       "note": "the Forth is a Scottish river"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 14,
+         "gives": "A"
+        },
+        {
+         "words": "group of sailors",
+         "at": 16,
+         "gives": "RN",
+         "note": "RN is the Royal Navy, Britain's fleet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's crew drowns in a remote land.",
+     "definitionFit": "A remote part of a country towards the Arctic, such as upper Scandinavia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "engulfs"
+    }
    }
   },
   {
@@ -306,7 +1025,48 @@
     "text": "Barrel-shaped container carried into bar",
     "enumeration": "6"
    },
-   "solution": "ROTUND"
+   "solution": "ROTUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barrel-shaped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carried into",
+       "at": 24,
+       "note": "carried into means taken inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 37,
+       "gives": "ROD",
+       "note": "a rod is a straight bar"
+      },
+      {
+       "words": "container",
+       "at": 14,
+       "gives": "TUN",
+       "note": "a tun is a large cask for beer or wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lugs a keg into the pub.",
+     "definitionFit": "Both describe something round and plump, often a stout person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,6 +1079,47 @@
    "clue": {
     "text": "Plant grew near cove",
     "enumeration": "7"
+   },
+   "solution": "ROSEBAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "near",
+       "at": 11,
+       "note": "near means close by, so the parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grew",
+       "at": 6,
+       "gives": "ROSE",
+       "note": "rose means went up or grew"
+      },
+      {
+       "words": "cove",
+       "at": 16,
+       "gives": "BAY",
+       "note": "a bay is a coastal inlet like a cove"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something green sprouted beside a small inlet.",
+     "definitionFit": "A name for the oleander and for a pink-flowered willowherb."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,10 +1140,80 @@
      }
     ]
    },
+   "solution": "CABERNET",
    "group": [
     "19-across",
     "22-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vehicle",
+       "at": 0,
+       "gives": "CAB",
+       "note": "a cab is a taxi"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sprawling",
+         "at": 15,
+         "note": "sprawling means spread out untidily, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enters",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "laden with",
+         "at": 37,
+         "note": "laden with means carrying as a load, so one part holds another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French city",
+         "at": 25,
+         "gives": "AVIGNON",
+         "note": "Avignon is the city of the famous bridge on the Rhône"
+        },
+        {
+         "words": "classy",
+         "at": 48,
+         "gives": "U",
+         "note": "U is upper-class, in the British 'U and non-U' labelling of manners"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A truck loaded with fine bottles rolls into a huge town in France.",
+     "walkthrough": "'enters' looks like an insertion signal but is the fodder: 'sprawling' turns it into ERNETS. 'laden with' then puts U inside the city.",
+     "definitionFit": "A red made from the famous black grape of Bordeaux."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "enters"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,6 +1226,42 @@
    "clue": {
     "text": "Rocky peak divided in two .. by this?",
     "enumeration": "7"
+   },
+   "solution": "TORRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rocky peak divided in two .. by this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rocky peak",
+       "at": 0,
+       "gives": "TOR",
+       "note": "a tor is a craggy hill, as on Dartmoor in south-west England"
+      },
+      {
+       "words": "divided in two",
+       "at": 11,
+       "gives": "RENT",
+       "note": "rent means torn apart"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A crag has been split down the middle by something.",
+     "walkthrough": "The whole clue also defines: 'this' is what might cut through the mountain.",
+     "definitionFit": "A rushing stream can carve its way through a mountain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -368,6 +1275,47 @@
    "clue": {
     "text": "Heartless hairdresser, as it were: one making unkind comments",
     "enumeration": "6"
+   },
+   "solution": "SNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one making unkind comments",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Heartless",
+       "at": 0,
+       "note": "heartless means lacking a heart, so the central letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hairdresser, as it were",
+       "at": 10,
+       "gives": "SNIPPER",
+       "note": "someone who cuts hair could be called a snipper"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel stylist says nasty things about the customers.",
+     "walkthrough": "'Heartless' means lacking the middle letter, not cruel.",
+     "definitionFit": "Someone who makes sly verbal attacks, as if shooting from cover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heartless"
+    }
    }
   },
   {
@@ -380,7 +1328,8 @@
    "length": 9,
    "clue": {
     "text": "See 19"
-   }
+   },
+   "solution": "SAUVIGNON"
   },
   {
    "number": 23,
@@ -393,6 +1342,59 @@
    "clue": {
     "text": "Hesitate to declare near end of match",
     "enumeration": "5"
+   },
+   "solution": "HAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hesitate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "near",
+       "at": 20,
+       "note": "near means close by, so the parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 25,
+         "note": "the end of something is its final part, so take the closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "match",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "declare",
+       "at": 12,
+       "gives": "AVER",
+       "note": "to aver is to declare or assert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket captain is slow to close the innings as time runs out.",
+     "walkthrough": "To declare in cricket is to end your own side's innings early; here it only means 'assert'.",
+     "definitionFit": "To dither or be indecisive, chiefly a British usage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "declare"
+    }
    }
   },
   {
@@ -406,6 +1408,66 @@
    "clue": {
     "text": "Volume by Hemingway, way-out author?",
     "enumeration": "5"
+   },
+   "solution": "VERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "author?",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 7,
+       "note": "by means beside, so the parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Volume",
+       "at": 0,
+       "gives": "V"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 25,
+         "note": "out means gone, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hemingway",
+         "at": 10,
+         "gives": "ERNEST",
+         "note": "Ernest was the first name of the American novelist Hemingway"
+        },
+        {
+         "words": "way",
+         "at": 21,
+         "gives": "ST",
+         "note": "ST is the abbreviation for street, a way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book by Hemingway, that eccentric writer.",
+     "walkthrough": "'way-out' splits in two: the 'way' (ST) goes 'out' of the novelist's first name.",
+     "definitionFit": "Jules, the French novelist of 'Around the World in Eighty Days', whose science fiction was indeed far-fetched."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way-out"
+    }
    }
   },
   {
@@ -426,7 +1488,47 @@
      }
     ]
    },
-   "solution": "BRINGUP"
+   "solution": "BRINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on signals that one part is set against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "book",
+       "at": 8,
+       "gives": "B"
+      },
+      {
+       "words": "phone",
+       "at": 16,
+       "gives": "RINGUP",
+       "note": "to ring up is to telephone someone, in British usage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone talks about a novel during a call.",
+     "definitionFit": "To raise a topic in conversation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "phone"
+    }
+   }
   },
   {
    "number": 26,
@@ -439,6 +1541,29 @@
    "clue": {
     "text": "Substitute player's qualification",
     "enumeration": "7"
+   },
+   "solution": "RESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substitute player",
+      "at": 0,
+      "meaning": "a member of the squad kept back in case someone drops out"
+     },
+     {
+      "text": "qualification",
+      "at": 20,
+      "meaning": "a doubt or limiting condition, as when agreeing to something without any"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A team's spare member, and also a limiting doubt attached to one's agreement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "qualification"
+    }
    }
   },
   {
@@ -452,6 +1577,49 @@
    "clue": {
     "text": "Urges senior members to avoid party",
     "enumeration": "4"
+   },
+   "solution": "YENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to avoid",
+       "at": 21,
+       "note": "to avoid is to keep clear of, so something is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "senior members",
+       "at": 6,
+       "gives": "DOYENS",
+       "note": "doyens are the most respected, longest-serving members of a group"
+      },
+      {
+       "words": "party",
+       "at": 30,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone presses the older folk to stay away from the celebration.",
+     "walkthrough": "'Urges' reads as a verb but is a plural noun; 'to avoid' takes the party off the front of the senior members.",
+     "definitionFit": "Both are nouns for cravings or strong desires."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Urges"
+    }
    }
   },
   {
@@ -465,6 +1633,59 @@
    "clue": {
     "text": "Bumbling parish rector, no alternative for high-ranking clergyman",
     "enumeration": "10"
+   },
+   "solution": "ARCHPRIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high-ranking clergyman",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Bumbling",
+       "at": 0,
+       "note": "bumbling means moving clumsily, so the letters stumble into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 24,
+         "note": "no means without, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parish rector",
+         "at": 9
+        },
+        {
+         "words": "alternative",
+         "at": 27,
+         "gives": "OR",
+         "note": "'or' is the word that introduces an alternative"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inept local vicar is the only candidate for promotion in the church.",
+     "walkthrough": "'no' removes OR from PARISH RECTOR, leaving PARISHRECT for 'Bumbling' to rearrange.",
+     "definitionFit": "A cleric of senior standing, chief among the others of his church."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
    }
   }
  ]
