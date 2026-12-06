@@ -18,6 +18,7 @@ import socket
 import sys
 from pathlib import Path
 
+import dir_cache
 import local_config
 
 # The media disk (the local config's media_root), at the same path on the
@@ -88,8 +89,7 @@ def lists_marker(root):
     dropped off the host behind the share (12-05), a stat of the marker still answered from
     what the server remembered, over a folder that listed empty."""
     try:
-        with os.scandir(root) as entries:
-            return any(e.name == ".on-media-disk" for e in entries)
+        return ".on-media-disk" in dir_cache.retried(os.listdir, root)
     except FileNotFoundError:
         return False
 
@@ -98,13 +98,13 @@ def disk_missing():
     """Whether the media disk is not there: ROOT lists no `.on-media-disk` (Media unmounted, or a
     box with no media disk at all, where the path is an empty folder Docker made or absent).
     A share that does not answer (media_down's errnos) is no boot-disk folder: nothing can be
-    written there either. CT_DOWNLOADS (a test's own root) is never missing."""
+    written there either; one too busy to list (EAGAIN) is there. CT_DOWNLOADS (a test's own root) is never missing."""
     if os.environ.get("CT_DOWNLOADS"):
         return False
     try:
         return not lists_marker(ROOT)
     except OSError as e:
-        if e.errno in MEDIA_DOWN_ERRNOS:
+        if e.errno in MEDIA_DOWN_ERRNOS or e.errno in dir_cache.TRANSIENT:
             return False
         raise
 

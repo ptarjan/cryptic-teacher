@@ -52,6 +52,20 @@ try:
     (listed / ".on-media-disk").touch()
     same("a folder with the marker lists it", downloads.lists_marker(listed), True)
 
+    # A share too busy to list (EAGAIN) is asked again, not a crash.
+    real, busy = os.listdir, [1]
+
+    def once_busy(d):
+        if busy:
+            busy.pop()
+            raise BlockingIOError(11, "busy", str(d))
+        return real(d)
+    os.listdir = once_busy
+    try:
+        same("a busy share is asked again", downloads.lists_marker(listed), True)
+    finally:
+        os.listdir = real
+
     state = {"missing": True}
     downloads.disk_missing = lambda: state["missing"]
     post = downloads.ROOT / "fifteensquared" / "posts" / "1.json"
