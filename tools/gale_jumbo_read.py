@@ -2418,6 +2418,31 @@ def cut_alike(extra, words):
     return bool(norm(words)) and difflib.SequenceMatcher(None, norm(" ".join(extra)), norm(words)).ratio() >= 0.6
 
 
+SAME_MARKS = re.compile(r"[\u2014\u2013\-,;:?!'\".\u2026]")
+
+
+def same_clue_held(was, new):
+    """Whether the held clue `was` stays over the reread's `new` (SAME_CLUE): the same words ignoring punctuation and dashes with no
+    more marks in `new` than `was` has ("Weapon making graze \u2014 not good" over "Weapon making graze not good"), or `new` only loses
+    words or marks of `was` ("married, am I so awful?" over "married, am so awful (?)"). A held "()" a lost count left, a reread
+    with more marks (a dash the held clue lacks), words `new` adds and another clue's words (nothing in common) are no such case."""
+    if re.search(r"\(\s*\)", was or "") and not re.search(r"\(\s*\)", new or ""):
+        return False
+    word = lambda t: re.findall(r"[a-z0-9]+", re.sub(r"\(\s*\)", " ", (t or "").lower()))
+    held, now = word(was), word(new)
+    if not held or not now:
+        return False
+    i = 0
+    for w in held:  # `now` is a run of `held`'s words in order, none added
+        if i < len(now) and now[i] == w:
+            i += 1
+    if i < len(now):
+        return False
+    if now == held:
+        return len(SAME_MARKS.findall(new)) <= len(SAME_MARKS.findall(was))
+    return len(now) >= 0.5 * len(held)
+
+
 def held_mended(old, puzzle, cut=None, unproven=()):
     """{light: new clue text} after setting, in place, each clue of the held puzzle `old` to the reread `puzzle`'s
     where the two lie on one grid (the same lights, each the same length) and the held clue shows a fault the
@@ -2451,6 +2476,8 @@ def held_mended(old, puzzle, cut=None, unproven=()):
         dashed = bool(re.search(r"[\u2014\u2013]", new)) and not re.search(r"[\u2014\u2013]", was) \
             and re.sub(r"\s*[\u2014\u2013]\s*", " ", new).split() == was.split()
         longer = len(bare) > len(b) and bare[:len(b)] == b
+        if key not in moved and same_clue_held(was, new) and not (longer and cut and cut.get(f"{key[0]}-{key[1]}")):
+            continue  # SAME_CLUE: the held words and marks stay over a reading that only loses some
         if not empty and not dashed and not (longer and cut and cut.get(f"{key[0]}-{key[1]}") and cut_alike(bare[len(b):], cut[f"{key[0]}-{key[1]}"])):
             continue
         clue = now[key]
@@ -2564,7 +2591,7 @@ def held_replaced(old, puzzle, unproven=()):
     for e in old["entries"]:
         key = (e.get("number"), e.get("direction"))
         was, new = texts(e)
-        if not new or new == was or not faulty and key not in mixed or f"{key[0]}-{key[1]}" in unproven:
+        if not new or new == was or not faulty and key not in mixed or f"{key[0]}-{key[1]}" in unproven or same_clue_held(was, new):
             continue  # ORIGIN_FIX: no replacing by a line with no membership evidence
         e["clue"] = dict(now[key])
         e.pop("annotation", None)

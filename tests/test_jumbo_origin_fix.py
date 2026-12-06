@@ -99,4 +99,20 @@ assert before == {}, before
 assert gj.origin_due({"file": "GALE_X.pdf", "corrected": {"1-down": "x"}})
 assert not gj.origin_due({"file": "GALE_X.pdf", "corrected": {"1-down": "x"}, "originFix": gj.ORIGIN_FIX})
 assert not gj.origin_due({"file": "GALE_X.pdf"})
+
+# SAME_CLUE: a held cryptic clue stays over a worse reading of the same clue (timesjumbo-866's corrected write)
+for held_text, worse in (("Weapon making graze \u2014 not good", "Weapon making graze not good"),
+                         ("I grow sensitive \u2014 married, am I so awful?", "I grow sensitive \u2014 married, am so awful (?)"),
+                         ("Holy mountain saint favoured \u2014 excellent", "Holy mountain saint favoured excellent")):
+    assert gj.same_clue_held(held_text, worse), held_text
+    held866 = puzzle({"2-down": held_text})
+    held866["entries"][0]["annotation"] = {"kept": True}
+    reread866 = puzzle({"2-down": worse})
+    assert gj.held_mended(held866, reread866) == {} and gj.held_replaced(held866, reread866) == {}
+    assert held866["entries"][0]["clue"]["text"] == held_text and held866["entries"][0]["annotation"] == {"kept": True}
+# a dash the held clue lacks, a lost count's "()", more words and another clue altogether are not "the same clue, nothing added"
+assert not gj.same_clue_held("Weapon making graze not good", "Weapon making graze \u2014 not good")
+assert not gj.same_clue_held("Weapon making graze ()", "Weapon making graze")
+assert not gj.same_clue_held("Weapon making", "Weapon making graze not good")
+assert not gj.same_clue_held("Something continuing to exist from an earlier period", "Long-running sci-fi series")
 print("ok")
