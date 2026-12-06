@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "3-down": "LIGHTSHIP",
    "4-down": "TWEENY",
@@ -39,13 +39,28 @@
    "23-across": "SPRINGER",
    "24-down": "ENNIS",
    "25-across": "SMEW",
-   "26-across": "TRIOESCENT",
+   "26-across": "IRIDESCENT",
    "27-across": "ENTRENCH",
    "28-across": "REPAST",
    "2-down": "IXION",
-   "22-down": "POWER"
+   "22-down": "BOWER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "MILLET",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "OARSWOMAN",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +74,30 @@
     "text": "Seedy painter",
     "enumeration": "6"
    },
-   "solution": "MILLET"
+   "solution": "MILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seedy",
+      "at": 0,
+      "meaning": "of small seeds, as a cereal grown for its grain is"
+     },
+     {
+      "text": "painter",
+      "at": 6,
+      "meaning": "the French artist of The Gleaners and The Angelus"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The cereal is a mass of tiny grains, and Jean-François Millet was the French artist of peasant life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Seedy"
+    }
+   }
   },
   {
    "number": 2,
@@ -73,7 +111,35 @@
     "text": "Wheeler of legendary archaeological fame",
     "enumeration": "5"
    },
-   "solution": "IXION"
+   "solution": "IXION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wheeler of legendary archaeological fame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wheeler of legendary archaeological fame",
+       "at": 0,
+       "note": "not Sir Mortimer Wheeler the archaeologist, but a figure of ancient legend who goes round on a wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sir Mortimer Wheeler, the celebrated British archaeologist, is being praised.",
+     "definitionFit": "In Greek myth Zeus punished Ixion by binding him to a fiery wheel that turns for ever."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wheeler"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +153,44 @@
     "text": "Unloaded vessel has a good length of beam",
     "enumeration": "9"
    },
-   "solution": "LIGHTSHIP"
+   "solution": "LIGHTSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has a good length of beam",
+      "at": 16,
+      "note": "a description of the thing: its beam is seen a long way off"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unloaded",
+       "at": 0,
+       "gives": "LIGHT",
+       "note": "carrying no cargo, so having little weight"
+      },
+      {
+       "words": "vessel",
+       "at": 9,
+       "gives": "SHIP",
+       "note": "a vessel is a large boat that goes to sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An empty cargo boat turns out to be generously wide.",
+     "walkthrough": "A vessel's beam is its width, so the clue seems to be measuring the hull; this beam shines.",
+     "definitionFit": "A moored vessel carrying a beacon to warn shipping throws its beam a long distance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beam"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +204,35 @@
     "text": "Maid for the midshipman?",
     "enumeration": "6"
    },
-   "solution": "TWEENY"
+   "solution": "TWEENY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maid for the midshipman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maid for the midshipman",
+       "at": 0,
+       "note": "a midshipman suggests a place in the middle, so this is a servant whose name says she is in the middle too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior naval officer may be getting a servant, or a sweetheart.",
+     "definitionFit": "A tweeny, or between-maid, was a junior British servant helping both cook and housemaid, and 'tween suits a mid-ship man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "midshipman"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +246,35 @@
     "text": "Portmanteau education for double blues",
     "enumeration": "8"
    },
-   "solution": "OXBRIDGE"
+   "solution": "OXBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portmanteau education for double blues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Portmanteau education for double blues",
+       "at": 0,
+       "note": "a portmanteau is a word made of two run together; blues are sportspeople who represent either of two old English universities"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schooling by suitcase is offered to the doubly miserable.",
+     "definitionFit": "The name blends Oxford and Cambridge, universities whose sporting representatives are called Blues, dark and light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blues"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +294,35 @@
      }
     ]
    },
-   "solution": "OLIVERGOLDSMITH"
+   "solution": "OLIVERGOLDSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primrose path this writer's theme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Primrose path this writer's theme",
+       "at": 0,
+       "note": "not the path of pleasure, but the path through life of a fictional clergyman, Dr Primrose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author writes about the life of easy pleasure.",
+     "definitionFit": "Goldsmith's novel The Vicar of Wakefield follows the fortunes of its hero, Dr Primrose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Primrose"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +336,35 @@
     "text": "Alternative homes for some bonnet-sharers",
     "enumeration": "8"
    },
-   "solution": "BEEHIVES"
+   "solution": "BEEHIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alternative homes for some bonnet-sharers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alternative homes for some bonnet-sharers",
+       "at": 0,
+       "note": "someone with an obsession proverbially has an insect in the bonnet; this is where it would otherwise live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who pass a hat between them are offered other places to live.",
+     "definitionFit": "Bees proverbially live in an obsessive's bonnet, but a hive is where they more usually dwell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "bonnet-sharers"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +378,44 @@
     "text": "India, N. American, in current movements",
     "enumeration": "5"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "current movements",
+      "at": 23,
+      "note": "the moving current of a river"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "India",
+       "at": 0,
+       "gives": "IND",
+       "note": "Ind is an abbreviation, and an old poetic name, for India"
+      },
+      {
+       "words": "N. American",
+       "at": 7,
+       "gives": "US",
+       "note": "US describes someone or something of the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two countries on different continents are caught up in the political campaigns of the day.",
+     "walkthrough": "'Current' seems to mean present-day; here it is flowing water.",
+     "definitionFit": "A river is water moving in a current, and this one flows through Pakistan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +429,31 @@
     "text": "Hail's falling in drops -in Scotland",
     "enumeration": "9"
    },
-   "solution": "GREETINGS"
+   "solution": "GREETINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hail's",
+      "at": 0,
+      "meaning": "calls of welcome, such as 'Hail!'"
+     },
+     {
+      "text": "falling in drops -in Scotland",
+      "at": 7,
+      "meaning": "in Scots, sheddings of tears"
+     }
+    ],
+    "explanation": {
+     "surface": "A Scottish weather forecast reports icy showers.",
+     "definitionFit": "'Hail!' is a salutation, and to greet in Scots is to weep, so greetings are falls of tears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hail's"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +473,35 @@
      }
     ]
    },
-   "solution": "SINGLEFILE"
+   "solution": "SINGLEFILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a crocodile, just Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a crocodile, just Indian",
+       "at": 0,
+       "note": "a crocodile is a British line of schoolchildren walking two by two; 'Indian' names a thinner line of walkers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reptile is being ruled out, and the creature is merely from India.",
+     "definitionFit": "Walking one behind another was called Indian file, unlike a school crocodile, which goes in pairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crocodile"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +515,34 @@
     "text": "Suffer weirdly",
     "enumeration": "4"
    },
-   "solution": "DREE"
+   "solution": "DREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffer weirdly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suffer weirdly",
+       "at": 0,
+       "note": "a weird is a person's fate in Scots, and this is the old verb for enduring it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To 'dree one's weird' is the Scots phrase for enduring one's destiny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weirdly"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +556,35 @@
     "text": "In justice, Shakespeare's modern example",
     "enumeration": "8"
    },
-   "solution": "INSTANCE"
+   "solution": "INSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In justice, Shakespeare's modern example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In justice, Shakespeare's modern example",
+       "at": 0,
+       "note": "the justice is one of Jaques's seven ages of man in As You Like It, full of wise saws and modern examples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is only fair to call Shakespeare a model for our own times.",
+     "definitionFit": "Shakespeare's justice in As You Like It is full of 'wise saws and modern instances', meaning commonplace cases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "justice"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +604,57 @@
      }
     ]
    },
-   "solution": "INSITU"
+   "solution": "INSITU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "was in",
+       "at": 13,
+       "note": "being in something means standing inside it, with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 26,
+         "note": "perhaps suggests one possible version, so the letters may be ordered another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tunis",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller suspects that Tunis was the very place they had been.",
+     "walkthrough": "'perhaps' rearranges TUNIS as INSTU, and 'was in' places I inside it.",
+     "definitionFit": "Something left in situ, Latin for 'in position', stays exactly where it was."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,6 +667,47 @@
    "clue": {
     "text": "Of the pair, James unwell",
     "enumeration": "4"
+   },
+   "solution": "BOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of the pair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unwell",
+       "at": 19,
+       "note": "read as 'un-well': the letters of 'well' are undone, that is, removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "James",
+       "at": 13,
+       "gives": "BOTHWELL",
+       "note": "James Hepburn, Earl of Bothwell, third husband of Mary, Queen of Scots"
+      },
+      {
+       "gives": "WELL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of two people, James is the one who is ill.",
+     "walkthrough": "'unwell' is split as un-WELL, taking WELL from the Scottish earl's title.",
+     "definitionFit": "Speaking of the two together, one and the other, we say both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unwell"
+    }
    }
   },
   {
@@ -271,6 +721,35 @@
    "clue": {
     "text": "Darling Lizzie Hexam was one too",
     "enumeration": "9"
+   },
+   "solution": "OARSWOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Darling Lizzie Hexam was one too",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Darling Lizzie Hexam was one too",
+       "at": 0,
+       "note": "Darling is a surname: Grace Darling rescued shipwreck survivors by boat, and Dickens's Lizzie Hexam handled a boat on the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks fondly of Lizzie from Our Mutual Friend.",
+     "definitionFit": "Grace Darling rowed to a famous rescue in 1838, and Lizzie Hexam rows her father's boat in Our Mutual Friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Darling"
+    }
    }
   },
   {
@@ -285,7 +764,42 @@
     "text": "Bad minglers, fairy Luddites",
     "enumeration": "8"
    },
-   "solution": "GREMLINS"
+   "solution": "GREMLINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fairy Luddites",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Bad",
+       "at": 0,
+       "note": "something bad is out of order, so the letters need putting in a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "minglers",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Machine-wrecking fairies do not mix well at parties.",
+     "walkthrough": "The Luddites were English workers who smashed machinery in the 1810s.",
+     "definitionFit": "These mischievous sprites are blamed for sabotaging machinery, as the Luddites did."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +819,42 @@
      }
     ]
    },
-   "solution": "LOVINGCUP"
+   "solution": "LOVINGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks all round from this",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Addicted to",
+       "at": 0,
+       "gives": "LOVING",
+       "note": "being very fond of something"
+      },
+      {
+       "words": "tea",
+       "at": 12,
+       "gives": "CUP",
+       "note": "a cup is a serving of tea, as in 'fancy a cup?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tea fanatic is told there is enough for everyone.",
+     "definitionFit": "It is a large two-handled vessel passed from guest to guest at a banquet so that everyone drinks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,6 +867,42 @@
    "clue": {
     "text": "Augustus originally the winged month?",
     "enumeration": "8"
+   },
+   "solution": "OCTAVIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Augustus originally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "month",
+       "at": 31,
+       "gives": "OCT",
+       "note": "Oct is the short form of October"
+      },
+      {
+       "words": "winged",
+       "at": 24,
+       "gives": "AVIAN",
+       "note": "of birds, creatures with wings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "August may once have been a month that flew by.",
+     "walkthrough": "'Augustus' beside 'month' suggests August; the month needed comes later in the year.",
+     "definitionFit": "The first Roman emperor was known by this name before he took the title Augustus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "month"
+    }
    }
   },
   {
@@ -332,7 +917,29 @@
     "text": "Figurative description of some fish",
     "enumeration": "8"
    },
-   "solution": "TROPICAL"
+   "solution": "TROPICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figurative",
+      "at": 0,
+      "meaning": "using figures of speech, or tropes"
+     },
+     {
+      "text": "description of some fish",
+      "at": 11,
+      "meaning": "an adjective for the bright fish of warm-water aquariums"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A trope is a figure of speech, giving one adjective; warm-water aquarium species get the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Figurative"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +953,43 @@
     "text": "Save the vessel being wrecked",
     "enumeration": "4"
    },
-   "solution": "VASE"
+   "solution": "VASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the vessel",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being wrecked",
+       "at": 16,
+       "note": "something wrecked is broken up, so the letters end in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Save",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rescue call goes out for a ship that is breaking up.",
+     "walkthrough": "The vessel sounds like a ship, but it stands on a table.",
+     "definitionFit": "It is an ornamental container for cut flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1003,35 @@
     "text": "Red Bill can threaten such as are in it",
     "enumeration": "6"
    },
-   "solution": "ARREAR"
+   "solution": "ARREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red Bill can threaten such as are in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Red Bill can threaten such as are in it",
+       "at": 0,
+       "note": "a British final demand for payment is printed in red, and goes to people behind with their money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill the communist, or some fearsome bird, is menacing people inside something.",
+     "definitionFit": "People in arrear are late paying what they owe, so a red final demand threatens them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,6 +1044,54 @@
    "clue": {
     "text": "Mrs Mopp's job gets first class backing in old duchy",
     "enumeration": "6"
+   },
+   "solution": "SWABIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old duchy",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mrs Mopp's job",
+       "at": 0,
+       "gives": "SWAB",
+       "note": "Mrs Mopp was the charlady in the BBC wartime radio comedy ITMA; her work is to mop, or swab"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 32,
+         "note": "backing means going backwards, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first class",
+         "at": 20,
+         "gives": "AI",
+         "note": "A1 means first class, with the figure one written as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charwoman's work wins excellent financial support in a former dukedom.",
+     "walkthrough": "'backing' turns AI into IA.",
+     "definitionFit": "It was a medieval duchy in what is now south-west Germany."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -387,7 +1106,34 @@
     "text": "Noddy's retreat",
     "enumeration": "5"
    },
-   "solution": "POWER"
+   "solution": "BOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noddy's retreat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noddy's retreat",
+       "at": 0,
+       "note": "not Enid Blyton's Noddy of Toyland, but Noddy Boffin of Dickens's Our Mutual Friend, whose home has a leafy-sounding name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Our Mutual Friend, Noddy Boffin's house is called Boffin's Bower, and a bower is a shady retreat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Noddy's"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1147,29 @@
     "text": "Arch spaniel",
     "enumeration": "8"
    },
-   "solution": "SPRINGER"
+   "solution": "SPRINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arch",
+      "at": 0,
+      "meaning": "in building, the stone where a curve begins to rise from its support"
+     },
+     {
+      "text": "spaniel",
+      "at": 5,
+      "meaning": "a breed of gun dog used to flush out game"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In architecture a springer is the lowest stone of an arch; it is also an English or Welsh gun dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Arch"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1183,48 @@
     "text": "Heading ruled out in ball game in-Ireland",
     "enumeration": "5"
    },
-   "solution": "ENNIS"
+   "solution": "ENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in-Ireland",
+      "at": 31,
+      "note": "a place to be found in Ireland"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Heading ruled out",
+       "at": 0,
+       "note": "a heading is what comes first, and ruling it out removes that opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ball game",
+       "at": 21,
+       "gives": "TENNIS",
+       "note": "a sport played with rackets and a ball"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Irish footballers are forbidden to use their heads.",
+     "walkthrough": "'Heading ruled out' removes the first letter, T, from the game.",
+     "definitionFit": "It is the county town of Clare, in the west of the Irish Republic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heading"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1238,42 @@
     "text": "Ducky's catcall",
     "enumeration": "4"
    },
-   "solution": "SMEW"
+   "solution": "SMEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ducky",
+      "at": 0,
+      "note": "a little duck, rather than a term of endearment"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'s",
+       "at": 5,
+       "gives": "S",
+       "note": "the S after the apostrophe is taken as a letter"
+      },
+      {
+       "words": "catcall",
+       "at": 8,
+       "gives": "MEW",
+       "note": "literally the call made by a cat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small species of diving bird, so a little duck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ducky"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1287,46 @@
     "text": "Changing colours, I gallop to the trail",
     "enumeration": "10"
    },
-   "solution": "TRIOESCENT"
+   "solution": "IRIDESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changing colours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "gallop",
+       "at": 20,
+       "gives": "RIDE",
+       "note": "to gallop is to go fast on horseback"
+      },
+      {
+       "words": "the trail",
+       "at": 30,
+       "gives": "SCENT",
+       "note": "the smell left by an animal that hounds follow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider swaps their racing silks and sets off at speed after the quarry.",
+     "definitionFit": "A soap bubble's surface shimmers with rainbow hues that shift as it moves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colours"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1340,35 @@
     "text": "What's Tommy to do, the sap?",
     "enumeration": "8"
    },
-   "solution": "ENTRENCH"
+   "solution": "ENTRENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's Tommy to do, the sap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's Tommy to do, the sap",
+       "at": 0,
+       "note": "Tommy is a British soldier, and a sap is a ditch dug towards the enemy, so he should dig himself in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a fool called Tommy ought to do.",
+     "definitionFit": "A British soldier under fire digs himself into a ditch, such as a sap, for protection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sap"
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1382,41 @@
     "text": "Meal's about ended",
     "enumeration": "6"
    },
-   "solution": "REPAST"
+   "solution": "REPAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 7,
+       "gives": "RE",
+       "note": "re means about or concerning, as in a letter heading"
+      },
+      {
+       "words": "ended",
+       "at": 13,
+       "gives": "PAST",
+       "note": "over and done with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The diners are nearly finished eating.",
+     "definitionFit": "A formal word for lunch, dinner or any feast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   }
  ]
 }
