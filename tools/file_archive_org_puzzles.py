@@ -40113,11 +40113,46 @@ def other_grid_cleared(verdict, series, number, held_path, before=None):
     return old
 
 
+def kept_answer(old, e, going, ordinary=False):
+    """Whether held entry `e` of the held file `old` stands though a clearing rule (lone_cleared, guessed_cleared) would blank
+    its answer, `going` being every light that rule blanks in this file: the word fills the light and fits every other
+    held answer crossing it (one of `going` is no crosser), and the clue supports it through a check this module already
+    trusts: wordplay (trove_solution_ocr.clue_spells, word_spells: ELEMI, "Enough to make me lie") or a definition
+    WordNet links (definition_linked: AMASS, "Gather ..."), or, with `ordinary`, it is one word of WordNet or of the
+    lexicon. 12-06: of the 8 answers these two rules had blanked in the pushed files since 12-05, ELEMI (an anagram of
+    "me lie"), INGRAIN (hidden across "pouring rain") and AMASS ("Gather ...") fit their light and crossers and are
+    spoken for by the clue; EMBER, SETON, and the three guessed words (LORRAINER, EELED, OUTERCOVED) no check names.
+    `ordinary` is for guessed_cleared alone: its answers were words only through the old every-ending generator, so none
+    is in a list, and a word a list holds was not one of those. lone_cleared leaves it off: its answers are the
+    recogniser's alone, off a grid no cell classifier checked, where 10 of the 12 that no answer crossed were wrong
+    though most were ordinary words (DIAL for ISLE, AARE for CLAD, URATE for YETIS), so a word list vouches for nothing."""
+    t = trove_solution_ocr
+    word = e.get("solution")
+    if not isinstance(word, str) or not word.isalpha() or len(word) != e.get("length"):
+        return False
+    word = word.upper()
+    letters = {}
+    for o in old["entries"]:
+        a = o.get("solution")
+        if o is e or not a or entry_id(o) in going or len(a) != o.get("length"):
+            continue
+        ox, oy, across = o["position"]["x"], o["position"]["y"], o["direction"] == "across"
+        for i, ch in enumerate(a.upper()):
+            letters[(ox + i * across, oy + i * (not across))] = ch
+    x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+    if any(letters.get((x + i * across, y + i * (not across)), ch) != ch for i, ch in enumerate(word)):
+        return False
+    clue = (e.get("clue") or {}).get("text") or ""
+    if clue and (t.clue_spells(word, clue) or t.word_spells(word, clue) or t.definition_linked(word, clue)):
+        return True
+    return ordinary and (word.lower() in t.wordnet() or word in t.lexicon())
+
+
 def lone_cleared(verdict, pid, held_path, before=None):
     """The held file `pid` with the answers blanked that this reading's lone_answers dropped (verdict["solution"]["lone"]:
     {light: word}), or None: a light whose held answer is that very word, read off the same page (the edition's previous
     ledger verdict `before` names the same solutionFrom with answers), neither read by hand nor vouched for
-    (clear_unvouched's rules). merge_answers drops no held answer a reading gives none for, so the lone word would stay."""
+    (clear_unvouched's rules), and not one the clue speaks for (kept_answer). merge_answers drops no held answer a reading gives none for, so the lone word would stay."""
     lone = (verdict.get("solution") or {}).get("lone") if isinstance(verdict.get("solution"), dict) else None
     prior = (before or {}).get(pid) or {}
     if not lone or not held_path.exists() or not prior.get("solutionFrom") \
@@ -40128,10 +40163,13 @@ def lone_cleared(verdict, pid, held_path, before=None):
         return None
     hand = provenance.hand_lights(old)
     vouched = vouched_held(pid, old["entries"])
+    going = {entry_id(e) for e in old["entries"]
+             if e.get("solution") and e["solution"] == lone.get(entry_id(e)) and entry_id(e) not in hand
+             and entry_id(e) not in vouched}
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
-        if e.get("solution") and e["solution"] == lone.get(lid) and lid not in hand and lid not in vouched:
+        if lid in going and not kept_answer(old, e, going):
             e["solution"] = None
             e.pop("annotation", None)
             changed[lid] = None
@@ -40153,7 +40191,8 @@ def guessed_keys():
 def guessed_cleared(verdict, puzzle, held_path):
     """The held file of `puzzle` with its guessed_keys answers blank, or None when it holds none of them. merge_answers
     drops no held answer a reading gives none for, so a misread's word would stay beside the right ones. An answer read
-    by hand, vouched for (vouched_held) or a blog's stays. Marks verdict["guessedKey"] with the lights."""
+    by hand, vouched for (vouched_held), a blog's, or one a list holds or the clue speaks for (kept_answer) stays. Marks
+    verdict["guessedKey"] with the lights."""
     wrong = guessed_keys().get(puzzle["id"])
     if not wrong or not held_path.exists():
         return None
@@ -40162,10 +40201,13 @@ def guessed_cleared(verdict, puzzle, held_path):
         return None
     hand = provenance.hand_lights(old)
     vouched = vouched_held(puzzle["id"], old["entries"])
+    going = {entry_id(e) for e in old["entries"]
+             if e.get("solution") and e["solution"] == wrong.get(entry_id(e)) and entry_id(e) not in hand
+             and entry_id(e) not in vouched}
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
-        if e.get("solution") and e["solution"] == wrong.get(lid) and lid not in hand and lid not in vouched:
+        if lid in going and not kept_answer(old, e, going, ordinary=True):
             e["solution"] = None
             e.pop("annotation", None)
             changed[lid] = None

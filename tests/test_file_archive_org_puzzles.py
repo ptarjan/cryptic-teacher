@@ -7296,6 +7296,24 @@ check("... but for a held answer a named rule drops (heldMisread)",
       fr_decide(lights_held(["BAT", "BED", None, None]), [None, None, "TOE", "DOE"],
                 {"accepted": 2, "lights": 4, "heldMisread": ["1-down"]}))
 ao_held[0] = lights_held([None] * 4)
+# kept_answer(): a held answer lone_cleared / guessed_cleared would blank stands where it fills its light, fits the held
+# answers crossing it (not those blanked with it) and the clue speaks for it (times-3548 ELEMI, "Enough to make me lie");
+# a word of a list alone stands only with ordinary (guessed_cleared), not for lone_cleared (times-3548 EMBER).
+def ka_entry(n, d, x, y, length, clue, sol):
+    return {"number": n, "direction": d, "position": {"x": x, "y": y}, "length": length, "clue": {"text": clue},
+            "solution": sol}
+ka_elemi = ka_entry(1, "across", 0, 0, 5, "Enough to make me lie", "ELEMI")
+ka_ember = ka_entry(2, "across", 0, 2, 5, "Oddly enough, Ash Wednesday is not one of these days", "EMBER")
+ka_down = ka_entry(1, "down", 0, 0, 3, "Unrelated", "ELK")
+ka_bad = ka_entry(3, "down", 0, 0, 3, "Unrelated", "OLD")
+check("kept_answer: the clue's anagram keeps ELEMI, crossed by a held answer that fits, and one blanked beside it is no crosser",
+      [True, True, False, False, True, False],
+      [f.kept_answer({"entries": [ka_elemi, ka_down]}, ka_elemi, {"1-across"}),
+       f.kept_answer({"entries": [ka_elemi, ka_bad]}, ka_elemi, {"1-across", "3-down"}),
+       f.kept_answer({"entries": [ka_elemi, ka_bad]}, ka_elemi, {"1-across"}),
+       f.kept_answer({"entries": [ka_ember]}, ka_ember, {"2-across"}),
+       f.kept_answer({"entries": [ka_ember]}, ka_ember, {"2-across"}, ordinary=True),
+       f.kept_answer({"entries": [{**ka_elemi, "solution": "ELEM"}]}, {**ka_elemi, "solution": "ELEM"}, {"1-across"}, ordinary=True)])
 # unenumerated_held(): a row read before REREAD_UNENUMERATED that linked a grid, whose held puzzle is short of
 # answers and has a clue with no enumeration, is read again once (fix_reason).
 import tempfile
