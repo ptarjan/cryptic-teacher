@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Lose heart in Slough?",
     "enumeration": "7"
    },
-   "solution": "DESPOND"
+   "solution": "DESPOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lose heart",
+      "at": 0,
+      "meaning": "to give up hope or courage"
+     },
+     {
+      "text": "Slough?",
+      "at": 14,
+      "meaning": "not the English town but the bog of hopelessness in Bunyan's The Pilgrim's Progress"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To lose heart is to become dejected, and Bunyan's Slough, the bog Christian sinks into in The Pilgrim's Progress, bears the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Slough"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +70,69 @@
     "text": "Skiving orderly's first to break stupid law",
     "enumeration": "4"
    },
-   "solution": "AWOL"
+   "solution": "AWOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skiving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to break",
+       "at": 24,
+       "note": "to break something is to split it apart, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stupid",
+         "at": 33,
+         "note": "stupid suggests muddled or senseless, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "law",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 18,
+         "note": "the first of something is its opening, so take an initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orderly's",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital orderly bunks off, starting by flouting a silly rule.",
+     "walkthrough": "'stupid' jumbles LAW into AWL, and 'to break' puts the 'first' letter of 'orderly's' inside it.",
+     "definitionFit": "Short for absent without leave, the military term for someone dodging duty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +146,45 @@
     "text": "Hamper expedition to elect Clegg, say?",
     "enumeration": "6"
    },
-   "solution": "PICNIC"
+   "solution": "PICNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamper expedition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PICNIC",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 34,
+       "note": "to say something is to speak it, so go by how the words sound rather than their spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "elect Clegg",
+       "at": 21,
+       "gives": "PICKNICK",
+       "note": "to elect is to pick, and Clegg is Nick Clegg, who led Britain's Liberal Democrats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigners obstruct an attempt to get politician Nick Clegg voted in.",
+     "walkthrough": "'Hamper' reads as a verb meaning obstruct, but it is the wicker food basket; 'say' asks you to speak PICK NICK.",
+     "definitionFit": "An outing on which you carry your food in a wicker basket, a hamper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hamper"
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +198,59 @@
     "text": "Duck out of awkward questions in enquiries",
     "enumeration": "8"
    },
-   "solution": "INQUESTS"
+   "solution": "INQUESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enquiries",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awkward",
+       "at": 12,
+       "note": "awkward means clumsy or ill-arranged, so letters get rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 5,
+         "note": "something that is out of a thing has left it, so it is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "questions",
+         "at": 20
+        },
+        {
+         "words": "Duck",
+         "at": 0,
+         "gives": "O",
+         "note": "a duck is a score of nought in cricket, written O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dodges tricky questions at official hearings.",
+     "walkthrough": "'Duck' is no verb: it is a batter's zero, taken 'out of' QUESTIONS before 'awkward' rearranges QUESTINS.",
+     "definitionFit": "Official investigations, such as those a coroner holds into deaths."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Duck"
+    }
+   }
   },
   {
    "number": 5,
@@ -87,7 +264,57 @@
     "text": "Bird lives around borders of Burundi",
     "enumeration": "4"
    },
-   "solution": "IBIS"
+   "solution": "IBIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 11,
+       "note": "around means on both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lives",
+       "at": 5,
+       "gives": "IS",
+       "note": "to live is to exist, so lives means is"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "borders of",
+         "at": 18,
+         "note": "the borders are the outside edges, so take first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Burundi",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird makes its home near the frontiers of an African country.",
+     "definitionFit": "A long-legged wader with a curved bill, sacred in ancient Egypt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +342,62 @@
      }
     ]
    },
-   "solution": "REDWHITEANDBLUE"
+   "solution": "REDWHITEANDBLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flag",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "away",
+         "at": 20,
+         "note": "away suggests out of position, so letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wined",
+         "at": 0
+        },
+        {
+         "words": "blathered",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "Union",
+       "at": 31,
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drank and chattered on about the British flag.",
+     "walkthrough": "'away' is the anagram signal and 'about' the container; 'Union flag' wants to be the definition, but Union supplies a letter.",
+     "definitionFit": "The three colours stand for the British Union Jack itself, also sung of as the American flag."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +421,66 @@
      }
     ]
    },
-   "solution": "EPLURIBUSUNUM"
+   "solution": "EPLURIBUSUNUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "motto",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "adopting",
+       "at": 32,
+       "note": "to adopt is to take in, so one piece receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "developed",
+         "at": 7,
+         "note": "developed means evolved into a new form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rumpus",
+         "at": 0
+        },
+        {
+         "words": "blue",
+         "at": 23
+        },
+        {
+         "words": "UN",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "international",
+       "at": 41,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A row broke out when the sad UN took up a slogan for all nations.",
+     "walkthrough": "'developed' rearranges RUMPUS, BLUE and UN, and 'adopting' takes in the I.",
+     "definitionFit": "Latin for 'out of many, one', the phrase on the Great Seal of the USA."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "international"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +504,55 @@
    "group": [
     "8-down",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncle Sam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "university",
+       "at": 12,
+       "gives": "UNI"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "overlapped",
+         "at": 34,
+         "note": "overlapped means run across one another, so letters get mixed together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "test",
+         "at": 23
+        },
+        {
+         "words": "dates",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American's college exams clashed on the calendar.",
+     "walkthrough": "'overlapped' mixes TEST with DATES to make TEDSTATES.",
+     "definitionFit": "The bearded figure in the starry top hat personifies the American nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dates"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +566,46 @@
     "text": "Candidate stakes nearly all",
     "enumeration": "5"
    },
-   "solution": "PALIN"
+   "solution": "PALIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Candidate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nearly all",
+       "at": 17,
+       "note": "nearly all of a word is the word short of its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stakes",
+       "at": 10,
+       "gives": "PALING",
+       "note": "paling is fencing made of pointed stakes"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political hopeful gambles almost everything.",
+     "walkthrough": "'stakes' looks like a verb meaning bets, but it is a row of fence posts, and 'nearly all' trims its final G.",
+     "definitionFit": "Sarah, governor of Alaska, was the Republican running mate in the 2008 American election."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stakes"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +625,80 @@
      }
     ]
    },
-   "solution": "LOUISXIV"
+   "solution": "LOUISXIV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means inside, so one piece sits within another"
+      },
+      {
+       "text": "about",
+       "at": 35,
+       "pick": 2,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaving",
+         "at": 19,
+         "note": "leaving means departing, so some letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Louvre",
+         "at": 11
+        },
+        {
+         "words": "about",
+         "at": 27,
+         "gives": "RE",
+         "note": "re means about, as at the head of a business letter"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "is",
+         "at": 5
+        },
+        {
+         "words": "11",
+         "at": 41,
+         "gives": "XI",
+         "note": "eleven in Roman numerals is XI"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is at the Paris museum and will head off at around eleven o'clock.",
+     "walkthrough": "The two 'about's do different jobs: the first is the word lost by 'leaving', and the second, like 'in', has LOUV hold the rest.",
+     "definitionFit": "The Sun King, who ruled France for 72 years and built Versailles."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "leaving"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +712,40 @@
     "text": "Harry Callahan's not completely beaten for certain",
     "enumeration": "8"
    },
-   "solution": "ENFORCER"
+   "solution": "ENFORCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harry Callahan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "not completely",
+       "at": 17,
+       "note": "not completely means only part of the words is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beaten for certain",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dirty Harry is not entirely defeated, that much is sure.",
+     "definitionFit": "Clint Eastwood's Dirty Harry is the title character of the 1976 film with this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "completely"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +759,47 @@
     "text": "Candidate's outside broadcast: \"America! America!\"",
     "enumeration": "5"
    },
-   "solution": "OBAMA"
+   "solution": "OBAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Candidate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outside broadcast",
+       "at": 12,
+       "gives": "OB",
+       "note": "OB is the television abbreviation for outside broadcast, a programme made on location"
+      },
+      {
+       "words": "America",
+       "at": 32,
+       "gives": "AM",
+       "note": "AM is one abbreviation for America"
+      },
+      {
+       "words": "America",
+       "at": 41,
+       "gives": "A",
+       "note": "A is another abbreviation for America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician campaigning on location cries out to the nation.",
+     "definitionFit": "Barack was the Democrat who won the 2008 presidential election."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +826,59 @@
     "text": "Tickle ace writer crossing 8/13",
     "enumeration": "5"
    },
-   "solution": "AMUSE"
+   "solution": "AMUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tickle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ace",
+       "at": 7,
+       "gives": "A",
+       "note": "A is the playing-card abbreviation for ace"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "crossing",
+         "at": 18,
+         "note": "crossing means going from one side to the other, so one piece spans another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 11,
+         "gives": "ME",
+         "note": "the writer of the clue calls themself me"
+        },
+        {
+         "words": "8/13",
+         "at": 27,
+         "gives": "US",
+         "note": "the country named at 8 and 13 is abbreviated to US"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a laugh to a brilliant author travelling over America.",
+     "definitionFit": "To tickle someone's fancy is to entertain them or make them laugh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tickle"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +898,75 @@
      }
     ]
    },
-   "solution": "PAXVOBISCUM"
+   "solution": "PAXVOBISCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blessing?",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 39,
+       "note": "following means coming after, so one part is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 49,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new arrangement",
+         "at": 23,
+         "note": "a new arrangement is a fresh ordering, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vox music",
+         "at": 0
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 17,
+           "note": "the first of something is its opening, so take an initial letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "boss's",
+           "at": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a music firm reworks a tune once a parent has approved.",
+     "walkthrough": "'blessing?' is split from 'father's', which looks like its owner; 'new arrangement' is the anagram signal, 'first' takes an initial and 'following' sets the order.",
+     "definitionFit": "Latin for 'peace be with you', words a priest speaks over a congregation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +980,52 @@
     "text": "Ivan the Terrible's links with Wolfe's bonfire contents?",
     "enumeration": "8"
    },
-   "solution": "VANITIES"
+   "solution": "VANITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wolfe's bonfire contents?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the Terrible",
+         "at": 5,
+         "note": "something terrible is in a bad state, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ivan",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "links",
+       "at": 20,
+       "gives": "TIES",
+       "note": "links are bonds or ties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian tsar is connected to what went up in flames in a novel.",
+     "walkthrough": "'the Terrible' looks like part of the tsar's name, but it disorders IVAN into VANI.",
+     "definitionFit": "Tom Wolfe's 1987 novel supplies them as the title's fuel for the fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Terrible"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +1039,48 @@
     "text": "Canada's Atlantic Provinces ideal setting to ditch Queen",
     "enumeration": "6"
    },
-   "solution": "ACADIA"
+   "solution": "ACADIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canada's Atlantic Provinces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to ditch",
+       "at": 42,
+       "note": "to ditch is to throw away, so a letter is discarded"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ideal setting",
+       "at": 28,
+       "gives": "ARCADIA",
+       "note": "Arcadia is the idyllic rural paradise of Greek poetry"
+      },
+      {
+       "words": "Queen",
+       "at": 51,
+       "gives": "R",
+       "note": "R stands for Regina, Latin for queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eastern Canada is the perfect place to abandon the monarchy.",
+     "definitionFit": "The old French colony covered what are now Nova Scotia, New Brunswick and neighbouring land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ditch"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +1094,43 @@
     "text": "Eleventh-century pope using words in the style of British rugby team?",
     "enumeration": "7"
    },
-   "solution": "LEONINE"
+   "solution": "LEONINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the style of British rugby team?",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eleventh-century pope",
+       "at": 0,
+       "gives": "LEO",
+       "note": "Pope Leo IX reigned from 1049 to 1054; this is his name without the number"
+      },
+      {
+       "words": "using words",
+       "at": 22,
+       "gives": "NINE",
+       "note": "the pope's numeral, IX, is spelt out in words rather than written in Roman figures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medieval pontiff talks like a rugby player.",
+     "walkthrough": "The pope is Leo IX; 'using words' says to spell out his numeral.",
+     "definitionFit": "The touring British rugby side is called the Lions, so resembling them is being like a lion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "words"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1144,67 @@
     "text": "Drugs banned from Islamic capital by elected candidate",
     "enumeration": "6"
    },
-   "solution": "MCCAIN"
+   "solution": "MCCAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "candidate",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 34,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "banned from",
+         "at": 6,
+         "note": "banned from means not allowed in, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Islamic capital",
+         "at": 18,
+         "gives": "MECCA",
+         "note": "Mecca is the holiest city, the spiritual capital, of Islam"
+        },
+        {
+         "words": "Drugs",
+         "at": 0,
+         "gives": "E",
+         "note": "E stands for ecstasy, one of the illegal drugs"
+        }
+       ]
+      },
+      {
+       "words": "elected",
+       "at": 37,
+       "gives": "IN",
+       "note": "a politician who has been elected is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newly chosen politician outlaws narcotics in a Muslim city.",
+     "walkthrough": "'banned from' takes the E out of MECCA, leaving MCCA, with IN set 'by' it.",
+     "definitionFit": "John, the Arizona senator, was the Republican nominee for president in 2008."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1218,58 @@
     "text": "Wizard's more aggrieved about church rector",
     "enumeration": "8"
    },
-   "solution": "SORCERER"
+   "solution": "SORCERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one piece surrounds others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more aggrieved",
+       "at": 9,
+       "gives": "SORER",
+       "note": "to be sore is to feel aggrieved, so more aggrieved is sorer"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "church",
+         "at": 30,
+         "gives": "CE",
+         "note": "CE is the abbreviation for the Church of England"
+        },
+        {
+         "words": "rector",
+         "at": 37,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magician is increasingly upset over a clergyman.",
+     "definitionFit": "Someone who practises magic, like Merlin or Prospero."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1283,79 @@
     "text": "Kennedy's right to be worried about Republican leader",
     "enumeration": "6"
    },
-   "solution": "ROBERT"
+   "solution": "ROBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kennedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 10,
+       "gives": "R"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 30,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "worried",
+           "at": 22,
+           "note": "worried means agitated, so letters are stirred up"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to be",
+           "at": 16
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 47,
+           "note": "the leader is the one in front, so take an initial letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Republican",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Democrat has good reason to fear the head of the rival party.",
+     "walkthrough": "'worried' turns TO BE into OBET, which goes 'about' the 'leader' of Republican.",
+     "definitionFit": "The full first name of Bobby, JFK's brother and attorney general."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1369,73 @@
     "text": "Canadian city's not one to get nervous about Daily Mail leaders",
     "enumeration": "8"
    },
-   "solution": "EDMONTON"
+   "solution": "EDMONTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canadian city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 39,
+       "note": "about means around, so one piece surrounds others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to get nervous",
+         "at": 24,
+         "note": "to get nervous is to become jittery, so letters are shaken up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not one",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders",
+         "at": 56,
+         "note": "leaders are those in front, so take the initial letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Daily",
+         "at": 45
+        },
+        {
+         "words": "Mail",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place in Canada stays calm about a British newspaper's editorials.",
+     "walkthrough": "'to get nervous' shakes NOT ONE into EONTON, which goes 'about' DM. Newspaper 'leaders' are editorials, but here they are initials; the Daily Mail is a British tabloid.",
+     "definitionFit": "The capital of Alberta, home of the Oilers ice hockey team."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1449,62 @@
     "text": "One of the 8/13 leaders swapped after Horatio expelled traitor",
     "enumeration": "4"
    },
-   "solution": "OHIO"
+   "solution": "OHIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the 8/13",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "leaders swapped after",
+       "at": 16,
+       "note": "the leaders are the front two letters, which change places once the other step is done"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "expelled",
+         "at": 46,
+         "note": "expelled means thrown out, so some letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Horatio",
+         "at": 38
+        },
+        {
+         "words": "traitor",
+         "at": 55,
+         "gives": "RAT",
+         "note": "a traitor is a rat"
+        }
+       ]
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American region changes its rulers once Horatio has driven out a turncoat.",
+     "walkthrough": "'expelled' leaves HOIO, and 'leaders swapped after' has its first two letters trade places; 'leaders' are not rulers.",
+     "definitionFit": "The American state whose capital is Columbus, a famous election battleground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1518,48 @@
     "text": "Candidate's daughter settled in well in Quebec",
     "enumeration": "5"
    },
-   "solution": "BIDEN"
+   "solution": "BIDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Candidate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "settled in",
+       "at": 21,
+       "note": "to have settled in is to be at home inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "well in Quebec",
+       "at": 32,
+       "gives": "BIEN",
+       "note": "Quebec speaks French, where well is bien"
+      },
+      {
+       "words": "daughter",
+       "at": 12,
+       "gives": "D",
+       "note": "D is the family-tree abbreviation for daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician's child has made a happy home in Canada.",
+     "definitionFit": "Joe, the Delaware senator, was the Democrats' nominee for vice president in 2008."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1573,28 @@
     "text": "VP employed by FBI?",
     "enumeration": "4"
    },
-   "solution": "DICK"
+   "solution": "DICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "VP",
+      "at": 0,
+      "meaning": "the first name of Cheney, American vice president in 2008"
+     },
+     {
+      "text": "employed by FBI?",
+      "at": 3,
+      "meaning": "slang for a detective, the sort of person the Bureau has on its staff"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cheney was George W Bush's vice president, and the same word is slang for a detective such as a federal agent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -432,7 +1614,59 @@
      }
     ]
    },
-   "solution": "NATIVEAMERICANS"
+   "solution": "NATIVEAMERICANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pre-Columbians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to house",
+       "at": 39,
+       "note": "to house is to give shelter, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in order",
+         "at": 30,
+         "note": "in order means put into the right sequence, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maintain caves",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "ruler",
+       "at": 48,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the British ruler when the clue was set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient Americans keep up their caverns so that the chief has somewhere to live.",
+     "walkthrough": "'in order' rearranges MAINTAIN CAVES, and 'to house' puts ER inside.",
+     "definitionFit": "The peoples living in the New World before Columbus landed in 1492."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
+   }
   }
  ]
 }
