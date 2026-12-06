@@ -36,10 +36,8 @@ def due(row):
             if not v.get("solutionFrom") or not v.get("id") or v.get("refused") or not isinstance(s, dict) or not fa.raw_short(s):
                 continue
             name = str(v["solutionFrom"]).split(" leaf ")[0]
-            if not fa.raw_scope(name, v.get("number")):
-                continue
             filed = fa.filed_state(fa.filing_series(paper), v.get("number"))
-            if filed is not None and not filed[0] and not fa.specific_fix_reason(row):
+            if filed is not None and not filed[0] and not fa.specific_fix_reason(row) and fa.raw_scope(name, v.get("number")):
                 return True
     return False
 
