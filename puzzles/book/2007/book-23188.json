@@ -23,6 +23,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +39,29 @@
     "text": "A good deal at the auction sale?",
     "enumeration": "4"
    },
-   "solution": "LOTS"
+   "solution": "LOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good deal",
+      "at": 0,
+      "meaning": "a large amount of something"
+     },
+     {
+      "text": "at the auction sale?",
+      "at": 12,
+      "meaning": "the numbered items that go under the hammer"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Plenty of anything is lots, and the items an auctioneer sells one by one are also lots."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +75,47 @@
     "text": "Helen's mother died in the field",
     "enumeration": "4"
    },
-   "solution": "LEDA"
+   "solution": "LEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helen's mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed within another, as something stands within an enclosure"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the field",
+       "at": 23,
+       "gives": "LEA",
+       "note": "a lea is a poetic word for a meadow"
+      },
+      {
+       "words": "died",
+       "at": 15,
+       "gives": "D",
+       "note": "D is the abbreviation for died in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Helen has lost her mother out in the meadow.",
+     "definitionFit": "In Greek myth Helen of Troy was the daughter of Leda, whom Zeus visited as a swan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -61,10 +126,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Heel producing on inventory",
+    "text": "Heel producing an inventory",
     "enumeration": "4"
    },
-   "solution": "LIST"
+   "solution": "LIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heel",
+      "at": 0,
+      "meaning": "to lean over to one side, as a ship does"
+     },
+     {
+      "text": "an inventory",
+      "at": 15,
+      "meaning": "a written catalogue of items"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A ship that leans over lists, and a catalogue of items is a list."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heel"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +165,41 @@
     "text": "Meat which may be cooked in ovens",
     "enumeration": "7"
    },
-   "solution": "VENISON"
+   "solution": "VENISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "which may be cooked",
+       "at": 5,
+       "note": "cooking transforms raw ingredients, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in ovens",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitchen note about a joint suitable for roasting.",
+     "definitionFit": "The flesh of deer is eaten under this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +213,33 @@
     "text": "A forecaster must look to the heavens",
     "enumeration": "10"
    },
-   "solution": "ASTROLOGER"
+   "solution": "ASTROLOGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A forecaster must look to the heavens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A forecaster must look to the heavens",
+       "at": 0,
+       "note": "it sounds like someone predicting the weather, but this person reads the stars and planets to foretell people's fortunes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who casts horoscopes predicts the future from the positions of stars and planets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forecaster"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +253,49 @@
     "text": "The beauty appears without wrinkles",
     "enumeration": "10"
    },
-   "solution": "COMELINESS"
+   "solution": "COMELINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beauty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "in its old sense of outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appears",
+       "at": 11,
+       "gives": "COMES",
+       "note": "comes, as in comes into view"
+      },
+      {
+       "words": "wrinkles",
+       "at": 27,
+       "gives": "LINES",
+       "note": "lines on the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous person turns up with a perfectly smooth face.",
+     "walkthrough": "'without' seems to take the wrinkles away, but it is the old opposite of 'within': COMES stands outside LINES.",
+     "definitionFit": "Someone comely is attractive to look at, so the quality is their good looks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 7,
@@ -120,7 +309,40 @@
     "text": "Set apart for Easter-egg making",
     "enumeration": "9"
    },
-   "solution": "SEGREGATE"
+   "solution": "SEGREGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set apart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 25,
+       "note": "making is putting together, so the letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Easter-egg",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chocolate has been reserved for springtime treats.",
+     "definitionFit": "To keep one group away from the rest is to separate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -134,7 +356,41 @@
     "text": "Figure refuse should bring money",
     "enumeration": "4"
    },
-   "solution": "CASH"
+   "solution": "CASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Figure",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "refuse",
+       "at": 7,
+       "gives": "ASH",
+       "note": "ash is the waste left after a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saying no to a sum ought to bring in a better payment.",
+     "definitionFit": "Notes and coins are ready funds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "refuse"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +404,40 @@
     "text": "Perfectly happy just to read when camping",
     "enumeration": "9"
    },
-   "solution": "CONTENTED"
+   "solution": "CONTENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfectly happy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just to read",
+       "at": 16,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study or read"
+      },
+      {
+       "words": "when camping",
+       "at": 29,
+       "gives": "TENTED",
+       "note": "housed under canvas is tented"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holidaymaker under canvas needs nothing more than a good book.",
+     "definitionFit": "Someone satisfied with how things are wants nothing more."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +451,11 @@
     "text": "Beginning to absorb the Left",
     "enumeration": "9"
    },
-   "solution": "STARTLING"
+   "solution": "STARTLING",
+   "annotationWithheld": {
+    "why": "Held as 'Beginning to absorb the Left' for STARTLING: STARTING around L uses every word, and the definition (surprising) has been cut off.",
+    "clue": "Beginning to absorb the Left"
+   }
   },
   {
    "number": 10,
@@ -176,7 +469,42 @@
     "text": "Degenerate rock-climber",
     "enumeration": "3"
    },
-   "solution": "ROT"
+   "solution": "ROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Degenerate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "climber",
+       "at": 16,
+       "note": "a climber goes up, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rock",
+       "at": 11,
+       "gives": "TOR",
+       "note": "a tor is a rocky hilltop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer of thoroughly low morals.",
+     "definitionFit": "As verbs, both mean to decay or go to the bad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Degenerate"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,10 +515,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Noservicemen's standard",
+    "text": "No servicemen's standard",
     "enumeration": "4"
    },
-   "solution": "NORM"
+   "solution": "NORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "standard",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "servicemen's",
+       "at": 3,
+       "gives": "RM",
+       "note": "RM stands for the Royal Marines, Britain's seagoing soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flag that does not belong to any of the armed forces.",
+     "definitionFit": "Both are the usual level against which others are measured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +565,29 @@
     "text": "Desert animal",
     "enumeration": "3"
    },
-   "solution": "RAT"
+   "solution": "RAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desert",
+      "at": 0,
+      "meaning": "to abandon one's side or cause"
+     },
+     {
+      "text": "animal",
+      "at": 7,
+      "meaning": "a long-tailed rodent"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rat is to abandon your side, and a rat is a rodent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Desert"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,10 +598,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ahole most may well find sickening",
+    "text": "A hole most may well find sickening",
     "enumeration": "9"
    },
-   "solution": "LOATHSOME"
+   "solution": "LOATHSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sickening",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may well find",
+       "at": 12,
+       "note": "the letters could possibly be found to make something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hole most",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dingy dwelling that would turn nearly everyone's stomach.",
+     "definitionFit": "Both describe something so disgusting that it turns the stomach."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +654,53 @@
      }
     ]
    },
-   "solution": "LENDINGOUT"
+   "solution": "LENDINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporarily providing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "one piece is placed within another"
+      },
+      {
+       "text": "No",
+       "at": 51,
+       "note": "the denial turns the statement round, so it is the other piece that goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hooligan",
+       "at": 26,
+       "gives": "LOUT",
+       "note": "a lout is a rough, badly behaved person"
+      },
+      {
+       "words": "extremity",
+       "at": 40,
+       "gives": "ENDING",
+       "note": "the ending is the furthest point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking whether short-term help is being given to a thug in dire straits.",
+     "walkthrough": "The clue says the hooligan is 'in' the extremity, then 'No' denies it: ENDING goes inside LOUT.",
+     "definitionFit": "Letting someone have a thing that must be given back, as a library does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +714,11 @@
     "text": "Bond",
     "enumeration": "9"
    },
-   "solution": "AGREEMENT"
+   "solution": "AGREEMENT",
+   "annotationWithheld": {
+    "why": "Held as 'Bond' alone for AGREEMENT: cut short; one word and no wordplay or second definition.",
+    "clue": "Bond"
+   }
   },
   {
    "number": 15,
@@ -266,7 +732,43 @@
     "text": "He's lit on a solution to the downfall",
     "enumeration": "9"
    },
-   "solution": "HAILSTONE"
+   "solution": "HAILSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the downfall",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "solution",
+       "at": 14,
+       "note": "a solution is something dissolved or worked out, so the letters are loosened and resettled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He's lit on a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has hit upon a way to prevent disaster.",
+     "walkthrough": "'downfall' looks like ruin, but is something that literally falls down.",
+     "definitionFit": "A pellet of ice that drops from the sky in a storm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downfall"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +782,42 @@
     "text": "A woman writing articles in Spanish and French",
     "enumeration": "4"
    },
-   "solution": "ELLA"
+   "solution": "ELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "writing articles in Spanish",
+       "at": 8,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the', the definite article"
+      },
+      {
+       "words": "French",
+       "at": 40,
+       "gives": "LA",
+       "note": "la is a French word for 'the', the definite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bilingual journalist is contributing pieces to foreign papers.",
+     "walkthrough": "The 'articles' are grammatical ones, words for 'the', not pieces of journalism.",
+     "definitionFit": "A female first name, as of the singer Fitzgerald."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +831,11 @@
     "text": "Merging in",
     "enumeration": "7"
    },
-   "solution": "ENTRAIN"
+   "solution": "ENTRAIN",
+   "annotationWithheld": {
+    "why": "Held as 'Merging in' for ENTRAIN (board a train): cut short; no definition of ENTRAIN and no wordplay for its other letters survive.",
+    "clue": "Merging in"
+   }
   },
   {
    "number": 18,
@@ -308,7 +849,48 @@
     "text": "Need time to-organise the place",
     "enumeration": "7"
    },
-   "solution": "WANTAGE"
+   "solution": "WANTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the place",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to-organise",
+       "at": 10,
+       "note": "organising is putting things in order, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Need",
+       "at": 0,
+       "gives": "WANT",
+       "note": "to want is to need"
+      },
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking for a few spare hours to tidy up.",
+     "definitionFit": "A market town in Oxfordshire, England, so a named place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +904,11 @@
     "text": "Residential areas",
     "enumeration": "7"
    },
-   "solution": "ESTATES"
+   "solution": "ESTATES",
+   "annotationWithheld": {
+    "why": "Held as 'Residential areas' alone for ESTATES: cut short; a bare definition with no wordplay or second definition.",
+    "clue": "Residential areas"
+   }
   },
   {
    "number": 20,
@@ -336,7 +922,11 @@
     "text": "Wooden",
     "enumeration": "4"
    },
-   "solution": "PINE"
+   "solution": "PINE",
+   "annotationWithheld": {
+    "why": "Held as 'Wooden' alone for PINE: cut short; one word giving half a definition and no wordplay or second definition.",
+    "clue": "Wooden"
+   }
   },
   {
    "number": 21,
@@ -350,7 +940,55 @@
     "text": "America backing the prodigal will hold things up",
     "enumeration": "9"
    },
-   "solution": "SUSPENDER"
+   "solution": "SUSPENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will hold things up",
+      "at": 29,
+      "note": "a phrase describing what the thing does, used in place of a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 8,
+         "note": "backing is going backwards, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "America",
+         "at": 0,
+         "gives": "US",
+         "note": "US is the United States"
+        }
+       ]
+      },
+      {
+       "words": "the prodigal",
+       "at": 16,
+       "gives": "SPENDER",
+       "note": "a person who wastes money is a spender"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Washington's support for a spendthrift is going to cause delays.",
+     "walkthrough": "'backing' looks like support but turns US round to SU; 'hold things up' is meant physically.",
+     "definitionFit": "An elastic strap that keeps stockings or socks from falling down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 22,
@@ -364,7 +1002,32 @@
     "text": "Born in Greece —— a Hellene",
     "enumeration": "3"
    },
-   "solution": "NEE"
+   "solution": "NEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Born in Greece —— a Hellene",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Born in Greece —— a Hellene",
+       "at": 0,
+       "note": "the dash is a gap to fill with the French-derived word that introduces a woman's original name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French feminine for 'born', used before a maiden name, completes the sentence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1041,28 @@
     "text": "Dull floor-covering",
     "enumeration": "3"
    },
-   "solution": "MAT"
+   "solution": "MAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0,
+      "meaning": "without shine, as of paint or a photograph"
+     },
+     {
+      "text": "floor-covering",
+      "at": 5,
+      "meaning": "a small rug, such as one by the door"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Mat is a spelling of matt, not shiny, and a mat is a small rug."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -392,7 +1076,43 @@
     "text": "Only some in a guest-house make complaint",
     "enumeration": "4"
    },
-   "solution": "AGUE"
+   "solution": "AGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complaint",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Only some",
+       "at": 0,
+       "note": "Only some says to take a run of letters from inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a guest-house",
+       "at": 13,
+       "gives": "AGUE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few of the lodgers are grumbling about their accommodation.",
+     "walkthrough": "'make' only joins the two halves, so the definition is the noun 'complaint', meaning an illness rather than a grumble.",
+     "definitionFit": "A fever with shivering fits, such as malaria, is a medical ailment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 25,
@@ -406,7 +1126,41 @@
     "text": "Agreed on a cocktail as the non-alcoholic drink",
     "enumeration": "9"
    },
-   "solution": "ORANGEADE"
+   "solution": "ORANGEADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the non-alcoholic drink",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cocktail",
+       "at": 12,
+       "note": "a cocktail is a mixture, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agreed on a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends settle on a mixed drink for the teetotallers.",
+     "definitionFit": "A sweet fruit-flavoured soft beverage, often fizzy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cocktail"
+    }
+   }
   },
   {
    "number": 26,
@@ -420,7 +1174,29 @@
     "text": "Entrance the spectators",
     "enumeration": "4"
    },
-   "solution": "GATE"
+   "solution": "GATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entrance",
+      "at": 0,
+      "meaning": "a way in, through a wall or fence"
+     },
+     {
+      "text": "the spectators",
+      "at": 9,
+      "meaning": "the number of people attending a match"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gate is a way in, and in sport the gate is the crowd that paid to watch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Entrance"
+    }
+   }
   },
   {
    "number": 27,
@@ -431,10 +1207,46 @@
    },
    "length": 4,
    "clue": {
-    "text": "nsubstantial though sound nest",
+    "text": "Insubstantial though sound nest",
     "enumeration": "4"
    },
-   "solution": "AIRY"
+   "solution": "AIRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insubstantial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AIRY",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 21,
+       "note": "sound means what matters is how the word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nest",
+       "at": 27,
+       "gives": "EYRIE",
+       "note": "an eyrie is the nest of an eagle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird's flimsy but reliable home.",
+     "definitionFit": "Something as thin and light as the atmosphere has little substance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 28,
@@ -448,7 +1260,41 @@
     "text": "Having set a spread",
     "enumeration": "4"
    },
-   "solution": "EATS"
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having set a spread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spread",
+       "at": 13,
+       "note": "spreading things out scatters them, so the letters are redistributed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set a",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A host has laid out a feast on the table.",
+     "definitionFit": "Once the table is laid with a feast, food is what you have on it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -462,7 +1308,29 @@
     "text": "A poet's hound",
     "enumeration": "4"
    },
-   "solution": "HUNT"
+   "solution": "HUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poet's",
+      "at": 0,
+      "meaning": "Leigh, the English Romantic poet and friend of Keats"
+     },
+     {
+      "text": "hound",
+      "at": 9,
+      "meaning": "to pursue relentlessly"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Leigh Hunt was an English Romantic poet, and to hunt is to chase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hound"
+    }
+   }
   },
   {
    "number": 30,
@@ -476,7 +1344,43 @@
     "text": "Choose to talk —— they make one cross!",
     "enumeration": "10"
    },
-   "solution": "ELECTORATE"
+   "solution": "ELECTORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they make one cross",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Choose",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "to elect is to pick"
+      },
+      {
+       "words": "to talk",
+       "at": 7,
+       "gives": "ORATE",
+       "note": "to orate is to make a speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chatterboxes who insist on speaking leave everyone irritated.",
+     "walkthrough": "'cross' sounds like annoyed, but it is the X marked on a ballot paper.",
+     "definitionFit": "Voters each mark a single X on the ballot paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   }
  ]
 }
