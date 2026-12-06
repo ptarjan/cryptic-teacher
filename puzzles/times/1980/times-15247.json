@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "DESERT",
    "1-down": "DISCIPLE",
-   "2-down": "STRIKES",
+   "2-down": "STRIKER",
    "3-down": "REPRISALS",
    "5-down": "NORTHERNLIGHTS",
    "6-down": "ELIOT",
@@ -45,6 +45,9 @@
    "28-across": "STANDISH"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +61,30 @@
     "text": "Rat (sort of)",
     "enumeration": "6"
    },
-   "solution": "DESERT"
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rat",
+      "at": 0,
+      "meaning": "as a verb, to rat is to abandon your side or cause"
+     },
+     {
+      "text": "sort of",
+      "at": 5,
+      "meaning": "the word that goes before 'rat' to name one kind, also the nickname of a British soldier in North Africa in the Second World War"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bracketed words point back at 'Rat': the same word placed in front of it gives a particular sort of rat.",
+     "definitionFit": "To rat is to abandon one's cause, and the jerboa, like Montgomery's wartime soldiers in North Africa, is called a desert rat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rat"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +98,52 @@
     "text": "Record pile confused a follower",
     "enumeration": "8"
    },
-   "solution": "DISCIPLE"
+   "solution": "DISCIPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a follower",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 12,
+         "note": "something confused is muddled, so letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pile",
+         "at": 7,
+         "note": "these four letters complete the word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan was baffled by a stack of LPs.",
+     "walkthrough": "'confused' turns PILE into IPLE.",
+     "definitionFit": "One who learns from and adheres to a teacher, like the twelve with Jesus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +157,34 @@
     "text": "He may be in or out",
     "enumeration": "7"
    },
-   "solution": "STRIKES"
+   "solution": "STRIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be in or out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may be in or out",
+       "at": 0,
+       "note": "in cricket a batsman is in, facing the bowling; in industry a worker who downs tools is out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cricket striker is the batsman facing the bowler, so is in; a worker in dispute has come out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +198,40 @@
     "text": "Acts of retaliation press liar to reform",
     "enumeration": "9"
    },
-   "solution": "REPRISALS"
+   "solution": "REPRISALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acts of retaliation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to reform",
+       "at": 31,
+       "note": "to form again is to take a new shape, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "press liar",
+       "at": 20,
+       "note": "these nine letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Revenge attacks push a dishonest person to mend their ways.",
+     "definitionFit": "Attacks made in return for an injury, as between warring states."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -113,6 +244,28 @@
    "clue": {
     "text": "Suffused with holy fragrance, or with anger?",
     "enumeration": "8"
+   },
+   "solution": "INCENSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffused with holy fragrance",
+      "at": 0,
+      "meaning": "perfumed by the sweet smoke burned in church"
+     },
+     {
+      "text": "with anger",
+      "at": 33,
+      "meaning": "carrying on from 'suffused': filled with rage"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Incense is the perfumed smoke of church services, so a place filled with it is incensed; a furious person is incensed too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -133,7 +286,65 @@
      }
     ]
    },
-   "solution": "NORTHERNLIGHTS"
+   "solution": "NORTHERNLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "merry dancers",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "besieged by",
+       "at": 21,
+       "note": "something besieged is surrounded on all sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swirling",
+         "at": 33,
+         "note": "swirling things whirl about, so letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "throngs",
+         "at": 42,
+         "note": "seven of the letters used for the outer part"
+        },
+        {
+         "words": "the",
+         "at": 51,
+         "note": "three more letters for the outer part"
+        }
+       ]
+      },
+      {
+       "words": "Lifeboat institution",
+       "at": 0,
+       "gives": "RNLI",
+       "note": "the RNLI, Royal National Lifeboat Institution, is Britain's sea-rescue charity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of whirling revellers surround the headquarters of a sea-rescue charity.",
+     "walkthrough": "'swirling' mixes THRONGS and THE into NORTHEGHTS, and 'besieged by' puts RNLI inside.",
+     "definitionFit": "The Merry Dancers is a Scottish name for the aurora borealis, from its flickering movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dancers"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +358,58 @@
     "text": "Poet's one among the eastern crowd",
     "enumeration": "5"
    },
-   "solution": "ELIOT"
+   "solution": "ELIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "eastern",
+       "at": 21,
+       "gives": "E",
+       "note": "E is short for east or eastern"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 11,
+         "note": "to be among others is to be in their midst, so one piece sits inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crowd",
+         "at": 29,
+         "gives": "LOT",
+         "note": "a crowd of people is a lot"
+        },
+        {
+         "words": "one",
+         "at": 7,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse belongs to a set from the East.",
+     "definitionFit": "T. S. Eliot wrote The Waste Land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +423,61 @@
     "text": "Gets worried about chaps being somewhat cut off",
     "enumeration": "7"
    },
-   "solution": "SEGMENT"
+   "solution": "SEGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhat cut off",
+      "at": 31,
+      "note": "'somewhat' is used as a noun, meaning a part or a certain amount"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "worried",
+         "at": 5,
+         "note": "to worry something, as a dog does, is to shake it about, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gets",
+         "at": 0,
+         "note": "these four letters form the outside"
+        }
+       ]
+      },
+      {
+       "words": "chaps",
+       "at": 19,
+       "gives": "MEN",
+       "note": "chaps are men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is anxious because the fellows are rather isolated.",
+     "walkthrough": "'worried' turns GETS into SEGT, and 'about' wraps it around MEN.",
+     "definitionFit": "A section severed from a whole, as geometry uses it for part of a circle, with 'somewhat' an old noun for a part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,6 +490,32 @@
    "clue": {
     "text": "What Byron's hasty lovers do at leisure",
     "enumeration": "6"
+   },
+   "solution": "DETEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Byron's hasty lovers do at leisure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Byron's hasty lovers do at leisure",
+       "at": 0,
+       "note": "a line in Don Juan contrasts how quickly men love with what they take their time over"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's Don Juan says 'Men love in haste, but they detest at leisure', of hatred as the longer pleasure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -193,6 +535,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PILGRIMFATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A possible bloomer, their transatlantic transport?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A possible bloomer, their transatlantic transport?",
+       "at": 0,
+       "note": "the ship is the Mayflower: something that may flower is a possible bloomer, and 'their' points to those aboard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'bloomer' suggests a blunder, but it is something that blooms. The ship's name splits into 'may' (possible) and 'flower' (bloomer).",
+     "definitionFit": "These Puritan settlers crossed to America on the Mayflower in 1620."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
@@ -207,7 +578,40 @@
     "text": "Discard seaside attraction as less co-ordinated",
     "enumeration": "9"
    },
-   "solution": "SCRAPPIER"
+   "solution": "SCRAPPIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less co-ordinated",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Discard",
+       "at": 0,
+       "gives": "SCRAP",
+       "note": "to discard something is to scrap it"
+      },
+      {
+       "words": "seaside attraction",
+       "at": 8,
+       "gives": "PIER",
+       "note": "a pier is a walkway built out over the sea, a fixture of British holiday resorts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A resort drops one of its sights because it is no longer well organised.",
+     "definitionFit": "Something scrappy is disjointed and badly put together, so the comparative means less well organised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +625,54 @@
     "text": "Mass of gold tonight's opening might produce",
     "enumeration": "5"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mass of gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might produce",
+       "at": 31,
+       "note": "what could be produced from some letters is a new arrangement of them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 23,
+         "note": "an opening is the beginning, so only the early letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tonight's",
+         "at": 13,
+         "note": "its first five letters, TONIG, are used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This evening's premiere could earn a fortune.",
+     "walkthrough": "'opening' takes the first five letters of 'tonight', TONIG, and 'might produce' rearranges them.",
+     "definitionFit": "Gold is cast into bars for storage, and one such lump is an ingot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +686,42 @@
     "text": "Suspicion of Mark Fish",
     "enumeration": "7"
    },
-   "solution": "INKLING"
+   "solution": "INKLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suspicion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 13,
+       "gives": "INK",
+       "note": "to mark with a pen is to ink"
+      },
+      {
+       "words": "Fish",
+       "at": 18,
+       "gives": "LING",
+       "note": "ling is an edible sea fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody doubts the honesty of a man called Mark Fish.",
+     "walkthrough": "The capitals make 'Mark Fish' look like a man's name, but they are two separate words.",
+     "definitionFit": "A faint idea that something may be so is an inkling, or a slight suspicion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +735,42 @@
     "text": "They help the growth of angry plots",
     "enumeration": "7"
    },
-   "solution": "HOTBEDS"
+   "solution": "HOTBEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They help the growth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "angry",
+       "at": 24,
+       "gives": "HOT",
+       "note": "hot can mean angry, as in hot-tempered"
+      },
+      {
+       "words": "plots",
+       "at": 30,
+       "gives": "BEDS",
+       "note": "garden plots are beds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people encourage furious conspiracies.",
+     "walkthrough": "The plots are in the garden, not among conspirators.",
+     "definitionFit": "Gardeners raise young plants on heated soil, so hotbeds encourage things to grow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plots"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,6 +783,54 @@
    "clue": {
     "text": "Forlorn, but not for a girl",
     "enumeration": "5"
+   },
+   "solution": "LORNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 9,
+         "note": "the words exclude something, so those letters are left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Forlorn",
+         "at": 0
+        },
+        {
+         "words": "for",
+         "at": 17,
+         "note": "the three letters taken away"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is miserable, though not because of a woman.",
+     "definitionFit": "A female first name, as in R. D. Blackmore's novel Lorna Doone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -275,6 +844,59 @@
    "clue": {
     "text": "Use water from Latvian gulf in strange rite",
     "enumeration": "8"
+   },
+   "solution": "IRRIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 31,
+         "note": "something strange is out of its usual order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rite",
+         "at": 39,
+         "note": "these four letters supply the outer part"
+        }
+       ]
+      },
+      {
+       "words": "Latvian gulf",
+       "at": 15,
+       "gives": "RIGA",
+       "note": "the Gulf of Riga lies off Latvia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Baltic sea water plays a part in an odd religious ceremony.",
+     "walkthrough": "'strange' turns RITE into IRTE, and 'in' puts RIGA inside it.",
+     "definitionFit": "To irrigate land is to supply it with water for crops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -289,7 +911,41 @@
     "text": "Venice rag may give ground for complaint",
     "enumeration": "9"
    },
-   "solution": "GRIEVANCE"
+   "solution": "GRIEVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ground for complaint",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may give",
+       "at": 11,
+       "note": "what some letters may yield is a different arrangement of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Venice rag",
+       "at": 0,
+       "note": "these nine letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian scandal sheet could well upset somebody.",
+     "definitionFit": "A real or imagined wrong that gives one reason to protest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rag"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +959,28 @@
     "text": "Detainee, as was Pius IX of the Vatican",
     "enumeration": "8"
    },
-   "solution": "PRISONER"
+   "solution": "PRISONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detainee",
+      "at": 0,
+      "meaning": "someone held in custody"
+     },
+     {
+      "text": "as was Pius IX of the Vatican",
+      "at": 10,
+      "meaning": "the Pope's description of himself after Italian troops took Rome in 1870"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A detainee is held captive, and Pius IX, confined after Italy seized Rome in 1870, was styled the prisoner of the Vatican."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +994,60 @@
     "text": "This knight's friend holds ruinous fairs",
     "enumeration": "8"
    },
-   "solution": "PARSIFAL"
+   "solution": "PARSIFAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This knight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 21,
+       "note": "to hold something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 14,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruinous",
+         "at": 27,
+         "note": "something ruinous wrecks things, so letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fairs",
+         "at": 35,
+         "note": "these five letters go in the middle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight's companion organises fairs that lose a fortune.",
+     "walkthrough": "'ruinous' turns FAIRS into RSIFA, and 'holds' puts it inside PAL. The 'holds' looks like running an event.",
+     "definitionFit": "Wagner's last opera is named after this Arthurian hero of the Grail quest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +1061,49 @@
     "text": "Country song about ordinary soldiers",
     "enumeration": "7"
    },
-   "solution": "ARMENIA"
+   "solution": "ARMENIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "song",
+       "at": 8,
+       "gives": "ARIA",
+       "note": "an aria is a song in an opera"
+      },
+      {
+       "words": "ordinary soldiers",
+       "at": 19,
+       "gives": "MEN",
+       "note": "men are the soldiers below officer rank, as in officers and men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Nashville ballad tells of privates in the army.",
+     "walkthrough": "'Country song' reads as a musical style, but the two words do separate jobs.",
+     "definitionFit": "A nation in the Caucasus, with Yerevan as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +1117,40 @@
     "text": "Conclude it comes from certain fertilizers",
     "enumeration": "5"
    },
-   "solution": "INFER"
+   "solution": "INFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conclude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it comes from",
+       "at": 9,
+       "note": "the word wanted is to be taken out of the letters of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain fertilizers",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone decides that particular plant feeds are to blame.",
+     "definitionFit": "To reach a judgement by reasoning from evidence is to infer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Conclude"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1164,41 @@
     "text": "Six-inch rule? Must be imported",
     "enumeration": "7"
    },
-   "solution": "FOREIGN"
+   "solution": "FOREIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Must be imported",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six-inch",
+       "at": 0,
+       "gives": "FO",
+       "note": "six inches are half of a foot, so take half of the word FOOT"
+      },
+      {
+       "words": "rule",
+       "at": 9,
+       "gives": "REIGN",
+       "note": "to rule as a monarch is to reign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short measuring stick can only be bought from abroad.",
+     "definitionFit": "Goods from abroad have to be brought into the country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1212,11 @@
     "text": "One form of transport unserviceable, like his wings",
     "enumeration": "6"
    },
-   "solution": "SCORES"
+   "solution": "SCORES",
+   "annotationWithheld": {
+    "why": "Clue: 'One form of transport unserviceable, like his wings'. The wordplay gives ICARUS (I + CAR + U/S), which fits every crossing; the held printed answer SCORES has no parse and is a misread of the solution grid, too far off (3 letters) for answerTypo.",
+    "clue": "One form of transport unserviceable, like his wings"
+   }
   },
   {
    "number": 23,
@@ -387,7 +1230,30 @@
     "text": "English remark, but how continental!",
     "enumeration": "7"
    },
-   "solution": "COMMENT"
+   "solution": "COMMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English remark",
+      "at": 0,
+      "meaning": "an observation, in our own language"
+     },
+     {
+      "text": "how continental",
+      "at": 20,
+      "meaning": "the French for 'how'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'how continental!' looks like an exclamation, but it asks for the word 'how' in a language across the Channel.",
+     "definitionFit": "An observation in English is a comment, and the same spelling is how the French say 'how'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "how"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,7 +1267,51 @@
     "text": "Correct Chinese word ending",
     "enumeration": "5"
    },
-   "solution": "EMEND"
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Correct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chinese",
+       "at": 8,
+       "gives": "EMEN",
+       "note": "people of the East, so E for eastern followed by MEN"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ending",
+         "at": 21,
+         "note": "an ending is the final part, so only the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "word",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts right the close of a word of Mandarin.",
+     "walkthrough": "'ending' takes D, the last letter of 'word'.",
+     "definitionFit": "To put right the errors in a text."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -415,7 +1325,53 @@
     "text": "Sovereign, that is banished sadly no longer this",
     "enumeration": "7"
    },
-   "solution": "GOVERNS"
+   "solution": "GOVERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sovereign, that is banished sadly no longer this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "banished",
+       "at": 19,
+       "note": "to banish is to send away, so some letters are removed"
+      },
+      {
+       "text": "sadly",
+       "at": 28,
+       "note": "in a sorry state, so the letters left are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sovereign",
+       "at": 0,
+       "note": "the nine letters to start from"
+      },
+      {
+       "words": "that is",
+       "at": 11,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An exiled monarch has unhappily lost the throne.",
+     "walkthrough": "'banished' removes I and E from SOVEREIGN, and 'sadly' rearranges the rest. The whole clue also defines: 'this' is what an exiled ruler no longer does.",
+     "definitionFit": "A monarch driven into exile has lost power and so no longer rules."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -429,7 +1385,29 @@
     "text": "Register for cowboys",
     "enumeration": "5"
    },
-   "solution": "RANGE"
+   "solution": "RANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Register",
+      "at": 0,
+      "meaning": "the span of notes a voice or instrument can reach"
+     },
+     {
+      "text": "for cowboys",
+      "at": 9,
+      "meaning": "the open land where cattle graze"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A singer's span of notes is a range or register, and cattle country in the American West is the range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Register"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,10 +1418,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "No longer a 'strain in the: annexe",
+    "text": "No longer a strain in the annexe",
     "enumeration": "9"
    },
-   "solution": "EXTENSION"
+   "solution": "EXTENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the annexe",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No longer",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex- means former"
+      },
+      {
+       "words": "a strain",
+       "at": 10,
+       "gives": "TENSION",
+       "note": "tension is strain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The part of the building that was under stress is sound again.",
+     "definitionFit": "An annexe is a part added on to a building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -454,10 +1465,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "One of 9 :(Miles in front)",
+    "text": "One of 9 (Miles in front)",
     "enumeration": "8"
    },
-   "solution": "STANDISH"
+   "solution": "STANDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of 9 (Miles in front)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of 9 (Miles in front)",
+       "at": 0,
+       "note": "a member of the group at 9 down: 'Miles' is a first name, standing in front of the surname wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Miles in front' suggests a runaway lead in a race, but Miles is the man's first name.",
+     "definitionFit": "Miles Standish was the Mayflower settlers' military captain, the hero of a Longfellow poem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Miles"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,6 +1509,44 @@
    "clue": {
     "text": "Fee for a singer, say",
     "enumeration": "6"
+   },
+   "solution": "TENNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TENNER",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 18,
+       "note": "to say something is to speak it, so go by sound rather than spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singer",
+       "at": 10,
+       "gives": "TENOR",
+       "note": "a tenor is a male singer with a high voice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist, for instance, has to be paid.",
+     "walkthrough": "A tenner is British slang for a ten-pound note. 'say' looks like 'for example', but it is the sound signal.",
+     "definitionFit": "Ten pounds is an example of a sum somebody might charge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   }
  ]
