@@ -61,6 +61,16 @@ check("an answer the clue does not hide is still refused", "sits in the middle" 
     apply_solution.check_definitions(hid, {"15-across": "too"}, answers={"15-across": "ALTO"})))
 check("nor does one inside a single word count", "sits in the middle" in "".join(
     apply_solution.check_definitions(hid, {"15-across": "too"}, answers={"15-across": "SONG"})))
+# book-8053 HUNT, answered SUIT: the clue hides a word that differs only in unchecked cells.
+hunt = {**hw, "entries": [{**hw["entries"][0], "length": 4, "position": {"x": 0, "y": 0}, "direction": "across",
+                           "clue": {"text": "Pursuit from which untold arguments spring"}}]}
+hunt_cells = {(0, 0): {"a": 1}, (1, 0): {"a": 1, "b": 1}, (2, 0): {"a": 1}, (3, 0): {"a": 1, "b": 1}}
+hides = lambda ans, **kw: apply_solution.check_hidden(
+    hunt, {"15-across": ans}, {"15-across": "Pursuit"}, hunt_cells, **kw)
+check("a rival hidden word fitting the crossings is refused, named", "hides HUNT" in "".join(hides("SUIT")))
+check("the hidden word itself passes", not hides("HUNT"))
+check("a rival the crossings rule out does not fire", not hides("RACE"))
+check("notHidden lets the answer stand", not hides("SUIT", rejects={"15-across": "HUNT"}))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):

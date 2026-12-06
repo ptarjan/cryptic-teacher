@@ -566,6 +566,47 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out})
 
 
+def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
+    """Answers that a word hidden in the clue would displace, as problems: the clue, outside the definition,
+    hides across a word break a lexicon word of the answer's length that fits every crossing, so the two differ
+    only in unchecked cells (SUIT for "Pursuit from which untold arguments spring", which is HUNT). Over a
+    sample of 658 puzzles it fires on 5 of 18,424 correct answers; `rejects`, entry id -> the hidden word
+    (the fill's "notHidden"), lets such an answer stand. `skip`: entry ids whose answer is already known."""
+    problems, lexicon = [], None
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
+        text = _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", "")))
+        size, at = len(answer), text.find(d) if d else -1
+        if eid in skip or size < 4 or size != entry["length"] or at < 0:
+            continue
+        x, y = entry["position"]["x"], entry["position"]["y"]
+        across = entry["direction"] == "across"
+        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
+        for part in (text[:at], text[at + len(d):]):
+            words = re.findall(r"[a-z]+", part.replace("'", ""))
+            run, starts, n = "".join(words).upper(), set(), 0
+            for w in words:
+                starts.add(n)
+                n += len(w)
+            for k in range(len(run) - size + 1):
+                word = run[k:k + size]
+                # Starting mid-word and running past a word's end: whole words are not hidden.
+                if (word == answer or k in starts or not any(k < b < k + size for b in starts)
+                        or any(c and a != b for a, b, c in zip(word, answer, checked))
+                        or word == normalise((rejects or {}).get(eid) or "")):
+                    continue
+                if lexicon is None:
+                    path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
+                    lexicon = {line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()}
+                if word in lexicon:
+                    problems.append(
+                        f"{eid}: the clue hides {word}, which fits every crossing as well as {answer}. Reparse it "
+                        f"as a hidden word; if {answer} has full wordplay and {word} does not fit the "
+                        f'definition, keep it and add "notHidden": "{word}" to the entry')
+    return problems
+
+
 #: The line the applier prints when it filed a clues-only fill with definitions left blank for an unread
 #: preamble (check_definitions `deferred`): tools/puzzle_worker.sh worker_apply reads the preamble then.
 UNREAD_NOTE = "left to the preamble's reading:"
@@ -800,6 +841,7 @@ def main():
              if isinstance(v, dict) and v.get("from")}
     typos, typo_problems = ({}, []) if waiting is not None else answer_typos(
         puzzle, fill, split_fill(fill)[0])
+    rejects = {eid: v["notHidden"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notHidden")}
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
@@ -814,6 +856,8 @@ def main():
     deferred = [] if waiting is not None else None
     refused = check_definitions(puzzle, defs, middle, deferred, fill)
     rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill) + typo_problems
+    if not misplaced_definitions(puzzle):
+        rest += check_hidden(puzzle, fill, defs, cells, rejects, {*froms, *provenance.printed_answers(puzzle)})
     retry = bool(provenance.model_partial(puzzle))
     left_out = [] if retry else partial_plan(puzzle, rest, refused, middle)
     problems = rest + refused
