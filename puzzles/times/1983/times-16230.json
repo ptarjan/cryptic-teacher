@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BADBLOOD",
    "1-down": "BARROOMS",
@@ -50,6 +50,9 @@
    "23-across": "HALLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,40 @@
      }
     ]
    },
-   "solution": "BADBLOOD"
+   "solution": "BADBLOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill-feeling",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wicked",
+       "at": 0,
+       "gives": "BAD",
+       "note": "wicked means evil, or bad"
+      },
+      {
+       "words": "would-be Crown Jewels thief",
+       "at": 7,
+       "gives": "BLOOD",
+       "note": "Colonel Thomas Blood tried to steal the Crown Jewels from the Tower of London in 1671"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain's attempt on the Tower of London's treasures leaves everyone resentful.",
+     "definitionFit": "Resentment or hostility between people, often from an old quarrel, goes by this phrase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +116,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Chambers ic Inns of Court?",
+    "text": "Chambers in Inns — of Court?",
     "enumeration": "3-5",
     "separators": [
      {
@@ -89,7 +125,35 @@
      }
     ]
    },
-   "solution": "BARROOMS"
+   "solution": "BARROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chambers in Inns — of Court?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chambers in Inns — of Court?",
+       "at": 0,
+       "note": "inns are pubs, with places to drink in, while the Inns of Court are the London societies to which English barristers belong"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Barristers work in chambers and belong collectively to the Bar, so the same words suit a pub's drinking areas and lawyers' premises.",
+     "definitionFit": "Drinkers use such places in pubs, and the Bar is also the barristers' profession."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chambers"
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +167,35 @@
     "text": "Writing desk in USA becomes a couch — some trick!",
     "enumeration": "9"
    },
-   "solution": "DAVENPORT"
+   "solution": "DAVENPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writing desk",
+      "at": 0,
+      "meaning": "a small ornamental piece of furniture for writing at"
+     },
+     {
+      "text": "in USA becomes a couch",
+      "at": 13,
+      "meaning": "Americans use the same word for a large sofa"
+     },
+     {
+      "text": "some trick",
+      "at": 38,
+      "meaning": "the escape from ropes performed by two Victorian stage brothers carries their surname"
+     }
+    ],
+    "explanation": {
+     "surface": "A conjuror in America turns one piece of furniture into another.",
+     "definitionFit": "A davenport is a British writing desk or an American sofa, and the Davenport trick is a Victorian rope escape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trick"
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +209,41 @@
     "text": "Delayed classification of film showing rubber plant's output",
     "enumeration": "5"
    },
-   "solution": "LATEX"
+   "solution": "LATEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubber plant's output",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Delayed",
+       "at": 0,
+       "gives": "LATE",
+       "note": "delayed means behind time, or late"
+      },
+      {
+       "words": "classification of film",
+       "at": 8,
+       "gives": "X",
+       "note": "X was the British film certificate for adults only"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A censor is slow to rate a documentary about a tree's product.",
+     "definitionFit": "This milky fluid is tapped from rubber trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "showing"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +257,40 @@
     "text": "This wind makes her soon dishevelled",
     "enumeration": "7"
    },
-   "solution": "ONSHORE"
+   "solution": "ONSHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dishevelled",
+       "at": 25,
+       "note": "dishevelled means untidy, so letters are left in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her soon",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breeze quickly ruins a woman's hairstyle.",
+     "definitionFit": "It describes a breeze that blows from sea to land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +304,61 @@
     "text": "Sporting tourist gets odds on horse that doesn't finish",
     "enumeration": "6"
    },
-   "solution": "SPONGE"
+   "solution": "SPONGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporting tourist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "odds",
+       "at": 22,
+       "gives": "SP",
+       "note": "SP is the starting price, the final odds on a horse as a race begins"
+      },
+      {
+       "words": "on",
+       "at": 27
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "that doesn't finish",
+         "at": 36,
+         "note": "something that fails to finish lacks its ending, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "horse",
+         "at": 30,
+         "gives": "GEE",
+         "note": "gee, or gee-gee, is a child's word for a horse"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visiting racegoer takes a price on a horse that falls or pulls up.",
+     "walkthrough": "The definition is literary: R. S. Surtees wrote the Victorian comic novel 'Mr Sponge's Sporting Tour'. 'that doesn't finish' cuts GEE to GE.",
+     "definitionFit": "The hunting hero of Surtees's comic novel 'Mr Sponge's Sporting Tour' travels from one host to the next."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "tourist"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +378,43 @@
      }
     ]
    },
-   "solution": "PEWOPENER"
+   "solution": "PEWOPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old verger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "PEW + OPENER",
+     "indicators": [
+      {
+       "text": "provides clue for",
+       "at": 11,
+       "note": "the solution would itself serve as a cryptic clue, so the wordplay works in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piano",
+       "at": 30,
+       "note": "piano is shortened to P in music, and that letter begins the name of a church bench"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired church official helps someone with a crossword.",
+     "walkthrough": "The wordplay works backwards: the answer is itself a cryptic clue for the letter P, short for piano.",
+     "definitionFit": "This church attendant once unlocked private seats for worshippers, as a verger might."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "piano"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +425,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Ii's impracticable either way",
+    "text": "It's impracticable either way",
     "enumeration": "3,2",
     "separators": [
      {
@@ -184,6 +433,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's impracticable",
+      "at": 0,
+      "note": "the phrase describes a plan that cannot be done"
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "either way",
+       "at": 19,
+       "note": "either way means that it reads the same forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's impracticable",
+       "at": 0,
+       "gives": "NOTON",
+       "note": "the phrase describes a plan that cannot be done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whichever method is chosen, the plan will never work.",
+     "definitionFit": "A plan that cannot be carried out is said to be this, in informal British speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -198,7 +484,64 @@
     "text": "Hot article left in river to give out vapour",
     "enumeration": "6"
    },
-   "solution": "EXHALE"
+   "solution": "EXHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to give out vapour",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places some letters inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 20,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hot",
+         "at": 0,
+         "gives": "H",
+         "note": "H is the abbreviation for hot, as on taps"
+        },
+        {
+         "words": "article",
+         "at": 4,
+         "gives": "A",
+         "note": "in grammar 'a' is the indefinite article"
+        },
+        {
+         "words": "left",
+         "at": 12,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heated object abandoned in a stream sends up steam.",
+     "definitionFit": "Breathing out releases moist air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +555,59 @@
     "text": "Bit, suspiciously at first, into mushroom",
     "enumeration": "6"
    },
-   "solution": "MORSEL"
+   "solution": "MORSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 28,
+       "note": "into means one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mushroom",
+       "at": 33,
+       "gives": "MOREL",
+       "note": "the morel is an edible mushroom with a honeycombed cap"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 18,
+         "note": "at first points to the letter that begins a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suspiciously",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wary diner nibbled a fungus.",
+     "walkthrough": "'Bit' looks like a verb, but it is a noun. 'at first' picks the opening S and 'into' puts it inside MOREL.",
+     "definitionFit": "Both mean a small piece, usually of food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bit"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,10 +618,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Boll from the bush, taking off quietly",
+    "text": "Bolt from the bush, taking off quietly",
     "enumeration": "5"
    },
-   "solution": "RIVET"
+   "solution": "RIVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bolt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taking off",
+       "at": 20,
+       "note": "to take something off is to remove it, so a letter is lost here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bush",
+       "at": 10,
+       "gives": "PRIVET",
+       "note": "privet is a bush much used for garden hedges"
+      },
+      {
+       "words": "quietly",
+       "at": 31,
+       "gives": "P",
+       "note": "P is for piano, the musical instruction to play quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashes out of the undergrowth and slips away without a sound.",
+     "walkthrough": "'Bolt' and 'taking off' both suggest running away, but the bolt is a metal fastener and 'taking off' removes the P from PRIVET.",
+     "definitionFit": "Each is a short metal pin used to fasten plates or beams together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bolt"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +683,40 @@
      }
     ]
    },
-   "solution": "STOPWATCH"
+   "solution": "STOPWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timekeeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cease",
+       "at": 14,
+       "gives": "STOP",
+       "note": "to cease is to stop"
+      },
+      {
+       "words": "vigil",
+       "at": 20,
+       "gives": "WATCH",
+       "note": "a vigil is a watch, especially one kept by night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The official with the clock is going to end a long wait.",
+     "definitionFit": "It is a device for timing races, so it keeps time quite literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +730,84 @@
     "text": "Sioux dispersed after Boone inconclusively bungled offensive",
     "enumeration": "9"
    },
-   "solution": "OBNOXIOUS"
+   "solution": "OBNOXIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offensive",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "one part comes later than the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bungled",
+         "at": 43,
+         "note": "something bungled is made a mess of, so letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "inconclusively",
+           "at": 28,
+           "note": "inconclusively means without a conclusion, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Boone",
+           "at": 22
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dispersed",
+         "at": 6,
+         "note": "dispersed means scattered about, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sioux",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Warriors scatter once the frontiersman Daniel Boone has botched an attack on them.",
+     "walkthrough": "'inconclusively' trims Boone to BOON, 'bungled' turns it into OBNO, and 'dispersed' makes XIOUS of Sioux, placed 'after'. 'offensive' looks like the attack but is an adjective.",
+     "definitionFit": "Both describe a person or remark that is highly objectionable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "offensive"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +821,29 @@
     "text": "Jurors accused in Scotland",
     "enumeration": "5"
    },
-   "solution": "PANEL"
+   "solution": "PANEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jurors",
+      "at": 0,
+      "meaning": "the people sworn in together to hear a trial, taken as a group"
+     },
+     {
+      "text": "accused in Scotland",
+      "at": 7,
+      "meaning": "Scots law has its own term for the prisoner or prisoners at the bar"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A jury is a panel of people, and in Scots law the panel is the person on trial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "accused"
+    }
+   }
   },
   {
    "number": 14,
@@ -285,10 +854,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Geologists' system gives now income to East",
+    "text": "Geologists' system gives new income to East",
     "enumeration": "7"
    },
-   "solution": "MIOCENE"
+   "solution": "MIOCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Geologists' system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 25,
+         "note": "new suggests a fresh version, so letters are put into a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "income",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 39,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scheme devised by rock experts brings fresh money to eastern countries.",
+     "definitionFit": "In geology a system is the rock laid down in one period, and this one dates from the middle Tertiary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "system"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +916,77 @@
     "text": "In course of dinner colonel gets tip-top steak",
     "enumeration": "9"
    },
-   "solution": "ENTRECOTE"
+   "solution": "ENTRECOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "steak",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "In places some letters inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course of dinner",
+       "at": 3,
+       "gives": "ENTREE",
+       "note": "an entrée is one course of a formal dinner"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "gets",
+         "at": 28,
+         "note": "gets means one part acquires the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "colonel",
+         "at": 20,
+         "gives": "CO",
+         "note": "a colonel may be a CO, or commanding officer"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "top",
+           "at": 37,
+           "note": "in a down clue the top of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tip",
+           "at": 33
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army officer is served an excellent piece of beef at a meal.",
+     "walkthrough": "Split 'tip-top': the top of 'tip' is T. 'In' puts CO and that T inside ENTREE.",
+     "definitionFit": "It is a boneless cut of beef from between the ribs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tip-top"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +1000,40 @@
     "text": "In France a cruel and ruthless killer",
     "enumeration": "6"
    },
-   "solution": "LANDRU"
+   "solution": "LANDRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "killer",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "In shows that the letters lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "France a cruel and ruthless",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merciless murderer is at large across the Channel.",
+     "walkthrough": "The letters run through 'cruel and ruthless'. The whole clue also describes the man: Henri Landru, guillotined in 1922, murdered a string of women in France.",
+     "definitionFit": "Henri Landru was the French 'Bluebeard', a serial murderer executed in 1922."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +1047,42 @@
     "text": "Note roars produced by echo-sounder",
     "enumeration": "9"
    },
-   "solution": "RESONATOR"
+   "solution": "RESONATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "echo-sounder",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produced",
+       "at": 11,
+       "note": "something produced is manufactured, so letters are worked into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note roars",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Listen to the loud noises coming from a ship's sonar.",
+     "walkthrough": "An echo-sounder is usually a ship's depth-finder; here it is simply a thing that sounds by echoing.",
+     "definitionFit": "A device that vibrates in response to a sound re-echoes it, so it is literally a sounder of echoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +1102,48 @@
      }
     ]
    },
-   "solution": "BLUECHIP"
+   "solution": "BLUECHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "investment",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 8,
+       "note": "has means one part possesses the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Athlete",
+       "at": 0,
+       "gives": "BLUE",
+       "note": "a blue is someone who has represented Oxford or Cambridge University at sport"
+      },
+      {
+       "words": "shot",
+       "at": 12,
+       "gives": "CHIP",
+       "note": "a chip is a short lofted shot in golf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports star tries putting some money into shares.",
+     "definitionFit": "Shares of this type, in a large and reliable company, are considered a safe place for money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +1157,48 @@
     "text": "Interference by Jacques in South Carolina",
     "enumeration": "6"
    },
-   "solution": "STATIC"
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interference",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Carolina",
+       "at": 27,
+       "gives": "SC",
+       "note": "SC is the postal abbreviation for South Carolina"
+      },
+      {
+       "words": "Jacques",
+       "at": 16,
+       "gives": "TATI",
+       "note": "Jacques Tati was the French comic film-maker who played Monsieur Hulot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meddling Frenchman makes a nuisance of himself in an American state.",
+     "definitionFit": "Crackling on a radio or television signal is the kind of interference meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Interference"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1212,35 @@
     "text": "Bard's work not without mistakes in one case",
     "enumeration": "6"
    },
-   "solution": "COMEDY"
+   "solution": "COMEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bard's work not without mistakes in one case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bard's work not without mistakes in one case",
+       "at": 0,
+       "note": "one of Shakespeare's plays has a title that says it consists of errors"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shakespeare wrote many plays of this type, but only one has mistakes in its title: 'The Comedy of Errors'.",
+     "definitionFit": "Several Shakespeare plays belong to this genre, and one is titled as being 'of Errors'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,10 +1251,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "By which sun is hidden as in polar storm \"?",
+    "text": "By which sun is hidden as in polar storm",
     "enumeration": "7"
    },
-   "solution": "PARASOL"
+   "solution": "PARASOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By which sun is hidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "storm",
+         "at": 35,
+         "note": "a storm throws things about, so letters are tossed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "polar",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "as",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arctic blizzards are blotting out the daylight.",
+     "walkthrough": "'storm' rearranges POLAR into PAROL, and 'in' puts AS inside it.",
+     "definitionFit": "This light umbrella shades its holder from the sun's rays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "storm"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1319,48 @@
     "text": "Fish variety of Yorkshire cake for dog to gnaw",
     "enumeration": "7"
    },
-   "solution": "POMFRET"
+   "solution": "POMFRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "an edible sea fish, found in the Pacific and Indian Oceans"
+     },
+     {
+      "text": "variety of Yorkshire cake",
+      "at": 5,
+      "meaning": "a round flat liquorice sweet made in Pontefract, a Yorkshire town"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dog",
+       "at": 35,
+       "gives": "POM",
+       "note": "a Pom is a Pomeranian, a small dog"
+      },
+      {
+       "words": "gnaw",
+       "at": 42,
+       "gives": "FRET",
+       "note": "to fret is to gnaw or wear away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seafood-flavoured northern cake is given to a pet to chew.",
+     "walkthrough": "There are two definitions as well as wordplay. A Pomfret cake, or Pontefract cake, is a liquorice sweet named after a Yorkshire town.",
+     "definitionFit": "The pomfret is an edible sea fish, and a Pomfret cake is liquorice from Pontefract in Yorkshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1374,61 @@
     "text": "Agreed with that man in last month's return",
     "enumeration": "6"
    },
-   "solution": "CHIMED"
+   "solution": "CHIMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 37,
+         "note": "a return is a journey back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last month's",
+         "at": 24,
+         "gives": "DEC",
+         "note": "the last month of the year is December, shortened to Dec"
+        }
+       ]
+      },
+      {
+       "words": "that man",
+       "at": 12,
+       "gives": "HIM",
+       "note": "that man is him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone accepted what a fellow put on his recent tax form.",
+     "walkthrough": "'last month' is the last of the year, not the one just gone. 'return' turns DEC into CED, and 'in' puts HIM inside.",
+     "definitionFit": "Things that were in harmony or accord did this, as bells do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1442,50 @@
     "text": "Henry joins the French orchestra",
     "enumeration": "5"
    },
-   "solution": "HALLE"
+   "solution": "HALLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "orchestra",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 6,
+       "note": "joins means that one part is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "HAL",
+       "note": "Hal is a familiar form of Henry, as with Shakespeare's Prince Hal"
+      },
+      {
+       "words": "the French",
+       "at": 12,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "spelling": "HALLÉ",
+    "explanation": {
+     "surface": "A musician called Henry gets a job playing in Paris.",
+     "walkthrough": "'French' belongs with 'the', not with 'orchestra': the orchestra is English, based in Manchester.",
+     "definitionFit": "The Hallé is the symphony orchestra of Manchester, founded by Charles Hallé in 1858."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1499,47 @@
     "text": "See one about in the river",
     "enumeration": "5"
    },
-   "solution": "LOIRE"
+   "solution": "LOIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "RE",
+       "note": "re means about, or concerning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look, somebody is splashing around in the water.",
+     "definitionFit": "It is the longest river in France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -459,10 +1550,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "At a loss lor words mother acquires fortune",
+    "text": "At a loss for words mother acquires fortune",
     "enumeration": "9"
    },
-   "solution": "MUMCHANCE"
+   "solution": "MUMCHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At a loss for words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "acquires",
+       "at": 27,
+       "note": "acquires means one part gains the other next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother",
+       "at": 20,
+       "gives": "MUM",
+       "note": "mum is a British word for mother"
+      },
+      {
+       "words": "fortune",
+       "at": 36,
+       "gives": "CHANCE",
+       "note": "fortune here is luck, or chance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is struck speechless on coming into a great deal of money.",
+     "definitionFit": "It is an old word for silent or tongue-tied."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fortune"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1608,45 @@
     "text": "Being endlessly kind",
     "enumeration": "5"
    },
-   "solution": "HUMAN"
+   "solution": "HUMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 6,
+       "note": "endlessly means without an end, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kind",
+       "at": 16,
+       "gives": "HUMANE",
+       "note": "kind means compassionate, or humane"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never stops showing goodwill.",
+     "definitionFit": "A person is one such creature, and the word stands alone as a noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Being"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,7 +1657,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tom finally gels a choice of foreign articles from this firm",
+    "text": "Tom finally gets a choice of foreign articles from this firm",
     "enumeration": "4-5",
     "separators": [
      {
@@ -496,7 +1666,64 @@
      }
     ]
    },
-   "solution": "MAILORDER"
+   "solution": "MAILORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this firm",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 12,
+       "note": "gets means one part acquires what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 4,
+         "note": "finally points to the letter at the finish of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "choice of foreign articles",
+       "at": 19,
+       "gives": "ILORDER",
+       "note": "articles are words for 'the': Italian il or German der"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a long wait, a shopper can pick imported goods from a company.",
+     "walkthrough": "The 'articles' look like imported goods, but they are grammatical: the choice is 'il or der'. 'finally' takes the last letter of Tom.",
+     "definitionFit": "A firm of this type sells goods from a catalogue and posts them to customers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1737,29 @@
     "text": "Lucifer — a suitable opponent",
     "enumeration": "5"
    },
-   "solution": "MATCH"
+   "solution": "MATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lucifer",
+      "at": 0,
+      "meaning": "a lucifer is an old name for a thing struck to make a flame"
+     },
+     {
+      "text": "a suitable opponent",
+      "at": 10,
+      "meaning": "a rival who is one's equal in a contest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A lucifer was an early friction match, and an opponent who is your equal is your match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lucifer"
+    }
+   }
   },
   {
    "number": 29,
@@ -524,7 +1773,41 @@
     "text": "Letter-writer to show increasing profundity",
     "enumeration": "6"
    },
-   "solution": "DEEPEN"
+   "solution": "DEEPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to show increasing profundity",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Letter",
+       "at": 0,
+       "gives": "DEE",
+       "note": "dee is the name of the letter D spelt out"
+      },
+      {
+       "words": "writer",
+       "at": 7,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A correspondent is about to produce ever wiser thoughts.",
+     "definitionFit": "Profundity is depth, so gaining more of it is becoming less shallow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Letter"
+    }
+   }
   },
   {
    "number": 30,
@@ -535,7 +1818,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Shor cut with point-to-point huntsmans' accessory",
+    "text": "Short cut with point-to-point huntsmans' accessory",
     "enumeration": "4,4",
     "separators": [
      {
@@ -544,7 +1827,43 @@
      }
     ]
    },
-   "solution": "ETONCROP"
+   "solution": "ETONCROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point-to-point",
+       "at": 15,
+       "gives": "ETON",
+       "note": "E and N are compass points, with 'to' written between them"
+      },
+      {
+       "words": "huntsmans' accessory",
+       "at": 30,
+       "gives": "CROP",
+       "note": "a hunting crop is the short whip a rider carries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider equipped for an amateur steeplechase takes a quicker route.",
+     "walkthrough": "A point-to-point is a British amateur steeplechase, but here it goes from one compass point to another. The 'cut' is a haircut.",
+     "definitionFit": "It was a very short, boyish haircut for women, fashionable in the 1920s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   }
  ]
 }
