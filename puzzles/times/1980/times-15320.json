@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "3-down": "TOGETHER",
    "4-down": "UNOFFICIAL",
@@ -42,6 +42,9 @@
    "27-across": "OPENSESAME"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +57,31 @@
    "clue": {
     "text": "Penny's back with this defence",
     "enumeration": "10"
+   },
+   "solution": "PORTCULLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Penny's back with this",
+      "at": 0,
+      "meaning": "the back of the British decimal penny showed a crowned castle grating"
+     },
+     {
+      "text": "defence",
+      "at": 23,
+      "meaning": "a grating dropped to block a castle gateway against attackers"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone called Penny has returned, bringing a defence.",
+     "definitionFit": "The British one penny coin carried a crowned castle grating on its reverse side, and the grating itself was lowered to protect a gateway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -67,6 +95,11 @@
    "clue": {
     "text": "Dorian went mad for this matchless lady",
     "enumeration": "6"
+   },
+   "solution": "ORIANA",
+   "annotationWithheld": {
+    "why": "Held, and confirmed by the scan, as 'Dorian went mad for this matchless lady': the matchless Oriana fits the definition and every crossing, but 'Dorian went mad' gives no A for D, so the wordplay does not build the answer.",
+    "clue": "Dorian went mad for this matchless lady"
    }
   },
   {
@@ -78,10 +111,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Tristan, Isclde — why he went to Ireland — how they returned",
+    "text": "Tristan, Isolde — why he went to Ireland — how they returned",
     "enumeration": "8"
    },
-   "solution": "TOGETHER"
+   "solution": "TOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how they returned",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TO GET HER",
+     "parts": [
+      {
+       "words": "Tristan, Isolde — why he went to Ireland",
+       "at": 0,
+       "note": "in the legend Tristan sails to Ireland to fetch Isolde as a bride for King Mark: state that purpose in three short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A summary of the legend of Tristan's voyage to bring Isolde back from Ireland.",
+     "definitionFit": "Tristan and Isolde sailed back on the same ship, in each other's company."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -92,10 +152,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Unkempt … blows An English ___ rose\" (Brooke)",
+    "text": "\"Unkempt … blows An English ___ rose\" (Brooke)",
     "enumeration": "10"
    },
-   "solution": "UNOFFICIAL"
+   "solution": "UNOFFICIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Unkempt … blows An English ___ rose\" (Brooke)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Unkempt … blows An English ___ rose\" (Brooke)",
+       "at": 0,
+       "note": "a quotation to complete, from Rupert Brooke's 'The Old Vicarage, Grantchester': the missing adjective describes a wild flower that nobody authorised"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rupert Brooke's poem about Grantchester uses this adjective for the hedgerow flower, as against the regimented tulips of Berlin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -109,7 +194,48 @@
     "text": "Climbing these, left snakes below",
     "enumeration": "7"
    },
-   "solution": "LADDERS"
+   "solution": "LADDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climbing these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "below",
+       "at": 28,
+       "note": "in a down entry, this says one part stands underneath another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "left",
+       "at": 16,
+       "gives": "L"
+      },
+      {
+       "words": "snakes",
+       "at": 21,
+       "gives": "ADDERS",
+       "note": "adders are venomous snakes, the only ones in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber leaves the snakes behind on the ground.",
+     "walkthrough": "'below' sets ADDERS under L. The whole clue also evokes the board game where players climb one thing and slide down the other.",
+     "definitionFit": "They are rungs-and-rails equipment that people go up, as in the board game with snakes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,7 +249,49 @@
     "text": "Refuse 100 in all",
     "enumeration": "4"
    },
-   "solution": "SCUM"
+   "solution": "SCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all",
+       "at": 14,
+       "gives": "SUM",
+       "note": "the sum is the total, everything taken together"
+      },
+      {
+       "words": "100",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns down a hundred of something altogether.",
+     "walkthrough": "'Refuse' reads as the verb 'decline', but it is the noun meaning rubbish. 'in' puts C inside SUM.",
+     "definitionFit": "As a noun, it is worthless waste matter, like the dirty layer skimmed off a liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +305,34 @@
     "text": "Snappy opening",
     "enumeration": "8"
    },
-   "solution": "APERTURE"
+   "solution": "APERTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snappy opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snappy opening",
+       "at": 0,
+       "note": "take 'snappy' as 'to do with snaps', meaning photographs: what opens to let in the light?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the gap in a camera lens that admits light when a photograph is taken."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Snappy"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +346,30 @@
     "text": "Trust lawyer's costs for this require it",
     "enumeration": "10"
    },
-   "solution": "SETTLEMENT"
+   "solution": "SETTLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trust",
+      "at": 0,
+      "meaning": "in law, an arrangement by which property is held for someone's benefit"
+     },
+     {
+      "text": "lawyer's costs for this require it",
+      "at": 6,
+      "meaning": "a lawyer's bill needs to be paid"
+     }
+    ],
+    "explanation": {
+     "surface": "One may rely on a lawyer's fees to be needed.",
+     "definitionFit": "In law it is property placed with trustees; it is also the payment of a bill, such as the fee for drawing one up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trust"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,6 +382,48 @@
    "clue": {
     "text": "Aged king holds up two",
     "enumeration": "6"
+   },
+   "solution": "COUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "two",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 10,
+       "note": "to hold is to contain, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aged king",
+       "at": 0,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry monarch of the nursery rhyme"
+      },
+      {
+       "words": "up",
+       "at": 16,
+       "gives": "UP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch raises a pair of something.",
+     "walkthrough": "'holds up' reads as one verb, but splits: 'holds' puts UP, as written, inside COLE.",
+     "definitionFit": "A pair of people or things makes one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -177,6 +437,29 @@
    "clue": {
     "text": "D'ye ken The Hound at New Forest Edge?",
     "enumeration": "8"
+   },
+   "solution": "RINGWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "D'ye ken The Hound",
+      "at": 0,
+      "meaning": "the hunting song 'D'ye ken John Peel' names John Peel's hounds"
+     },
+     {
+      "text": "at New Forest Edge",
+      "at": 19,
+      "meaning": "a Hampshire market town on the border of the New Forest, in southern England"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks whether you know a hound, or perhaps a pub called The Hound, beside the New Forest.",
+     "definitionFit": "It is one of John Peel's pack named in the hunting song, and a Hampshire town on the western border of the New Forest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,7 +474,59 @@
     "text": "Mild curse about come-back of US politician",
     "enumeration": "8"
    },
-   "solution": "DEMOCRAT"
+   "solution": "DEMOCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US politician",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mild curse",
+       "at": 0,
+       "gives": "DRAT",
+       "note": "drat is a gentle exclamation of annoyance"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "back says the letters it points at run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "come",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Muttering goes round as an American politician returns to the scene.",
+     "walkthrough": "'come-back' has to be split: 'back' turns COME into EMOC, and 'about' wraps DRAT around it.",
+     "definitionFit": "A member of one of America's two main parties, such as Jimmy Carter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "come-back"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,6 +539,29 @@
    "clue": {
     "text": "Mess menu item",
     "enumeration": "4"
+   },
+   "solution": "HASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mess",
+      "at": 0,
+      "meaning": "a jumble or a botched job"
+     },
+     {
+      "text": "menu item",
+      "at": 5,
+      "meaning": "a dish of chopped meat and potato, fried up together"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a botched job, as in making one of something, and a dish of chopped reheated meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mess"
+    }
    }
   },
   {
@@ -217,6 +575,33 @@
    "clue": {
     "text": "One of only two in the whole world",
     "enumeration": "10"
+   },
+   "solution": "HEMISPHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of only two in the whole world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of only two in the whole world",
+       "at": 0,
+       "note": "it suggests a great rarity, but take it literally: the globe divides into just two of these"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The globe divides into two halves, such as northern and southern, and this is either of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "only"
+    }
    }
   },
   {
@@ -231,7 +616,40 @@
     "text": "Lacking the will to rule, Sire? Could be",
     "enumeration": "10"
    },
-   "solution": "IRRESOLUTE"
+   "solution": "IRRESOLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking the will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Could be",
+       "at": 32,
+       "note": "what might be something else is open to being rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to rule, Sire",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courtier delicately asks a king if he no longer wants to reign.",
+     "walkthrough": "The definition stops at 'will': 'to rule, Sire' is the anagram material, and 'Could be' is the signal.",
+     "definitionFit": "Someone who wavers and cannot decide has no firmness of purpose."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -245,7 +663,68 @@
     "text": "Puts up key — medley of sound is amazing!",
     "enumeration": "10"
    },
-   "solution": "STUPENDOUS"
+   "solution": "STUPENDOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "amazing",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, up means the letters climb the column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Puts",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "key",
+       "at": 8,
+       "gives": "E",
+       "note": "E is one of the musical keys"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "medley of",
+         "at": 14,
+         "note": "a medley is a mixture, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sound",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Raising the pitch produces a wonderful mixture of sounds.",
+     "walkthrough": "'up' turns PUTS into STUP, and 'medley of' rearranges SOUND into NDOUS.",
+     "definitionFit": "Something astonishing in size or quality leaves people stunned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +738,62 @@
     "text": "It made Egyptian cattle turn queer, before downfall",
     "enumeration": "7"
    },
-   "solution": "MURRAIN"
+   "solution": "MURRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It made Egyptian cattle",
+      "at": 0,
+      "note": "this stretch runs on into 'turn queer' to describe the biblical plague that struck Egypt's livestock"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 36,
+       "note": "one part comes in front of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 24,
+         "note": "to turn something is to face it the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "queer",
+         "at": 29,
+         "gives": "RUM",
+         "note": "rum is an old-fashioned British word for odd"
+        }
+       ]
+      },
+      {
+       "words": "downfall",
+       "at": 43,
+       "gives": "RAIN",
+       "note": "rain is what falls down from the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sickened Egypt's herds before the country's ruin.",
+     "walkthrough": "'turn' makes RUM into MUR, set 'before' RAIN. The definition reads on through 'turn queer': Exodus's fifth plague made the cattle sick.",
+     "definitionFit": "The fifth plague of Egypt in Exodus was this cattle disease."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "downfall"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,10 +804,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "May Horace have had this twitch in ' this style of writing?",
+    "text": "May Horace have had this twitch in this style of writing?",
     "enumeration": "8"
    },
-   "solution": "ROMANTIC"
+   "solution": "ROMANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this style of writing",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ROMAN TIC",
+     "parts": [
+      {
+       "words": "May Horace have had this twitch",
+       "at": 0,
+       "note": "Horace was a poet of ancient Rome, so name a twitch by his nationality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did the poet Horace have a nervous mannerism in the way he wrote?",
+     "definitionFit": "It describes the literature of Wordsworth, Keats and Byron, full of feeling and imagination."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -284,10 +846,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Point raised by Army Corps in r&this court 17.",
+    "text": "Point raised by Army Corps in this court",
     "enumeration": "7"
    },
-   "solution": "SUPREME"
+   "solution": "SUPREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this court",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is for south, a point of the compass"
+      },
+      {
+       "words": "raised",
+       "at": 6,
+       "gives": "UP",
+       "note": "something raised is up"
+      },
+      {
+       "words": "Army Corps",
+       "at": 16,
+       "gives": "REME",
+       "note": "REME is the Royal Electrical and Mechanical Engineers, a British Army corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The military makes an argument during a legal hearing.",
+     "definitionFit": "The highest law court in a country, as in the USA, has this adjective in its title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +903,29 @@
     "text": "Perpetual motion makes us so uneasy",
     "enumeration": "8"
    },
-   "solution": "RESTLESS"
+   "solution": "RESTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perpetual motion makes us so",
+      "at": 0,
+      "meaning": "anyone who never stops moving gets no pause or repose"
+     },
+     {
+      "text": "uneasy",
+      "at": 29,
+      "meaning": "fidgety or anxious"
+     }
+    ],
+    "explanation": {
+     "surface": "The thought of never-ending movement is unsettling.",
+     "definitionFit": "Never stopping leaves us without repose, and the word also means fidgety or anxious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -315,7 +939,58 @@
     "text": "Day before wild clan entered area surrounded by foreigners",
     "enumeration": "7"
    },
-   "solution": "ENCLAVE"
+   "solution": "ENCLAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "area surrounded by foreigners",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entered",
+       "at": 21,
+       "note": "to enter is to go inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Day before",
+       "at": 0,
+       "gives": "EVE",
+       "note": "an eve is the day before an event, as with Christmas"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 11,
+         "note": "wild means out of control, so letters run loose in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clan",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty-four hours before a savage tribe marched in, foreigners encircled the place.",
+     "walkthrough": "'wild' rearranges CLAN into NCLA, which 'entered' puts inside EVE.",
+     "definitionFit": "It is a piece of territory enclosed on every side by another country's land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -328,6 +1003,33 @@
    "clue": {
     "text": "An occasional Homeric failing",
     "enumeration": "10"
+   },
+   "solution": "SOMNOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An occasional Homeric failing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An occasional Homeric failing",
+       "at": 0,
+       "note": "'even Homer sometimes nods' is the proverb, from Horace: what does nodding show?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lapse now and then in the Greek epics.",
+     "definitionFit": "The proverb says even Homer sometimes nods, and nodding off is drowsiness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -342,7 +1044,29 @@
     "text": "Exact replica of a roasting device",
     "enumeration": "4"
    },
-   "solution": "SPIT"
+   "solution": "SPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exact replica",
+      "at": 0,
+      "meaning": "a perfect likeness, as a child may be of a parent"
+     },
+     {
+      "text": "roasting device",
+      "at": 19,
+      "meaning": "a rotating rod that holds meat over a fire"
+     }
+    ],
+    "explanation": {
+     "surface": "A perfect copy of a piece of kitchen equipment.",
+     "definitionFit": "The dead likeness of someone is called this, as is the turning rod that holds meat over a fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -353,10 +1077,40 @@
    },
    "length": 6,
    "clue": {
-    "text": "Place for a new partner this of purpose 13",
+    "text": "Place for a new partner (this of purpose 13)",
     "enumeration": "6"
    },
-   "solution": "INFIRM"
+   "solution": "INFIRM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this of purpose 13",
+      "at": 25,
+      "note": "13 stands for the answer at 13 across, and this word fills the place of 'this' in the phrase"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN FIRM",
+     "parts": [
+      {
+       "words": "Place for a new partner",
+       "at": 0,
+       "note": "someone newly made a partner belongs inside a business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opening for a fresh associate, with an odd aside about a number.",
+     "walkthrough": "13 is IRRESOLUTE. Lady Macbeth's 'Infirm of purpose!', said to her husband when he falters, means just that.",
+     "definitionFit": "Followed by 'of purpose', it is Lady Macbeth's rebuke for being weak-willed, the sense of 13 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "partner"
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1124,31 @@
     "text": "Finger trouble (for an art-supporter?)",
     "enumeration": "8"
    },
-   "solution": "HANGNAIL"
+   "solution": "HANGNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finger trouble",
+      "at": 0,
+      "meaning": "a sore strip of torn skin at the side of a fingertip"
+     },
+     {
+      "text": "for an art-supporter",
+      "at": 16,
+      "meaning": "a picture on a wall is supported by a metal spike"
+     }
+    ],
+    "explanation": {
+     "surface": "A patron of the arts has a sore finger.",
+     "definitionFit": "It is torn skin beside a fingertip, and whimsically the spike on which a picture is put up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "art-supporter"
+    }
+   }
   },
   {
    "number": 24,
@@ -381,10 +1159,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Given a right number, Florence 'is on it",
+    "text": "Given a right number, Florence is on it",
     "enumeration": "4"
    },
-   "solution": "ARNO"
+   "solution": "ARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Florence is on it",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      },
+      {
+       "words": "number",
+       "at": 14,
+       "gives": "NO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give Florence the correct telephone number and she gets straight to work.",
+     "walkthrough": "Florence looks like a person on the telephone; it is the Italian city, and 'on it' means on its river.",
+     "definitionFit": "The Italian city of Florence stands on this Tuscan river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Florence"
+    }
+   }
   },
   {
    "number": 25,
@@ -398,7 +1214,48 @@
     "text": "Lack of capital cover by oil-exporters inter alia",
     "enumeration": "8"
    },
-   "solution": "ALOPECIA"
+   "solution": "ALOPECIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lack of capital cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inter",
+       "at": 39,
+       "note": "inter is Latin for among or between, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alia",
+       "at": 45
+      },
+      {
+       "words": "oil-exporters",
+       "at": 25,
+       "gives": "OPEC",
+       "note": "OPEC is the Organization of the Petroleum Exporting Countries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oil states and others have too little money to back them.",
+     "walkthrough": "'capital' means 'of the head', so the missing cover is hair. 'inter' puts OPEC inside ALIA.",
+     "definitionFit": "Capital can mean of the head, and baldness is the loss of the hair that covers it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 26,
@@ -412,7 +1269,42 @@
     "text": "Painter isn't out to portray fruit",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Painter",
+       "at": 0,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "isn't out",
+       "at": 8,
+       "gives": "ISIN",
+       "note": "whoever isn't out is in: the two words run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has no intention of doing a still life.",
+     "walkthrough": "'out' looks like an anagram signal for ISN'T, but the letters do not fit: 'isn't out' simply means 'is in'.",
+     "definitionFit": "It is a dried grape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 27,
@@ -423,7 +1315,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Frank goes to oil-plant, secret means of access 14, 6-",
+    "text": "Frank goes to oil-plant, secret means of access",
     "enumeration": "4,6",
     "separators": [
      {
@@ -432,7 +1324,49 @@
      }
     ]
    },
-   "solution": "OPENSESAME"
+   "solution": "OPENSESAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secret means of access",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 6,
+       "note": "one part moves up to join on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Frank",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "to be frank is to be open and candid"
+      },
+      {
+       "words": "oil-plant",
+       "at": 14,
+       "gives": "SESAME",
+       "note": "sesame is a plant grown for the oil in its seeds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Frank visits a refinery by a hidden way in.",
+     "walkthrough": "Frank is an adjective, not a man, and the oil-plant grows in a field. 'goes to' joins the two.",
+     "definitionFit": "Ali Baba overheard these magic words, which unlocked the thieves' cave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
+   }
   }
  ]
 }
