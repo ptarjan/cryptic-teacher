@@ -582,55 +582,72 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "With an empty stomach",
-       "note": "SHE is emptied of her middle letter, leaving S and E"
-      },
-      {
-       "text": "trimmed",
-       "note": "NAKED loses its last letter"
-      }
-     ],
      "parts": [
       {
        "op": "container",
        "indicators": [
         {
          "text": "eats",
+         "at": 37,
          "note": "what is eaten ends up inside the eater"
         }
        ],
        "parts": [
         {
-         "words": "she",
-         "gives": "SE",
-         "note": "SHE with its middle removed"
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "With an empty stomach",
+           "at": 0,
+           "note": "an empty stomach is a hollow middle, so only the outside letters stay"
+          }
+         ],
+         "parts": [
+          {
+           "words": "she",
+           "at": 23
+          }
+         ]
         },
         {
-         "words": "plain",
-         "gives": "NAKE",
-         "note": "naked = plain, unadorned, trimmed to NAKE"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "trimmed",
+           "at": 48,
+           "note": "something trimmed has had a bit cut off, here its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "plain",
+           "at": 42,
+           "gives": "NAKED",
+           "note": "naked means plain, as in the naked truth"
+          },
+          {
+           "gives": "D"
+          }
+         ]
         }
        ]
       },
       {
        "words": "of course",
+       "at": 27,
        "gives": "YES",
-       "note": "of course = yes"
+       "note": "of course is a way of saying yes"
       }
      ]
     },
     "explanation": {
-     "surface": "A hungry woman eats plain food on a bread roll.",
-     "walkthrough": "The roll is of dice, not bread: snake eyes is two ones thrown together.",
-     "definitionFit": "Snake eyes is the throw of two dice both showing one."
+     "surface": "A hungry woman naturally eats plain, trimmed sandwiches.",
+     "definitionFit": "It is a dice throw of two, a single spot showing on each die."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "roll"
+     "misdirectedWord": "ones"
     }
    }
   },

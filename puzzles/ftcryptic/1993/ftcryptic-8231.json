@@ -676,61 +676,66 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "cycling",
      "indicators": [
       {
        "text": "inverted",
        "at": 34,
-       "note": "inverted means turned over, so the two pieces are taken in the opposite order to the clue"
+       "note": "inverted means turned about, so what comes first is moved to the end"
       }
      ],
      "parts": [
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "topped",
-         "at": 12,
-         "note": "to top something is to cut off its head, so the opening letter goes"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "baby",
-         "at": 6,
-         "gives": "BABY"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "tailed",
+           "at": 23,
+           "note": "to tail something is to cut off its end, so a closing letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Small",
+           "at": 0,
+           "note": "taken as written"
+          },
+          {
+           "gives": "L"
+          }
+         ]
         },
         {
-         "gives": "B"
-        }
-       ]
-      },
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "tailed",
-         "at": 23,
-         "note": "to tail something is to cut off its end, so the closing letter goes"
-        }
-       ],
-       "parts": [
-        {
-         "words": "Small",
-         "at": 0,
-         "gives": "SMALL"
-        },
-        {
-         "gives": "L"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "topped",
+           "at": 12,
+           "note": "to top something is to cut off its head, so an opening letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "baby",
+           "at": 6,
+           "note": "taken as written"
+          },
+          {
+           "gives": "B"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A tiny infant is cut at both ends and turned upside down, which is dreadful.",
-     "walkthrough": "'topped' drops B from BABY leaving ABY, 'tailed' drops L from SMALL leaving SMAL, and 'inverted' puts ABY before SMAL.",
-     "definitionFit": "Abysmal and appalling both describe something extremely bad."
+     "surface": "A tiny infant is horribly mutilated and held upside down.",
+     "walkthrough": "'tailed' trims Small to SMAL and 'topped' trims baby to ABY; 'inverted' then swaps the two pieces.",
+     "definitionFit": "Both describe something dreadfully bad."
     },
     "features": {
      "answerInScene": false,

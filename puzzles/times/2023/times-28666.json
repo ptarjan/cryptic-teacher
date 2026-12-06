@@ -1569,57 +1569,63 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
      "indicators": [
       {
        "text": "fed to",
        "at": 17,
-       "note": "the pieces are joined in sequence"
+       "note": "what is fed to a creature ends up inside it"
       }
      ],
      "parts": [
       {
-       "words": "black",
-       "at": 24,
-       "gives": "B",
-       "note": "B is the abbreviation for black, as on pencils"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "black",
+         "at": 24,
+         "gives": "B",
+         "note": "B is the abbreviation for black, as on pencils"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "with no tail",
+           "at": 34,
+           "note": "the tail is the final letter, which is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dog",
+           "at": 30,
+           "gives": "SCOTTIE",
+           "note": "a Scottie is a Scottish terrier"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
       },
       {
        "words": "one",
        "at": 13,
        "gives": "I",
-       "note": "the Roman numeral for one is I"
-      },
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "with no tail",
-         "at": 34,
-         "note": "the last letter, the tail, is removed from the dog word"
-        }
-       ],
-       "parts": [
-        {
-         "words": "dog",
-         "at": 30,
-         "gives": "SCOTTIE",
-         "note": "a Scottie is a Scottish terrier"
-        },
-        {
-         "gives": "E"
-        }
-       ]
+       "note": "I is the Roman numeral for one"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone feeding sweet biscuits to a black dog that has lost its tail.",
-     "definitionFit": "Biscotti are hard Italian almond biscuits, sweet snacks often dunked in coffee."
+     "surface": "Someone gives a biscuit to a dark, tailless dog.",
+     "definitionFit": "They are crunchy Italian almond biscuits, often dipped in coffee."
     },
     "features": {
      "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "treats"
     }
    }
   },
