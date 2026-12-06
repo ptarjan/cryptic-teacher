@@ -1654,3 +1654,19 @@ def count_in_text(text, enum):
     if rest and rest[-1] in "?!" and not re.match(r"[.,;:\d]", rest):
         return text
     return text[:m.start()].rstrip()
+
+
+def book_key_line(line):
+    """A line of a book's printed answer key with its curly apostrophe and em dash typed plain
+    (the typesetter's ’ and — for ' and -), trimmed."""
+    return line.replace("’", "'").replace("—", "-").strip()
+
+
+def bars_read_as_ones(text):
+    """`text` with the 1s a scan read as bars or capital I put back: "|2" and "| 7" are 12 and 17, "2!" is
+    21, "||" is 11, and a bar alone, or an I opening the text, is 1 (a book's printed answer-key numbers)."""
+    text = re.sub(r"(?<![\w|!])[|!]{2}(?=\s+[A-Za-z])", "11", text)
+    text = re.sub(r"(?<![\w|!])[|!Il]\s?(?=\d)", "1", text)
+    text = re.sub(r"(?<=\d)[!|](?=\s)", "1", text)
+    text = re.sub(r"(?<![\w|!])[|!](?=\s*[A-Za-z])", "1 ", text)
+    return re.sub(r"^\W{0,2}I(?=\s+[A-Z])", "1", text)

@@ -94,6 +94,9 @@ if os.path.exists("p/key") and sys.argv[1:] == ["--puzzle", "book-1"]:
 EOF
 echo old >p/book-1.json
 echo old >p/book-2.json
+# the answers carried to b above were only staged for that stubbed commit: keep them out of these commits,
+# so b is still the "new" the refused-commit case below restores it to
+git checkout -q HEAD -- p/b.json
 git add -A
 git commit -qm four
 touch p/key

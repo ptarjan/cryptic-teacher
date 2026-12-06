@@ -414,4 +414,9 @@ assert ct.one_beside_figure("rows (I and 8)") == ct.one_beside_figure("rows (l a
 assert ct.one_beside_figure("rows (8 and I)") == "rows (8 and 1)"
 for text in ("You and I (8)", "(I and you)", "(Ida and 8)"):
     assert ct.one_beside_figure(text) == text, text
+# book_key_line / bars_read_as_ones (tools/book_keys.py, a book's printed answer key)
+assert ct.book_key_line(" it\u2019s \u2014 ok ") == "it's - ok"
+for text, want in [("|2 Foo", "12 Foo"), ("| 7 Foo", "17 Foo"), ("2! Foo", "21 Foo"), ("|| Foo", "11 Foo"),
+                   ("| Foo", "1  Foo"), ("I Foo", "1 Foo"), ("5 Foo", "5 Foo")]:
+    assert ct.bars_read_as_ones(text) == want, (text, ct.bars_read_as_ones(text))
 print("clue_text ok")

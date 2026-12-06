@@ -59,6 +59,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import book_queue
+import clue_text
 import puzzle_paths
 import reprints
 from fetch_puzzle import read_puzzle_file
@@ -86,7 +87,7 @@ def _letters(word):
 
 
 def _tidy(line):
-    return line.replace("’", "'").replace("—", "-").strip()
+    return clue_text.book_key_line(line)
 
 
 def _starts_entry(line):
@@ -94,13 +95,8 @@ def _starts_entry(line):
 
 
 def mend_numbers(text):
-    """`text` with the 1s a scan read as bars or capital I put back: "|2" and "| 7" are 12 and 17, "2!" is
-    21, "||" is 11, and a bar alone, or an I opening the text, is 1."""
-    text = re.sub(r"(?<![\w|!])[|!]{2}(?=\s+[A-Za-z])", "11", text)
-    text = re.sub(r"(?<![\w|!])[|!Il]\s?(?=\d)", "1", text)
-    text = re.sub(r"(?<=\d)[!|](?=\s)", "1", text)
-    text = re.sub(r"(?<![\w|!])[|!](?=\s*[A-Za-z])", "1 ", text)
-    return re.sub(r"^\W{0,2}I(?=\s+[A-Z])", "1", text)
+    """`text` with the 1s a scan read as bars or capital I put back (clue_text.bars_read_as_ones)."""
+    return clue_text.bars_read_as_ones(text)
 
 
 def shape_of(printed):
