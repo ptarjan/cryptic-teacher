@@ -6,7 +6,7 @@ Solve cold, then annotate this turn.
 
     python3 tools/solve_packet.py <number>
 
-Run it only if your task does not hold its output: the preamble, each clue with its length, and a crossing map, your only
+Run only if your task lacks its output: the preamble, each clue with its length, and a crossing map, your only
 proof of a wrong answer. A puzzle with no grid yet gets its own packet: follow its
 fill shape instead of entry ids.
 
@@ -54,7 +54,7 @@ end with the confidence line: no summary, no further pass.
 The check misses two wrong answers sharing a crossing letter, and an answer
 fitting letters without wordplay: an unparsed answer is suspect. A half-parse is unparsed: each half of a double
 definition must define the answer alone; a homophone needs a second, differently spelled word.
-Before settling for a cryptic or double definition (most misses), try other fitting words for letter wordplay.
+Before settling for a cryptic or double definition, try other fitting words for letter wordplay.
 ## Confidence
 
 Your final message is one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:
