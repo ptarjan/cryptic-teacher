@@ -1405,6 +1405,23 @@ _worker_finish() {
     fi
   fi
   rm -f "$vlog"
+  # A cold solve's cryptic and double definitions get one blind second solve
+  # (tools/second_look.py: clue and crossings only, never our answer). A light
+  # it flags goes the reopen route once, and the re-solve decides afresh, so a
+  # right answer stands and ships. The call failing, or the reopen failing, never
+  # holds the puzzle: it ships as it was. Each light is looked at once
+  # (solutions.looked, in the file); the log is .second_look.jsonl.
+  local flagged="" sfile sran
+  flagged=$(python3 tools/second_look.py "$id" 2>/dev/null | sed -n 's/^flagged: //p') || flagged=""
+  if [ -n "$flagged" ]; then
+    sran="$(mktemp "${TMPDIR:-/tmp}/cryptic-second.XXXXXX")"
+    sfile=$(python3 tools/puzzle_paths.py "$id")
+    cp "$sfile" "$sran"
+    discard_puzzle "$id"
+    # shellcheck disable=SC2086 # $flagged is a list of entry ids
+    if worker_reopen "$id" "$sran" $flagged; then rm -f "$sran"; return 2; fi
+    cp "$sran" "$sfile"; rm -f "$sran"   # the reopen failed: it ships as it was
+  fi
   # Solved-but-short is not a failure: the nulled clues ship as "answers only".
   # Say so, once, per puzzle.
   loss=$(python3 tools/check_annotation_loss.py "$id" 2>&1) || [ -n "$partial" ] ||

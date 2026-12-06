@@ -67,10 +67,16 @@ def reopenable(puzzle):
     # (validate_annotations.doubted_model_answers): both are a parse the
     # annotator could not stand behind, and both fail validation.
     doubted = validate_annotations.doubted_model_answers(puzzle)
-    for e in annotate_check.unsolved(puzzle) + [e for e in puzzle["entries"] if entry_id(e) in doubted]:
+    # Or a light the blind second look flagged (tools/second_look.py,
+    # solutions.looked): answered and parsed, but a second solver from the clue
+    # and crossings alone disagreed or was unsure. --which lists it and reopen()
+    # accepts it only so: an id this function does not list is refused.
+    looked = (puzzle.get("solutions") or {}).get("looked") or {}
+    flagged = [e for e in puzzle["entries"] if (looked.get(entry_id(e)) or {}).get("flag")]
+    for e in annotate_check.unsolved(puzzle) + [e for e in puzzle["entries"] if entry_id(e) in doubted] + flagged:
         lights = [entry_id(e)] + [i for i in e.get("group") or [] if i != entry_id(e)]
-        if all(i in by_id and by_id[i].get("solution") and i not in printed
-               and i not in done for i in lights):
+        if entry_id(e) not in out and all(i in by_id and by_id[i].get("solution") and i not in printed
+                                         and i not in done for i in lights):
             out.append(entry_id(e))
     return out
 

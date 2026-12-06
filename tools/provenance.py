@@ -557,7 +557,7 @@ SOURCE_REQUIRED = ("publisher", "retrievedFrom", "acquiredBy", "acquiredOn",
                    "gridOrigin")
 #: The keys that back a claim that the answers are not the publisher's.
 SOLUTION_DETAIL = ("blog", "url", "model", "date", "check", "officialKey",
-                   "printed", "corrected", "reopened", "graded", "partial")
+                   "printed", "corrected", "reopened", "graded", "looked", "partial")
 #: What each non-published origin must carry.
 DETAIL_REQUIRED = {"writeup": ("blog", "url", "date", "check"),
                    "model": ("model", "date", "check")}
@@ -765,6 +765,18 @@ def check_answer_detail(puzzle):
         elif eid in printed:
             findings.append(f"solutions.reopened sends {eid} to be solved again, "
                             f"but the paper printed its answer")
+    looked = solutions.get("looked")
+    if looked is not None and not (isinstance(looked, dict) and looked):
+        findings.append(f"solutions.looked is {looked!r} — want entry id -> {{answer, sure, flag}}")
+        looked = {}
+    for eid, rec in (looked or {}).items():
+        if eid not in grid:
+            findings.append(f"solutions.looked names {eid}, which is not an entry")
+        elif eid in printed:
+            findings.append(f"solutions.looked second-solved {eid}, whose answer the paper printed")
+        elif not (isinstance(rec, dict) and isinstance(rec.get("answer"), str) and isinstance(rec.get("sure"), int)
+                  and isinstance(rec.get("flag"), bool) and set(rec) <= {"answer", "sure", "flag", "now"}):
+            findings.append(f"solutions.looked {eid} is {rec!r} — want answer, sure, flag (and now once re-solved)")
     return findings
 
 

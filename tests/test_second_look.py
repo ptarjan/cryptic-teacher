@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+# The blind second look at a cold solve's cryptic and double definitions
+# (tools/second_look.py): what it flags, that it never shows our answer, that a
+# failed call ships the puzzle untouched, that a light is looked at once, and
+# that the reopen route accepts a flagged light (and only that).
+#
+#     python3 tests/test_second_look.py
+import os
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import copy
+import json
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import fetch_puzzle, provenance, reopen_answers as R, second_look as S
+from groups import entry_id
+
+fails = 0
+def check(name, ok):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name)
+    fails += not ok
+
+base = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
+by = {entry_id(e): e for e in base["entries"]}
+DEFS = [{"text": "x", "at": 0, "meaning": "m"}]
+for eid, wp in (("12-across", None), ("16-across", {"op": "cryptic"}), ("19-across", {"op": "charade"}),
+                ("10-across", None), ("1-across", None), ("22-down", None)):
+    by[eid]["annotation"] = {"definitions": DEFS, **({"wordplay": wp} if wp else {})}
+by["22-down"]["group"] = ["22-down", "23-across"]
+check("the fixture's answers are a model's", provenance.solution_origin_from_file(base) == "model")
+
+ids = [entry_id(e) for e in S.definition_lights(base)]
+check("a dd and a cryptic definition are looked at", ids == ["12-across", "16-across"])
+check("not a charade, not a reopened light, not a printed one, not a linked answer",
+      not {"19-across", "10-across", "1-across", "22-down"} & set(ids))
+
+# What the second solver is shown: the clue, its enumeration and crossing letters.
+text = S.prompt_text(base, S.definition_lights(base))
+lines = text.split("\n")
+check("one line a light: id, clue, enumeration, pattern",
+      len(lines) == 2 and all(l.count(" | ") == 2 for l in lines))
+free = next(i for i, c in enumerate(S.cells(by["16-across"]))
+            if not any(c in S.cells(o) for o in base["entries"] if o is not by["16-across"]))
+patt = S.pattern(base, by["16-across"])
+check("a cell nothing crosses is ? and never our letter", patt[free] == "?")
+check("our answer to an unchecked light is not in the text",
+      "JUMP" not in text and "PARENTAL" not in text and "definitions" not in text and "meaning" not in text)
+check("the pattern is built from the other lights only",
+      S.pattern({**base, "entries": [{**e, "solution": "ZZZZZZZZZZZZZZZZZZZZ"} if e is by["16-across"] else e
+                                     for e in base["entries"]]}, by["16-across"]) == patt)
+check("the prompt is the measured one", S.SYSTEM_PROMPT.startswith("You are an expert solver of British cryptic")
+      and "Letters in the pattern are very probably right." in S.SYSTEM_PROMPT and "PARENTAL" not in S.SYSTEM_PROMPT)
+
+def asker(*replies):
+    calls = []
+    def ask(t):
+        calls.append(t)
+        return json.dumps([{"id": n, "answer": a, "sure": s} for n, (a, s) in enumerate(replies)]), 0.01
+    ask.calls = calls
+    return ask
+
+def flags(*replies, puzzle=base):
+    out, rep = S.look(copy.deepcopy(puzzle), asker(*replies))
+    return rep["flagged"], out
+
+check("the same word at 71 is not flagged", flags(("PARENTAL", 71), ("JUMP", 99))[0] == [])
+check("the same word at 70 or less is flagged", flags(("PARENTAL", 70), ("JUMP", 99))[0] == ["12-across"])
+check("a different word is flagged however sure", flags(("PARENTAL", 99), ("LEAP", 99))[0] == ["16-across"])
+check("a word with spaces and case is read as letters", flags(("parental", 90), ("J U M P", 90))[0] == [])
+out = flags(("PARENTAL", 60), ("JUMP", 90))[1]
+check("each light looked at is recorded with its answer, surety and flag",
+      provenance.solution_detail(out)["looked"] == {"12-across": {"answer": "PARENTAL", "sure": 60, "flag": True},
+                                                    "16-across": {"answer": "JUMP", "sure": 90, "flag": False}}
+      and not provenance.check_answer_detail(out))
+
+# A call that fails, is slow or garbled never holds the puzzle.
+def boom(t):
+    raise TimeoutError("slow")
+shipped, rep = S.look(copy.deepcopy(base), boom)
+check("a failed call changes nothing and says why", shipped == base and rep["checked"] == 0 and "TimeoutError" in rep["failed"])
+shipped, rep = S.look(copy.deepcopy(base), lambda t: ("no json at all", None))
+check("an unparseable reply records nothing", shipped == base and rep["flagged"] == [] and rep["checked"] == 0)
+shipped, rep = S.look(copy.deepcopy(base), lambda t: ('[{"id": 0, "answer": "PARENTAL", "sure": "high"}, {"id": 1, "answer": "JUMP", "sure": 80}]', 0))
+check("a reply with no surety is left unlooked, the rest recorded",
+      list(provenance.solution_detail(shipped)["looked"]) == ["16-across"] and rep["unanswered"] == 1)
+check("a quote left unescaped in a parse still reads",
+      [r["answer"] for r in S.parse_replies('[{"id": 0, "answer": "A", "parse": "the "x" bit", "sure": 80}]')] == ["A"])
+
+# Once only: a looked light is not asked again.
+ask = asker(("PARENTAL", 60), ("JUMP", 90))
+again, _ = S.look(copy.deepcopy(base), ask)
+second, rep = S.look(again, ask)
+check("a second look finds nothing left to ask", len(ask.calls) == 1 and rep["eligible"] == 0)
+
+# The reopen route accepts a flagged light, and only that.
+flagged_puzzle = flags(("PARENTAL", 60), ("JUMP", 90))[1]
+check("--which lists the flagged light, not the unflagged one", R.reopenable(flagged_puzzle) == ["12-across"])
+back = R.reopen(copy.deepcopy(flagged_puzzle), ["12-across"])
+check("it is blanked once and kept in solutions.reopened",
+      "solution" not in {entry_id(e): e for e in back["entries"]}["12-across"]
+      and back["solutions"]["reopened"]["12-across"] == "PARENTAL"
+      and back["solutions"]["looked"]["12-across"]["flag"] is True)
+try:
+    R.reopen(copy.deepcopy(flagged_puzzle), ["16-across"])
+    check("an unflagged light is refused", False)
+except SystemExit:
+    check("an unflagged light is refused", True)
+
+# Settled once the re-solve is in: the word that stands, and the word that changes.
+solved = copy.deepcopy(back)
+{entry_id(e): e for e in solved["entries"]}["12-across"]["solution"] = "PARENTAL"
+settled, done = S.settle(solved)
+check("a stood answer is recorded as unchanged", done == [{"light": "12-across", "was": "PARENTAL", "now": "PARENTAL"}]
+      and settled["solutions"]["looked"]["12-across"]["now"] == "PARENTAL" and not provenance.check_answer_detail(settled))
+check("settled once", S.settle(settled)[1] == [])
+check("a stood light is not doubted or reopened again", R.reopenable(settled) == [])
+
+print("FAILED" if fails else "ok")
+raise SystemExit(1 if fails else 0)

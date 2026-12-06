@@ -949,7 +949,7 @@ def main():
         detail["check"] += f", {', '.join(left_out)} left blank (its definition is mid-clue)"
     # What earlier runs did to this grid's answers outlives a re-solve: a
     # reopened entry is solved again once, never twice.
-    for key in ("corrected", "reopened", "graded"):
+    for key in ("corrected", "reopened", "graded", "looked"):
         if key in provenance.solution_detail(puzzle):
             detail[key] = puzzle["solutions"][key]
     # Whether a key is ever coming is a fact about the series, not about this
