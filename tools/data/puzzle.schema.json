@@ -1577,6 +1577,15 @@
      },
      "description": "Entry id -> the date a person read that light off the paper's printed solution grid by eye (tools/hand_answers.py). The answer is the print's; no reread, repair or merge changes or drops it."
     },
+    "restored": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "^[A-Z]+$"
+     },
+     "description": "Entry id -> the answer a review put back after a clearing rule blanked it (provenance.restored_lights). No claim of an eye-read: the rule leaves that very word alone."
+    },
     "reopened": {
      "type": "object",
      "minProperties": 1,
