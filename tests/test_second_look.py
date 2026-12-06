@@ -183,5 +183,38 @@ check("a published puzzle's flagged light is not listed to be reopened", listed(
 S.committed_puzzle = lambda pid: unsolved_head
 check("an unpublished one's still is", listed(flagged_pub) == ["12-across"])
 
+# The sweep's picker: the whole index is reachable, a seen-empty id is never read twice, and
+# a missing index is an error, not an empty list.
+import tempfile
+import prereset_plan as P
+with tempfile.TemporaryDirectory() as tmp:
+    os.environ["CT_MAIN_CHECKOUT"] = tmp
+    rows = [{"id": f"p-{n}", "date": f"2026-01-{n:02d}", "annotated": True, "hasSolutions": True,
+             "solutionsUnofficial": True} for n in range(1, 9)]
+    has = {"p-8", "p-7", "p-2"}          # the files with a light left to look at
+    reads = []
+    def fake_read(path):
+        reads.append(path)
+        return copy.deepcopy(base) if path in has else {**copy.deepcopy(base), "numeric": True}
+    _read, _resolve = fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle
+    fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = fake_read, lambda pid: pid
+    try:
+        check("the newest with a light left come first", P.second_look_ids(2, rows=rows) == ["p-8", "p-7"])
+        reads.clear()
+        got = P.second_look_ids(5, rows=rows, scan=3, skip=["p-8", "p-7"])
+        check("ids in hand are skipped, and the scan is bounded", got == [] and reads == ["p-6", "p-5", "p-4"])
+        reads.clear()
+        got = P.second_look_ids(5, rows=rows, scan=3, skip=["p-8", "p-7"])
+        check("the ones seen empty are not read again: the next call goes on to the older rows",
+              got == ["p-2"] and reads == ["p-3", "p-2", "p-1"])
+        try:
+            P.second_look_ids(5, index_path=Path(tmp, "no-index.json"))
+            check("no index is an error", False)
+        except SystemExit as x:
+            check("no index is an error, not an empty list", "no puzzle index" in str(x))
+    finally:
+        fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _read, _resolve
+        del os.environ["CT_MAIN_CHECKOUT"]
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

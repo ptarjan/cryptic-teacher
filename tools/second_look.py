@@ -68,6 +68,12 @@ def log_path():
     return Path(os.environ.get("CT_MAIN_CHECKOUT") or ROOT) / ".second_look.jsonl"
 
 
+def scanned_path():
+    """The ids the sweep's picker has seen with no light left to look at, one a line
+    (prereset_plan.second_look_ids), so a call never reads those files again."""
+    return log_path().with_name(".second_look.scanned")
+
+
 def switch_path():
     """The sweep's one switch: the sweep runs only while this file exists."""
     return Path(os.environ.get("CT_WORKTREE_ROOT") or Path.home() / ".cryptic-teacher") / "second-look.sweep"
@@ -257,10 +263,12 @@ def log(rec):
     print("second_look: " + json.dumps(rec, ensure_ascii=False), file=sys.stderr)
 
 
-def second_look(pid, via="live", ask=call_claude):
+def second_look(pid, via="live", ask=call_claude, rep_out=None):
     """Look at puzzle `pid`'s file in place; the flagged light ids (leader ids)
     the caller may reopen. A published puzzle's are none: its look and flags
-    are recorded and its answers stay (see published())."""
+    are recorded and its answers stay (see published()). `rep_out`, a dict,
+    gets the report (checked, failed, ...) for a caller that must tell a call
+    that failed from one with nothing flagged."""
     from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
     path = resolve_puzzle(pid)
     puzzle = read_puzzle_file(path)
@@ -276,6 +284,8 @@ def second_look(pid, via="live", ask=call_claude):
             rep.update(failed=f"write: {str(x)[:200]}", flagged=[], checked=0)
     if rep["checked"] or changed or rep.get("failed") or via == "sweep":
         log(rep)
+    if rep_out is not None:
+        rep_out.update(rep)
     return rep["flagged"]
 
 
@@ -318,13 +328,17 @@ def main(argv):
     if len(argv) not in (1, 2) or (len(argv) == 2 and argv[1] != "--sweep"):
         print(__doc__)
         return 2
+    rep = {}
     try:
-        flagged = second_look(argv[0], via="sweep" if argv[1:] else "live")
+        flagged = second_look(argv[0], via="sweep" if argv[1:] else "live", rep_out=rep)
     except Exception as x:   # whatever goes wrong here, the puzzle ships
         print(f"second_look: {argv[0]}: {type(x).__name__}: {x}", file=sys.stderr)
-        flagged = []
+        flagged, rep = [], {"failed": f"{type(x).__name__}: {x}"}
     print("flagged: " + " ".join(flagged))
-    return 0
+    # The sweep's caller (puzzle_worker.sh worker_look_child) must know a call that
+    # failed (a spent window, a timeout) from one that answered: 3. The live hook
+    # always ships the puzzle, so it stays 0.
+    return 3 if argv[1:] and rep.get("failed") else 0
 
 
 if __name__ == "__main__":

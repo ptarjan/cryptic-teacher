@@ -967,6 +967,57 @@ worker_commit_look() {   # id subject body
   worker_commit "$2"$'\n\n'"$3" "${specs[@]}" || { discard_puzzle "$id"; return 1; }
 }
 
+# The files of puzzles $1... as the lane's looks left them, in ONE commit (one commit
+# is one push: a commit a puzzle at the lane's pace would flood origin and CI). Only
+# the ones a look changed go in; on a failed stage or commit they are put back.
+worker_commit_looks() {   # id...
+  local out id
+  local -a ids=() specs=() one
+  for id in "$@"; do
+    puzzle_specs "$id" one
+    [ -n "$(git --no-optional-locks status --porcelain -- "${one[@]}")" ] && { ids+=("$id"); specs+=("${one[@]}"); }
+  done
+  [ "${#ids[@]}" -gt 0 ] || return 0
+  index_lock
+  if ! out=$(git add -A -- "${specs[@]}" 2>&1); then
+    git reset -q -- "${specs[@]}"
+    index_unlock
+    alert "$WORKER_JOB could not stage the second looks at ${ids[*]}, so they are put back: $(printf '%s' "$out" | tail -3)"
+    for id in "${ids[@]}"; do discard_puzzle "$id"; done
+    return 1
+  fi
+  WORKER_COMMIT_BODY="$(printf '%s' "${ids[*]}" | fold -s -w 72)"
+  worker_commit "Second look at ${#ids[@]} puzzles" "${specs[@]}" || { for id in "${ids[@]}"; do discard_puzzle "$id"; done; return 1; }
+}
+
+# One lane job on puzzle $1 (prereset_backfill.sh look_tick), a child of the burn,
+# markers in directory $3: `$1.run` holds its pid while it works. Kind $2 is `look`
+# (the blind second look of a published puzzle; its file stays published, the look
+# only records `looked` and flags) or `resolve` (solve the flagged lights again with
+# the answers in place, worker_resolve_flagged, which commits its own). A look ends
+# with `$1.done` when the file changed, for the batch commit (worker_commit_looks);
+# any job that did not do its work ends with `$1.fail`, so the lane does not pick
+# it again this burn. Exit 0, or 3 when the call failed (a spent window looks
+# like this), or 4 when nothing was recorded or the file was not clean.
+worker_lane_job() {   # id kind markerdir
+  local id="$1" kind="$2" dir="$3" rc=0
+  local -a one
+  puzzle_specs "$id" one
+  echo "$BASHPID" >"$dir/$id.run"
+  if [ -n "$(git --no-optional-locks status --porcelain -- "${one[@]}")" ]; then
+    rc=4   # another run has its file
+  elif [ "$kind" = resolve ]; then
+    worker_resolve_flagged "$id" || rc=4
+  else
+    python3 tools/second_look.py "$id" --sweep >/dev/null 2>&1 || rc=$?
+    [ "$rc" -ne 0 ] || [ -n "$(git --no-optional-locks status --porcelain -- "${one[@]}")" ] || rc=4
+    [ "$rc" -ne 0 ] || : >"$dir/$id.done"
+  fi
+  [ "$rc" -eq 0 ] || : >"$dir/$id.fail"
+  rm -f "$dir/$id.run"
+  return "$rc"
+}
+
 # Solve again the lights the second look flagged on the published puzzle $1, its
 # answers left in place (tools/resolve_flagged.py): the lights are blanked in the
 # working tree only and the burn's own solve-and-annotate run (worker_annotate,
@@ -1011,7 +1062,8 @@ worker_resolve_flagged() {   # id
 }
 
 # The blind second look at puzzles already published (tools/second_look.py ID
-# --sweep): the burn's last stage, behind every other queue, and off unless the
+# --sweep). The burn runs it as a side lane (prereset_backfill.sh look_tick); this is
+# its last stage, a short serial pass after every queue, for what the lane left. Off unless the
 # file `second_look.py --switch` names exists (checked again before each puzzle,
 # so removing it stops the sweep). Candidates are the planner's: cold-solved,
 # annotated, with definition lights not yet looked at. A published puzzle keeps
@@ -1027,7 +1079,7 @@ worker_second_look_sweep() {   # [max]
   switch=$(python3 tools/second_look.py --switch 2>/dev/null) || return 0
   [ -n "$switch" ] && [ -e "$switch" ] || return 0
   echo "=== second look at published puzzles $(date '+%H:%M') ==="
-  for id in $(python3 tools/prereset_plan.py --second-look "$max" 2>/dev/null); do
+  for id in $(python3 tools/prereset_plan.py --second-look "$max"); do
     [ -e "$switch" ] || { echo "second look sweep: its switch is gone, stopping"; break; }
     if declare -F past_deadline >/dev/null && past_deadline; then echo "second look sweep: past the deadline, stopping"; break; fi
     python3 tools/second_look.py "$id" --sweep >/dev/null 2>&1 || true

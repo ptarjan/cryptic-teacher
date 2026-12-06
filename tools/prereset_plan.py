@@ -4113,39 +4113,61 @@ def media_held(pid):
     return corroborate.needs_posts(pid) and (downloads.share_unreachable() or downloads.disk_missing())
 
 
-#: How many index rows second_look_ids reads files for in one call: a published puzzle's
-#: file says whether it is a model's and has definition lights not yet looked at.
+#: The most files one second_look_ids call reads. Ids found to have nothing left to look at
+#: are written to second_look.scanned_path(), so the next call goes on past them instead of
+#: reading the same newest rows again: a sweep of every row takes a few dozen calls.
 SECOND_LOOK_SCAN = 4000
 
 
-def second_look_ids(limit, rows=None, scan=SECOND_LOOK_SCAN):
+def second_look_ids(limit, rows=None, scan=SECOND_LOOK_SCAN, skip=(), index_path=INDEX):
     """Up to `limit` ids for the second look's sweep of published puzzles
-    (tools/second_look.py, puzzle_worker.sh worker_second_look_sweep): a cold
-    solve (the index's solutionsUnofficial), answered and annotated, whose file
-    still has a cryptic or double-definition light not looked at, newest first.
-    Only the first `scan` such rows are read, so a call is bounded."""
+    (tools/second_look.py, puzzle_worker.sh worker_look_child): a cold solve (the
+    index's solutionsUnofficial), answered and annotated, whose file still has a
+    cryptic or double-definition light not looked at, newest first. `skip` are ids
+    the caller has in hand (in flight, failed). An id whose file has no such light
+    is remembered (second_look.scanned_path()) and never read again; at most `scan`
+    files are read a call. No index to read is an error, not an empty list."""
     import second_look
     from fetch_puzzle import read_puzzle_file, resolve_puzzle
-    rows = index_rows() if rows is None else rows
+    if rows is None:
+        rows = index_rows(index_path)
+        if not rows:
+            raise SystemExit(f"prereset_plan: no puzzle index at {index_path} (missing, unreadable or empty): "
+                             "the second look has no puzzles to pick from")
+    try:
+        done = set(second_look.scanned_path().read_text(encoding="utf-8").split())
+    except OSError:
+        done = set()
+    skip = set(skip) | done
     rows = sorted((r for r in rows if r.get("annotated") and r.get("hasSolutions")
-                   and r.get("solutionsUnofficial") and not r.get("numeric")),
+                   and r.get("solutionsUnofficial") and not r.get("numeric") and r["id"] not in skip),
                   key=lambda r: r.get("date") or "", reverse=True)
-    out = []
+    out, empty = [], []
     for r in rows[:scan]:
         if len(out) >= limit:
             break
         try:
             if second_look.definition_lights(read_puzzle_file(resolve_puzzle(r["id"]))):
                 out.append(r["id"])
+            else:
+                empty.append(r["id"])
         except (OSError, ValueError, KeyError, SystemExit):
             continue
+    if empty:
+        try:
+            with open(second_look.scanned_path(), "a", encoding="utf-8") as f:
+                f.write("\n".join(empty) + "\n")
+        except OSError:
+            pass
     return out
 
 
 def main():
     if "--second-look" in sys.argv:
         at = sys.argv.index("--second-look")
-        print(" ".join(second_look_ids(int(sys.argv[at + 1]) if at + 1 < len(sys.argv) else 20)))
+        # --second-look N [ID ...]: the ids after N are skipped (in flight, failed)
+        print(" ".join(second_look_ids(int(sys.argv[at + 1]) if at + 1 < len(sys.argv) else 20,
+                                       skip=sys.argv[at + 2:])))
         return 0
     if "--cover-first" in sys.argv or "--backlog" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing

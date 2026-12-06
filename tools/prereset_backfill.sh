@@ -1367,6 +1367,147 @@ ledger_tick() {
       </dev/null >>"${CT_MAIN_CHECKOUT:-$REPO}/.prereset.debug.log" 2>&1 & ) 2>/dev/null || true
 }
 
+# --- the second look's side lane ----------------------------------------------
+# The blind second look at PUBLISHED puzzles' definition lights (tools/second_look.py,
+# memory cryptic-definition-second-look.md) runs alongside the main queue, not behind
+# it: a backlog of many thousands never reaches a last stage. At most LOOK_WIDTH jobs
+# (3) run at once as children of this shell, outside POOL_RUNS, so they take none of
+# the annotate slots and change nothing of the queue's order. Each tick of run_pool's
+# loop (look_tick) tops the lane up and commits the batch; nothing launches while
+# the switch file (`second_look.py --switch`) is absent, the pool is stopping or
+# past the deadline or paused, the planner's width is 0, the weekly meter is spent
+# (the same EXHAUSTED the pool stops on), memory is pressed, or calls have been
+# failing (a spent window shows as failed calls: the lane rests 15 min). A job is a
+# look (a published puzzle keeps its answers, only `looked` and flags are written,
+# worker_lane_job) or the re-solve of a flagged light with its answer in place
+# (worker_resolve_flagged). Its state is files in $LOOK_DIR (.run pid, .done, .fail),
+# so a re-exec adopts the jobs in flight with nothing carried. Looks are committed
+# LOOK_BATCH at a time (worker_commit_looks: one commit, one push).
+LOOK_DIR="$RUNS/look"
+mkdir -p "$LOOK_DIR"
+[ -n "$REEXEC_STATE" ] || rm -f "$LOOK_DIR"/*   # a re-exec adopts its jobs; a start has none
+LOOK_WIDTH="${CT_SECOND_LOOK_LANE:-3}"
+LOOK_BATCH="${CT_SECOND_LOOK_BATCH:-20}"
+LOOK_QUEUE=()        # the next jobs, "look:ID" or "resolve:ID"
+LOOK_SWITCH=""       # second_look.py --switch, read once
+LOOK_PAUSE_US=0      # no launch before this (failed calls, nothing left, no index)
+LOOK_ROOM_US=0       # when the weekly meter was last read for the lane
+LOOK_ROOM=0          # 1 while it has room
+LOOK_RESOLVE_US=0    # when the flagged lights were last asked for
+LOOK_LOOKED=0        # puzzles committed this burn
+look_rest() { LOOK_PAUSE_US=$(( ${EPOCHREALTIME/[.,]/} + $1 * 1000000 )); }
+# Running jobs: a .run file holds the pid of its child (empty just after the launch).
+# A pid that is gone without the job ending (killed) is a failure.
+look_live() {
+  local f p n=0
+  for f in "$LOOK_DIR"/*.run; do
+    [ -e "$f" ] || continue
+    p=$(cat "$f" 2>/dev/null)
+    if [ -z "$p" ] || { kill -0 "$p" 2>/dev/null && [[ "$(ps -o stat= -p "$p" 2>/dev/null)" != Z* ]]; }; then
+      n=$((n + 1))
+    else
+      echo 1 >"${f%.run}.fail"
+      rm -f "$f"
+    fi
+  done
+  echo "$n"
+}
+look_marked() {   # the ids with any marker, which the picker skips
+  local f
+  for f in "$LOOK_DIR"/*.run "$LOOK_DIR"/*.done "$LOOK_DIR"/*.fail; do
+    [ -e "$f" ] && { f=${f##*/}; echo "${f%.*}"; }
+  done | sort -u
+}
+# Commit the looks that are done: when LOOK_BATCH are waiting or one has waited 10 min
+# (or $1 is force). Not a failure of the burn when it fails: the files are put back.
+look_flush() {
+  local f id force="${1:-}"
+  local -a ids=()
+  for f in "$LOOK_DIR"/*.done; do
+    [ -e "$f" ] && { f=${f##*/}; ids+=("${f%.done}"); }
+  done
+  [ "${#ids[@]}" -gt 0 ] || return 0
+  if [ "$force" != force ] && [ "${#ids[@]}" -lt "$LOOK_BATCH" ] &&
+     [ -z "$(find "$LOOK_DIR" -name '*.done' -mmin +10 2>/dev/null | head -1)" ]; then
+    return 0
+  fi
+  worker_commit_looks "${ids[@]}" || true
+  for id in "${ids[@]}"; do rm -f "$LOOK_DIR/$id.done"; done
+  LOOK_LOOKED=$((LOOK_LOOKED + ${#ids[@]}))
+  echo "second look: ${#ids[@]} puzzles committed ($LOOK_LOOKED this burn, $(look_live) in flight)"
+}
+# Whether the lane may start another job now.
+look_may_launch() {
+  local now=${EPOCHREALTIME/[.,]/} w
+  [ "$POOL_HOLD" = 0 ] && [ -e "$LOOK_SWITCH" ] || return 1
+  [ "$now" -ge "$LOOK_PAUSE_US" ] || return 1
+  case "${wide:-}" in ''|*[!0-9]*|0) return 1 ;; esac
+  past_deadline && return 1
+  pool_pressed && return 1
+  # Calls failing: three failed in 10 min is a spent window or a dead login. Rest, and let
+  # those puzzles be picked again after.
+  if [ "$(find "$LOOK_DIR" -name '*.fail' -mmin -10 -exec grep -l '^3$' {} + 2>/dev/null | wc -l)" -ge 3 ]; then
+    echo "second look: three calls failed in 10 min (a spent window?): resting 15 min"
+    find "$LOOK_DIR" -name '*.fail' -exec grep -l '^3$' {} + 2>/dev/null | xargs -r rm -f
+    look_rest 900
+    return 1
+  fi
+  # The weekly meter, read at most every POOL_YIELD_SECS (a read is a request the sampler loses).
+  if [ $(( now - LOOK_ROOM_US )) -ge $(( POOL_YIELD_SECS * 1000000 )) ]; then
+    LOOK_ROOM_US=$now
+    w=$(weekly_read) && awk -v n="$w" -v e="$EXHAUSTED" 'BEGIN{exit !(n != "" && n < e)}' && LOOK_ROOM=1 || LOOK_ROOM=0
+  fi
+  [ "$LOOK_ROOM" = 1 ]
+}
+# Fill the queue: flagged lights to solve again first (a few), then the picker's
+# next puzzles. 1 when there is nothing to start (the lane rests).
+look_refill() {
+  local id now=${EPOCHREALTIME/[.,]/} marked picked
+  marked=$(look_marked)
+  if [ $(( now - LOOK_RESOLVE_US )) -ge $(( 600 * 1000000 )) ]; then
+    LOOK_RESOLVE_US=$now
+    for id in $(python3 tools/resolve_flagged.py --ids 3 2>/dev/null); do
+      grep -qxF "$id" <<<"$marked" || LOOK_QUEUE+=("resolve:$id")
+    done
+  fi
+  if [ ${#LOOK_QUEUE[@]} -eq 0 ]; then
+    # shellcheck disable=SC2086  # ids, one word each
+    if ! picked=$(python3 tools/prereset_plan.py --second-look 12 $marked); then
+      alert "$WORKER_JOB: the second look's picker failed (its message is in the log above), so the lane rests an hour. Most likely there is no puzzles/index.json in this tree."
+      look_rest 3600
+      return 1
+    fi
+    for id in $picked; do LOOK_QUEUE+=("look:$id"); done
+  fi
+  [ ${#LOOK_QUEUE[@]} -gt 0 ] && return 0
+  echo "second look: nothing left to look at or solve again; the lane rests an hour"
+  look_rest 3600
+  return 1
+}
+# One round of the lane, from run_pool's loop: commit what is done, then top up.
+look_tick() {
+  [ "$DRY_RUN" = 1 ] && return 0
+  local job
+  look_flush
+  [ -n "$LOOK_SWITCH" ] || LOOK_SWITCH=$(python3 tools/second_look.py --switch 2>/dev/null) || LOOK_SWITCH=""
+  [ -n "$LOOK_SWITCH" ] && [ -e "$LOOK_SWITCH" ] || return 0
+  while [ "$(look_live)" -lt "$LOOK_WIDTH" ] && look_may_launch; do
+    [ ${#LOOK_QUEUE[@]} -gt 0 ] || look_refill || break
+    job=${LOOK_QUEUE[0]}
+    LOOK_QUEUE=("${LOOK_QUEUE[@]:1}")
+    : >"$LOOK_DIR/${job#*:}.run"
+    ( worker_lane_job "${job#*:}" "${job%%:*}" "$LOOK_DIR" ) &
+  done
+}
+# The burn is ending: the jobs in flight finish, their looks are committed. Before
+# anything stages the whole tree (the republish), which would carry a half-done one.
+look_drain() {
+  [ "$DRY_RUN" = 1 ] && return 0
+  LOOK_PAUSE_US=$(( ${EPOCHREALTIME/[.,]/} + 86400 * 1000000 ))
+  while [ "$(look_live)" -gt 0 ]; do sleep 5; done
+  look_flush force
+}
+
 run_pool() {
   local stop=0
   if [ "$POOL_RESUMING" = 1 ]; then
@@ -1403,6 +1544,7 @@ run_pool() {
     [ "$stop" = 0 ] && [ "$RELOAD_ASKED" = 1 ] && reload_burn
     # A sync that brought new shell code, here or in after_wave's drain.
     [ "$stop" = 0 ] && [ "$(shell_sum)" != "$SHELL_SUM" ] && reexec_self
+    look_tick   # the second look's side lane: its batch committed, its jobs topped up
     local launched=0
     # The width bounds the runs RUNNING: a finished run waiting for pool_reap's serial commit
     # holds no claude session, so it does not hold a slot (12-03: 118 in flight, 23 running, 95
@@ -2241,6 +2383,7 @@ fi
 # The last stage, behind every queue above: the blind second look at published
 # puzzles' definition lights. Off unless the file `tools/second_look.py --switch`
 # names exists; a published puzzle keeps its answers (puzzle_worker.sh).
+look_drain
 worker_second_look_sweep || true
 
 # Record what got drained. The allowance may only shrink — enforced in
