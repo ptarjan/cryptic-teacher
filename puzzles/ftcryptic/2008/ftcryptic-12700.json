@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-06",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "check": "28 entries, 54 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "TAWDRY",
    "1-down": "THEBLACK",
@@ -48,6 +48,9 @@
    "27-across": "TERROR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,72 @@
     "text": "Sleazy girl, reportedly, is to appear after end of cabaret",
     "enumeration": "6"
    },
-   "solution": "TAWDRY"
+   "solution": "TAWDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleazy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is to appear after",
+       "at": 25,
+       "note": "one part stands later than the other, whatever order the clue gives them in"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 44,
+         "note": "the end of a word is its final letter, so only that one is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cabaret",
+         "at": 51
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "AWDRY",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 13,
+         "note": "what is reported is heard, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 7,
+         "gives": "AUDREY",
+         "note": "Audrey is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disreputable young woman is said to be coming on stage once the cabaret finishes.",
+     "walkthrough": "'is to appear after' puts AWDRY, which 'reportedly' says sounds like Audrey, behind the T that is the 'end of' cabaret.",
+     "definitionFit": "Both describe something cheap, sordid and in poor taste, such as a seedy affair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +157,41 @@
    "group": [
     "1-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spy thriller",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "drunk",
+       "at": 21,
+       "note": "a drunk staggers about, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Watch me kill, blind",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inebriated assassin boasts of a murder in an espionage story.",
+     "definitionFit": "Don Siegel's 1974 film stars Michael Caine as an MI6 agent whose son is kidnapped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blind"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +203,8 @@
    "length": 8,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "WINDMILL"
   },
   {
    "number": 3,
@@ -115,7 +218,51 @@
     "text": "Spots top of rowan tree",
     "enumeration": "4"
    },
-   "solution": "RASH"
+   "solution": "RASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 6,
+         "note": "the top of a word written downwards is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rowan",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "tree",
+       "at": 19,
+       "gives": "ASH",
+       "note": "an ash is a common tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone catches sight of the highest branches of a mountain ash.",
+     "definitionFit": "Many red marks breaking out on the skin are together called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
+   }
   },
   {
    "number": 4,
@@ -139,7 +286,41 @@
      }
     ]
    },
-   "solution": "ALLATSEA"
+   "solution": "ALLATSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "totally disorganised",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 11,
+       "note": "to broadcast seed is to scatter it, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alas, late",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A programme regrettably goes out behind schedule and in complete chaos.",
+     "definitionFit": "The idiom likens a confused person or group to a ship lost out of sight of land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 5,
@@ -159,7 +340,56 @@
      }
     ]
    },
-   "solution": "LOUISBLERIOT"
+   "solution": "LOUISBLERIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aviator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 8,
+       "gives": "L"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "suspect",
+         "at": 29,
+         "note": "something suspect is not as it should be, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Beirut",
+         "at": 13,
+         "note": "taken as written"
+        },
+        {
+         "words": "solo, I",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone believes a pilot flew out of Lebanon's capital alone.",
+     "definitionFit": "This Frenchman made the first aeroplane flight across the English Channel, in 1909."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -178,6 +408,65 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AUNTIEMAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 34,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "excited",
+         "at": 17,
+         "note": "excited means stirred up, so the letters are agitated into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "U",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "matinee",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "old lady",
+       "at": 25,
+       "gives": "MA",
+       "note": "old lady is slang for one's mother, or ma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family-friendly afternoon screening thrilled an elderly woman in the cinema.",
+     "walkthrough": "The bracketed U looks like the British certificate for films suitable for all ages, but it is fodder for 'excited', which makes AUNTIEME.",
+     "definitionFit": "The 1958 comedy stars Rosalind Russell as an eccentric relative who brings up her orphaned nephew."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "excited"
+    }
    }
   },
   {
@@ -192,7 +481,47 @@
     "text": "Passionate tale involving maiden",
     "enumeration": "6"
    },
-   "solution": "STORMY"
+   "solution": "STORMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passionate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 16,
+       "note": "to involve something is to include it, so one part has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tale",
+       "at": 11,
+       "gives": "STORY",
+       "note": "a tale is a story"
+      },
+      {
+       "words": "maiden",
+       "at": 26,
+       "gives": "M",
+       "note": "M is the cricket abbreviation for a maiden, an over in which no runs are scored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A steamy yarn features a young woman.",
+     "definitionFit": "A relationship full of fierce emotion and rows is compared to wild weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -206,7 +535,46 @@
     "text": "Wait on a tense nurse",
     "enumeration": "6"
    },
-   "solution": "ATTEND"
+   "solution": "ATTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "tense",
+       "at": 10,
+       "gives": "T",
+       "note": "T is the grammar abbreviation for tense"
+      },
+      {
+       "words": "nurse",
+       "at": 16,
+       "gives": "TEND",
+       "note": "to nurse someone is to tend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks after an anxious hospital worker.",
+     "definitionFit": "A servant does this to a master, being present to look after their needs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
+   }
   },
   {
    "number": 9,
@@ -220,7 +588,40 @@
     "text": "Boy in Sterne's Tristram Shandy",
     "enumeration": "6"
    },
-   "solution": "ERNEST"
+   "solution": "ERNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "the letters wanted lie inside the words of the clue, in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sterne's Tristram Shandy",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad who is a character in Laurence Sterne's comic novel.",
+     "definitionFit": "A male first name, so a boy might be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sterne's"
+    }
+   }
   },
   {
    "number": 10,
@@ -234,7 +635,41 @@
     "text": "Develop film showing traitor",
     "enumeration": "8"
    },
-   "solution": "TURNCOAT"
+   "solution": "TURNCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "traitor",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Develop",
+       "at": 0,
+       "gives": "TURN",
+       "note": "to develop into something is to turn into it"
+      },
+      {
+       "words": "film",
+       "at": 8,
+       "gives": "COAT",
+       "note": "a film of dust or oil is a thin coat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a darkroom processes a photograph that reveals a double-crosser.",
+     "definitionFit": "Someone who changes sides betrays the old one, originally by reversing the garment that showed allegiance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,7 +683,48 @@
     "text": "Market in city in Montana (pass required)",
     "enumeration": "12"
    },
-   "solution": "BILLINGSGATE"
+   "solution": "BILLINGSGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Market",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "required",
+       "at": 32,
+       "note": "what is required must be supplied too, so one part is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "city in Montana",
+       "at": 10,
+       "gives": "BILLINGS",
+       "note": "Billings is the largest city in Montana"
+      },
+      {
+       "words": "pass",
+       "at": 27,
+       "gives": "GATE",
+       "note": "a gate can be a mountain pass, a way through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trading takes place in an American city, and a permit is needed to get in.",
+     "definitionFit": "This is London's famous wholesale fish trading hall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +738,47 @@
     "text": "Impudent talk about male in flat",
     "enumeration": "4"
    },
-   "solution": "LIMP"
+   "solution": "LIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flat",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Impudent talk",
+       "at": 0,
+       "gives": "LIP",
+       "note": "lip is slang for cheek or backchat"
+      },
+      {
+       "words": "male",
+       "at": 20,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheeky gossip is going round about a man in an apartment.",
+     "definitionFit": "Something lacking stiffness or energy can be called either, like a lettuce leaf past its best."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +792,42 @@
     "text": "Mind mishap rolling reefer",
     "enumeration": "10"
    },
-   "solution": "MIDSHIPMAN"
+   "solution": "MIDSHIPMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reefer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rolling",
+       "at": 12,
+       "note": "rolling things tumble over and over, so the letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mind mishap",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning to take care not to have an accident while making a joint.",
+     "walkthrough": "The reefer looks like a cannabis cigarette, but it is naval slang for a person.",
+     "definitionFit": "Junior naval officers got this nickname because they attended to the reefs in the sails, rolled up to shorten them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reefer"
+    }
+   }
   },
   {
    "number": 14,
@@ -300,7 +851,28 @@
      }
     ]
    },
-   "solution": "ONEFINEDAY"
+   "solution": "ONEFINEDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Romantic comedy",
+      "at": 0,
+      "meaning": "a 1996 film with Michelle Pfeiffer and George Clooney"
+     },
+     {
+      "text": "song",
+      "at": 16,
+      "meaning": "a 1963 hit for the Chiffons, by Goffin and King"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same title belongs to a 1996 film with George Clooney and a 1963 Chiffons hit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -320,7 +892,34 @@
      }
     ]
    },
-   "solution": "COLONELBLIMP"
+   "solution": "COLONELBLIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low character?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Low character?",
+       "at": 0,
+       "note": "Low is a surname here: David Low was a newspaper cartoonist, and this is a figure he created"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "David Low drew this pompous, reactionary old officer for London's Evening Standard in the 1930s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Low"
+    }
+   }
   },
   {
    "number": 16,
@@ -344,7 +943,34 @@
    "group": [
     "16-down",
     "17-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who'll make room, it's hoped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who'll make room, it's hoped",
+       "at": 0,
+       "note": "not someone who moves over to free some space, but someone whose job is to make a room what it should be"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A professional who plans decor and furnishings can be what transforms a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 17,
@@ -381,7 +1007,45 @@
      }
     ]
    },
-   "solution": "AFINEROMANCE"
+   "solution": "AFINEROMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "subtle",
+       "at": 2,
+       "gives": "FINE",
+       "note": "a subtle distinction is a fine one"
+      },
+      {
+       "words": "love affair",
+       "at": 9,
+       "gives": "ROMANCE",
+       "note": "a romance is a love affair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A discreet relationship is made public by a musical number.",
+     "definitionFit": "Jerome Kern and Dorothy Fields wrote this number for the 1936 Astaire and Rogers film Swing Time."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -395,7 +1059,51 @@
     "text": "Delight as first of properties let out",
     "enumeration": "6"
    },
-   "solution": "PLEASE"
+   "solution": "PLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 11,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "properties",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "let out",
+       "at": 31,
+       "gives": "LEASE",
+       "note": "to let out a house is to lease it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landlord is pleased to find the opening tenant.",
+     "definitionFit": "As verbs, both mean to make someone happy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 20,
@@ -409,7 +1117,88 @@
     "text": "Bird's eggs held up by head of estate in court",
     "enumeration": "6"
    },
-   "solution": "AVOCET"
+   "solution": "AVOCET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 20,
+       "note": "by means beside, so the two parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "held up",
+         "at": 12,
+         "note": "in a down answer, up means the letters read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eggs",
+         "at": 7,
+         "gives": "OVA",
+         "note": "ova are egg cells"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 38,
+         "note": "one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "court",
+         "at": 41,
+         "gives": "CT",
+         "note": "Ct is a written abbreviation for court"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head of",
+           "at": 23,
+           "note": "the head of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "estate",
+           "at": 31
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The landowner shows a nest's contents to the judge as evidence.",
+     "definitionFit": "This black and white wader with an upturned bill is the emblem of Britain's RSPB, the bird charity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 21,
@@ -423,7 +1212,53 @@
     "text": "Work's not turning over in Scottish town",
     "enumeration": "10"
    },
-   "solution": "LIVINGSTON"
+   "solution": "LIVINGSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish town",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Work's",
+       "at": 0,
+       "gives": "LIVINGS",
+       "note": "work is what someone does for a living, and the 's is kept"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning over",
+         "at": 11,
+         "note": "something turned over faces the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business is slack, with no turnover, somewhere in Scotland.",
+     "walkthrough": "The apostrophe hides that 'Work's' supplies its S as well; 'turning over' makes NOT into TON.",
+     "definitionFit": "This is a new town in West Lothian, between Edinburgh and Glasgow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Work's"
+    }
+   }
   },
   {
    "number": 22,
@@ -437,7 +1272,63 @@
     "text": "Military cap, mostly put in a regular place by one",
     "enumeration": "4"
    },
-   "solution": "KEPI"
+   "solution": "KEPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military cap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 44,
+       "note": "by means beside, so the two parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 14,
+         "note": "most of a word, but not all of it, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put in a regular place",
+         "at": 21,
+         "gives": "KEPT",
+         "note": "things stored in a usual spot are kept there"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 47,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier usually leaves headgear in the same spot.",
+     "definitionFit": "French soldiers and Foreign Legionnaires wear this flat-topped hat with a peak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 23,
@@ -451,7 +1342,50 @@
     "text": "Finished first in division one",
     "enumeration": "4"
    },
-   "solution": "DONE"
+   "solution": "DONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first in",
+         "at": 9,
+         "note": "what comes first in a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "division",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football team won its league.",
+     "definitionFit": "When a job is over and complete, it is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Finished"
+    }
+   }
   },
   {
    "number": 24,
@@ -465,7 +1399,59 @@
     "text": "Simple song about scoundrel and knight",
     "enumeration": "8"
    },
-   "solution": "ARCADIAN"
+   "solution": "ARCADIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 12,
+         "note": "about can mean around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "song",
+         "at": 7,
+         "gives": "ARIA",
+         "note": "an aria is a solo song in an opera"
+        },
+        {
+         "words": "scoundrel",
+         "at": 18,
+         "gives": "CAD",
+         "note": "a cad is a dishonourable man"
+        }
+       ]
+      },
+      {
+       "words": "knight",
+       "at": 32,
+       "gives": "N",
+       "note": "N is the chess abbreviation for knight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncomplicated ballad tells of a villain and a man in armour.",
+     "definitionFit": "The adjective describes idealised rustic life, after a Greek region famed for its innocent shepherds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -479,7 +1465,29 @@
     "text": "Poet's proposal",
     "enumeration": "6"
    },
-   "solution": "MOTION"
+   "solution": "MOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "Andrew, the UK's Poet Laureate from 1999 to 2009, has this surname"
+     },
+     {
+      "text": "proposal",
+      "at": 7,
+      "meaning": "what is put forward for debate and voted on at a meeting"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Andrew Motion was Britain's Poet Laureate, and a motion is a suggestion put to a meeting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poet's"
+    }
+   }
   },
   {
    "number": 26,
@@ -499,7 +1507,58 @@
      }
     ]
    },
-   "solution": "ENTRYFEE"
+   "solution": "ENTRYFEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admission",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucking into",
+       "at": 33,
+       "note": "a thing tucked into another goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dish",
+       "at": 46,
+       "gives": "ENTREE",
+       "note": "an entree is a course at dinner"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "unknown",
+         "at": 18,
+         "gives": "Y",
+         "note": "Y is an algebra symbol for an unknown quantity"
+        },
+        {
+         "words": "female",
+         "at": 26,
+         "gives": "F"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mystery woman confesses something while eating heartily.",
+     "definitionFit": "Admission can be the price charged to get into a museum or show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Admission"
+    }
+   }
   },
   {
    "number": 27,
@@ -513,7 +1572,50 @@
     "text": "In heart of Vietnam, blunder causes extreme fear",
     "enumeration": "6"
    },
-   "solution": "TERROR"
+   "solution": "TERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extreme fear",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "In heart of",
+         "at": 0,
+         "note": "the heart of a word is its central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vietnam",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "blunder",
+       "at": 21,
+       "gives": "ERROR",
+       "note": "a blunder is a bad error"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mistake deep in a war zone leaves everyone panic-stricken.",
+     "definitionFit": "Being scared at its most intense, worse than mere fright."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
