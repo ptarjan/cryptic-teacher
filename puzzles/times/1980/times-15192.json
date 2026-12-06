@@ -15,9 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
+  "printed": {
+   "4-across": "PARAGRAPH",
+   "5-down": "RESIGNS",
+   "6-down": "GIBUS",
+   "8-down": "HENNA",
+   "10-across": "BACON",
+   "12-across": "ANGOSTURA",
+   "19-down": "RISOTTO",
+   "20-across": "CITADEL",
+   "20-down": "CONTEND",
+   "23-across": "MESON",
+   "24-down": "SHEER",
+   "26-across": "TREATMENT",
+   "28-across": "MORON"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "DOTTY",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "TITLE",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "PASSAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "MOTORISTS",
+    "sure": 80,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "LEGSIDE",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SCUTTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ULTIMATUM",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "STRIKER",
+    "sure": 92,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "TAPES",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SWEARWORD",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +102,29 @@
    "clue": {
     "text": "Mad description of decimal system?",
     "enumeration": "5"
+   },
+   "solution": "DOTTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad",
+      "at": 0,
+      "meaning": "crazy, in a mild and eccentric way"
+     },
+     {
+      "text": "description of decimal system",
+      "at": 4,
+      "meaning": "decimals are full of points, so an adjective meaning marked with points would describe them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Eccentric people are called this informally, and a system written with decimal points is literally covered in little spots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -43,6 +138,59 @@
    "clue": {
     "text": "Homes seldom renovated about here in France",
     "enumeration": "9"
+   },
+   "solution": "DOMICILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Homes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about means around, so one set of letters surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "renovated",
+         "at": 13,
+         "note": "renovated means done up afresh, so letters are remade in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seldom",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "here in France",
+       "at": 29,
+       "gives": "ICI",
+       "note": "ici is the French for here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French houses in this area are rarely done up.",
+     "walkthrough": "'renovated' turns SELDOM into DOMLES, and 'about' wraps that round ICI.",
+     "definitionFit": "A formal or legal word for the places where people live."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -56,6 +204,29 @@
    "clue": {
     "text": "Honour proved by deeds",
     "enumeration": "5"
+   },
+   "solution": "TITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honour",
+      "at": 0,
+      "meaning": "a rank such as a knighthood or peerage"
+     },
+     {
+      "text": "proved by deeds",
+      "at": 7,
+      "meaning": "the right to own property, shown by legal documents"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A knighthood confers one before a name, and in law it is ownership of property, which deeds establish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "deeds"
+    }
    }
   },
   {
@@ -67,8 +238,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Standard cross beams supplied on credit",
+    "text": "Standard cross-beams supplied on credit",
     "enumeration": "9"
+   },
+   "solution": "YARDSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supplied on",
+       "at": 21,
+       "note": "one piece is supplied on to the next, so it is joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cross-beams",
+       "at": 9,
+       "gives": "YARDS",
+       "note": "yards are the spars set across a ship's mast to hold sails"
+      },
+      {
+       "words": "credit",
+       "at": 33,
+       "gives": "TICK",
+       "note": "tick is British slang for credit, as in buying on tick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder buys ordinary timber without paying yet.",
+     "definitionFit": "A measure by which other things are judged is a benchmark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    }
    }
   },
   {
@@ -83,7 +296,33 @@
     "text": "Writing with mostly, if not primarily, a marginal connexion",
     "enumeration": "9"
    },
-   "solution": "PARAGRAPH"
+   "solution": "PARAGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writing with mostly, if not primarily, a marginal connexion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Writing with mostly, if not primarily, a marginal connexion",
+       "at": 0,
+       "note": "think of a block of text: most of its lines begin at the margin, but the first one is set in from it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Its lines mostly start at the page's edge, all except the opening one, which is indented."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "marginal"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,6 +335,28 @@
    "clue": {
     "text": "Some reading needed for emigrant",
     "enumeration": "7"
+   },
+   "solution": "PASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some reading",
+      "at": 0,
+      "meaning": "an extract from a book or other text"
+     },
+     {
+      "text": "needed for emigrant",
+      "at": 13,
+      "meaning": "a voyage, or the booking on a ship, for someone leaving the country"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an extract from a text, and also the sea journey someone leaving for a new country must book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -110,7 +371,59 @@
     "text": "Sussex opener breaks rules — leaves club",
     "enumeration": "7"
    },
-   "solution": "RESIGNS"
+   "solution": "RESIGNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leaves club",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaks",
+       "at": 14,
+       "note": "breaks means splits apart, so something enters in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rules",
+       "at": 21,
+       "gives": "REIGNS",
+       "note": "reigns means rules, as a monarch does"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 7,
+         "note": "an opener comes first, so it is an initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sussex",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A county cricketer who bats first breaches regulations and quits.",
+     "walkthrough": "Sussex is an English county with a cricket team, so 'opener' looks like a batsman; it is the initial letter S, which 'breaks' puts inside REIGNS.",
+     "definitionFit": "A member who gives up membership quits."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "opener"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +437,34 @@
     "text": "Collapsed when entering Covent Garden ?",
     "enumeration": "5"
    },
-   "solution": "GIBUS"
+   "solution": "GIBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collapsed when entering Covent Garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Collapsed when entering Covent Garden",
+       "at": 0,
+       "note": "Covent Garden is London's opera house, and what folds flat there is something worn on the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fainted on arrival at the London market or opera.",
+     "definitionFit": "It is the collapsible top hat that gentlemen wore to the opera and folded flat inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Collapsed"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,6 +477,45 @@
    "clue": {
     "text": "Reckoned a number were of importance",
     "enumeration": "9"
+   },
+   "solution": "ACCOUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "number",
+       "at": 11,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "were of importance",
+       "at": 18,
+       "gives": "COUNTED",
+       "note": "counted means mattered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody thought that several people mattered.",
+     "definitionFit": "Both mean considered or judged to be, as in being thought a success."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -151,7 +530,53 @@
     "text": "Hair-dye given by man upset girl",
     "enumeration": "5"
    },
-   "solution": "HENNA"
+   "solution": "HENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hair-dye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man",
+       "at": 18,
+       "gives": "HE",
+       "note": "he stands for a man or male"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 22,
+         "note": "upset means overturned, so in a down entry letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 28,
+         "gives": "ANN",
+         "note": "Ann is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thoughtless gift of hair colour leaves a young woman in tears.",
+     "definitionFit": "A reddish-brown plant colouring used on hair and skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,6 +589,35 @@
    "clue": {
     "text": "Travellers getting lower spirited",
     "enumeration": "9"
+   },
+   "solution": "MOTORISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Travellers getting lower spirited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Travellers getting lower spirited",
+       "at": 0,
+       "note": "spirit is an old British word for petrol, so these people's spirit drops in the tank as they go along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People on a journey are becoming gloomier.",
+     "definitionFit": "Drivers use up petrol, once sold in Britain as motor spirit, so their spirit level falls on the road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirited"
+    }
    }
   },
   {
@@ -178,7 +632,29 @@
     "text": "Francis brought home successfully",
     "enumeration": "5"
    },
-   "solution": "BACON"
+   "solution": "BACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Francis",
+      "at": 0,
+      "meaning": "surname of the English philosopher, or of the painter, with this first name"
+     },
+     {
+      "text": "brought home successfully",
+      "at": 8,
+      "meaning": "what the proverbial winner or breadwinner brings home"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir Francis was the Elizabethan philosopher, and to succeed is, idiomatically, to bring home this cured pork."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Francis"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,6 +667,11 @@
    "clue": {
     "text": "Game in which Essex declared?",
     "enumeration": "5"
+   },
+   "solution": "CHESS",
+   "annotationWithheld": {
+    "why": "Game in which Essex declared? (5): the crossings C?E?S and 'Game' give CHESS, but no wordplay found for 'in which Essex declared' accounts for the letters",
+    "clue": "Game in which Essex declared?"
    }
   },
   {
@@ -202,10 +683,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "A very hitter thing for the unhappy Argonauts",
+    "text": "A very bitter thing for the unhappy Argonauts",
     "enumeration": "9"
    },
-   "solution": "ANGOSTURA"
+   "solution": "ANGOSTURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very bitter thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unhappy",
+       "at": 28,
+       "note": "unhappy can mean disturbed or badly placed, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Argonauts",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jason's crew suffer a sour disappointment.",
+     "definitionFit": "The aromatic bark of this name flavours the famous bitters added to pink gin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bitter"
+    }
+   }
   },
   {
    "number": 13,
@@ -216,7 +730,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Might be called up at the Oval",
+    "text": "Might be called on at the Oval",
     "enumeration": "3,4",
     "separators": [
      {
@@ -224,6 +738,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEGSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might be called on at the Oval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might be called on at the Oval",
+       "at": 0,
+       "note": "the Oval is a London cricket ground, and 'on' is a cricket name for one half of the field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the cricket may be asked to help.",
+     "definitionFit": "In cricket the half of the field behind the batter's back as they stand is also named the 'on'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -235,8 +778,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Girl given large chop to cat",
+    "text": "Girl given large chop to eat",
     "enumeration": "9"
+   },
+   "solution": "GERALDINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chop",
+         "at": 17,
+         "note": "to chop is to cut up, so letters are cut up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "to eat",
+       "at": 22,
+       "gives": "DINE",
+       "note": "to dine is to eat a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is served a big piece of meat.",
+     "definitionFit": "It is a female first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chop"
+    }
    }
   },
   {
@@ -250,6 +838,28 @@
    "clue": {
     "text": "Run for coal",
     "enumeration": "7"
+   },
+   "solution": "SCUTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run",
+      "at": 0,
+      "meaning": "hurry along with short quick steps"
+     },
+     {
+      "text": "for coal",
+      "at": 4,
+      "meaning": "a container for keeping fuel by the fire"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To scurry is the verb, and the noun is the bucket kept by the hearth to hold fuel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,6 +873,34 @@
    "clue": {
     "text": "The last word in diplomacy?",
     "enumeration": "9"
+   },
+   "solution": "ULTIMATUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last word in diplomacy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last word in diplomacy",
+       "at": 0,
+       "note": "not the height of tact, but the final demand one state makes to another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be the very height of tact.",
+     "definitionFit": "It is a final demand from one country to another, after which negotiation gives way to force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -276,6 +914,59 @@
    "clue": {
     "text": "Jazzman sees many fish in school",
     "enumeration": "9"
+   },
+   "solution": "ELLINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jazzman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places some letters inside another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 26,
+       "gives": "ETON",
+       "note": "Eton is the famous English public school near Windsor"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "many",
+         "at": 13,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty, a large number"
+        },
+        {
+         "words": "fish",
+         "at": 18,
+         "gives": "LING",
+         "note": "a ling is a long fish of the cod family"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician spots a large shoal.",
+     "definitionFit": "Duke, the American bandleader and composer, bears this surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
    }
   },
   {
@@ -287,8 +978,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "He receives service but re fuses to give it",
+    "text": "He receives service but refuses to give it",
     "enumeration": "7"
+   },
+   "solution": "STRIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He receives service but refuses to give it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He receives service but refuses to give it",
+       "at": 0,
+       "note": "in real tennis he is the player facing the serve, while in industry he is the worker withholding labour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A selfish man is happy to be waited on but will not help others.",
+     "definitionFit": "The receiver of serve in court games has this name, and so does a worker who has downed tools."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -303,7 +1023,57 @@
     "text": "Dish appears so dry, it's put in port",
     "enumeration": "7"
    },
-   "solution": "RISOTTO"
+   "solution": "RISOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 26,
+       "note": "put in means inserted, so letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "port",
+       "at": 33,
+       "gives": "RIO",
+       "note": "Rio de Janeiro is a Brazilian port"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "so",
+         "at": 13
+        },
+        {
+         "words": "dry",
+         "at": 16,
+         "gives": "TT",
+         "note": "TT is short for teetotal, meaning not drinking alcohol"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The food looks so parched that fortified wine is added.",
+     "definitionFit": "It is an Italian meal of rice cooked slowly in stock."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 20,
@@ -314,10 +1084,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stronghold fur late CID members",
+    "text": "Stronghold for late CID members",
     "enumeration": "7"
    },
-   "solution": "CITADEL"
+   "solution": "CITADEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stronghold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "members",
+       "at": 24,
+       "note": "members are the parts of a whole, so the letters are treated as loose parts to be assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late CID",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortress set aside for dead detectives.",
+     "walkthrough": "The CID is the detective branch of British police. 'members' is a loose anagram signal: the letters of LATE CID are the members, or parts, of the answer.",
+     "definitionFit": "It is a fortress, typically one protecting or dominating a city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 20,
@@ -331,7 +1135,41 @@
     "text": "Argue with Italian nurse?",
     "enumeration": "7"
    },
-   "solution": "CONTEND"
+   "solution": "CONTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with Italian",
+       "at": 6,
+       "gives": "CON",
+       "note": "con is the Italian word for with"
+      },
+      {
+       "words": "nurse",
+       "at": 19,
+       "gives": "TEND",
+       "note": "to tend someone is to nurse or look after them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should one quarrel with a hospital worker from Rome?",
+     "definitionFit": "Both can mean to maintain or assert a point in debate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,6 +1182,57 @@
    "clue": {
     "text": "Numbers ring it on this archbishop's retirement",
     "enumeration": "9"
+   },
+   "solution": "TILLOTSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this archbishop",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retirement",
+       "at": 37,
+       "note": "retirement is a withdrawing or going back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Numbers",
+         "at": 0,
+         "gives": "NOS"
+        },
+        {
+         "words": "ring",
+         "at": 8,
+         "gives": "TOLL",
+         "note": "to toll is to ring a bell"
+        },
+        {
+         "words": "it",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people telephone or ring bells when a senior churchman steps down.",
+     "walkthrough": "The definition sits mid-clue: 'retirement' turns NOS, TOLL and IT backwards to name the archbishop.",
+     "definitionFit": "John of this surname was Archbishop of Canterbury from 1691 to 1694."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Numbers"
+    }
    }
   },
   {
@@ -357,6 +1246,29 @@
    "clue": {
     "text": "Records broken by winners",
     "enumeration": "5"
+   },
+   "solution": "TAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Records",
+      "at": 0,
+      "meaning": "copies sound or pictures, or the recordings themselves"
+     },
+     {
+      "text": "broken by winners",
+      "at": 8,
+      "meaning": "what the first runner home breasts at the finishing line"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Recordings are kept on these magnetic strips, and race winners snap the ones stretched across the finish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Records"
+    }
    }
   },
   {
@@ -370,6 +1282,53 @@
    "clue": {
     "text": "Stranger upset the Russian party",
     "enumeration": "5"
+   },
+   "solution": "ODDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stranger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 9,
+       "note": "upset means overturned, so in a down entry letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the Russian",
+         "at": 15,
+         "gives": "RED",
+         "note": "Red was a nickname for a Soviet Russian"
+        },
+        {
+         "words": "party",
+         "at": 27,
+         "gives": "DO",
+         "note": "do is an informal word for a party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outsider ruined a Soviet celebration.",
+     "definitionFit": "Read it as a comparative adjective: more peculiar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stranger"
+    }
    }
   },
   {
@@ -384,7 +1343,50 @@
     "text": "Some confusion with name of this particle",
     "enumeration": "5"
    },
-   "solution": "MESON"
+   "solution": "MESON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this particle",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 5,
+         "note": "confusion is disorder, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Some",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "name",
+       "at": 20,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Physicists cannot agree what to call something subatomic.",
+     "definitionFit": "Physicists give this name to a subatomic body made of a quark and an antiquark."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1400,42 @@
     "text": "Vertical cut, so to speak",
     "enumeration": "5"
    },
-   "solution": "SHEER"
+   "solution": "SHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vertical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SHEER",
+     "indicators": [
+      {
+       "text": "so to speak",
+       "at": 14,
+       "note": "speak points to speech, so a word is taken as it sounds rather than as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut",
+       "at": 9,
+       "gives": "SHEAR",
+       "note": "to shear is to cut, as with wool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been sliced straight down, more or less.",
+     "definitionFit": "A cliff that drops straight down, perpendicular, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -411,6 +1448,42 @@
    "clue": {
     "text": "Was inquisitive-a sin, it's said",
     "enumeration": "5"
+   },
+   "solution": "PRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was inquisitive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PRIED",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 23,
+       "note": "a phrase about speech, so a word is taken as it sounds rather than as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sin",
+       "at": 16,
+       "gives": "PRIDE",
+       "note": "pride is one of the seven deadly sins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being nosy is supposedly wicked.",
+     "definitionFit": "Someone who snooped into other people's business did this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -425,7 +1498,59 @@
     "text": "Team takes trip in river — just what doctor ordered",
     "enumeration": "9"
    },
-   "solution": "TREATMENT"
+   "solution": "TREATMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just what doctor ordered",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 19,
+       "gives": "TRENT",
+       "note": "the Trent is a river in the English Midlands"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "takes trip",
+         "at": 5,
+         "note": "to trip is to stumble or go astray, so letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Team",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squad goes for a healthy dip or cruise.",
+     "walkthrough": "'takes trip' jumbles TEAM to EATM (or ATME), which goes 'in' TRENT.",
+     "definitionFit": "A physician prescribes a course of medical care for a patient."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,6 +1569,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SWEARWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No Bible oath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No Bible oath",
+       "at": 0,
+       "note": "not the solemn sort taken with a hand on Scripture, but the profane sort"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a profanity, an oath in the cursing sense, and not one taken on the Good Book in court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "oath"
+    }
    }
   },
   {
@@ -458,7 +1611,57 @@
     "text": "He's very stupid-no right to order retreat",
     "enumeration": "5"
    },
-   "solution": "MORON"
+   "solution": "MORON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's very stupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat",
+       "at": 35,
+       "note": "to retreat is to go back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 17
+        },
+        {
+         "words": "right",
+         "at": 20,
+         "gives": "R"
+        },
+        {
+         "words": "order",
+         "at": 29,
+         "gives": "OM",
+         "note": "OM is the Order of Merit, a British honour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish commander has no authority to make the army withdraw.",
+     "walkthrough": "'order' is the honour OM (Order of Merit), and 'retreat' turns NO, R and OM backwards together.",
+     "definitionFit": "An insult for a person of very low intelligence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   }
  ]
 }
