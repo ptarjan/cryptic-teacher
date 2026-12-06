@@ -15,8 +15,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "SESAME",
+   "1-down": "SALESMAN",
+   "2-down": "SANREMO",
+   "3-down": "MAJORDOMO",
+   "4-across": "IMPROPER",
+   "5-down": "MASONDIXONLINE",
+   "6-down": "ROGET",
+   "7-down": "PENGUIN",
+   "8-down": "RETYPE",
+   "9-down": "CHURCHMILITANT",
+   "10-across": "LONGJOHNS",
+   "11-across": "GENET",
+   "12-across": "SHEARER",
+   "13-across": "NOTRUMP",
+   "14-across": "ABOVO",
+   "15-across": "HAIRLINE",
+   "17-down": "CATSEYES",
+   "18-across": "PALOMINO",
+   "19-down": "ACRONYM",
+   "20-across": "TOSCA",
+   "21-down": "SETTLER",
+   "23-across": "MARCONI",
+   "24-down": "OGLER",
+   "25-across": "LINCTUS",
+   "26-across": "ANNAL",
+   "27-across": "AUNTSALLY",
+   "28-across": "TEMERITY",
+   "29-across": "OSIRIS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +66,29 @@
     "text": "Plant providing food, used for entree",
     "enumeration": "6"
    },
-   "solution": "SESAME"
+   "solution": "SESAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant providing food",
+      "at": 0,
+      "meaning": "a tropical crop grown for its edible seeds and oil"
+     },
+     {
+      "text": "used for entree",
+      "at": 22,
+      "meaning": "'entree' means admission here: the word said after 'open' to get into the thieves' cave in Ali Baba"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The crop yields edible seeds and oil, and Ali Baba gained entry to the cave by ordering it to open."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "entree"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +102,34 @@
     "text": "Drummer dying to appear in American theatre",
     "enumeration": "8"
    },
-   "solution": "SALESMAN"
+   "solution": "SALESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drummer dying to appear in American theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drummer dying to appear in American theatre",
+       "at": 0,
+       "note": "a drummer is US slang for a commercial traveller, and one literally dies in an Arthur Miller play"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Drummer' is American for a travelling sales representative, like Willy Loman, whose death gives Arthur Miller's play its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dying"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +149,41 @@
      }
     ]
    },
-   "solution": "SANREMO"
+   "solution": "SANREMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mediterranean town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort for",
+       "at": 20,
+       "note": "read as re-sort: the letters are to be sorted again into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oarsmen",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside holiday place in southern Europe attracts rowers.",
+     "walkthrough": "'Resort' looks like a seaside holiday place; read it as 're-sort'.",
+     "definitionFit": "It is a resort on the Italian Riviera."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 3,
@@ -84,7 +203,54 @@
      }
     ]
    },
-   "solution": "MAJORDOMO"
+   "solution": "MAJORDOMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "as go-between for",
+       "at": 15,
+       "note": "a go-between stands in the middle, with one party on each side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "officer",
+       "at": 33,
+       "gives": "MAJOR",
+       "note": "a major is an army officer"
+      },
+      {
+       "words": "act",
+       "at": 11,
+       "gives": "DO",
+       "note": "to act is to do something"
+      },
+      {
+       "words": "doctor",
+       "at": 45,
+       "gives": "MO",
+       "note": "MO is short for medical officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domestic is asked to carry messages between a soldier and a medic.",
+     "definitionFit": "This is the chief steward of a great household."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "go-between"
+    }
+   }
   },
   {
    "number": 4,
@@ -98,7 +264,40 @@
     "text": "One who ties up naughty child? That's not right",
     "enumeration": "8"
    },
-   "solution": "IMPROPER"
+   "solution": "IMPROPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's not right",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "naughty child",
+       "at": 16,
+       "gives": "IMP",
+       "note": "an imp is a mischievous child"
+      },
+      {
+       "words": "One who ties up",
+       "at": 0,
+       "gives": "ROPER",
+       "note": "someone who secures things with rope could be called a roper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has tied up a misbehaving child, and the speaker disapproves.",
+     "definitionFit": "Conduct that is not right is unseemly or incorrect."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +321,49 @@
      }
     ]
    },
-   "solution": "MASONDIXONLINE"
+   "solution": "MASONDIXONLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North-South divide",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down clue, one part sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Surveyors",
+       "at": 0,
+       "gives": "MASONDIXON",
+       "note": "Charles Mason and Jeremiah Dixon surveyed an American colonial boundary in the 1760s"
+      },
+      {
+       "words": "equator",
+       "at": 13,
+       "gives": "LINE",
+       "note": "sailors call the equator the line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are mapping the boundary between the hemispheres.",
+     "walkthrough": "The equator suggests the whole globe's divide, but the one wanted is in the United States.",
+     "definitionFit": "This boundary came to mark the split between the free North and slave South of the United States."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "equator"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +377,35 @@
     "text": "Esau appears in his book of words",
     "enumeration": "5"
    },
-   "solution": "ROGET"
+   "solution": "ROGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Esau appears in his book of words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Esau appears in his book of words",
+       "at": 0,
+       "note": "Esau's letters appear in the title of a famous word book, and 'his' means its compiler's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The book sounds like Genesis, where Esau's story is told, but his four letters run through the middle of 'thesaurus'.",
+     "definitionFit": "Peter Mark Roget compiled the Thesaurus, a word containing the letters of Esau."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appears"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,7 +419,34 @@
     "text": "King or emperor, perhaps, but no high-flier",
     "enumeration": "7"
    },
-   "solution": "PENGUIN"
+   "solution": "PENGUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King or emperor, perhaps, but no high-flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "King or emperor, perhaps, but no high-flier",
+       "at": 0,
+       "note": "king and emperor are two kinds of a bird that cannot fly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The king and the emperor are species of this flightless bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high-flier"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +460,60 @@
     "text": "Why, we hear, Peter is ordered to use keys again",
     "enumeration": "6"
    },
-   "solution": "RETYPE"
+   "solution": "RETYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "use keys again",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is ordered",
+       "at": 20,
+       "note": "to be ordered is to be put into an arrangement, here a new one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "Y",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 5,
+         "note": "what we hear is taken by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Why",
+         "at": 0,
+         "gives": "WHY",
+         "note": "said like the name of a letter of the alphabet"
+        }
+       ]
+      },
+      {
+       "words": "Peter",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks why Peter must unlock things a second time.",
+     "walkthrough": "'we hear' makes 'Why' the letter Y, and 'is ordered' rearranges it with PETER. The keys are on a keyboard.",
+     "definitionFit": "The keys are a keyboard's, and this is to key the same text a second time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "keys"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +533,33 @@
      }
     ]
    },
-   "solution": "CHURCHMILITANT"
+   "solution": "CHURCHMILITANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salvation Army",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Salvation Army",
+       "at": 0,
+       "note": "not the charity with brass bands, but any body of Christians fighting a war against evil"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The term covers Christians on earth seen as soldiers at war with evil, in the cause of saving souls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Army"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +579,57 @@
      }
     ]
    },
-   "solution": "LONGJOHNS"
+   "solution": "LONGJOHNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underwear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prolix",
+       "at": 10,
+       "gives": "LONG",
+       "note": "prolix writing is wordy, going on at length"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "hasn't",
+         "at": 31,
+         "note": "to say something hasn't got a thing is to say that thing is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lexicographer",
+         "at": 17,
+         "gives": "JOHNSON",
+         "note": "Samuel Johnson compiled the famous 1755 English dictionary"
+        },
+        {
+         "words": "on",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wordy dictionary-maker is caught without undergarments.",
+     "definitionFit": "These are warm undergarments with full-length legs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +643,41 @@
     "text": "Wild cat seen in odd parts of green belt",
     "enumeration": "5"
    },
-   "solution": "GENET"
+   "solution": "GENET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "seen in odd parts of",
+       "at": 9,
+       "note": "odd parts are the letters in positions one, three, five and so on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "green belt",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild feline has been spotted around the countryside that rings a British city.",
+     "walkthrough": "'Odd parts' sounds like out-of-the-way places, but it means the odd-numbered letters; a green belt is protected countryside round a British city.",
+     "definitionFit": "It is a spotted, catlike carnivore of Africa and southern Europe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +691,34 @@
     "text": "Clipper involved in the wool trade",
     "enumeration": "7"
    },
-   "solution": "SHEARER"
+   "solution": "SHEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clipper involved in the wool trade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clipper involved in the wool trade",
+       "at": 0,
+       "note": "a clipper looks like a fast sailing ship carrying wool, but this one is a person who clips fleeces"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who clips the fleece from sheep supplies the wool trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Clipper"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +738,34 @@
      }
     ]
    },
-   "solution": "NOTRUMP"
+   "solution": "NOTRUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsuitable sort of contract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unsuitable sort of contract",
+       "at": 0,
+       "note": "the contract is in the card game bridge, and 'unsuitable' is read as unable to have a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In bridge, such a contract is played without any suit outranking the others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unsuitable"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +785,30 @@
      }
     ]
    },
-   "solution": "ABOVO"
+   "solution": "ABOVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chicken out, thus",
+      "at": 0,
+      "meaning": "a chicken comes out this way when it hatches: the Latin says where it emerges from"
+     },
+     {
+      "text": "from the very start",
+      "at": 19,
+      "meaning": "a Latin phrase used in English for going right back to the beginning"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Latin is literally 'from the egg', which is how a chicken emerges, and figuratively 'from the beginning'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chicken"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +822,50 @@
     "text": "Some words from musical — fine piece of writing",
     "enumeration": "8"
    },
-   "solution": "HAIRLINE"
+   "solution": "HAIRLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine piece of writing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "one thing taken from another: the source can be named ahead of what came out of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musical",
+       "at": 16,
+       "gives": "HAIR",
+       "note": "Hair is the 1967 hippie rock musical"
+      },
+      {
+       "words": "Some words",
+       "at": 0,
+       "gives": "LINE",
+       "note": "a line of a script or song is some words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quotation from a stage show is praised as splendid prose.",
+     "walkthrough": "'Fine' praises the writing on the surface, but it means thin: the definition is a slender pen stroke.",
+     "definitionFit": "In handwriting or type it is a very thin stroke, so fine in the sense of slender."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,6 +878,68 @@
    "clue": {
     "text": "In last resort, money is for classical scholars",
     "enumeration": "9"
+   },
+   "solution": "LATINISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "classical scholars",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "resort",
+         "at": 8,
+         "note": "read as re-sort: the letters are to be sorted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "money",
+         "at": 16,
+         "gives": "TIN",
+         "note": "tin is old slang for money"
+        },
+        {
+         "words": "is",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When all else fails, funding is there for academics in ancient languages.",
+     "walkthrough": "'In' opens the clue but belongs to what comes after 'resort': read 're-sort', that gives LATS, the outside of the answer.",
+     "definitionFit": "Latin is one of the two classical languages, and these people study it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
    }
   },
   {
@@ -319,7 +960,30 @@
      }
     ]
    },
-   "solution": "CATSEYES"
+   "solution": "CATSEYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Driving aids",
+      "at": 0,
+      "meaning": "reflective studs set in British roads to show drivers the lane markings at night"
+     },
+     {
+      "text": "used by peeping Toms",
+      "at": 13,
+      "meaning": "a tom is a male feline, and these are what it peeps with"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The reflecting road studs help night drivers in Britain, and tomcats peep with the real ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Toms"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +997,57 @@
     "text": "Friend threatening us on this horse",
     "enumeration": "8"
    },
-   "solution": "PALOMINO"
+   "solution": "PALOMINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "on this",
+         "at": 22,
+         "note": "'this' is the answer, and something must be added on to it to complete the word; so the answer lacks it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "threatening",
+         "at": 7,
+         "gives": "OMINOUS",
+         "note": "ominous means threatening"
+        },
+        {
+         "words": "us",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion is menacing us from the saddle.",
+     "walkthrough": "Put US 'on this' (on the end of the answer) and you get a friend followed by 'threatening'. So the answer itself goes without US.",
+     "definitionFit": "This is a horse with a golden coat and a pale mane and tail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +1061,46 @@
     "text": "Ernie, for example, a friend to many?",
     "enumeration": "7"
    },
-   "solution": "ACRONYM"
+   "solution": "ACRONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ernie, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "friend",
+       "at": 22,
+       "gives": "CRONY",
+       "note": "a crony is a close friend"
+      },
+      {
+       "words": "many",
+       "at": 32,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good old Ernie is the sort of fellow who is popular with lots of people.",
+     "walkthrough": "ERNIE is the machine that picks the winning numbers for Premium Bonds, the British government's prize-draw savings scheme.",
+     "definitionFit": "ERNIE is made of initials: Electronic Random Number Indicator Equipment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Ernie"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +1114,50 @@
     "text": "Get to la Scala — centre for opera",
     "enumeration": "5"
    },
-   "solution": "TOSCA"
+   "solution": "TOSCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opera",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 4
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 18,
+         "note": "the centre is what lies in the middle, with both ends left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "la Scala",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Head for Milan's great opera house.",
+     "walkthrough": "The centre comes from 'la Scala' as a whole: take LA off each end.",
+     "definitionFit": "Puccini wrote this opera, first staged in Rome in 1900."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1171,28 @@
     "text": "Decisive argument no native provides",
     "enumeration": "7"
    },
-   "solution": "SETTLER"
+   "solution": "SETTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decisive argument",
+      "at": 0,
+      "meaning": "a point or blow that ends a dispute"
+     },
+     {
+      "text": "no native",
+      "at": 18,
+      "meaning": "someone who has come from elsewhere to live in a place"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A settler settles a dispute, and it is also a colonist who was not born in the place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 22,
@@ -388,6 +1205,54 @@
    "clue": {
     "text": "Firmly press one politician on statute",
     "enumeration": "6"
+   },
+   "solution": "IMPACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firmly press",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "in a down clue, one part sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "politician",
+       "at": 17,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "words": "statute",
+       "at": 31,
+       "gives": "ACT",
+       "note": "an act is a law passed by parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep pushing a member of parliament about some legislation.",
+     "definitionFit": "As a verb it means to pack or drive something tightly in, as with an impacted tooth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
    }
   },
   {
@@ -402,7 +1267,39 @@
     "text": "Inventor from Minorca, possibly",
     "enumeration": "7"
    },
-   "solution": "MARCONI"
+   "solution": "MARCONI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inventor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 23,
+       "note": "possibly suggests one arrangement among several that could be made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Minorca",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ingenious person may come from a Spanish island.",
+     "definitionFit": "Guglielmo Marconi was the Italian pioneer of wireless telegraphy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1313,34 @@
     "text": "He looks like a lover",
     "enumeration": "5"
    },
-   "solution": "OGLER"
+   "solution": "OGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He looks like a lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He looks like a lover",
+       "at": 0,
+       "note": "'looks' is about using his eyes, not his appearance: he gazes in the way a lover would"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A man who stares amorously at someone is looking in the manner of a lover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1354,47 @@
     "text": "Medicine for group of workers in county",
     "enumeration": "7"
    },
-   "solution": "LINCTUS"
+   "solution": "LINCTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medicine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "county",
+       "at": 33,
+       "gives": "LINCS",
+       "note": "Lincs is the short form of Lincolnshire, a county in eastern England"
+      },
+      {
+       "words": "group of workers",
+       "at": 13,
+       "gives": "TU",
+       "note": "TU is the abbreviation for trade union"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees in one part of the country are being given treatment.",
+     "definitionFit": "It is a syrupy remedy for coughs and sore throats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1408,52 @@
     "text": "Record name of filly last in National",
     "enumeration": "5"
    },
-   "solution": "ANNAL"
+   "solution": "ANNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "name of filly",
+       "at": 7,
+       "gives": "ANNA",
+       "note": "a filly is also a lively girl, and Anna is a girl's name"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last in",
+         "at": 21,
+         "note": "the thing that comes last is the one at the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "National",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Write down which young mare trailed home in the great steeplechase.",
+     "walkthrough": "The National is the Grand National, Britain's most famous steeplechase, so the filly looks like a racehorse; here it is a girl.",
+     "definitionFit": "It is the entry for a single year in a chronicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "filly"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1473,37 @@
      }
     ]
    },
-   "solution": "AUNTSALLY"
+   "solution": "AUNTSALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one 'is' attacked",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AUNTS ALLY",
+     "parts": [
+      {
+       "words": "Uncle presumably is",
+       "at": 0,
+       "note": "an uncle would be expected to side with his wife, so say what he is to her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncle can be relied on for support when someone comes under attack.",
+     "walkthrough": "Divide the answer differently, with an apostrophe, and it says what an uncle is. The target is a British fairground figure that people throw sticks or balls at.",
+     "definitionFit": "The fairground dummy has things thrown at it, so the name is used for anyone set up as a target."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Uncle"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1517,58 @@
     "text": "Rashness returning, yet it conceals virtue",
     "enumeration": "8"
    },
-   "solution": "TEMERITY"
+   "solution": "TEMERITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rashness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "it conceals",
+       "at": 24,
+       "note": "to conceal something is to have it inside, covered on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 9,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yet",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "virtue",
+       "at": 36,
+       "gives": "MERIT",
+       "note": "a merit is a virtue or good quality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's recklessness is back, but there is something good behind it.",
+     "walkthrough": "The comma splits 'returning' from the word it turns, giving TEY, and 'it conceals' refers to that.",
+     "definitionFit": "Both words mean reckless boldness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1582,35 @@
     "text": "Is twice married to this deity?",
     "enumeration": "6"
    },
-   "solution": "OSIRIS"
+   "solution": "OSIRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is twice married to this deity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is twice married to this deity",
+       "at": 0,
+       "note": "write 'is' twice to name an Egyptian goddess, then think of her husband"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "IS twice is ISIS, the Egyptian goddess; the clue asks for the god she married.",
+     "definitionFit": "This Egyptian god of the underworld was the husband of Isis, whose name is 'is' written twice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Is"
+    }
+   }
   }
  ]
 }
