@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "2-down": "LABEL",
    "3-down": "THREADBARE",
@@ -43,6 +43,9 @@
    "28-across": "EASTNORTHEAST"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,6 +68,71 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JULYTHEFOURTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "celebration abroad",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "the piece described first comes later, following its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spoiling",
+         "at": 17,
+         "note": "spoiling something wrecks its proper order, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the joyful",
+         "at": 26,
+         "note": "nine letters, taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "something upset is knocked over, so letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ruth",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ruth is distressed at having ruined a happy party overseas.",
+     "walkthrough": "'upset' and 'spoiling' each signal a separate anagram, and 'after' puts Ruth's letters last. 'abroad' is fair because the party is American and the paper British.",
+     "definitionFit": "Independence Day is an American holiday, so to a British solver it is celebrated overseas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -76,7 +144,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Mistakenly called January (we've not heard why) .in Caesar's time",
+    "text": "Mistakenly called January (we've not heard why) in Caesar's time",
     "enumeration": "6,8",
     "separators": [
      {
@@ -84,6 +152,65 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JULIANCALENDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caesar's time",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mistakenly",
+       "at": 0,
+       "note": "done mistakenly means wrongly, so letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "we've not heard",
+         "at": 27,
+         "note": "a thing not heard is absent, so a sound goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "called January",
+         "at": 11,
+         "note": "taken as written"
+        },
+        {
+         "words": "why",
+         "at": 43,
+         "gives": "Y",
+         "note": "said aloud, why is the name of the letter Y"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 48,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ancient Romans gave a month the wrong name, for reasons unknown.",
+     "walkthrough": "'we've not heard' removes Y, the sound of 'why', from CALLED JANUARY; 'Mistakenly' mixes the rest with IN.",
+     "definitionFit": "Caesar's system of reckoning time, introduced in 46 BC with a leap year every fourth year."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "called"
+    }
    }
   },
   {
@@ -95,10 +222,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Ticket from Lincoln E2 at the outside",
+    "text": "Ticket from Lincoln £2 at the outside",
     "enumeration": "5"
    },
-   "solution": "LABEL"
+   "solution": "LABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ticket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at the outside",
+       "at": 23,
+       "note": "what is at the outside goes round everything else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "£2",
+       "at": 20,
+       "gives": "LL",
+       "note": "L stands for a pound, and there are two of them"
+      },
+      {
+       "words": "Lincoln",
+       "at": 12,
+       "gives": "ABE",
+       "note": "Abe was the familiar name of President Lincoln"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fare from an English cathedral city costs two pounds at most.",
+     "walkthrough": "'at the outside' usually means 'at most'; here it places the two pounds, one at each end. Lincoln is the president, not the city.",
+     "definitionFit": "A ticket attached to goods in a shop shows the price or contents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lincoln"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +281,41 @@
     "text": "Hackneyed yarn, unadorned",
     "enumeration": "10"
    },
-   "solution": "THREADBARE"
+   "solution": "THREADBARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hackneyed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "yarn",
+       "at": 10,
+       "gives": "THREAD",
+       "note": "yarn is spun thread"
+      },
+      {
+       "words": "unadorned",
+       "at": 16,
+       "gives": "BARE",
+       "note": "with nothing added, bare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stale story told plainly.",
+     "definitionFit": "An argument or joke worn out by overuse is described as either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +329,65 @@
     "text": "Edward I provided that rising church building",
     "enumeration": "7"
    },
-   "solution": "EDIFICE"
+   "solution": "EDIFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "building",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "ED",
+       "note": "Ed is short for Edward"
+      },
+      {
+       "words": "I",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 23,
+         "note": "in a down entry, something rising is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "provided that",
+         "at": 9,
+         "gives": "IF",
+         "note": "provided that means if"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 30,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medieval king paid for a place of worship that is going up.",
+     "walkthrough": "'rising' turns IF into FI. The king's regnal number is just the letter I.",
+     "definitionFit": "A large and imposing structure such as a cathedral."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "provided"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +401,59 @@
     "text": "Give a ring to the girl we daunt",
     "enumeration": "7"
    },
-   "solution": "OVERAWE"
+   "solution": "OVERAWE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daunt",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "giving hands one piece over to another, so they are joined"
+      },
+      {
+       "text": "to",
+       "at": 12,
+       "note": "to attaches the piece given to the one that receives it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ring",
+       "at": 5,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of O"
+      },
+      {
+       "words": "the girl",
+       "at": 15,
+       "gives": "VERA",
+       "note": "Vera is a girl's name"
+      },
+      {
+       "words": "we",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightening young woman is to be proposed to.",
+     "walkthrough": "'Give' and 'to' just join the ring to the girl.",
+     "definitionFit": "To subdue someone by inspiring fear or wonder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,6 +466,49 @@
    "clue": {
     "text": "Mean missing hail storm",
     "enumeration": "4"
+   },
+   "solution": "RAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storm",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing",
+       "at": 5,
+       "note": "what is missing has been removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mean",
+       "at": 0,
+       "gives": "AVERAGE",
+       "note": "the mean of some numbers is their average"
+      },
+      {
+       "words": "hail",
+       "at": 13,
+       "gives": "AVE",
+       "note": "ave is Latin for hail, as in Ave Maria"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty weather system has no ice in it.",
+     "walkthrough": "'missing' takes AVE from AVERAGE. Both Mean and hail have changed meaning: a statistic and a Latin greeting.",
+     "definitionFit": "As verbs, both mean to be violently angry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hail"
+    }
    }
   },
   {
@@ -167,7 +523,59 @@
     "text": "I left Ireland — note — to sleep for a season",
     "enumeration": "9"
    },
-   "solution": "HIBERNATE"
+   "solution": "HIBERNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to sleep for a season",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 2,
+         "note": "something that left has gone, so it is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ireland",
+         "at": 7,
+         "gives": "HIBERNIA",
+         "note": "Hibernia is the Latin name for Ireland"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 17,
+       "gives": "TE",
+       "note": "te is a note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emigrant jots down a plan to rest for a few months.",
+     "walkthrough": "'left' does not mean the speaker departed: it takes the second I out of HIBERNIA.",
+     "definitionFit": "Animals such as dormice and bats do this all winter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +586,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Barbarously, he left 'daughter to suffer financially",
+    "text": "Barbarously, he left daughter to suffer financially",
     "enumeration": "4,3,7",
     "separators": [
      {
@@ -191,7 +599,42 @@
      }
     ]
    },
-   "solution": "FEELTHEDRAUGHT"
+   "solution": "FEELTHEDRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffer financially",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Barbarously",
+       "at": 0,
+       "note": "barbarous treatment is rough and wild, so letters are knocked about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he left daughter",
+       "at": 13,
+       "note": "fourteen letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel father abandoned his girl to poverty.",
+     "walkthrough": "'Barbarously' makes HE LEFT DAUGHTER an anagram.",
+     "definitionFit": "A British idiom for being short of money, as though a cold wind were blowing on you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Barbarously"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +648,47 @@
     "text": "Interminable dissoluteness this man displays",
     "enumeration": "9"
    },
-   "solution": "LIBERTINE"
+   "solution": "LIBERTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interminable dissoluteness this man displays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "dissoluteness",
+       "at": 13,
+       "note": "something dissolute is loose and disordered, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Interminable",
+       "at": 0,
+       "note": "taken as written, the full pool of letters"
+      },
+      {
+       "words": "man",
+       "at": 32,
+       "note": "taken as written, the letters used alongside the answer"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A fellow whose debauched behaviour never ends.",
+     "walkthrough": "'dissoluteness' signals an anagram: mix INTERMINABLE and you can display this answer plus MAN. The whole clue also describes the person.",
+     "definitionFit": "A rake is someone who lives a life of endless debauchery."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 10,
@@ -218,6 +701,29 @@
    "clue": {
     "text": "Clark's end of the house",
     "enumeration": "5"
+   },
+   "solution": "GABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clark",
+      "at": 0,
+      "meaning": "the Hollywood star who played Rhett Butler in Gone with the Wind"
+     },
+     {
+      "text": "end of the house",
+      "at": 8,
+      "meaning": "the triangular top of a wall under a pitched roof"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Clark was the film star of Gone with the Wind; the same word names the triangular wall under a pitched roof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Clark's"
+    }
    }
   },
   {
@@ -232,7 +738,54 @@
     "text": "Everyone gathers round a football team",
     "enumeration": "5"
    },
-   "solution": "ALLOA"
+   "solution": "ALLOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "football team",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gathers",
+       "at": 9,
+       "note": "gathering brings things together, so the pieces are collected side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      },
+      {
+       "words": "round",
+       "at": 17,
+       "gives": "O",
+       "note": "a round shape is the letter O"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd clusters about some footballers.",
+     "walkthrough": "'gathers round' looks like one piece enclosing another, but 'gathers' just brings the pieces together and 'round' is the letter O.",
+     "definitionFit": "Alloa Athletic are a Scottish football club, based in a town near Stirling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +799,56 @@
     "text": "I am a leader in a Mosque",
     "enumeration": "4"
    },
-   "solution": "IMAM"
+   "solution": "IMAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I am a leader in a Mosque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "shortened to I'm, as in speech"
+      },
+      {
+       "words": "a",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader in",
+         "at": 7,
+         "note": "the leader is whatever comes at the front, so take an initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mosque",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone states their position in an Islamic place of worship.",
+     "definitionFit": "The person who leads the prayers for Muslim worshippers could say exactly this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -259,6 +861,11 @@
    "clue": {
     "text": "Sort of 22 or headless 23",
     "enumeration": "4"
+   },
+   "solution": "ORAL",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Sort of 22 or headless 23'. The answer is a sort of 22-across (EXAM), and also FLORA without its F, rearranged; 'Sort of' is needed both in the definition and as the anagram indicator, so it does two jobs.",
+    "clue": "Sort of 22 or headless 23"
    }
   },
   {
@@ -272,6 +879,60 @@
    "clue": {
     "text": "From now on, love in the French fashion",
     "enumeration": "10"
+   },
+   "solution": "HENCEFORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From now on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece is put among the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fashion",
+         "at": 32,
+         "note": "to fashion something is to shape it, so letters are worked into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the French",
+         "at": 21,
+         "note": "taken as written, not translated"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 13,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vow to make love as Parisians do for evermore.",
+     "walkthrough": "'the French' usually means LE or LA, but here it is fodder: 'in' adds O to it, and 'fashion', as a verb, rearranges the lot.",
+     "definitionFit": "A formal adverb meaning starting at this moment and continuing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -286,7 +947,48 @@
     "text": "Worry about party bore",
     "enumeration": "7"
    },
-   "solution": "CALIBRE"
+   "solution": "CALIBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bore",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worry",
+       "at": 0,
+       "gives": "CARE",
+       "note": "to worry about something is to care"
+      },
+      {
+       "words": "party",
+       "at": 12,
+       "gives": "LIB",
+       "note": "Lib is short for Liberal, a member of a British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fret over the dull guest at a social gathering.",
+     "definitionFit": "The bore of a gun is the diameter of its barrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +1008,34 @@
      }
     ]
    },
-   "solution": "LITTLETOE"
+   "solution": "LITTLETOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lachrymose piggy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lachrymose piggy",
+       "at": 0,
+       "note": "in the nursery rhyme counted out on a child's foot, the last piggy cries 'wee wee wee' all the way home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 'This little piggy', counted on a child's foot, the fifth and smallest is the one that cries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "piggy"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,6 +1054,57 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EYEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "humbug",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Last of",
+         "at": 0,
+         "note": "asks for the final letter of what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "trees",
+       "at": 12,
+       "gives": "YEW",
+       "note": "the first of two trees, the churchyard evergreen"
+      },
+      {
+       "words": "trees",
+       "at": 12,
+       "gives": "ASH",
+       "note": "the second of two trees, whose wood makes tool handles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at a claim that the woods are all gone.",
+     "walkthrough": "'Last of' acts on the word 'the' alone, and 'trees' is plural because two different ones are needed.",
+     "definitionFit": "Both are dismissive words for nonsense meant to deceive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,7 +1119,47 @@
     "text": "After a number of the side",
     "enumeration": "7"
    },
-   "solution": "LATERAL"
+   "solution": "LATERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the side",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "After",
+       "at": 0,
+       "gives": "LATER",
+       "note": "after means later"
+      },
+      {
+       "words": "a",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "number",
+       "at": 8,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In pursuit of several members of a team.",
+     "walkthrough": "'a number of' reads as 'several', but the phrase splits: 'number' is a Roman numeral and 'of' begins the definition.",
+     "definitionFit": "The adjective comes from Latin latus, a flank, and describes anything sideways."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +1173,47 @@
     "text": "The French team study the dictionary",
     "enumeration": "7"
    },
-   "solution": "LEXICON"
+   "solution": "LEXICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dictionary",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is French for the"
+      },
+      {
+       "words": "team",
+       "at": 11,
+       "gives": "XI",
+       "note": "XI is eleven in Roman numerals, the size of a cricket or football side"
+      },
+      {
+       "words": "study",
+       "at": 16,
+       "gives": "CON",
+       "note": "to con is an old word for to study"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sportsmen from France swot up on vocabulary.",
+     "definitionFit": "A book listing the words of a language, especially Greek or Hebrew."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "team"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1227,28 @@
     "text": "Follow on and win",
     "enumeration": "7"
    },
-   "solution": "SUCCEED"
+   "solution": "SUCCEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow on",
+      "at": 0,
+      "meaning": "to come next, as an heir does to a throne"
+     },
+     {
+      "text": "win",
+      "at": 14,
+      "meaning": "to achieve what you set out to do"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An heir follows the monarch onto the throne; someone who wins through achieves their aim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1262,60 @@
     "text": "Explosive device boat's propeller holds against Russian vessel",
     "enumeration": "7"
    },
-   "solution": "SAMOVAR"
+   "solution": "SAMOVAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian vessel",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Explosive device",
+       "at": 0,
+       "gives": "SAM",
+       "note": "a SAM is a surface-to-air missile"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holds",
+         "at": 34,
+         "note": "what holds something has it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boat's propeller",
+         "at": 17,
+         "gives": "OAR",
+         "note": "an oar propels a rowing boat"
+        },
+        {
+         "words": "against",
+         "at": 40,
+         "gives": "V",
+         "note": "v is short for versus, meaning against"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bomb on a ship's screw is meant to sink one of Moscow's fleet.",
+     "walkthrough": "The naval scene makes 'vessel' a ship, but it is a container.",
+     "definitionFit": "A Russian urn for boiling water to make tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,6 +1328,46 @@
    "clue": {
     "text": "Invalid nurse will lose heart",
     "enumeration": "4"
+   },
+   "solution": "NULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invalid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lose heart",
+       "at": 19,
+       "note": "the heart is the middle, so the central letters drop out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nurse will",
+       "at": 8,
+       "note": "taken as written, two words run together"
+      },
+      {
+       "gives": "RSEWI",
+       "note": "the five central letters of the two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The carer of a sick person is going to become discouraged.",
+     "walkthrough": "'lose heart' removes the middle of the two words taken together: five letters, RSEWI, go from NURSEWILL. The sick person is a decoy.",
+     "definitionFit": "A contract that is not legally binding is void."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Invalid"
+    }
    }
   },
   {
@@ -408,7 +1382,60 @@
     "text": "Mr Miller retired after English test",
     "enumeration": "4"
    },
-   "solution": "EXAM"
+   "solution": "EXAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "test",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "the piece described first comes later, following its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 24,
+       "gives": "E"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 10,
+         "note": "to retire is to withdraw or go back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mr Miller",
+         "at": 0,
+         "gives": "MAX",
+         "note": "Max Miller was a British music-hall comedian, the Cheeky Chappie"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer called Miller gave up playing following an international against England.",
+     "walkthrough": "Keith Miller, the Australian Test cricketer, is the decoy: this one is a comedian, turned by 'retired' and placed second by 'after'.",
+     "definitionFit": "Schools set either one to find out what pupils know."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "test"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1449,49 @@
     "text": "Girl from Southern State I'd taken out",
     "enumeration": "5"
    },
-   "solution": "FLORA"
+   "solution": "FLORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken out",
+       "at": 29,
+       "note": "what is taken out is removed from its place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Southern State",
+       "at": 10,
+       "gives": "FLORIDA",
+       "note": "the southernmost state of the mainland USA"
+      },
+      {
+       "words": "I'd",
+       "at": 25,
+       "gives": "ID",
+       "note": "taken as its letters, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers dating a young woman from the American South.",
+     "walkthrough": "'taken out' suggests a date, but it removes letters from the state.",
+     "definitionFit": "This is a woman's given name, from the Roman goddess of flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1505,41 @@
     "text": "Board agreeing bilingually",
     "enumeration": "5"
    },
-   "solution": "OUIJA"
+   "solution": "OUIJA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "agreeing bilingually",
+       "at": 6,
+       "gives": "OUI",
+       "note": "the first way to agree, yes in French"
+      },
+      {
+       "words": "agreeing bilingually",
+       "at": 6,
+       "gives": "JA",
+       "note": "the second way to agree, yes in German"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Company directors reach consensus in two languages.",
+     "definitionFit": "The lettered board used at seances to spell out messages from spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Board"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1553,28 @@
     "text": "Book of plays",
     "enumeration": "4"
    },
-   "solution": "ACTS"
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "the fifth one in the New Testament"
+     },
+     {
+      "text": "plays",
+      "at": 8,
+      "meaning": "performs on a stage"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Acts of the Apostles is a New Testament book; someone who acts plays a part."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1588,65 @@
     "text": "Mexican sleuth led by me out of maze",
     "enumeration": "5"
    },
-   "solution": "AZTEC"
+   "solution": "AZTEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mexican",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "led by",
+       "at": 15,
+       "note": "being led by something means coming behind it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 25,
+         "note": "what comes out of something is removed from it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maze",
+         "at": 32,
+         "note": "taken as written"
+        },
+        {
+         "words": "me",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "sleuth",
+       "at": 8,
+       "gives": "TEC",
+       "note": "tec is short for detective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker guides a Latin American detective to the exit of a labyrinth.",
+     "walkthrough": "'led by' seems to mean guided by the speaker, but it only sets the order, and 'out of' removes the two letters of 'me', which are not side by side.",
+     "definitionFit": "The people who ruled central Mexico before the Spanish conquest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "led"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,10 +1657,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Leaping about right in the course the election",
+    "text": "Leaping about right in the course of the election",
     "enumeration": "9"
    },
-   "solution": "CAVORTING"
+   "solution": "CAVORTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "CA",
+       "note": "ca is short for circa, meaning about"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in the course of",
+         "at": 20,
+         "note": "what happens in the course of something happens during it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the election",
+         "at": 37,
+         "gives": "VOTING",
+         "note": "an election is when the voting happens"
+        },
+        {
+         "words": "right",
+         "at": 14,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Tories bound around excitedly during the campaign.",
+     "walkthrough": "'about' looks as though it belongs to the leaping, but it supplies letters of its own.",
+     "definitionFit": "To cavort is to prance or jump about in high spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1736,11 @@
      }
     ]
    },
-   "solution": "EASTNORTHEAST"
+   "solution": "EASTNORTHEAST",
+   "annotationWithheld": {
+    "why": "Clue as held: Adversary lacking my bearing. The parse is ENEMY (adversary) less MY, leaving ENE, the abbreviation of the bearing; no clue word signals writing ENE out in full, so the wordplay builds only the abbreviation, not the 13 letters entered, and the grammar has no form for that.",
+    "clue": "Adversary lacking my bearing"
+   }
   }
  ]
 }
