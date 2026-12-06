@@ -379,6 +379,16 @@ check("solution notice is the crossword", True, gd.text_is_crossword(["x", "Solu
 check("fixture text is the crossword", True, gd.text_is_crossword(lines))
 check("Concise or Jumbo numbers are no cryptic", False, gd.text_is_crossword(["Concise Crossword No 1,460", "Jumbo Crossword 129"]))
 check("a news page is not", False, gd.text_is_crossword(["Crossword fans gather in Cheltenham", "Solution to the crisis, 21,000 jobs"]))
+# The other papers' untitled pages are read by their own title lines.
+for prod, line in (("TGRH", "CROSSWORD 19,222"), ("TGRH", "No. 15. 256 across"), ("TGRH", "Prize Competition-No. 15,257"),
+                   ("TGRH", "Solution to Last Week's Crossword"), ("FTHA", "F.T. CROSSWORD PUZZLE No. 4,321"),
+                   ("FTHA", "Solution to Crossword No. 4,320"), ("STHA", "The Sunday Times Crossword No. 1,882")):
+    check(f"{prod} {line!r} is its crossword", True, gd.text_is_crossword(["x", line], prod))
+for prod, line in (("TGRH", "Quick Crossword 123"), ("FTHA", "Crossword fans gather in Cheltenham"),
+                   ("TGRH", "Solution to the crisis, 21,000 jobs"), ("FTHA", "Concise Crossword No. 1,460")):
+    check(f"{prod} {line!r} is not", False, gd.text_is_crossword([line], prod))
+check("the Telegraph's masthead is a bare title", True, bool(gd.MASTHEAD.search("The Daily Telegraph")))
+check("the Independent is searched by title only", False, "INDA" in gd.TEXT_PRODUCTS)
 
 sat = issue([("Football", 30, 1), ("The Saturday Times", 31, 1), ("No Title", 31, 1), ("Weather", 32, 1),
              ("The Saturday Times", 32, 1), ("Cricket", 32, 1)], 40)

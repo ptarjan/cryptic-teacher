@@ -696,7 +696,20 @@ def entry_of(a, pages):
 #: A Times article whose title does not name the crossword: none, or the
 #: paper's own masthead ("The Saturday Times", "The Times"): a whole-page
 #: article of scanned text, which may hold the crossword (2000-02-05 p.32).
-MASTHEAD = re.compile(r"^\W*(?:no\s+title|untitled|(?:the\W+)?(?:saturday\W+|weekend\W+)?times)?\W*$", re.IGNORECASE)
+#: The other papers' own names count the same (TEXT_PRODUCTS).
+MASTHEAD = re.compile(r"^\W*(?:no\s+title|untitled|(?:the\W+)?(?:saturday\W+|weekend\W+)?times"
+                      r"|(?:the\W+)?(?:daily\W+|sunday\W+)?telegraph|(?:the\W+)?financial\W+times|f\.?\s?t\.?"
+                      r"|(?:the\W+)?(?:sunday\W+)?independent)?\W*$", re.IGNORECASE)
+#: The products whose untitled pages are searched by scanned text (text_entry); the Independent's titles
+#: are checked strictly (inda_puzzle), which a page found by text cannot satisfy.
+TEXT_PRODUCTS = ("TTDA", "TGRH", "FTHA", "STHA")
+#: A line of another paper's scanned page that is its cryptic's title with a number ("CROSSWORD 19,222",
+#: "F.T. CROSSWORD PUZZLE No. 4,321", "No. 12,212 across", "Prize Competition-No. 17,831"), or the notice of
+#: an earlier puzzle's solution ("Solution to Last Week's Crossword", "Solution to No. 12,211").
+TEXT_OTHER = re.compile(CROSSWORD_OCR + r"\W*(?:puzzle\W*)?(?:no\b\.?\W*|/\W*)?\d[\d,. ]{2,6}|" + ACROSS.pattern.strip("^$")
+                        + "|" + PRIZE_COMPETITION.pattern + r"|\bsolutions?\W+to\W+(?:last\W+week's\W+|yesterday's\W+)?"
+                        + r"(?:cross\w*|puzzle|no\b)", re.IGNORECASE)
+TEXT_OTHER_NOT = re.compile(r"concise|quick|jumbo|child|general knowledge|winners|champion", re.IGNORECASE)
 #: Lookups of viewer pages per issue, and the weeks either side of a day whose
 #: found crossword names the page to try first.
 TEXT_LOOKUPS = 3
@@ -722,9 +735,11 @@ def viewer_text(body):
     return [t for t in v if isinstance(t, str)]
 
 
-def text_is_crossword(lines):
-    """Whether scanned `lines` hold a numbered Times cryptic title or the
-    notice of an earlier puzzle's solution."""
+def text_is_crossword(lines, prod="TTDA"):
+    """Whether scanned `lines` hold a numbered cryptic title or the notice of an earlier puzzle's
+    solution: the Times' (TEXT_PUZZLE, TEXT_SOLUTION), or another paper's (TEXT_OTHER)."""
+    if prod != "TTDA":
+        return any(len(t) < 80 and TEXT_OTHER.search(t) and not TEXT_OTHER_NOT.search(t) for t in lines)
     return any(len(t) < 80 and (TEXT_PUZZLE.search(t) or TEXT_SOLUTION.search(t)) for t in lines)
 
 
@@ -761,7 +776,7 @@ def text_entry(prod, day, dvis, gale, docs=None):
     among a few candidates of the issues `dvis` that the contents index did
     not name (see text_candidates), or None. Each is one viewer-page request in
     `gale`'s session: not downloads, so outside the download cap."""
-    if prod != "TTDA":
+    if prod not in TEXT_PRODUCTS:
         return None
     if docs is None:
         docs = load()
@@ -774,7 +789,7 @@ def text_entry(prod, day, dvis, gale, docs=None):
         for a in text_candidates(arts, pages)[:TEXT_LOOKUPS - n]:
             n += 1
             seen.add(a["docId"])
-            if text_is_crossword(viewer_text(gale.get(prod, page_url(prod, a["docId"])))):
+            if text_is_crossword(viewer_text(gale.get(prod, page_url(prod, a["docId"]))), prod):
                 e = entry_of(a, by_page)
                 if e:
                     return {**e, "title": "Crossword", "how": "text search"}
