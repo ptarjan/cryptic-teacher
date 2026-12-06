@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 9-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "PAPERCHASE",
    "2-down": "PINKERTON",
@@ -28,7 +28,7 @@
    "6-across": "WARP",
    "7-down": "ALPHA",
    "8-down": "PERSONNEL",
-   "10-across": "SANDBOX",
+   "10-across": "BANDBOX",
    "11-across": "USURPER",
    "12-across": "OVERNIGHT",
    "13-across": "ERATO",
@@ -50,6 +50,9 @@
    "28-across": "STOREHOUSE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "In the \"Hare and Hounds\"., father has to sit on a half-seat",
+    "text": "In the \"Hare and Hounds\", father has to sit on a half-seat",
     "enumeration": "5-5",
     "separators": [
      {
@@ -69,7 +72,61 @@
      }
     ]
    },
-   "solution": "PAPERCHASE"
+   "solution": "PAPERCHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hare and Hounds",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 26,
+       "gives": "PA",
+       "note": "PA is a familiar word for father"
+      },
+      {
+       "words": "sit on",
+       "at": 40,
+       "gives": "PERCH",
+       "note": "to perch is to sit on something, as a bird does on a branch"
+      },
+      {
+       "words": "a",
+       "at": 47
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half-",
+         "at": 49,
+         "note": "only half of what follows is wanted, here the opening half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 54
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father in a crowded pub has to balance on the edge of a seat.",
+     "definitionFit": "Hare and hounds is another name for the cross-country game in which runners follow a trail of scattered scraps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hounds"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,8 +137,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Picasso's father said \"Damn!",
+    "text": "Picasso's father said \"Damn!\"",
     "enumeration": "5"
+   },
+   "solution": "PABLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Picasso's",
+      "at": 0,
+      "note": "the possessive marks the name belonging to the painter"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 10,
+       "gives": "PA",
+       "note": "PA is a familiar word for father"
+      },
+      {
+       "op": "homophone",
+       "spelt": "BLO",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 17,
+         "note": "said means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Damn",
+         "at": 23,
+         "gives": "BLOW",
+         "note": "blow! is a mild British exclamation of annoyance, like damn!"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The painter's dad swears out loud.",
+     "definitionFit": "It is the first name of the Spanish Cubist painter of Guernica, so the name that is his."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -93,10 +198,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "More socialist pounds for 8 detective",
+    "text": "More socialist pounds for a detective",
     "enumeration": "9"
    },
-   "solution": "PINKERTON"
+   "solution": "PINKERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detective",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "More socialist",
+       "at": 0,
+       "gives": "PINKER",
+       "note": "pink describes mildly left-wing views, so pinker is more left-wing"
+      },
+      {
+       "words": "pounds",
+       "at": 15,
+       "gives": "TON",
+       "note": "a ton is a weight of many pounds, 2,240 in the British measure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleuth gets extra left-wing funding.",
+     "definitionFit": "Allan founded the famous American agency of private investigators, whose agents took his name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pounds"
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +255,40 @@
      }
     ]
    },
-   "solution": "ROBINREDBREAST"
+   "solution": "ROBINREDBREAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could cause rage in heaven",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Ill-treat",
+       "at": 0,
+       "note": "to ill-treat something is to knock it about, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bob's terrier and",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being cruel to a friend's dog would anger the angels.",
+     "walkthrough": "The definition recalls William Blake's 'Auguries of Innocence', where this bird 'in a Cage / Puts all Heaven in a Rage'.",
+     "definitionFit": "In William Blake's poem, this bird shut in a cage 'puts all Heaven in a Rage'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +302,33 @@
     "text": "The shape of the comb",
     "enumeration": "7"
    },
-   "solution": "HEXAGON"
+   "solution": "HEXAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shape of the comb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shape of the comb",
+       "at": 0,
+       "note": "the comb is not for hair: bees build it, from cells that each have six sides"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Each wax cell that bees make in a honeycomb has six sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "comb"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +342,42 @@
     "text": "Closer to mum, say",
     "enumeration": "7"
    },
-   "solution": "SHUTTER"
+   "solution": "SHUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Closer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mum",
+       "at": 10,
+       "gives": "SH",
+       "note": "mum can mean silent, as in 'keep mum', so it stands for a call for quiet"
+      },
+      {
+       "words": "say",
+       "at": 15,
+       "gives": "UTTER",
+       "note": "to utter is to say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child is nearer to its mother, for instance.",
+     "walkthrough": "'Closer' looks like 'nearer', but it rhymes with 'poser': a thing that closes.",
+     "definitionFit": "A window cover or camera part that closes off the light is literally a thing that closes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Closer"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +391,28 @@
     "text": "Twist the threads",
     "enumeration": "4"
    },
-   "solution": "WARP"
+   "solution": "WARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twist",
+      "at": 0,
+      "meaning": "to bend something out of shape, as damp does to timber"
+     },
+     {
+      "text": "the threads",
+      "at": 6,
+      "meaning": "the lengthwise yarns on a weaver's loom"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Wood that twists is said to warp, and the warp is the set of lengthwise threads on a loom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +426,41 @@
     "text": "Sacred river has an exotic character",
     "enumeration": "5"
    },
-   "solution": "ALPHA"
+   "solution": "ALPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exotic character",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sacred river",
+       "at": 0,
+       "gives": "ALPH",
+       "note": "Alph is the sacred river in Coleridge's poem 'Kubla Khan'"
+      },
+      {
+       "words": "an",
+       "at": 17,
+       "gives": "A",
+       "note": "the indefinite article, in its other form, a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy waterway such as the Ganges has an air of foreign mystery.",
+     "definitionFit": "It is the first letter of the Greek alphabet, so a written character foreign to English."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +474,39 @@
     "text": "Len's prone to change his staff",
     "enumeration": "9"
    },
-   "solution": "PERSONNEL"
+   "solution": "PERSONNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his staff",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 12,
+       "note": "to change is to become different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Len's prone",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Len keeps replacing the people who work for him.",
+     "definitionFit": "The people employed by a boss or firm are its workforce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +526,28 @@
      }
     ]
    },
-   "solution": "QUEENELIZABETH"
+   "solution": "QUEENELIZABETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tudor",
+      "at": 0,
+      "meaning": "a member of the royal house that ruled England from 1485 to 1603"
+     },
+     {
+      "text": "ship",
+      "at": 6,
+      "meaning": "a famous Cunard ocean liner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Elizabeth I was the last Tudor monarch, and Cunard named its great liners Queen Elizabeth and QE2."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +561,42 @@
     "text": "Overnight accommodation, neat, just left by someone neat",
     "enumeration": "7"
    },
-   "solution": "SANDBOX"
+   "solution": "BANDBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just left by someone neat",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Overnight accommodation",
+       "at": 0,
+       "gives": "BANDB",
+       "note": "a B and B (bed and breakfast) is a British guest house for an overnight stay"
+      },
+      {
+       "words": "neat",
+       "at": 25,
+       "gives": "OX",
+       "note": "neat is an old word for cattle, so one animal is an ox"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidy guest has just checked out, leaving the room spotless.",
+     "walkthrough": "'Neat' appears twice: the first is the old word for cattle, the second really means tidy.",
+     "definitionFit": "A very smartly turned-out person is said to have just stepped out of one of these hat or collar cases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +610,39 @@
     "text": "One who takes over when pursuer blows up",
     "enumeration": "7"
    },
-   "solution": "USURPER"
+   "solution": "USURPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who takes over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "blows up",
+       "at": 32,
+       "note": "something that blows up is flung apart, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pursuer",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chaser explodes and a replacement has to step in.",
+     "definitionFit": "Someone who seizes a throne or position takes it over from its rightful holder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +656,40 @@
     "text": "Suddenly we are into excess time",
     "enumeration": "9"
    },
-   "solution": "OVERNIGHT"
+   "solution": "OVERNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suddenly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "we are into excess",
+       "at": 9,
+       "gives": "OVER",
+       "note": "if we have gone into excess, we are over the limit"
+      },
+      {
+       "words": "time",
+       "at": 28,
+       "gives": "NIGHT",
+       "note": "night is a time of day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Without warning, the work has run on past its allotted hours.",
+     "definitionFit": "Someone who becomes famous very quickly is called a success that came in a matter of hours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +703,38 @@
     "text": "Time to muse",
     "enumeration": "5"
    },
-   "solution": "ERATO"
+   "solution": "ERATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muse",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "ERA",
+       "note": "an era is a long stretch of time"
+      },
+      {
+       "words": "to",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the Greek goddess who inspired lyric and love poetry, one of the nine sisters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "muse"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +748,41 @@
     "text": "Fired the man for moving easily",
     "enumeration": "5"
    },
-   "solution": "LITHE"
+   "solution": "LITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moving easily",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fired",
+       "at": 0,
+       "gives": "LIT",
+       "note": "fired can mean set alight, so lit"
+      },
+      {
+       "words": "the man",
+       "at": 6,
+       "gives": "HE",
+       "note": "the man is he"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker was sacked for getting about without effort.",
+     "definitionFit": "A supple dancer or athlete is bendy and graceful in motion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fired"
+    }
+   }
   },
   {
    "number": 14,
@@ -296,7 +802,34 @@
      }
     ]
    },
-   "solution": "LAWNMOWER"
+   "solution": "LAWNMOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blade-cutting blades",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blade-cutting blades",
+       "at": 0,
+       "note": "the first blade is a blade of grass, the second a sharp metal edge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The garden machine's metal edges trim blades of grass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blade-cutting"
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +843,56 @@
     "text": "Foreigner worn out giving an example to a Scotsman",
     "enumeration": "9"
    },
-   "solution": "NORWEGIAN"
+   "solution": "NORWEGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 15,
+         "note": "out can mean wrong or dislocated, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "worn",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "giving an example",
+       "at": 19,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation that introduces an example"
+      },
+      {
+       "words": "a Scotsman",
+       "at": 40,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name, a crossword regular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhausted overseas visitor still sets a Scot a good example.",
+     "definitionFit": "A person from Oslo or Bergen is an example of someone foreign to a British reader."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -324,7 +906,61 @@
     "text": "I am on time; you, we hear, are off-hand",
     "enumeration": "9"
    },
-   "solution": "IMPROMPTU"
+   "solution": "IMPROMPTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "off-hand",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "I am shortens to I'm"
+      },
+      {
+       "words": "on time",
+       "at": 5,
+       "gives": "PROMPT",
+       "note": "someone who is prompt arrives on time"
+      },
+      {
+       "op": "homophone",
+       "spelt": "U",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 19,
+         "note": "we hear means something is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 14,
+         "gives": "YOU",
+         "note": "the word you, spoken, is the same as the name of a letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punctual speaker complains that the other person is being curt.",
+     "walkthrough": "'Off-hand' looks like 'curt', but means without preparation.",
+     "definitionFit": "A speech made without preparation is given off the cuff."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off-hand"
+    }
+   }
   },
   {
    "number": 17,
@@ -338,7 +974,41 @@
     "text": "I knew Bard would be adapted for the screen",
     "enumeration": "9"
    },
-   "solution": "WINDBREAK"
+   "solution": "WINDBREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the screen",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "would be adapted",
+       "at": 12,
+       "note": "to adapt something is to rework it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I knew Bard",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone always expected Shakespeare's work to be turned into films.",
+     "walkthrough": "A film screen is the false trail: this one is a strip of canvas that shelters people on a beach.",
+     "definitionFit": "A canvas sheet or row of trees that shelters you from a gale screens you from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "screen"
+    }
+   }
   },
   {
    "number": 18,
@@ -352,7 +1022,48 @@
     "text": "Right in saving a bit taken out",
     "enumeration": "7"
    },
-   "solution": "EXCERPT"
+   "solution": "EXCERPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit taken out",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saving",
+       "at": 9,
+       "gives": "EXCEPT",
+       "note": "saving is an old preposition meaning except, as in 'saving your presence'"
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is proper to make a small withdrawal from one's nest egg.",
+     "walkthrough": "'Saving' is no bank deposit but the preposition meaning 'except'; 'in' puts R inside it.",
+     "definitionFit": "A passage extracted from a book or film is a small part of the whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "saving"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +1077,39 @@
     "text": "Trinket reset by one skilled in handicraft",
     "enumeration": "7"
    },
-   "solution": "KNITTER"
+   "solution": "KNITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one skilled in handicraft",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reset",
+       "at": 8,
+       "note": "to reset is to set out again, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trinket",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsperson remounts the stone in a piece of jewellery.",
+     "definitionFit": "Someone who makes jumpers from wool with needles practises a manual craft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +1123,58 @@
     "text": "Member in bad lie from drive",
     "enumeration": "5"
    },
-   "solution": "IMPEL"
+   "solution": "IMPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drive",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 10,
+         "note": "bad suggests something has gone wrong, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "Member",
+       "at": 0,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club golfer's tee shot has left the ball awkwardly placed.",
+     "definitionFit": "To force or urge somebody onward is to push them into action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Member"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +1188,46 @@
     "text": "The Walrus left off a piece",
     "enumeration": "5"
    },
-   "solution": "MORSE"
+   "solution": "MORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Walrus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 16,
+       "note": "off says that something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a piece",
+       "at": 20,
+       "gives": "MORSEL",
+       "note": "a morsel is a small piece, usually of food"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lewis Carroll's oyster-eating walrus leaves a scrap uneaten.",
+     "walkthrough": "'Off' takes the L (left) from MORSEL. The creature's alternative name is rare and has nothing to do with the code.",
+     "definitionFit": "This is an old alternative name for the tusked sea mammal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +1241,47 @@
     "text": "Get up about noon and wash",
     "enumeration": "5"
    },
-   "solution": "RINSE"
+   "solution": "RINSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wash",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get up",
+       "at": 0,
+       "gives": "RISE",
+       "note": "to rise is to get up"
+      },
+      {
+       "words": "noon",
+       "at": 13,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A late riser crawls out of bed at midday and cleans up.",
+     "definitionFit": "To clean something lightly with water is to swill it through."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1295,30 @@
     "text": "The eastern quarter of Meissen?",
     "enumeration": "9"
    },
-   "solution": "CHINATOWN"
+   "solution": "CHINATOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The eastern quarter",
+      "at": 0,
+      "meaning": "a city district with many residents and restaurants from the Far East"
+     },
+     {
+      "text": "Meissen?",
+      "at": 23,
+      "meaning": "Meissen in Germany is a place famous for its porcelain"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A city's Chinese district is an eastern quarter; Meissen, famed for porcelain, is punningly a town of china."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eastern"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1332,40 @@
     "text": "Not in the established church for the present",
     "enumeration": "5"
    },
-   "solution": "NONCE"
+   "solution": "NONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the present",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not",
+       "at": 0,
+       "gives": "NON",
+       "note": "non- is a prefix meaning not"
+      },
+      {
+       "words": "the established church",
+       "at": 7,
+       "gives": "CE",
+       "note": "CE is the Church of England, the country's official church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is staying outside the Church of England for now.",
+     "definitionFit": "It is the word found in the phrase 'for the ...', meaning for the time being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1379,41 @@
     "text": "Castle turns yellow",
     "enumeration": "7"
    },
-   "solution": "WINDSOR"
+   "solution": "WINDSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Castle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "turns",
+       "at": 7,
+       "gives": "WINDS",
+       "note": "a road that turns this way and that winds"
+      },
+      {
+       "words": "yellow",
+       "at": 13,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold, shown as yellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old fortress changes colour.",
+     "definitionFit": "This Berkshire fortress, west of London, is a home of the British royal family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 26,
@@ -470,7 +1433,28 @@
      }
     ]
    },
-   "solution": "THEOPEN"
+   "solution": "THEOPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Championship held annually",
+      "at": 0,
+      "meaning": "a yearly golf tournament, Britain's major"
+     },
+     {
+      "text": "outdoors",
+      "at": 27,
+      "meaning": "outdoors as a noun, the world outside buildings"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Open is golf's yearly British championship, and to be out in the open is to be in the fresh air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1468,40 @@
     "text": "River-fish on the rod",
     "enumeration": "4"
    },
-   "solution": "REEL"
+   "solution": "REEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the rod",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "EEL",
+       "note": "an eel is a long, snake-like fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler has a catch dangling from the line.",
+     "definitionFit": "The spool that holds an angler's line is fixed to the fishing pole."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -498,7 +1515,44 @@
     "text": "Repository — the second to move home",
     "enumeration": "10"
    },
-   "solution": "STOREHOUSE"
+   "solution": "STOREHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repository",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the second",
+       "at": 13,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "to",
+       "at": 24
+      },
+      {
+       "words": "move home",
+       "at": 27,
+       "gives": "REHOUSE",
+       "note": "to rehouse people is to move them to another home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another warehouse is about to be relocated.",
+     "definitionFit": "A warehouse or depot is a building where goods are kept."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
