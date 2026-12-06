@@ -455,7 +455,7 @@ def _spooner_after(before, after):
             and bool(lead) and lead[-1] in LEADS_IN)
 
 
-def check_definitions(puzzle, definitions, middle=None):
+def check_definitions(puzzle, definitions, middle=None, deferred=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
     clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
@@ -467,8 +467,16 @@ def check_definitions(puzzle, definitions, middle=None):
     whole.
 
     `middle`, a list, collects the entry ids refused for a definition in the
-    middle of the clue (the one refusal partial_plan may set aside)."""
+    middle of the clue (the one refusal partial_plan may set aside).
+
+    `deferred`, a list, is given only for a clues-only puzzle's first fill (it has no clue numbers, so
+    no one can have read its preamble yet: tools/puzzle_worker.sh worker_file_unread). On a puzzle that
+    prints a preamble no one has read, a blank definition is then not refused but collected in it: the
+    preamble may supply it, and the file keeps no definition from a fill, so the hints' own check
+    refuses it once the reading is filed if the grants do not cover it. A read preamble, or none, refuses
+    the blank as ever."""
     problems = []
+    waits = deferred is not None and preamble_grants.unread(puzzle)
     # A preamble that misplaces each clue (its definition of its own entry is one word
     # from anywhere in a clue that belongs to another) leaves no end to hold it to.
     misplaced = misplaced_definitions(puzzle)
@@ -486,6 +494,8 @@ def check_definitions(puzzle, definitions, middle=None):
         if not d:
             if undefined:
                 left_out.append(eid)
+            elif waits:
+                deferred.append(eid)
             else:
                 problems.append(f"{eid}: no definition given")
             continue
@@ -513,6 +523,11 @@ def check_definitions(puzzle, definitions, middle=None):
                 "until every clue word has a job. If the definition does reach an end, "
                 f"state all of it{or_none if undefined else ''}")
     return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out})
+
+
+#: The line the applier prints when it filed a clues-only fill with definitions left blank for an unread
+#: preamble (check_definitions `deferred`): tools/puzzle_worker.sh worker_apply reads the preamble then.
+UNREAD_NOTE = "left to the preamble's reading:"
 
 
 #: A solve is filed with a light left blank (solutions.partial) only when its sole refusals are
@@ -755,7 +770,8 @@ def main():
     # agreed with nothing, so nothing may be written into one.
     rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
     middle = []
-    refused = check_definitions(puzzle, defs, middle)
+    deferred = [] if waiting is not None else None
+    refused = check_definitions(puzzle, defs, middle, deferred)
     rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill) + typo_problems
     retry = bool(provenance.model_partial(puzzle))
     left_out = [] if retry else partial_plan(puzzle, rest, refused, middle)
@@ -778,6 +794,8 @@ def main():
         raise SystemExit(1)
 
     print("all entries answered, all lengths right, every crossing agrees")
+    if deferred:
+        print(f"{UNREAD_NOTE} {', '.join(deferred)} (no definition given; the preamble no one has read may supply it)")
     print(render_grid(puzzle, cells))
     if args.check_only:
         return

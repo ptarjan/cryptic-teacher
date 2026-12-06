@@ -86,6 +86,24 @@ same("a fill leaves the granted definitions out", apply_solution.check_definitio
 same("but not more than the preamble counts", len(apply_solution.check_definitions(puzzle(), {"2-down": "Some"})), 1)
 same("nor one it does not cover", apply_solution.check_definitions(puzzle(), {"5-across": "Some"}), ["2-down: no definition given"])
 
+# A clues-only puzzle's first fill (`deferred` given) may leave a definition blank while its preamble is unread: no one can read
+# it before the grid gives clue numbers. No other fill may, and a read preamble is held to what it grants.
+told = {"1-across": "Some", "4-across": "Some", "5-across": "Some"}
+refusal = ["2-down: no definition given"]
+unread = {k: v for k, v in puzzle().items() if k != "preambleGrants"}
+deferred = []
+same("unread, held clues-only: the blank is not refused", apply_solution.check_definitions(unread, told, None, deferred), [])
+same("and is named for the reading", deferred, ["2-down"])
+deferred = []
+same("unread but not held clues-only: refused", apply_solution.check_definitions(unread, told), refusal)
+same("no preamble: refused though held clues-only",
+     apply_solution.check_definitions({k: v for k, v in unread.items() if k != "preamble"}, told, None, deferred), refusal)
+same("read, granting nothing: refused though held clues-only",
+     apply_solution.check_definitions(puzzle(grants=[]), told, None, deferred), refusal)
+same("read, the grants not covering it: refused though held clues-only",
+     apply_solution.check_definitions(puzzle(), told, None, deferred), refusal)
+same("none of those was set aside", deferred, [])
+
 # A rewrite keeps the reading of the same preamble and drops a changed one's.
 held, new = {"preamble": "a", "preambleGrants": [TWO]}, {"preamble": "a"}
 fetch_puzzle.keep_reading(held, new)

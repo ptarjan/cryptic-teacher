@@ -389,8 +389,7 @@ worker_verdict_line() {   # file
 # did; 1, with the puzzle put back, when it is not that case or any step failed, and the caller
 # withdraws as for any run. $3 is the run's reason, $4 the verdict file.
 worker_file_unread() {   # id fill why verdict
-  local id="$1" fill="$2" why="$3" verdict="$4" read
-  local -a specs
+  local id="$1" fill="$2" why="$3" verdict="$4"
   [ -s "$fill" ] && [[ "$why" == *[Pp]reamble* ]] || return 1
   # The run's own apply promoted the clues-only file: HEAD's is what says it was held so.
   discard_puzzle "$id"
@@ -400,6 +399,17 @@ worker_file_unread() {   # id fill why verdict
     discard_puzzle "$id"
     return 1
   }
+  worker_read_filed "$id" "$verdict" "the run withdrew its hints: $why"
+}
+
+# The tail of worker_file_unread, for a puzzle whose solve the applier has just filed in the tree with its
+# preamble unread: read the preamble (tools/read_preamble.py) and commit the puzzle with the reading. The
+# applier files a clues-only fill that leaves a definition blank for that preamble to supply (its
+# UNREAD_NOTE line), and worker_apply comes here for it as well, without a withdrawn run. 0 when committed;
+# 1, with the puzzle put back, when a step failed. $3 says why, for the verdict file $2.
+worker_read_filed() {   # id verdict why
+  local id="$1" verdict="$2" why="$3" read
+  local -a specs
   read=$(python3 tools/read_preamble.py --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-medium}" "$id" 2>>"$verdict")
   if [ -z "$read" ]; then
     discard_puzzle "$id"
@@ -417,7 +427,7 @@ worker_file_unread() {   # id fill why verdict
     return 1
   fi
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json" "tools/_withdrawn_$id.txt"
-  echo "filed solved, preamble read, hints at the next run — the run withdrew its hints: $why" >>"$verdict"
+  echo "filed solved, preamble read, hints at the next run — $why" >>"$verdict"
 }
 
 # Check the cold solve a finished run (transcript $3) wrote to $2, from the
@@ -431,7 +441,8 @@ worker_file_unread() {   # id fill why verdict
 # discarded or recorded, when the media disk is away: the fill is kept for the
 # next launch (worker_fill_deferred). The return is 5, with the fill filed and
 # committed and nothing recorded or discarded, when the run withdrew over a
-# preamble nobody had read (worker_file_unread). The return is 2 when
+# preamble nobody had read (worker_file_unread), or when the applier filed a
+# clues-only fill that left definitions blank for such a preamble (worker_read_filed). The return is 2 when
 # the hints did not land (alerted, and recorded against the puzzle's inputs
 # when the validator refused them); for a refused fill the solve ledger
 # (tools/failed_inputs.py) records the rejection so the puzzle is not tried
@@ -473,6 +484,15 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       # The solver's own account outlives the run, for the miss diagnosis to
       # read when the paper's key grades it.
       python3 tools/solve_misses.py keep-log "$id" "$log"
+      # A clues-only fill that left definitions blank for a preamble no one has read (the applier's
+      # UNREAD_NOTE line): the hints cannot be judged without the grants, so the preamble is read and
+      # filed with the fill, and the hints are the next run's, as for a run that withdrew over it.
+      if grep -q "^left to the preamble's reading:" "$verdict"; then
+        worker_read_filed "$id" "$verdict" "its fill left definitions for the preamble to supply" && return 5
+        worker_withdraw "$id" "its fill left definitions blank for a preamble that could not be read" "$fill"
+        echo "withdrawn: its preamble could not be read" >"$verdict"
+        return 2
+      fi
       # The hints are the run's, so they land as its session's: that is where
       # apply_annotations reads their author. Their validation is
       # worker_finish's to act on; hints that did not land at all (2) leave

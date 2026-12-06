@@ -28,12 +28,15 @@ stage_puzzle() { echo "STAGE $1" >>"$calls"; }
 worker_commit() { echo "COMMIT $1" >>"$calls"; }
 worker_reopen() { echo "REOPEN $1" >>"$calls"; }
 index_lock() { :; }
-VALID=0 UNREAD=0 APPLY=0 READ=1   # the exit of `clues_only.py unread` (0: held clues-only), of the applier, and whether a reading was made
+restore_puzzle() { echo "RESTORE $1" >>"$calls"; }
+VALID=0 UNREAD=0 APPLY=0 READ=1 DEFER=0   # the exit of `clues_only.py unread` (0: held clues-only), of the applier, whether a reading was made, and whether the applier left definitions for it
 python3() {
   echo "python3 $*" >>"$calls"
   case "$1" in
     tools/clues_only.py) [ "$2" = unread ] && return "$UNREAD" ;;
-    tools/apply_solution.py) return "$APPLY" ;;
+    tools/apply_solution.py)
+      [ "$DEFER" = 1 ] && echo "left to the preamble's reading: 5-across, 6-across (no definition given; the preamble no one has read may supply it)"
+      return "$APPLY" ;;
     tools/read_preamble.py) [ "$READ" = 1 ] && echo "${*: -1}"; return 0 ;;
     tools/validate_annotations.py) [ "$VALID" -ne 0 ] && echo "  ERROR 1-across: stub"; return "$VALID" ;;
     tools/puzzle_paths.py) echo "puzzles/x/2025/$2.json" ;;
@@ -158,6 +161,32 @@ unread_run "preambleGrants is unread"
 check "no reading: withdrawn, nothing committed" \
   "$? $(grep -c '^COMMIT' "$calls") $(grep -c 'failed_inputs.py record annotate' "$calls")" "2 0 1"
 READ=1
+
+echo "a clues-only fill that leaves a definition blank for an unread preamble is filed, then read (book-4025, 12-05)"
+blank_run() {   # no withdrawn marker: the run finished, and the applier filed the fill with blanks left for the reading
+  reset
+  echo '{"across": [{"answer": "LISBON"}]}' >"$d/fill"
+  worker_apply "$id" "$d/fill" "$d/out" "$d/verdict" "$d/$id.sid" >/dev/null
+}
+DEFER=1
+blank_run
+check "worker_apply returns 5, nothing recorded" "$? $(grep -c 'failed_inputs.py record' "$calls")" "5 0"
+check "the fill is applied once, then the preamble read, then committed, in that order" \
+  "$(grep -o 'apply_solution.py\|read_preamble.py\|^STAGE\|^COMMIT' "$calls" | tr '\n' ' ')" \
+  "apply_solution.py read_preamble.py STAGE COMMIT "
+check "the hints are not applied in this run" "$(grep -c 'annotate_check.py' "$calls")" 0
+check "the commit names the puzzle" "$(grep -c "^COMMIT File $id: its solve, and its preamble read" "$calls")" 1
+check "the annotation file goes" "$([ -e "tools/_ann_$id.json" ] && echo kept || echo gone)" gone
+echo "not that case: an applier that left nothing blank, or a reading that could not be had"
+DEFER=0
+blank_run
+check "a fill the applier filed whole goes on to its hints" \
+  "$? $(grep -c 'read_preamble.py' "$calls") $(grep -c 'annotate_check.py' "$calls")" "0 0 1"
+DEFER=1 READ=0
+blank_run
+check "no reading: withdrawn, nothing committed" \
+  "$? $(grep -c '^COMMIT' "$calls") $(grep -c 'failed_inputs.py record annotate' "$calls")" "2 0 1"
+DEFER=0 READ=1
 
 echo "a stopped run that withdrew is not resumed into its edits"
 reset
