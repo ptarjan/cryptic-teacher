@@ -1099,13 +1099,19 @@ def down_page_lines(leaf: str) -> list[str] | None:
     return None
 
 
+BOTH_HEADINGS_RE = re.compile(r"^\W*ACROSS\W+DOWN\W*$", re.IGNORECASE)
+
+
 def is_continuation_leaf(leaf: str) -> bool:
     """A clue page with no Across heading and no jigsaw "Method:" line is the
     rest of the previous puzzle's Down list, not a puzzle of its own: either it
     has no heading at all, or its only heading is a Down heading above every
     clue on it."""
     lines = leaf.split("\n")
-    if (any(clue_text.tolerant_heading(ln) == "ACROSS" for ln in lines)
+    # Both headings on one line ("ACROSS DOWN", the two lists set in columns
+    # side by side) head a puzzle of its own, never the rest of a Down list.
+    if (any(BOTH_HEADINGS_RE.match(ln.strip()) for ln in lines)
+            or any(clue_text.tolerant_heading(ln) == "ACROSS" for ln in lines)
             or any(ln.strip().lower().startswith("method:") for ln in lines)
             or numbering_restarts(tidy_leaf(leaf).split("\n")) is not None):
         return False

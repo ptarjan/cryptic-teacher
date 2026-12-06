@@ -580,6 +580,120 @@ def first_clue(texts):
     return " ".join(ocr_clues.alone(text, "-across", None).lower().split())[:40] if text else None
 
 
+def _squash(text):
+    import re
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def number_puzzles(read, held, taken=(), reprint=lambda position: False):
+    """{position: number} for the puzzles of a read: the number each is to be
+    filed or corrected under.
+
+    `read` is {position: [clue text]} as this split reads the book; `held` is
+    {number: [clue text]} of the puzzles the corpus already holds of it, filed
+    or clues-only; `taken` are numbers that name no held puzzle but are not
+    free (renamed away, twinned), and `reprint(position)` says whether the
+    read puzzle is a held puzzle printed again (it is then kept at its own
+    position, which is saved as a reading of that puzzle, never filed).
+
+    A split can move (a clue page the reader missed is found, so every later
+    position is one more): the position is then not the number. A held puzzle
+    keeps its number, so each read puzzle is matched to the held one it shares
+    most clue words with (more than half of its clue openings, one to one,
+    best first); a held puzzle too damaged to match is paired with the puzzle
+    at its own position when that has no match; the rest keep their position
+    when its number is free, and take the next number nothing holds, above
+    every position and held number, when it is not."""
+    held_text = {n: "|".join(_squash(t) for t in texts) for n, texts in held.items()}
+    scores = []
+    for pos, texts in read.items():
+        keys = [k[:20] for t in texts if (k := _squash(t))]
+        for num, blob in held_text.items():
+            hits = sum(k in blob for k in keys)
+            if keys and 2 * hits > len(keys):
+                scores.append((-hits / len(keys), abs(pos - num), pos, num))
+    out, used = {}, set()
+    for _, _, pos, num in sorted(scores):
+        if pos not in out and num not in used:
+            out[pos] = num
+            used.add(num)
+    for num in sorted(held):
+        if num not in used and num in read and num not in out:
+            out[num] = num
+            used.add(num)
+    top = max([*read, *held, *taken], default=0)
+    for pos in sorted(read):
+        if pos in out:
+            continue
+        free = pos not in held and pos not in used and (pos not in taken or reprint(pos))
+        if free:
+            out[pos] = pos
+        else:
+            top += 1
+            out[pos] = top
+        used.add(out[pos])
+    return out
+
+
+def _light_texts(p):
+    """The clue texts of a parsed puzzle, as filed: one list, both directions."""
+    if p.get("mode") == "jigsaw":
+        return [c.get("clue") for c in p.get("clues") or []]
+    across, down, _, _ = build_spec(p)
+    clues, _ = clues_only.lights_from_spec(across, down)
+    return [(light.get("clue") or {}).get("text") for d in ("across", "down") for light in clues.get(d, [])]
+
+
+def renumber(identifier, puzzles, puzzle_dir, clues_dir):
+    """Set each parsed puzzle's book_number to the number it is held under, or
+    to a number nothing holds (number_puzzles); returns how many moved. Done
+    before anything is filed, corrected or reported, so every later step that
+    keys a puzzle by its book number keeps a held puzzle's id on that puzzle."""
+    books = json.loads((TOOLS / "data" / "books.json").read_text(encoding="utf-8"))["books"]
+    index = next((b["book_index"] for b in books if b["identifier"] == identifier), None)
+    if index is None:
+        return 0
+    per = book_queue.POSITIONS_PER_VOLUME
+    held = {}
+    for path in Path(puzzle_dir).rglob("book-*.json"):
+        number = path.stem.split("-", 1)[1]
+        if number.isdigit() and int(number) // per == index:
+            rec = json.loads(path.read_text(encoding="utf-8"))
+            held[int(number) % per] = [(e.get("clue") or {}).get("text") if isinstance(e.get("clue"), dict)
+                                       else e.get("clue") for e in rec.get("entries") or []]
+    for path in clues_only.files(clues_dir):
+        number = path.stem.split("-", 1)[1]
+        if number.isdigit() and int(number) // per == index and int(number) % per not in held:
+            rec = json.loads(path.read_text(encoding="utf-8"))
+            held[int(number) % per] = [(l.get("clue") or {}).get("text")
+                                       for ls in (rec.get("clues") or {}).values() for l in ls]
+    taken = set()
+    for name in ("renamed_ids.json", "book_twins.json"):
+        for key in json.loads((TOOLS / "data" / name).read_text(encoding="utf-8")):
+            number = key.split("-", 1)[-1]
+            if key.startswith("book-") and number.isdigit() and int(number) // per == index:
+                taken.add(int(number) % per)
+    by_pos = {p["book_number"]: p for p in puzzles}
+    read = {pos: _light_texts(p) for pos, p in by_pos.items()}
+
+    def reprint(pos):
+        p = by_pos[pos]
+        if p.get("mode") == "jigsaw":
+            return False
+        across, down, _, _ = build_spec(p)
+        return bool(reprint_of(puzzle_id(BOOK_SERIES, book_number(identifier, pos)), across, down))
+
+    numbers = number_puzzles(read, held, taken, reprint if taken else (lambda pos: False))
+    moved = 0
+    for pos, p in by_pos.items():
+        p["position"] = pos
+        if numbers[pos] != pos:
+            moved += 1
+            print(f"  #{pos} is numbered {numbers[pos]}", file=sys.stderr)
+        p["book_number"] = numbers[pos]
+    return moved
+
+
 def build_parser():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     # The identifier is the whole answer to "which book is this". It names the
@@ -928,7 +1042,10 @@ def main(argv=None):
     if args.corrections_only:
         print(f"corrected: {correct_held(args, puzzles, clues_only_dir(puzzle_dir, work))}")
         return 0
-    quality = {p["book_number"]: p for p in build_quality_report(puzzles)["puzzles"]}
+    quality_rows = build_quality_report(puzzles)["puzzles"]
+    # The split can move; a held puzzle keeps its number (number_puzzles).
+    renumber(args.identifier, puzzles, puzzle_dir, clues_only_dir(puzzle_dir, work))
+    quality = {p["book_number"]: q for p, q in zip(puzzles, quality_rows)}
     if args.only:
         puzzles = [p for p in puzzles if p["book_number"] in set(args.only)]
     if args.limit:
