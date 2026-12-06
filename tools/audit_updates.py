@@ -116,6 +116,10 @@ def rewrite_side(old, new):
     if len(b) >= 2 and len(a) >= len(b) + 3 and any(a[i:i + len(b)] == b for i in range(len(a) - len(b) + 1)) \
             and g_new <= g_old:
         return "fixed"
+    # The paper's quick crossword stood in the cryptic's place ("Protruding", "Spotted dog") and the reread put the
+    # cryptic clue there: a quick clue is a word or two, the cryptic a sentence.
+    if len(a) <= 2 and len(b) >= 4 and g_new <= g_old:
+        return "fixed"
     return "introduced"
 
 

@@ -38,6 +38,8 @@ for what, p, want in (
 check("fixed: a stray stop and the count",
       ([], ["e:symbol-junk", "i:count-in-text"]),
       A.classify(pair("Bomb is not half . an experience (5). code.", "Bomb is not half an experience")))
+check("fixed: a quick clue gave way to the cryptic one", ([], ["f:rewrite"]),
+      A.classify(pair("Seize", "Such an excuse as \"I have a sore foot\" is?")))
 check("fixed: word breaks gained", ([], ["g:enum-structure"]), A.classify(pair("Red wine", "Red wine", "7", "3,4")))
 check("neutral: a word changed, no class", ([], []), A.classify(pair("Operatic spectacles we hear",
                                                                      "Operatic spectacles we bear")))
