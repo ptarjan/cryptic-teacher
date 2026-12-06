@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "BLUSTER",
+   "2-down": "UPS",
+   "3-down": "THESEUS",
+   "4-down": "REBUS",
+   "5-across": "MARXIST",
+   "5-down": "MIRABELLE",
+   "6-down": "RECLAIM",
+   "7-down": "INATTENTION",
+   "8-down": "TWEEDS",
+   "9-across": "OYSTERBAR",
+   "10-across": "CLARE",
+   "11-across": "EXPRESS",
+   "12-down": "PROFANITIES",
+   "13-across": "BLASTED",
+   "14-across": "FOODSUPPLEMENT",
+   "15-down": "PLOWRIGHT",
+   "16-down": "TENNYSON",
+   "17-across": "MANBOOKERPRIZE",
+   "18-down": "BALANCE",
+   "19-down": "PRATTLE",
+   "20-down": "USURER",
+   "21-across": "STILLER",
+   "22-across": "SHANNON",
+   "22-down": "SWEAT",
+   "23-across": "REIGN",
+   "24-across": "GREATNESS",
+   "25-down": "EMS",
+   "26-across": "RESPECT",
+   "27-across": "TREASON"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +67,59 @@
     "text": "Strong wind creating terrible troubles, nothing less",
     "enumeration": "7"
    },
-   "solution": "BLUSTER"
+   "solution": "BLUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terrible",
+       "at": 21,
+       "note": "something terrible is in a bad state, so letters here are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less",
+         "at": 48,
+         "note": "less here means minus, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "troubles",
+         "at": 30
+        },
+        {
+         "words": "nothing",
+         "at": 40,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gale is causing dreadful problems and no less.",
+     "walkthrough": "'nothing less' sounds like emphasis, but 'less' takes the O out of TROUBLES, and 'terrible' rearranges the TRUBLES that remain.",
+     "definitionFit": "When a gale blows in fierce, noisy gusts, it does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 1,
@@ -49,6 +138,53 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BROKEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suddenly stopped speaking",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brother",
+       "at": 0,
+       "gives": "BRO"
+      },
+      {
+       "op": "homophone",
+       "spelt": "KEOFF",
+       "indicators": [
+        {
+         "text": "audibly",
+         "at": 32,
+         "note": "audibly means so as to be heard, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to clear throat",
+         "at": 16,
+         "gives": "COUGH",
+         "note": "to clear the throat is to cough"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monk or sibling paused mid-sentence to get rid of a noisy tickle.",
+     "walkthrough": "'audibly' applies only to COUGH: said straight after BRO, it is heard as the KE OFF that ends the phrase.",
+     "definitionFit": "A speaker who did this halted abruptly in the middle of a sentence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -63,7 +199,29 @@
     "text": "Delivery service booms",
     "enumeration": "3"
    },
-   "solution": "UPS"
+   "solution": "UPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delivery service",
+      "at": 0,
+      "meaning": "an American parcel courier known by three initials and its brown vans"
+     },
+     {
+      "text": "booms",
+      "at": 17,
+      "meaning": "good times, as opposed to slumps or downs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "United Parcel Service is a courier firm, and good times are the ups in 'ups and downs'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "booms"
+    }
+   }
   },
   {
    "number": 3,
@@ -77,7 +235,35 @@
     "text": "Hero from Florida area?",
     "enumeration": "7"
    },
-   "solution": "THESEUS"
+   "solution": "THESEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "THE SE US",
+     "parts": [
+      {
+       "words": "Florida area",
+       "at": 10,
+       "note": "Florida lies in the bottom right-hand corner of America, named by compass point and country initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave person comes from the Miami region.",
+     "definitionFit": "In Greek myth he was the brave Athenian who killed the Minotaur."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "area"
+    }
+   }
   },
   {
    "number": 4,
@@ -91,7 +277,60 @@
     "text": "Puzzle about former US president dropping one sort of bomb",
     "enumeration": "5"
    },
-   "solution": "REBUS"
+   "solution": "REBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 7,
+       "gives": "RE",
+       "note": "re means about, as at the head of a letter"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropping",
+         "at": 33,
+         "note": "to drop something is to let it go, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "former US president",
+         "at": 13,
+         "gives": "BUSH",
+         "note": "Bush, the surname of two former US presidents"
+        },
+        {
+         "words": "one sort of bomb",
+         "at": 42,
+         "gives": "H",
+         "note": "an H-bomb is a hydrogen bomb"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a mystery why an ex-leader of America released a certain weapon.",
+     "walkthrough": "'dropping' suggests an air raid, but it takes the H out of BUSH.",
+     "definitionFit": "It is a riddle in which pictures and letters stand for words or syllables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dropping"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,7 +344,63 @@
     "text": "Left-wing film secures a Republican vote?",
     "enumeration": "7"
    },
-   "solution": "MARXIST"
+   "solution": "MARXIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left-wing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "secures",
+       "at": 15,
+       "note": "to secure something is to hold it fast, so one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film",
+       "at": 10,
+       "gives": "MIST",
+       "note": "a film can be a thin haze, or mist, over glass or the eyes"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 23
+        },
+        {
+         "words": "Republican",
+         "at": 25,
+         "gives": "R",
+         "note": "R is the abbreviation for a US Republican"
+        },
+        {
+         "words": "vote",
+         "at": 36,
+         "gives": "X",
+         "note": "a vote is marked on a ballot paper with a cross, X"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radical movie wins over a supporter of the American right.",
+     "definitionFit": "Followers of the author of Das Kapital are on the far left of politics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +414,71 @@
     "text": "End up bringing in right dish for fruit",
     "enumeration": "9"
    },
-   "solution": "MIRABELLE"
+   "solution": "MIRABELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "bringing in",
+         "at": 7,
+         "note": "to bring something in is to admit it, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 4,
+           "note": "in a down entry, up means written from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "End",
+           "at": 0,
+           "gives": "AIM",
+           "note": "an end is a goal or aim"
+          }
+         ]
+        },
+        {
+         "words": "right",
+         "at": 19,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "dish",
+       "at": 25,
+       "gives": "BELLE",
+       "note": "a dish is an attractive person, and a belle is a beautiful woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner finishes by fetching the proper bowl for dessert.",
+     "walkthrough": "'up' turns AIM into MIA, and 'bringing in' places R inside it. 'dish' is slang for a good-looking person.",
+     "definitionFit": "It is a small yellow plum, grown especially in Lorraine in France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +492,42 @@
     "text": "To recover, you'll need fantastic miracle",
     "enumeration": "7"
    },
-   "solution": "RECLAIM"
+   "solution": "RECLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To recover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fantastic",
+       "at": 24,
+       "note": "fantastic can mean strange and wildly fanciful, so the letters take an odd new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "miracle",
+       "at": 34,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only divine intervention could cure the patient.",
+     "walkthrough": "'recover' suggests getting well, but here it means getting something back.",
+     "definitionFit": "Both mean to get back something lost, as with baggage at an airport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recover"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +541,43 @@
     "text": "Negligence leading to internal stress, you say?",
     "enumeration": "11"
    },
-   "solution": "INATTENTION"
+   "solution": "INATTENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Negligence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INATTENTION",
+     "indicators": [
+      {
+       "text": "you say",
+       "at": 39,
+       "note": "you say signals speech, so words are taken as they sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "internal stress",
+       "at": 22,
+       "gives": "INNERTENSION",
+       "note": "internal stress is inner tension"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Careless behaviour is making someone anxious inside.",
+     "definitionFit": "Failing to take proper notice of what one is doing is a form of carelessness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +591,52 @@
     "text": "Rather quaint frills for dress fabrics",
     "enumeration": "6"
    },
-   "solution": "TWEEDS"
+   "solution": "TWEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fabrics",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rather quaint",
+       "at": 0,
+       "gives": "TWEE",
+       "note": "twee is a British word for too quaint or sweetly pretty"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "frills for",
+         "at": 14,
+         "note": "frills are trimmings round the edge of a garment, so only the edges are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dress",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old-fashioned trimmings suit clothing materials.",
+     "walkthrough": "'dress fabrics' looks like one phrase, but the frills of 'dress' are its first and last letters.",
+     "definitionFit": "They are rough woollen cloths, such as Harris from Scotland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "frills"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +656,69 @@
      }
     ]
    },
-   "solution": "OYSTERBAR"
+   "solution": "OYSTERBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seafood restaurant",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "supply",
+       "at": 40,
+       "note": "read as the adverb of supple, in a flexible way, so letters are bent into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaving",
+         "at": 20,
+         "note": "leaving means going away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ferry boats",
+         "at": 28
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 10,
+           "note": "initially points to the opening letter only"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Fishermen",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trawlermen coming off the ferries are the first to deliver fish to an eating place.",
+     "walkthrough": "'leaving' takes the F of 'Fishermen' ('initially') out of FERRY BOATS. Then 'supply' is not the verb but 'in a supple way', rearranging ERRY BOATS.",
+     "definitionFit": "Such an eatery specialises in serving shellfish, often raw on the half shell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supply"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +732,53 @@
     "text": "College among several Cambridge backed",
     "enumeration": "5"
    },
-   "solution": "CLARE"
+   "solution": "CLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backed",
+       "at": 32,
+       "note": "backed means sent the other way, so letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 8,
+         "note": "among means surrounded by, so a run of letters sits within what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "several Cambridge",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a number of Cambridge colleges received support.",
+     "walkthrough": "'among' marks the run of letters ERALC and 'backed' turns it round. The word belongs to the wordplay, so 'College' alone is the definition.",
+     "definitionFit": "It is one of the oldest of the institutions that make up Cambridge University."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +792,29 @@
     "text": "Daily fast train",
     "enumeration": "7"
    },
-   "solution": "EXPRESS"
+   "solution": "EXPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daily",
+      "at": 0,
+      "meaning": "a daily is a newspaper, and here it is a particular British tabloid"
+     },
+     {
+      "text": "fast train",
+      "at": 6,
+      "meaning": "a rail service that makes few stops"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Daily Express is a British newspaper, and a rail service with few stops has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Daily"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +828,79 @@
     "text": "Nasty words for supporters about start of important fixture",
     "enumeration": "11"
    },
-   "solution": "PROFANITIES"
+   "solution": "PROFANITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nasty words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 12,
+       "gives": "PRO",
+       "note": "pro means for, or in favour of"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 27,
+         "note": "about means around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "supporters",
+         "at": 16,
+         "gives": "FANS",
+         "note": "a team's supporters are its fans"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "start of",
+             "at": 33,
+             "note": "start of points to the opening letter only"
+            }
+           ],
+           "parts": [
+            {
+             "words": "important",
+             "at": 42
+            }
+           ]
+          },
+          {
+           "words": "fixture",
+           "at": 52,
+           "gives": "TIE",
+           "note": "in British sport a tie is a fixture, or match, as in a cup tie"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans get abused as a big match is about to kick off.",
+     "definitionFit": "They are swear words, or blasphemous language."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +914,48 @@
     "text": "Survive in base that's blown up",
     "enumeration": "7"
    },
-   "solution": "BLASTED"
+   "solution": "BLASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blown up",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "base",
+       "at": 11,
+       "gives": "BED",
+       "note": "a bed is a base or foundation, such as a bed of concrete"
+      },
+      {
+       "words": "Survive",
+       "at": 0,
+       "gives": "LAST",
+       "note": "to survive is to last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lives through an explosion at a military camp.",
+     "definitionFit": "Rock that has been destroyed with explosives could be described either way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +975,73 @@
      }
     ]
    },
-   "solution": "FOODSUPPLEMENT"
+   "solution": "FOODSUPPLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extra nutrient",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 44,
+       "note": "out means on the outside, so one part is wrapped round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Measure",
+       "at": 36,
+       "gives": "FOOT",
+       "note": "a foot is a measure of length, twelve inches"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "needed by",
+         "at": 8,
+         "note": "by means next to, so one part stands beside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vitamin",
+         "at": 0,
+         "gives": "D",
+         "note": "D is one of the vitamins"
+        },
+        {
+         "words": "athletic",
+         "at": 18,
+         "gives": "SUPPLE",
+         "note": "an athletic body is supple, bending easily"
+        },
+        {
+         "words": "fellows",
+         "at": 27,
+         "gives": "MEN",
+         "note": "fellows are men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sporty chaps wanting vitamins should dole out something additional to eat.",
+     "walkthrough": "'Measure out' looks like dispensing a dose, but 'out' puts FOOT outside the rest; 'needed by' sets D beside SUPPLE MEN.",
+     "definitionFit": "A pill taken to add vitamins or minerals to the diet is one of these."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +1055,59 @@
     "text": "British actress given line in The Prisoner? Correct",
     "enumeration": "9"
    },
-   "solution": "PLOWRIGHT"
+   "solution": "PLOWRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in means within, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Prisoner",
+         "at": 30,
+         "gives": "POW",
+         "note": "a POW is a prisoner of war"
+        },
+        {
+         "words": "line",
+         "at": 22,
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "Correct",
+       "at": 44,
+       "gives": "RIGHT",
+       "note": "correct means right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did a performer have words to speak in the cult 1960s television series? Yes.",
+     "walkthrough": "The Prisoner was a British television drama of the 1960s, but the title is only there for the surface.",
+     "definitionFit": "Dame Joan was a star of the English stage, married to Laurence Olivier."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Prisoner"
+    }
+   }
   },
   {
    "number": 16,
@@ -285,7 +1121,60 @@
     "text": "Group of nine standing to welcome New York's poet",
     "enumeration": "8"
    },
-   "solution": "TENNYSON"
+   "solution": "TENNYSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to welcome",
+       "at": 23,
+       "note": "to welcome someone is to let them in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "standing",
+         "at": 14,
+         "note": "in a down entry, standing means upright, so letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Group of nine",
+         "at": 0,
+         "gives": "NONET",
+         "note": "a nonet is a group of nine musicians"
+        }
+       ]
+      },
+      {
+       "words": "New York's",
+       "at": 34,
+       "gives": "NYS",
+       "note": "NY is New York, and the 's adds its own letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people get to their feet to greet an American verse writer.",
+     "definitionFit": "Alfred, Lord of that name, wrote The Charge of the Light Brigade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +1198,74 @@
      }
     ]
    },
-   "solution": "MANBOOKERPRIZE"
+   "solution": "MANBOOKERPRIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel award",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attached to",
+       "at": 17,
+       "note": "attached to means joined on, so one part follows directly on another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a soldier is a man in the ranks, as in officers and men"
+      },
+      {
+       "words": "reserve",
+       "at": 9,
+       "gives": "BOOK",
+       "note": "to reserve a table or seat is to book it"
+      },
+      {
+       "words": "royal",
+       "at": 29,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the late Queen's royal cipher"
+      },
+      {
+       "op": "homophone",
+       "spelt": "PRIZE",
+       "indicators": [
+        {
+         "text": "cited",
+         "at": 43,
+         "note": "cited means quoted aloud, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "force",
+         "at": 35,
+         "gives": "PRISE",
+         "note": "to force a lid open is to prise it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reservist serving with a royal unit is commended for an unusual honour.",
+     "walkthrough": "'novel' looks like 'new' but means a work of fiction. 'attached to' joins ER to BOOK, and 'cited' has PRISE heard instead of spelt.",
+     "definitionFit": "From 2002 to 2019 this was the name of the annual British honour for the best work of fiction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +1279,54 @@
     "text": "What's left in account after bank's 50% cut?",
     "enumeration": "7"
    },
-   "solution": "BALANCE"
+   "solution": "BALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's left in account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "50%",
+         "at": 36,
+         "note": "fifty per cent is half, so only half of the letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bank's",
+         "at": 29,
+         "gives": "BANK",
+         "note": "taken as written, without its 's"
+        }
+       ]
+      },
+      {
+       "words": "cut",
+       "at": 40,
+       "gives": "LANCE",
+       "note": "to lance a boil is to cut it open"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lender has halved someone's savings, so how much money remains?",
+     "walkthrough": "'50% cut' looks like one phrase, but '50%' belongs to 'bank', giving BA, and 'cut' is a separate piece.",
+     "definitionFit": "The sum still held once deposits and withdrawals are totalled is the one printed on a statement."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1340,54 @@
     "text": "Foolish talk between prince and former PM cut short",
     "enumeration": "7"
    },
-   "solution": "PRATTLE"
+   "solution": "PRATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolish talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prince",
+       "at": 21,
+       "gives": "PR"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut short",
+         "at": 42,
+         "note": "cut short means ended early, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "former PM",
+         "at": 32,
+         "gives": "ATTLEE",
+         "note": "Clement Attlee was British prime minister from 1945 to 1951"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly conversation involving a royal and an ex-premier is interrupted.",
+     "definitionFit": "Both mean silly chatter that goes on and on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +1401,49 @@
     "text": "Money lender showing confidence in the city",
     "enumeration": "6"
    },
-   "solution": "USURER"
+   "solution": "USURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money lender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the city",
+       "at": 35,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia"
+      },
+      {
+       "words": "showing confidence",
+       "at": 13,
+       "gives": "SURE",
+       "note": "someone showing confidence is sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier feels optimistic about London's business district.",
+     "walkthrough": "'the city' suggests London's financial district, but it is the ancient UR.",
+     "definitionFit": "It is someone who makes loans at very high rates of interest, like Shylock."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "city"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +1457,30 @@
     "text": "Name of US actor less likely to go places?",
     "enumeration": "7"
    },
-   "solution": "STILLER"
+   "solution": "STILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name of US actor",
+      "at": 0,
+      "meaning": "the surname of Ben, the American star of Zoolander"
+     },
+     {
+      "text": "less likely to go places",
+      "at": 17,
+      "meaning": "more motionless, so not so apt to move about"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ben Stiller is an American film star, and someone more motionless is not so likely to move."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "places"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1494,69 @@
     "text": "River noise beginning to break silence shortly",
     "enumeration": "7"
    },
-   "solution": "SHANNON"
+   "solution": "SHANNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silence",
+       "at": 31,
+       "gives": "SH",
+       "note": "sh is a call for silence"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to break",
+         "at": 22,
+         "note": "to break something is to split it apart, so one part is cut open by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shortly",
+         "at": 39,
+         "gives": "ANON",
+         "note": "shortly means soon, or anon in older English"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "beginning",
+           "at": 12,
+           "note": "beginning points to the opening letter only"
+          }
+         ],
+         "parts": [
+          {
+           "words": "noise",
+           "at": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sound of flowing water will soon disturb the peace.",
+     "definitionFit": "It is the longest watercourse in Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1570,45 @@
     "text": "During day we work hard",
     "enumeration": "5"
    },
-   "solution": "SWEAT"
+   "solution": "SWEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work hard",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "During",
+       "at": 0,
+       "note": "during means in the course of, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "day",
+       "at": 7,
+       "gives": "SAT",
+       "note": "Sat is short for Saturday"
+      },
+      {
+       "words": "we",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People toil from morning until evening.",
+     "definitionFit": "Both mean to toil, as in labouring until perspiration runs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1622,43 @@
     "text": "Wet weather discussed, as a rule",
     "enumeration": "5"
    },
-   "solution": "REIGN"
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rule",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "REIGN",
+     "indicators": [
+      {
+       "text": "discussed",
+       "at": 12,
+       "note": "discussed means talked about, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wet weather",
+       "at": 0,
+       "gives": "RAIN",
+       "note": "wet weather is rain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People usually talk about how much it is pouring.",
+     "definitionFit": "To govern as a king or queen is to do this, and the period of power has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1672,41 @@
     "text": "Impressive quality of sergeants' mess",
     "enumeration": "9"
    },
-   "solution": "GREATNESS"
+   "solution": "GREATNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impressive quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mess",
+       "at": 33,
+       "note": "a mess is a muddle, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sergeants'",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dining hall for non-commissioned officers is remarkably good.",
+     "definitionFit": "Being outstanding or eminent is what makes a person or thing impress others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1720,40 @@
     "text": "Sea mist regularly obscured waterway",
     "enumeration": "3"
    },
-   "solution": "EMS"
+   "solution": "EMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waterway",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "regularly obscured",
+       "at": 9,
+       "note": "regularly obscured means hidden at even intervals, so every other letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sea mist",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fog off the ocean often hides a channel.",
+     "definitionFit": "It is a river in north-west Germany that flows to the North Sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "obscured"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1767,57 @@
     "text": "Religious education group holds pastor in regard",
     "enumeration": "7"
    },
-   "solution": "RESPECT"
+   "solution": "RESPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regard",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Religious education",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the school subject religious education in Britain"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holds",
+         "at": 26,
+         "note": "to hold something is to contain it, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "group",
+         "at": 20,
+         "gives": "SECT",
+         "note": "a sect is a religious group"
+        },
+        {
+         "words": "pastor",
+         "at": 32,
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A class studying the Bible thinks highly of its minister.",
+     "definitionFit": "Both mean esteem, as in holding someone in high esteem."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1831,59 @@
     "text": "Crime rate fluctuates: true number not known",
     "enumeration": "7"
    },
-   "solution": "TREASON"
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fluctuates",
+         "at": 11,
+         "note": "to fluctuate is to keep changing, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rate",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "true",
+       "at": 23,
+       "gives": "SO",
+       "note": "so means true, as in 'is that so?'"
+      },
+      {
+       "words": "number not known",
+       "at": 28,
+       "gives": "N",
+       "note": "n is the mathematical symbol for an unspecified number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Figures for lawbreaking go up and down, and nobody can say what they really are.",
+     "walkthrough": "'Crime rate' wants to be read as one phrase, but 'Crime' is the definition and 'fluctuates' turns RATE into TREA.",
+     "definitionFit": "Betraying one's country is a serious offence, long punished by death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
+   }
   }
  ]
 }
