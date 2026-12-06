@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "HEARTS",
    "1-down": "HALFTERM",
@@ -47,6 +47,9 @@
    "29-across": "FRIEZE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,35 @@
     "text": "Young Archer's strong suit",
     "enumeration": "6"
    },
-   "solution": "HEARTS"
+   "solution": "HEARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young Archer's strong suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Young Archer's strong suit",
+       "at": 0,
+       "note": "the young archer is Cupid, the boy god with a bow, and his speciality is also one of the four suits in a pack of cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youthful bowman has one thing he is particularly good at.",
+     "definitionFit": "Cupid's arrows strike lovers there, and it is also a suit of playing cards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +111,58 @@
      }
     ]
    },
-   "solution": "HALFTERM"
+   "solution": "HALFTERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holiday",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 14,
+       "note": "inside means one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hurt",
+       "at": 22,
+       "gives": "HARM",
+       "note": "to hurt is to harm"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Might be",
+         "at": 0,
+         "note": "what something might be is another form of it, so the letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "left",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone injured may have to stay indoors while everyone else is on vacation.",
+     "definitionFit": "British schools take a short break midway through each term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +176,58 @@
     "text": "Put forward five to cut a caper",
     "enumeration": "7"
    },
-   "solution": "ADVANCE"
+   "solution": "ADVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 24
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to cut",
+         "at": 17,
+         "note": "cutting into something means going inside it and splitting it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "caper",
+         "at": 26,
+         "gives": "DANCE",
+         "note": "to caper is to dance about"
+        },
+        {
+         "words": "five",
+         "at": 12,
+         "gives": "V",
+         "note": "V is the Roman numeral five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five people are nominated to frolic about.",
+     "walkthrough": "'cut a caper' is a set phrase for skipping about, but 'cut' belongs to the five.",
+     "definitionFit": "To propose a theory or suggestion is to advance it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +241,50 @@
     "text": "Will reservists figure in the trial?",
     "enumeration": "9"
    },
-   "solution": "TESTAMENT"
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "figure in",
+       "at": 16,
+       "note": "to figure in something is to appear inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 30,
+       "gives": "TEST",
+       "note": "a trial is a test"
+      },
+      {
+       "words": "reservists",
+       "at": 5,
+       "gives": "TAMEN",
+       "note": "the TA was Britain's Territorial Army of part-time soldiers, so its members are TA men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether part-time soldiers are going to be involved in a court case.",
+     "walkthrough": "'Will' looks like a verb opening a question, but it is the noun.",
+     "definitionFit": "A last will is the legal document saying who inherits, as in 'last will and testament'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Will"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +298,35 @@
     "text": "Like the servant signing off?",
     "enumeration": "8"
    },
-   "solution": "OBEDIENT"
+   "solution": "OBEDIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the servant signing off?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the servant signing off?",
+       "at": 0,
+       "note": "signing off is ending a letter: an old formal British letter closed with the writer claiming to be 'your' dutiful servant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the household staff is finishing work for the day.",
+     "definitionFit": "Formal letters once closed 'I remain, Sir, your obedient servant', so the word describes that servant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "signing"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +354,40 @@
      }
     ]
    },
-   "solution": "BOYSWILLBEBOYS"
+   "solution": "BOYSWILLBEBOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tolerant attitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "error",
+       "at": 39,
+       "note": "an error means something has gone wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wily bobby's sole",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crafty policeman makes just one mistake: being too lenient.",
+     "walkthrough": "A bobby is a British police officer.",
+     "definitionFit": "The saying shrugs off male mischief as only natural, which is an indulgent view to take."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +401,47 @@
     "text": "Boxer for example involved in management",
     "enumeration": "5"
    },
-   "solution": "DOING"
+   "solution": "DOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "management",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 18,
+       "note": "involved means wrapped up, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boxer for example",
+       "at": 0,
+       "gives": "DOG",
+       "note": "a boxer is a breed of dog"
+      },
+      {
+       "words": "in",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prizefighter has gone into the business side of things.",
+     "walkthrough": "'in' supplies its own two letters rather than signalling anything.",
+     "definitionFit": "Carrying something out, or managing it, is the doing of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Boxer"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +455,30 @@
     "text": "This country is new in America",
     "enumeration": "7"
    },
-   "solution": "ENGLAND"
+   "solution": "ENGLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This country",
+      "at": 0,
+      "meaning": "the country where The Times is published"
+     },
+     {
+      "text": "new in America",
+      "at": 16,
+      "meaning": "put 'New' before it and you have a region of the north-eastern United States"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Times is printed there, and its 'New' namesake is the American region that includes Massachusetts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +492,28 @@
     "text": "Amplify voice",
     "enumeration": "6"
    },
-   "solution": "TREBLE"
+   "solution": "TREBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amplify",
+      "at": 0,
+      "meaning": "to make something three times as great"
+     },
+     {
+      "text": "voice",
+      "at": 8,
+      "meaning": "a high singing part, such as a choirboy's"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Multiplying by three amplifies something, and a choirboy sings in this high range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -211,6 +532,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MONKEYBUSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shenanigans",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Primate's",
+       "at": 0,
+       "gives": "MONKEY",
+       "note": "a monkey is one of the primates, the order that includes apes"
+      },
+      {
+       "words": "profession",
+       "at": 10,
+       "gives": "BUSINESS",
+       "note": "a profession is someone's line of business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archbishop's line of work leads to mischief.",
+     "walkthrough": "'Primate' suggests an archbishop, but this one is an animal.",
+     "definitionFit": "Both are informal names for mischievous or underhand goings-on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Primate's"
+    }
    }
   },
   {
@@ -231,7 +589,43 @@
      }
     ]
    },
-   "solution": "LOVESTORY"
+   "solution": "LOVESTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel way of viewing it",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Adores",
+       "at": 0,
+       "gives": "LOVES",
+       "note": "adores means loves"
+      },
+      {
+       "words": "Mr Right",
+       "at": 7,
+       "gives": "TORY",
+       "note": "a man on the political right, a British Conservative, is a Tory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is smitten with an ideal partner and sees the affair in an unusual light.",
+     "walkthrough": "'Mr Right' looks like the perfect husband but is a right-wing voter; 'it' in the definition is that adoring.",
+     "definitionFit": "A romance is adoration seen in the form of a novel; Erich Segal's bestseller has this very title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +639,45 @@
     "text": "No opening for one leaving a warm place",
     "enumeration": "5"
    },
-   "solution": "INGLE"
+   "solution": "INGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a warm place",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No opening for",
+       "at": 0,
+       "note": "an opening is a start, so having none means the first letter goes missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "SINGLE",
+       "note": "one on its own is a single"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody quitting a cosy spot finds there is no job available.",
+     "definitionFit": "It is an old word for a fire burning in a hearth, or the fireside itself, as in inglenook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +697,42 @@
      }
     ]
    },
-   "solution": "TINTACK"
+   "solution": "TINTACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "can",
+       "at": 6,
+       "gives": "TIN",
+       "note": "a can is a tin"
+      },
+      {
+       "words": "change direction of sale say",
+       "at": 10,
+       "gives": "TACK",
+       "note": "'sale', said, is 'sail': to change a sail's direction is to tack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shady arranger is able to alter how a deal is going.",
+     "walkthrough": "'say' applies only to 'sale', which is heard as 'sail'.",
+     "definitionFit": "This short tin-coated nail fastens things down, so it literally fixes them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +746,41 @@
     "text": "Songster a joker to the end",
     "enumeration": "7"
    },
-   "solution": "WAGTAIL"
+   "solution": "WAGTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a joker",
+       "at": 9,
+       "gives": "WAG",
+       "note": "a wag is a witty, joking person"
+      },
+      {
+       "words": "the end",
+       "at": 20,
+       "gives": "TAIL",
+       "note": "the tail is the end of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer keeps on making wisecracks right up to the finish.",
+     "definitionFit": "It is a small songbird, named for its constantly bobbing rear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Songster"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +794,39 @@
     "text": "Rare event — official position can be discerned",
     "enumeration": "5"
    },
-   "solution": "REEVE"
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "official",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "position can be discerned",
+       "at": 22,
+       "note": "these words say something can be made out in place within the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rare event",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For once, it is possible to tell where the authorities stand.",
+     "definitionFit": "In medieval England this was a local officer or magistrate; a sheriff was the one for a shire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -306,6 +839,64 @@
    "clue": {
     "text": "Festival when you say you will start to diet, perhaps",
     "enumeration": "8"
+   },
+   "solution": "YULETIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Festival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "YULE",
+       "indicators": [
+        {
+         "text": "you say",
+         "at": 14,
+         "note": "saying something means taking it by its sound rather than its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you will start to",
+         "at": 22,
+         "gives": "YOULL",
+         "note": "you will contracts to you'll, and 'start to' says this part comes at the beginning"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 46,
+         "note": "perhaps suggests one possibility among several, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diet",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the holiday on which people resolve to lose weight.",
+     "definitionFit": "This is an old name for the Christmas season."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -326,7 +917,35 @@
      }
     ]
    },
-   "solution": "TWOSEATER"
+   "solution": "TWOSEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which Miss Bell was offered a position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On which Miss Bell was offered a position",
+       "at": 0,
+       "note": "Miss Bell is Daisy Bell of the music-hall song, invited to ride on a tandem bicycle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young lady is given a job on some committee or newspaper.",
+     "definitionFit": "In the song Daisy would 'look sweet upon the seat' of a bicycle made for a couple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +959,43 @@
     "text": "Immodest with no followers we hear",
     "enumeration": "8"
    },
-   "solution": "UNCHASTE"
+   "solution": "UNCHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Immodest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "UNCHASTE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 27,
+       "note": "what we hear is a word's sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "with no followers",
+       "at": 9,
+       "gives": "UNCHASED",
+       "note": "someone nobody is following or pursuing is unchased"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a boastful person has nobody backing them.",
+     "definitionFit": "Immodest can mean lacking sexual propriety, the opposite of pure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "followers"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +1006,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "The Boast of England, this 21 digital cat",
+    "text": "The Boast of England, this digital cat",
     "enumeration": "3,5",
     "separators": [
      {
@@ -360,7 +1015,43 @@
      }
     ]
    },
-   "solution": "TOMTHUMB"
+   "solution": "TOMTHUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Boast of England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cat",
+       "at": 35,
+       "gives": "TOM",
+       "note": "a tom is a male cat"
+      },
+      {
+       "words": "digital",
+       "at": 27,
+       "gives": "THUMB",
+       "note": "read as 'of the fingers': a thumb is one of the hand's digits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nation is proud of its electronic pet.",
+     "walkthrough": "'digital' has nothing to do with computing here.",
+     "definitionFit": "The tiny hero of English folk tale was celebrated as a national marvel at King Arthur's court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "digital"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +1065,35 @@
     "text": "Went to Sam Weller for a definition",
     "enumeration": "7"
    },
-   "solution": "ORIFICE"
+   "solution": "ORIFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went to Sam Weller for a definition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Went to Sam Weller for a definition",
+       "at": 0,
+       "note": "Sam Weller, the Cockney servant in Dickens's Pickwick Papers, swaps V and W, so his 'went' is our 'vent'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone consulted a Dickens character about what a word meant.",
+     "definitionFit": "A vent is an opening, and 'went' is how Sam Weller would pronounce vent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Went"
+    }
+   }
   },
   {
    "number": 20,
@@ -385,10 +1104,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Indian perhaps affected by the 22 moon",
+    "text": "Indian perhaps affected by the moon",
     "enumeration": "5"
    },
-   "solution": "OCEAN"
+   "solution": "OCEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian perhaps affected by the moon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indian perhaps affected by the moon",
+       "at": 0,
+       "note": "'Indian' is one named example of a kind of thing, not a person, and the moon's pull on it causes tides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from Delhi may have been driven a little mad by moonlight.",
+     "definitionFit": "The Indian is one of the world's great seas, and lunar gravity raises its tides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Indian"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1155,44 @@
      }
     ]
    },
-   "solution": "ENDGAME"
+   "solution": "ENDGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when one is seeking a mate",
+      "at": 22,
+      "note": "this names the stage by what a player is trying to do at that time"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Object",
+       "at": 0,
+       "gives": "END",
+       "note": "an object is an aim or end"
+      },
+      {
+       "words": "competition",
+       "at": 10,
+       "gives": "GAME",
+       "note": "a game is a competition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor dislikes having rivals.",
+     "walkthrough": "'Object' looks like a verb of protest but is the noun; the 'mate' is checkmate.",
+     "definitionFit": "The last stage of chess is when a player tries to force checkmate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
+   }
   },
   {
    "number": 22,
@@ -428,7 +1212,30 @@
      }
     ]
    },
-   "solution": "STEPUP"
+   "solution": "STEPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boost",
+      "at": 0,
+      "meaning": "to increase or intensify something"
+     },
+     {
+      "text": "cats and dogs",
+      "at": 10,
+      "meaning": "these are pets, and the entry is a cryptic instruction that yields that word when its first four letters are read from bottom to top"
+     }
+    ],
+    "explanation": {
+     "surface": "Household animals are being given a tonic.",
+     "walkthrough": "The answer is itself a cryptic instruction: STEP, read up, is PETS.",
+     "definitionFit": "To boost output is to increase it; and STEP read in the direction 'up' gives PETS, which cats and dogs are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -441,6 +1248,59 @@
    "clue": {
     "text": "Oil change after journey here",
     "enumeration": "7"
+   },
+   "solution": "TRIPOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after tells you which part comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "journey",
+       "at": 17,
+       "gives": "TRIP",
+       "note": "a journey is a trip"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 4,
+         "note": "a change means the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Oil",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car needs fresh lubricant once the drive to this place is over.",
+     "walkthrough": "The whole clue helps 'here' along, since the place is the capital of an oil country.",
+     "definitionFit": "The place is the capital of oil-producing Libya, somewhere an oil traveller might say they were."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -454,6 +1314,35 @@
    "clue": {
     "text": "Beyond this ring nothing except space?",
     "enumeration": "5"
+   },
+   "solution": "OUTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beyond this ring nothing except space?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beyond this ring nothing except space?",
+       "at": 0,
+       "note": "the ring is the one at the edge of a shooting target, and the same word also goes before 'space'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A planet's halo is the last thing before the void.",
+     "definitionFit": "It is the target ring farthest from the bull, and the kind of space beyond the atmosphere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -468,7 +1357,28 @@
     "text": "Liberality between sides",
     "enumeration": "7"
    },
-   "solution": "BREADTH"
+   "solution": "BREADTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liberality",
+      "at": 0,
+      "meaning": "freedom from narrowness of mind, as in being generous in one's views"
+     },
+     {
+      "text": "between sides",
+      "at": 11,
+      "meaning": "the measurement from one side of something to the other"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Broad-mindedness is liberality, and width is the distance between two sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1392,30 @@
     "text": "Portray a film producer",
     "enumeration": "5"
    },
-   "solution": "PAINT"
+   "solution": "PAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portray",
+      "at": 0,
+      "meaning": "to make a picture of someone in colours"
+     },
+     {
+      "text": "a film producer",
+      "at": 8,
+      "meaning": "a liquid that leaves a thin coating, a film, on a surface"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An artist can portray a sitter in oils, and a coat of emulsion dries to a thin film."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1429,53 @@
     "text": "The people have one answer — put country first",
     "enumeration": "9"
    },
-   "solution": "EGYPTIANS"
+   "solution": "EGYPTIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 41,
+       "note": "first tells you that one part goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "country",
+       "at": 33,
+       "gives": "EGYPT",
+       "note": "Egypt is a country in north-east Africa"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      },
+      {
+       "words": "answer",
+       "at": 20,
+       "gives": "ANS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The public agree on a single patriotic solution.",
+     "definitionFit": "They are the inhabitants of Cairo and the Nile valley, a nation and so a people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1489,30 @@
     "text": "Promises like this are topping",
     "enumeration": "8"
    },
-   "solution": "PIECRUST"
+   "solution": "PIECRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promises like this",
+      "at": 0,
+      "meaning": "a proverb, used by Swift, compares promises to something baked that is made to be broken"
+     },
+     {
+      "text": "topping",
+      "at": 23,
+      "meaning": "a layer that goes over the filling of a dish"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Proverbially promises are, like it, made to be broken, and pastry is the topping of a pie."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 29,
@@ -524,7 +1526,45 @@
     "text": "Say \"Stop running round the room\"",
     "enumeration": "6"
    },
-   "solution": "FRIEZE"
+   "solution": "FRIEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "running round the room",
+      "at": 10,
+      "note": "this describes the thing by where it goes, along the tops of the walls"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FRIEZE",
+     "indicators": [
+      {
+       "text": "Say",
+       "at": 0,
+       "note": "to say something is to voice it, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stop",
+       "at": 5,
+       "gives": "FREEZE",
+       "note": "an order to stop moving is 'Freeze!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent tells children to quit charging about indoors.",
+     "definitionFit": "A decorative band along the upper walls extends all the way round a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
+   }
   }
  ]
 }
