@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-05",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 14 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
   "printed": {
    "2-down": "VYING",
    "3-down": "CHARTIST",
@@ -39,6 +39,9 @@
    "13-down": "2026-12-06"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,6 +54,49 @@
    "clue": {
     "text": "Such duties fulfilled by numbers of Romans",
     "enumeration": "5"
+   },
+   "solution": "CIVIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such duties",
+      "at": 0,
+      "note": "the clue wants the adjective that describes duties of this kind"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "numbers of Romans",
+       "at": 25,
+       "gives": "CIV",
+       "note": "CIV is 104 in Roman numerals"
+      },
+      {
+       "words": "numbers of Romans",
+       "at": 25,
+       "gives": "I",
+       "note": "I is one in Roman numerals"
+      },
+      {
+       "words": "numbers of Romans",
+       "at": 25,
+       "gives": "C",
+       "note": "C is a hundred in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of ancient Romans dutifully carry out their public obligations.",
+     "walkthrough": "The numbers are not crowds but numerals: every letter of the answer is one the Romans counted with.",
+     "definitionFit": "The obligations a citizen owes to the community, such as voting, are described by this adjective."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
    }
   },
   {
@@ -65,7 +111,41 @@
     "text": "Follow Tories in legal control of work",
     "enumeration": "9"
    },
-   "solution": "COPYRIGHT"
+   "solution": "COPYRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legal control of work",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Follow",
+       "at": 0,
+       "gives": "COPY",
+       "note": "to follow someone's example is to copy"
+      },
+      {
+       "words": "Tories",
+       "at": 7,
+       "gives": "RIGHT",
+       "note": "Tories, Britain's Conservatives, are the right in politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be guided by the Conservatives on laws to regulate labour.",
+     "definitionFit": "The law gives authors this exclusive say over reproduction of what they create."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +159,53 @@
     "text": "Competing against enemy in games centre",
     "enumeration": "5"
    },
-   "solution": "VYING"
+   "solution": "VYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 10,
+       "gives": "V",
+       "note": "V is short for versus, against"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 33,
+         "note": "the centre is the middle part, so letters are taken from the heart of a longer run"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enemy in games",
+         "at": 18,
+         "gives": "YING"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete takes on a hated rival at the sports arena.",
+     "walkthrough": "'centre' picks the middle four letters of 'enemy in games', with four left over on each side.",
+     "definitionFit": "To vie with others is to strive against them for something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +219,47 @@
     "text": "Master supporting church reformer",
     "enumeration": "8"
    },
-   "solution": "CHARTIST"
+   "solution": "CHARTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reformer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 7,
+       "note": "in a down entry, what supports something is underneath it, so it comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 18,
+       "gives": "CH"
+      },
+      {
+       "words": "Master",
+       "at": 0,
+       "gives": "ARTIST",
+       "note": "a master, such as an Old Master, is a great artist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leader backs someone who wants to change the Church.",
+     "definitionFit": "A member of the British working-class movement of 1838-48 that sought votes and parliamentary change."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Master"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +273,40 @@
     "text": "Stripping in seedy club, rip-off",
     "enumeration": "9"
    },
-   "solution": "DIVESTING"
+   "solution": "DIVESTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stripping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seedy club",
+       "at": 13,
+       "gives": "DIVE",
+       "note": "a dive is a disreputable bar or nightclub"
+      },
+      {
+       "words": "rip-off",
+       "at": 25,
+       "gives": "STING",
+       "note": "a sting is a swindle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A striptease in a sleazy nightclub turns out to be poor value.",
+     "definitionFit": "To divest someone of clothes or possessions is to take them off or away."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,6 +319,48 @@
    "clue": {
     "text": "Active type joining followers of CND? Right",
     "enumeration": "4"
+   },
+   "solution": "DOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Active type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 12,
+       "note": "joining means coming together, so the pieces are placed side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "followers of CND?",
+       "at": 20,
+       "gives": "DOE",
+       "note": "the letters that come straight after C, N and D in the alphabet"
+      },
+      {
+       "words": "Right",
+       "at": 38,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An energetic person signs up with the anti-nuclear campaigners, correctly.",
+     "walkthrough": "CND is Britain's Campaign for Nuclear Disarmament, so its followers look like protesters; they are alphabetical followers.",
+     "definitionFit": "Someone who acts rather than merely talks or thinks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "followers"
+    }
    }
   },
   {
@@ -134,7 +375,30 @@
     "text": "Title Thackeray got from these statesmen",
     "enumeration": "10"
    },
-   "solution": "VIRGINIANS"
+   "solution": "VIRGINIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Title Thackeray got",
+      "at": 0,
+      "meaning": "the name of a Thackeray novel of 1857-59, the sequel to Henry Esmond"
+     },
+     {
+      "text": "these statesmen",
+      "at": 25,
+      "meaning": "men of a particular American state, rather than politicians"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Thackeray's novel takes this name after 'The', and men from the state around Richmond are called it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "statesmen"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,6 +411,33 @@
    "clue": {
     "text": "Ruler of the roost?",
     "enumeration": "6"
+   },
+   "solution": "SULTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruler of the roost?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ruler of the roost?",
+       "at": 0,
+       "note": "the idiom is for whoever is in charge, but take the roost literally: this ruler's name is also that of a breed of domestic fowl"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Muslim sovereign shares his name with a small white crested breed of Turkish chicken."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -161,7 +452,41 @@
     "text": "Major gives message to soldier, perhaps",
     "enumeration": "9"
    },
-   "solution": "IMPORTANT"
+   "solution": "IMPORTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Major",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "message",
+       "at": 12,
+       "gives": "IMPORT",
+       "note": "the message of a speech is its import, or meaning"
+      },
+      {
+       "words": "soldier, perhaps",
+       "at": 23,
+       "gives": "ANT",
+       "note": "a soldier is one kind of ant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army officer hands a note to one of the men.",
+     "definitionFit": "Both adjectives describe something of great significance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Major"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +500,32 @@
     "text": "Literary style of the French",
     "enumeration": "5"
    },
-   "solution": "GENRE"
+   "solution": "GENRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary style of the French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Literary style of the French",
+       "at": 0,
+       "note": "a kind of writing, such as crime or romance, for which English uses a word that came from French"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A category of literature, named by a word borrowed from French that means a kind or style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +539,56 @@
     "text": "Warship left out of River Plate manoeuvre",
     "enumeration": "9"
    },
-   "solution": "PRIVATEER"
+   "solution": "PRIVATEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manoeuvre",
+       "at": 32,
+       "note": "to manoeuvre is to move things about, so the letters change position"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 13,
+         "note": "something out of a place is no longer in it, so a letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "River Plate",
+         "at": 20
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval vessel is missing from an exercise in the South American estuary.",
+     "walkthrough": "'out of' removes L from RIVER PLATE, and 'manoeuvre' makes an anagram of the remaining RIVER PATE. The surface recalls the 1939 Battle of the River Plate.",
+     "definitionFit": "A privately owned ship licensed by a government to attack enemy vessels went armed for war."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +602,40 @@
     "text": "Learner well-informed about plant",
     "enumeration": "5"
    },
-   "solution": "LUPIN"
+   "solution": "LUPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the learner driver's plate in Britain"
+      },
+      {
+       "words": "well-informed about",
+       "at": 8,
+       "gives": "UPIN",
+       "note": "to be up in a subject is to know it well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student knows a good deal about a factory or a shrub.",
+     "definitionFit": "A garden flower of the pea family, with tall colourful spikes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +649,49 @@
     "text": "Agreement to avoid extremes in resort",
     "enumeration": "6"
    },
-   "solution": "RIGHTO"
+   "solution": "RIGHTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreement",
+      "at": 0,
+      "note": "the answer is an exclamation by which someone agrees"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to avoid extremes in",
+       "at": 10,
+       "note": "the extremes are the first and last letters, and avoiding them leaves them off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "resort",
+       "at": 31,
+       "gives": "BRIGHTON",
+       "note": "Brighton is a seaside resort on the south coast of England"
+      },
+      {
+       "gives": "B"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People at a seaside town agree to behave moderately.",
+     "definitionFit": "An informal British way of saying 'OK', so uttering it signals assent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +705,28 @@
     "text": "Conflict with fall out",
     "enumeration": "8"
    },
-   "solution": "DISAGREE"
+   "solution": "DISAGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conflict",
+      "at": 0,
+      "meaning": "to conflict is to be at odds, as two accounts of an event may be"
+     },
+     {
+      "text": "fall out",
+      "at": 14,
+      "meaning": "to fall out is to quarrel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Two accounts that conflict are inconsistent, and friends who fall out have quarrelled: both fail to see eye to eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +746,32 @@
      }
     ]
    },
-   "solution": "BRAINCHILD"
+   "solution": "BRAINCHILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Product of a fertile mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Product of a fertile mind",
+       "at": 0,
+       "note": "fertile suggests giving birth, so think of an original idea as the mind's offspring"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An invention is pictured as the offspring of the person who thought it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +791,35 @@
      }
     ]
    },
-   "solution": "GOODSTRAIN"
+   "solution": "GOODSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GOOD STRAIN",
+     "parts": [
+      {
+       "words": "valued by breeders",
+       "at": 19,
+       "note": "breeders prize a fine line of stock or plants, so move the gap between the words one letter along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who breed animals appreciate a particular vehicle, perhaps a horsebox.",
+     "walkthrough": "The answer's two words, split one letter earlier, name something a breeder would prize.",
+     "definitionFit": "A railway service that carries freight rather than passengers is one way of moving things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -284,6 +832,41 @@
    "clue": {
     "text": "Order to scram, is this?",
     "enumeration": "9"
+   },
+   "solution": "OSTRACISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order to scram, is this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Order",
+       "at": 0,
+       "note": "to order things is to arrange them, so the letters get a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to scram, is",
+       "at": 6
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether they are being told to go away.",
+     "walkthrough": "The whole clue defines the answer, while 'Order' also makes an anagram of TO SCRAM IS.",
+     "definitionFit": "Ancient Athenians banished a citizen by vote in this way, in effect telling them to clear off."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -297,6 +880,58 @@
    "clue": {
     "text": "US city, I see, said to be profane",
     "enumeration": "4"
+   },
+   "solution": "LAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "profane",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "US city",
+       "at": 0,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      },
+      {
+       "words": "I",
+       "at": 9
+      },
+      {
+       "op": "homophone",
+       "spelt": "C",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 16,
+         "note": "something said is heard, so take a word as it sounds and not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 11,
+         "gives": "SEE",
+         "note": "see is pronounced like the name of a single letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor hears that an American city has a reputation for foul language.",
+     "definitionFit": "Profane originally meant secular, belonging to the people rather than the clergy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "profane"
+    }
    }
   },
   {
@@ -310,6 +945,41 @@
    "clue": {
     "text": "Craft required to make cabinet criticize record",
     "enumeration": "9"
+   },
+   "solution": "CARPENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft required to make cabinet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "criticize",
+       "at": 31,
+       "gives": "CARP",
+       "note": "to carp is to find fault"
+      },
+      {
+       "words": "record",
+       "at": 41,
+       "gives": "ENTRY",
+       "note": "an entry is an item recorded in a log or ledger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The guile needed to get into government leads ministers to attack the record.",
+     "definitionFit": "A cabinet is a piece of wooden furniture, so woodworking skill is needed to build one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cabinet"
+    }
    }
   },
   {
@@ -323,6 +993,48 @@
    "clue": {
     "text": "It's concealed by cunning caption",
     "enumeration": "8"
+   },
+   "solution": "SUBTITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caption",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealed by",
+       "at": 5,
+       "note": "something concealed is covered by what surrounds it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cunning",
+       "at": 18,
+       "gives": "SUBTLE",
+       "note": "cunning can mean subtle, as of a crafty plan"
+      },
+      {
+       "words": "It's",
+       "at": 0,
+       "gives": "IT",
+       "note": "IT, with the 's read as 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clever wording beneath a picture hides the truth.",
+     "definitionFit": "The words shown at the foot of a film or TV picture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cunning"
+    }
    }
   },
   {
@@ -337,7 +1049,41 @@
     "text": "Dancer's gear unions contracted to provide",
     "enumeration": "4"
    },
-   "solution": "TUTU"
+   "solution": "TUTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dancer's gear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unions contracted",
+       "at": 14,
+       "gives": "TU",
+       "note": "TU is the abbreviation, or contracted form, of trade union"
+      },
+      {
+       "words": "unions contracted",
+       "at": 14,
+       "gives": "TU",
+       "note": "the plural calls for a second trade union, shortened in the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Organised labour has agreed to supply costumes to a ballet company.",
+     "definitionFit": "The stiff, short, projecting skirt worn by a ballerina."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "contracted"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1103,32 @@
      }
     ]
    },
-   "solution": "LIONHUNTER"
+   "solution": "LIONHUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stars watch for such a hostess — and vice versa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stars watch for such a hostess — and vice versa",
+       "at": 0,
+       "note": "the stars are celebrities: this host is on the lookout for them to adorn a party, while they keep a wary eye out in return"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Celebrities are 'lions' in society slang, and a hostess who pursues them for her parties gets this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -368,8 +1139,70 @@
    },
    "length": 6,
    "clue": {
-    "text": "Graduates left University -in main shake-up",
+    "text": "Graduates left University in main shake-up",
     "enumeration": "6"
+   },
+   "solution": "ALUMNI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graduates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "being in something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shake-up",
+         "at": 34,
+         "note": "a shake-up is an upheaval, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "main",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 10,
+         "gives": "L"
+        },
+        {
+         "words": "University",
+         "at": 15,
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former students quit their college during a big reorganisation.",
+     "walkthrough": "'in' puts L and U inside AMNI, the anagram of MAIN that 'shake-up' calls for.",
+     "definitionFit": "Former students of a college, who have taken their degrees."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -383,6 +1216,42 @@
    "clue": {
     "text": "Nut and bolt hold in ring",
     "enumeration": "8"
+   },
+   "solution": "HEADLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hold in ring",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nut",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "nut is slang for the head"
+      },
+      {
+       "words": "bolt",
+       "at": 8,
+       "gives": "LOCK",
+       "note": "to bolt a door is to lock it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of metal fasteners keeps something secured in a circular band.",
+     "walkthrough": "'Nut and bolt' looks like a hardware pair, but the words have unrelated meanings here; the ring is a wrestling ring.",
+     "definitionFit": "A wrestler's grip, with an arm round the opponent's skull or neck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -396,6 +1265,32 @@
    "clue": {
     "text": "He must continue to be an optimist",
     "enumeration": "5"
+   },
+   "solution": "HOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He must continue to be an optimist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He must continue to be an optimist",
+       "at": 0,
+       "note": "a name for someone who expects the best: if that person ever gave up looking on the bright side, the name would no longer apply"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An optimist trusts that things will turn out well, and one who stopped doing so would lose the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -409,6 +1304,28 @@
    "clue": {
     "text": "Principal means of making paper secure",
     "enumeration": "6"
+   },
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Principal",
+      "at": 0,
+      "meaning": "main or chief, as of the rice in an Asian diet"
+     },
+     {
+      "text": "means of making paper secure",
+      "at": 10,
+      "meaning": "a small piece of bent wire that fastens sheets together"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A chief food or industry is called this, and so is the bent wire that fixes sheets together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -420,8 +1337,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "This chap supports lots overseas entertainment",
+    "text": "This chap supports lots of overseas entertainment",
     "enumeration": "5"
+   },
+   "solution": "PIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This chap",
+      "at": 0,
+      "meaning": "a man's first name, as of the poem's Plowman"
+     },
+     {
+      "text": "supports lots of overseas entertainment",
+      "at": 10,
+      "meaning": "read 'supports' as verb and 'overseas' as 'over the sea': the structures at British resorts that hold up theatres and arcades above the waves"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A man's name; also the seaside structures that carry amusements out over the water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "overseas"
+    }
    }
   },
   {
@@ -433,8 +1374,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Weapon for fighter put cockpit",
+    "text": "Weapon for fighter put in cockpit",
     "enumeration": "4"
+   },
+   "solution": "SPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon for fighter put in cockpit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weapon for fighter put in cockpit",
+       "at": 0,
+       "note": "not a warplane: a cockpit was first a pit for fighting birds, which were armed with a sharp metal point on the leg"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gamecocks fought with a sharp spike fastened to the leg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cockpit"
+    }
    }
   },
   {
@@ -448,6 +1417,33 @@
    "clue": {
     "text": "Old man of Paris featured in modern opera",
     "enumeration": "5"
+   },
+   "solution": "PRIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old man of Paris featured in modern opera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old man of Paris featured in modern opera",
+       "at": 0,
+       "note": "Paris is the Trojan prince, not the city, and 'old man' is slang for father; Michael Tippett's 1962 opera has the father as its title character"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The king of Troy was father of the prince who abducted Helen, and Tippett wrote an opera about him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Paris"
+    }
    }
   },
   {
@@ -467,6 +1463,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "INPATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this case",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 16,
+       "note": "one thing following another comes after it, so this fixes the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 24
+      },
+      {
+       "words": "Job description",
+       "at": 0,
+       "gives": "PATIENT",
+       "note": "Job, the sufferer in the Bible, is proverbially described as patient"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Details of what the post involves are given for this particular vacancy.",
+     "walkthrough": "'Job' hides its capital at the start of the clue: it is the biblical man, not employment.",
+     "definitionFit": "A medical case being treated while staying in hospital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Job"
+    }
    }
   },
   {
@@ -480,6 +1517,48 @@
    "clue": {
     "text": "Prompt to include article to cheapen book",
     "enumeration": "9"
+   },
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to cheapen book",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 7,
+       "note": "to include something is to have it within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prompt",
+       "at": 0,
+       "gives": "REMINDER",
+       "note": "a prompt is a reminder, as given to a forgetful actor"
+      },
+      {
+       "words": "article",
+       "at": 18,
+       "gives": "A",
+       "note": "A is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to add an essay that will lower the tone of a volume.",
+     "definitionFit": "Publishers sell off unsold copies of a title at a reduced price, and this is the verb for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheapen"
+    }
    }
   },
   {
@@ -493,6 +1572,57 @@
    "clue": {
     "text": "Writing letters in easy style, initially",
     "enumeration": "5"
+   },
+   "solution": "ESSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters in",
+       "at": 8,
+       "note": "only the letters themselves count, not their order, so they can be arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "easy",
+       "at": 19
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 31,
+         "note": "initially points to the first letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "style",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A correspondent begins by writing in a relaxed manner.",
+     "walkthrough": "'initially' takes S from 'style', and 'letters in' makes an anagram of EASY and that S.",
+     "definitionFit": "A short prose composition on a subject is a piece of written work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   }
  ]
