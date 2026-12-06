@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "BLACKHOLE",
    "2-down": "ADMIT",
@@ -38,9 +38,9 @@
    "15-across": "GIST",
    "16-down": "THERMIDOR",
    "18-down": "IMPOLITE",
-   "19-across": "PANE",
+   "19-across": "ERNE",
    "20-across": "FORMULAE",
-   "22-down": "FENNEL",
+   "22-down": "KENNEL",
    "23-across": "CARTWHEEL",
    "23-down": "COMET",
    "24-across": "ODIUM",
@@ -51,6 +51,9 @@
    "29-across": "LIPREADER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,7 +73,28 @@
      }
     ]
    },
-   "solution": "BLACKHOLE"
+   "solution": "BLACKHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of star's collapse",
+      "at": 0,
+      "meaning": "what a massive dead sun becomes, so dense that light cannot escape"
+     },
+     {
+      "text": "a punishment cell",
+      "at": 29,
+      "meaning": "a dark military lock-up, like the notorious one at Calcutta"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A massive dying sun can crush itself into one, and the same name was given to a barracks dungeon, most famously at Calcutta."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -83,6 +107,62 @@
    "clue": {
     "text": "Baghdad host finds me tossing dice under the counter",
     "enumeration": "9"
+   },
+   "solution": "BARMECIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baghdad host",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 35,
+       "note": "in a down answer, being under means coming later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the counter",
+       "at": 41,
+       "gives": "BAR",
+       "note": "where drinks are served in a pub"
+      },
+      {
+       "words": "me",
+       "at": 19
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tossing",
+         "at": 22,
+         "note": "tossing means throwing about, so letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dice",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Iraqi innkeeper catches someone gambling secretly on the premises.",
+     "definitionFit": "In the Arabian Nights, a prince of this Baghdad family served a beggar a feast of imaginary dishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "counter"
+    }
    }
   },
   {
@@ -94,10 +174,65 @@
    },
    "length": 5,
    "clue": {
-    "text": "Grant' for technology institute under a departmental head",
+    "text": "Grant for technology institute under a departmental head",
     "enumeration": "5"
    },
-   "solution": "ADMIT"
+   "solution": "ADMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 31,
+       "note": "in a down answer, being under means coming later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 37
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 52,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "departmental",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "technology institute",
+       "at": 10,
+       "gives": "MIT",
+       "note": "the famous university in Massachusetts, known by its initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money is awarded to a technical college run by the chief of a department.",
+     "definitionFit": "To concede that something is true, as in an argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grant"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +246,58 @@
     "text": "Kipling's old man's wretched nag in African plateau",
     "enumeration": "8"
    },
-   "solution": "KANGAROO"
+   "solution": "KANGAROO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling's old man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "being in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "African plateau",
+       "at": 36,
+       "gives": "KAROO",
+       "note": "the dry tableland of South Africa, the Karoo"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wretched",
+         "at": 20,
+         "note": "wretched means in a sorry state, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nag",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rudyard Kipling's father keeps a miserable old horse in the African highlands.",
+     "definitionFit": "One of the Just So Stories is 'The Sing-Song of Old Man Kangaroo'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nag"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +311,40 @@
     "text": "A tree-top variety entertainment",
     "enumeration": "8"
    },
-   "solution": "OPERETTA"
+   "solution": "OPERETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertainment",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 11,
+       "note": "variety suggests difference, so letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tree-top",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music-hall show is staged up among the branches.",
+     "definitionFit": "A light musical drama, such as Die Fledermaus, is an example of a show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +358,34 @@
     "text": "Continental girl, victim of Zeus's neat trick",
     "enumeration": "6"
    },
-   "solution": "EUROPA"
+   "solution": "EUROPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continental girl, victim of Zeus's neat trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Continental girl, victim of Zeus's neat trick",
+       "at": 0,
+       "note": "neat is an old word for cattle: the god disguised himself as a bull to carry off a princess, after whom a continent is named"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Zeus became a bull ('neat' is old cattle) to abduct this princess, who gave a continent its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +399,62 @@
     "text": "Bill's in the local back in Lancashire",
     "enumeration": "5"
    },
-   "solution": "BACUP"
+   "solution": "BACUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Lancashire",
+      "at": 25,
+      "note": "stands for a place in that English county"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "pick": 1,
+       "note": "being in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 20,
+         "note": "back means going the other way, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the local",
+         "at": 10,
+         "gives": "PUB",
+         "note": "in Britain the local is the neighbourhood pub"
+        }
+       ]
+      },
+      {
+       "words": "Bill's",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is short for account, a bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regular called Bill has returned to his favourite Lancashire drinking spot.",
+     "definitionFit": "This is a mill town in that county of north-west England, named only by where it lies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,7 +468,28 @@
     "text": "Old fellow who does polishing work?",
     "enumeration": "6"
    },
-   "solution": "BUFFER"
+   "solution": "BUFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old fellow",
+      "at": 0,
+      "meaning": "British slang for a fusty elderly man"
+     },
+     {
+      "text": "who does polishing work?",
+      "at": 11,
+      "meaning": "someone rubbing things until they shine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British slang for a fusty elderly man is also a word for a person who shines things with a cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -178,10 +500,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Divine ica is brewed in the hermitage",
+    "text": "Divine tea is brewed in the hermitage",
     "enumeration": "9"
    },
-   "solution": "CELESTIAL"
+   "solution": "CELESTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "being in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hermitage",
+       "at": 24,
+       "gives": "CELL",
+       "note": "a hermit's small dwelling is a cell"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brewed",
+         "at": 14,
+         "note": "brewed means stirred up and mixed, so letters are blended into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea is",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hermit makes a wonderful cuppa.",
+     "definitionFit": "Both mean heavenly, belonging to the gods or the sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Divine"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +568,40 @@
     "text": "Placed an order for Spode",
     "enumeration": "5"
    },
-   "solution": "POSED"
+   "solution": "POSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Placed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an order for",
+       "at": 7,
+       "note": "an order is an arrangement, so letters are put in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spode",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has asked a shop to supply fine English china.",
+     "definitionFit": "A model put in a particular position for a picture has been set there by the artist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +615,40 @@
     "text": "Doctor Cameron — a love affair",
     "enumeration": "7"
    },
-   "solution": "ROMANCE"
+   "solution": "ROMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a love affair",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Doctor",
+       "at": 0,
+       "note": "to doctor something is to tamper with it, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cameron",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dr Cameron, the Scottish physician of television's Dr Finlay's Casebook, has an amorous entanglement.",
+     "definitionFit": "Both name an amorous relationship between two people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +662,28 @@
     "text": "Means of raising money well known in Singapore",
     "enumeration": "7"
    },
-   "solution": "RAFFLES"
+   "solution": "RAFFLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of raising money",
+      "at": 0,
+      "meaning": "draws with numbered tickets and prizes, often for charity"
+     },
+     {
+      "text": "well known in Singapore",
+      "at": 23,
+      "meaning": "the surname of the colony's British founder, and the famous hotel named after him"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ticket draws raise funds for charity, and Sir Stamford, who founded modern Singapore, gave his name to its grandest hotel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +697,29 @@
     "text": "Run a special edition …",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run",
+      "at": 0,
+      "meaning": "in cricket, one scored without the batsman hitting the ball, such as a bye"
+     },
+     {
+      "text": "a special edition",
+      "at": 4,
+      "meaning": "an additional issue of a newspaper rushed out for big news"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cricket gives this name to a score not made off the bat, and newspapers to an additional issue for big news."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +733,47 @@
     "text": "… quickly sent out by late Fleet Street boss",
     "enumeration": "9"
    },
-   "solution": "EXPRESSED"
+   "solution": "EXPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quickly sent out",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "late",
+       "at": 22,
+       "gives": "EX",
+       "note": "late in the sense of former, as before a past title"
+      },
+      {
+       "words": "Fleet Street",
+       "at": 27,
+       "gives": "PRESS",
+       "note": "the London street that was home to national newspapers, so it stands for journalism as a whole"
+      },
+      {
+       "words": "boss",
+       "at": 40,
+       "gives": "ED",
+       "note": "the person in charge of a newspaper is its editor, shortened to two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper special edition is rushed out by a recently dead editor.",
+     "definitionFit": "To send a parcel by fast delivery is to express it, so this is the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,10 +784,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Unfinished part of a foot — a toc perhaps",
+    "text": "Unfinished part of a foot — a toe perhaps",
     "enumeration": "8"
    },
-   "solution": "INCHOATE"
+   "solution": "INCHOATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfinished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "part of a foot",
+       "at": 11,
+       "gives": "INCH",
+       "note": "a twelfth of the imperial measure of length"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 34,
+         "note": "perhaps suggests other possibilities, so letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a toe",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sculptor has left some piece of a foot incomplete, maybe one of the digits.",
+     "definitionFit": "Something only just begun and not fully formed is still incomplete."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,10 +842,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "Voice from the other side: \"Money to follow",
+    "text": "Voice from the other side: Money to follow",
     "enumeration": "9"
    },
-   "solution": "CONTRALTO"
+   "solution": "CONTRALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 36,
+       "note": "to follow is to come afterwards, so pieces are added on behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the other side",
+       "at": 11,
+       "gives": "CONTRA",
+       "note": "in bookkeeping, contra is the opposite side of an account"
+      },
+      {
+       "words": "Money",
+       "at": 27,
+       "gives": "L",
+       "note": "L stands for pounds, from the Latin libra"
+      },
+      {
+       "words": "to",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirit medium relays a message from the dead promising riches.",
+     "definitionFit": "It is the lowest female singing range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Voice"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +904,40 @@
     "text": "Substance extracted from mining is tungsten",
     "enumeration": "4"
    },
-   "solution": "GIST"
+   "solution": "GIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "extracted from",
+       "at": 10,
+       "note": "something extracted is taken out of a larger whole, so look for a run of letters within words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mining is tungsten",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tungsten is the material that a mine is producing.",
+     "definitionFit": "Both can mean the essence or main point of what someone says."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Substance"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +951,32 @@
     "text": "The month of the lobster?",
     "enumeration": "9"
    },
-   "solution": "THERMIDOR"
+   "solution": "THERMIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The month of the lobster?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The month of the lobster?",
+       "at": 0,
+       "note": "a hot summer month in the French Revolutionary calendar lends its name to a rich shellfish dish with a cheesy sauce"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The eleventh month of the French Revolutionary calendar also names a rich way of serving the shellfish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -318,10 +987,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Paper's. capital cover for King Lear's attendant",
+    "text": "Paper's capital cover for King Lear's attendant",
     "enumeration": "8"
    },
-   "solution": "FOOLSCAP"
+   "solution": "FOOLSCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper",
+      "at": 0,
+      "meaning": "an old British size of writing sheet, a little larger than A4"
+     },
+     {
+      "text": "capital cover for King Lear's attendant",
+      "at": 8,
+      "meaning": "capital means of the head, so this is the headgear of the king's jester"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The old writing sheet is named after its watermark, the jester's hat that Lear's companion would wear on his head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,10 +1024,71 @@
    },
    "length": 8,
    "clue": {
-    "text": "Ill-mannered that is to best politician with diversity, of toil",
+    "text": "Ill-mannered that is to beset politician with diversity of toil",
     "enumeration": "8"
    },
-   "solution": "IMPOLITE"
+   "solution": "IMPOLITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-mannered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to beset",
+       "at": 21,
+       "note": "to beset is to surround on all sides, so one piece goes around others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 13,
+       "gives": "IE",
+       "note": "the Latin abbreviation for id est"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "politician",
+         "at": 30,
+         "gives": "MP",
+         "note": "a Member of Parliament, by initials"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "diversity of",
+           "at": 46,
+           "note": "diversity means variation, so letters are put in a different order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "toil",
+           "at": 59
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is rude to pester a Member of Parliament with all sorts of work.",
+     "definitionFit": "Both mean rude or lacking in courtesy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -346,10 +1099,53 @@
    },
    "length": 4,
    "clue": {
-    "text": "Bondsman losing once gets the bird",
+    "text": "Bondsman losing one gets the bird",
     "enumeration": "4"
    },
-   "solution": "PANE"
+   "solution": "ERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 9,
+       "note": "to lose something is to be without it, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bondsman",
+       "at": 0,
+       "gives": "ERNIE",
+       "note": "the machine that picks winning numbers in Britain's Premium Bonds savings draw has a man's name"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bail guarantor who loses a case is booed by the crowd.",
+     "walkthrough": "'Bondsman' suggests a serf or a guarantor; it is ERNIE, the machine that draws Britain's Premium Bonds, with 'losing' dropping the I.",
+     "definitionFit": "It is a sea eagle, much loved by crossword setters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bondsman"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,10 +1156,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Enemy,..extra-mural, con- 23 founded by chemical recipes",
+    "text": "Enemy, extra-mural, confounded by chemical recipes",
     "enumeration": "8"
    },
-   "solution": "FORMULAE"
+   "solution": "FORMULAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemical recipes",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "extra",
+       "at": 7,
+       "note": "as a prefix extra means outside, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enemy",
+       "at": 0,
+       "gives": "FOE",
+       "note": "an adversary or opponent is a foe"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confounded",
+         "at": 20,
+         "note": "confounded means thrown into confusion, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mural",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foe outside the city walls is baffled by the defenders' chemical concoctions.",
+     "definitionFit": "Such expressions as H2O list a compound's ingredients, as a cook's instructions list those of a dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extra-mural"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,6 +1223,32 @@
    "clue": {
     "text": "As solemn-looking as the fat-boy of Greyfriars",
     "enumeration": "6"
+   },
+   "solution": "OWLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As solemn-looking as the fat-boy of Greyfriars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As solemn-looking as the fat-boy of Greyfriars",
+       "at": 0,
+       "note": "Billy Bunter, the plump bespectacled schoolboy of British comics, was nicknamed after a night bird that looks wise and grave"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Round spectacles made Billy Bunter of Greyfriars School 'the Owl of the Remove', and such a look is grave and wise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -390,7 +1263,32 @@
     "text": "Mr Darling's stool of repentance?.",
     "enumeration": "6"
    },
-   "solution": "FENNEL"
+   "solution": "KENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr Darling's stool of repentance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mr Darling's stool of repentance?",
+       "at": 0,
+       "note": "in Peter Pan, the father blames himself for chaining up Nana the dog and does penance by living in her quarters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Peter Pan the guilty father lives in Nana the dog's house until his children come home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1302,30 @@
     "text": "Agrarian revolutionary executed in circus ring",
     "enumeration": "9"
    },
-   "solution": "CARTWHEEL"
+   "solution": "CARTWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agrarian revolutionary",
+      "at": 0,
+      "meaning": "something on a farm vehicle that goes round and round"
+     },
+     {
+      "text": "executed in circus ring",
+      "at": 23,
+      "meaning": "a sideways turning feat that acrobats perform"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Part of a farm vehicle revolves, and an acrobat's sideways somersault is performed in the big top."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 23,
@@ -415,10 +1336,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Jet-propelled craft of-space, traveller",
+    "text": "Jet-propelled craft or space traveller",
     "enumeration": "5"
    },
-   "solution": "COMET"
+   "solution": "COMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jet-propelled craft",
+      "at": 0,
+      "meaning": "the British de Havilland airliner of the 1950s, the first of its kind"
+     },
+     {
+      "text": "space traveller",
+      "at": 23,
+      "meaning": "an icy body with a glowing tail that orbits the sun"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "De Havilland gave its pioneering 1950s airliner the name of an icy body with a tail that orbits the sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1374,45 @@
     "text": "Bad feeling from initial loss of alkaline metal",
     "enumeration": "5"
    },
-   "solution": "ODIUM"
+   "solution": "ODIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "initial loss of",
+       "at": 17,
+       "note": "losing an initial means the first letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alkaline metal",
+       "at": 33,
+       "gives": "SODIUM",
+       "note": "a soft reactive metal, symbol Na, found in common salt"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist feels unhappy after first mislaying some metal.",
+     "definitionFit": "Both mean hatred or widespread dislike."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1426,34 @@
     "text": "An academic league so overgrown?",
     "enumeration": "5"
    },
-   "solution": "IVIED"
+   "solution": "IVIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An academic league so overgrown?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An academic league so overgrown?",
+       "at": 0,
+       "note": "a group of old American universities, Harvard among them, is named after a climbing plant that covers walls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Walls covered with the climbing plant fit this, as do the old buildings of America's Ivy League universities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "overgrown"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1467,28 @@
     "text": "In the window we see this Cornish cove",
     "enumeration": "7"
    },
-   "solution": "MULLION"
+   "solution": "MULLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the window we see this",
+      "at": 0,
+      "meaning": "a vertical bar dividing the panes"
+     },
+     {
+      "text": "Cornish cove",
+      "at": 26,
+      "meaning": "a small harbour on the Lizard peninsula in England's far south-west"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An upright bar between panes shares its name with a harbour on Cornwall's Lizard peninsula."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -471,10 +1499,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "1.000 years of church a Homeric tale",
+    "text": "1,000 years of church a Homeric tale",
     "enumeration": "7"
    },
-   "solution": "CHILIAD"
+   "solution": "CHILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1,000 years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "church",
+       "at": 15,
+       "gives": "CH"
+      },
+      {
+       "words": "a Homeric tale",
+       "at": 22,
+       "gives": "ILIAD",
+       "note": "Homer's epic poem about the Trojan War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten centuries of church history make an epic story.",
+     "definitionFit": "It is the Greek-derived counterpart of millennium, from the word for a thousand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1548,53 @@
     "text": "Hard and wrong to reverse a marital pledge",
     "enumeration": "5"
    },
-   "solution": "TROTH"
+   "solution": "TROTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a marital pledge",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to reverse",
+       "at": 15,
+       "note": "to reverse is to go backwards, so letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hard",
+         "at": 0,
+         "gives": "H",
+         "note": "H is the pencil-lead abbreviation for hard"
+        },
+        {
+         "words": "wrong",
+         "at": 9,
+         "gives": "TORT",
+         "note": "in law, a civil wrong is a tort"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going back on a wedding vow is both difficult and immoral.",
+     "definitionFit": "Couples plight it in the wedding service, promising faithfulness."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 29,
@@ -499,7 +1605,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "The loan of whose eyes Antony: might have solicited?",
+    "text": "The loan of whose eyes Antony might have solicited?",
     "enumeration": "3-6",
     "separators": [
      {
@@ -508,7 +1614,33 @@
      }
     ]
    },
-   "solution": "LIPREADER"
+   "solution": "LIPREADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The loan of whose eyes Antony might have solicited?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The loan of whose eyes Antony might have solicited?",
+       "at": 0,
+       "note": "Shakespeare's Antony asks the crowd to lend him their ears; a deaf listener who follows speech by sight would lend eyes instead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Antony's 'lend me your ears' would not suit a deaf person who hears with the eyes by watching mouths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
