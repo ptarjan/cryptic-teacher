@@ -21,7 +21,7 @@ fails = 0
 def check(name, want, got):
     global fails
     ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r:.200}, got {got!r:.200})"))
+    print(("  ok: " if ok else "  FAIL: ") + name)
     fails += not ok
 
 
