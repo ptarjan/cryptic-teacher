@@ -14,7 +14,7 @@ specific reason."""
 from fix_reasons import Reason
 
 TEXT = "Gale Independent page printing the solution of an unanswered puzzle, its \"Yesterday's solution\" caption read since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-06T02:23:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def hosts():

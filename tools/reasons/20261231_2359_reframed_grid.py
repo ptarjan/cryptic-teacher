@@ -19,7 +19,7 @@ specific fix due. Answers only (solution_fix): the scan stays."""
 from fix_reasons import Reason
 
 TEXT = "solution grid refused for its blocks, read again on the puzzle's own lattice found in a window round its heading"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-06T02:23:00+00:00"  # placeholder land_batch.sh stamps with the push time
 
 
 def due(row):

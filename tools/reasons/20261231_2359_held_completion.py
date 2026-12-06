@@ -19,7 +19,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "held puzzle's blank lights, solution grid read short, completed from the print and its clues since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-06T02:23:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 IDS = Path(__file__).resolve().parent.parent / "data" / "held_completion.json"
 
 
