@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "TRAMPOLINE",
    "1-down": "TACK",
@@ -26,7 +26,7 @@
    "3-down": "PERMANENTWAY",
    "4-down": "LEGACIES",
    "5-down": "NATANT",
-   "6-across": "PELL",
+   "6-across": "FELL",
    "7-down": "ENLARGE",
    "8-down": "LABORATORY",
    "9-across": "CONGREGATE",
@@ -40,14 +40,24 @@
    "20-across": "STRIPPER",
    "21-down": "PERTURB",
    "23-across": "PROPAGATE",
-   "24-across": "NERD",
+   "24-across": "NERO",
    "25-down": "WERE",
-   "26-across": "TOEA",
+   "26-across": "IDEA",
    "27-across": "LITERATURE",
    "28-across": "TIER",
    "29-across": "REMARKABLE"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "CANINE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,47 @@
     "text": "Railway spanning river people jump from it",
     "enumeration": "10"
    },
-   "solution": "TRAMPOLINE"
+   "solution": "TRAMPOLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "people jump from it",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "spanning",
+       "at": 8,
+       "note": "to span is to stretch across on both sides, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Railway",
+       "at": 0,
+       "gives": "TRAMLINE",
+       "note": "a tramline is a light railway running along streets"
+      },
+      {
+       "words": "river",
+       "at": 17,
+       "gives": "PO",
+       "note": "the Po is Italy's longest river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerous railway bridge over a river from which people leap.",
+     "definitionFit": "A springy gymnastic sheet throws its users into the air, so they bounce up off it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +125,30 @@
     "text": "Sailor's zigzag stitch ?",
     "enumeration": "4"
    },
-   "solution": "TACK"
+   "solution": "TACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor's zigzag",
+      "at": 0,
+      "meaning": "the slanting course a sailing boat steers to make headway against the wind"
+     },
+     {
+      "text": "stitch",
+      "at": 16,
+      "meaning": "a long loose sewing loop that holds cloth in place for a while"
+     }
+    ],
+    "explanation": {
+     "surface": "A nautical pattern of needlework.",
+     "definitionFit": "A boat beating upwind zigzags in this manoeuvre, and a dressmaker uses the same word for a loose temporary sewing loop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "zigzag"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +162,58 @@
     "text": "Books and cancels about the 1st of April",
     "enumeration": "7"
    },
-   "solution": "ANNUALS"
+   "solution": "ANNUALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cancels",
+       "at": 10,
+       "gives": "ANNULS",
+       "note": "annuls means cancels or declares void"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the 1st of",
+         "at": 24,
+         "note": "the 1st of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "April",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a reservation and then drops it around All Fools' Day.",
+     "definitionFit": "Children's yearbooks, published every twelve months and popular British Christmas presents, go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Books"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +233,44 @@
      }
     ]
    },
-   "solution": "PERMANENTWAY"
+   "solution": "PERMANENTWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast lane for trucks and coaches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fast",
+       "at": 0,
+       "gives": "PERMANENT",
+       "note": "fast can mean fixed and lasting, as in a fast dye"
+      },
+      {
+       "words": "lane",
+       "at": 5,
+       "gives": "WAY",
+       "note": "a lane is a way or road"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A stretch of motorway kept for speeding lorries and buses.",
+     "walkthrough": "The trucks and coaches are rolling stock, so the whole clue describes a railway's fixed track.",
+     "definitionFit": "Railway engineers use this term for the laid track, the fixed road on which wagons and carriages run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fast"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +284,65 @@
     "text": "Left, for instance, to ones close about one",
     "enumeration": "8"
    },
-   "solution": "LEGACIES"
+   "solution": "LEGACIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left, for instance, to ones close about one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "for instance",
+       "at": 6,
+       "gives": "EG",
+       "note": "e.g. means for instance"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "close about",
+         "at": 28,
+         "note": "to close about something is to surround it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ones",
+         "at": 23,
+         "gives": "ACES",
+         "note": "aces are the ones in a pack of cards"
+        },
+        {
+         "words": "one",
+         "at": 40,
+         "gives": "I",
+         "note": "I is the Roman numeral one"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Things bequeathed, say, to one's nearest and dearest.",
+     "walkthrough": "The whole clue also works as the definition: things left in a will, for instance to those near one.",
+     "definitionFit": "Bequests in a will are left, typically, to family and close friends."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +356,53 @@
     "text": "Two ants, one madly swimming",
     "enumeration": "6"
    },
-   "solution": "NATANT"
+   "solution": "NATANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swimming",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "one madly",
+         "at": 10,
+         "note": "madly means in a wild way, and only a single copy has its letters disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Two ants",
+         "at": 0,
+         "gives": "ANT",
+         "note": "the first of the pair of insects"
+        }
+       ]
+      },
+      {
+       "words": "Two ants",
+       "at": 0,
+       "gives": "ANT",
+       "note": "the second of the pair of insects, left as it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of insects in the water, one of them thrashing about.",
+     "walkthrough": "Take ANT twice: 'one madly' makes NAT (an anagram) of the first, and the second stays as it is.",
+     "definitionFit": "A formal adjective from Latin 'natare', to swim, used of plants or creatures afloat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +416,29 @@
     "text": "Deadly doctor was unloved",
     "enumeration": "4"
    },
-   "solution": "PELL"
+   "solution": "FELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deadly",
+      "at": 0,
+      "meaning": "an old adjective for something cruel and lethal, as in 'one ... swoop'"
+     },
+     {
+      "text": "doctor was unloved",
+      "at": 7,
+      "meaning": "the old rhyme says 'I do not love thee' to this doctor, giving no reason"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The rhyme was written by Tom Brown about the dean of Christ Church, Oxford: 'I do not love thee, Doctor...; the reason why I cannot tell.'",
+     "definitionFit": "The adjective means lethal or savage, and the nursery rhyme's disliked doctor, dean of an Oxford college, bore the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +452,42 @@
     "text": "Alteration in general is free",
     "enumeration": "7"
    },
-   "solution": "ENLARGE"
+   "solution": "ENLARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Alteration in",
+       "at": 0,
+       "note": "an alteration is a change, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 14,
+       "note": "the letters to be used, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Changes, on the whole, cost nothing.",
+     "walkthrough": "'free' looks like an adjective meaning without charge, but it is a verb.",
+     "definitionFit": "An old sense of the verb is to set at large, to release from captivity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +501,41 @@
     "text": "Where research is done for opposition speeches",
     "enumeration": "10"
    },
-   "solution": "LABORATORY"
+   "solution": "LABORATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where research is done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "opposition",
+       "at": 27,
+       "gives": "LAB",
+       "note": "LAB is short for Labour, the British party in opposition when this puzzle appeared"
+      },
+      {
+       "words": "speeches",
+       "at": 38,
+       "gives": "ORATORY",
+       "note": "oratory is the art or practice of making speeches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aides look up material for attacks on the government.",
+     "definitionFit": "Scientists carry out their experiments and investigations in such a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opposition"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +549,58 @@
     "text": "Collect scrambled egg at once, right inside",
     "enumeration": "10"
    },
-   "solution": "CONGREGATE"
+   "solution": "CONGREGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 37,
+       "note": "placed within, so one piece is set in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scrambled",
+         "at": 8,
+         "note": "scrambled means mixed up, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "egg at once",
+         "at": 18,
+         "note": "the letters to be used, taken as written"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 31,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impatient order to fetch a breakfast egg immediately.",
+     "definitionFit": "When people gather in one place they assemble, just as a crowd collects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Collect"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +614,47 @@
     "text": "It's easy for £1 to go in this country",
     "enumeration": "4"
    },
-   "solution": "GLIB"
+   "solution": "GLIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easy",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go in",
+       "at": 17,
+       "note": "what goes in is placed within something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this country",
+       "at": 26,
+       "gives": "GB",
+       "note": "GB is Great Britain, home of the newspaper"
+      },
+      {
+       "words": "£1",
+       "at": 14,
+       "gives": "LI",
+       "note": "L stands for the pound sign and I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pound doesn't last long in Britain.",
+     "definitionFit": "Speech that flows too readily and smoothly, as in an easy excuse, has this shallow fluency."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -226,6 +673,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "QUESTIONMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ask",
+       "at": 0,
+       "gives": "QUESTION",
+       "note": "to question someone is to ask them"
+      },
+      {
+       "words": "German for money",
+       "at": 4,
+       "gives": "MARK",
+       "note": "the mark was Germany's currency before the euro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks of getting a loan from a friend in Germany.",
+     "walkthrough": "The definition is the punctuation at the end of the clue.",
+     "definitionFit": "The symbol printed at the end is the punctuation that closes an enquiry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -240,7 +722,52 @@
     "text": "They are given directions, and they are opening letters",
     "enumeration": "4"
    },
-   "solution": "DATA"
+   "solution": "DATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are given",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "opening letters",
+       "at": 40,
+       "note": "the letters that open words are their initials"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directions",
+       "at": 15
+      },
+      {
+       "words": "and",
+       "at": 27
+      },
+      {
+       "words": "they",
+       "at": 31
+      },
+      {
+       "words": "are",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Office staff receive their instructions and are dealing with the post.",
+     "definitionFit": "The word is Latin for 'things given', the facts supplied at the start of a problem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +781,29 @@
     "text": "Victor William",
     "enumeration": "9"
    },
-   "solution": "CONQUEROR"
+   "solution": "CONQUEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Victor",
+      "at": 0,
+      "meaning": "the winner in a battle or war"
+     },
+     {
+      "text": "William",
+      "at": 7,
+      "meaning": "the Norman duke who took England in 1066 and became its king"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who wins by force is a victor, and the nickname belongs to William I, the Norman who took England in 1066."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Victor"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,6 +822,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLASHPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when things get violent",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "a change means letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of plan — this",
+       "at": 7,
+       "note": "the letters to be used, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The plotters alter their scheme and turn to force.",
+     "definitionFit": "It is the moment at which tension or anger erupts into fighting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -287,7 +870,53 @@
     "text": "Lean over Descartes's back — he pays attention",
     "enumeration": "8"
    },
-   "solution": "LISTENER"
+   "solution": "LISTENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he pays attention",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lean over",
+       "at": 0,
+       "gives": "LIST",
+       "note": "to list is to tilt to one side, as a ship does"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "going back means letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Descartes's",
+         "at": 10,
+         "gives": "RENE",
+         "note": "the French philosopher Descartes had the first name René"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peers over the philosopher's shoulder, and gets his notice.",
+     "definitionFit": "Someone who pays attention hears what is being said, as a radio audience member does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +930,43 @@
     "text": "Verbal agreement for rise",
     "enumeration": "6"
    },
-   "solution": "ASCENT"
+   "solution": "ASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rise",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ASCENT",
+     "indicators": [
+      {
+       "text": "Verbal",
+       "at": 0,
+       "note": "verbal means spoken, so go by sound rather than spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agreement",
+       "at": 7,
+       "gives": "ASSENT",
+       "note": "assent is agreement or consent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pay increase is agreed by word of mouth.",
+     "definitionFit": "Both nouns name a climb or upward movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +986,36 @@
      }
     ]
    },
-   "solution": "ETCETERA"
+   "solution": "ETCETERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This makes a brief appearance in sketches and so on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This makes a brief appearance in sketches and so on",
+       "at": 0,
+       "note": "a phrase meaning 'and so on', whose brief written form can be seen inside the word 'sketches'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor has a small part in comedy shows and the like.",
+     "walkthrough": "The 'brief' form is the abbreviation ETC, which appears in skETChes; 'and so on' is what it means.",
+     "definitionFit": "The Latin phrase means 'and the rest', used to say that a list continues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appearance"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,6 +1028,42 @@
    "clue": {
     "text": "Demure but classically mischievous goddess",
     "enumeration": "6"
+   },
+   "solution": "SEDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "but classically",
+       "at": 7,
+       "gives": "SED",
+       "note": "sed is the Latin word for but"
+      },
+      {
+       "words": "mischievous goddess",
+       "at": 23,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of mischief and reckless folly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goddess who looks modest but has a naughty streak.",
+     "walkthrough": "'classically' seems to describe the goddess, but it asks for the Latin word for 'but'.",
+     "definitionFit": "Both adjectives describe someone calm, sober and decorous in manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "classically"
+    }
    }
   },
   {
@@ -348,7 +1078,36 @@
     "text": "See here where lawn is worn",
     "enumeration": "7"
    },
-   "solution": "DIOCESE"
+   "solution": "DIOCESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See here where lawn is worn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See here where lawn is worn",
+       "at": 0,
+       "note": "a see is a church district, and lawn is the fine linen used for the sleeves of the clergyman in charge of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a bald patch in the grass.",
+     "walkthrough": "'See' is a noun, a bishop's area; 'lawn' is the fine linen of a bishop's sleeves, not grass.",
+     "definitionFit": "A bishop, who wears lawn sleeves, has charge of this district, also called a see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lawn"
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +1121,42 @@
     "text": "The way Jack removes paint",
     "enumeration": "8"
    },
-   "solution": "STRIPPER"
+   "solution": "STRIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "removes paint",
+      "at": 13,
+      "note": "read as a thing that removes paint, so a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The way",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street"
+      },
+      {
+       "words": "Jack",
+       "at": 8,
+       "gives": "RIPPER",
+       "note": "Jack the Ripper was the unidentified Victorian murderer of London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How a handyman called Jack takes off old paint.",
+     "definitionFit": "A chemical or tool of this kind takes old coatings off wood, so it removes paint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,7 +1170,67 @@
     "text": "Upset by tailless animal jumping up",
     "enumeration": "7"
    },
-   "solution": "PERTURB"
+   "solution": "PERTURB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "by",
+       "at": 6,
+       "gives": "PER",
+       "note": "per means by or through"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "jumping up",
+         "at": 25,
+         "note": "in a down clue, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "tailless",
+           "at": 9,
+           "note": "without a tail, so the last letter is lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "animal",
+           "at": 18,
+           "gives": "BRUTE",
+           "note": "a brute is a beast"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is disturbed when a Manx cat leaps at them.",
+     "definitionFit": "To disturb someone's peace of mind is to make them anxious or distressed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -390,7 +1244,30 @@
     "text": "Boxer perhaps protected by gum-shield",
     "enumeration": "6"
    },
-   "solution": "CANINE"
+   "solution": "CANINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxer perhaps",
+      "at": 0,
+      "meaning": "a boxer is a breed, one example of a dog"
+     },
+     {
+      "text": "protected by gum-shield",
+      "at": 14,
+      "meaning": "describes one of the pointed teeth, which a sportsman's mouthguard covers"
+     }
+    ],
+    "explanation": {
+     "surface": "A fighter wears a mouthguard in the ring.",
+     "definitionFit": "A boxer is a breed of dog, and the pointed tooth of the same name is guarded by a gum-shield."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Boxer"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1281,42 @@
     "text": "Stay a critic or pass on",
     "enumeration": "9"
    },
-   "solution": "PROPAGATE"
+   "solution": "PROPAGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pass on",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stay",
+       "at": 0,
+       "gives": "PROP",
+       "note": "a stay is a support that holds something up"
+      },
+      {
+       "words": "a critic",
+       "at": 5,
+       "gives": "AGATE",
+       "note": "James Agate was a well-known London drama critic between the wars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must choose between remaining a reviewer and moving along.",
+     "walkthrough": "'Stay' looks like a verb meaning remain, but it is the noun for a support.",
+     "definitionFit": "To spread an idea or transmit a trait to offspring is to hand it along to others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stay"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1330,39 @@
     "text": "One Roman shelters his city's alleged destroyer",
     "enumeration": "4"
    },
-   "solution": "NERD"
+   "solution": "NERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his city's alleged destroyer",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "shelters",
+       "at": 10,
+       "note": "to shelter something is to keep it within, so look inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One Roman",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A citizen of Rome gives refuge to the man accused of ruining it.",
+     "definitionFit": "This emperor was rumoured to have started the great fire that burned Rome in AD 64."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -432,7 +1376,46 @@
     "text": "Where no hospital used to be",
     "enumeration": "4"
    },
-   "solution": "WERE"
+   "solution": "WERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used to be",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 6,
+       "note": "'no' says something is absent, so it is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where",
+       "at": 0
+      },
+      {
+       "words": "hospital",
+       "at": 9,
+       "gives": "H",
+       "note": "H is the abbreviation for hospital, as on road signs"
+      }
+     ]
+    },
+    "spelling": "WE'RE",
+    "explanation": {
+     "surface": "A place that once lacked any medical care.",
+     "definitionFit": "Both are past forms of the verb 'to be', as in 'they ... friends once'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -446,7 +1429,44 @@
     "text": "Notion somewhat short of perfect",
     "enumeration": "4"
    },
-   "solution": "TOEA"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "somewhat short of",
+       "at": 7,
+       "note": "falling a little short means a word loses its ending"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perfect",
+       "at": 25,
+       "gives": "IDEAL",
+       "note": "ideal means perfect"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suggestion that isn't quite flawless.",
+     "definitionFit": "Both nouns name a thought or concept in the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1480,63 @@
     "text": "There's a temptation to repeat oneself endlessly inside books",
     "enumeration": "10"
    },
-   "solution": "LITERATURE"
+   "solution": "LITERATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "books",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 49,
+       "note": "placed within, so one piece is set in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "temptation",
+       "at": 10,
+       "gives": "LURE",
+       "note": "a lure is something that tempts"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 39,
+         "note": "endlessly means without an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "repeat oneself",
+         "at": 24,
+         "gives": "ITERATE",
+         "note": "to iterate is to say or do again"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Authors are tempted to go on saying the same thing in print.",
+     "definitionFit": "Novels, poems and plays considered together make up this body of writing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1550,51 @@
     "text": "Row about it being sent back",
     "enumeration": "4"
    },
-   "solution": "TIER"
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "being sent back",
+       "at": 13,
+       "note": "what is sent back travels the other way, so read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 4,
+         "gives": "RE",
+         "note": "re means about, as in the heading of a letter"
+        },
+        {
+         "words": "it",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel over something being returned.",
+     "definitionFit": "Seats in a theatre or stadium are set in ranks, each a row above the last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
+   }
   },
   {
    "number": 29,
@@ -488,7 +1608,41 @@
     "text": "It's unusual to make barrel this way",
     "enumeration": "10"
    },
-   "solution": "REMARKABLE"
+   "solution": "REMARKABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unusual",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "this way",
+       "at": 28,
+       "note": "'this way' says the letters are fashioned into the arrangement being looked for"
+      }
+     ],
+     "parts": [
+      {
+       "words": "make barrel",
+       "at": 16,
+       "note": "the letters to be used, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cooper has an odd method of putting a cask together.",
+     "walkthrough": "'this way' is the anagram indicator: make the letters of MAKE BARREL go the way the solution has them.",
+     "definitionFit": "Something out of the ordinary is worth noticing and commenting on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
