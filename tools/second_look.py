@@ -47,6 +47,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from pathlib import Path
 
 import provenance
@@ -162,10 +163,10 @@ def call_claude(text):
     env = dict(kv.split("=", 1) for kv in out.split("\0") if "=" in kv)
     env.update(CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
     with tempfile.TemporaryDirectory() as cwd:
-        r = subprocess.run([os.environ.get("CT_SECOND_LOOK_CLAUDE") or "claude", "-p", "--model", MODEL,
-                            "--effort", EFFORT, "--tools", "", "--strict-mcp-config",
+        r = subprocess.run([os.environ.get("CT_SECOND_LOOK_CLAUDE") or "claude", "-p", "--session-id", str(uuid.uuid4()),
+                            "--model", MODEL, "--effort", EFFORT, "--tools", "", "--strict-mcp-config",
                             "--setting-sources", "project", "--system-prompt", SYSTEM_PROMPT,
-                            "--output-format", "json", "--no-session-persistence"],
+                            "--output-format", "json"],
                            input=text, capture_output=True, text=True, cwd=cwd, env=env,
                            timeout=TIMEOUT, check=False)
     if r.returncode:
