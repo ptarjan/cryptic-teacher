@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "BULLFINCH",
    "1-down": "BACKSIGHT",
@@ -52,6 +52,9 @@
    "29-across": "TINOPENER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,29 @@
     "text": "Sporting hedge bird?",
     "enumeration": "9"
    },
-   "solution": "BULLFINCH"
+   "solution": "BULLFINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporting hedge",
+      "at": 0,
+      "meaning": "in hunting and steeplechasing, a high thick hedge too dense to jump cleanly, so horses push through the top"
+     },
+     {
+      "text": "bird?",
+      "at": 15,
+      "meaning": "a stout European songbird, the male having a rosy breast"
+     }
+    ],
+    "explanation": {
+     "surface": "A bird that lives in a hedge used for sport.",
+     "definitionFit": "Riders use the name for a tall hedge that horses must brush through, and birdwatchers for a plump, pink-breasted songbird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +104,41 @@
     "text": "Support view on certain weaponry",
     "enumeration": "9"
    },
-   "solution": "BACKSIGHT"
+   "solution": "BACKSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on certain weaponry",
+      "at": 13,
+      "note": "says where the object is found, so it stands for something fitted to a gun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "BACK",
+       "note": "to back someone is to support them"
+      },
+      {
+       "words": "view",
+       "at": 8,
+       "gives": "SIGHT",
+       "note": "a sight is a view, something seen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to endorse an opinion about particular arms.",
+     "definitionFit": "It is the rear aiming device fitted to a rifle, the one nearer the eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +152,48 @@
     "text": "In general, like a document",
     "enumeration": "5"
    },
-   "solution": "LEASE"
+   "solution": "LEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a document",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 3,
+       "gives": "LEE",
+       "note": "Robert E. Lee was the Confederate general in the American Civil War"
+      },
+      {
+       "words": "like",
+       "at": 12,
+       "gives": "AS",
+       "note": "as can mean like, in comparisons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something broadly resembles an official paper.",
+     "definitionFit": "It is the written contract by which property is rented out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +207,30 @@
     "text": "Justice preferred by fictional gentry?",
     "enumeration": "8"
    },
-   "solution": "FAIRNESS"
+   "solution": "FAIRNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Justice",
+      "at": 0,
+      "meaning": "even-handed treatment"
+     },
+     {
+      "text": "preferred by fictional gentry?",
+      "at": 8,
+      "meaning": "Anita Loos's novel is Gentlemen Prefer Blondes, so its gentry like light hair"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Fictional gentry' points to Anita Loos's comic novel Gentlemen Prefer Blondes.",
+     "definitionFit": "Just treatment is even-handed, and the blonde hair that Loos's gentlemen prefer is light in colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +244,42 @@
     "text": "Square leg's game?",
     "enumeration": "8"
    },
-   "solution": "NINEPINS"
+   "solution": "NINEPINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game?",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Square",
+       "at": 0,
+       "gives": "NINE",
+       "note": "nine is a square number, three times three"
+      },
+      {
+       "words": "leg's",
+       "at": 7,
+       "gives": "PINS",
+       "note": "pin is slang for a leg, and the clue's final s comes with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer fielding at square leg plays a sport.",
+     "walkthrough": "Square leg is a cricket fielding position, but here 'Square' is a number and 'leg' is slang.",
+     "definitionFit": "It is the bowling sport of knocking down skittles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +293,51 @@
     "text": "She is replaced by the star",
     "enumeration": "6"
    },
-   "solution": "HESPER"
+   "solution": "HESPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the star",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is replaced",
+         "at": 4,
+         "note": "if letters are re-placed, they are put in different positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "She",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "by",
+       "at": 16,
+       "gives": "PER",
+       "note": "per can mean by, as in by means of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An understudy loses her part to the leading actor.",
+     "definitionFit": "This is a poetic name for the evening star, the planet Venus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +351,42 @@
     "text": "We hear bird noises by Samuel",
     "enumeration": "5"
    },
-   "solution": "PEPYS"
+   "solution": "PEPYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Samuel",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PEPYS",
+     "indicators": [
+      {
+       "text": "We hear",
+       "at": 0,
+       "note": "what we hear is taken by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird noises",
+       "at": 8,
+       "gives": "PEEPS",
+       "note": "small birds and chicks utter peeps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Samuel is doing impressions of birdsong.",
+     "definitionFit": "The seventeenth-century London diarist's first name stands for the whole man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +400,29 @@
     "text": "A lot of money to pay for boat",
     "enumeration": "6"
    },
-   "solution": "PACKET"
+   "solution": "PACKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of money to pay",
+      "at": 0,
+      "meaning": "informally, a large sum, as in 'it cost a ...'"
+     },
+     {
+      "text": "boat",
+      "at": 26,
+      "meaning": "a vessel that carried mail and passengers on a regular route"
+     }
+    ],
+    "explanation": {
+     "surface": "A vessel comes at a steep price.",
+     "definitionFit": "Something costly is said to cost one, and a mail boat running a regular service is another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +436,52 @@
     "text": "Players treat fabrication as lying",
     "enumeration": "9"
    },
-   "solution": "PROSTRATE"
+   "solution": "PROSTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lying",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Players",
+       "at": 0,
+       "gives": "PROS",
+       "note": "pros are professionals, such as paid sportsmen"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fabrication",
+         "at": 14,
+         "note": "fabrication is making something up, so new material is built from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "treat",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sportsmen regard an invented story as plain dishonesty.",
+     "walkthrough": "'Lying' is about posture, not dishonesty; 'fabrication' makes TRATE, the anagram of TREAT.",
+     "definitionFit": "Someone stretched out face down on the ground is in this position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lying"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +495,48 @@
     "text": "Churlish? Certainly not East",
     "enumeration": "5"
    },
-   "solution": "SURLY"
+   "solution": "SURLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churlish?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 20,
+       "note": "not shows that something is to be absent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Certainly",
+       "at": 10,
+       "gives": "SURELY",
+       "note": "surely means without doubt"
+      },
+      {
+       "words": "East",
+       "at": 24,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone defends the good manners of people in the East.",
+     "walkthrough": "'Not' strikes the E out of SURELY.",
+     "definitionFit": "A bad-tempered, rude person fits either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +550,47 @@
     "text": "Trumpet call brings, tribe round port",
     "enumeration": "7"
    },
-   "solution": "CLARION"
+   "solution": "CLARION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trumpet call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 27,
+       "note": "one thing that is round another surrounds it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tribe",
+       "at": 21,
+       "gives": "CLAN",
+       "note": "a clan is a tribe or family group"
+      },
+      {
+       "words": "port",
+       "at": 33,
+       "gives": "RIO",
+       "note": "Rio de Janeiro, the Brazilian port, is Rio for short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bugle summons the tribe to gather at the harbour.",
+     "definitionFit": "An old war trumpet with a shrill sound gave its name to the rousing blast it made."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +604,43 @@
     "text": "Help Ariel in his bee imitation, say",
     "enumeration": "7"
    },
-   "solution": "SUCCOUR"
+   "solution": "SUCCOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SUCCOUR",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 33,
+       "note": "to say something is to voice it, so its sound matters and its spelling does not"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ariel in his bee imitation",
+       "at": 5,
+       "gives": "SUCKER",
+       "note": "in The Tempest Ariel sings 'Where the bee sucks, there suck I', which makes the spirit a sucker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to lend a hand with Ariel's impression of a bee.",
+     "definitionFit": "Both words mean aid or relief given to someone in distress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +654,29 @@
     "text": "Mug Gertrude?",
     "enumeration": "5"
    },
-   "solution": "STEIN"
+   "solution": "STEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mug",
+      "at": 0,
+      "meaning": "a large earthenware drinking vessel for beer"
+     },
+     {
+      "text": "Gertrude?",
+      "at": 4,
+      "meaning": "the American writer in Paris who wrote 'Rose is a rose is a rose is a rose'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The German beer mug shares its name with Gertrude, the American modernist author."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mug"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +690,29 @@
     "text": "Now in US — here before long",
     "enumeration": "9"
    },
-   "solution": "PRESENTLY"
+   "solution": "PRESENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now in US",
+      "at": 0,
+      "meaning": "in American usage the word means at the moment"
+     },
+     {
+      "text": "here before long",
+      "at": 12,
+      "meaning": "here is Britain, where the word means soon"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Here' means in Britain, home of the newspaper, so the clue contrasts American and British usage of one word.",
+     "definitionFit": "Americans use the adverb for 'at this moment', while the British use it for 'soon'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +726,39 @@
     "text": "Garage work angers GI, possibly",
     "enumeration": "8"
    },
-   "solution": "GREASING"
+   "solution": "GREASING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garage work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 23,
+       "note": "possibly suggests one arrangement out of many, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angers GI",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American soldier is annoyed by a job done at the garage.",
+     "definitionFit": "Lubricating a car's moving parts is a typical job for a mechanic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +772,34 @@
     "text": "Too much shopping?",
     "enumeration": "9"
    },
-   "solution": "EXPENSIVE"
+   "solution": "EXPENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too much shopping?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too much shopping?",
+       "at": 0,
+       "note": "'too much' is about the price asked when shopping, not the quantity bought"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue looks like a complaint about overdoing the shopping trip; it is the prices that are too much.",
+     "definitionFit": "When you shop and the price is too much, the goods are dear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "much"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,6 +812,51 @@
    "clue": {
     "text": "Will perhaps exclude Debussy's overture",
     "enumeration": "4"
+   },
+   "solution": "BARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "exclude",
+       "at": 13,
+       "gives": "BAR",
+       "note": "to bar someone is to keep them out"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "overture",
+         "at": 31,
+         "note": "an overture is an opening piece, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Debussy's",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A concert programme may leave out a piece by the French composer Debussy.",
+     "definitionFit": "William Shakespeare is known by this title for a poet, and 'perhaps' marks Will as one example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
    }
   },
   {
@@ -302,7 +871,49 @@
     "text": "Possibly sides: with rent collector — he doesn't agree",
     "enumeration": "9"
    },
-   "solution": "DISSENTER"
+   "solution": "DISSENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he doesn't agree",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one arrangement out of many, so letters are reordered"
+      },
+      {
+       "text": "collector",
+       "at": 26,
+       "note": "a collector gathers things together, so separate words are pooled into one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sides",
+       "at": 9
+      },
+      {
+       "words": "rent",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes the landlord's part in a quarrel, but one man objects.",
+     "definitionFit": "A person who refuses to accept the majority opinion does not agree."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +927,35 @@
     "text": "Enchanting US cardinal?",
     "enumeration": "8"
    },
-   "solution": "SPELLMAN"
+   "solution": "SPELLMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enchanting US cardinal?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enchanting US cardinal?",
+       "at": 0,
+       "note": "an American churchman whose surname sounds like a job title for a person who casts magic charms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Francis Spellman was the Archbishop of New York who became a cardinal in 1946; the first five letters of the surname supply the enchantment.",
+     "definitionFit": "Francis, Archbishop of New York, was a cardinal whose surname suggests a person dealing in magic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Enchanting"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +969,52 @@
     "text": "Bit of -a fall in the dinar or possibly the penny",
     "enumeration": "8"
    },
-   "solution": "RAINDROP"
+   "solution": "RAINDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit of -a fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 31,
+         "note": "possibly suggests one arrangement out of many, so letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dinar or",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "the penny",
+       "at": 40,
+       "gives": "P",
+       "note": "p is the abbreviation for a penny in British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of two currencies has lost a little of its value.",
+     "walkthrough": "'Possibly' makes RAINDRO, the anagram of DINAR OR; the 'fall' is weather, not currency.",
+     "definitionFit": "A shower is a fall of water, and one bead of it is a small part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1028,45 @@
     "text": "Kind of pretty personal letters",
     "enumeration": "4"
    },
-   "solution": "TYPE"
+   "solution": "TYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "of shows that what is wanted belongs to the words that come after it"
+      },
+      {
+       "text": "letters",
+       "at": 24,
+       "note": "letters tells you to take some consecutive characters out of the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pretty personal",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some rather intimate correspondence.",
+     "definitionFit": "Each noun means a sort or category."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1080,31 @@
     "text": "Wireless components they say",
     "enumeration": "8"
    },
-   "solution": "SPEAKERS"
+   "solution": "SPEAKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wireless components",
+      "at": 0,
+      "meaning": "parts of a radio set that turn its signal into sound; wireless is an old British word for radio"
+     },
+     {
+      "text": "they say",
+      "at": 20,
+      "meaning": "people who talk are those of whom it is true that they say things"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second definition is loose: 'they say' describes what such people do instead of naming them.",
+     "definitionFit": "A radio's sound comes out of them, and people who talk are the ones who 'say'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1118,53 @@
     "text": "Many called up to make claim",
     "enumeration": "6"
    },
-   "solution": "DEMAND"
+   "solution": "DEMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "claim",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 12,
+       "note": "up in a down clue means written from the bottom towards the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Many",
+         "at": 0,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500, a large number"
+        },
+        {
+         "words": "called",
+         "at": 5,
+         "gives": "NAMED",
+         "note": "named means called, given a name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of people phoned in to apply for something.",
+     "walkthrough": "'Up' turns the whole run, DNAMED, since this is a down clue.",
+     "definitionFit": "To insist on something as your right is to do either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1178,46 @@
     "text": "Concerned with Anglican holy writ late?",
     "enumeration": "6"
    },
-   "solution": "RECENT"
+   "solution": "RECENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "late?",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerned with",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, on the subject of"
+      },
+      {
+       "words": "Anglican",
+       "at": 15,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      },
+      {
+       "words": "holy writ",
+       "at": 24,
+       "gives": "NT",
+       "note": "NT is the New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes up Anglican scripture towards the end of life.",
+     "definitionFit": "Late can mean not long past, as in the late storms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1237,57 @@
      }
     ]
    },
-   "solution": "CONGEREEL"
+   "solution": "CONGEREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "where",
+       "at": 20,
+       "note": "where points to a place, and something is to be put in that place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angler wants it",
+       "at": 26,
+       "gives": "CREEL",
+       "note": "an angler wants the catch in a creel, a wicker fishing basket"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 9,
+         "note": "maybe suggests another possible order for the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The catch may have ended up just where the fisherman hoped.",
+     "definitionFit": "It is a large, snakelike sea creature caught by anglers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1301,46 @@
     "text": "Love to be in sleuths' round-up",
     "enumeration": "5"
    },
-   "solution": "CUPID"
+   "solution": "CUPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 23,
+       "note": "one thing that is round another surrounds it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sleuths'",
+       "at": 14,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the British police's detectives"
+      },
+      {
+       "words": "up",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to be caught by detectives.",
+     "definitionFit": "The Roman god with bow and arrows personifies it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1354,60 @@
     "text": "Generous return for' student in black",
     "enumeration": "5"
    },
-   "solution": "NOBLE"
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 9,
+       "note": "to return is to come back, so something is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "in puts one part within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "black",
+         "at": 32,
+         "gives": "EBON",
+         "note": "ebon is a poetic word for black, like ebony"
+        },
+        {
+         "words": "student",
+         "at": 21,
+         "gives": "L",
+         "note": "L is for learner, shown on a British learner driver's plates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student dressed in black receives a handsome repayment.",
+     "walkthrough": "'In' makes ELBON, L inside EBON, and 'return' turns it round.",
+     "definitionFit": "Someone magnanimous and high-minded gives freely, so the adjectives overlap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1421,28 @@
     "text": "Strong meat?",
     "enumeration": "5"
    },
-   "solution": "BRAWN"
+   "solution": "BRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong",
+      "at": 0,
+      "meaning": "loosely used here: the sense wanted is muscular strength, a noun"
+     },
+     {
+      "text": "meat?",
+      "at": 7,
+      "meaning": "jellied meat from a pig's head, which Americans call head cheese"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Muscular power makes someone strong, and the British also use the word for jellied pig's head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1456,29 @@
     "text": "Exclusive type of soldier?",
     "enumeration": "7"
    },
-   "solution": "PRIVATE"
+   "solution": "PRIVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exclusive",
+      "at": 0,
+      "meaning": "reserved for certain people only, like a members' club"
+     },
+     {
+      "text": "type of soldier?",
+      "at": 10,
+      "meaning": "the lowest rank in the British army"
+     }
+    ],
+    "explanation": {
+     "surface": "A soldier who is choosy about the company kept.",
+     "definitionFit": "A club closed to the public is exclusive, and the ordinary soldier holds the army's lowest rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -476,7 +1492,39 @@
     "text": "Might make Mr Donat caustic",
     "enumeration": "7"
    },
-   "solution": "MORDANT"
+   "solution": "MORDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caustic",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Might make",
+       "at": 0,
+       "note": "might make tells you the letters are capable of forming something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mr Donat",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something could turn the film actor Robert Donat sarcastic.",
+     "definitionFit": "Biting, sarcastic wit can be called by either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -490,7 +1538,58 @@
     "text": "Great fear of race leader coming in late",
     "enumeration": "5"
    },
-   "solution": "DREAD"
+   "solution": "DREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great fear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in",
+       "at": 26,
+       "note": "something coming in enters and ends up inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 36,
+       "gives": "DEAD",
+       "note": "the late Mr Smith is dead"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 19,
+         "note": "a leader is at the front, so take the front letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The front runner is terrified of finishing behind time.",
+     "definitionFit": "Both mean terror, especially at something about to happen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 29,
@@ -510,7 +1609,42 @@
      }
     ]
    },
-   "solution": "TINOPENER"
+   "solution": "TINOPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be useful in the kitchen?",
+      "at": 14,
+      "note": "a loose definition: it says what the object does, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Can",
+       "at": 0,
+       "gives": "TIN",
+       "note": "a can is a tin, as British shoppers call it"
+      },
+      {
+       "words": "cricketer",
+       "at": 4,
+       "gives": "OPENER",
+       "note": "an opener is one of the two batsmen who start a cricket innings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a sportsman any help with the cooking?",
+     "definitionFit": "The gadget gets at canned food, so it earns its place among a cook's utensils."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   }
  ]
 }
