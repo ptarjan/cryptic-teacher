@@ -7453,6 +7453,8 @@ def scan_anywhere(d):
     found = ft_sol_titled(d, found)
     # A Gale FT page whose "Solution N" heading has the next column's words run on after its number (FT_SOL_RUN_ON).
     found = ft_sol_run_on(d, found)
+    # A Gale Telegraph page whose "SOLUTION No. N" heading has the next column's words run on after it (TELE_SOL_RUN_ON).
+    found = tele_sol_run_on(d, found)
     # Still none on a page of a Gale paper: the title bands round each ruled lattice block (LATTICE_READ; a Gale FT's through ft_tolerant_lines).
     found = lattice_titled(d, found)
     # Still none on a Gale FT or Telegraph page: its one clue block in the cached whole-page reads, numbered by its date (GALE_CLUE_DATED).
@@ -9478,39 +9480,57 @@ FT_SOL_WORD = re.compile(r"(?<![a-z])solution\W*$", re.IGNORECASE)
 FT_SOL_FIGURES = re.compile(r"^\W{0,2}(\d{1,2}[,.?^]?\d{3})(?!\d)")
 
 
-def ft_run_on_solutions(lines, titles):
+def run_on_solutions(lines, titles, lags, span, run=FT_SOL_RUN, word=FT_SOL_WORD, figures=FT_SOL_FIGURES):
     """[(number, box)] of each "Solution N" heading in `lines` (rows of (x0, y0, x1, y1, text), a reader's whole-page
-    words) whose number is FT_RUN_ON_LAGS before one of `titles`, whatever stands after its number on the row: the
+    words) whose number is one of `lags` before one of `titles`, whatever stands after its number on the row: the
     page's next column runs on after a heading in the readers' rows ("Solution 12,187 Tel 020 7439 0747 ...",
-    "Solution 10,642 Solution 10,631 returns, South"), which FT_SOLUTION (a number and nothing after it) refuses.
-    The number must be one the page's own titles imply, so no other "Solution 12,345" in print counts. Boxes as
-    ft_headings'."""
-    expected = {t - lag for t in titles for lag in FT_RUN_ON_LAGS}
+    "Solution 10,642 Solution 10,631 returns, South"), which a strict heading (a number and nothing after it) refuses.
+    `run` finds the word and its number glued in one word; `word` a word that is "Solution" alone, whose number (`figures`,
+    matched to the one or two words after it: "SOLUTION" "No." "19,134") follows. The number must be one the page's own
+    titles imply, so no other "Solution 12,345" in print counts. Boxes `span` wide, as the paper's headings'."""
+    expected = {t - lag for t in titles for lag in lags}
     found = []
     for ws in lines:
         for k, w in enumerate(ws):
-            m = FT_SOL_RUN.search(w[4])
+            m = run.search(w[4])
             last = k
-            if not m and FT_SOL_WORD.search(w[4]) and k + 1 < len(ws):
-                m, last = FT_SOL_FIGURES.match(ws[k + 1][4]), k + 1
+            if not m and word.search(w[4]):
+                for last in (k + 1, k + 2):
+                    m = last < len(ws) and figures.match(" ".join(x[4] for x in ws[k + 1:last + 1]))
+                    if m:
+                        break
             if not m:
                 continue
             n = number_of(m.group(1))
             if n in expected:
-                found.append((n, centred(box_of(ws[k:last + 1]), FT_SOLUTION_SPAN)))
+                found.append((n, centred(box_of(ws[k:last + 1]), span)))
     return found
 
 
-def ft_sol_run_on(d, found):
-    """Scan `found` of edition directory `d` with each run-on "Solution N" heading ft_run_on_solutions reads in the page's
-    cached whole-page reads (never made here) added to its solutions, where it is a Gale FT page whose scan titled a puzzle
-    and the number is not among its solutions already: the solution of a filed puzzle whose answers no heading linked
-    (12-06 gap audit: 356 of 603 weekday headings of 1999-2010 pages the cached words held were missed so). The grid is
-    read from the heading's box as any FT heading's, and checked against the puzzle's blocks, lengths and crossings before
-    an answer files. Stamped FT_SOL_RUN_ON. Outside scan(), whose key a change here would move."""
-    if found.get("failed") or paper_of(d) is not GALE_FT or not found.get("puzzles"):
-        return found
-    stamped = {**found, FT_SOL_RUN_ON: True}
+def ft_run_on_solutions(lines, titles):
+    """run_on_solutions of a Gale FT page: FT_RUN_ON_LAGS before a title, FT_SOLUTION_SPAN wide."""
+    return run_on_solutions(lines, titles, FT_RUN_ON_LAGS, FT_SOLUTION_SPAN)
+
+
+#: The Gale Telegraph's cryptic heading, "SOLUTION No. 19,134" (glued to its number or not), the next column run on after it:
+#: the day before's puzzle's (the Monday's Saturday prize, TELEGRAPH_PRIZE_LAGS, is telegraph_prize_headings').
+TELE_SOL_RUN_ON = "teleSolRunOn"
+TELE_RUN_ON_LAGS = (1,)
+TELE_RUN_NO = r"(?:no\W{0,3}\s*)?(\d{1,2}[,.?^]?\d{3})(?![\d,])"
+TELE_RUN = re.compile(r"(?<![a-z])solution\W{0,2}" + TELE_RUN_NO, re.IGNORECASE)
+TELE_RUN_FIGURES = re.compile(r"^\W{0,2}" + TELE_RUN_NO, re.IGNORECASE)
+
+
+def tele_run_on_solutions(lines, titles):
+    """run_on_solutions of a Gale Telegraph page: TELE_RUN_ON_LAGS before a title, TELEGRAPH_SOLUTION_SPAN wide."""
+    return run_on_solutions(lines, titles, TELE_RUN_ON_LAGS, TELEGRAPH_SOLUTION_SPAN, TELE_RUN, FT_SOL_WORD, TELE_RUN_FIGURES)
+
+
+def run_on_added(d, found, stamp, solutions_of):
+    """Scan `found` of edition directory `d` with each solution heading `solutions_of` (lines, titles) reads in the page's
+    cached whole-page reads (never made here) added to its solutions, where the scan titled a puzzle and the number is not
+    among its solutions already; stamped `stamp`."""
+    stamped = {**found, stamp: True}
     have = {s["number"] for s in found.get("solutions") or ()}
     added = []
     for leaf in sorted({p["leaf"] for p in found["puzzles"]}):
@@ -9523,12 +9543,33 @@ def ft_sol_run_on(d, found):
                 except (OSError, ValueError, KeyError, TypeError):
                     continue
                 words = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
-                for n, box in ft_run_on_solutions(printed_lines(words), titles):
+                for n, box in solutions_of(printed_lines(words), titles):
                     if n not in have:
                         have.add(n)
                         added.append({"number": n, "leaf": leaf, "box": list(box)})
                 break
     return {**stamped, "solutions": [*(found.get("solutions") or ()), *added]}
+
+
+def ft_sol_run_on(d, found):
+    """Scan `found` of edition directory `d` with each run-on "Solution N" heading ft_run_on_solutions reads in the page's
+    cached whole-page reads (never made here) added to its solutions, where it is a Gale FT page whose scan titled a puzzle
+    and the number is not among its solutions already: the solution of a filed puzzle whose answers no heading linked
+    (12-06 gap audit: 356 of 603 weekday headings of 1999-2010 pages the cached words held were missed so). The grid is
+    read from the heading's box as any FT heading's, and checked against the puzzle's blocks, lengths and crossings before
+    an answer files. Stamped FT_SOL_RUN_ON. Outside scan(), whose key a change here would move."""
+    if found.get("failed") or paper_of(d) is not GALE_FT or not found.get("puzzles"):
+        return found
+    return run_on_added(d, found, FT_SOL_RUN_ON, ft_run_on_solutions)
+
+
+def tele_sol_run_on(d, found):
+    """ft_sol_run_on for a Gale Telegraph page (12-06 gap audit: 291 of the 999 unanswered puzzles whose solution page was
+    read hold "SOLUTION No. N" with exactly their number in the page's cached words, "SOLUTIONNo.19,134 subecttbotr...",
+    and no ledger heading). Stamped TELE_SOL_RUN_ON. Outside scan()."""
+    if found.get("failed") or paper_of(d) is not GALE_TELEGRAPH or not found.get("puzzles"):
+        return found
+    return run_on_added(d, found, TELE_SOL_RUN_ON, tele_run_on_solutions)
 
 
 #: FT_LATTICE: a Gale FT page printing its crossword as a small block among full newspaper columns (a Saturday's prize puzzle: 1984-09-08,
