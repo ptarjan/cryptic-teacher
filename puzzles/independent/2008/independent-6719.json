@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "BRUTE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "PARTSOFSPEECH",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "UNEASY",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "LIMBO",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "PARTICLES",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,55 @@
    "clue": {
     "text": "Fury of a reader when last part's missing",
     "enumeration": "6"
+   },
+   "solution": "ALECTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when last part's missing",
+         "at": 17,
+         "note": "the last part being missing means a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reader",
+         "at": 10,
+         "gives": "LECTOR",
+         "note": "a lector is a reader, especially of lessons in church"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is enraged to find the final pages of a book gone.",
+     "walkthrough": "'Fury' is a name in disguise: the Furies were avenging goddesses. 'When last part's missing' drops the final R of LECTOR.",
+     "definitionFit": "She was one of the three avenging goddesses of Greek myth, with Megaera and Tisiphone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Fury"
+    }
    }
   },
   {
@@ -43,6 +125,53 @@
    "clue": {
     "text": "Declares, putting England in — they want to get even",
     "enumeration": "8"
+   },
+   "solution": "AVENGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they want to get even",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 10,
+       "note": "putting is placing, the first half of an instruction to insert"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in completes the instruction: one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Declares",
+       "at": 0,
+       "gives": "AVERS",
+       "note": "to aver is to declare or assert, so he declares is he avers"
+      },
+      {
+       "words": "England",
+       "at": 18,
+       "gives": "ENG"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket captain ends the innings and sends England in to bat, hoping to level the series.",
+     "walkthrough": "In cricket, to declare is to end your team's innings early; here 'declares' just means asserts.",
+     "definitionFit": "People out for revenge want to settle the score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Declares"
+    }
    }
   },
   {
@@ -56,6 +185,30 @@
    "clue": {
     "text": "Supposedly the last word of a tyrant and beast",
     "enumeration": "5"
+   },
+   "solution": "BRUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supposedly the last word of a tyrant",
+      "at": 0,
+      "meaning": "the dying Julius Caesar's line in Shakespeare begins 'Et tu' and ends with the name of his friend"
+     },
+     {
+      "text": "beast",
+      "at": 41,
+      "meaning": "an animal, or a savage person"
+     }
+    ],
+    "explanation": {
+     "surface": "A savage ruler supposedly has the final say.",
+     "walkthrough": "The tyrant is Julius Caesar, and 'last word' is literal: the third word of what he says when stabbed.",
+     "definitionFit": "Caesar dies saying 'Et tu, Brute?' to Brutus; in English the same letters mean an animal or savage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -69,6 +222,42 @@
    "clue": {
     "text": "Funny comedian, evil-spirited?",
     "enumeration": "8"
+   },
+   "solution": "DEMONIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evil-spirited",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Funny",
+       "at": 0,
+       "note": "funny can mean odd or peculiar, so the letters are in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comedian",
+       "at": 6,
+       "note": "eight letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amusing stand-up may have a nasty streak.",
+     "definitionFit": "It means possessed by a devil, so 'spirited' is taken literally: having an evil spirit within."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Funny"
+    }
    }
   },
   {
@@ -82,6 +271,52 @@
    "clue": {
     "text": "Rising was bloody in this city",
     "enumeration": "6"
+   },
+   "solution": "WARSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this city",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rising",
+       "at": 0,
+       "note": "rising means going up, so in a down entry the letters read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "was",
+         "at": 7
+        },
+        {
+         "words": "bloody",
+         "at": 11,
+         "gives": "RAW",
+         "note": "raw meat is bloody, not cooked"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uprising in some city led to great bloodshed.",
+     "walkthrough": "'Rising' turns the whole of WAS RAW upwards. The surface is true history too: the 1944 uprising was savagely crushed.",
+     "definitionFit": "Poland's capital saw a famous and bloody uprising against the Nazis in 1944."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Rising"
+    }
    }
   },
   {
@@ -95,6 +330,48 @@
    "clue": {
     "text": "Damsel one considered the epitome of virtue",
     "enumeration": "7"
+   },
+   "solution": "GALAHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the epitome of virtue",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Damsel",
+       "at": 0,
+       "gives": "GAL",
+       "note": "a damsel is a young woman, informally a gal"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "A",
+       "note": "one thing is a thing: the indefinite article A"
+      },
+      {
+       "words": "considered",
+       "at": 11,
+       "gives": "HAD",
+       "note": "had can mean considered or held, as in 'I had you down as a liar'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is held up as a model of goodness.",
+     "walkthrough": "'One considered the epitome of virtue' wants to be read together, but 'one' and 'considered' each supply letters.",
+     "definitionFit": "Sir Galahad, the purest knight of the Round Table, is a byword for a flawlessly noble man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "considered"
+    }
    }
   },
   {
@@ -108,6 +385,41 @@
    "clue": {
     "text": "Spirit seen in performing rap passionately",
     "enumeration": "6"
+   },
+   "solution": "GRAPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 7,
+       "note": "seen in means visible within, so look inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "performing rap passionately",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hip-hop artist delivers verses with real energy.",
+     "walkthrough": "'Spirit' suggests liveliness; it is a drink.",
+     "definitionFit": "It is an Italian brandy distilled from what is left after pressing grapes for wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spirit"
+    }
    }
   },
   {
@@ -127,6 +439,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HANGOUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "places where people live",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed",
+       "at": 10,
+       "note": "disturbed means moved out of order, so the letters are unsettled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A shotgun",
+       "at": 0,
+       "note": "eight letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gunfire upset a residential neighbourhood.",
+     "definitionFit": "To hang out somewhere is an informal way of saying to live there or spend one's time there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -140,6 +486,58 @@
    "clue": {
     "text": "Formal garment one's wearing, performing in French city",
     "enumeration": "5"
+   },
+   "solution": "DIJON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French city",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "wearing",
+         "at": 21,
+         "note": "someone wearing a garment is inside it, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Formal garment",
+         "at": 0,
+         "gives": "DJ",
+         "note": "DJ is the British abbreviation for dinner jacket, a tuxedo"
+        },
+        {
+         "words": "one's",
+         "at": 15,
+         "gives": "I",
+         "note": "I is the Roman numeral one"
+        }
+       ]
+      },
+      {
+       "words": "performing",
+       "at": 30,
+       "gives": "ON",
+       "note": "an actor who is on is performing on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician in evening dress gives a concert somewhere in France.",
+     "definitionFit": "This is the capital of Burgundy, famous for its mustard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -153,6 +551,49 @@
    "clue": {
     "text": "Girl pinching boy's ornamental plant",
     "enumeration": "7"
+   },
+   "solution": "VERBENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ornamental plant",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pinching",
+       "at": 5,
+       "note": "pinching is squeezing between two sides, so one piece grips another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "VERA",
+       "note": "Vera is a girl's name"
+      },
+      {
+       "words": "boy's",
+       "at": 14,
+       "gives": "BEN",
+       "note": "Ben is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl steals a decorative plant belonging to a boy.",
+     "walkthrough": "'Pinching' suggests theft (British slang), but here it means gripping: 'boy' is held inside 'girl'.",
+     "definitionFit": "Verbenas are garden flowers, grown in beds and baskets for their bright clusters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pinching"
+    }
    }
   },
   {
@@ -166,6 +607,45 @@
    "clue": {
     "text": "Architectural feature of a new study",
     "enumeration": "5"
+   },
+   "solution": "ANCON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Architectural feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "new",
+       "at": 27,
+       "gives": "N"
+      },
+      {
+       "words": "study",
+       "at": 31,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freshly built workroom has a notable piece of design.",
+     "walkthrough": "'Study' wants to be DEN, a room; here it is the old verb.",
+     "definitionFit": "It is the bracket or console that supports a cornice over a door or window."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -179,6 +659,41 @@
    "clue": {
     "text": "Judge ointments will do for joints",
     "enumeration": "9"
+   },
+   "solution": "JUNCTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "joints",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Judge",
+       "at": 0,
+       "gives": "J",
+       "note": "J is the legal abbreviation for a judge"
+      },
+      {
+       "words": "ointments",
+       "at": 6,
+       "gives": "UNCTIONS",
+       "note": "unctions are ointments, as used for anointing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone decides that creams are good enough to treat aching knees.",
+     "definitionFit": "Both words name places where two things meet and connect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Judge"
+    }
    }
   },
   {
@@ -192,6 +707,42 @@
    "clue": {
     "text": "Very noticeable, say, to Democrat",
     "enumeration": "10"
+   },
+   "solution": "PRONOUNCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very noticeable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "say",
+       "at": 17,
+       "gives": "PRONOUNCE",
+       "note": "to say a word is to pronounce it"
+      },
+      {
+       "words": "Democrat",
+       "at": 25,
+       "gives": "D",
+       "note": "D is the abbreviation for a Democrat in US politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is glaringly obvious to an American politician.",
+     "walkthrough": "'Say' looks like 'for example', but it is the plain verb.",
+     "definitionFit": "A pronounced limp or accent is one so marked that nobody could miss it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -205,6 +756,48 @@
    "clue": {
     "text": "Landscape that's visible inside car",
     "enumeration": "4"
+   },
+   "solution": "VIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Landscape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "visible inside",
+       "at": 17,
+       "note": "what can be seen inside something is contained by it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car",
+       "at": 32,
+       "gives": "VW",
+       "note": "VW is short for Volkswagen, a make of car"
+      },
+      {
+       "words": "that's",
+       "at": 10,
+       "gives": "IE",
+       "note": "i.e., short for id est, is Latin for 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scenery can be seen from within a vehicle.",
+     "definitionFit": "Scenery seen from a spot, or a picture of it, goes by either name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "that's"
+    }
    }
   },
   {
@@ -218,6 +811,47 @@
    "clue": {
     "text": "Fairies seen with that girl, a mischievous child?",
     "enumeration": "8"
+   },
+   "solution": "PERISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mischievous child",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seen with",
+       "at": 8,
+       "note": "seen with means side by side, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fairies",
+       "at": 0,
+       "gives": "PERIS",
+       "note": "a peri is a fairy of Persian myth, so fairies are peris"
+      },
+      {
+       "words": "that girl",
+       "at": 18,
+       "gives": "HER",
+       "note": "that girl, as the object of a verb, is her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spots sprites keeping company with a naughty girl.",
+     "definitionFit": "It is dated British slang for an annoying or naughty youngster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -241,6 +875,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PARTSOFSPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actor's lines",
+      "at": 0,
+      "meaning": "what a performer says on stage is made of roles and bits of spoken text"
+     },
+     {
+      "text": "contributing to solution, in other words",
+      "at": 14,
+      "meaning": "the kinds of word grammarians list, some of which help to make up other words in this grid"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In other words' looks like the usual 'that is to say', but it is literal: look inside the other words of this puzzle.",
+     "definitionFit": "An actor's lines are portions of spoken text; the grammatical classes of word are the same phrase in its usual sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "words"
+    }
    }
   },
   {
@@ -254,6 +913,46 @@
    "clue": {
     "text": "Charlie or Edward put in various classes",
     "enumeration": "8"
+   },
+   "solution": "ASSORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in various classes",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Charlie",
+       "at": 0,
+       "gives": "ASS",
+       "note": "a charlie is British slang for a fool, and so is an ass"
+      },
+      {
+       "words": "or",
+       "at": 8
+      },
+      {
+       "words": "Edward",
+       "at": 11,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of two boys is being placed in several school groups.",
+     "walkthrough": "'Charlie' looks like a name or the letter C, but it is an old British word for a fool.",
+     "definitionFit": "Things divided up by kind have been sorted into groups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Charlie"
+    }
    }
   },
   {
@@ -267,6 +966,42 @@
    "clue": {
     "text": "Lies on top of excited lover, say",
     "enumeration": "8"
+   },
+   "solution": "OVERLAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lies on top of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "excited",
+       "at": 15,
+       "note": "excited means stirred up, so the letters are agitated into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lover, say",
+       "at": 23,
+       "note": "eight letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stretches out above an aroused partner.",
+     "walkthrough": "'Say' looks like 'for example', but it is part of the fodder for 'excited'.",
+     "definitionFit": "A layer that covers another is placed above it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -280,6 +1015,30 @@
    "clue": {
     "text": "Anxious and, by implication, difficult to deal with?",
     "enumeration": "6"
+   },
+   "solution": "UNEASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anxious",
+      "at": 0,
+      "meaning": "worried or ill at ease"
+     },
+     {
+      "text": "by implication, difficult to deal with?",
+      "at": 13,
+      "meaning": "take the negative prefix literally: if a thing is the opposite of simple, it must be hard"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'By implication' says the second meaning is one the word's parts suggest, not one in the dictionary.",
+     "definitionFit": "Someone worried is not at ease; by its parts, 'un-' plus 'easy' ought to mean hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -293,6 +1052,48 @@
    "clue": {
     "text": "Harsh noise coming from queen with poisonous snake",
     "enumeration": "4"
+   },
+   "solution": "RASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harsh noise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 30,
+       "note": "with sets one thing alongside another, so the pieces simply join"
+      }
+     ],
+     "parts": [
+      {
+       "words": "queen",
+       "at": 24,
+       "gives": "R",
+       "note": "R stands for Regina, Latin for queen"
+      },
+      {
+       "words": "poisonous snake",
+       "at": 35,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch and her deadly serpent make a nasty sound.",
+     "walkthrough": "The surface recalls Cleopatra and her asp, but the queen gives only one letter.",
+     "definitionFit": "It is the grating sound of a file on metal, or of a very rough voice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -306,6 +1107,43 @@
    "clue": {
     "text": "Parrot's not usually this",
     "enumeration": "6"
+   },
+   "solution": "RAPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parrot's not usually this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "not usually",
+       "at": 9,
+       "note": "not usually means not in the normal way, so the letters are not in their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Parrot's",
+       "at": 0,
+       "gives": "PARROT",
+       "note": "the bird's six letters, taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A talking pet bird does not generally fit some description.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'not usually' rearranges PARROT, and a parrot is not generally this sort of bird.",
+     "definitionFit": "Birds of prey hunt for meat, while parrots mostly eat seeds and fruit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -319,6 +1157,40 @@
    "clue": {
     "text": "Top senior I corrupted put in different place",
     "enumeration": "10"
+   },
+   "solution": "REPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in different place",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "corrupted",
+       "at": 13,
+       "note": "something corrupted has been spoilt from its proper form, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Top senior I",
+       "at": 0,
+       "note": "ten letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker has led a high-ranking official astray and had them moved elsewhere.",
+     "definitionFit": "To move something so that it stands somewhere new is to position it again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -332,6 +1204,41 @@
    "clue": {
     "text": "Love, in present circumstances, provides calm place amid turmoil",
     "enumeration": "5"
+   },
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "calm place amid turmoil",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so O"
+      },
+      {
+       "words": "in present circumstances",
+       "at": 6,
+       "gives": "ASIS",
+       "note": "something sold in its present state is sold 'as is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romance is a refuge in these troubled times.",
+     "definitionFit": "Literally a fertile spot in a desert, it is figuratively any peaceful refuge from what surrounds it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -345,6 +1252,37 @@
    "clue": {
     "text": "Infantryman should keep this part of boot",
     "enumeration": "6"
+   },
+   "solution": "INSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of boot",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN STEP",
+     "parts": [
+      {
+       "words": "Infantryman should keep this",
+       "at": 0,
+       "note": "a marching soldier must move his feet in time with the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foot soldier ought to hold on to a piece of footwear.",
+     "walkthrough": "'Keep this' suggests holding on to something, but it is what a soldier keeps when marching.",
+     "definitionFit": "The section of a shoe covering the arch of the foot takes that part's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "keep"
+    }
    }
   },
   {
@@ -358,6 +1296,31 @@
    "clue": {
     "text": "State of uncertainty that gets a body down?",
     "enumeration": "5"
+   },
+   "solution": "LIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of uncertainty",
+      "at": 0,
+      "meaning": "being stuck between two outcomes with nothing decided"
+     },
+     {
+      "text": "that gets a body down?",
+      "at": 21,
+      "meaning": "a West Indian dance in which you lean back and pass under a low bar"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Gets a body down' sounds like being depressing, but it is literal: the dance lowers the body ever closer to the floor.",
+     "definitionFit": "Someone left in it waits undecided; the Caribbean dance has dancers bend backwards beneath a bar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -371,6 +1334,32 @@
    "clue": {
     "text": "Nobody declines these tiny pieces",
     "enumeration": "9"
+   },
+   "solution": "PARTICLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody declines these",
+      "at": 0,
+      "meaning": "in grammar, to decline a word is to give its case endings; minor uninflected words have none"
+     },
+     {
+      "text": "tiny pieces",
+      "at": 22,
+      "meaning": "minute bits of matter, such as specks of dust"
+     }
+    ],
+    "explanation": {
+     "surface": "Small morsels are offered and everyone accepts one.",
+     "walkthrough": "'Declines' looks like 'refuses', but it is the grammatical verb.",
+     "definitionFit": "In grammar they are small words that never change their endings; in physics, minute bits of matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "declines"
+    }
    }
   },
   {
@@ -384,6 +1373,40 @@
    "clue": {
     "text": "Stocking, amongst others, a religious book",
     "enumeration": "5"
+   },
+   "solution": "HOSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious book",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stocking, amongst others",
+       "at": 0,
+       "gives": "HOSE",
+       "note": "hose is a general word for legwear, stockings being one kind among several"
+      },
+      {
+       "words": "a",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop keeps a devotional volume on its shelves with other titles.",
+     "walkthrough": "'Stocking' reads as a shop's verb; it is the garment, and 'amongst others' says it is one example of its kind.",
+     "definitionFit": "This is one of the prophetic books in the Old Testament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stocking"
+    }
    }
   },
   {
@@ -397,6 +1420,62 @@
    "clue": {
     "text": "Purchase too much, having extra, we hear, after deliveries",
     "enumeration": "7"
+   },
+   "solution": "OVERBUY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purchase too much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 42,
+       "note": "after puts one piece behind another, so the order in the clue is swapped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deliveries",
+       "at": 48,
+       "gives": "OVER",
+       "note": "in cricket, six deliveries (balls bowled) make an over"
+      },
+      {
+       "op": "homophone",
+       "spelt": "BUY",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 33,
+         "note": "we hear means a word is taken by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "extra",
+         "at": 26,
+         "gives": "BYE",
+         "note": "a bye is a cricket extra: a run scored when the ball passes the batter without touching the bat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper ends up with more goods than needed once everything has arrived.",
+     "walkthrough": "The shopping scene conceals cricket: 'deliveries' are balls bowled, and 'extra' is a run not scored off the bat, heard as BUY.",
+     "definitionFit": "To shop in excess of what is needed is exactly what the prefix adds to the verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deliveries"
+    }
    }
   },
   {
@@ -410,6 +1489,48 @@
    "clue": {
     "text": "Unhappy about church's form of divination",
     "enumeration": "7"
+   },
+   "solution": "SORCERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "form of divination",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unhappy",
+       "at": 0,
+       "gives": "SORRY",
+       "note": "to be sorry is to be unhappy or regretful"
+      },
+      {
+       "words": "church's",
+       "at": 14,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is upset that the clergy practise fortune-telling.",
+     "definitionFit": "Foretelling the future with the help of evil spirits is a kind of black magic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]
