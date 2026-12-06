@@ -16,8 +16,37 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-across": "CHAIRPERSON",
+   "1-down": "COVERING",
+   "3-down": "REARM",
+   "5-down": "SWANSEA",
+   "6-down": "NEWCASTLE",
+   "7-across": "ADS",
+   "8-down": "SEEING",
+   "9-across": "VACUA",
+   "10-across": "MEANWHILE",
+   "12-across": "APRON",
+   "15-across": "ACTS",
+   "16-down": "DRESSAGE",
+   "19-down": "CHAMBER",
+   "20-across": "UNEARTH",
+   "20-down": "UMPTEEN",
+   "22-down": "CLARET",
+   "23-across": "EULER",
+   "24-across": "APPRAISAL",
+   "25-down": "AMPLE",
+   "27-across": "PRANG",
+   "29-across": "DERANGEMENT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +60,71 @@
     "text": "Parishioner about to move-one to leave to run meeting?",
     "enumeration": "11"
    },
-   "solution": "CHAIRPERSON"
+   "solution": "CHAIRPERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to run meeting?",
+      "at": 39,
+      "note": "the words give the job, and the question mark asks for whoever is there to do it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "C",
+       "note": "about is c, short for circa"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to move",
+         "at": 18,
+         "note": "things told to move change places, so the letters take up new positions"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "to leave",
+           "at": 30,
+           "note": "leaving means departing, so something goes missing from a longer word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Parishioner",
+           "at": 0
+          },
+          {
+           "words": "one",
+           "at": 26,
+           "gives": "I",
+           "note": "one is the Roman numeral I"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchgoer is on the point of moving away, departing to take charge of a meeting.",
+     "walkthrough": "'to leave' removes just one of the two I's in 'Parishioner'; 'to move' then rearranges the rest after the C.",
+     "definitionFit": "Whoever is in the chair is there to preside over the proceedings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 1,
@@ -55,7 +148,31 @@
    "group": [
     "1-down",
     "21-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One leasing the roof?",
+      "at": 0,
+      "meaning": "a fanciful landlord who rents out only the top of a building"
+     },
+     {
+      "text": "it accompanies the enclosure",
+      "at": 22,
+      "meaning": "a note sent in the same envelope as a CV or other document"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is a pun: someone who lets property is a letter, and a roof is a covering.",
+     "definitionFit": "A person letting out a roof might be called this, and the usual sense is the note explaining whatever is enclosed with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "enclosure"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,6 +185,47 @@
    "clue": {
     "text": "I'd put in tone of voice — a 27?",
     "enumeration": "8"
+   },
+   "solution": "ACCIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a 27?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 4,
+       "note": "put in means inserted, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tone of voice",
+       "at": 11,
+       "gives": "ACCENT",
+       "note": "an accent is a way of sounding when speaking"
+      },
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker has adopted a particular way of talking.",
+     "definitionFit": "The number points to 27 across, slang for a collision, which is a mishap on the road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -82,7 +240,40 @@
     "text": "Raise millions to prepare for conflict again",
     "enumeration": "5"
    },
-   "solution": "REARM"
+   "solution": "REARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prepare for conflict again",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Raise",
+       "at": 0,
+       "gives": "REAR",
+       "note": "to rear is to raise, as with children or a building"
+      },
+      {
+       "words": "millions",
+       "at": 6,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Find a huge sum of money to get ready for another war.",
+     "definitionFit": "A country getting fresh weapons is making itself ready to fight once more."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Raise"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,6 +286,59 @@
    "clue": {
     "text": "Furs the heart of Teresa takes in a short time",
     "enumeration": "7"
+   },
+   "solution": "ERMINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 25,
+       "note": "taking in means admitting, so one piece absorbs another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "the heart of",
+         "at": 5,
+         "note": "the heart is the central part, so the outside letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Teresa",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "a short time",
+       "at": 34,
+       "gives": "MIN",
+       "note": "min is short for minute, so the time is short in both senses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fine coats quickly win over a woman called Teresa.",
+     "walkthrough": "'the heart of' leaves ERES from 'Teresa', and 'takes in' opens it up for MIN.",
+     "definitionFit": "The white winter coats of stoats, used to trim the robes of judges and peers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -109,7 +353,48 @@
     "text": "UK city, the main supporter for a bird",
     "enumeration": "7"
    },
-   "solution": "SWANSEA"
+   "solution": "SWANSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "UK city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporter for",
+       "at": 18,
+       "note": "a supporter holds something up from below, so in a down answer it comes underneath"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 32,
+       "gives": "SWAN",
+       "note": "a swan is a large white water bird"
+      },
+      {
+       "words": "the main",
+       "at": 9,
+       "gives": "SEA",
+       "note": "the main is an old poetic term for the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British town is the chief backer of some feathered creature.",
+     "definitionFit": "It is on the coast of South Wales, and has been officially a city since 1969."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,7 +408,41 @@
     "text": "Modern piece for a UK city",
     "enumeration": "9"
    },
-   "solution": "NEWCASTLE"
+   "solution": "NEWCASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "UK city",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Modern",
+       "at": 0,
+       "gives": "NEW",
+       "note": "modern means new"
+      },
+      {
+       "words": "piece",
+       "at": 7,
+       "gives": "CASTLE",
+       "note": "a castle is a chess piece, also called a rook"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contemporary work of art has been commissioned for a British town.",
+     "definitionFit": "It stands on the River Tyne in north-east England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +456,56 @@
     "text": "Briefly notices Duke taking part in a society",
     "enumeration": "3"
    },
-   "solution": "ADS"
+   "solution": "ADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Briefly notices",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking part in",
+       "at": 21,
+       "note": "a participant is within the thing, so one piece goes inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 36,
+         "gives": "A"
+        },
+        {
+         "words": "society",
+         "at": 38,
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "Duke",
+       "at": 16,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman in a club catches a quick glimpse of something.",
+     "definitionFit": "Notices here are advertisements, and 'briefly' asks for the shortened form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "notices"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,6 +518,58 @@
    "clue": {
     "text": "Place for insects? Yes, including unusual pair",
     "enumeration": "6"
+   },
+   "solution": "APIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place for insects?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 24,
+       "note": "including means containing, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes",
+       "at": 19,
+       "gives": "AY",
+       "note": "ay is an old or dialect word for yes"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 34,
+         "note": "unusual means not in the normal form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pair",
+         "at": 42,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked if it houses bugs, someone agrees and mentions two odd ones.",
+     "definitionFit": "It is where bees are kept; the question mark shows that bees are only one example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -174,7 +594,29 @@
    "group": [
     "8-down",
     "17-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undergoing conversion",
+      "at": 0,
+      "meaning": "coming to a religious faith, as Saul did on the road to Damascus"
+     },
+     {
+      "text": "realising the fact",
+      "at": 26,
+      "meaning": "at last understanding how things really are"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom covers both finding religious faith and finally grasping the truth of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "conversion"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +630,33 @@
     "text": "Spaces produced by the pump?",
     "enumeration": "5"
    },
-   "solution": "VACUA"
+   "solution": "VACUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spaces produced by the pump?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spaces produced by the pump?",
+       "at": 0,
+       "note": "not parking bays at a petrol station: think of a pump that sucks all the air out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pump that extracts air leaves behind regions empty of matter; the plural is the Latin one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spaces"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +670,75 @@
     "text": "In the interim, a new hospital is built within a mile",
     "enumeration": "9"
    },
-   "solution": "MEANWHILE"
+   "solution": "MEANWHILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the interim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 40,
+       "note": "within means inside, so one set of letters is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mile",
+       "at": 49,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "is built",
+           "at": 31,
+           "note": "building assembles parts into something, so the letters are put together in a fresh order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a",
+           "at": 16,
+           "gives": "A"
+          },
+          {
+           "words": "new",
+           "at": 18,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "hospital",
+         "at": 22,
+         "gives": "H",
+         "note": "H is the sign for a hospital"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "While people wait, a medical centre goes up close by.",
+     "walkthrough": "'new' looks like an anagram signal or an N, but it is fodder; the signal is 'is built'.",
+     "definitionFit": "Both say that something happens during the time between two events."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,6 +751,59 @@
    "clue": {
     "text": "Game? I'm in the pits getting the basics",
     "enumeration": "9"
+   },
+   "solution": "RUDIMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the basics",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Game?",
+       "at": 0,
+       "gives": "RU",
+       "note": "RU is rugby union, a game; the question mark admits it is one of many"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 10,
+         "note": "in means inside, so one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the pits",
+         "at": 13,
+         "gives": "DENTS",
+         "note": "pits are dents, small hollows in a surface"
+        },
+        {
+         "words": "I'm",
+         "at": 6,
+         "gives": "IM",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thoroughly miserable is being taught the simple rules of a game.",
+     "definitionFit": "The first principles of a subject are its elementary, fundamental parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pits"
+    }
    }
   },
   {
@@ -229,7 +818,29 @@
     "text": "A stage projection of Pinafore?",
     "enumeration": "5"
    },
-   "solution": "APRON"
+   "solution": "APRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stage projection",
+      "at": 0,
+      "meaning": "the part of a theatre's platform that juts out in front of the curtain"
+     },
+     {
+      "text": "Pinafore?",
+      "at": 22,
+      "meaning": "a garment worn over clothes to keep them clean, not the ship in the Gilbert and Sullivan opera HMS Pinafore"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word names both the forward strip of a theatre stage and a protective garment tied over clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pinafore"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,6 +853,49 @@
    "clue": {
     "text": "Nurses a girl within certain extremes",
     "enumeration": "7"
+   },
+   "solution": "NANNIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nurses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 14,
+       "note": "within means inside, so one piece is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain extremes",
+       "at": 21,
+       "gives": "NS",
+       "note": "two particular extremes, the North and South poles, are N and S"
+      },
+      {
+       "words": "a girl",
+       "at": 7,
+       "gives": "ANNIE",
+       "note": "Annie is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cares for a girl, but only up to a point.",
+     "walkthrough": "'certain extremes' suggests C and N, the outer letters of 'certain', but here they are the two poles.",
+     "definitionFit": "Children's carers in a household are traditionally called nurses, as in nursemaids."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
    }
   },
   {
@@ -255,6 +909,42 @@
    "clue": {
     "text": "Unexpectedly hid in tree, having been handed down",
     "enumeration": "9"
+   },
+   "solution": "INHERITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having been handed down",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unexpectedly",
+       "at": 0,
+       "note": "something unexpected is not in its normal way, so the letters fall in a surprising order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hid in tree",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who was passed to the ground had taken cover among branches.",
+     "walkthrough": "'hid in' looks like a sign to search for a word or insert one; it is all anagram fodder.",
+     "definitionFit": "Property or traits received from an ancestor have passed to the next generation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hid"
+    }
    }
   },
   {
@@ -269,7 +959,41 @@
     "text": "Book cast for play",
     "enumeration": "4"
    },
-   "solution": "ACTS"
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for play",
+       "at": 10,
+       "note": "play suggests free movement, so the letters are toyed with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cast",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hire some actors for a theatre production.",
+     "definitionFit": "It is the fifth book of the New Testament, about the apostles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 16,
@@ -283,7 +1007,41 @@
     "text": "Horse training is a habit that comes with time",
     "enumeration": "8"
    },
-   "solution": "DRESSAGE"
+   "solution": "DRESSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse training",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "habit",
+       "at": 20,
+       "gives": "DRESS",
+       "note": "a habit is a form of dress, such as a nun's or a rider's"
+      },
+      {
+       "words": "time",
+       "at": 42,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schooling ponies becomes second nature after a while.",
+     "definitionFit": "It is the equestrian discipline of teaching precise, controlled movements."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +1059,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THELIGHT"
   },
   {
    "number": 18,
@@ -314,6 +1073,48 @@
    "clue": {
     "text": "Call for attention in cricket club style",
     "enumeration": "4"
+   },
+   "solution": "CHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "style",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket club",
+       "at": 22,
+       "gives": "CC",
+       "note": "CC is short for cricket club, as in the MCC"
+      },
+      {
+       "words": "Call for attention",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is a shout to attract someone's notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts to be noticed in the manner of a sports club.",
+     "definitionFit": "Both are nouns for fashionable elegance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "style"
+    }
    }
   },
   {
@@ -328,7 +1129,49 @@
     "text": "Honoured person seen in tea room",
     "enumeration": "7"
    },
-   "solution": "CHAMBER"
+   "solution": "CHAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "room",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 16,
+       "note": "what is seen in something is inside it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 24,
+       "gives": "CHAR",
+       "note": "char is British slang for tea"
+      },
+      {
+       "words": "Honoured person",
+       "at": 0,
+       "gives": "MBE",
+       "note": "an MBE is a Member of the Order of the British Empire, a UK honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinguished guest is spotted in a café.",
+     "walkthrough": "'tea room' reads as one thing, but 'tea' is wordplay and 'room' is the definition.",
+     "definitionFit": "It is an old or formal word for part of a house, especially where one sleeps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1185,46 @@
     "text": "Discover run with heat is out of order",
     "enumeration": "7"
    },
-   "solution": "UNEARTH"
+   "solution": "UNEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is out of order",
+       "at": 23,
+       "note": "letters that are out of order are not in their proper sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "run",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "heat",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Find out that jogging in hot weather is unacceptable.",
+     "definitionFit": "To dig something up is to bring it to light, literally or figuratively."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1238,32 @@
     "text": "A large number not specified",
     "enumeration": "7"
    },
-   "solution": "UMPTEEN"
+   "solution": "UMPTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A large number not specified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A large number not specified",
+       "at": 0,
+       "note": "a humorous word for very many, with no exact figure given"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an informal word for a great many, its ending borrowed from real numbers such as sixteen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -368,7 +1275,8 @@
    "length": 6,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "LETTER"
   },
   {
    "number": 22,
@@ -382,7 +1290,60 @@
     "text": "Drink article (but it's missing one) needs to be rewritten",
     "enumeration": "6"
    },
-   "solution": "CLARET"
+   "solution": "CLARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs to be rewritten",
+       "at": 37,
+       "note": "rewriting means setting out afresh, so the letters go in another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 24,
+         "note": "missing means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "article",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "one",
+         "at": 32,
+         "gives": "I",
+         "note": "one is the Roman numeral I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece about alcohol leaves something out and must be redone.",
+     "walkthrough": "'missing one' takes the I from ARTICLE, and 'needs to be rewritten' rearranges the ARTCLE that remains.",
+     "definitionFit": "It is the British name for red wine from Bordeaux."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,7 +1357,59 @@
     "text": "Mathematician with special rule following logarithmic base",
     "enumeration": "5"
    },
-   "solution": "EULER"
+   "solution": "EULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mathematician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 32,
+       "note": "following means coming after, so it settles which piece is later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "logarithmic base",
+       "at": 42,
+       "gives": "E",
+       "note": "e, about 2.718, is the base of natural logarithms"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "special",
+         "at": 19,
+         "note": "something special is out of the ordinary, so the letters are not in their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rule",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A number expert has a particular formula that uses the base of logarithms.",
+     "definitionFit": "Leonhard was the great 18th-century Swiss scholar of numbers, who gave the constant e its name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "special"
+    }
+   }
   },
   {
    "number": 24,
@@ -410,7 +1423,68 @@
     "text": "Paris completely changed in a friend's estimation",
     "enumeration": "9"
    },
-   "solution": "APPRAISAL"
+   "solution": "APPRAISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "estimation",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one set of letters sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 28,
+         "gives": "A"
+        },
+        {
+         "words": "friend's",
+         "at": 30,
+         "gives": "PAL",
+         "note": "a pal is a friend; the 's only joins"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "completely changed",
+         "at": 6,
+         "note": "a thorough alteration, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Paris",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend thinks the French capital is no longer the city it was.",
+     "definitionFit": "Both are nouns for a judgment of how much something is worth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -424,7 +1498,46 @@
     "text": "Try it out taking first bit. Large enough?",
     "enumeration": "5"
    },
-   "solution": "AMPLE"
+   "solution": "AMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large enough?",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taking first bit",
+       "at": 11,
+       "note": "taking the first bit away means removing the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try it out",
+       "at": 0,
+       "gives": "SAMPLE",
+       "note": "to sample something is to try it out"
+      },
+      {
+       "gives": "S",
+       "note": "the opening letter, which is taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a first bite and see whether the portion is sufficient.",
+     "definitionFit": "Something of sufficient or generous size is big enough for the purpose."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,6 +1550,47 @@
    "clue": {
     "text": "Sporting run battle. One holding the record?",
     "enumeration": "9"
+   },
+   "solution": "TURNTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One holding the record?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sporting",
+       "at": 0,
+       "note": "sporting means playing or frolicking about, so the letters romp into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "run",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "battle",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-fought race features the athlete with the best time ever.",
+     "definitionFit": "The rotating part of a gramophone supports the vinyl disc while it plays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -451,7 +1605,46 @@
     "text": "Jumped up … \"Seconds out!\" … then a crash?",
     "enumeration": "5"
    },
-   "solution": "PRANG"
+   "solution": "PRANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a crash?",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 21,
+       "note": "out means gone, so something is removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jumped up",
+       "at": 0,
+       "gives": "SPRANG",
+       "note": "sprang means leapt up"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer leaps up as the referee clears the ring, and something goes bang.",
+     "walkthrough": "'Seconds out!' is the call that clears the boxers' helpers from the ring before a round; here 'out' removes the S of SPRANG.",
+     "definitionFit": "It is British slang, from the wartime air force, for a collision in a vehicle or aircraft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Seconds"
+    }
+   }
   },
   {
    "number": 28,
@@ -464,6 +1657,52 @@
    "clue": {
     "text": "Routine lecturer's contribution sent around",
     "enumeration": "3"
+   },
+   "solution": "RUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Routine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "sent around",
+       "at": 32,
+       "note": "sent around means turned about, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "contribution",
+         "at": 19,
+         "note": "a contribution is a part that is given, so some consecutive letters are supplied"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lecturer's",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The usual handout from a university teacher is circulated.",
+     "definitionFit": "Someone stuck in a dull, fixed pattern of life has fallen into one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contribution"
+    }
    }
   },
   {
@@ -478,7 +1717,46 @@
     "text": "Need garment torn in disturbance",
     "enumeration": "11"
    },
-   "solution": "DERANGEMENT"
+   "solution": "DERANGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disturbance",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "torn",
+       "at": 13,
+       "note": "something torn is ripped to pieces, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Need",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "garment",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothing someone wanted has been ripped in a riot.",
+     "definitionFit": "Both can mean a state of disorder, especially of the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disturbance"
+    }
+   }
   }
  ]
 }
