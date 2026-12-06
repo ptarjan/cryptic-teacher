@@ -159,13 +159,13 @@ IDLE_SLACK = 2
 #: They keep room for a game to launch (no Windows pagefile: a game that finds the VM holding the RAM crashes).
 DOWN_FREE_MB = 2000
 UP_FREE_MB = 4500
-#: Away mode: the owner is not at the desktop (console idle AWAY_IDLE_MIN minutes or more, no game, video
+#: Away mode: the owner is not at the desktop (no input for AWAY_IDLE_MIN minutes or more, no game, video
 #: or 3D), so Windows needs only the reserve that keeps itself healthy, not room for a game. The step-down
 #: line is the old severe line (1000 MB), the halving line half of it, the step-up line a modest 2000 MB (the
 #: normal line is 4500) and the cold-cache drop runs under 2300 (the normal 4800 sits 300 over its step-up
 #: line, the same gap). The moment he is back, return_plan() restores the normal lines at once.
 #: CT_AWAY_IDLE_MIN / CT_AWAY_DOWN_FREE / CT_AWAY_SEVERE_FREE / CT_AWAY_UP_FREE / CT_AWAY_DROP_BELOW override;
-#: CT_AWAY=0 turns away mode off; CT_AWAY_WATCH_EVERY is the seconds between quser probes while away.
+#: CT_AWAY=0 turns away mode off; CT_AWAY_WATCH_EVERY is the seconds between idle probes while away.
 AWAY_IDLE_MIN = int(os.environ.get("CT_AWAY_IDLE_MIN") or 10)
 AWAY_DOWN_FREE_MB = int(os.environ.get("CT_AWAY_DOWN_FREE") or SEVERE_FREE_MB)
 AWAY_SEVERE_FREE_MB = int(os.environ.get("CT_AWAY_SEVERE_FREE") or SEVERE_FREE_MB // 2)
@@ -209,35 +209,22 @@ def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_
     return max(lo, min(hi, new))
 
 
-def idle_minutes(text):
-    """quser's IDLE TIME column as minutes, or None when it is not one: "none" and "." are 0 (input within
-    the minute), "5" is 5 minutes, "1:05" is 1 h 5 min, "2+03:00" is 2 days 3 h."""
-    t = (text or "").strip()
-    if t in ("none", "."):
+def desktop_idle_minutes(text, now):
+    """Whole minutes since the desktop's last keyboard or mouse input, or None when the reading does not say. `text`
+    is what IDLE_CMD prints: "<UTC epoch> <seconds idle>", refreshed every ~20 s in the owner's own session (quser's
+    idle column never moves there), then GUARD_MARK if the game guard's flags stand (a controller game or a video makes no
+    input): 0, someone is there. A stamp over IDLE_STALE_S from `now` is a dead loop's, so None."""
+    parts = (text or "").split()
+    if GUARD_MARK in parts:
         return 0
-    import re
-    m = re.fullmatch(r"(?:(\d+)\+)?(?:(\d+):)?(\d+)", t)
-    if not m:
+    if len(parts) != 2 or not all(x.isdigit() for x in parts):
         return None
-    days, hours, mins = (int(x or 0) for x in m.groups())
-    if m.group(1) is not None and m.group(2) is None:
-        return None  # "2+05" is no quser form
-    return days * 1440 + hours * 60 + mins
-
-
-def console_idle_minutes(quser_out):
-    """The idle minutes of the active console session in `quser` output, or None (no console session, one
-    disconnected, or a line that does not parse). Columns: USERNAME SESSIONNAME ID STATE IDLE-TIME LOGON-TIME,
-    the username marked ">" for the asking session."""
-    for line in (quser_out or "").splitlines():
-        parts = line.lstrip(" >").split()
-        if len(parts) >= 5 and parts[1].lower() == "console" and parts[3].lower() == "active":
-            return idle_minutes(parts[4])
-    return None
+    stamp, idle = map(int, parts)
+    return idle // 60 if abs(now - stamp) <= IDLE_STALE_S else None
 
 
 def is_away(idle_min, busy_why, threshold=None):
-    """Whether the owner is away: the console idle `threshold` (AWAY_IDLE_MIN) minutes or more and the
+    """Whether the owner is away: no input for `threshold` (AWAY_IDLE_MIN) minutes or more and the
     desktop not busy (`busy_why` None: no game, pending game, video or 3D). An unknown reading is not away."""
     threshold = AWAY_IDLE_MIN if threshold is None else threshold
     return idle_min is not None and idle_min >= threshold and busy_why is None
@@ -691,10 +678,17 @@ def _win_free(host):
         return None
 
 
-def _win_quser(host):
-    """`quser` output of the desktop (the console session's idle time is in it), or None."""
+#: The desktop's input-idle reading and, on lines after it, the game guard's flags (desktop_idle_minutes).
+GUARD_MARK = "guard"
+IDLE_STALE_S = 120
+IDLE_CMD = (r"type C:\Users\micro\tools\idle.txt & (if exist D:\llm\game-guard.stopped echo  guard)"
+            r" & (if exist D:\llm\config.game.yaml echo  guard)")
+
+
+def _win_idle(host):
+    """IDLE_CMD's output from the desktop, or None."""
     try:
-        res = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", host, "quser"],
+        res = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", host, IDLE_CMD],
                              capture_output=True, text=True, timeout=20)
         return res.stdout
     except (OSError, subprocess.SubprocessError):
@@ -758,7 +752,7 @@ class CeilingController:
         self.seen = collections.deque()  # (monotonic, MemAvailable, ceiling) of the probes of the last DROP_SPAN (note_avail)
         self.away = False  # the owner is off the desktop: the Windows free lines are the small away ones (ceiling_step)
         self.away_lock = threading.Lock()
-        self.unsure = 0  # probes in a row that could not say whether he is away (quser or the desktop did not answer)
+        self.unsure = 0  # probes in a row that could not say whether he is away (the idle file or the desktop did not answer)
         self.back = ""  # why the owner counts as back, for the log
         self.watch_last = None
         self.watch_thread = None
@@ -868,13 +862,13 @@ class CeilingController:
                               f"faults {faults}/s{bound}{' (owner away)' if away else ''}: {cur} -> {new}")
 
     def _check_away(self):
-        """(away now, the owner just came back). Reads the console idle time (quser) and, once that is long
+        """(away now, the owner just came back). Reads the desktop's input-idle time and, once that is long
         enough, the desktop's verdict, and moves self.away under the lock, so the probe thread and the watcher
         never both act on one return. While away, one probe that cannot say (an ssh blip) holds the state;
         UNSURE_HOLD of them in a row count as back."""
         if not AWAY_ON:
             return False, False
-        idle = console_idle_minutes(_win_quser(self.host))
+        idle = desktop_idle_minutes(_win_idle(self.host), time.time())
         why = _desktop_busy_why(self.host) if idle is not None and idle >= AWAY_IDLE_MIN else None
         unsure = idle is None or bool(why and why.startswith(UNSURE_WHY))
         away = is_away(idle, why)
@@ -947,7 +941,7 @@ class CeilingController:
         now = time.monotonic() if now is None else now
         self.running = running
         self.kinds = dict(kinds or {})
-        # While away, quser is read every AWAY_WATCH_EVERY seconds (one cheap ssh), not every `every`: a return
+        # While away, the idle time is read every AWAY_WATCH_EVERY seconds (one cheap ssh), not every `every`: a return
         # must reach the units in under a minute, not two.
         if self.away and AWAY_ON and (self.watch_thread is None or not self.watch_thread.is_alive()) \
                 and (self.watch_last is None or now - self.watch_last >= AWAY_WATCH_EVERY):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Away mode of the unit ceiling (tools/mem_gate.py): is the owner at the desktop (quser's console idle time
+# Away mode of the unit ceiling (tools/mem_gate.py): is the owner at the desktop (seconds since the last input
 # plus desktop_busy's verdict), does ceiling_step use the small Windows reserve while he is away (and stay
 # exactly as it was when not), and does his return set the normal ceiling at once and name the units to end?
 #
@@ -29,29 +29,23 @@ def check(name, want, got):
         print(f"ok   {name}")
 
 
-# --- the idle time column
-check("idle: none and . are 0", (0, 0), (mg.idle_minutes("none"), mg.idle_minutes(".")))
-check("idle: minutes, h:mm, d+hh:mm", (5, 65, 2 * 1440 + 180), (mg.idle_minutes("5"), mg.idle_minutes("1:05"), mg.idle_minutes("2+03:00")))
-check("idle: junk is None", (None, None, None, None), (mg.idle_minutes(""), mg.idle_minutes(None), mg.idle_minutes("abc"), mg.idle_minutes("2+05")))
-
-HEAD = " USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME\n"
+# --- the idle reading
+NOW = 1796552312
 
 
-def quser(idle, state="Active", name="console", mark=">"):
-    return HEAD + f"{mark}micro                 {name:<18} 1  {state:<6} {idle:>9}  12/5/2026 9:00 AM\n"
+def idle(minutes, at=None):
+    return f"{int(mg.time.time() if at is None else at)} {minutes * 60 + 5}\r\n"
 
 
-check("quser: active within the minute", 0, mg.console_idle_minutes(quser("none")))
-check("quser: 5 min", 5, mg.console_idle_minutes(quser("5")))
-check("quser: 1:05", 65, mg.console_idle_minutes(quser("1:05")))
-check("quser: 2+03:00", 3060, mg.console_idle_minutes(quser("2+03:00")))
-check("quser: unmarked line (another session asks)", 7, mg.console_idle_minutes(quser("7", mark=" ")))
-check("quser: a disconnected console is unknown", None, mg.console_idle_minutes(quser("12", state="Disc")))
-check("quser: an rdp session is not the console", None, mg.console_idle_minutes(quser("30", name="rdp-tcp#4")))
-check("quser: console among others", 20,
-      mg.console_idle_minutes(quser("none", name="rdp-tcp#4") + "".join(quser("20").splitlines(True)[1:])))
-check("quser: empty, None and an error are unknown", (None, None, None),
-      (mg.console_idle_minutes(""), mg.console_idle_minutes(None), mg.console_idle_minutes("No User exists for *\n")))
+check("idle: whole minutes", (0, 15), (mg.desktop_idle_minutes(idle(0, NOW), NOW), mg.desktop_idle_minutes(idle(15, NOW), NOW)))
+check("idle: 120 s old is read, 121 is unknown", (15, None),
+      (mg.desktop_idle_minutes(idle(15, NOW), NOW + 120), mg.desktop_idle_minutes(idle(15, NOW), NOW + 121)))
+check("idle: a stamp far ahead is unknown", None, mg.desktop_idle_minutes(idle(15, NOW), NOW - 500))
+check("idle: empty, None, half a line and an error are unknown", (None,) * 4,
+      tuple(mg.desktop_idle_minutes(t, NOW) for t in ("", None, f"{NOW}", "The system cannot find the file specified.")))
+check("idle: the game guard's flag is someone there", (0, 0),
+      (mg.desktop_idle_minutes(f"{NOW} 7395 guard\r\n", NOW), mg.desktop_idle_minutes("guard", NOW)))
+check("idle: the command's mark is the parser's", 2, mg.IDLE_CMD.count("echo  " + mg.GUARD_MARK + ")"))
 
 # --- away: idle long enough and nothing busy; an unknown reading is not away
 check("is_away: default limit is 10 min", 10, mg.AWAY_IDLE_MIN)
@@ -94,9 +88,9 @@ check("newest: the n newest by start", [7, 4], mg.newest_units([(3, 10.0), (4, 3
 check("newest: none asked, none given", [], mg.newest_units([(3, 10.0)], 0))
 
 # --- the controller's state: away, a blip, back; the return writes the ceiling and asks for the ends
-quser_out = [quser("15")]
+idle_out = [idle(15)]
 busy_why = [None]
-mg._win_quser = lambda host: quser_out[0]
+mg._win_idle = lambda host: idle_out[0]
 mg._desktop_busy_why = lambda host: busy_why[0]
 free = [1200]
 mg._win_free = lambda host: free[0]
@@ -106,22 +100,22 @@ ctl.running = 20
 check("ctl: idle 15, nothing busy: away, one line", (True, False), ctl._check_away())
 check("ctl: the away line says why", True, any(l.startswith("owner away (15 min idle") for l in ctl.lines))
 ctl.lines = []
-quser_out[0] = ""
+idle_out[0] = ""
 check("ctl: one unreadable probe while away holds", (True, False), ctl._check_away())
 check("ctl: two in a row count as back", (False, True), ctl._check_away())
 check("ctl: back says the desktop did not answer", "no answer from the desktop", ctl.back)
-quser_out[0] = quser("15")
+idle_out[0] = idle(15)
 check("ctl: away again", (True, False), ctl._check_away())
-quser_out[0] = quser("none")
+idle_out[0] = idle(0)
 check("ctl: input is back at once", (False, True), ctl._check_away())
 check("ctl: back says input", "keyboard or mouse used", ctl.back)
-quser_out[0] = quser("15")
+idle_out[0] = idle(15)
 ctl._check_away()
 busy_why[0] = "game: starting (D:\\llm\\game-pending)"
 check("ctl: a pending game is back", (False, True), ctl._check_away())
 check("ctl: back says the game", "game: starting (D:\\llm\\game-pending)", ctl.back)
 busy_why[0] = None
-quser_out[0] = quser("none")
+idle_out[0] = idle(0)
 check("ctl: not away stays not away, no return", (False, False), ctl._check_away())
 
 with open(os.environ["CT_UNIT_CEILING_FILE"], "w") as f:
