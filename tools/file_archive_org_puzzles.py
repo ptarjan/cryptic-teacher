@@ -17487,6 +17487,13 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     if not es or (old.get("source") or {}).get("acquiredBy") != TOOL \
             or (old["source"].get("url") != page_url(d, found, hit["leaf"])) or all(e.get("solution") for e in es):
         return None
+    shown = clues_misdated(old, d, hit["leaf"])
+    if shown:
+        verdict = {"number": number, "leaf": hit["leaf"], "answersOnly": True, "vlmAsks": 0, "misdated": shown,
+                   "skip": f"the held clues are another day's: {shown}"}
+        if number != hit["number"]:
+            verdict["read_as"] = hit["number"]
+        return verdict, None
     from fetch_puzzle import duplicated_clues
     # Every clue worded and counted, none shared or faulty. A blank, or a clue short of its count, was
     # cut by an earlier read and the full read may still fill it. A clue the readers filed but did not
@@ -19167,6 +19174,20 @@ def clear_outvoted(old, puzzle, verdict):
     if changed:
         sync_printed(old, changed)
     return sorted(changed)
+
+
+def clues_misdated(old, d, leaf):
+    """Why the held file `old`, whose clues were read off leaf `leaf` of edition dir `d`, holds another day's clues than
+    its date says: the dateline the leaf prints (printed_dateline; a Gale page prints none read, and its directory's
+    date is no print: a swapped one is the file's right date) is not the file's, or None (none read).
+    ftcryptic-4004 (1979-06-25) held the clues of No 4,005, #27899's page, which its item's title dated the 25th as
+    #27898's and whose masthead prints Tuesday June 26: the grid of "Solution to No. 4,004" printed on it is 4004's,
+    so filing its answers beside those clues paired two puzzles. No grid is read for a file whose clues are another
+    issue's."""
+    shown = printed_dateline(d, leaf)
+    if shown is None or not old.get("date") or str(old["date"])[:10] == shown.isoformat():
+        return None
+    return f"its clues' page prints {shown.isoformat()}, the file is dated {str(old['date'])[:10]}"
 
 
 def foreign_owner(entries, read, series, number):
@@ -27927,6 +27948,25 @@ def _crop_matches_save(final=False):
         dir_cache._keep_save(_crop_matches_path(), dict(_CROP_MATCHES))
 
 
+def solution_page_day(d, leaf):
+    """The date leaf `leaf` of edition dir `d` was printed on when that is known for sure, else None: a Gale page
+    (ONE_DAY_ITEM) is dated by its own directory, an archive.org item's page by the dateline it prints
+    (printed_dateline), its item's title dating the whole item. A page the item's title misdates (FT #27899, titled
+    1979-06-25 beside #27898, prints Tuesday June 26) is dated as it prints."""
+    if ONE_DAY_ITEM.match(Path(d).parent.name):
+        return edition_date(Path(d))
+    return printed_dateline(d, leaf) if leaf is not None else None
+
+
+def solution_fits(s, d, days, held):
+    """Whether linked heading `s` (a solution_sources entry, its page in edition dir `d`) fits its puzzle's date
+    (fits_lag): by the page's true date (solution_page_day, exact) when that is known, else by its item's."""
+    exact = solution_page_day(d, s.get("leaf"))
+    if exact is not None:
+        return fits_lag(s["number"], exact, days, held, exact=True)
+    return fits_lag(s["number"], edition_date(d), days, held)
+
+
 def solution_sources(dirs, scans, rels, held, sister):
     """({number: the solution heading a read takes, its "dir" set}, {number:
     {solution_source} of every page linking it}): each of `dirs`' linked
@@ -27943,7 +27983,7 @@ def solution_sources(dirs, scans, rels, held, sister):
     days = puzzle_days(dirs, scans, rels, held)
     for d in dirs:
         for s in _linked(d, scans[rels[d]], held):
-            if not fits_lag(s["number"], edition_date(d), days, held):
+            if not solution_fits(s, d, days, held):
                 continue
             if s["number"] in first:
                 also.setdefault(s["number"], []).append({**s, "dir": d})
@@ -27953,12 +27993,12 @@ def solution_sources(dirs, scans, rels, held, sister):
         if getattr(paper_of(d), "series", None) in HOSTLESS_ASKS:
             nums = [p["number"] for p in scans[rels[d]].get("puzzles", ())]
             for n, s in crop_headings(d, nums).items():
-                if n not in first and fits_lag(n, edition_date(d), days, held):
+                if n not in first and solution_fits({**s, "number": n}, d, days, held):
                     first[n] = {**s, "dir": d}
                     every.setdefault(n, set()).add(solution_source(first[n]))
     _crop_matches_save(True)
     for n, s in sister.items():
-        if not fits_lag(n, edition_date(s["dir"]), days, held):
+        if not solution_fits({**s, "number": n}, s["dir"], days, held):
             continue
         every.setdefault(n, set()).add(solution_source(s))
         if n in first:
@@ -27998,7 +28038,7 @@ def puzzle_days(dirs, scans, rels, held):
     return out
 
 
-def fits_lag(number, day, days, held):
+def fits_lag(number, day, days, held, exact=False):
     """Whether a solution heading of `number` on the edition dated `day` is within solution_reach of the puzzle's
     date (its filed one in `held`, else puzzle_days' `days`), or within SOLUTION_DAYS of the date of a puzzle
     SOLUTION_LAGS after it (the solution prints with the next issue, whatever the paper's cadence: the monthly TLS's
@@ -28011,6 +28051,14 @@ def fits_lag(number, day, days, held):
     own = dates(number)
     if not own:
         return True
+    if exact:
+        # `day` is the page's true date (solution_page_day), so the week's slack before the puzzle's date (which covers
+        # a page dated by its item's title) is not needed: a paper never prints a puzzle's solution in its own issue or
+        # before it, nor before the issue of the puzzle SOLUTION_LAGS after it.
+        _, after = solution_reach()
+        return any(day > k for k in own) and (
+            any(0 < (day - k).days <= after for k in own)
+            or any(0 <= (day - k).days <= SOLUTION_DAYS for lag in SOLUTION_LAGS for k in dates(number + lag)))
     before, after = solution_reach()
     return any(-before <= (day - k).days <= after for k in own) or \
         any(abs((day - k).days) <= SOLUTION_DAYS for lag in SOLUTION_LAGS for k in dates(number + lag))
