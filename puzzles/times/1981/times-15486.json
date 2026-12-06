@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "HOLYWRIT",
    "1-down": "HELOTS",
@@ -48,6 +48,9 @@
    "5-across": "CHACHA"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +70,41 @@
      }
     ]
    },
-   "solution": "HOLYWRIT"
+   "solution": "HOLYWRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worthily revised, this ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 9,
+       "note": "revised means altered or rewritten, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worthily",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a text has been given a worthy new edition.",
+     "walkthrough": "'Revised' rearranges WORTHILY, and the whole clue also describes the Bible, which appeared in England as the Revised Version.",
+     "definitionFit": "The Bible is sacred scripture, and the Revised Version of 1885 was a respectful new translation of it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +118,40 @@
     "text": "Males up for auction as serfs ?",
     "enumeration": "6"
    },
-   "solution": "HELOTS"
+   "solution": "HELOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "serfs",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Males",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is used for a male, as in he-goat"
+      },
+      {
+       "words": "up for auction",
+       "at": 6,
+       "gives": "LOTS",
+       "note": "lots are the items put up for sale at an auction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men are apparently being sold into bondage.",
+     "definitionFit": "They were the bound labourers of ancient Sparta, tied to the land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +165,60 @@
     "text": "Parts of this come from laity — about quarter",
     "enumeration": "6"
    },
-   "solution": "LITANY"
+   "solution": "LITANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts of this come from laity — about quarter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "come from",
+         "at": 14,
+         "note": "what is wanted is derived from the letters that follow, in some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "laity",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "quarter",
+       "at": 38,
+       "gives": "N",
+       "note": "N is north, one of the quarters of the compass"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Roughly a quarter of something is contributed by the ordinary churchgoers.",
+     "walkthrough": "'Come from' rearranges LAITY as LITAY, and 'about' puts it round N. The whole clue also describes the prayer.",
+     "definitionFit": "In this church prayer the priest's petitions alternate with responses, which the congregation supplies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +238,42 @@
      }
     ]
    },
-   "solution": "WATERPOLO"
+   "solution": "WATERPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "submarine",
+       "at": 11,
+       "gives": "WATER",
+       "note": "as an adjective it describes things in the sea, so water"
+      },
+      {
+       "words": "traveller",
+       "at": 21,
+       "gives": "POLO",
+       "note": "Marco Polo was the Venetian who journeyed to China"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is willing to take a trip beneath the waves.",
+     "walkthrough": "'Game' reads as 'willing', but it is a sport.",
+     "definitionFit": "It is a team sport played by swimmers who throw a ball into goals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +293,43 @@
      }
     ]
    },
-   "solution": "INDIANSUMMER"
+   "solution": "INDIANSUMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in fall, maybe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brave",
+       "at": 0,
+       "gives": "INDIAN",
+       "note": "a brave was a Native American warrior, in the old term an Indian"
+      },
+      {
+       "words": "mathematician",
+       "at": 6,
+       "gives": "SUMMER",
+       "note": "someone who sums, or does sums, is a summer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courageous scholar of numbers may have taken a tumble.",
+     "walkthrough": "'Fall' is the American autumn, not a tumble, and 'Brave' is a noun.",
+     "definitionFit": "A spell of warm weather that comes late in the year, often during autumn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Brave"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +349,60 @@
      }
     ]
    },
-   "solution": "CHACHA"
+   "solution": "CHACHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "wanting",
+       "at": 20,
+       "note": "wanting means lacking, so something has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "A couple of",
+         "at": 0,
+         "note": "a couple is two, so the same thing is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fellows",
+         "at": 12,
+         "gives": "CHAP",
+         "note": "a fellow is a chap, an informal British word for a man"
+        }
+       ]
+      },
+      {
+       "words": "pianos",
+       "at": 28,
+       "gives": "PP",
+       "note": "P is the musical abbreviation for piano, and the plural asks for two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men at a party need keyboards before anyone can take to the floor.",
+     "definitionFit": "It is a Latin American ballroom style from Cuba with three quick steps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pianos"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +416,61 @@
     "text": "Youngster loses hundred initially — a girl",
     "enumeration": "5"
    },
-   "solution": "HILDA"
+   "solution": "HILDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses",
+         "at": 10,
+         "note": "to lose something is to be without it, so a letter goes"
+        },
+        {
+         "text": "initially",
+         "at": 24,
+         "note": "initially says the loss happens at the beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Youngster",
+         "at": 0,
+         "gives": "CHILD",
+         "note": "a youngster is a child"
+        },
+        {
+         "words": "hundred",
+         "at": 16,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young girl is down by a hundred at the start.",
+     "definitionFit": "It is a female first name, as borne by the saint of Whitby."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +484,30 @@
     "text": "This horse can be made drink",
     "enumeration": "8"
    },
-   "solution": "COCKTAIL"
+   "solution": "COCKTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This horse",
+      "at": 0,
+      "meaning": "an old racing term for an animal with a docked tail, or one not thoroughbred"
+     },
+     {
+      "text": "can be made drink",
+      "at": 11,
+      "meaning": "a mixture of spirits and other things, made up in a shaker"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word named a docked, half-bred racehorse before it named a mixed alcoholic beverage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +521,42 @@
     "text": "Make mark like star skiers at resort",
     "enumeration": "8"
    },
-   "solution": "ASTERISK"
+   "solution": "ASTERISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make mark like star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 30,
+       "note": "read as re-sort: put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skiers at",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to make an impression as top skiers do on the slopes.",
+     "walkthrough": "'Resort' looks like a place in the Alps but is re-sort, and 'star' is a shape rather than a celebrity.",
+     "definitionFit": "As a verb, to print the little footnote sign * beside a word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +570,34 @@
     "text": "Those who stick to line have no such laxity",
     "enumeration": "8"
    },
-   "solution": "LATITUDE"
+   "solution": "LATITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who stick to line have no such laxity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who stick to line have no such laxity",
+       "at": 0,
+       "note": "people who toe the line allow themselves no freedom, and the word wanted for that freedom is also one marked by lines on a map"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means freedom from strict rules, and on a map it is measured by parallel lines round the globe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +611,60 @@
     "text": "Vote for position taken by Times leader",
     "enumeration": "6"
    },
-   "solution": "PLACET"
+   "solution": "PLACET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vote for",
+      "at": 0,
+      "note": "read as a noun: a vote in favour"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 18,
+       "note": "one thing takes another alongside, so the two parts stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "position",
+       "at": 9,
+       "gives": "PLACE",
+       "note": "a position is a place"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 33,
+         "note": "the leader is whatever comes at the front, so only the initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Times",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Readers are urged to back the opinion expressed in a newspaper's editorial.",
+     "walkthrough": "A leader is a newspaper's editorial in Britain, but here 'leader' takes only the first letter of 'Times'.",
+     "definitionFit": "Latin for 'it pleases', it is the cry of assent in university and church assemblies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,6 +683,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BARBARAALLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scarlet woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scarlet woman",
+       "at": 0,
+       "note": "not a sinner: Scarlet Town is the home of the hard-hearted maid in an old ballad"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means a promiscuous woman, but the ballad begins 'In Scarlet Town, where I was born, there was a fair maid dwelling'.",
+     "definitionFit": "She is the fair maid of Scarlet Town in the traditional ballad, for whom Jemmy Grove dies of love."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Scarlet"
+    }
    }
   },
   {
@@ -258,7 +726,41 @@
     "text": "Does he follow score, or only half of it?",
     "enumeration": "5"
    },
-   "solution": "TENOR"
+   "solution": "TENOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he follow score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "only half of it",
+       "at": 25,
+       "gives": "TEN",
+       "note": "'it' is the score, which is twenty, so half of that is ten"
+      },
+      {
+       "words": "or",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a musician reads all of the music or just part.",
+     "walkthrough": "The score is music in the definition and the number twenty in the wordplay, and 'or' goes in as it stands.",
+     "definitionFit": "A male singer with a high voice follows the musical notation as he performs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +774,32 @@
     "text": "\"Smooth as monumental\" (Othello)",
     "enumeration": "9"
    },
-   "solution": "ALABASTER"
+   "solution": "ALABASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smooth as monumental\" (Othello)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smooth as monumental\" (Othello)",
+       "at": 1,
+       "note": "a quotation with its next word missing: Othello is describing the skin of the sleeping Desdemona in Shakespeare's play"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Othello's line about Desdemona's skin ends with this white stone, long carved for tombs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +813,30 @@
     "text": "Chaperons may be made fools of",
     "enumeration": "12"
    },
-   "solution": "GOOSEBERRIES"
+   "solution": "GOOSEBERRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chaperons",
+      "at": 0,
+      "meaning": "unwanted third parties who accompany a courting couple, in British slang"
+     },
+     {
+      "text": "may be made fools of",
+      "at": 10,
+      "meaning": "a fool is a British dessert of crushed fruit and cream, so these are what some fools are made of"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To play gooseberry is to accompany two lovers, and the fruit goes into a creamy dessert called a fool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fools"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +856,39 @@
      }
     ]
    },
-   "solution": "REEFKNOTS"
+   "solution": "REEFKNOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They secure sails",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 33,
+       "note": "perhaps suggests a possible alternative, so the letters could be arranged otherwise"
+      }
+     ],
+     "parts": [
+      {
+       "words": "keen frost",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors tie down the canvas in bitterly cold weather.",
+     "definitionFit": "Sailors tie these double loops to hold down the rolled-up part of a shortened sail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +902,40 @@
     "text": "To wit, shoe-leather causing holes in ship's side",
     "enumeration": "8"
    },
-   "solution": "SCUPPERS"
+   "solution": "SCUPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holes in ship's side",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To wit",
+       "at": 0,
+       "gives": "SC",
+       "note": "sc is short for scilicet, Latin for 'namely'"
+      },
+      {
+       "words": "shoe-leather",
+       "at": 8,
+       "gives": "UPPERS",
+       "note": "the uppers are the leather parts of a shoe above the sole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Footwear is blamed for puncturing a vessel's hull.",
+     "definitionFit": "They are openings that let water drain off the deck into the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +949,45 @@
     "text": "Put in danger, carrying a gold coin from Russia",
     "enumeration": "8"
    },
-   "solution": "IMPERIAL"
+   "solution": "IMPERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gold coin from Russia",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 15,
+       "note": "to carry something is to hold it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put in danger",
+       "at": 0,
+       "gives": "IMPERIL",
+       "note": "to imperil is to put in danger"
+      },
+      {
+       "words": "a",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is at risk because of the valuable Russian money on them.",
+     "definitionFit": "It was struck under the tsars and worth ten, later fifteen, roubles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +1007,49 @@
      }
     ]
    },
-   "solution": "COMMONMARKET"
+   "solution": "COMMONMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not unusual to get German money (and French) here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not unusual",
+       "at": 0,
+       "gives": "COMMON",
+       "note": "something not unusual is common"
+      },
+      {
+       "words": "German money",
+       "at": 19,
+       "gives": "MARK",
+       "note": "the mark was Germany's currency before the euro"
+      },
+      {
+       "words": "and French",
+       "at": 33,
+       "gives": "ET",
+       "note": "the French word for 'and' is et"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "In some place, foreign currencies often change hands.",
+     "walkthrough": "The bracket seems to mean French money, but it asks for the French word for 'and'. The whole clue also describes the trading bloc.",
+     "definitionFit": "The European Economic Community's popular name; West Germany and France were founders, so both currencies circulated there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +1063,41 @@
     "text": "A French class is not very nice",
     "enumeration": "6"
    },
-   "solution": "UNKIND"
+   "solution": "UNKIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not very nice",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A French",
+       "at": 0,
+       "gives": "UN",
+       "note": "the French word for 'a' is un"
+      },
+      {
+       "words": "class",
+       "at": 9,
+       "gives": "KIND",
+       "note": "a class of things is a kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lessons in a foreign language prove rather unpleasant.",
+     "definitionFit": "Harsh or lacking in consideration towards other people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1111,34 @@
     "text": "Was employed in senior service as a boy",
     "enumeration": "6"
    },
-   "solution": "FAGGED"
+   "solution": "FAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was employed in senior service as a boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was employed in senior service as a boy",
+       "at": 0,
+       "note": "the Senior Service is the Royal Navy, but here it is service to a senior: younger boys at British public schools ran errands for older ones"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At British boarding schools a junior pupil did chores for an older one under this custom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "senior"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1153,39 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "PHENOMENA"
+   "solution": "PHENOMENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remarkable events",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "the letters wanted lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "catastrophe no men anticipated",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extraordinary things happen during a disaster nobody saw coming.",
+     "definitionFit": "The plural of a word for an extraordinary occurrence or marvel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1199,43 @@
     "text": "Nothing liable to shock her?",
     "enumeration": "5"
    },
-   "solution": "OLIVE"
+   "solution": "OLIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O is zero, or nothing"
+      },
+      {
+       "words": "liable to shock",
+       "at": 8,
+       "gives": "LIVE",
+       "note": "a live wire carries current and can give a shock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of the world seems impossible to scandalise.",
+     "walkthrough": "'Shock' is electrical rather than moral.",
+     "definitionFit": "It is a woman's first name, so it may be what she is called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shock"
+    }
+   }
   },
   {
    "number": 23,
@@ -425,7 +1249,71 @@
     "text": "Know why sound African leader is found here ?",
     "enumeration": "5"
    },
-   "solution": "KENYA"
+   "solution": "KENYA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found here",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Know",
+       "at": 0,
+       "gives": "KEN",
+       "note": "ken is a Scots and dialect word for know"
+      },
+      {
+       "op": "homophone",
+       "spelt": "Y",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 9,
+         "note": "a word is taken by how it is heard, not how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "why",
+         "at": 5,
+         "gives": "WHY",
+         "note": "spoken, this word is the same as the name of a letter"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 23,
+         "note": "the leader is the one in front, so only the initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "African",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether the reasons for a sensible African politician's presence are understood.",
+     "walkthrough": "'Sound' looks like praise for the politician but marks the homophone, 'why' heard as Y; 'leader' gives the first letter of 'African'.",
+     "definitionFit": "It is an east African country, so a place where an African leader may be met."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 24,
@@ -439,7 +1327,41 @@
     "text": "Bring out point in accordance with law",
     "enumeration": "6"
    },
-   "solution": "ELICIT"
+   "solution": "ELICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point",
+       "at": 10,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "in accordance with law",
+       "at": 16,
+       "gives": "LICIT",
+       "note": "licit means lawful, the opposite of illicit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer is told to make an argument in the legally proper way.",
+     "definitionFit": "To draw forth a response, as a question does with information."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1375,37 @@
     "text": "Admitting nothing has been settled",
     "enumeration": "8"
    },
-   "solution": "ALLOWING"
+   "solution": "ALLOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admitting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ALL OWING",
+     "parts": [
+      {
+       "words": "nothing has been settled",
+       "at": 10,
+       "note": "if no bill has been settled, every penny is still due"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concedes that no agreement has been reached.",
+     "walkthrough": "'Settled' is about paying bills, not reaching agreement.",
+     "definitionFit": "Conceding a point, as in 'he was right, I admit'; both can also mean permitting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "settled"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,10 +1416,67 @@
    },
    "length": 6,
    "clue": {
-    "text": "You take second biscuit, not!",
+    "text": "You take second biscuit, not I!",
     "enumeration": "6"
    },
-   "solution": "SOLVER"
+   "solution": "SOLVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 4,
+       "note": "to take something is to have it alongside, so the parts are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 9,
+       "gives": "S"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 25,
+         "note": "not rules something out, so it must be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "biscuit",
+         "at": 16,
+         "gives": "OLIVER",
+         "note": "a Bath Oliver is a hard British biscuit (cracker) eaten with cheese"
+        },
+        {
+         "words": "I",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At tea, someone insists that the other person had the extra biscuit.",
+     "definitionFit": "The clue addresses whoever is doing the crossword, the person working out its answers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "You"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,7 +1496,39 @@
      }
     ]
    },
-   "solution": "ONESIDED"
+   "solution": "ONESIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unfair",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 16,
+       "note": "wrong means not as it should be, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "indeed so",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moral judgement that treating people unjustly is truly bad.",
+     "definitionFit": "Biased towards just a single party, as a lopsided account or contest is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
