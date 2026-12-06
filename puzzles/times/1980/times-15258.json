@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "DISPORTS",
    "1-down": "DAPHNE",
@@ -46,6 +46,9 @@
    "16-down": "UNDERDONE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,64 @@
     "text": "Wantons drink in Sid's loose embrace",
     "enumeration": "8"
    },
-   "solution": "DISPORTS"
+   "solution": "DISPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wantons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part of the wordplay sits inside another"
+      },
+      {
+       "text": "embrace",
+       "at": 29,
+       "note": "to embrace is to hold something within your arms, so one part wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "loose",
+         "at": 23,
+         "note": "loose means not fixed in place, so the letters may move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sid's",
+         "at": 17,
+         "note": "taken as written, with its S"
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 8,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loose-living women share a drink while in a man's arms.",
+     "definitionFit": "To wanton, as a verb, is to frolic or play about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wantons"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +133,29 @@
     "text": "Maybe Laurel's girl",
     "enumeration": "6"
    },
-   "solution": "DAPHNE"
+   "solution": "DAPHNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe Laurel",
+      "at": 0,
+      "meaning": "a shrub such as the spurge laurel; in Greek myth a nymph became a laurel tree"
+     },
+     {
+      "text": "girl",
+      "at": 15,
+      "meaning": "a female first name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a genus of shrubs including spurge laurel, named after the nymph who became a laurel, and a woman's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Laurel"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +169,29 @@
     "text": "Parts of things worn (in combinations)",
     "enumeration": "9"
    },
-   "solution": "SEPARATES"
+   "solution": "SEPARATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts",
+      "at": 0,
+      "meaning": "a verb here: divides or goes different ways"
+     },
+     {
+      "text": "things worn (in combinations)",
+      "at": 9,
+      "meaning": "garments such as skirts and blouses, sold singly to be mixed and matched"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To part is to split up, and garments sold singly are worn in varying outfits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Parts"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +205,35 @@
     "text": "Laborious injunction to one of 18 to expand",
     "enumeration": "7"
    },
-   "solution": "OPEROSE"
+   "solution": "OPEROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laborious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OPE ROSE",
+     "parts": [
+      {
+       "words": "injunction to one of 18 to expand",
+       "at": 10,
+       "note": "18 across gives a kind of flower, and one of them is being told, in the poetic old form of 'open', to unfold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiresome legal order tells one member of a group of eighteen to grow.",
+     "definitionFit": "It is a rare adjective, from the Latin for work, meaning involving much toil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "injunction"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +247,29 @@
     "text": "The mouths of bags",
     "enumeration": "5"
    },
-   "solution": "TRAPS"
+   "solution": "TRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The mouths",
+      "at": 0,
+      "meaning": "slang, as when someone is told to keep theirs shut"
+     },
+     {
+      "text": "bags",
+      "at": 14,
+      "meaning": "a verb here: catches, as a hunter does game"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A trap is slang for a mouth, and to bag an animal is to catch it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bags"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +283,28 @@
     "text": "Cupid's favourite spirit",
     "enumeration": "6"
    },
-   "solution": "PSYCHE"
+   "solution": "PSYCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cupid's favourite",
+      "at": 0,
+      "meaning": "the mortal girl loved by the Roman god of love"
+     },
+     {
+      "text": "spirit",
+      "at": 18,
+      "meaning": "the soul or inner self"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cupid loved a mortal princess of this name in Apuleius's tale, and the Greek word means the soul."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -142,6 +317,48 @@
    "clue": {
     "text": "Trick the French in a sense",
     "enumeration": "7"
+   },
+   "solution": "SLEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one part of the wordplay is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sense",
+       "at": 20,
+       "gives": "SIGHT",
+       "note": "sight is one of the five senses"
+      },
+      {
+       "words": "the French",
+       "at": 6,
+       "gives": "LE",
+       "note": "le is the French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To some extent, people from France are being fooled.",
+     "definitionFit": "It means a cunning deception, as in a conjuror's dexterity 'of hand'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
    }
   },
   {
@@ -153,10 +370,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Columbine's Harlequin, frustrated lover ?",
+    "text": "Columbine's Harlequin-frustrated lover?",
     "enumeration": "5"
    },
-   "solution": "CLOWN"
+   "solution": "CLOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Columbine's Harlequin-frustrated lover?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Columbine's Harlequin-frustrated lover?",
+       "at": 0,
+       "note": "think of the old pantomime harlequinade: which comic figure pursues Columbine, only for Harlequin to thwart him?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover of Columbine has been thwarted by Harlequin.",
+     "definitionFit": "In the British harlequinade this buffoon chases Columbine, but Harlequin wins her."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -169,6 +412,48 @@
    "clue": {
     "text": "Called right, in the end",
     "enumeration": "8"
+   },
+   "solution": "ENTITLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part of the wordplay is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 17,
+       "gives": "END",
+       "note": "taken as written, without its article"
+      },
+      {
+       "words": "right",
+       "at": 7,
+       "gives": "TITLE",
+       "note": "a title is a legal right, as to property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finally made the correct guess.",
+     "definitionFit": "A book that is called something has that as its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -183,7 +468,41 @@
     "text": "Mad rush got ready to be posted East",
     "enumeration": "8"
    },
-   "solution": "STAMPEDE"
+   "solution": "STAMPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad rush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "got ready to be posted",
+       "at": 9,
+       "gives": "STAMPED",
+       "note": "a letter is stamped before it goes in the post"
+      },
+      {
+       "words": "East",
+       "at": 32,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurries to pack before being sent to work in Asia.",
+     "definitionFit": "It is a wild charge, as of panicking cattle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "posted"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +530,41 @@
      }
     ]
    },
-   "solution": "PIPPEDATTHEPOST"
+   "solution": "PIPPEDATTHEPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just missed it",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Irritated",
+       "at": 0,
+       "gives": "PIPPED",
+       "note": "to give someone the pip is to annoy them, so an annoyed person could be called pipped"
+      },
+      {
+       "words": "with mail",
+       "at": 10,
+       "gives": "ATTHEPOST",
+       "note": "someone annoyed with the mail is annoyed at the post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cross because they were a moment too late for the postal collection.",
+     "definitionFit": "Someone beaten at the very finish of a race has narrowly lost the prize."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mail"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +578,39 @@
     "text": "Name missiles once used in the straits",
     "enumeration": "7"
    },
-   "solution": "NARROWS"
+   "solution": "NARROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the straits",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "missiles once used",
+       "at": 5,
+       "gives": "ARROWS",
+       "note": "arrows were shot from bows in the warfare of the past"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiz question about old weapons fired in a sea channel.",
+     "definitionFit": "A strait is a tight sea passage, and such channels are often named this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +624,57 @@
     "text": "A drink in the Ministry? An unprofitable line",
     "enumeration": "7"
    },
-   "solution": "MAGINOT"
+   "solution": "MAGINOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unprofitable line",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one part of the wordplay is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Ministry",
+       "at": 11,
+       "gives": "MOT",
+       "note": "MOT is the Ministry of Transport, a former British government department"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "drink",
+         "at": 2,
+         "gives": "GIN",
+         "note": "gin is a spirit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Civil servants drinking at work are told it is not a paying line of business.",
+     "definitionFit": "France's costly fortified line of the 1930s was simply bypassed by the German invaders in 1940."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +688,40 @@
     "text": "Beefy creature has time for an act of guidance",
     "enumeration": "8"
    },
-   "solution": "STEERAGE"
+   "solution": "STEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an act of guidance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beefy creature",
+       "at": 0,
+       "gives": "STEER",
+       "note": "a steer is a bullock raised for beef"
+      },
+      {
+       "words": "time",
+       "at": 19,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burly beast kindly makes room in its day to offer some advice.",
+     "definitionFit": "Besides cheap ship's accommodation, the word can mean the steering of a vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +735,41 @@
     "text": "Soothers, perhaps — yes and no",
     "enumeration": "8"
    },
-   "solution": "ANODYNES"
+   "solution": "ANODYNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soothers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "perhaps suggests other possibilities, so the letters may be ordered another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yes and no",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether something calms people, the speaker gives a vague reply.",
+     "definitionFit": "They are painkillers or anything else that calms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,6 +782,33 @@
    "clue": {
     "text": "Its flag's far from colourful",
     "enumeration": "5"
+   },
+   "solution": "TRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its flag's far from colourful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its flag's far from colourful",
+       "at": 0,
+       "note": "the flag is no country's: it is the plain white one that asks for the fighting to stop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A white flag, with no colour at all, signals a wish to cease fighting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "flag"
+    }
    }
   },
   {
@@ -294,7 +823,42 @@
     "text": "It's rare, seen wandering round Eden",
     "enumeration": "9"
    },
-   "solution": "UNDERDONE"
+   "solution": "UNDERDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's rare",
+      "at": 0,
+      "note": "'rare' is the part that defines, with 'It's' pointing to the meat so described"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "seen wandering",
+       "at": 11,
+       "note": "wandering means straying from place to place, so the letters leave their positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "round Eden",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual creature is glimpsed roaming about paradise.",
+     "definitionFit": "Rare meat is only lightly cooked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rare"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +872,58 @@
     "text": "A large number in noisy quarrels — boring things",
     "enumeration": "8"
    },
-   "solution": "BRADAWLS"
+   "solution": "BRADAWLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boring things",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one part of the wordplay is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noisy quarrels",
+       "at": 18,
+       "gives": "BRAWLS",
+       "note": "brawls are rowdy fights or rows"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "large number",
+         "at": 2,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people are caught up in loud and tedious rows.",
+     "definitionFit": "These hand tools bore small holes in wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 18,
@@ -321,6 +936,33 @@
    "clue": {
     "text": "Flowers flung riotously by Cynara's lover",
     "enumeration": "5"
+   },
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowers flung riotously by Cynara's lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flowers flung riotously by Cynara's lover",
+       "at": 0,
+       "note": "a quotation from Ernest Dowson's poem about Cynara, whose speaker flung these blooms 'riotously with the throng'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jilted or excited sweetheart hurls a bouquet about.",
+     "definitionFit": "Dowson's poem to Cynara has its speaker say he 'flung' these blooms 'riotously with the throng'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -335,7 +977,48 @@
     "text": "Moved a short distance dropped round",
     "enumeration": "7"
    },
-   "solution": "SHIFTED"
+   "solution": "SHIFTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 31,
+       "note": "round means encircling, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dropped",
+       "at": 23,
+       "gives": "SHED",
+       "note": "to shed leaves or tears is to drop them"
+      },
+      {
+       "words": "a short distance",
+       "at": 6,
+       "gives": "IFT",
+       "note": "one foot, written 1 ft, with the figure one as a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who had come a little nearer paid a casual visit.",
+     "definitionFit": "To move something is to change its position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dropped"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1032,46 @@
     "text": "Goes higher — drives old boy mad",
     "enumeration": "8"
    },
-   "solution": "OVERBIDS"
+   "solution": "OVERBIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes higher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mad",
+       "at": 29,
+       "note": "mad suggests disorder, so the letters are thrown into confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drives",
+       "at": 14
+      },
+      {
+       "words": "old boy",
+       "at": 21,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil of a school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone climbing ever further up infuriates an elderly chap.",
+     "definitionFit": "At an auction or in bridge, a player who does this makes a call above what is justified or already offered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drives"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1085,28 @@
     "text": "Fortunate to be euphemistically cursed",
     "enumeration": "7"
    },
-   "solution": "BLESSED"
+   "solution": "BLESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fortunate",
+      "at": 0,
+      "meaning": "lucky, or enjoying heaven's favour"
+     },
+     {
+      "text": "euphemistically cursed",
+      "at": 16,
+      "meaning": "a mild substitute for 'damned', as in 'that ... nuisance'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A lucky person enjoys divine favour, and the same word is a polite stand-in for 'damned'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1120,40 @@
     "text": "Tolerated, like the north wind",
     "enumeration": "6"
    },
-   "solution": "BOREAS"
+   "solution": "BOREAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the north wind",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tolerated",
+       "at": 0,
+       "gives": "BORE",
+       "note": "to have borne something is to have put up with it: they bore it"
+      },
+      {
+       "words": "like",
+       "at": 11,
+       "gives": "AS",
+       "note": "as can mean like in comparisons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is put up with, as chilly weather is.",
+     "definitionFit": "He was the Greek god personifying the cold northerly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1167,59 @@
     "text": "Refuse about-—it's turned over a lot",
     "enumeration": "7"
    },
-   "solution": "DESTINY"
+   "solution": "DESTINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lot",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Refuse",
+       "at": 0,
+       "gives": "DENY",
+       "note": "to refuse someone something is to deny them it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned over",
+         "at": 19,
+         "note": "something turned over is flipped, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rubbish heap that gets raked through very often.",
+     "definitionFit": "One's lot in life is one's fate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1233,63 @@
     "text": "Wrongly took many up to top of Everest…",
     "enumeration": "5"
    },
-   "solution": "STOLE"
+   "solution": "STOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrongly took",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 18,
+         "note": "in a down entry, up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "many",
+         "at": 13,
+         "gives": "LOTS",
+         "note": "lots means many"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 24,
+         "note": "the top of a word is its first letter, above all in a down entry"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Everest",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad guide led lots of climbers to the summit by mistake.",
+     "definitionFit": "To take something wrongly, without permission, is theft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "took"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1303,45 @@
     "text": "Farewell, the food I love",
     "enumeration": "7"
    },
-   "solution": "CHEERIO"
+   "solution": "CHEERIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farewell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the food",
+       "at": 10,
+       "gives": "CHEER",
+       "note": "cheer is an old word for food, as in good cheer at a feast"
+      },
+      {
+       "words": "I",
+       "at": 19
+      },
+      {
+       "words": "love",
+       "at": 21,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dieter bids a sad goodbye to favourite dishes.",
+     "definitionFit": "It is an informal British word for goodbye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1355,41 @@
     "text": "… many go down in the end",
     "enumeration": "5"
    },
-   "solution": "CLOSE"
+   "solution": "CLOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the end",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 2,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a large number"
+      },
+      {
+       "words": "go down",
+       "at": 7,
+       "gives": "LOSE",
+       "note": "a team that goes down is beaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of climbers eventually descend the mountain.",
+     "definitionFit": "It is the finish of something, as in 'draw to' one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1417,33 @@
      }
     ]
    },
-   "solution": "WHOMTHEGODSLOVE"
+   "solution": "WHOMTHEGODSLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those divinely favoured, but not with longevity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those divinely favoured, but not with longevity",
+       "at": 0,
+       "note": "an old saying, found in Menander and quoted by Byron, has heaven's favourites 'die young'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are blessed by heaven in everything except a long life.",
+     "definitionFit": "The proverb says that people dear to the deities die young."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -475,7 +1457,41 @@
     "text": "Uses up odds and ends",
     "enumeration": "6"
    },
-   "solution": "SPENDS"
+   "solution": "SPENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uses up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "odds",
+       "at": 8,
+       "gives": "SP",
+       "note": "SP is starting price, the final betting odds on a horse as the race begins"
+      },
+      {
+       "words": "ends",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thrifty person finds a purpose for leftover scraps.",
+     "walkthrough": "The familiar phrase 'odds and ends' must be split: 'odds' is the betting term and 'ends' goes in unchanged.",
+     "definitionFit": "To use up money or energy is to exhaust it by paying it out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "odds"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,8 +1502,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "Lacking a leader like Charles!",
+    "text": "Lacking a leader like Charles I",
     "enumeration": "8"
+   },
+   "solution": "HEADLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking a leader",
+      "at": 0,
+      "meaning": "having nobody in charge"
+     },
+     {
+      "text": "like Charles I",
+      "at": 17,
+      "meaning": "as that king of England was after his execution by the axe in 1649"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A group with no chief is without a head, and Charles I lost his on the scaffold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   }
  ]
