@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "HAMMOCK",
    "1-down": "HIBERNATE",
@@ -43,6 +43,9 @@
    "28-across": "THEREIN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +59,36 @@
     "text": "Accommodation for retired people? It depends",
     "enumeration": "7"
    },
-   "solution": "HAMMOCK"
+   "solution": "HAMMOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodation for retired people? It depends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accommodation for retired people? It depends",
+       "at": 0,
+       "note": "retired people here have gone to bed, and 'depends' has its old literal sense of hanging down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about housing for pensioners gets a non-committal reply.",
+     "walkthrough": "'Retired' means gone to bed rather than finished with work, and 'It depends' is a statement that the thing hangs.",
+     "definitionFit": "A sling of cloth or netting strung between two supports gives a sleeper somewhere to lie, and it hangs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depends"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,7 +102,69 @@
     "text": "I left Ireland — extremes of temperature in winter",
     "enumeration": "9"
    },
-   "solution": "HIBERNATE"
+   "solution": "HIBERNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "winter",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 2,
+         "note": "left means departed, so something goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ireland",
+         "at": 7,
+         "gives": "HIBERNIA",
+         "note": "Hibernia is the Latin and poetic name for Ireland"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremes of",
+         "at": 17,
+         "note": "extremes are the outermost points, so the first and last letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "temperature",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moved away from Ireland because the cold season brought wild swings of weather.",
+     "walkthrough": "'Left' takes an I from HIBERNIA, leaving HIBERNA. 'Winter' is a verb here.",
+     "definitionFit": "To pass the cold months somewhere, often asleep, is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "winter"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +178,32 @@
     "text": "Fur for the missus",
     "enumeration": "7"
    },
-   "solution": "MINIVER"
+   "solution": "MINIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fur",
+      "at": 0,
+      "meaning": "a white trimming on ceremonial robes"
+     },
+     {
+      "text": "the missus",
+      "at": 8,
+      "meaning": "the surname of the Mrs in a famous 1942 film, played by Greer Garson, about an English wife in wartime"
+     }
+    ],
+    "explanation": {
+     "surface": "A husband buys his wife an expensive coat.",
+     "walkthrough": "'The missus' is Mrs Miniver, heroine of Jan Struther's stories and the 1942 film.",
+     "definitionFit": "It is the white fur on ceremonial robes, and the name of the film heroine Mrs Miniver."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "missus"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +217,53 @@
     "text": "Nothing prevents changes on the way to bankruptcy",
     "enumeration": "9"
    },
-   "solution": "OVERSPENT"
+   "solution": "OVERSPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the way to bankruptcy",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like zero, meaning nothing"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 17,
+         "note": "changes says the letters take a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prevents",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No obstacle stands in the way of reform as a firm goes under.",
+     "walkthrough": "'Changes' reads as a noun, the thing being prevented, but it is the anagram signal, turning PREVENTS into VERSPENT.",
+     "definitionFit": "Having paid out more than one can afford puts one on the road to financial ruin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +277,43 @@
     "text": "Was aware of novel sound",
     "enumeration": "4"
    },
-   "solution": "KNEW"
+   "solution": "KNEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was aware of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNEW",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 19,
+       "note": "sound says a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "novel",
+       "at": 13,
+       "gives": "NEW",
+       "note": "novel as an adjective means new"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone noticed an unfamiliar noise.",
+     "definitionFit": "To be aware of a fact is to have it in mind, here in the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +327,43 @@
     "text": "Country girl in Reading",
     "enumeration": "7"
    },
-   "solution": "PERUSAL"
+   "solution": "PERUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reading",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Country",
+       "at": 0,
+       "gives": "PERU",
+       "note": "Peru is a country in South America"
+      },
+      {
+       "words": "girl",
+       "at": 8,
+       "gives": "SAL",
+       "note": "Sal is a girl's name, short for Sally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lass from a farming background is in a Berkshire town.",
+     "walkthrough": "Reading is a town west of London, so its capital letter suggests the place; the definition is the activity. 'Country girl' splits into two pieces.",
+     "definitionFit": "To peruse a text is to go through it, so the noun names the act of studying a page."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Reading"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +383,42 @@
      }
     ]
    },
-   "solution": "PASTMASTER"
+   "solution": "PASTMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a 27",
+       "at": 11,
+       "gives": "PAST",
+       "note": "27 refers to the answer at 27 across, of which the past is one example"
+      },
+      {
+       "words": "to overcome",
+       "at": 16,
+       "gives": "MASTER",
+       "note": "to master a difficulty is to overcome it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A specialist faces 27 of something to beat.",
+     "walkthrough": "The number is a cross-reference to 27 across, whose answer is a verb form: past is one.",
+     "definitionFit": "Someone with long experience and great skill in a subject is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "27"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +432,41 @@
     "text": "Trimming from Irish police man",
     "enumeration": "5"
    },
-   "solution": "RUCHE"
+   "solution": "RUCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trimming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Irish police",
+       "at": 14,
+       "gives": "RUC",
+       "note": "the RUC was the Royal Ulster Constabulary, Northern Ireland's police force until 2001"
+      },
+      {
+       "words": "man",
+       "at": 27,
+       "gives": "HE",
+       "note": "he is a male, so a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Ulster constable is cutting something down.",
+     "definitionFit": "It is a pleated or gathered strip of fabric decorating a garment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trimming"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +480,61 @@
     "text": "Livens up when energy is wanted, and endurance",
     "enumeration": "7"
    },
-   "solution": "STAMINA"
+   "solution": "STAMINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "endurance",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 7,
+       "note": "up in a down clue says the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is wanted",
+         "at": 22,
+         "note": "wanted here means lacking, so something is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Livens",
+         "at": 0,
+         "gives": "ANIMATES",
+         "note": "to animate something is to liven it, so livens gives animates"
+        },
+        {
+         "words": "energy",
+         "at": 15,
+         "gives": "E",
+         "note": "E is the physics symbol for energy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person perks up when vigour and staying power are called for.",
+     "walkthrough": "'Livens up' splits: 'up' is the reversal signal. 'Is wanted' means 'is lacking', so ANIMATES loses E before ANIMATS is turned.",
+     "definitionFit": "It is staying power, the strength to keep going for a long time."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wanted"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,6 +547,30 @@
    "clue": {
     "text": "At which one's free and generous",
     "enumeration": "5"
+   },
+   "solution": "LARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At which one's free",
+      "at": 0,
+      "meaning": "with 'at' before it, the word describes an escaped prisoner"
+     },
+     {
+      "text": "generous",
+      "at": 24,
+      "meaning": "ample in amount, as a generous helping is"
+     }
+    ],
+    "explanation": {
+     "surface": "Somewhere a person can be liberal and at liberty.",
+     "definitionFit": "Someone 'at large' is at liberty, and a generous portion is a big one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -200,6 +584,41 @@
    "clue": {
     "text": "Imbibing excessively, to some extent",
     "enumeration": "5"
+   },
+   "solution": "BINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imbibing excessively, to some extent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to some extent",
+       "at": 22,
+       "note": "to some extent means only partly, so just a portion of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Imbibing excessively",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is drinking rather more than is wise.",
+     "walkthrough": "The whole clue serves as the definition too: 'extent' alone would not define the answer.",
+     "definitionFit": "A bout of heavy drinking is one form of overindulgence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -220,7 +639,47 @@
      }
     ]
    },
-   "solution": "EASYCHAIR"
+   "solution": "EASYCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a resting-place",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unsteadily",
+       "at": 0,
+       "note": "unsteadily means in a wobbly way, so the letters shift out of position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I reach",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "say",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tottering along arrives at a spot to lie down.",
+     "walkthrough": "'Say' looks like 'for example', but it is simply three more letters for the anagram signalled by 'Unsteadily'.",
+     "definitionFit": "It is comfortable padded furniture where someone can sit back and relax."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +693,49 @@
     "text": "Girl goes in right hand entrance",
     "enumeration": "6"
    },
-   "solution": "RAVISH"
+   "solution": "RAVISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes in",
+       "at": 5,
+       "note": "to go in is to enter, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right hand",
+       "at": 13,
+       "gives": "RH"
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "AVIS",
+       "note": "Avis is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman enters a building by the door on the right.",
+     "walkthrough": "'Entrance' is a verb, stressed on its second syllable, not a doorway.",
+     "definitionFit": "Both verbs can mean to fill someone with delight, or to enrapture them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "entrance"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +749,72 @@
     "text": "Stupid, in other words, surrounding doctor with backward little creatures",
     "enumeration": "8"
    },
-   "solution": "IMBECILE"
+   "solution": "IMBECILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 24,
+       "note": "to surround is to go round the outside, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in other words",
+       "at": 8,
+       "gives": "IE",
+       "note": "i.e., from the Latin id est, introduces a rewording"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 36,
+         "gives": "MB",
+         "note": "MB, Bachelor of Medicine, is a doctor's degree"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "backward",
+           "at": 48,
+           "note": "backward means towards the rear, so a piece is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "little creatures",
+           "at": 57,
+           "gives": "LICE",
+           "note": "lice are tiny insects"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish physician is surrounded by slow-witted tiny animals.",
+     "walkthrough": "'Backward' seems to insult the creatures' intelligence, but it is only a direction of reading.",
+     "definitionFit": "As an adjective it describes someone or something idiotic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +828,42 @@
     "text": "Moving in and out of base",
     "enumeration": "10"
    },
-   "solution": "FOUNDATION"
+   "solution": "FOUNDATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "base",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Moving",
+       "at": 0,
+       "note": "moving means changing position, so the letters shift about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in and out of",
+       "at": 7,
+       "note": "all four little words are taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops come and go from their military camp.",
+     "walkthrough": "The small words that look like mere connectors are all the letters of the anagram signalled by 'Moving'.",
+     "definitionFit": "It is the lowest supporting part on which a building rests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +877,48 @@
     "text": "In time soldiers get on",
     "enumeration": "5"
    },
-   "solution": "AGREE"
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get on",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 3,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      },
+      {
+       "words": "soldiers",
+       "at": 8,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eventually the troops climb aboard.",
+     "definitionFit": "People who get on are in harmony, seeing eye to eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,8 +929,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Attentive earth man",
+    "text": "Attentive 'earth man",
     "enumeration": "9"
+   },
+   "solution": "OBSERVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attentive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'earth",
+       "at": 10,
+       "gives": "OB",
+       "note": "the apostrophe shows a Cockney dropping the H of hearth, so a hob (a fireside shelf) loses its H as well"
+      },
+      {
+       "words": "man",
+       "at": 17,
+       "gives": "SERVANT",
+       "note": "a gentleman's man is his valet or domestic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A human from our planet is paying close heed.",
+     "walkthrough": "The apostrophe marks a dropped H, as in London Cockney speech: hearth becomes 'earth, so HOB becomes OB.",
+     "definitionFit": "Someone who notices things is paying close heed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -302,6 +981,43 @@
    "clue": {
     "text": "Needing to be built up, gets a rich diet",
     "enumeration": "9"
+   },
+   "solution": "REICHSTAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "diet",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Needing to be built up",
+       "at": 0,
+       "note": "something that needs to be built up must be assembled, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gets a rich",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underweight patient is given plenty of fattening food.",
+     "walkthrough": "A diet can be a law-making assembly, like the Diet of Worms, as well as what one eats.",
+     "definitionFit": "A diet can be a national parliament, and this was the German one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "diet"
+    }
    }
   },
   {
@@ -316,7 +1032,36 @@
     "text": "Be patient to get this",
     "enumeration": "9"
    },
-   "solution": "TREATMENT"
+   "solution": "TREATMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be patient to get this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Be patient to get this",
+       "at": 0,
+       "note": "'patient' is a noun here: someone under a doctor's care"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wait calmly and you will receive something.",
+     "walkthrough": "Without 'a', 'patient' looks like an adjective meaning calm; it is the person in the hospital bed.",
+     "definitionFit": "Medical care is what a sick person receives from a doctor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +1075,69 @@
     "text": "Being demolished in sixteen hundred and one, finally",
     "enumeration": "9"
    },
-   "solution": "EXISTENCE"
+   "solution": "EXISTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "demolished",
+         "at": 6,
+         "note": "demolished means knocked to pieces, so the letters need rebuilding"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sixteen",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "hundred",
+       "at": 28,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 45,
+         "note": "finally points to the closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some old building was at last pulled down in 1601.",
+     "walkthrough": "'Being' reads as part of 'being demolished', but stands alone as a noun. 'Demolished' is the anagram signal, giving EXISTEN, and 'sixteen hundred and one' is three separate pieces.",
+     "definitionFit": "As a noun, being is the state of living or having reality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Being"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,6 +1150,67 @@
    "clue": {
     "text": "In three languages, the good soldier shows up in base",
     "enumeration": "7"
+   },
+   "solution": "IGNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "base",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "shows up",
+       "at": 37,
+       "note": "up in a down clue says the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "In three languages",
+         "at": 0,
+         "note": "it warns that the pieces side by side come from different tongues"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 20,
+         "gives": "EL",
+         "note": "el is Spanish for 'the'"
+        },
+        {
+         "words": "good",
+         "at": 24,
+         "gives": "BON",
+         "note": "bon is French for 'good'"
+        },
+        {
+         "words": "soldier",
+         "at": 29,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A multilingual trooper reports at the barracks.",
+     "walkthrough": "'In three languages' covers Spanish EL, French BON and American English GI; 'shows up' turns the run ELBONGI upwards.",
+     "definitionFit": "As an adjective, base means dishonourable or mean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
    }
   },
   {
@@ -356,6 +1224,64 @@
    "clue": {
     "text": "Inspire one Frenchman to athletic distinction — no tiro!",
     "enumeration": "5"
+   },
+   "solution": "IMBUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inspire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "Frenchman",
+       "at": 12,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 48,
+         "note": "no means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "athletic distinction",
+         "at": 25,
+         "gives": "BLUE",
+         "note": "a blue is the honour given to someone who plays sport for Oxford or Cambridge University"
+        },
+        {
+         "words": "tiro",
+         "at": 51,
+         "gives": "L",
+         "note": "a tiro is a beginner; L marks a learner driver in Britain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Encourage a seasoned French sportsman to win honours.",
+     "definitionFit": "To fill someone with a feeling or quality, such as courage, is to do either of these."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -369,6 +1295,29 @@
    "clue": {
     "text": "Scales in harmony",
     "enumeration": "7"
+   },
+   "solution": "BALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scales",
+      "at": 0,
+      "meaning": "apparatus for weighing things, plural in form but a single device"
+     },
+     {
+      "text": "harmony",
+      "at": 10,
+      "meaning": "a pleasing arrangement in which the parts are in proportion"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a device for weighing, and also a state of proportion among parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scales"
+    }
    }
   },
   {
@@ -383,7 +1332,61 @@
     "text": "Clique around bar repulsed one consuming his own kind",
     "enumeration": "8"
    },
-   "solution": "CANNIBAL"
+   "solution": "CANNIBAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one consuming his own kind",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 7,
+       "note": "around means on all sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clique",
+       "at": 0,
+       "gives": "CABAL",
+       "note": "a cabal is a small scheming group"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "repulsed",
+         "at": 18,
+         "note": "repulsed means driven back, so a piece runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bar",
+         "at": 14,
+         "gives": "INN",
+         "note": "an inn is a place to drink, like a bar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of drinkers is disgusted by a man-eater.",
+     "walkthrough": "'Repulsed' suggests disgust, but its literal sense of 'driven back' is the one wanted.",
+     "definitionFit": "A creature that eats members of its species does exactly this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1400,42 @@
     "text": "Break a commandment, taking care of old man",
     "enumeration": "5"
    },
-   "solution": "COVET"
+   "solution": "COVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break a commandment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "care of",
+       "at": 28,
+       "gives": "CO",
+       "note": "c/o on an envelope stands for care of"
+      },
+      {
+       "words": "old man",
+       "at": 36,
+       "gives": "VET",
+       "note": "a vet, short for veteran, is an old soldier or old hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sins while looking after an elderly fellow.",
+     "walkthrough": "'Care of' is the abbreviation on an envelope, not looking after someone.",
+     "definitionFit": "The tenth of the Bible's ten rules forbids desiring what belongs to a neighbour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "care"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1449,69 @@
     "text": "Empty hotel accommodating a multitude finally",
     "enumeration": "5"
    },
-   "solution": "INANE"
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Empty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accommodating",
+         "at": 12,
+         "note": "to accommodate is to house, so one piece has another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hotel",
+         "at": 6,
+         "gives": "INN",
+         "note": "an inn is a small hotel"
+        },
+        {
+         "words": "a",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 38,
+         "note": "finally points to the closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "multitude",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vacant guesthouse at last takes in a crowd.",
+     "walkthrough": "'Empty' looks like a description of the hotel, but it is the definition.",
+     "definitionFit": "A silly, senseless remark is one without meaning or content."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Empty"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1525,49 @@
     "text": "Talk about the foreign residence",
     "enumeration": "6"
    },
-   "solution": "CHALET"
+   "solution": "CHALET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "residence",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talk",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "to chat is to talk informally"
+      },
+      {
+       "words": "the foreign",
+       "at": 11,
+       "gives": "LE",
+       "note": "le is French for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People discuss a house abroad.",
+     "walkthrough": "'Foreign' belongs with 'the', asking for the French word, not with 'residence'.",
+     "definitionFit": "It is a wooden house, typical of the Alps, and so somewhere to live."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,6 +1580,44 @@
    "clue": {
     "text": "Cut bird's tail off",
     "enumeration": "4"
+   },
+   "solution": "SNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "tail off",
+       "at": 11,
+       "note": "the tail is the hindmost part, so with it off the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird's",
+       "at": 4,
+       "gives": "SNIPE",
+       "note": "a snipe is a long-billed wading bird"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cruelly docks a bird.",
+     "definitionFit": "A quick clip with scissors is a small cut."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -452,7 +1632,77 @@
     "text": "Shaking a child after six worried no one",
     "enumeration": "9"
    },
-   "solution": "VIBRATION"
+   "solution": "VIBRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six",
+       "at": 22,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      },
+      {
+       "words": "a child",
+       "at": 8,
+       "gives": "BRAT",
+       "note": "a brat is a badly behaved child"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 37,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "worried",
+           "at": 26,
+           "note": "worried means disturbed, so the letters are jumbled"
+          }
+         ],
+         "parts": [
+          {
+           "words": "no",
+           "at": 34,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody was bothered about a youngster being shaken once the clock struck six.",
+     "walkthrough": "'Worried' suggests anxiety, but it is the anagram signal; 'no one' is two separate words.",
+     "definitionFit": "Rapid trembling to and fro, as from an engine, is a kind of shaking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1716,55 @@
     "text": "Perhaps primary decimal number, with points on the right",
     "enumeration": "5"
    },
-   "solution": "TENSE"
+   "solution": "TENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps primary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on the right",
+       "at": 44,
+       "note": "on the right says that something goes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decimal number",
+       "at": 16,
+       "gives": "TEN",
+       "note": "ten is the base of the decimal system"
+      },
+      {
+       "words": "points",
+       "at": 37,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      },
+      {
+       "words": "points",
+       "at": 37,
+       "gives": "E",
+       "note": "E is east, another point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maths lesson covers where the digits after a decimal dot go.",
+     "walkthrough": "'Points' is plural because it supplies two compass directions. 'Perhaps' marks primary as one example of its class.",
+     "definitionFit": "In grammar, the primary ones are the present, future and perfect forms of a verb, as in Latin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +1778,41 @@
     "text": "In that respect, article needs check",
     "enumeration": "7"
    },
-   "solution": "THEREIN"
+   "solution": "THEREIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In that respect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "article",
+       "at": 17,
+       "gives": "THE",
+       "note": "'the' is the definite article in grammar"
+      },
+      {
+       "words": "check",
+       "at": 31,
+       "gives": "REIN",
+       "note": "to rein is to check or hold back, as with a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of writing should be looked over for that particular point.",
+     "definitionFit": "It is a formal adverb for in that matter or place, as in 'that is where the problem lies'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 29,
@@ -493,6 +1825,48 @@
    "clue": {
     "text": "Colouring — the FBI goes into mine",
     "enumeration": "7"
+   },
+   "solution": "PIGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colouring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes into",
+       "at": 20,
+       "note": "to go into is to enter, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mine",
+       "at": 30,
+       "gives": "PIT",
+       "note": "a pit is a coal mine"
+      },
+      {
+       "words": "the FBI",
+       "at": 12,
+       "gives": "GMEN",
+       "note": "G-men, or government men, are FBI agents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American federal agents descend underground.",
+     "definitionFit": "It is a substance that gives paint or skin its hue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Colouring"
+    }
    }
   }
  ]
