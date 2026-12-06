@@ -140,7 +140,7 @@ def lights_from_spec(across, down):
     return clues, problems
 
 
-def corrects(record, across, down):
+def corrects(record, across, down, neighbours=()):
     """Whether a re-read's lights (light_spec [number, length, source, printed])
     correct the held clues-only `record`: its clue list is one no grid can hold
     (implausible) or has a clue that is not a clue's own text (junk_in_clue: a
@@ -167,7 +167,7 @@ def corrects(record, across, down):
     new = {"id": record["id"], "clues": clues}
     return (not problems and same_puzzle(record, clues)
             and implausible(new) is None and junk_in_clue(new) is None
-            and not words_lost(record, clues))
+            and not words_lost(record, clues, neighbours))
 
 
 def _words(clues):
@@ -179,12 +179,18 @@ def _words(clues):
                                              ((l.get("clue") or {}).get("text") or "").lower())))
 
 
-def words_lost(record, clues):
+def words_lost(record, clues, neighbours=()):
     """How many words the held `record` has that `clues` (a re-read) does not:
     a correction is made only where the list gets plainly better, and a clue
     word dropped is not (a clue number or a run-in clue only adds words)."""
     import ocr_clues
     new = _words(clues)
+    # A held list can have run on into the page of the puzzle next to it (a
+    # clue page the split did not see, book-23035): what it holds of that
+    # puzzle's clues (`neighbours`, each {"across": [...], "down": [...]}) is
+    # not lost, it was never this puzzle's.
+    for other in neighbours:
+        new = new + _words(other)
     # A held word the lexicon lacks is the OCR's noise ("omaaidamnwnangry"):
     # a re-read that drops it loses nothing.
     return sum(max(0, n - new[w]) for w, n in _words(record.get("clues")).items()

@@ -691,7 +691,9 @@ def correct_held(args, puzzles, clues_dir):
             if at not in specs:
                 continue
             p, across, down = specs[at]
-            if clues_only.corrects(held, across, down):
+            near = [clues_only.lights_from_spec(a, d)[0] for k in (at - 1, at + 1) if k in specs
+                    for _, a, d in [specs[k]]]
+            if clues_only.corrects(held, across, down, near):
                 got, problems = file_clues_only({"book_number": bn, "setter": p.get("setter")},
                                                 across, down, args.identifier, clues_dir, held=held)
                 if got:
