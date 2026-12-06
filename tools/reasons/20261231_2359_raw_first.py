@@ -20,7 +20,7 @@ solved() reads such a kept reading again once (raw_stale); the rest of its kept 
 from fix_reasons import Reason
 
 TEXT = "solution grid read as printed first and as faint_stretch makes it where lights stay unaccepted, the better reading kept"
-REREAD = "2026-12-06T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-06T11:50:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 
 
 def due(row):
