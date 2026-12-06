@@ -234,6 +234,45 @@ def install_rows(session_class):
     session_class.__call__ = call
 
 
+#: The detector's module, and the height over width past which RapidOCR's own letterbox leaves an image alone though it
+#: pads one as wide for its height (its config's width_height_ratio).
+DETECTOR = "rapidocr_onnxruntime.ch_ppocr_det.text_detect"
+TALL = 8
+
+
+def install_detector():
+    """Wrap TextDetector.__call__ once: an image over TALL times as tall as it is wide is padded with white on its right to that
+    shape first, its boxes kept to the image. The detector enlarges every image until its short side is 736 px, and RapidOCR
+    letterboxes only wide ones, so a 30 x 1421 strip of one column (top_lifted) was read as 25M pixels, at 4.7 GB in a unit of
+    0.9 (a page is 4M at most)."""
+    try:
+        import importlib
+        import numpy as np
+        cls = importlib.import_module(DETECTOR).TextDetector
+    except (ImportError, AttributeError):
+        return
+    original = cls.__call__
+    if getattr(original, "tall_original", None):
+        return
+
+    def call(self, img):
+        if img is None or getattr(img, "ndim", 0) != 3 or not img.shape[1] or img.shape[0] <= TALL * img.shape[1]:
+            return original(self, img)
+        height, width, depth = img.shape
+        padded = np.full((height, -(-height // TALL), depth), 255, dtype=img.dtype)
+        padded[:, :width] = img
+        boxes, elapse = original(self, padded)
+        if boxes is None or not len(boxes):
+            return boxes, elapse
+        boxes = np.array(boxes)
+        boxes[..., 0] = np.minimum(boxes[..., 0], width - 1)
+        # RapidOCR's own floor for a box (filter_tag_det_res): one left in the padding has no width.
+        return boxes[boxes[..., 0].max(axis=1) - boxes[..., 0].min(axis=1) > 3], elapse
+
+    call.tall_original = original
+    cls.__call__ = call
+
+
 def install():
     """Wrap rapidocr_onnxruntime's TextRecognizer.__call__ once (a no-op where
     it is missing)."""
@@ -246,6 +285,7 @@ def install():
             text_recognize = importlib.import_module(TARGET)
         except ImportError:
             return
+    install_detector()
     if getattr(text_recognize, "OrtInferSession", None) is not None:
         install_rows(text_recognize.OrtInferSession)
     cls = text_recognize.TextRecognizer
