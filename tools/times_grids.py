@@ -35,6 +35,7 @@ from pathlib import Path
 
 import barred_grid as bg
 import fetch_wp_blog
+import grid_halfturn
 import downloads
 import ocr_remote
 import parse_timesforthetimes as parser
@@ -267,6 +268,21 @@ def mirrored(grid):
              lambda y, x: grid[n - 1 - y][x], lambda y, x: grid[y][n - 1 - x])
     return any(all(grid[y][x] == f(y, x) for y in range(n) for x in range(n))
                for f in flips)
+
+
+#: The puzzle-id series of each blog series whose puzzles may be listed in
+#: tools/data/asymmetric_as_printed.json: only these are looked up there.
+PRINTED_ID_SERIES = {"FT": "ftcryptic"}
+
+
+def printed_asymmetric(rec):
+    """Is this puzzle listed in tools/data/asymmetric_as_printed.json, the one
+    list of ids whose lopsided grid was confirmed from the printed picture?
+    Only a listed puzzle may take a grid with no symmetry at all, and then
+    only the one unique grid its answers allow."""
+    series = PRINTED_ID_SERIES.get(rec.get("series"))
+    return bool(series and rec.get("number")
+                and grid_halfturn.as_printed(f"{series}-{rec['number']}"))
 
 
 #: The search budget for each light one_light_wrong lets go of. Every other
@@ -1164,7 +1180,10 @@ def solve(rec, limit=50, max_nodes=DEFAULT_MAX_NODES, thorough=True, budget=None
     lands on one grid: lights at their enumeration's length, a grid symmetric
     about a diagonal or a centre line instead of a half turn, and one light
     freed. A grid with no symmetry at all is never taken: every one this
-    module rebuilt was built round a light the parser had not read. Not
+    module rebuilt was built round a light the parser had not read; the one
+    exception is a puzzle listed in tools/data/asymmetric_as_printed.json (its
+    printed picture shows the lopsided grid), and then only the unique grid.
+    Not
     `thorough`, the enumeration's lengths are the only second try: the two
     unsymmetric searches and the freed lights are each a whole budget, which
     solve_linked() would spend once per split.
@@ -1228,6 +1247,9 @@ def solve(rec, limit=50, max_nodes=DEFAULT_MAX_NODES, thorough=True, budget=None
         if (len(sols) == 1 and not info["truncated"]
                 and (symmetric or mirrored(sols[0]))):
             return list(sols), "unique, " + why
+        if (len(sols) == 1 and not info["truncated"] and not symmetric
+                and printed_asymmetric(rec)):
+            return list(sols), "unique, " + why + ", asymmetric as printed"
     flipped = as_headed(rec)
     if flipped:
         grids, why = solve(flipped, limit=limit, max_nodes=max_nodes, thorough=False,
