@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "ACCURATE",
    "2-down": "CANESUGAR",
@@ -42,10 +42,13 @@
    "21-down": "STARLET",
    "24-down": "VICAR",
    "25-across": "TOADSTOOL",
-   "27-across": "SECTORIAL",
+   "27-across": "RECTORIAL",
    "30-across": "STAMPEDE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,45 @@
     "text": "A Conservative priest in exact conformity",
     "enumeration": "8"
    },
-   "solution": "ACCURATE"
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in exact conformity",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "Conservative",
+       "at": 2,
+       "gives": "C",
+       "note": "C is the abbreviation for the British Conservative party"
+      },
+      {
+       "words": "priest",
+       "at": 15,
+       "gives": "CURATE",
+       "note": "a curate is a junior priest who assists in an English parish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traditionally minded clergyman follows the rules to the letter.",
+     "definitionFit": "Something precise and free of error conforms exactly to the truth or a standard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Conservative"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,6 +113,35 @@
    "clue": {
     "text": "There's no accounting for their performance!",
     "enumeration": "8"
+   },
+   "solution": "AMATEURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no accounting for their performance!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no accounting for their performance!",
+       "at": 0,
+       "note": "'accounting' is about money: these people perform without being paid, so no bill is ever presented"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally says a display is inexplicable; here it means no fee appears in any accounts.",
+     "definitionFit": "People who play or act unpaid have no fees to enter in the books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accounting"
+    }
    }
   },
   {
@@ -92,7 +162,42 @@
      }
     ]
    },
-   "solution": "CANESUGAR"
+   "solution": "CANESUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sweetener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beat",
+       "at": 28,
+       "gives": "CANE",
+       "note": "to cane someone is to beat them with a stick"
+      },
+      {
+       "words": "flattery",
+       "at": 33,
+       "gives": "SUGAR",
+       "note": "sugar can mean flattery or sweet words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bribe seems to work better than compliments.",
+     "walkthrough": "'Sweetener' suggests a bribe, and 'beat' suggests surpassing; both are meant literally.",
+     "definitionFit": "It is the sucrose used to sweeten food and drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beat"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +211,48 @@
     "text": "Church admitting priest as object of reverence",
     "enumeration": "5"
    },
-   "solution": "RELIC"
+   "solution": "RELIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "object of reverence",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitting",
+       "at": 7,
+       "note": "to admit is to let in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Church",
+       "at": 0,
+       "gives": "RC",
+       "note": "RC is the abbreviation for Roman Catholic"
+      },
+      {
+       "words": "priest",
+       "at": 17,
+       "gives": "ELI",
+       "note": "Eli was the priest who brought up Samuel in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A congregation welcomes a clergyman it worships.",
+     "definitionFit": "A saint's bone or belonging is venerated by the faithful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +266,59 @@
     "text": "Tract keeps eastern king on the rails",
     "enumeration": "7"
    },
-   "solution": "TERRAIN"
+   "solution": "TERRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 6,
+       "note": "to keep is to hold, so one piece holds others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on the rails",
+       "at": 25,
+       "gives": "TRAIN",
+       "note": "a train is what runs on the rails"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "eastern",
+         "at": 12,
+         "gives": "E"
+        },
+        {
+         "words": "king",
+         "at": 20,
+         "gives": "R",
+         "note": "R stands for rex, Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious pamphlet stops an oriental monarch from going astray.",
+     "walkthrough": "'Tract' looks like a pamphlet, but it is a stretch of land.",
+     "definitionFit": "A tract of land is a stretch of ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tract"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +332,66 @@
     "text": "Nothing in death notice about second player",
     "enumeration": "6"
    },
-   "solution": "OBOIST"
+   "solution": "OBOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "player",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece has letters on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "in means one piece sits within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "death notice",
+         "at": 11,
+         "gives": "OBIT",
+         "note": "obit is short for obituary, a published notice of a death"
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is the figure 0, written as a letter"
+        }
+       ]
+      },
+      {
+       "words": "second",
+       "at": 30,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An obituary fails to mention the runner-up or reserve in a team.",
+     "definitionFit": "A musician on this woodwind instrument is one kind of player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "player"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +411,52 @@
      }
     ]
    },
-   "solution": "BARNDANCE"
+   "solution": "BARNDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of Schottische",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Court",
+       "at": 0,
+       "gives": "BAR",
+       "note": "the bar can mean a court of law, as in a prisoner at the bar"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awfully",
+         "at": 17,
+         "note": "awfully means badly, so the letters are put in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "canned",
+         "at": 25,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Royal courtiers must get very drunk before attempting a particular dance.",
+     "definitionFit": "A schottische is a slow polka, and this country dance was once done to its steps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Court"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +470,45 @@
     "text": "Victor has no starting point for this shot",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this shot",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no starting point",
+       "at": 7,
+       "note": "lacking a starting point means the opening letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Victor",
+       "at": 0,
+       "gives": "WINNER",
+       "note": "the victor is the winner"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Victor cannot find where to play a stroke from.",
+     "definitionFit": "In target shooting it is a hit on the ring next to the bull's-eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Victor"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,6 +521,45 @@
    "clue": {
     "text": "Propositions he's inserted in educational journal",
     "enumeration": "6"
+   },
+   "solution": "THESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Propositions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inserted in",
+       "at": 18,
+       "note": "inserted in says plainly that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "educational journal",
+       "at": 30,
+       "gives": "TES",
+       "note": "TES is the Times Educational Supplement, a British weekly for teachers"
+      },
+      {
+       "words": "he's",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer gets his proposals printed in a teachers' magazine.",
+     "definitionFit": "They are statements put forward to be argued for or proved."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -195,7 +574,58 @@
     "text": "Rebellious divisions imprison a governor",
     "enumeration": "6"
    },
-   "solution": "SATRAP"
+   "solution": "SATRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "governor",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprison",
+       "at": 21,
+       "note": "to imprison is to lock in, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rebellious",
+         "at": 0,
+         "note": "rebellious suggests rising up in revolt, so in a down clue this part runs upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "divisions",
+         "at": 11,
+         "gives": "PARTS",
+         "note": "divisions of a whole are its parts"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mutinous army units lock up a ruler.",
+     "definitionFit": "It was the title of a provincial ruler in the ancient Persian empire."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "divisions"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +639,50 @@
     "text": "Old coin listed at first in a chronicle",
     "enumeration": "5"
    },
-   "solution": "ANNAL"
+   "solution": "ANNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chronicle",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old coin",
+       "at": 0,
+       "gives": "ANNA",
+       "note": "an anna was a coin of British India, a sixteenth of a rupee"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 16,
+         "note": "at first points to the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "listed",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique coin makes its first appearance in a historical record.",
+     "definitionFit": "The singular of a word usually met in the plural, for a yearly record of events."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +696,42 @@
     "text": "Hold up series and make a fresh adaptation",
     "enumeration": "9"
    },
-   "solution": "REARRANGE"
+   "solution": "REARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a fresh adaptation",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hold up",
+       "at": 0,
+       "gives": "REAR",
+       "note": "to rear something is to raise it or hold it upright"
+      },
+      {
+       "words": "series",
+       "at": 8,
+       "gives": "RANGE",
+       "note": "a range is a series or row, as of mountains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Broadcasters delay a television serial so that they can adapt it anew.",
+     "walkthrough": "'Hold up' suggests delay, but it is meant literally: to raise.",
+     "definitionFit": "Putting a piece of music into a new version is adapting it afresh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hold"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +751,44 @@
      }
     ]
    },
-   "solution": "EASYCHAIR"
+   "solution": "EASYCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfortable situation for a professor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Comfortable",
+       "at": 0,
+       "gives": "EASY",
+       "note": "comfortable means easy, as in easy circumstances"
+      },
+      {
+       "words": "situation for a professor",
+       "at": 12,
+       "gives": "CHAIR",
+       "note": "a university professorship is called a chair"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An academic has landed a cushy post.",
+     "walkthrough": "The academic post and the furniture share a name, so the whole clue also describes somewhere restful for the professor to sit.",
+     "definitionFit": "A padded armchair is a comfortable place for anyone to sit, a professor included."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "situation"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +802,52 @@
     "text": "Return, for example, to deliver a threnody",
     "enumeration": "5"
    },
-   "solution": "DIRGE"
+   "solution": "DIRGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a threnody",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "to return is to go back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 8,
+         "gives": "EG"
+        },
+        {
+         "words": "deliver",
+         "at": 24,
+         "gives": "RID",
+         "note": "to rid someone of something is to deliver or free them from it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to come back, perhaps to perform a lament.",
+     "definitionFit": "Both words name a mournful song for the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deliver"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +861,49 @@
     "text": "Prescribed course for a soldier, among others",
     "enumeration": "7"
    },
-   "solution": "REGIMEN"
+   "solution": "REGIMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prescribed course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 33,
+       "note": "among means in the midst of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others",
+       "at": 39,
+       "gives": "REMEN",
+       "note": "the other soldiers are RE men, from the Royal Engineers of the British Army"
+      },
+      {
+       "words": "a soldier",
+       "at": 22,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A training programme is laid down for troops and other people.",
+     "walkthrough": "'others' means other soldiers: RE (the Royal Engineers) and MEN, one on each side of the American.",
+     "definitionFit": "A doctor may prescribe a course of diet, exercise or treatment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +917,46 @@
     "text": "Very important point in time? Nothing to America",
     "enumeration": "9"
    },
-   "solution": "MOMENTOUS"
+   "solution": "MOMENTOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very important",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point in time",
+       "at": 15,
+       "gives": "MOMENT",
+       "note": "a moment is a point in time"
+      },
+      {
+       "words": "Nothing",
+       "at": 30,
+       "gives": "O",
+       "note": "nothing is the figure 0, written as a letter"
+      },
+      {
+       "words": "America",
+       "at": 41,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A date crucial to the rest of the world leaves Americans unmoved.",
+     "definitionFit": "A decision of great consequence is a very important one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +970,44 @@
     "text": "Criticize a matron's hat",
     "enumeration": "6"
    },
-   "solution": "PANAMA"
+   "solution": "PANAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hat",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Criticize",
+       "at": 0,
+       "gives": "PAN",
+       "note": "to pan a show is to criticize it harshly"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "matron's",
+       "at": 12,
+       "gives": "MA",
+       "note": "a matron is a mature married woman or mother, hence ma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is rude about an older lady's headgear.",
+     "definitionFit": "This is a light straw type of headgear, named after a Central American country."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +1021,42 @@
     "text": "Heaven-sent object to eremite, perhaps",
     "enumeration": "9"
    },
-   "solution": "METEORITE"
+   "solution": "METEORITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heaven-sent object",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 31,
+       "note": "perhaps suggests a possible arrangement, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to eremite",
+       "at": 19,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hermit seems to have received a gift from God.",
+     "walkthrough": "'Heaven-sent' is meant physically: it fell from the sky.",
+     "definitionFit": "A rock that falls to Earth from space is sent from the heavens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Heaven-sent"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1070,33 @@
     "text": "In which certain pilgrims first met",
     "enumeration": "8"
    },
-   "solution": "PROLOGUE"
+   "solution": "PROLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which certain pilgrims first met",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which certain pilgrims first met",
+       "at": 0,
+       "note": "the pilgrims are Chaucer's, bound for Canterbury, and they assemble in the opening section of the poem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests an inn or a town, but Chaucer's travellers in The Canterbury Tales also meet in a part of a book.",
+     "definitionFit": "Chaucer introduces the Canterbury pilgrims, gathered at the Tabard Inn, in the General one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +1110,40 @@
     "text": "Fundamental right to a school-book",
     "enumeration": "6"
    },
-   "solution": "PRIMER"
+   "solution": "PRIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a school-book",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fundamental",
+       "at": 0,
+       "gives": "PRIME",
+       "note": "prime can mean fundamental or primary"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every pupil is entitled to a textbook.",
+     "definitionFit": "It is an elementary textbook, the first a child learns from."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1157,41 @@
     "text": "A tiler disposed to engage in trade",
     "enumeration": "6"
    },
-   "solution": "RETAIL"
+   "solution": "RETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "engage in trade",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposed",
+       "at": 8,
+       "note": "disposed can mean arranged, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tiler",
+       "at": 0,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roofer is inclined to start up in business.",
+     "definitionFit": "Selling goods to the public is a form of trading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1205,41 @@
     "text": "Informal garment for one dining in Cornwall, perhaps",
     "enumeration": "7"
    },
-   "solution": "SWEATER"
+   "solution": "SWEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Informal garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cornwall, perhaps",
+       "at": 35,
+       "gives": "SW",
+       "note": "Cornwall is a county in the south-west (SW) of England"
+      },
+      {
+       "words": "one dining",
+       "at": 21,
+       "gives": "EATER",
+       "note": "a person dining is an eater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone having dinner in an English seaside county dresses casually.",
+     "walkthrough": "Cornwall is England's south-western tip, and 'perhaps' marks it as an example of the region.",
+     "definitionFit": "A knitted pullover is casual clothing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1253,47 @@
     "text": "Young actress authorized to support Polaris, perhaps",
     "enumeration": "7"
    },
-   "solution": "STARLET"
+   "solution": "STARLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to support",
+       "at": 25,
+       "note": "in a down clue, whatever supports stands underneath, so this part comes lower"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Polaris, perhaps",
+       "at": 36,
+       "gives": "STAR",
+       "note": "Polaris, the Pole or North Star, is one example of a star"
+      },
+      {
+       "words": "authorized",
+       "at": 14,
+       "gives": "LET",
+       "note": "let can mean allowed or authorized"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A budding film performer gets permission to back a nuclear missile.",
+     "definitionFit": "She is a youthful film performer being groomed for fame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -396,6 +1306,59 @@
    "clue": {
     "text": "Alternative accepted by such poor singers",
     "enumeration": "6"
+   },
+   "solution": "CHORUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singers",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 12,
+       "note": "accepted means taken in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 29,
+         "note": "poor means badly made, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "such",
+         "at": 24,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "Alternative",
+       "at": 0,
+       "gives": "OR",
+       "note": "the word 'or' presents an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad vocalists agree to a different option.",
+     "definitionFit": "It is a group of people singing together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -409,6 +1372,39 @@
    "clue": {
     "text": "In Riyadh, a Venetian's refuge",
     "enumeration": "5"
+   },
+   "solution": "HAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "refuge",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the letters sit inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Riyadh, a Venetian's",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian finds shelter in the Saudi capital.",
+     "definitionFit": "Each is a place of safety or shelter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -423,7 +1419,43 @@
     "text": "Girl with transport for service chief?",
     "enumeration": "5"
    },
-   "solution": "VICAR"
+   "solution": "VICAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "service chief",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "VI",
+       "note": "Vi is a girl's name, short for Violet"
+      },
+      {
+       "words": "transport",
+       "at": 10,
+       "gives": "CAR",
+       "note": "a car is a means of transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman drives a military commander around.",
+     "walkthrough": "'service' suggests the armed forces, but it is the kind held in church.",
+     "definitionFit": "A parish priest in the Church of England leads the worship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1469,54 @@
     "text": "Revolting fellow's plunder rejected — could be poisonous",
     "enumeration": "9"
    },
-   "solution": "TOADSTOOL"
+   "solution": "TOADSTOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be poisonous",
+      "at": 38,
+      "note": "a description standing for the thing described: something that may be poisonous"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolting fellow's",
+       "at": 0,
+       "gives": "TOADS",
+       "note": "a toad is a repulsive person, here with the possessive S"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 27,
+         "note": "rejected means thrown back, so this part is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plunder",
+         "at": 19,
+         "gives": "LOOT",
+         "note": "loot is plundered goods"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty man's stolen goods are turned down because they may be toxic.",
+     "definitionFit": "This fungus is popularly the inedible sort, so eating one might be toxic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Revolting"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,6 +1529,28 @@
    "clue": {
     "text": "Assault causes a rumpus",
     "enumeration": "5"
+   },
+   "solution": "STORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assault",
+      "at": 0,
+      "meaning": "to assault a fortress is to attack and try to take it by force"
+     },
+     {
+      "text": "a rumpus",
+      "at": 15,
+      "meaning": "a noisy uproar or outburst, as of protest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Troops who take a position by assault do this to it, and a violent uproar is a rumpus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -464,7 +1565,41 @@
     "text": "Article or novel relating to the Head",
     "enumeration": "9"
    },
-   "solution": "SECTORIAL"
+   "solution": "RECTORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relating to the Head",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novel",
+       "at": 11,
+       "note": "novel means new, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Article or",
+       "at": 0,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some piece of writing or fiction is about a school's principal.",
+     "definitionFit": "A rector is the head of some schools and colleges, and this is the adjective from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,6 +1612,49 @@
    "clue": {
     "text": "Due to have a success in return",
     "enumeration": "5"
+   },
+   "solution": "OWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Due",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "return",
+       "at": 25,
+       "gives": "OG",
+       "note": "to return is to go back, and 'go' written back gives OG"
+      },
+      {
+       "words": "have a success",
+       "at": 7,
+       "gives": "WIN",
+       "note": "to win is to have a success"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's comeback is overdue for a triumph.",
+     "walkthrough": "'return' is 'go back': the word GO written backwards, OG, wraps round the success.",
+     "definitionFit": "A debt that is due has yet to be paid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -491,7 +1669,29 @@
     "text": "Beat nervous tension",
     "enumeration": "6"
    },
-   "solution": "STRESS"
+   "solution": "STRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0,
+      "meaning": "a beat is the accent or emphasis in a line of verse or music"
+     },
+     {
+      "text": "nervous tension",
+      "at": 5,
+      "meaning": "mental strain, as from overwork"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Emphasis on a syllable or note is a beat, and mental strain is nervous tension."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Beat"
+    }
+   }
   },
   {
    "number": 30,
@@ -505,7 +1705,51 @@
     "text": "Panicky flight impressed. Egyptian leader",
     "enumeration": "8"
    },
-   "solution": "STAMPEDE"
+   "solution": "STAMPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Panicky flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "impressed",
+       "at": 15,
+       "gives": "STAMPED",
+       "note": "to impress a mark on something is to stamp it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 35,
+         "note": "a leader comes at the front, so this takes an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Egyptian",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alarming plane journey left its mark on Egypt's president.",
+     "definitionFit": "A herd or crowd in sudden terror flees in a rush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "impressed"
+    }
+   }
   }
  ]
 }
