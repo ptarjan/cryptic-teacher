@@ -1596,12 +1596,7 @@ def check_semicolon_counts(puzzle, flags):
 UNHELD_POINTERS_PENDING = {
     'canberra-880129': ('22-across',),
     'cryptic-23228': ('13-down', '14-down', '18-down', '19-across', '25-down', '7-down'),
-    'ftcryptic-12528': ('19-down', '4-down'),
     'ftcryptic-9033': ('25-across', '26-across'),
-    'independent-7718': ('7-across',),
-    'independent-8885': ('27-across',),
-    'sundaytel-1369': ('21-down',),
-    'sundaytel-455': ('20-across',),
     'times-2742': ('18-down',),
     'times-6579': ('23-down',),
 }
