@@ -2131,24 +2131,40 @@ E_ENDINGS = {"n": (), "v": ("d", "r"), "a": ("r", "st"), "r": ("r", "st")}
 ES_AFTER = ("s", "x", "z", "ch", "sh", "o")
 
 
+#: A lemma in consonant + y: its plural, third person, past and comparatives change the y to i (lady: ladies, carry:
+#: carried, carrier, happy: happier, happiest); only its -ing keeps the y. After a vowel the y stays (boys, played, player).
+Y_AFTER_CONSONANT = re.compile(r"[^aeiouy]y$")
+
+
 def inflected(lemma, pos):
     """The regular inflections of `lemma` (letters only) for the parts of speech `pos` (letters of "nvar"):
     a noun's plural, a verb's -s -ed -ing -er, an adjective's or adverb's -er -est, with the spelling rules
-    of e, -es and y."""
+    of e, -es and y: a lemma in consonant + y takes -ies -ied -ier -iest (OLIGOPOLYS, STUDYED, HAPPYER are no
+    words), one in vowel + y the plain ending (boys, played)."""
     out = set()
+    soft_y = bool(Y_AFTER_CONSONANT.search(lemma))
     for p in pos:
-        out.update(lemma + end for end in ENDINGS[p])
+        for end in ENDINGS[p]:
+            if soft_y and end != "ing":
+                out.add(lemma[:-1] + ("ies" if end == "s" else "i" + end))
+            else:
+                out.add(lemma + end)
         if lemma.endswith("e"):
             out.update(lemma + end for end in E_ENDINGS[p])
             if p == "v":
                 out.update((lemma[:-1] + "ing", lemma[:-1] + "ed"))
         if p in "nv" and lemma.endswith(ES_AFTER):
             out.add(lemma + "es")
-        if p in "nv" and lemma.endswith("y"):
-            out.add(lemma[:-1] + "ies")
-            if p == "v":
-                out.add(lemma[:-1] + "ied")
+        if soft_y and p == "v":
+            out.add(lemma[:-1] + "ied")
     return out
+
+
+def possessive_ys(lemmas):
+    """The lemmas that are a possessive, no plural: consonant + ys of a lemma whose -ies plural is a lemma too
+    (LADYS, BABYS, PARTYS, SKYS: WordNet holds "lady's" so). KENNEDYS and STANDBYS, with no -ies plural, stay."""
+    return {w for w in lemmas if len(w) > 3 and w.endswith("ys") and Y_AFTER_CONSONANT.search(w[:-1])
+            and w[:-1] in lemmas and w[:-2] + "ies" in lemmas}
 
 
 def answer(word, reads):
@@ -2177,7 +2193,7 @@ def wordnet():
             lemmas = {re.sub(r"[^a-z]", "", w.lower()) for w in json.load(f)["words"]}
         with gzip.open(TOOLS / "data" / "wordnet_pos.json.gz", "rt", encoding="utf-8") as f:
             parts = json.load(f)
-        _LEMMAS = lemmas | SHORT_WORDS
+        _LEMMAS = (lemmas - possessive_ys(lemmas)) | SHORT_WORDS
         _WORDS = set(_LEMMAS)
         for raw, pos in parts.items():
             w = re.sub(r"[^a-z]", "", raw.lower())

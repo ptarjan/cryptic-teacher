@@ -26643,7 +26643,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
-                and not reframe_stale(kept) and not raw_stale(kept, d, sol["number"])):
+                and not reframe_stale(kept) and not raw_stale(kept, d, sol["number"]) and not softy_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -26652,7 +26652,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
-                               "clashed": True, "reframed": True, "raw": True}))
+                               "clashed": True, "reframed": True, "raw": True, "softy": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -26873,6 +26873,16 @@ def raw_stale(kept, d, number):
     return not kept.get("raw") and raw_short(kept.get("stats"))
 
 
+def softy_stale(kept):
+    """Whether solved()'s kept reading `kept` took an answer wordnet() no longer inflects (consonant + y takes -ies, -ied,
+    -ier, -iest: OLIGOPOLYS, STUDYED, no words; a possessive WordNet holds as a lemma, LADYS) and no other list holds,
+    before that rule (no "softy" mark): read again once, the kept code key the same (_SOLVED_PINS). Every paper alike."""
+    t = trove_solution_ocr
+    return not kept.get("softy") and any(
+        re.search(r"[^aeiouy]y(s|ed|er|est)$", a.lower()) and not t.known(a) and not t.listed(a)
+        for a in (kept.get("answers") or {}).values())
+
+
 def guessed_stale(kept):
     """Whether solved()'s kept reading `kept` took an answer guessed_keys lists as a misread's word (BULLBATER) before
     wordnet() inflected by part of speech and known() ran only listed words together (no "joined" mark): read again
@@ -26984,7 +26994,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
+_SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a kept reading with OLIGOPOLYS, LADYS again).
+                "e95aa964dcc39025": "a3a5f0012035b095",
+                # wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
                 # CLASS_TRUST: likewise (printed_stale reads a short kept reading of another print again once).
                 "116f8ece7ff28861": "a3a5f0012035b095",
                 # sure_clashes: a kept reading with a light clash_lights finds is read again (clash_stale), the rest stand.
