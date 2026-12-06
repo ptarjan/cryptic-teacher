@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "SCOTLAND",
    "1-down": "SEAGREEN",
@@ -51,6 +51,9 @@
    "9-down": "GARTER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,40 @@
     "text": "Dolts can go to pot in the country",
     "enumeration": "8"
    },
-   "solution": "SCOTLAND"
+   "solution": "SCOTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "go to pot",
+       "at": 10,
+       "note": "to go to pot is to fall into ruin, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dolts can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stupid people may let themselves go once they live away from the city.",
+     "definitionFit": "One of the nations that make up the United Kingdom, lying north of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,7 +120,44 @@
      }
     ]
    },
-   "solution": "SEAGREEN"
+   "solution": "SEAGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inexperienced in the main?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "main",
+       "at": 21,
+       "gives": "SEA",
+       "note": "the main is an old word for the ocean"
+      },
+      {
+       "words": "Inexperienced",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "a novice is said to be green"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A person is, for the most part, a novice.",
+     "walkthrough": "'In the main' looks like 'mostly', but the main is the ocean. The whole clue is also a punning definition of the colour's name.",
+     "definitionFit": "The colour's name, read as a pun, describes a novice (someone 'green') out on the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +171,28 @@
     "text": "Supervision could be a mistake",
     "enumeration": "9"
    },
-   "solution": "OVERSIGHT"
+   "solution": "OVERSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supervision",
+      "at": 0,
+      "meaning": "the job of watching over someone's work"
+     },
+     {
+      "text": "a mistake",
+      "at": 21,
+      "meaning": "a slip made by failing to notice something"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Overseeing work is one sense; an error made by overlooking something is nearly the opposite one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +206,41 @@
     "text": "After a little doggy pal — a terrier perhaps",
     "enumeration": "5"
    },
-   "solution": "LATER"
+   "solution": "LATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a little",
+       "at": 6,
+       "note": "a little means only a small part, so just some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doggy pal — a terrier",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is looking for a small canine companion, maybe a terrier.",
+     "walkthrough": "'After a little' reads as one phrase, but it splits: 'a little' belongs to the wordplay. The dash is ignored.",
+     "definitionFit": "As adverbs of time both mean afterwards, as in 'the week after'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "After"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +254,39 @@
     "text": "The new Egg Line for informal wear",
     "enumeration": "7"
    },
-   "solution": "NEGLIGE"
+   "solution": "NEGLIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "informal wear",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 4,
+       "note": "new suggests a fresh arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Egg Line",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion house launches a casual range called Egg.",
+     "definitionFit": "A light dressing gown worn at home, here in the French spelling with one final E."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +300,48 @@
     "text": "Panic, being about a hundred short",
     "enumeration": "6"
    },
-   "solution": "SCARCE"
+   "solution": "SCARCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being about",
+       "at": 7,
+       "note": "to be about something is to stand around it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Panic",
+       "at": 0,
+       "gives": "SCARE",
+       "note": "a panic is a scare"
+      },
+      {
+       "words": "a hundred",
+       "at": 19,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is alarmed to find the money roughly a hundred less than it should be.",
+     "definitionFit": "Goods that are in short supply are hard to come by."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +355,32 @@
     "text": "\"April is the — month\" (T. S. Eliot)",
     "enumeration": "9"
    },
-   "solution": "CRUELLEST"
+   "solution": "CRUELLEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"April is the — month\" (T. S. Eliot)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"April is the — month\" (T. S. Eliot)",
+       "at": 0,
+       "note": "the missing word comes from the opening line of Eliot's poem The Waste Land"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Waste Land opens by calling April this, for stirring life and memory out of the dead ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +394,42 @@
     "text": "Up and down, round and round it goes",
     "enumeration": "5"
    },
-   "solution": "ROTOR"
+   "solution": "ROTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "round and round it goes",
+      "at": 13,
+      "note": "the clause describes a thing that spins, and stands for that thing"
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Up and down",
+       "at": 0,
+       "note": "the word is the same read upwards or downwards in its column"
+      }
+     ],
+     "parts": [
+      {
+       "words": "round and round it goes",
+       "at": 13,
+       "gives": "ROTOR",
+       "note": "the clause describes a thing that spins, and stands for that thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like a fairground ride, rising, falling and circling.",
+     "definitionFit": "The spinning part of a motor or the blades of a helicopter turn in circles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +443,48 @@
     "text": "Supplies expected in various quarters",
     "enumeration": "6"
    },
-   "solution": "ENDUES"
+   "solution": "ENDUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "various quarters",
+       "at": 21,
+       "gives": "ENS",
+       "note": "the quarters are compass points: E, N and S for east, north and south"
+      },
+      {
+       "words": "expected",
+       "at": 9,
+       "gives": "DUE",
+       "note": "a baby or train that is expected is due"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several places are waiting for deliveries.",
+     "definitionFit": "To provide someone with a quality or gift is to furnish or endow them with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +498,28 @@
     "text": "Order an elastic band",
     "enumeration": "6"
    },
-   "solution": "GARTER"
+   "solution": "GARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0,
+      "meaning": "England's highest order of knighthood, founded by Edward III"
+     },
+     {
+      "text": "an elastic band",
+      "at": 6,
+      "meaning": "a stretchy loop worn round the leg to hold up a stocking"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "England's senior order of chivalry is named after the band that holds up a stocking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +533,39 @@
     "text": "A bloke acting as an intermediary",
     "enumeration": "5"
    },
-   "solution": "AGENT"
+   "solution": "AGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "acting as an intermediary",
+      "at": 8,
+      "note": "the phrase describes what a person does, and stands here for the person who does it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bloke",
+       "at": 2,
+       "gives": "GENT",
+       "note": "bloke and gent are both informal words for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellow is serving as a go-between.",
+     "definitionFit": "Someone who deals on another's behalf, such as a literary or estate representative, is a go-between."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -224,7 +579,34 @@
     "text": "Got some personal letters",
     "enumeration": "9"
    },
-   "solution": "GRADUATED"
+   "solution": "GRADUATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got some personal letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Got some personal letters",
+       "at": 0,
+       "note": "these letters are not post: they are the ones, such as BA or MSc, written after a person's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Finishing a university degree earns you initials to put after your name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +620,48 @@
     "text": "Lie about coaches showing control",
     "enumeration": "9"
    },
-   "solution": "RESTRAINT"
+   "solution": "RESTRAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "control",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about means around, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lie",
+       "at": 0,
+       "gives": "REST",
+       "note": "to lie down is to rest"
+      },
+      {
+       "words": "coaches",
+       "at": 10,
+       "gives": "TRAIN",
+       "note": "railway coaches coupled together make a train"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Telling fibs about the team's trainers reveals who is in charge.",
+     "definitionFit": "Holding yourself or someone else in check is a form of self-command or curbing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lie"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +675,57 @@
     "text": "A body of seamen captured by the French in Northern Ireland",
     "enumeration": "5"
    },
-   "solution": "LARNE"
+   "solution": "LARNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Northern Ireland",
+      "at": 40,
+      "note": "the phrase says where the place is, and stands for the place itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured by",
+       "at": 17,
+       "note": "something captured is held inside its captor, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French",
+       "at": 29,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "body of seamen",
+         "at": 2,
+         "gives": "RN",
+         "note": "RN is the Royal Navy, Britain's force at sea"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French forces take a group of sailors prisoner in Ulster.",
+     "definitionFit": "A port in County Antrim, with a ferry service to Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +739,39 @@
     "text": "Eat greedily and possibly go green",
     "enumeration": "7"
    },
-   "solution": "ENGORGE"
+   "solution": "ENGORGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eat greedily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 17,
+       "note": "possibly suggests another arrangement the letters might take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go green",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bolts their food and may well end up feeling sick.",
+     "definitionFit": "It means to gorge, to swallow food in large amounts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +785,29 @@
     "text": "Handing over the building worker's application",
     "enumeration": "9"
    },
-   "solution": "RENDERING"
+   "solution": "RENDERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handing over",
+      "at": 0,
+      "meaning": "giving up or delivering, as with a service or a payment"
+     },
+     {
+      "text": "the building worker's application",
+      "at": 13,
+      "meaning": "a coat of plaster or cement that a builder applies to a wall"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Giving or delivering something is one sense; the plaster a builder applies to a wall is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "application"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +821,28 @@
     "text": "Hempen coat?",
     "enumeration": "6"
    },
-   "solution": "REEFER"
+   "solution": "REEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hempen",
+      "at": 0,
+      "meaning": "hemp is the cannabis plant, so this suggests a cannabis cigarette"
+     },
+     {
+      "text": "coat",
+      "at": 7,
+      "meaning": "a short, thick, double-breasted jacket of the kind sailors wear"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cannabis cigarette is made of hemp, and a sailor's thick double-breasted jacket has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +856,41 @@
     "text": "A novel tie can give some uplift",
     "enumeration": "9"
    },
-   "solution": "ELEVATION"
+   "solution": "ELEVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some uplift",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can give",
+       "at": 12,
+       "note": "the letters can give, or be turned into, something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A novel tie",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wearing unusual neckwear may cheer a person up.",
+     "walkthrough": "'Novel' looks like the anagram signal, but its letters are part of the fodder; the signal is 'can give'.",
+     "definitionFit": "Both name a raising or lifting up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +904,28 @@
     "text": "The pursuit of profit",
     "enumeration": "8"
    },
-   "solution": "INTEREST"
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pursuit",
+      "at": 0,
+      "meaning": "a hobby or activity someone follows"
+     },
+     {
+      "text": "profit",
+      "at": 15,
+      "meaning": "the money earned on savings or a loan"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A hobby is something you follow for pleasure, and money lent earns its owner a return."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +939,41 @@
     "text": "Strong liquor that adds pungency with duck",
     "enumeration": "6"
    },
-   "solution": "STINGO"
+   "solution": "STINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong liquor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that adds pungency",
+       "at": 14,
+       "gives": "STING",
+       "note": "what gives a sharp, biting quality is a sting"
+      },
+      {
+       "words": "duck",
+       "at": 38,
+       "gives": "O",
+       "note": "a duck is a cricket score of nought, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A potent drink gives a roast bird some extra bite.",
+     "definitionFit": "An old British name for strong beer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +987,41 @@
     "text": "Gold trade — a very tough business",
     "enumeration": "6"
    },
-   "solution": "ORDEAL"
+   "solution": "ORDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a very tough business",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gold",
+       "at": 0,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "words": "trade",
+       "at": 5,
+       "gives": "DEAL",
+       "note": "to trade is to deal, as in shares"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dealing in bullion is a hard way to earn a living.",
+     "definitionFit": "A severe trial or painful experience is hard to get through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "business"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1035,41 @@
     "text": "Model of pet bird",
     "enumeration": "7"
    },
-   "solution": "PATTERN"
+   "solution": "PATTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pet",
+       "at": 9,
+       "gives": "PAT",
+       "note": "to pet an animal is to pat it"
+      },
+      {
+       "words": "bird",
+       "at": 13,
+       "gives": "TERN",
+       "note": "a tern is a seabird like a small gull"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has made a figure of their budgie.",
+     "definitionFit": "Something to be copied, like a dressmaker's template."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1083,48 @@
     "text": "Water flowing over back gate",
     "enumeration": "7"
    },
-   "solution": "POSTERN"
+   "solution": "POSTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gate",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 14,
+       "note": "in a down entry one piece stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Water flowing",
+       "at": 0,
+       "gives": "PO",
+       "note": "the Po is a river in Italy"
+      },
+      {
+       "words": "back",
+       "at": 19,
+       "gives": "STERN",
+       "note": "the stern is the rear, especially of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flood is pouring over the garden entrance behind the house.",
+     "walkthrough": "'Back gate' seems to be the definition, but 'back' is needed for the wordplay.",
+     "definitionFit": "A small entrance at the rear of a castle or fort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1138,48 @@
     "text": "Fixed charge for Palladium featuring Archie the Entertainer",
     "enumeration": "6"
    },
-   "solution": "PRICED"
+   "solution": "PRICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed charge for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "featuring",
+       "at": 27,
+       "note": "to feature something is to include it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Palladium",
+       "at": 17,
+       "gives": "PD",
+       "note": "Pd is the chemical symbol for the metal palladium"
+      },
+      {
+       "words": "Archie the Entertainer",
+       "at": 37,
+       "gives": "RICE",
+       "note": "Archie Rice is the failing music-hall comic in John Osborne's play The Entertainer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a set ticket cost to see a comic at the Palladium, the famous London variety theatre.",
+     "definitionFit": "Someone who set the cost of goods decided what to ask for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Palladium"
+    }
+   }
   },
   {
    "number": 23,
@@ -405,6 +1192,34 @@
    "clue": {
     "text": "A decoration, it may be gathered",
     "enumeration": "5"
+   },
+   "solution": "RUCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A decoration, it may be gathered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A decoration, it may be gathered",
+       "at": 0,
+       "note": "'it may be gathered' suggests a guess or a flower picked, but here it is cloth drawn up into folds as a trimming"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A frill or pleated strip of fabric is sewn on a dress as trimming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gathered"
+    }
    }
   },
   {
@@ -418,6 +1233,53 @@
    "clue": {
     "text": "Class accountants with those lacking heart",
     "enumeration": "5"
+   },
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "accountants",
+       "at": 6,
+       "gives": "CAS",
+       "note": "CAs are chartered accountants"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking heart",
+         "at": 29,
+         "note": "a word lacking its heart has lost its middle letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "those",
+         "at": 23
+        },
+        {
+         "gives": "HOS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lesson brings bookkeepers together with the unfeeling.",
+     "definitionFit": "A social rank fixed by birth, as in traditional Hindu society."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -432,7 +1294,40 @@
     "text": "Mark ingested a peculiar mixture",
     "enumeration": "9"
    },
-   "solution": "DESIGNATE"
+   "solution": "DESIGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "peculiar mixture",
+       "at": 16,
+       "note": "a mixture is things stirred together, so the letters are to be mixed up oddly"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ingested a",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Mark swallowed some odd concoction.",
+     "definitionFit": "To mark something out is to specify or indicate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,7 +1341,28 @@
     "text": "General concession",
     "enumeration": "5"
    },
-   "solution": "GRANT"
+   "solution": "GRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General",
+      "at": 0,
+      "meaning": "Ulysses S., the Union commander in the American Civil War and later President"
+     },
+     {
+      "text": "concession",
+      "at": 8,
+      "meaning": "something allowed or handed over, such as land or rights"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ulysses S. led the Union armies in the American Civil War; a right or sum conceded is the other sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1376,48 @@
     "text": "Found one entry to criticize",
     "enumeration": "9"
    },
-   "solution": "CASTIGATE"
+   "solution": "CASTIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "criticize",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Found",
+       "at": 0,
+       "gives": "CAST",
+       "note": "to found metal is to melt and cast it in a mould, as in a foundry; 'cast' is the same in present and past"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "entry",
+       "at": 10,
+       "gives": "GATE",
+       "note": "a gate is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge picked out a single competition submission to complain about.",
+     "walkthrough": "'Found' is not the past of 'find' but the metalworker's verb, as in 'foundry'.",
+     "definitionFit": "It means to reprimand or find fault with someone severely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1431,48 @@
     "text": "A serving man in drink but nimble",
     "enumeration": "5"
    },
-   "solution": "AGILE"
+   "solution": "AGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nimble",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 17,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "A serving man",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is a soldier serving in the US army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter has had a few but is still quick on his feet.",
+     "definitionFit": "Both mean quick and light in movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "serving"
+    }
+   }
   },
   {
    "number": 29,
@@ -488,7 +1486,34 @@
     "text": "Get out of bed",
     "enumeration": "6"
    },
-   "solution": "DREDGE"
+   "solution": "DREDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get out of bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get out of bed",
+       "at": 0,
+       "note": "the bed is that of a river or sea, and 'get' means to fetch something up from it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To scoop mud or objects from the bottom of a river is to bring them out of its bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 30,
@@ -502,7 +1527,48 @@
     "text": "A natural feeling both in the street and in the court",
     "enumeration": "8"
    },
-   "solution": "INSTINCT"
+   "solution": "INSTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A natural feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 23
+      },
+      {
+       "words": "street",
+       "at": 30,
+       "gives": "ST",
+       "note": "St is the abbreviation for street in addresses"
+      },
+      {
+       "words": "in",
+       "at": 41
+      },
+      {
+       "words": "court",
+       "at": 48,
+       "gives": "CT",
+       "note": "Ct is the abbreviation for court in addresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ordinary people and lawyers share the same normal sentiment.",
+     "definitionFit": "An inborn impulse or intuition, not something learned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
