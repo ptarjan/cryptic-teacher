@@ -461,7 +461,9 @@ SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 
 
 def plan(got, skip=SKIP):
-    """[(product, date, cache entry or None, *ask)] to fetch: the Times Jumbo solutions
+    """[(product, date, cache entry or None, *ask)] to fetch: the dates a room asked for (REQUESTS); the
+    editions printing the solutions of filed puzzles with no answers (gale_solutions.wanted), filed
+    dates included; the Times Jumbo solutions
     (gale_jumbo.solution_days); the Times' in next_up order past its first `skip` rows (wanted, not staged, set aside
     or gone from Gale); then the Sunday papers' (gale_inbox.sunday_wanted); then the Times Jumbos
     (gale_jumbo.wanted); then, with fewer
@@ -480,6 +482,11 @@ def plan(got, skip=SKIP):
     # the cache is missing or stale, or its document is not yet in `got`.
     # A tagged token (INDA/1995-01-01) is that product's, a Sunday in its Sunday paper (other_of).
     for prod, day in requested_rows():
+        out += want(prod, day, docs, got)
+    # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
+    # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
+    import gale_solutions
+    for prod, day in gale_solutions.wanted():
         out += want(prod, day, docs, got)
     # The Jumbo solutions (a room asked for them, ~1,000 lookups): ahead of the Times' daily backlog,
     # which would take days to reach them. Every Jumbo day of 1997-2014: a solution runs a week or two after its puzzle.

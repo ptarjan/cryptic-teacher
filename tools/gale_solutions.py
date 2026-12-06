@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""The Gale pages that print the answers to puzzles we hold with no answers.
+
+A paper prints a puzzle's solution in a later issue (the next day's; a Saturday prize puzzle's a week or
+a fortnight on). When that edition is not on disk the puzzle stays unanswered, whether or not the
+edition's own puzzle is filed (gale_inbox.other_wanted skips a date whose puzzle is filed). solution_days
+lists those editions' dates, for gale_fetch.plan to fetch ahead of the generic backlog.
+
+    python3 tools/gale_solutions.py     # counts per paper
+"""
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+
+import archive_coverage
+import puzzle_paths
+
+#: series -> Gale product. A Sunday date of the Telegraph is the Sunday Telegraph's (gale_inbox.other_of).
+PRODUCT = {"telegraph": "TGRH", "ftcryptic": "FTHA", "independent": "INDA", "sundaytel": "TGRH",
+           "sundaytimes": "STHA", "times": "TTDA"}
+#: The order the papers are fetched in: the biggest gaps first.
+ORDER = ["telegraph", "ftcryptic", "independent", "sundaytel", "sundaytimes", "times"]
+#: Measured from the solutions the readers took (2026-12-06 gap audit): days from a puzzle to its printed solution.
+SATURDAY_LAGS = {"telegraph": (2, 9), "independent": (7,), "ftcryptic": (7, 14), "times": (2,)}
+
+
+def lags(series, day):
+    """The day offsets at which `series`' puzzle of `day` may have its solution printed: the next day's
+    issue; a Saturday's the week or fortnight after (the Monday for the dailies); the Sunday papers' a week
+    after; the FT's prize puzzle of 2000-10 a fortnight on."""
+    if series in ("sundaytel", "sundaytimes"):
+        return (7,)
+    if day.weekday() == 5:
+        return SATURDAY_LAGS[series]
+    out = (1,)
+    if series == "ftcryptic" and day.year >= 2000:
+        out += (14,)
+    return out
+
+
+def unsolved(series):
+    """[date] of each filed puzzle of `series` with a light that has no answer. Each file's date and flag
+    are kept in STATE against its mtime and size, so a run re-reads only the files that changed."""
+    tree = hashlib.sha1(str(Path(__file__).resolve().parent.parent).encode()).hexdigest()[:8]
+    cache_path = archive_coverage.STATE / f"unsolved-{series}-{tree}.json"
+    try:
+        cache = json.loads(cache_path.read_text())
+    except (OSError, ValueError):
+        cache = {}
+    fresh, out = {}, []
+    for path in puzzle_paths.puzzle_files(series):
+        try:
+            st = path.stat()
+        except OSError:
+            continue
+        rel, stamp = f"{path.parent.name}/{path.name}", [st.st_mtime_ns, st.st_size]
+        hit = cache.get(rel)
+        if hit and hit[:2] == stamp:
+            date, bare = hit[2], hit[3]
+        else:
+            try:
+                p = json.loads(path.read_text())
+            except (OSError, ValueError):
+                continue
+            date, bare = p.get("date"), not all(e.get("solution") for e in p.get("entries") or ())
+        fresh[rel] = stamp + [date, bare]
+        if date and bare:
+            out.append(date)
+    if fresh != cache:
+        try:
+            archive_coverage.STATE.mkdir(parents=True, exist_ok=True)
+            tmp = cache_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(fresh))
+            os.replace(tmp, cache_path)
+        except OSError:
+            pass
+    return sorted(out)
+
+
+def solution_days(laid, today=None, item_of=None, years=None):
+    """[(product, date)] of each edition that prints the solution of a filed puzzle with no answers, not
+    in `laid` (the EDITIONS manifest's "<item>/<date>" keys), in ORDER and date order, once each.
+    `item_of(prod, day)` the edition item the date is laid under (gale_inbox's); `years(prod, day)` the years Gale holds."""
+    today = today or datetime.datetime.now().astimezone().date()
+    seen, out = set(), []
+    for series in ORDER:
+        prod = PRODUCT[series]
+        for d in unsolved(series):
+            day = datetime.date.fromisoformat(d)
+            for lag in lags(series, day):
+                sol = day + datetime.timedelta(days=lag)
+                if sol > today or (prod, sol) in seen or sol.year not in years(prod, sol):
+                    continue
+                seen.add((prod, sol))
+                if f"{item_of(prod, sol)}/{sol.isoformat()}" not in laid:
+                    out.append((prod, sol))
+    return out
+
+
+def wanted(today=None):
+    """solution_days against the editions gale_inbox has laid out."""
+    import gale_inbox
+
+    def item(prod, day):
+        return (gale_inbox.ITEM if prod == "TTDA" else gale_inbox.other_of(prod, day).item).format(day.year)
+
+    def years(prod, day):
+        return gale_inbox.YEARS if prod == "TTDA" else gale_inbox.other_of(prod, day).years
+
+    return solution_days(set(gale_inbox.editions()), today, item, years)
+
+
+def main():
+    import collections
+    rows = wanted()
+    print(len(rows), dict(collections.Counter(p for p, _ in rows)))
+
+
+if __name__ == "__main__":
+    main()

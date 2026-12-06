@@ -178,6 +178,18 @@ check("a fetched page is its date's edition, its match what the download knew", 
       ((fd / "leaf_0000.jpg").exists(), _src[0]["how"], _src[0]["docId"], _src[0]["cited"],
        g.cryptic_cited(_src[0])))
 check("and it counts as staged", True, D(1988, 1, 14) in g.staged_matches())
+# A page laid out over a date already on disk is merged in: the edition's leaves and sources stay.
+_before = sorted(p.name for p in fd.iterdir())
+g.lay_out_fetched(D(1988, 1, 14), "IF0501710450", _pdf.getvalue(),
+                  {"doc": "IF0501710450", "title": "Solution to Puzzle No 17,564", "page": 19}, cache)
+_docs = sorted(s["docId"] for f in fd.glob("sources-*.json") for s in json.loads(f.read_text()))
+_pg = json.loads((fd / "pages.json").read_text())
+check("a second page for a laid date is merged, the first kept", (["IF0501710449", "IF0501710450"], 2, True, True),
+      (_docs, _pg["leaves"], all(n in sorted(p.name for p in fd.iterdir()) for n in _before),
+       (fd / "leaf_0001.jpg").exists()))
+g.lay_out_fetched(D(1988, 1, 14), "IF0501710450", _pdf.getvalue(),
+                  {"doc": "IF0501710450", "title": "Solution to Puzzle No 17,564", "page": 19}, cache)
+check("the same document again changes nothing", 2, json.loads((fd / "pages.json").read_text())["leaves"])
 shutil.rmtree(fd)
 
 # Another paper's fetched page is laid out under its own item, its link

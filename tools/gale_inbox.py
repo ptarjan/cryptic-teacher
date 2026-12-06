@@ -520,11 +520,37 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA"):
         "crossword_pages": leaves, "url": url}, indent=1))
     (tmp / f"sources-{hashlib.sha256(data).hexdigest()[:16]}.json").write_text(json.dumps([m], indent=1))
     if d.exists():
-        shutil.rmtree(d)
+        merge_edition(d, tmp, m)
+        shutil.rmtree(work)
+        return d
     tmp.rename(d)
     work.rmdir()
     note_edition(d, [m])
     return d
+
+
+def merge_edition(d, tmp, m):
+    """Add the page laid out in `tmp` (its source `m`) to the edition `d` already on disk, which is never
+    replaced or emptied: its leaves, its pages.json entries and its source files stay, the new leaves are
+    numbered after them. A page whose document `d` already holds is left out. Each file is written whole
+    (a temp name, then a rename), pages.json last."""
+    have = json.loads((d / "pages.json").read_text()) if (d / "pages.json").exists() else {}
+    held = {s.get("docId") for f in d.glob("sources-*.json") for s in json.loads(f.read_text())}
+    if m["docId"] in held:
+        return
+    start = max([int(p.stem.split("_")[1]) for p in d.glob("leaf_*.jpg")] + [-1]) + 1
+    new = json.loads((tmp / "pages.json").read_text())
+    leaves = []
+    for leaf in new["crossword_pages"]:
+        at = start + len(leaves)
+        os.replace(tmp / f"leaf_{leaf['leaf']:04d}.jpg", d / f"leaf_{at:04d}.jpg")
+        leaves.append({**leaf, "leaf": at})
+    src = next(tmp.glob("sources-*.json"))
+    os.replace(src, d / src.name)
+    merged = {**new, **have, "leaves": start + len(leaves), "crossword_pages": [*have.get("crossword_pages", []), *leaves]}
+    (d / ".pages.json.part").write_text(json.dumps(merged, indent=1))
+    os.replace(d / ".pages.json.part", d / "pages.json")
+    note_edition(d, [*(editions().get(f"{d.parent.name}/{d.name}", {}).get("sources") or []), m])
 
 
 def note_edition(d, sources=None):
