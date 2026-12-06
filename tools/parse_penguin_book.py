@@ -185,7 +185,7 @@ SEE_REFERENCE_RE = re.compile(
 LEADING_NUMBER_RE = re.compile(
     r"^(\d{1,2}(?:\s*(?:[,&]|\band\b)\s*\d{1,2})*)"
     r"(?:\s*(?:Across|Down|Ac|Dn)\b\.?)?"
-    r"\s*\.?\s+(?=[A-Za-z(\"'‘]|\.{3}|…)")
+    r"\s*\.?\s+(?=[A-Za-z(\"'‘“]|\.{3}|…)")
 
 # A dotted number whose digits the OCR lost outright, leaving the printed dot
 # behind (". Partly open a container (4)"). The number is gone and is never
@@ -222,10 +222,21 @@ EDGE_MARK_NUMBER_RE = re.compile(r"^[^\w\s(\"\u201c\u2018.]{1,2}\s*(?=\d{1,2}\s+
 LOST_CLOSE_COUNT_RE = re.compile(r"\((\d{1,2}(?:\s?[,\-]\s?\d{1,2})*)\s*$")
 
 
+# A mark the OCR set between a clue number and its words ("26 = Sailor boy",
+# "27 __Boisterous party", "28 _\u201c~Part of", "24 \u00abFreely"): a rule of the
+# page, not a word. A bar before a lower-case word is the capital I it was
+# read for ("27 | use 19 across"); before any other it is a mark.
+MARK_AFTER_NUMBER_RE = re.compile(
+    r"^(?P<num>\d{1,2}(?:\s*[,&]\s*\d{1,2})*)\s+"
+    r"(?:(?P<bar>\|)(?=\s*[a-z])|[=_\u00ab\u00bb~\u2022*|]+[\u201c\u201d]?[=_\u00ab\u00bb~\u2022*]*)"
+    r"\s*(?=[A-Za-z\u201c\u2018\"'(])")
+
+
 def restore_edges(line: str) -> str:
     """`line` without the edge mark before its clue number, and with a count
     that lost its closing bracket written back as "(n)"."""
     line = EDGE_MARK_NUMBER_RE.sub("", line)
+    line = MARK_AFTER_NUMBER_RE.sub(lambda m: m["num"] + (" I " if m["bar"] else " "), line)
     # tidy_ocr_clues turns a "{" into "(": a bracket that opens before a clue
     # number and is never closed on its line is the same edge mark.
     if line.startswith("(") and line.count("(") > line.count(")"):
