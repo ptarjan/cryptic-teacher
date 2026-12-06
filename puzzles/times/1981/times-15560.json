@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "CATHEDRAL",
    "1-down": "CECIL",
@@ -49,6 +49,9 @@
    "28-across": "PENITENCE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,57 @@
     "text": "See about the cooking fat rejected by a church establishment",
     "enumeration": "9"
    },
-   "solution": "CATHEDRAL"
+   "solution": "CATHEDRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church establishment",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See about",
+       "at": 0,
+       "gives": "CA",
+       "note": "look at the word 'about' and use its short form: circa, meaning about, is abbreviated CA"
+      },
+      {
+       "words": "the",
+       "at": 10,
+       "gives": "THE"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 26,
+         "note": "something rejected is sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cooking fat",
+         "at": 14,
+         "gives": "LARD",
+         "note": "lard is pig fat used for frying and pastry"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must look into a complaint that a church institution has turned away its frying fat.",
+     "definitionFit": "It is the principal place of worship of a diocese, where the bishop has a throne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +129,41 @@
     "text": "Name this French student",
     "enumeration": "5"
    },
-   "solution": "CECIL"
+   "solution": "CECIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "this French",
+       "at": 5,
+       "gives": "CECI",
+       "note": "ceci is the French pronoun meaning this"
+      },
+      {
+       "words": "student",
+       "at": 17,
+       "gives": "L",
+       "note": "L stands for learner, as on British learner drivers' plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to identify a young scholar from France.",
+     "definitionFit": "It is a male first name, and the family name of the Marquesses of Salisbury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +177,57 @@
     "text": "Libel Benito, 'upholding revolutionary art",
     "enumeration": "7"
    },
-   "solution": "TRADUCE"
+   "solution": "TRADUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Libel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "upholding",
+       "at": 15,
+       "note": "to uphold is to support from beneath, so in a down answer one piece stands below another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 25,
+         "note": "a revolution is a turning round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "Benito",
+       "at": 6,
+       "gives": "DUCE",
+       "note": "Benito Mussolini took the title Il Duce, the leader"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to defame Mussolini for championing radical painting.",
+     "definitionFit": "Both verbs mean to damage someone's reputation by false statements."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +241,41 @@
     "text": "Bringing out a note-case",
     "enumeration": "9"
    },
-   "solution": "EVOCATIVE"
+   "solution": "EVOCATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bringing out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a note",
+       "at": 13,
+       "gives": "E",
+       "note": "E is one of the seven musical notes"
+      },
+      {
+       "words": "case",
+       "at": 20,
+       "gives": "VOCATIVE",
+       "note": "the vocative is the grammatical case used when addressing someone, as in Latin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a wallet from a pocket.",
+     "definitionFit": "Something that calls forth memories or feelings draws them from us."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +289,41 @@
     "text": "Support for cue to speech- 1660's big event",
     "enumeration": "11"
    },
-   "solution": "RESTORATION"
+   "solution": "RESTORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1660's big event",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support for cue",
+       "at": 0,
+       "gives": "REST",
+       "note": "in snooker and billiards a rest holds up the cue for a long shot"
+      },
+      {
+       "words": "speech",
+       "at": 19,
+       "gives": "ORATION",
+       "note": "an oration is a formal speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is helped with a prompt, on some historic occasion of the seventeenth century.",
+     "definitionFit": "In that year Charles II returned and the English monarchy was re-established."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cue"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +337,50 @@
     "text": "One whose pound is empty",
     "enumeration": "3"
    },
-   "solution": "LOB"
+   "solution": "LOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whose pound is empty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 16,
+       "note": "what the thing is gives its state inside, so the one piece fills the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pound",
+       "at": 10,
+       "gives": "LB",
+       "note": "lb is the abbreviation for the pound weight"
+      },
+      {
+       "words": "empty",
+       "at": 19,
+       "gives": "O",
+       "note": "what is empty holds nothing, and nothing is written O"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody has no money, or perhaps owns a dog pound with no strays.",
+     "walkthrough": "The pound (LB) has nothing (O) in it. The whole clue also points to the old phrase 'Lob's pound', meaning a prison.",
+     "definitionFit": "The old slang phrase for a jail calls it this clownish fellow's pound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,6 +393,49 @@
    "clue": {
     "text": "Body training in order for one in the Race of Man",
     "enumeration": "5"
+   },
+   "solution": "BIPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one in the Race of Man",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "pick": 1,
+       "note": "one thing being in another means it is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 17,
+       "gives": "BID",
+       "note": "to order someone to do something is to bid them do it"
+      },
+      {
+       "words": "Body training",
+       "at": 0,
+       "gives": "PE",
+       "note": "PE is physical education, the school exercise lesson"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete gets fit for a great race on the Isle of Man.",
+     "definitionFit": "Humans walk on two feet, so any member of the human race is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Race"
+    }
    }
   },
   {
@@ -158,6 +449,43 @@
    "clue": {
     "text": "Heard report of dope",
     "enumeration": "5"
+   },
+   "solution": "BHANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dope",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BHANG",
+     "indicators": [
+      {
+       "text": "Heard",
+       "at": 0,
+       "note": "something heard is taken by its sound, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "report",
+       "at": 6,
+       "gives": "BANG",
+       "note": "the report of a gun is a bang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got word of illegal drugs.",
+     "definitionFit": "It is a form of cannabis eaten, drunk or smoked in India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
    }
   },
   {
@@ -172,7 +500,33 @@
     "text": "\" Deeper than did ever sound\" (Tempest)",
     "enumeration": "7"
    },
-   "solution": "PLUMMET"
+   "solution": "PLUMMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deeper than did ever sound\" (Tempest)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deeper than did ever sound\" (Tempest)",
+       "at": 2,
+       "note": "Shakespeare's Prospero vows to drown his book, but a word is missing after 'ever': a weighted line that measures ('sounds') the depth of water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the word left out of Prospero's line, a lead weight for measuring depth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +540,64 @@
     "text": "How doctor sorted out sign- \" Dead \"\" (nothing in it)",
     "enumeration": "9"
    },
-   "solution": "DIAGNOSED"
+   "solution": "DIAGNOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How doctor sorted out sign- \" Dead \"\" (nothing in it)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 47,
+       "note": "something in it is placed inside what has been made"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sorted out",
+         "at": 11,
+         "note": "to sort things out is to put them into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sign",
+         "at": 22,
+         "note": "taken as written"
+        },
+        {
+         "words": "Dead",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 39,
+       "gives": "O",
+       "note": "nothing is zero, written O"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A physician works out what a symptom means and declares the patient dead.",
+     "definitionFit": "A physician who interprets a symptom has identified the condition, as the whole clue describes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +611,49 @@
     "text": "Charles catches me in French Alps perhaps ?",
     "enumeration": "7"
    },
-   "solution": "CHAMOIS"
+   "solution": "CHAMOIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alps perhaps",
+      "at": 29,
+      "note": "read as 'one possibly seen in the Alps': the place stands for an animal that lives there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "catches",
+       "at": 8,
+       "note": "to catch something is to hold it, so one piece closes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Charles",
+       "at": 0,
+       "gives": "CHAS",
+       "note": "Chas is a common short form of the name"
+      },
+      {
+       "words": "me in French",
+       "at": 16,
+       "gives": "MOI",
+       "note": "moi is the French word for me"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charles comes upon the speaker somewhere in the mountains of France.",
+     "definitionFit": "This nimble goat-antelope lives on high European mountains, so a visitor there may see one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +667,59 @@
     "text": "Well done, lass ! we hear you are in a brilliant display",
     "enumeration": "7"
    },
-   "solution": "BRAVURA"
+   "solution": "BRAVURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brilliant display",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one thing being in another means it is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Well done, lass",
+       "at": 0,
+       "gives": "BRAVA",
+       "note": "brava is the Italian shout of praise for a female performer"
+      },
+      {
+       "op": "homophone",
+       "spelt": "UR",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 18,
+         "note": "what we hear is taken by its sound, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you are",
+         "at": 26,
+         "note": "the two words said together sound like the names of two letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is congratulated on her part in a dazzling show.",
+     "definitionFit": "It is showy skill in performance, especially a musician's dazzling technique."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +733,29 @@
     "text": "Girl in hermits' cells",
     "enumeration": "5"
    },
-   "solution": "LAURA"
+   "solution": "LAURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "a female first name, the one Petrarch's sonnets were written to"
+     },
+     {
+      "text": "hermits' cells",
+      "at": 8,
+      "meaning": "in the early Church, a group of separate huts whose monks shared one superior"
+     }
+    ],
+    "explanation": {
+     "surface": "A young woman is found, scandalously, where monks live alone.",
+     "definitionFit": "It is a woman's name, and also a cluster of recluses' dwellings in early Christian monasticism."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +769,31 @@
     "text": "Irish Protestant from the Free State ?",
     "enumeration": "9"
    },
-   "solution": "ORANGEMAN"
+   "solution": "ORANGEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish Protestant",
+      "at": 0,
+      "meaning": "a member of a Unionist society named after King William III"
+     },
+     {
+      "text": "from the Free State",
+      "at": 17,
+      "meaning": "someone who comes from the South African province with a fruity first word, not from the Irish Free State"
+     }
+    ],
+    "explanation": {
+     "surface": "A Protestant hails from the Irish Free State, the independent Ireland of the 1920s.",
+     "definitionFit": "He belongs to Ulster's Protestant order; whimsically, he could also be a male native of a former South African province."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +813,29 @@
      }
     ]
    },
-   "solution": "ANGLOINDIAN"
+   "solution": "ANGLOINDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blighty-what a word",
+      "at": 0,
+      "meaning": "Blighty, soldiers' slang for Britain, came from Hindustani through the British in the Raj, so this is the kind of word it is"
+     },
+     {
+      "text": "a sahib of long standing",
+      "at": 24,
+      "meaning": "a Briton who had lived for years under the Raj, addressed as sahib"
+     }
+    ],
+    "explanation": {
+     "surface": "An old colonial hand greets the name of home with feeling.",
+     "definitionFit": "The term labels words English borrowed in the Raj, and Britons who spent their careers there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +849,45 @@
     "text": "Mum's beastly with money, it's said",
     "enumeration": "3"
    },
-   "solution": "DOE"
+   "solution": "DOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mum's beastly",
+      "at": 0,
+      "note": "read as 'a mum who is a beast': a mother among the animals"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DOE",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 26,
+       "note": "what is said is taken by its sound, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 19,
+       "gives": "DOUGH",
+       "note": "dough is slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip has it that Mother is mean about cash.",
+     "definitionFit": "A female deer or rabbit can be a mother and is certainly an animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,6 +900,34 @@
    "clue": {
     "text": "Autocrats in their city offices ?",
     "enumeration": "9"
+   },
+   "solution": "DICTATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Autocrats in their city offices",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Autocrats in their city offices",
+       "at": 0,
+       "note": "absolute rulers, and also bosses at work who speak their letters for a secretary to type"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tyrannical bosses rule over their staff in London's financial district.",
+     "definitionFit": "Absolute rulers share their name with executives who speak letters aloud for a typist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -303,7 +942,58 @@
     "text": "Begins oddly in east with soothsayer imprisoned",
     "enumeration": "11"
    },
-   "solution": "INAUGURATES"
+   "solution": "INAUGURATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Begins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprisoned",
+       "at": 37,
+       "note": "something imprisoned is shut up inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 7,
+         "note": "done oddly means out of the usual way, so letters fall in a strange order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in east",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "soothsayer",
+       "at": 26,
+       "gives": "AUGUR",
+       "note": "an augur was a Roman priest who read omens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something starts strangely in the Orient, with a prophet thrown into jail.",
+     "definitionFit": "Someone who formally opens or starts a scheme does this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +1007,48 @@
     "text": "Holding back and following among the others",
     "enumeration": "9"
    },
-   "solution": "RESTRAINT"
+   "solution": "RESTRAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holding back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 27,
+       "note": "to be among things is to be in the middle of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the others",
+       "at": 33,
+       "gives": "REST",
+       "note": "the others are the rest"
+      },
+      {
+       "words": "following",
+       "at": 17,
+       "gives": "TRAIN",
+       "note": "a train is a body of followers or attendants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy person hangs behind and trails along in a group.",
+     "definitionFit": "Both are the act of keeping someone or oneself in check."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +1062,42 @@
     "text": "They come to strip, changing for the contest",
     "enumeration": "11"
    },
-   "solution": "COMPETITORS"
+   "solution": "COMPETITORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They come to strip, changing for the contest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 20,
+       "note": "to change is to take a new form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "come to strip",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Athletes arrive and undress in the changing room before the match.",
+     "definitionFit": "Sports players taking part in an event get into their kit first, so the whole clue describes them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "changing"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +1111,29 @@
     "text": "Act or dance ?",
     "enumeration": "7"
    },
-   "solution": "MEASURE"
+   "solution": "MEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act",
+      "at": 0,
+      "meaning": "a law or step taken to achieve something, as by Parliament"
+     },
+     {
+      "text": "dance",
+      "at": 7,
+      "meaning": "a stately set of steps, as in the phrase 'tread a ...'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A statute or legislative step goes by this name, and so does an old stately set of steps to music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1147,28 @@
     "text": "Leg-guard for horse",
     "enumeration": "3"
    },
-   "solution": "PAD"
+   "solution": "PAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leg-guard",
+      "at": 0,
+      "meaning": "the cushioned protection a cricketer straps below the knee"
+     },
+     {
+      "text": "horse",
+      "at": 14,
+      "meaning": "an old word for an easy-paced mount for the road"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A batsman straps one to each shin in cricket, and the word is also an old name for a slow riding animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +1182,29 @@
     "text": "It enables retired worker to reside here abroad",
     "enumeration": "7"
    },
-   "solution": "PENSION"
+   "solution": "PENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It enables retired worker",
+      "at": 0,
+      "meaning": "the regular income that supports someone who has stopped work"
+     },
+     {
+      "text": "reside here abroad",
+      "at": 29,
+      "meaning": "a place to stay on the Continent: a boarding house in France, say"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who has stopped work can afford to settle overseas.",
+     "definitionFit": "It is the income of a former employee, and the French word for a boarding house."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1218,46 @@
     "text": "Greek leader in silver, a statue at Thebes",
     "enumeration": "9"
    },
-   "solution": "AGAMEMNON"
+   "solution": "AGAMEMNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silver",
+       "at": 16,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "a",
+       "at": 24
+      },
+      {
+       "words": "statue at Thebes",
+       "at": 26,
+       "gives": "MEMNON",
+       "note": "the Colossi of Memnon are giant stone figures at Thebes in Egypt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statesman of Athens is cast in precious metal as a monument.",
+     "walkthrough": "The Thebes here is the Egyptian one, not the Greek city the surface suggests.",
+     "definitionFit": "He was the king of Mycenae who commanded the army against Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Thebes"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1271,46 @@
     "text": "Leave river at last",
     "enumeration": "5"
    },
-   "solution": "EXEAT"
+   "solution": "EXEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "last",
+       "at": 15,
+       "note": "coming last means standing at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 6,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "at",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finally moves away from the waterside.",
+     "definitionFit": "It is formal permission for a pupil to be absent from a British boarding school or college."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1324,39 @@
     "text": "Organized church at home on the range",
     "enumeration": "5"
    },
-   "solution": "RANCH"
+   "solution": "RANCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home on the range",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Organized",
+       "at": 0,
+       "gives": "RAN",
+       "note": "someone who organized an event ran it"
+      },
+      {
+       "words": "church",
+       "at": 10,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cowboys hold religious services out on the prairie.",
+     "definitionFit": "A cattle farm is where a cowboy lives, as in the old song of the American West."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1370,30 @@
     "text": "Way to finish a hole — might make putting harder ?",
     "enumeration": "5"
    },
-   "solution": "HALVE"
+   "solution": "HALVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way to finish a hole",
+      "at": 0,
+      "meaning": "in golf match play, to take the same number of strokes as your opponent"
+     },
+     {
+      "text": "might make putting harder",
+      "at": 23,
+      "meaning": "to cut the hole to 50 per cent of its size would leave the golfer a smaller target"
+     }
+    ],
+    "explanation": {
+     "surface": "A golfer wonders how to complete a tricky green.",
+     "definitionFit": "Golfers do this when they tie a hole; done to its width, it would leave a smaller target."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1407,63 @@
     "text": "By endless work advanced to become rich",
     "enumeration": "7"
    },
-   "solution": "OPULENT"
+   "solution": "OPULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rich",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "By",
+       "at": 0,
+       "note": "being by something is being next to it, so two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 3,
+         "note": "having no end means the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work",
+         "at": 11,
+         "gives": "OPUS",
+         "note": "an opus is a musical or literary work"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "advanced",
+       "at": 16,
+       "gives": "LENT",
+       "note": "money that is advanced is lent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone toiled without rest and rose to wealth.",
+     "definitionFit": "Both describe someone wealthy or something lavish."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "advanced"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1477,35 @@
     "text": "A washer may need it, and vice versa",
     "enumeration": "3"
    },
-   "solution": "TAP"
+   "solution": "TAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A washer may need it, and vice versa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A washer may need it, and vice versa",
+       "at": 0,
+       "note": "a person washing needs this for water, and this in turn needs the other kind of washer, the rubber ring that stops drips"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two things in a laundry depend on each other.",
+     "definitionFit": "Someone washing turns it on for water, and the fitting itself needs a rubber ring to stop leaks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "washer"
+    }
+   }
   },
   {
    "number": 26,
@@ -471,7 +1519,34 @@
     "text": "What's in a name ? This, for a start",
     "enumeration": "7"
    },
-   "solution": "INITIAL"
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's in a name ? This, for a start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's in a name ? This, for a start",
+       "at": 0,
+       "note": "Juliet's question is taken literally: the thing wanted is found at the beginning of a name, and 'for a start' means both 'firstly' and 'as a beginning'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Juliet's famous question gets the beginning of an answer.",
+     "definitionFit": "It is the first letter of a person's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -485,7 +1560,30 @@
     "text": "Fish tested for freshness ?",
     "enumeration": "5"
    },
-   "solution": "SMELT"
+   "solution": "SMELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a small silvery relative of the salmon"
+     },
+     {
+      "text": "tested for freshness",
+      "at": 5,
+      "meaning": "sniffed, as a cook might check whether food has gone off"
+     }
+    ],
+    "explanation": {
+     "surface": "A fishmonger checks whether the catch has gone off.",
+     "definitionFit": "It is a small food species, and the past tense of using the nose, which is how food is checked."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -499,7 +1597,59 @@
     "text": "Contrition of one X captured by coppers",
     "enumeration": "9"
    },
-   "solution": "PENITENCE"
+   "solution": "PENITENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured by",
+       "at": 20,
+       "note": "something captured is held inside its captor"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coppers",
+       "at": 32,
+       "gives": "PENCE",
+       "note": "British pennies are called coppers, after the metal"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "X",
+         "at": 18,
+         "gives": "TEN",
+         "note": "the Roman numeral X is ten, here spelt out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unnamed crook caught by the police is full of remorse.",
+     "definitionFit": "Both mean sorrow for one's sins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coppers"
+    }
+   }
   }
  ]
 }
