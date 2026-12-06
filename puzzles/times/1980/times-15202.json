@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "ASTRONOMICAL",
    "1-down": "ATHLETE",
@@ -46,6 +46,9 @@
    "26-across": "DELICATESSEN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,45 @@
     "text": "Like the delight of a gourmet losing his head-enormous !",
     "enumeration": "12"
    },
-   "solution": "ASTRONOMICAL"
+   "solution": "ASTRONOMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enormous",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing his head",
+       "at": 30,
+       "note": "the head of a word is its opening letter, so that letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Like the delight of a gourmet",
+       "at": 0,
+       "gives": "GASTRONOMICAL",
+       "note": "a gourmet delights in fine food, so such pleasures are gastronomical"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A food lover is so carried away that the pleasure becomes gigantic.",
+     "definitionFit": "Figures as huge as the distances between stars are called this, so it means immensely large."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +114,40 @@
     "text": "The late new-style sportsman",
     "enumeration": "7"
    },
-   "solution": "ATHLETE"
+   "solution": "ATHLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sportsman",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new-style",
+       "at": 9,
+       "note": "a new style means a fresh arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The late",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead man who played in a modern way is remembered.",
+     "definitionFit": "A runner or jumper, for example, competes in physical contests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,10 +158,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "One drinking to a Dower?",
+    "text": "One drinking to a flower?",
     "enumeration": "7"
    },
-   "solution": "TOASTER"
+   "solution": "TOASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One drinking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 13,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "words": "a flower",
+       "at": 16,
+       "gives": "ASTER",
+       "note": "an aster is a garden flower like a daisy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises a glass to a bloom.",
+     "definitionFit": "Someone who raises a glass in honour of a person drinks their health."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,6 +208,29 @@
    "clue": {
     "text": "Watchful. Franciscan",
     "enumeration": "9"
+   },
+   "solution": "OBSERVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watchful",
+      "at": 0,
+      "meaning": "quick to notice things"
+     },
+     {
+      "text": "Franciscan",
+      "at": 10,
+      "meaning": "a friar of the stricter branch of the order of St Francis"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone alert notices everything; the same word names a friar of the branch keeping St Francis's rule strictly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Watchful"
+    }
    }
   },
   {
@@ -114,7 +245,33 @@
     "text": "Jacques' soldier was full of strange ones",
     "enumeration": "5"
    },
-   "solution": "OATHS"
+   "solution": "OATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jacques' soldier was full of strange ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jacques' soldier was full of strange ones",
+       "at": 0,
+       "note": "in As You Like It, Jaques's 'seven ages of man' speech describes the fourth age, a soldier full of strange swear-words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's 'seven ages' speech calls the soldier 'full of strange' swear-words, the missing word here."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ones"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,6 +284,34 @@
    "clue": {
     "text": "Does this palm lack the oil it needs?",
     "enumeration": "7"
+   },
+   "solution": "ITCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this palm lack the oil it needs?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this palm lack the oil it needs?",
+       "at": 0,
+       "note": "the palm is a hand, not a tree, and palm oil is slang for a bribe: how is a greedy hand said to feel?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A palm in this state belongs to someone hungry for money, such as a bribe, once called palm oil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "palm"
+    }
    }
   },
   {
@@ -138,10 +323,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Soldier possibly cats chemical food",
+    "text": "Soldier possibly eats chemical food",
     "enumeration": "7"
    },
-   "solution": "ALIMENT"
+   "solution": "ALIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eats",
+       "at": 17,
+       "note": "to eat something is to take it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldier possibly",
+       "at": 0,
+       "gives": "ANT",
+       "note": "a soldier is one kind of ant"
+      },
+      {
+       "words": "chemical",
+       "at": 22,
+       "gives": "LIME",
+       "note": "lime is calcium oxide, a chemical"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trooper may be dining on artificial rations.",
+     "definitionFit": "A formal word for nourishment, the root of 'alimentary canal'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Soldier"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +381,41 @@
     "text": "She has barred letters from shopkeepers",
     "enumeration": "12"
    },
-   "solution": "HABERDASHERS"
+   "solution": "HABERDASHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shopkeepers",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters",
+       "at": 15,
+       "note": "the words are to be treated merely as a set of letters, to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She has barred",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman refuses to accept any post from tradespeople.",
+     "walkthrough": "'letters' looks like mail, but it tells you to use the letters of SHE HAS BARRED, rearranged.",
+     "definitionFit": "They are traders who sell buttons, ribbons and thread, or menswear in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +429,41 @@
     "text": "Tree-god's stones",
     "enumeration": "7"
    },
-   "solution": "ASHLARS"
+   "solution": "ASHLARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stones",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "ASH",
+       "note": "an ash is a common woodland tree"
+      },
+      {
+       "words": "god's",
+       "at": 5,
+       "gives": "LARS",
+       "note": "a Lar was a Roman household god, here with its possessive S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rocks sacred to a deity of the woods.",
+     "definitionFit": "Squared blocks of masonry used in building walls go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stones"
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +477,49 @@
     "text": "Touchy, having to perform in a hat",
     "enumeration": "7"
    },
-   "solution": "TACTILE"
+   "solution": "TACTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Touchy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one piece sits inside another, as something placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hat",
+       "at": 29,
+       "gives": "TILE",
+       "note": "tile is old slang for a hat"
+      },
+      {
+       "words": "to perform",
+       "at": 15,
+       "gives": "ACT",
+       "note": "to perform on stage is to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensitive performer is annoyed at being made to wear a hat on stage.",
+     "definitionFit": "Read literally as 'to do with touch', the sense of feeling with the fingers, rather than easily offended."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Touchy"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +533,34 @@
     "text": "But no recommendations for drivers",
     "enumeration": "12"
    },
-   "solution": "ENDORSEMENTS"
+   "solution": "ENDORSEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But no recommendations for drivers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But no recommendations for drivers",
+       "at": 0,
+       "note": "the word usually means signs of approval, yet on a British driving licence it means a record of offences"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Normally marks of approval, on a British driving licence they are notes of motoring offences."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "recommendations"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,6 +573,29 @@
    "clue": {
     "text": "Former foreign prince has a commoner's function here",
     "enumeration": "7"
+   },
+   "solution": "ELECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former foreign prince",
+      "at": 0,
+      "meaning": "a German ruler who helped to choose the Holy Roman Emperor"
+     },
+     {
+      "text": "a commoner's function here",
+      "at": 26,
+      "meaning": "in Britain an ordinary citizen has the job of voting for MPs, while peers could not"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "German princes who chose the Holy Roman Emperor bore this title; in Britain it is any ordinary voter at a parliamentary poll."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "function"
+    }
    }
   },
   {
@@ -224,7 +610,53 @@
     "text": "Mine's sent back with last payment",
     "enumeration": "7"
    },
-   "solution": "STIPEND"
+   "solution": "STIPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "payment",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sent back",
+         "at": 7,
+         "note": "something sent back goes in the opposite direction, so it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mine's",
+         "at": 0,
+         "gives": "PITS",
+         "note": "a mine is a pit, here with its possessive S"
+        }
+       ]
+      },
+      {
+       "words": "last",
+       "at": 22,
+       "gives": "END",
+       "note": "the last part of something is its end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "My goods are being returned along with the final instalment.",
+     "definitionFit": "A regular salary, especially a clergyman's, is money paid for work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mine's"
+    }
+   }
   },
   {
    "number": 13,
@@ -235,10 +667,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dull I meeting of physician with auditor",
+    "text": "Dull meeting of physician with auditor",
     "enumeration": "5"
    },
-   "solution": "DREAR"
+   "solution": "DREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meeting of",
+       "at": 5,
+       "note": "two things that meet come together side by side"
+      },
+      {
+       "text": "with",
+       "at": 26,
+       "note": "with puts one part next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "physician",
+       "at": 16,
+       "gives": "DR",
+       "note": "Dr is short for doctor"
+      },
+      {
+       "words": "auditor",
+       "at": 31,
+       "gives": "EAR",
+       "note": "an auditor is literally a hearer, so the organ that hears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor and an accountant have a tedious appointment.",
+     "definitionFit": "A poetic short form of 'dreary', so gloomy and lacking brightness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "auditor"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +730,66 @@
     "text": "Reactionary rubbish a measure per animal!",
     "enumeration": "9"
    },
-   "solution": "ALLIGATOR"
+   "solution": "ALLIGATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reactionary",
+       "at": 0,
+       "note": "a reactionary wants to go backwards, so what follows is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "rubbish",
+         "at": 12,
+         "gives": "ROT",
+         "note": "rot is nonsense or rubbish"
+        },
+        {
+         "words": "a",
+         "at": 20,
+         "gives": "A",
+         "note": "taken as written"
+        },
+        {
+         "words": "measure",
+         "at": 22,
+         "gives": "GILL",
+         "note": "a gill is a quarter of a pint"
+        },
+        {
+         "words": "per",
+         "at": 30,
+         "gives": "A",
+         "note": "per means for each, as 'a' does in 'twice a day'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backward-looking politics hands out a ration of nonsense to every beast.",
+     "walkthrough": "'Reactionary' turns the whole run: ROT, A, GILL and A make ROTAGILLA, then read from the far end.",
+     "definitionFit": "A large American reptile related to the crocodile is one example of a beast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reactionary"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +803,34 @@
     "text": "Sticky glasses?",
     "enumeration": "9"
    },
-   "solution": "LORGNETTE"
+   "solution": "LORGNETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticky glasses?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sticky glasses?",
+       "at": 0,
+       "note": "spectacles with a stick, since they are held up to the eyes by a handle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are spectacles held on a long handle, so they have a stick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sticky"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +844,44 @@
     "text": "Louis takes tram maybe? It gives that impression",
     "enumeration": "9"
    },
-   "solution": "SIMULATOR"
+   "solution": "SIMULATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives that impression",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 17,
+       "note": "maybe suggests other possibilities, so the letters can fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Louis",
+       "at": 0
+      },
+      {
+       "words": "tram",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be travelling by streetcar.",
+     "definitionFit": "A machine that imitates flying or driving gives the illusion of the real thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +895,48 @@
     "text": "Fish on the point of a kind of spike",
     "enumeration": "7"
    },
-   "solution": "MARLINE"
+   "solution": "MARLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a kind of spike",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down entry, one part on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "MARLIN",
+       "note": "a marlin is a large ocean game fish"
+      },
+      {
+       "words": "the point",
+       "at": 8,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A catch has been speared on a sharp prong.",
+     "definitionFit": "A pointed tool for separating strands of rope carries this word before 'spike'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +950,48 @@
     "text": "Garland follows traditions in German rock",
     "enumeration": "7"
    },
-   "solution": "LORELEI"
+   "solution": "LORELEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German rock",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 8,
+       "note": "one part comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "traditions",
+       "at": 16,
+       "gives": "LORE",
+       "note": "lore is a body of traditional knowledge"
+      },
+      {
+       "words": "Garland",
+       "at": 0,
+       "gives": "LEI",
+       "note": "a lei is a Hawaiian garland of flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Judy Garland keeps to the customs of rock music in Germany.",
+     "definitionFit": "A cliff on the Rhine, where a legendary siren lured boatmen to their deaths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +1005,30 @@
     "text": "Just a glass bead, blow it !",
     "enumeration": "5"
    },
-   "solution": "BUGLE"
+   "solution": "BUGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a glass bead",
+      "at": 0,
+      "meaning": "a tube-shaped bead sewn on dresses as decoration"
+     },
+     {
+      "text": "blow it",
+      "at": 19,
+      "meaning": "an instruction about a brass instrument, which a soldier sounds by blowing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word names both a tubular bead sewn on clothes and a brass instrument that one blows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1042,29 @@
     "text": "Changes into -suits",
     "enumeration": "7"
    },
-   "solution": "BECOMES"
+   "solution": "BECOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changes into",
+      "at": 0,
+      "meaning": "turns from one thing to another"
+     },
+     {
+      "text": "suits",
+      "at": 14,
+      "meaning": "looks good on, as a colour or garment may"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To turn from one thing to another, and, of clothing, to look good on someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suits"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1078,58 @@
     "text": "Ship gone to pieces and everything in it",
     "enumeration": "7"
    },
-   "solution": "GALLEON"
+   "solution": "GALLEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 35,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to pieces",
+         "at": 10,
+         "note": "something in pieces is broken up, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "everything",
+       "at": 24,
+       "gives": "ALL",
+       "note": "all means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is wrecked and its whole cargo lost.",
+     "definitionFit": "A large sailing vessel, such as those of the Spanish Armada."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1143,42 @@
     "text": "Red Rum-a possibility for the listener",
     "enumeration": "7"
    },
-   "solution": "EARDRUM"
+   "solution": "EARDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the listener",
+      "at": 22,
+      "note": "a noun is wanted: a thing that serves anyone listening"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibility",
+       "at": 10,
+       "note": "a possibility is one way things may turn out, so the letters may be arranged otherwise"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red Rum-a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio listener hears that the famous racehorse has a chance.",
+     "walkthrough": "Red Rum was a racehorse that won Britain's Grand National three times; the 'a' after the dash joins the name for 'possibility' to rearrange.",
+     "definitionFit": "The membrane that vibrates with sound is what anyone hearing something relies on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rum"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1192,29 @@
     "text": "Means the home of ancient law-makers",
     "enumeration": "5"
    },
-   "solution": "MEDIA"
+   "solution": "MEDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means",
+      "at": 0,
+      "meaning": "a plural noun here: channels or methods by which something is done"
+     },
+     {
+      "text": "the home of ancient law-makers",
+      "at": 6,
+      "meaning": "an ancient land in what is now Iran, whose people's laws, with those of the Persians, proverbially never changed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Channels of communication are means; the Medes, of the unalterable 'law of the Medes and Persians', came from a land of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Means"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1228,53 @@
     "text": "Frenchwoman can put back the engine casing",
     "enumeration": "7"
    },
-   "solution": "NACELLE"
+   "solution": "NACELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the engine casing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 16,
+         "note": "put back means set the other way round, so it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 12,
+         "gives": "CAN",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Frenchwoman",
+       "at": 0,
+       "gives": "ELLE",
+       "note": "elle is French for she"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female mechanic from France is able to refit a motor's cover.",
+     "definitionFit": "The streamlined housing round an aircraft's motor has this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +1288,47 @@
     "text": "The way I ran off, deprived of utterance",
     "enumeration": "7"
    },
-   "solution": "STIFLED"
+   "solution": "STIFLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deprived of utterance",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The way",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is short for street"
+      },
+      {
+       "words": "I",
+       "at": 8,
+       "gives": "I",
+       "note": "taken as written"
+      },
+      {
+       "words": "ran off",
+       "at": 10,
+       "gives": "FLED",
+       "note": "someone who ran off has fled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "My manner of escape left me speechless.",
+     "definitionFit": "Someone smothered or choked off in this way is kept from speaking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1342,59 @@
     "text": "Oriental politician in trial storm",
     "enumeration": "7"
    },
-   "solution": "TEMPEST"
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storm",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 23,
+       "gives": "TEST",
+       "note": "a trial is a test"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Oriental",
+         "at": 0,
+         "gives": "E",
+         "note": "E is short for eastern"
+        },
+        {
+         "words": "politician",
+         "at": 9,
+         "gives": "MP",
+         "note": "an MP is a Member of Parliament"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian statesman's court case causes an uproar.",
+     "definitionFit": "Violent weather with high wind, as in the title of Shakespeare's play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1408,70 @@
     "text": "Needs maybe to consume 51 dainties bought here",
     "enumeration": "12"
    },
-   "solution": "DELICATESSEN"
+   "solution": "DELICATESSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bought here",
+      "at": 35,
+      "note": "the place where such things are sold is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to consume",
+       "at": 12,
+       "note": "to consume is to swallow, so one part takes in others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 6,
+         "note": "maybe suggests other possibilities, so the letters can fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Needs",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "51",
+         "at": 23,
+         "gives": "LI",
+         "note": "LI is fifty-one in Roman numerals"
+        },
+        {
+         "words": "dainties",
+         "at": 26,
+         "gives": "CATES",
+         "note": "cates is an old word for delicacies"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greedy perhaps has to eat dozens of treats from this shop.",
+     "definitionFit": "A shop where fine cheeses and cold meats are purchased."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Needs"
+    }
+   }
   }
  ]
 }
