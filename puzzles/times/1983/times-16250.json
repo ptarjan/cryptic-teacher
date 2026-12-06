@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "THRILLING",
    "3-down": "HOLDYOURHORSES",
@@ -47,6 +47,9 @@
    "10-across": "RURALLY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,6 +72,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GETTHEBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the Twelfth you may",
+      "at": 0,
+      "meaning": "the Twelfth is 12 August, when British grouse shooting starts and a hunter may bag one"
+     },
+     {
+      "text": "be hooted at",
+      "at": 23,
+      "meaning": "to be booed or jeered by an audience"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Twelfth is 12 August, the start of the British grouse-shooting season, so a hunter may bag a grouse then.",
+     "definitionFit": "A shooter on 12 August hopes to bag a grouse, and a performer jeered off the stage suffers the same phrase as slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Twelfth"
+    }
    }
   },
   {
@@ -82,6 +110,43 @@
    "clue": {
     "text": "Right constituents to keep one's seat secure",
     "enumeration": "5"
+   },
+   "solution": "GIRTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to keep one's seat secure",
+      "at": 19,
+      "note": "a description of purpose: the seat is a rider's saddle, and the thing wanted is what holds it on"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "constituents",
+       "at": 6,
+       "note": "constituents are the parts making something up, so the letters are parts to assemble afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Right",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician needs the proper voters in order to stay in Parliament.",
+     "walkthrough": "The seat looks parliamentary, with voters to please, but it is a saddle on a horse.",
+     "definitionFit": "A girth is the strap round a horse's belly that stops the saddle slipping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
    }
   },
   {
@@ -96,7 +161,49 @@
     "text": "Sensational article about burn",
     "enumeration": "9"
    },
-   "solution": "THRILLING"
+   "solution": "THRILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sensational",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 12,
+       "gives": "THING",
+       "note": "an article is an object or thing"
+      },
+      {
+       "words": "burn",
+       "at": 26,
+       "gives": "RILL",
+       "note": "a burn is a Scottish word for a small stream, a rill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper runs a lurid story on a scald.",
+     "walkthrough": "'Burn' is the Scottish stream, not an injury, and 'article' is an object, not a newspaper piece or a grammatical one.",
+     "definitionFit": "Both describe something hugely exciting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "burn"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +214,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Steady on! Stables can do this' for you",
+    "text": "Steady on! Stables can do this for you",
     "enumeration": "4,4,6",
     "separators": [
      {
@@ -120,7 +227,30 @@
      }
     ]
    },
-   "solution": "HOLDYOURHORSES"
+   "solution": "HOLDYOURHORSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steady on!",
+      "at": 0,
+      "meaning": "an appeal to slow down and be patient"
+     },
+     {
+      "text": "Stables can do this for you",
+      "at": 11,
+      "meaning": "a livery yard can keep an owner's animals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom tells somebody to wait, and a livery stable literally keeps its customers' mounts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Steady"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +264,60 @@
     "text": "Refuse to deal with child on bed, say",
     "enumeration": "7"
    },
-   "solution": "BOYCOTT"
+   "solution": "BOYCOTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse to deal with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "in a down answer, what is on something sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "child",
+       "at": 20,
+       "gives": "BOY",
+       "note": "a boy is a male child"
+      },
+      {
+       "op": "homophone",
+       "spelt": "COTT",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 34,
+         "note": "say means spoken, so a word is taken by its sound rather than its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bed",
+         "at": 29,
+         "gives": "COT",
+         "note": "a cot is a small bed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent won't handle a youngster who is up on the mattress.",
+     "definitionFit": "Both mean to shun a firm or person as a protest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +331,60 @@
     "text": "Indian studied, we hear, with southern family",
     "enumeration": "7"
    },
-   "solution": "REDSKIN"
+   "solution": "REDSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "RED",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 16,
+         "note": "what we hear is a sound, so the spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "studied",
+         "at": 7,
+         "gives": "READ",
+         "note": "someone who studied a subject at university read it"
+        }
+       ]
+      },
+      {
+       "words": "southern",
+       "at": 30,
+       "gives": "S"
+      },
+      {
+       "words": "family",
+       "at": 39,
+       "gives": "KIN",
+       "note": "kin are one's family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student from Delhi apparently lodged with people in the south.",
+     "walkthrough": "'Indian' suggests someone from India, but it is the old term for a Native American.",
+     "definitionFit": "A dated and now offensive word for a Native American, formerly called an Indian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indian"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +398,46 @@
     "text": "One thousand very good native troops",
     "enumeration": "4"
    },
-   "solution": "IMPI"
+   "solution": "IMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "native troops",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "thousand",
+       "at": 4,
+       "gives": "M",
+       "note": "the Roman numeral for a thousand is M"
+      },
+      {
+       "words": "very good",
+       "at": 13,
+       "gives": "PI",
+       "note": "pi is short for pious, meaning very good or saintly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thousand excellent local soldiers stand ready.",
+     "definitionFit": "An impi is a body of Zulu warriors, soldiers native to southern Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +451,29 @@
     "text": "It's often associated with main force",
     "enumeration": "5"
    },
-   "solution": "MIGHT"
+   "solution": "MIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's often associated with main",
+      "at": 0,
+      "meaning": "the word paired with main in a set phrase meaning all one's strength"
+     },
+     {
+      "text": "force",
+      "at": 32,
+      "meaning": "strength or power"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'With might and main' is the set phrase for all one's strength, and might alone is power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +487,67 @@
     "text": "Put one's oar in before going under in rising distress",
     "enumeration": "9"
    },
-   "solution": "INTERFERE"
+   "solution": "INTERFERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put one's oar in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going under",
+       "at": 24,
+       "note": "in a down answer, what goes under is placed lower"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 36,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 39,
+         "note": "in a down answer, rising letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "distress",
+         "at": 46,
+         "gives": "FRET",
+         "note": "to fret is to distress or worry"
+        }
+       ]
+      },
+      {
+       "words": "before",
+       "at": 17,
+       "gives": "ERE",
+       "note": "ere is an old word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rower dips a blade just before sinking in mounting panic.",
+     "walkthrough": "'Rising' turns FRET into TERF, and 'going under' puts ERE at the bottom of this down answer.",
+     "definitionFit": "The idiom means to meddle in other people's business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "oar"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,7 +571,46 @@
      }
     ]
    },
-   "solution": "CASTLESINSPAIN"
+   "solution": "CASTLESINSPAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daydreams",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 11,
+       "note": "involved can mean complicated or tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Specialist",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "Ann's",
+       "at": 25,
+       "gives": "ANNS",
+       "note": "taken as written, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A psychiatrist takes part in a patient's idle fantasies.",
+     "definitionFit": "Like castles in the air, these are fanciful visions unlikely to come true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +624,47 @@
     "text": "After sport, meeting in the country",
     "enumeration": "7"
    },
-   "solution": "RURALLY"
+   "solution": "RURALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the country",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one part comes later than another, which sets their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sport",
+       "at": 6,
+       "gives": "RU",
+       "note": "RU is the abbreviation for rugby union"
+      },
+      {
+       "words": "meeting",
+       "at": 13,
+       "gives": "RALLY",
+       "note": "a rally is a mass meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the game is over, people gather somewhere out of town.",
+     "definitionFit": "Something done rurally is done in a countryside manner or setting, away from towns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +678,30 @@
     "text": "Moving air, the piece played",
     "enumeration": "7"
    },
-   "solution": "DRAUGHT"
+   "solution": "DRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving air",
+      "at": 0,
+      "meaning": "a current of wind felt in a room"
+     },
+     {
+      "text": "the piece played",
+      "at": 12,
+      "meaning": "a flat round counter in the British board game Americans call checkers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests emotional music, with 'air' a tune and 'piece' a composition; here one is wind and the other a board-game counter.",
+     "definitionFit": "A cold current through a room is a draught, and so is a counter in the board game known in America as checkers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +715,42 @@
     "text": "Plant a shrub, pop",
     "enumeration": "9"
    },
-   "solution": "HOLLYHOCK"
+   "solution": "HOLLYHOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a shrub",
+       "at": 6,
+       "gives": "HOLLY",
+       "note": "holly is a prickly evergreen shrub"
+      },
+      {
+       "words": "pop",
+       "at": 15,
+       "gives": "HOCK",
+       "note": "to pop something is British slang for pawning it, putting it in hock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells Dad to put a bush in the garden.",
+     "walkthrough": "'Plant' looks like an instruction and 'pop' like a father; the one is a noun, the other the old slang verb meaning to pawn.",
+     "definitionFit": "A hollyhock is a tall garden flower of the mallow family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pop"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +764,40 @@
     "text": "I give instruction on reeling in trout",
     "enumeration": "5"
    },
-   "solution": "TUTOR"
+   "solution": "TUTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I give instruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "on reeling in",
+       "at": 19,
+       "note": "reeling is staggering about, so the letters lurch into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trout",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angling coach teaches people how to land a fish.",
+     "definitionFit": "A tutor is a teacher, who could say this of their own job."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reeling"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +811,58 @@
     "text": "Vale of Arcady's first stamp for all to see",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 17,
+         "note": "only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Arcady's",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "stamp",
+       "at": 23,
+       "gives": "DIE",
+       "note": "a die is a stamp for impressing a design on metal"
+      },
+      {
+       "words": "for all to see",
+       "at": 29,
+       "gives": "U",
+       "note": "U is the British film certificate meaning suitable for everyone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pastoral valley issues its earliest postage stamp, on public display.",
+     "walkthrough": "'Vale' looks like a valley in idyllic Arcady, but it is the Latin word of farewell.",
+     "definitionFit": "Vale is Latin for farewell, which is what the French word says too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Vale"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,6 +875,31 @@
    "clue": {
     "text": "One shot by mariner, seldom by golfers",
     "enumeration": "9"
+   },
+   "solution": "ALBATROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One shot by mariner",
+      "at": 0,
+      "meaning": "the bird killed with a crossbow in Coleridge's Rime of the Ancient Mariner"
+     },
+     {
+      "text": "seldom by golfers",
+      "at": 21,
+      "meaning": "a very rare golf score on a hole, three strokes under par"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'One shot' carries over to the second half: for golfers the rare thing shot is a score of three under par.",
+     "definitionFit": "Coleridge's Ancient Mariner shoots an albatross, and in golf the name belongs to the rare feat of three under par."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -311,7 +914,56 @@
     "text": "Fruit with strong flavour 22's country exports initially",
     "enumeration": "9"
    },
-   "solution": "TANGERINE"
+   "solution": "TANGERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "strong flavour",
+       "at": 11,
+       "gives": "TANG",
+       "note": "a tang is a sharp, strong taste"
+      },
+      {
+       "words": "22's country",
+       "at": 26,
+       "gives": "ERIN",
+       "note": "the answer at 22 is also a nickname for an Irishman, and Erin is a poetic name for Ireland"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 47,
+         "note": "only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exports",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharp-tasting crop is the first thing a certain nation sells abroad.",
+     "definitionFit": "A tangerine is a small, loose-skinned citrus like an orange."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +977,35 @@
     "text": "Knowing immediately how 13 is occupied",
     "enumeration": "9"
    },
-   "solution": "INTUITION"
+   "solution": "INTUITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knowing immediately",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TUITION",
+     "parts": [
+      {
+       "words": "how 13 is occupied",
+       "at": 20,
+       "note": "13 across is TUTOR, whose working time is spent teaching"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bystander can tell at once what keeps someone busy.",
+     "definitionFit": "It is the faculty of grasping something at once, without reasoning it out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "occupied"
+    }
+   }
   },
   {
    "number": 17,
@@ -345,7 +1025,43 @@
      }
     ]
    },
-   "solution": "BIGCHEESE"
+   "solution": "BIGCHEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone important",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "large",
+       "at": 21,
+       "gives": "BIG",
+       "note": "large means big"
+      },
+      {
+       "words": "Cheshire, perhaps",
+       "at": 30,
+       "gives": "CHEESE",
+       "note": "Cheshire is a crumbly English cheese, and perhaps marks it as an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bigwig may be roaming free in an English county.",
+     "walkthrough": "Cheshire is an English county, but also the crumbly cheese made there, which is what the clue wants.",
+     "definitionFit": "Slang for a VIP or boss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cheshire"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +1075,29 @@
     "text": "Give the right name",
     "enumeration": "7"
    },
-   "solution": "ENTITLE"
+   "solution": "ENTITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give the right",
+      "at": 0,
+      "meaning": "to authorise somebody to have or do something"
+     },
+     {
+      "text": "name",
+      "at": 15,
+      "meaning": "to call a book or other work something"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To entitle someone is to make them eligible, and to entitle a book is to choose what it is called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +1111,39 @@
     "text": "Sort of eastern pledge",
     "enumeration": "7"
    },
-   "solution": "EARNEST"
+   "solution": "EARNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pledge",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "to sort is to arrange, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eastern",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a vaguely oriental promise.",
+     "definitionFit": "An earnest is a token payment made as a promise of more to follow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1157,39 @@
     "text": "Fibre used in the manufacture of tiles",
     "enumeration": "5"
    },
-   "solution": "ISTLE"
+   "solution": "ISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fibre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "used in the manufacture of",
+       "at": 6,
+       "note": "manufacture is making, so the letters are raw material for a new construction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tiles",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory puts stringy material into its roofing products.",
+     "definitionFit": "Istle is a tough thread from Mexican agave plants, used for cord and carpets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1203,34 @@
     "text": "Come to the point",
     "enumeration": "5"
    },
-   "solution": "TAPER"
+   "solution": "TAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come to the point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Come to the point",
+       "at": 0,
+       "note": "not getting to what matters in a speech, but physically growing narrower towards a tip"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something that tapers narrows gradually until it ends in a tip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1244,53 @@
     "text": "Rage at finding out-of-date coins in wages",
     "enumeration": "5"
    },
-   "solution": "PADDY"
+   "solution": "PADDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at finding",
+       "at": 5,
+       "note": "finding something in a place means that place holds it"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one part is located inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wages",
+       "at": 37,
+       "gives": "PAY",
+       "note": "wages are pay"
+      },
+      {
+       "words": "out-of-date coins",
+       "at": 16,
+       "gives": "DD",
+       "note": "d was the abbreviation for a penny before Britain's 1971 decimal currency, so two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker is furious that the pay packet holds money no shop will accept.",
+     "walkthrough": "The old British penny was written d, from the Latin denarius, until the currency went decimal in 1971.",
+     "definitionFit": "A paddy is British slang for a fit of temper."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1304,53 @@
     "text": "Tree in place of 2's bad beating",
     "enumeration": "9"
    },
-   "solution": "THRASHING"
+   "solution": "THRASHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beating",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "in place of",
+       "at": 5,
+       "note": "one thing stands where another was, so some letters are swapped out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "2's",
+       "at": 17,
+       "gives": "THRILLING",
+       "note": "the answer at 2 down is THRILLING"
+      },
+      {
+       "words": "bad",
+       "at": 21,
+       "gives": "ILL",
+       "note": "bad means ill, as in ill fortune"
+      },
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "ASH",
+       "note": "an ash is a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trunk now stands where somebody took a nasty hiding.",
+     "definitionFit": "A thrashing is a severe flogging, or a heavy defeat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1364,60 @@
     "text": "For instance, about to sight rising birds",
     "enumeration": "5"
    },
-   "solution": "GEESE"
+   "solution": "GEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 29,
+       "note": "in a down answer, rising letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "For instance",
+         "at": 0,
+         "gives": "EG"
+        },
+        {
+         "words": "to sight",
+         "at": 20,
+         "gives": "SEE",
+         "note": "to sight something is to see it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A watcher is on the point of spotting a flock taking off.",
+     "walkthrough": "'About to' reads as 'on the point of', but 'about' alone means around; 'rising' then turns ESEEG, the whole assembly, upwards.",
+     "definitionFit": "Large waterfowl, the plural of goose."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,6 +1430,58 @@
    "clue": {
     "text": "A little bit of rum, chaps what's opening time?",
     "enumeration": "7"
+   },
+   "solution": "ODDMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rum",
+       "at": 16,
+       "gives": "ODD",
+       "note": "rum is British slang for strange or odd"
+      },
+      {
+       "words": "chaps",
+       "at": 21,
+       "gives": "MEN",
+       "note": "chaps are men"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "what's opening",
+         "at": 27,
+         "note": "whatever opens a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker wanting a drop of spirits asks friends when the bar will serve.",
+     "walkthrough": "'Rum' looks like the drink, but it is the British adjective meaning strange.",
+     "definitionFit": "An oddment is a scrap or remnant left over from something larger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
@@ -470,7 +1496,47 @@
     "text": "Hard to catch girls I have to follow",
     "enumeration": "7"
    },
-   "solution": "EVASIVE"
+   "solution": "EVASIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard to catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 27,
+       "note": "one part comes after another, which sets their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girls",
+       "at": 14,
+       "gives": "EVAS",
+       "note": "Eva is a girl's name, here in the plural"
+      },
+      {
+       "words": "I have",
+       "at": 20,
+       "gives": "IVE",
+       "note": "I have contracts to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frustrated admirer chases young women who keep slipping away.",
+     "definitionFit": "An evasive quarry keeps dodging capture."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1550,30 @@
     "text": "Dog's overseas destination",
     "enumeration": "4"
    },
-   "solution": "SKYE"
+   "solution": "SKYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0,
+      "meaning": "a long-haired Scottish terrier"
+     },
+     {
+      "text": "overseas destination",
+      "at": 6,
+      "meaning": "in the song about Bonnie Prince Charlie, the boat carries him over the sea to this Scottish island"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Skye is a breed of terrier, and the island is where the Skye Boat Song's boat goes 'over the sea'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "overseas"
+    }
+   }
   },
   {
    "number": 28,
@@ -498,7 +1587,60 @@
     "text": "Aptness of coins, including sovereign and other money",
     "enumeration": "10"
    },
-   "solution": "PERTINENCE"
+   "solution": "PERTINENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aptness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 18,
+       "note": "to include is to contain, so one part has the rest within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coins",
+       "at": 11,
+       "gives": "PENCE",
+       "note": "pence are British coins, the plural of penny"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "sovereign",
+         "at": 28,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, the British queen when this clue was printed"
+        },
+        {
+         "words": "other money",
+         "at": 42,
+         "gives": "TIN",
+         "note": "tin is old slang for money"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody considers how suitable various coins are, gold ones among them.",
+     "walkthrough": "'Sovereign' looks like the gold coin, and 'other money' encourages that, but it is the monarch; 'including' signals the container.",
+     "definitionFit": "Both mean being relevant or suited to the matter in hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
+   }
   }
  ]
 }
