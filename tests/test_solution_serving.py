@@ -71,7 +71,9 @@ held = unit("read", "times", "c/1981-01-24", "1981-01-24", rank=2, reason="held 
 refused = unit("read", "gale", "d/1981-01-10", "1981-01-10", rank=2, reason="solution grid refused for its blocks, read again on the puzzle's own lattice found in a window round its heading")
 clue = unit("read", "times", "e/1984-09-05", "1984-09-05", rank=2, reason=fix_reasons.registered()["20261203_2359_edge_cut_window"].text, serves=1)
 annotated = unit("read", "galeft", "f/2003-05-27", "2003-05-27", rank=2, reason="annotation asked", serves=1)
-heading = unit("read", "galeft", "g/2003-05-26", "2003-05-26", rank=2, reason=fix_reasons.of("solution")[0])
+# A registry "solution" reason that supplies missing answers: one of them (clash_stale) only corrects held ones.
+supplies = next(r for r in fix_reasons.of("solution") if r not in eq.CORRECTS_HELD)
+heading = unit("read", "galeft", "g/2003-05-26", "2003-05-26", rank=2, reason=supplies)
 host = unit("scan", "times", "h/1982-01-19", "1982-01-19", rank=1, reason=fa.HOST_SCAN)
 check("untagged solution rereads are solution units", [eq.solution_unit(u) for u in (held, refused, heading, host)], [True] * 4)
 check("clue and annotation rereads of a host edition are not", [eq.solution_unit(u) for u in (clue, annotated)], [False, False])
@@ -116,7 +118,7 @@ check("never_read_unit", [eq.never_read_unit(u) for u in (unit("read", "ft", "k/
 # gpu_fill picks the reads that can supply answers first, then goes on to the others (the GPU stays fed).
 _none = lambda u: False
 fills = [unit("read", "ft", "m/2003-05-24", "2003-05-24", rank=2, reason=corrective[0]),
-         unit("read", "ft", "m/2003-05-31", "2003-05-31", rank=2, reason=fix_reasons.of("solution")[0]),
+         unit("read", "ft", "m/2003-05-31", "2003-05-31", rank=2, reason=supplies),
          unit("read", "ft", "m/2003-06-07", "2003-06-07", rank=1)]
 cands = [(u, eq.key_of(u)) for u in fills]
 check("the feed asks the VLM for each of them", [eq.fills_gpu(u) for u in fills], [True] * 3)
