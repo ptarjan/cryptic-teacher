@@ -23599,6 +23599,17 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     if not tried:
         return refuse(verdict, "no-reading-parses", "no reading parses"), None
     ok, done, count, _, order, parsed, laid, why = max(tried, key=lambda t: t[:4])
+    if g and not ok and not backsolve:
+        # HALFTURN_FIT: no list lies on the scanned grid, which is one cell pair off half-turn symmetry (a cell under a
+        # smudged number read as a block): the completion the clue numbers and counts lie on, when only one does.
+        import grid_halfturn_fit
+        for t in sorted(tried, key=lambda t: t[:4], reverse=True):
+            half = grid_halfturn_fit.fitted(g, t[5])
+            if half is not None:
+                verdict["halfTurnFit"] = [[y, x] for y, x in grid_halfturn_fit.orphans(g)]
+                g = image = half[0]
+                ok, done, count, _, order, parsed, laid, why = True, t[1], t[2], t[3], t[4], t[5], half[1], None
+                break
     # A Two-in-One page's Quickie set is never the puzzle's clues (Sunday Telegraph 1976-77 filed with them).
     # A page's Concise is printed under its own heading: never filed as the cryptic, whatever its clues' length.
     if paper.key == GALE_INDY_SUNDAY.key:
