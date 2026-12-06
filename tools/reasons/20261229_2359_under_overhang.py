@@ -21,7 +21,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale page whose first clue column ran past the second column's left edge, its lines cut through their last words there, read since to the grid over the second column's top"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-06T15:34:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 @functools.lru_cache(maxsize=8192)
