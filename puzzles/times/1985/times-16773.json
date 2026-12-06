@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "2-down": "METHANE",
    "3-down": "AGISTMENT",
@@ -44,6 +44,9 @@
    "29-across": "ADHERE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +59,35 @@
    "clue": {
     "text": "When single it's dual we hear",
     "enumeration": "6"
+   },
+   "solution": "COMBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When single it's dual we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When single it's dual we hear",
+       "at": 0,
+       "note": "'dual' heard is 'duel': put 'single' in front of a word for fighting and you have a name for a duel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dual' seems to contradict 'single', but 'we hear' turns it into 'duel', a fight between two people.",
+     "definitionFit": "A duel, which sounds like 'dual', is a fight of one against one, known as single combat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dual"
+    }
    }
   },
   {
@@ -69,6 +101,53 @@
    "clue": {
     "text": "Monkey one found in order to improve on universal feature",
     "enumeration": "8"
+   },
+   "solution": "CAPUCHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monkey",
+      "at": 0,
+      "meaning": "a South American primate with a cowl of dark hair"
+     },
+     {
+      "text": "one found in order",
+      "at": 7,
+      "meaning": "the order is a religious one, so this is a kind of friar"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to improve on",
+       "at": 26,
+       "gives": "CAP",
+       "note": "to cap something, such as a story, is to outdo it"
+      },
+      {
+       "words": "universal",
+       "at": 40,
+       "gives": "U",
+       "note": "U is the film certificate for universal, suitable for all"
+      },
+      {
+       "words": "feature",
+       "at": 50,
+       "gives": "CHIN",
+       "note": "the chin is a feature of the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a tidy ape that might better a trait everyone shares.",
+     "definitionFit": "It is both a South American monkey and a Franciscan friar, a member of a religious order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -83,7 +162,39 @@
     "text": "More slime than expected comes with this marsh product",
     "enumeration": "7"
    },
-   "solution": "METHANE"
+   "solution": "METHANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marsh product",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "comes with this",
+       "at": 25,
+       "note": "what you want comes along with these words, carried inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slime than expected",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something from the bog turns out to be surprisingly slimy.",
+     "definitionFit": "Marsh gas, given off by rotting plants in wetlands, is mostly this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +208,59 @@
     "text": "The charge for pasturage a marrow, say, represented",
     "enumeration": "9"
    },
-   "solution": "AGISTMENT"
+   "solution": "AGISTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The charge for pasturage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "marrow",
+       "at": 27,
+       "gives": "GIST",
+       "note": "the marrow of something is its essential part, the gist"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MENT",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 35,
+         "note": "to say a word is to speak it, so go by its sound rather than its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "represented",
+         "at": 40,
+         "gives": "MEANT",
+         "note": "what a thing represented is what it meant"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The price of grazing land was expressed as a large vegetable.",
+     "walkthrough": "'Marrow, say' looks like an example of a vegetable (a marrow is a big British squash), but 'say' belongs with 'represented'.",
+     "definitionFit": "In English law, the taking in of livestock to graze for payment, or the rate paid for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "marrow"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +274,35 @@
     "text": "One bound to listen to the sirens' song",
     "enumeration": "8"
    },
-   "solution": "ODYSSEUS"
+   "solution": "ODYSSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One bound to listen to the sirens' song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One bound to listen to the sirens' song",
+       "at": 0,
+       "note": "'bound' means tied with rope, not certain: a hero had himself lashed to a mast so he could hear the sirens safely"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bound to' suggests someone certain to listen; take 'bound' literally, as tied up.",
+     "definitionFit": "In Homer's epic he had his crew tie him to the mast so that he could hear the Sirens and survive."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +326,31 @@
      }
     ]
    },
-   "solution": "DUCKSANDDRAKES"
+   "solution": "DUCKSANDDRAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game birds",
+      "at": 0,
+      "meaning": "the birds are females and males of one waterfowl, and together they name the game of skimming flat stones over water"
+     },
+     {
+      "text": "indulged in by spendthrifts",
+      "at": 11,
+      "meaning": "people who squander money are said to play this with it"
+     }
+    ],
+    "explanation": {
+     "surface": "Wasteful people treat themselves to expensive pheasant and partridge.",
+     "definitionFit": "Female and male wildfowl name a stone-skimming game, and to play ducks and drakes with money is to squander it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +364,42 @@
     "text": "The odd lapse proves a bit of a bloomer",
     "enumeration": "5"
    },
-   "solution": "SEPAL"
+   "solution": "SEPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of a bloomer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd",
+       "at": 4,
+       "note": "odd means strange or irregular, so letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lapse",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slipping up now and then turns out to be rather a mistake.",
+     "walkthrough": "A bloomer is a British word for a blunder, which suits 'lapse'; here it is something that blooms.",
+     "definitionFit": "A bloomer is a flower, and this is one of the leafy parts beneath its petals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +413,36 @@
     "text": "Feeling experienced on the Fishguard-London run?",
     "enumeration": "7"
    },
-   "solution": "EMOTION"
+   "solution": "EMOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "E MOTION",
+     "parts": [
+      {
+       "words": "experienced on the Fishguard-London run",
+       "at": 8,
+       "note": "Fishguard is a port in west Wales, so going from there to London is travelling east, abbreviated to its initial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger has a certain mood during the trip from Wales to London.",
+     "definitionFit": "Joy, anger or fear, for example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +456,66 @@
     "text": "Dog, one following girl round this country",
     "enumeration": "6"
    },
-   "solution": "SALUKI"
+   "solution": "SALUKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "to be round something is to surround it, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "following",
+         "at": 9,
+         "note": "what follows comes after, which sets the order of two pieces"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 19,
+         "gives": "SAL",
+         "note": "Sal is a girl's name, short for Sally"
+        },
+        {
+         "words": "one",
+         "at": 5,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        }
+       ]
+      },
+      {
+       "words": "this country",
+       "at": 30,
+       "gives": "UK",
+       "note": "The Times is British, so this country is the UK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet trails a young woman on her travels through Britain.",
+     "definitionFit": "A slender, silky-eared hound of Middle Eastern origin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +535,41 @@
      }
     ]
    },
-   "solution": "STANDINGORDERS"
+   "solution": "STANDINGORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "permanent rules",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Enduring",
+       "at": 0,
+       "gives": "STANDING",
+       "note": "something enduring lasts, like a standing arrangement"
+      },
+      {
+       "words": "what clergymen have taken",
+       "at": 9,
+       "gives": "ORDERS",
+       "note": "to become a priest is to take holy orders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts up with regulations the clergy treat as fixed for ever.",
+     "definitionFit": "Regulations that stay in force for how a parliament or society runs its business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Enduring"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +583,33 @@
     "text": "Having quality Edith deemed inadequate",
     "enumeration": "9"
    },
-   "solution": "PATRIOTIC"
+   "solution": "PATRIOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having quality Edith deemed inadequate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having quality Edith deemed inadequate",
+       "at": 0,
+       "note": "Edith is Edith Cavell, the British nurse shot in 1915, who said that love of one's country 'is not enough'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cavell helped Allied soldiers escape from occupied Belgium; her words on the eve of execution are carved on her London statue.",
+     "definitionFit": "Edith Cavell, a nurse executed in 1915, said 'patriotism is not enough'; someone with that virtue loves their country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +623,61 @@
     "text": "This American police car's record returned out of line",
     "enumeration": "5"
    },
-   "solution": "PROWL"
+   "solution": "PROWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This American police car",
+      "at": 0,
+      "note": "the word goes before 'car' to name a US police patrol vehicle"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 43,
+       "note": "read as outside of, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 34,
+         "note": "returned means sent back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 27,
+         "gives": "LP",
+         "note": "an LP is a long-playing record"
+        }
+       ]
+      },
+      {
+       "words": "line",
+       "at": 50,
+       "gives": "ROW",
+       "note": "a row is a line of things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US patrol car's logged details have come back in the wrong order.",
+     "definitionFit": "Americans call a police patrol vehicle a prowl car."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +691,42 @@
     "text": "Punish Fox for instance briefly with his termination",
     "enumeration": "7"
    },
-   "solution": "CHASTEN"
+   "solution": "CHASTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fox for instance briefly",
+       "at": 7,
+       "gives": "CHAS",
+       "note": "the politician Fox was a Charles, and the short written form of that name is Chas"
+      },
+      {
+       "words": "his termination",
+       "at": 37,
+       "gives": "TEN",
+       "note": "the last letter of Fox is X, the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Fox is to be given a short, fatal punishment.",
+     "walkthrough": "Charles James Fox was an 18th-century British statesman. 'His termination' is the X that ends Fox, read as a Roman numeral.",
+     "definitionFit": "To discipline someone so as to correct them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "termination"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +740,34 @@
     "text": "Alexander as monarch of everything within sight",
     "enumeration": "7"
    },
-   "solution": "SELKIRK"
+   "solution": "SELKIRK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alexander as monarch of everything within sight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alexander as monarch of everything within sight",
+       "at": 0,
+       "note": "not the Great: this Alexander was a castaway, given the line 'I am monarch of all I survey' in a poem by Cowper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Alexander the Great is the tempting conqueror, but 'everything within sight' paraphrases Cowper's 'all I survey', spoken by a man alone on an island.",
+     "definitionFit": "Alexander Selkirk, the marooned sailor behind Robinson Crusoe, says 'I am monarch of all I survey' in Cowper's poem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Alexander"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,10 +778,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Galsworthy's Heron, one covered by Descartes",
+    "text": "Galsworthy's Heron, one discovered by Descartes",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Galsworthy's Heron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "discovered by",
+       "at": 24,
+       "note": "to be found by something is to be found next to it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "Descartes",
+       "at": 38,
+       "gives": "RENE",
+       "note": "the French philosopher's first name was René"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird belonging to Galsworthy was found by a French philosopher.",
+     "definitionFit": "Irene Heron is the maiden name of Soames's unhappy wife in Galsworthy's Forsyte Saga novels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heron"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +836,56 @@
     "text": "Being uninformed, I allow round number",
     "enumeration": "8"
    },
-   "solution": "IGNORANT"
+   "solution": "IGNORANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being uninformed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 18
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 26,
+         "note": "to be round something is to surround it, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "allow",
+         "at": 20,
+         "gives": "GRANT",
+         "note": "to allow a request is to grant it"
+        },
+        {
+         "words": "number",
+         "at": 32,
+         "gives": "NO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone without the exact facts is happy to accept an approximate figure.",
+     "definitionFit": "It describes a person lacking knowledge, just as someone uninformed does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,8 +896,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Got better, being given a fresh costing",
+    "text": "Got better, being given a fresh coating",
     "enumeration": "9"
+   },
+   "solution": "RECOVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got better",
+      "at": 0,
+      "meaning": "became well again after an illness"
+     },
+     {
+      "text": "being given a fresh coating",
+      "at": 12,
+      "meaning": "wrapped or upholstered all over again"
+     }
+    ],
+    "explanation": {
+     "surface": "Something improved once it had a new layer of paint.",
+     "definitionFit": "A patient who got well has recovered, and a sofa with a new layer of fabric has been re-covered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -305,10 +933,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Obvious need to avoid extremes ' for the wise inventor",
+    "text": "Obvious need to avoid extremes for the wise inventor",
     "enumeration": "8"
    },
-   "solution": "PATENTEE"
+   "solution": "PATENTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wise inventor",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Obvious",
+       "at": 0,
+       "gives": "PATENT",
+       "note": "patent can mean plain to see, as in patent nonsense"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "to avoid extremes",
+         "at": 13,
+         "note": "the extremes of a word are its first and last letters, and these are to be shunned"
+        }
+       ],
+       "parts": [
+        {
+         "words": "need",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible creator clearly has to be moderate.",
+     "definitionFit": "An inventor with sense takes legal steps to protect the idea and so holds the rights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "extremes"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +994,40 @@
     "text": "Poor Degas put thus at a disadvantage",
     "enumeration": "8"
    },
-   "solution": "UPSTAGED"
+   "solution": "UPSTAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at a disadvantage",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poor",
+       "at": 0,
+       "note": "something poor is in a bad state, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Degas put",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The unfortunate French painter Degas finds himself in a weak position.",
+     "definitionFit": "A performer whose attention has been stolen by a rival is left in a weaker position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1041,41 @@
     "text": "iolanthe for instance liable to show charm",
     "enumeration": "7"
    },
-   "solution": "PERIAPT"
+   "solution": "PERIAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charm",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "iolanthe for instance",
+       "at": 0,
+       "gives": "PERI",
+       "note": "Iolanthe is a fairy in Gilbert and Sullivan's opera, subtitled The Peer and the Peri"
+      },
+      {
+       "words": "liable",
+       "at": 22,
+       "gives": "APT",
+       "note": "liable to do something means apt to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comic opera is one of those likely to prove delightful.",
+     "definitionFit": "An amulet worn as protection against evil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charm"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,6 +1088,53 @@
    "clue": {
     "text": "First class Irish police backed by the court",
     "enumeration": "5"
+   },
+   "solution": "CURIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the court",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backed",
+       "at": 25,
+       "note": "backed means turned to go the other way, so letters run right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "First class",
+         "at": 0,
+         "gives": "AI",
+         "note": "A1 means first class, with the figure 1 written as I"
+        },
+        {
+         "words": "Irish police",
+         "at": 12,
+         "gives": "RUC",
+         "note": "the RUC was the Royal Ulster Constabulary, Northern Ireland's police force until 2001"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Excellent officers in Ireland have the support of the judges.",
+     "definitionFit": "The papal court, the Vatican's governing body, has this Latin name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
    }
   },
   {
@@ -363,7 +1149,53 @@
     "text": "Renounce king, upset Austrian prince",
     "enumeration": "7"
    },
-   "solution": "RENEGUE"
+   "solution": "RENEGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Renounce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "king",
+       "at": 9,
+       "gives": "R",
+       "note": "R is short for rex, Latin for king"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 15,
+         "note": "in a down entry upset means turned the other way up, so letters climb the grid"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Austrian prince",
+         "at": 21,
+         "gives": "EUGENE",
+         "note": "Prince Eugene of Savoy was the great Austrian general, Marlborough's ally"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to abandon a monarch, to the distress of a Habsburg royal.",
+     "definitionFit": "An old spelling of renege, to go back on or give up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,6 +1208,55 @@
    "clue": {
     "text": "One form of transport over America flew too high for safety",
     "enumeration": "6"
+   },
+   "solution": "ICARUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flew too high for safety",
+      "at": 35,
+      "note": "describes what a figure in Greek myth did, so read it as 'he flew too high'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 22,
+       "note": "in a down entry, what is over something is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "form of transport",
+       "at": 4,
+       "gives": "CAR",
+       "note": "a car is a way of getting about"
+      },
+      {
+       "words": "America",
+       "at": 27,
+       "gives": "US",
+       "note": "the US is America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft crossing the United States went dangerously far up.",
+     "walkthrough": "The definition tells what the mythical character did rather than naming him.",
+     "definitionFit": "The Greek youth whose wax wings melted when he soared near the sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -390,7 +1271,41 @@
     "text": "French horn's melody for Byron's poem",
     "enumeration": "7"
    },
-   "solution": "CORSAIR"
+   "solution": "CORSAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Byron's poem",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French horn's",
+       "at": 0,
+       "gives": "CORS",
+       "note": "cor is the French word for a horn, and the 's adds an S"
+      },
+      {
+       "words": "melody",
+       "at": 14,
+       "gives": "AIR",
+       "note": "an air is a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brass player's tune sets some of Byron's verse to music.",
+     "definitionFit": "The Corsair is Byron's 1814 verse tale about a pirate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1319,40 @@
     "text": "Wine river on the move",
     "enumeration": "5"
    },
-   "solution": "ASTIR"
+   "solution": "ASTIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the move",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wine",
+       "at": 0,
+       "gives": "ASTI",
+       "note": "Asti is a sparkling Italian wine"
+      },
+      {
+       "words": "river",
+       "at": 5,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vast quantities of alcohol are flowing along.",
+     "definitionFit": "Up and about, not at rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1366,67 @@
     "text": "A measure taken about Vancouver's capital loan",
     "enumeration": "7"
    },
-   "solution": "ADVANCE"
+   "solution": "ADVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loan",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taken about",
+         "at": 10,
+         "note": "taken about means placed around, so one piece wraps another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "measure",
+         "at": 2,
+         "gives": "DANCE",
+         "note": "a measure is an old word for a stately dance"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "capital",
+           "at": 34,
+           "note": "a capital is the letter that heads a name"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Vancouver's",
+           "at": 22
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials take a step concerning money lent to a Canadian city.",
+     "definitionFit": "Money lent, or paid out before it is due."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,6 +1439,35 @@
    "clue": {
     "text": "How players respond to cries of \"Encore?\"",
     "enumeration": "5"
+   },
+   "solution": "REACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How players respond to cries of \"Encore?\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How players respond to cries of \"Encore?\"",
+       "at": 0,
+       "note": "the players are stage performers: asked for more, they do their job over again, and a verb for responding can be read that way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The players are on stage, so think of what they do for a living and then of doing it a second time.",
+     "definitionFit": "To respond is to react, and performers called back for an encore re-act, performing again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -444,6 +1481,59 @@
    "clue": {
     "text": "Euphrasia uses the old transport system in a racing boat",
     "enumeration": "9"
+   },
+   "solution": "EYEBRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Euphrasia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a racing boat",
+       "at": 43,
+       "gives": "EIGHT",
+       "note": "an eight is a rowing boat with a crew of eight"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the old",
+         "at": 15,
+         "gives": "YE",
+         "note": "ye is the old-fashioned way of writing 'the'"
+        },
+        {
+         "words": "transport system",
+         "at": 23,
+         "gives": "BR",
+         "note": "BR was British Rail, the UK's former state railway"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Euphrasia gets about by antique means aboard a rowing vessel.",
+     "definitionFit": "Euphrasia is the botanical name of this small wild flower, once used as a remedy for sore eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Euphrasia"
+    }
    }
   },
   {
@@ -458,7 +1548,57 @@
     "text": "Writer poking fun at a girl in some way",
     "enumeration": "8"
    },
-   "solution": "SATIRIST"
+   "solution": "SATIRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer poking fun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some way",
+       "at": 31,
+       "gives": "ST",
+       "note": "a way can be a street, abbreviated St"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "at",
+         "at": 18
+        },
+        {
+         "words": "a girl",
+         "at": 21,
+         "gives": "IRIS",
+         "note": "Iris is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author teases a young woman by one means or another.",
+     "definitionFit": "An author who uses ridicule and wit to mock people or society."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 29,
@@ -472,7 +1612,55 @@
     "text": "Stick from the heads of all departments present",
     "enumeration": "6"
    },
-   "solution": "ADHERE"
+   "solution": "ADHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heads of",
+         "at": 15,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 24
+        },
+        {
+         "words": "departments",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "present",
+       "at": 40,
+       "gives": "HERE",
+       "note": "someone who is present is here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every section chief at the meeting gives someone a hard time.",
+     "definitionFit": "To cling or be glued to a surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
+   }
   }
  ]
 }
