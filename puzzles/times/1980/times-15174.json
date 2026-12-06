@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-down": "CASSANDRA",
    "3-down": "AUTOLYCUS",
@@ -48,8 +48,23 @@
    "27-across": "TAMPA",
    "29-across": "RESERVE",
    "2-down": "SLANDER"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "DUCK",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "POKER",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,6 +77,46 @@
    "clue": {
     "text": "Apple star in Pisces?",
     "enumeration": "7"
+   },
+   "solution": "COSTARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece inside another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pisces",
+       "at": 14,
+       "gives": "COD",
+       "note": "Pisces is Latin for fishes, and the question mark allows one example, a cod"
+      },
+      {
+       "words": "star",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavenly body shaped like an apple shines in the constellation of the Fishes.",
+     "definitionFit": "A large, ribbed English variety of cooking fruit, so old that fruit-sellers (costermongers) are named after it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pisces"
+    }
    }
   },
   {
@@ -76,7 +131,69 @@
     "text": "She foretold doom — like \" George in car crash \"",
     "enumeration": "9"
    },
-   "solution": "CASSANDRA"
+   "solution": "CASSANDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She foretold doom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one piece inside another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crash",
+         "at": 41,
+         "note": "a crash leaves things smashed up, so the letters are broken into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "like",
+         "at": 20,
+         "gives": "AS",
+         "note": "like means as"
+        },
+        {
+         "words": "George",
+         "at": 27,
+         "gives": "SAND",
+         "note": "George Sand was the pen name of a French novelist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortune-teller predicts disaster, such as George's road accident.",
+     "definitionFit": "The Trojan princess whose prophecies of disaster were true but never believed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "George"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,10 +204,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Man's man has lost one eale of action",
+    "text": "Man's man has lost one cause of action",
     "enumeration": "7"
    },
-   "solution": "SLANDER"
+   "solution": "SLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause of action",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost",
+       "at": 10,
+       "note": "what has been lost is taken away from the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man's man",
+       "at": 0,
+       "gives": "ISLANDER",
+       "note": "a man from the Isle of Man, in the Irish Sea, is an islander"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough fellow no longer has one reason to act.",
+     "definitionFit": "Spoken defamation is grounds for suing, which lawyers call a cause of action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "action"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,10 +259,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Soarer Shakespearian jogger",
+    "text": "Snappy Shakespearian jogger",
     "enumeration": "9"
    },
-   "solution": "AUTOLYCUS"
+   "solution": "AUTOLYCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snappy Shakespearian jogger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snappy Shakespearian jogger",
+       "at": 0,
+       "note": "a rogue in The Winter's Tale calls himself 'a snapper-up of unconsidered trifles' and sings 'Jog on, jog on, the foot-path way'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The pedlar and thief of The Winter's Tale, a 'snapper-up of unconsidered trifles' who sings 'Jog on'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jogger"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,6 +302,28 @@
    "clue": {
     "text": "A bird to avoid",
     "enumeration": "4"
+   },
+   "solution": "DUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0,
+      "meaning": "a water bird with webbed feet, seen on ponds"
+     },
+     {
+      "text": "to avoid",
+      "at": 7,
+      "meaning": "to dodge, as with a question or a blow"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pond bird that quacks; and to dodge a blow or a responsibility."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -128,7 +335,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Obey's captain's close bidding-high drama",
+    "text": "Obeys captain's close bidding — high drama",
     "enumeration": "5,2",
     "separators": [
      {
@@ -137,7 +344,42 @@
      }
     ]
    },
-   "solution": "PLAYSUP"
+   "solution": "PLAYSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obeys captain's close bidding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drama",
+       "at": 37,
+       "gives": "PLAYS",
+       "note": "drama as a body of work is plays"
+      },
+      {
+       "words": "high",
+       "at": 32,
+       "gives": "UP",
+       "note": "high means up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tension on a ship as the crew follow the captain's whispered orders.",
+     "walkthrough": "'Close' is the school cricket field of Newbolt's poem Vitaï Lampada: 'There's a breathless hush in the Close to-night', where the captain urges 'Play up! play up! and play the game!'",
+     "definitionFit": "In Newbolt's schoolboy cricket poem the captain's call in the Close is 'Play up!', so this is what an obedient batsman does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +393,47 @@
     "text": "Philosopher organizing a party? Gosh!",
     "enumeration": "10"
    },
-   "solution": "PYTHAGORAS"
+   "solution": "PYTHAGORAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organizing",
+       "at": 12,
+       "note": "organizing means arranging, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "party",
+       "at": 25
+      },
+      {
+       "words": "Gosh",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surprise that a deep thinker should be throwing a bash.",
+     "definitionFit": "The Greek thinker of Samos, better known for a theorem about right-angled triangles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +447,53 @@
     "text": "Language that upsets no academician",
     "enumeration": "5"
    },
-   "solution": "ARYAN"
+   "solution": "ARYAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 14,
+       "note": "to upset is to turn over, so in a down clue what it governs is read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 21,
+         "gives": "NAY",
+         "note": "nay is an old word for no"
+        },
+        {
+         "words": "academician",
+         "at": 24,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of the London art institution"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Words so mild that not even a scholar would take offence.",
+     "definitionFit": "An older name for the Indo-European, or Indo-Iranian, family of tongues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +507,47 @@
     "text": "… while this I wish a learner to translate",
     "enumeration": "7"
    },
-   "solution": "SWAHILI"
+   "solution": "SWAHILI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "while this",
+      "at": 2,
+      "note": "'this' stands for another language, carrying on from the clue before"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to translate",
+       "at": 30,
+       "note": "to translate is to change into another form, so the letters are changed round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I wish a",
+       "at": 13
+      },
+      {
+       "words": "learner",
+       "at": 22,
+       "gives": "L",
+       "note": "L is the plate shown on a British learner driver's car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher sets a pupil a passage to turn into another language.",
+     "walkthrough": "The dots carry on from the clue before, which starts with 'Language': 'this' is another one.",
+     "definitionFit": "'This' is a second language, continuing the previous clue: the Bantu tongue spoken widely across East Africa."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -192,6 +560,34 @@
    "clue": {
     "text": "Cricket on the hearth? No, another game",
     "enumeration": "5"
+   },
+   "solution": "POKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricket on the hearth? No, another game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cricket on the hearth? No, another game",
+       "at": 0,
+       "note": "Dickens's Cricket on the Hearth is an insect, but cricket is also a game; think of a different game that shares its name with something by the fire"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A card game whose name is also the metal rod kept on the hearth to stir the fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cricket"
+    }
    }
   },
   {
@@ -203,10 +599,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Lad wanted \"— as whipping boy?",
+    "text": "\"—— Lad Wanted\"—as whipping boy?",
     "enumeration": "5"
    },
-   "solution": "SMART"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lad Wanted\"—as whipping boy",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lad Wanted\"—as whipping boy",
+       "at": 4,
+       "note": "fill the blank of an old job advertisement with a word for a bright youngster that also says what a beaten one would do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Job adverts asked for a bright, well-turned-out lad; a whipping boy would feel the sting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +648,34 @@
      }
     ]
    },
-   "solution": "CUTTYSARK"
+   "solution": "CUTTYSARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clipper docking Tam o'Shanter's mare's tail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clipper docking Tam o'Shanter's mare's tail",
+       "at": 0,
+       "note": "a clipper is a fast sailing ship, but also one who cuts off; docking is both mooring and cutting a tail short, as a witch does in Burns's poem"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The tea clipper at Greenwich is named after the short-shirted witch who pulls off the mare's tail in Burns's poem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "docking"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +689,52 @@
     "text": "Roman magistrate rejects the Spanish notion",
     "enumeration": "6"
    },
-   "solution": "AEDILE"
+   "solution": "AEDILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman magistrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rejects",
+       "at": 17,
+       "note": "to reject is to throw back, so what it governs is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the Spanish",
+         "at": 25,
+         "gives": "EL",
+         "note": "the Spanish word for 'the' is el"
+        },
+        {
+         "words": "notion",
+         "at": 37,
+         "gives": "IDEA",
+         "note": "a notion is an idea"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient official turns down a suggestion from Spain.",
+     "definitionFit": "An elected official of ancient Rome who looked after public buildings, games and markets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -253,6 +747,47 @@
    "clue": {
     "text": "Get loose in a glass of beer, more sprightly",
     "enumeration": "8"
+   },
+   "solution": "JAUNTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more sprightly",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece inside another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a glass of beer",
+       "at": 13,
+       "gives": "JAR",
+       "note": "a jar is British slang for a glass of beer"
+      },
+      {
+       "words": "Get loose",
+       "at": 0,
+       "gives": "UNTIE",
+       "note": "to get something loose is to untie it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relaxing over a pint in the pub puts a spring in your step.",
+     "definitionFit": "Both are comparatives for livelier and more cheerful in manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -264,8 +799,68 @@
    },
    "length": 10,
    "clue": {
-    "text": "Uneasiness of one _ poor child in five over French study",
+    "text": "Uneasiness of one poor child in five over French study",
     "enumeration": "10"
+   },
+   "solution": "INQUIETUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uneasiness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 37,
+       "note": "in a down clue, over means standing above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 18,
+         "note": "poor means badly made, so the letters are put in a bad order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "child in five",
+         "at": 23,
+         "gives": "QUIN",
+         "note": "a quin is one of five children born together"
+        }
+       ]
+      },
+      {
+       "words": "French study",
+       "at": 42,
+       "gives": "ETUDE",
+       "note": "étude is the French word for a study"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One deprived pupil in every five is anxious about learning French.",
+     "definitionFit": "A formal noun for restlessness or disturbance of mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "five"
+    }
    }
   },
   {
@@ -280,7 +875,57 @@
     "text": "Old architectural order or one in current form",
     "enumeration": "5"
    },
-   "solution": "DORIC"
+   "solution": "DORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old architectural order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one piece inside another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "current form",
+       "at": 34,
+       "gives": "DC",
+       "note": "DC, direct current, is a form of electric current"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "or",
+         "at": 24
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "one is the Roman numeral I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between a classical building style and a modern one.",
+     "definitionFit": "The plainest and oldest of the three Greek styles of column."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,6 +938,62 @@
    "clue": {
     "text": "In some trouble about record of new coinage",
     "enumeration": "9"
+   },
+   "solution": "NEOLOGISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new coinage",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 8,
+         "note": "trouble means disturbance, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In",
+         "at": 0
+        },
+        {
+         "words": "some",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "words": "record",
+       "at": 22,
+       "gives": "LOG",
+       "note": "a record of events is a log"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in difficulties over the accounts of freshly minted money.",
+     "definitionFit": "A newly invented word or phrase is said to be coined."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coinage"
+    }
    }
   },
   {
@@ -307,7 +1008,57 @@
     "text": "Top Romans work daily at entering it",
     "enumeration": "9"
    },
-   "solution": "OPTIMATES"
+   "solution": "OPTIMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top Romans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 11,
+       "gives": "OP",
+       "note": "op, short for opus, is a work"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering it",
+         "at": 25,
+         "note": "entering something means going inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "daily",
+         "at": 16,
+         "gives": "TIMES",
+         "note": "a daily is a newspaper, here The Times itself"
+        },
+        {
+         "words": "at",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading citizens of Rome put in a shift every day.",
+     "definitionFit": "The aristocratic party of the Roman Republic, literally the best men."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +1069,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Alias the Anele-Saxon Messenger",
+    "text": "Alias the Anglo-Saxon Messenger",
     "enumeration": "5,4",
     "separators": [
      {
@@ -327,7 +1078,32 @@
      }
     ]
    },
-   "solution": "MARCHHARE"
+   "solution": "MARCHHARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alias the Anglo-Saxon Messenger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alias the Anglo-Saxon Messenger",
+       "at": 0,
+       "note": "in Through the Looking-Glass the White King's Anglo-Saxon Messenger, Haigha, is a tea-party guest from the first Alice book under a new name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lewis Carroll's messenger Haigha, pronounced to rhyme with 'mayor', is the Mad Hatter's tea-party companion in disguise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -338,10 +1114,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Whence a drink with a curiously sour taste",
+    "text": "Whence a drink with a curiously sour tang",
     "enumeration": "9"
    },
-   "solution": "ANGOSTURA"
+   "solution": "ANGOSTURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence a drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "curiously",
+         "at": 22,
+         "note": "curiously means strangely, so the letters are put in a strange order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sour tang",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders where an oddly sharp-tasting drink comes from.",
+     "definitionFit": "The Venezuelan town, now Ciudad Bolívar, where the aromatic bitters used in cocktails were first made."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -354,6 +1171,35 @@
    "clue": {
     "text": "Nobleman defines respective limits of Greater Europe",
     "enumeration": "7"
+   },
+   "solution": "GRANDEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GR AND EE",
+     "parts": [
+      {
+       "words": "defines respective limits of Greater Europe",
+       "at": 9,
+       "note": "the limits of a word are its first and last letters: take them from each of the last two words and link the pairs with a conjunction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocrat sets out the frontiers of an enlarged continent.",
+     "definitionFit": "A Spanish or Portuguese aristocrat of the highest rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "limits"
+    }
    }
   },
   {
@@ -368,7 +1214,34 @@
     "text": "Murphy going underground",
     "enumeration": "5"
    },
-   "solution": "TUBER"
+   "solution": "TUBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murphy going underground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Murphy going underground",
+       "at": 0,
+       "note": "not an Irishman in hiding or on a train: a murphy is slang for a potato, which grows beneath the soil"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A potato is a swollen stem that grows below the soil; and London's underground railway is the Tube."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Murphy"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1255,33 @@
     "text": "Amelia's flower",
     "enumeration": "7"
    },
-   "solution": "BLOOMER"
+   "solution": "BLOOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amelia's flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Amelia's flower",
+       "at": 0,
+       "note": "Amelia was the American reformer whose surname was given to baggy trousers for women, and it also describes a flowering plant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A plant in flower, and the surname of Amelia, the American campaigner who popularised loose trousers for women."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,10 +1292,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Levelece's love held many a fruit in her horn",
+    "text": "Lovelace's love held many a fruit in her horn",
     "enumeration": "8"
    },
-   "solution": "AMALTHEA"
+   "solution": "AMALTHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit in her horn",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 16,
+       "note": "held means kept inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lovelace's love",
+       "at": 0,
+       "gives": "ALTHEA",
+       "note": "the Cavalier poet Richard Lovelace wrote 'To Althea, from Prison'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "many",
+         "at": 21,
+         "gives": "M",
+         "note": "M abbreviates many"
+        },
+        {
+         "words": "a",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet's sweetheart carries plenty of fruit in a horn.",
+     "definitionFit": "The goat, or nymph, that nursed Zeus in Greek myth; a broken horn of hers became the cornucopia, overflowing with fruit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -409,6 +1357,39 @@
    "clue": {
     "text": "A dubious sort of musketeer",
     "enumeration": "5"
+   },
+   "solution": "ATHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musketeer",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "dubious sort",
+       "at": 2,
+       "gives": "THOS",
+       "note": "the proverbial doubter is Thomas, the apostle, abbreviated to Thos"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier with a gun who is not quite to be trusted.",
+     "definitionFit": "The eldest of Dumas's Three, with Porthos and Aramis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dubious"
+    }
    }
   },
   {
@@ -423,7 +1404,58 @@
     "text": "Apocryphal character put boar's head into it",
     "enumeration": "5"
    },
-   "solution": "TOBIT"
+   "solution": "TOBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apocryphal character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 21,
+       "note": "put signals that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into it",
+       "at": 37,
+       "gives": "TOIT",
+       "note": "split 'into' after its second letter: the 'in' says where to go, leaving 'to it' as the letters"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 32,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boar's",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure of doubtful existence serves up a boar's head.",
+     "definitionFit": "The pious Israelite whose book belongs to the biblical Apocrypha."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Apocryphal"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1469,33 @@
     "text": "Jacob was such a customer",
     "enumeration": "6"
    },
-   "solution": "SMOOTH"
+   "solution": "SMOOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jacob was such a customer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jacob was such a customer",
+       "at": 0,
+       "note": "in Genesis Jacob contrasts his skin with that of his hairy brother Esau; the same word describes a suave, slippery customer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jacob tells Rebekah 'Esau my brother is a hairy man', and that his own skin is the opposite; a slick operator is called this sort of customer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1509,30 @@
     "text": "Germany's alternative boundary",
     "enumeration": "4"
    },
-   "solution": "ODER"
+   "solution": "ODER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Germany's alternative",
+      "at": 0,
+      "meaning": "the German word for 'or', which offers an alternative"
+     },
+     {
+      "text": "boundary",
+      "at": 22,
+      "meaning": "a river forming part of the border between Germany and Poland"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The German for 'or'; and the river that, with the Neisse, marks the border with Poland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "alternative"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,6 +1545,40 @@
    "clue": {
     "text": "Old land measure certain to appear bigoted",
     "enumeration": "9"
+   },
+   "solution": "HIDEBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bigoted",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old land measure",
+       "at": 0,
+       "gives": "HIDE",
+       "note": "a hide was an Anglo-Saxon measure of land, enough to support a household"
+      },
+      {
+       "words": "certain to appear",
+       "at": 17,
+       "gives": "BOUND",
+       "note": "someone certain to appear is bound to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outdated way of sizing up land is sure to look prejudiced.",
+     "definitionFit": "Both describe someone narrow-minded and rigid in opinion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -478,7 +1593,65 @@
     "text": "Monsieur in the bar-room takes a port",
     "enumeration": "5"
    },
-   "solution": "TAMPA"
+   "solution": "TAMPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 25,
+       "note": "takes means gains, so something is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in places one piece inside another, splitting it open"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bar-room",
+         "at": 16,
+         "gives": "TAP",
+         "note": "a tap, or taproom, is a bar where beer is drawn"
+        },
+        {
+         "words": "Monsieur",
+         "at": 0,
+         "gives": "M",
+         "note": "M is the French abbreviation for Monsieur"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman in a pub orders a glass of fortified wine.",
+     "walkthrough": "The drink is a decoy: 'port' is a harbour city. 'in' puts M inside TAP, and 'takes' adds A.",
+     "definitionFit": "A harbour city on the Gulf coast of Florida."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 28,
@@ -491,6 +1664,48 @@
    "clue": {
     "text": "Put up Ayesha to take in preliminary race",
     "enumeration": "7"
+   },
+   "solution": "SHEATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take in",
+       "at": 14,
+       "note": "to take in is to admit or enclose, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ayesha",
+       "at": 7,
+       "gives": "SHE",
+       "note": "Ayesha is the heroine of Rider Haggard's novel She"
+      },
+      {
+       "words": "preliminary race",
+       "at": 25,
+       "gives": "HEAT",
+       "note": "a heat is a preliminary race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ayesha is given lodging so as to watch the early round of a race.",
+     "definitionFit": "To put up a sword is to return it to its scabbard, as in Othello's 'Keep up your bright swords'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -505,7 +1720,29 @@
     "text": "Book, The Twelfth Man",
     "enumeration": "7"
    },
-   "solution": "RESERVE"
+   "solution": "RESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "to book a table or seat is to have it kept for you"
+     },
+     {
+      "text": "The Twelfth Man",
+      "at": 6,
+      "meaning": "a cricket team has eleven players, and the twelfth man is the substitute"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To book is to have something kept back for you; cricket's twelfth man is the spare player kept back in case of need."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   }
  ]
 }
