@@ -8325,6 +8325,8 @@ def fake(path, grid, tight=False, bounded=False, classify=False, lean=False, **k
     classify_seen.append(classify)
     return {(1, "across"): "ABC"}, {"blocks": stats_blocks}
 trove_solution_ocr.read_answers = fake
+# The one-row grid here has no lattice to frame: both pictures' blocks (read_stretched_or_raw) are the faked reading's.
+f.crop_blocks = lambda pic, grid: stats_blocks
 sol = {"dir": ed, "leaf": 3, "number": 7, "box": (100, 100, 400, 140)}
 stats_blocks = 1.0
 got, _ = f.read_solution(f.page(ed, 3), sol, ["..."])
