@@ -95,6 +95,15 @@ assert gj.held_mended(held, reread, unproven=("26-down",)) == {}
 before = gj.held_replaced({"entries": list(held["entries"])}, reread, ("26-down",))
 assert before == {}, before
 
+# a held clue that opens with a line of the page's other list is replaced alone, by a proven clue; without that evidence one apart stays
+other = {"26": [gj.line_norm("26 Long-running sci-fi series (4,4)")[:gj.OTHER_LINE_CUT]]}
+held = puzzle({"26-down": "Long-running sci-fi series", "27-down": "Anything in the held file's own words"})
+reread = puzzle({"26-down": "Welsh town game noted as heartless", "27-down": "Anything at all different from the held one here"})
+assert gj.held_replaced({"entries": [dict(e) for e in held["entries"]]}, reread) == {}
+assert gj.held_replaced({"entries": [dict(e) for e in held["entries"]]}, reread, ("26-down",), other) == {}
+got = gj.held_replaced({"entries": [dict(e) for e in held["entries"]]}, reread, (), other)
+assert got == {"26-down": "Welsh town game noted as heartless"}, got
+
 # the ledger stamp: a corrected write read before ORIGIN_FIX is due, by that property
 assert gj.origin_due({"file": "GALE_X.pdf", "corrected": {"1-down": "x"}})
 assert not gj.origin_due({"file": "GALE_X.pdf", "corrected": {"1-down": "x"}, "originFix": gj.ORIGIN_FIX})

@@ -1724,6 +1724,7 @@ def cryptic_columns(columns):
 ORIGIN_FIX = 1
 LINE_ALIKE = 0.75
 LINE_LEAST = 6
+OTHER_LINE_CUT = 28
 
 
 def line_norm(text):
@@ -2320,6 +2321,11 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         blank[lid] = why
     stage = lambda lid: "lost" if lid in lost else "vlm" if before_vlm.get(lid) != laid.get(lid) else "vote"
     verdict["originFix"] = ORIGIN_FIX
+    # The lines of the lists the cryptic's set left out, cut to OTHER_LINE_CUT letters (text_alike_line compares a clue's head to
+    # the norm's length): held_replaced replaces a held clue that is one of them whatever the file's other clues are.
+    if other_lists:
+        verdict["otherLines"] = {str(n): sorted({norm[:OTHER_LINE_CUT] for norm in norms if len(norm) >= LINE_LEAST})
+                                 for n, norms in sorted(other_lists.items())}
     verdict["origin"] = {lid: f"{stage(lid)} {o}" for lid, o in sorted(origin.items())}
     if unproven:
         verdict["unproven"] = {lid: stage(lid) for lid in sorted(unproven)}
@@ -2398,7 +2404,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
         if target.exists():
             old = json.loads(Path(target).read_text())
             unproven = verdict.get("unproven") or ()
-            fixed = held_replaced(old, puzzle, unproven) or held_mended(old, puzzle, unproven=unproven)
+            fixed = held_replaced(old, puzzle, unproven, verdict.get("otherLines")) or held_mended(old, puzzle, unproven=unproven)
             if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
                 verdict["corrected"] = fixed
             else:
@@ -2567,13 +2573,16 @@ def _inside(run, tokens):
     return any(tokens[i:i + n] == run for i in range(len(tokens) - n + 1))
 
 
-def held_replaced(old, puzzle, unproven=()):
+def held_replaced(old, puzzle, unproven=(), other_lines=None):
     """{light: new clue text} after setting, in place, every clue of the held puzzle `old` to the reread `puzzle`'s,
     where the held file has a run of the Concise's clues (concise_run) or clues ending in a count left on them
     (count_left) and the reread, laid on the same lights (the same numbers, directions and lengths), has none: MASK_FIX's reading is the cryptic's, the held clues a column
     of the other puzzle's. Where the held file shows no such run (a partial mix, 1068's eleven downs, or a file no
     run of ten marks), a light whose held clue is another clue than the reread's (other_clue) is replaced alone (CLASH_LIGHTS short clues or more), so a
-    reread under LIST_FIX is not skipped "already held". A replaced clue loses its annotation, written against the other text."""
+    reread under LIST_FIX is not skipped "already held". A replaced clue loses its annotation, written against the other text.
+    `other_lines` ({number: [line_norm cut to OTHER_LINE_CUT]}, the verdict's "otherLines"): the page's own lists the cryptic's set
+    left out. A held clue that opens with one of them under its number is the other puzzle's clue, on the page's own evidence, so
+    it is replaced alone by the reread's proven clue however few such clues the file holds (timesjumbo-822's three, 812's one)."""
     def shape(p):
         return {(e.get("number"), e.get("direction")): e.get("length") for e in p.get("entries") or ()}
     faulty = (concise_run(old) and not concise_run(puzzle)) or (count_left(old) >= CLASH_LIGHTS and not count_left(puzzle))
@@ -2586,7 +2595,14 @@ def held_replaced(old, puzzle, unproven=()):
         (e.get("number"), e.get("direction")) for e in old["entries"] if len(texts(e)[0].split()) < CONCISE_WORDS
         and texts(e)[1] and other_clue(*texts(e), now[(e.get("number"), e.get("direction"))], e.get("length"))}
     if not faulty and len(mixed) < CLASH_LIGHTS:
-        return {}  # a clue or two apart is a misread or a correction by hand, not the Concise's list
+        mixed = set()  # a clue or two apart is a misread or a correction by hand, not the Concise's list
+    if not faulty:
+        mixed = set(mixed) | {
+            (e.get("number"), e.get("direction")) for e in old["entries"]
+            if texts(e)[0] and texts(e)[1] and any(
+                text_alike_line(texts(e)[0], norm) for norm in (other_lines or {}).get(str(e.get("number")), ()))}
+        if not mixed:
+            return {}
     out = {}
     for e in old["entries"]:
         key = (e.get("number"), e.get("direction"))
