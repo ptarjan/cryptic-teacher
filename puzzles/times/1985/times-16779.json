@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 25-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "VELOCIPEDE",
    "1-down": "VIAL",
@@ -46,6 +46,9 @@
    "27-across": "PEDESTRIAN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,47 @@
     "text": "Develop ice-breaker as old form of transport",
     "enumeration": "10"
    },
-   "solution": "VELOCIPEDE"
+   "solution": "VELOCIPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old form of transport",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaker",
+       "at": 12,
+       "note": "a breaker smashes things up, so the letters beside it fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Develop",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "ice",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to turn a polar ship into a vintage means of getting about.",
+     "walkthrough": "The hyphen in 'ice-breaker' is a disguise: 'breaker' is the anagram signal, working on DEVELOP and ICE.",
+     "definitionFit": "It was an early kind of bicycle, pushed along by the feet or pedalled, in the nineteenth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ice-breaker"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +119,33 @@
      "hebona\""
     ]
    },
-   "solution": "VIAL"
+   "solution": "VIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hence Claudius's \"juice of cursed hebona\" or much wrath?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hence Claudius's \"juice of cursed hebona\" or much wrath?",
+       "at": 0,
+       "note": "'Hence' means 'from here': name the small vessel Claudius poured Hamlet's father's poison from, and which also holds God's wrath in the Book of Revelation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Ghost in Hamlet says Claudius carried the poison in one, and Revelation's angels pour God's wrath from seven."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hence"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +159,29 @@
     "text": "King who wrote nonsense",
     "enumeration": "4"
    },
-   "solution": "LEAR"
+   "solution": "LEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0,
+      "meaning": "the old Shakespearean ruler with three daughters"
+     },
+     {
+      "text": "who wrote nonsense",
+      "at": 5,
+      "meaning": "Edward, the Victorian author of The Owl and the Pussycat"
+     }
+    ],
+    "explanation": {
+     "surface": "A monarch produced a lot of rubbish on paper.",
+     "definitionFit": "Shakespeare's tragic king shares his name with Edward, the writer of nonsense verse and limericks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +201,42 @@
      }
     ]
    },
-   "solution": "CLAPPERBOARD"
+   "solution": "CLAPPERBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used in film making",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Claque",
+       "at": 0,
+       "gives": "CLAPPER",
+       "note": "a claque is a group hired to applaud, so one of its members claps"
+      },
+      {
+       "words": "directors",
+       "at": 10,
+       "gives": "BOARD",
+       "note": "a company's directors form its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of movie directors is paid to applaud at screenings.",
+     "walkthrough": "'directors' suggests the film set, but these ones run a company.",
+     "definitionFit": "It is the hinged slate snapped shut at the start of each take to match picture and sound."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "directors"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +250,30 @@
     "text": "It's safe with one holding the keys",
     "enumeration": "5"
    },
-   "solution": "PETER"
+   "solution": "PETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "safe",
+      "at": 5,
+      "meaning": "a noun: criminals' slang for a strongbox"
+     },
+     {
+      "text": "one holding the keys",
+      "at": 15,
+      "meaning": "the saint who keeps the gates of heaven"
+     }
+    ],
+    "explanation": {
+     "surface": "Valuables are secure with a trusted keyholder.",
+     "definitionFit": "It is underworld slang for a strongbox, and the saint to whom Christ gave the keys of heaven."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "safe"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +287,74 @@
     "text": "Is Socialist leader in depressing circumstances getting the sack?",
     "enumeration": "9"
    },
-   "solution": "DISMISSAL"
+   "solution": "DISMISSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting the sack",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that something is placed within something else"
+      },
+      {
+       "text": "circumstances",
+       "at": 34,
+       "note": "circumstances are what surrounds a thing, so one part stands around the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "depressing",
+       "at": 23,
+       "gives": "DISMAL",
+       "note": "depressing means dismal"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0,
+         "gives": "IS",
+         "note": "taken as written"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 13,
+           "note": "a leader comes first, so only the initial letter counts"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Socialist",
+           "at": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is the head of a left-wing party gloomily losing the job?",
+     "walkthrough": "'leader' takes the S of Socialist, and 'in ... circumstances' sets IS + S inside the word for 'depressing'.",
+     "definitionFit": "Both mean being fired from a job."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -151,6 +367,54 @@
    "clue": {
     "text": "Old Norse songs sadden the heart in retrospect",
     "enumeration": "4"
+   },
+   "solution": "EDDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Norse songs",
+      "at": 0,
+      "note": "a plural phrase for a single collection of mythological poems"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retrospect",
+       "at": 33,
+       "note": "looking back over something, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "the heart",
+         "at": 23,
+         "note": "the heart of a thing is its centre, so only the inner letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sadden",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient Scandinavian ballads leave a listener sorrowful when remembered.",
+     "walkthrough": "'the heart' picks ADDE, the centre of 'sadden', and 'in retrospect' turns it round.",
+     "definitionFit": "It is the medieval Icelandic collection of mythological and heroic poems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -165,7 +429,33 @@
     "text": "Having two units of Macbeth's recorded time",
     "enumeration": "10"
    },
-   "solution": "DISYLLABIC"
+   "solution": "DISYLLABIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having two units of Macbeth's recorded time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having two units of Macbeth's recorded time",
+       "at": 0,
+       "note": "recall Macbeth's 'Tomorrow, and tomorrow' speech, where recorded time is measured to its last small unit of speech; now have a pair of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macbeth speaks of 'the last syllable of recorded time', and a word with two syllables is so described."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "units"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +469,28 @@
     "text": "Transfer mission",
     "enumeration": "10"
    },
-   "solution": "ASSIGNMENT"
+   "solution": "ASSIGNMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfer",
+      "at": 0,
+      "meaning": "a legal handing over of property or rights"
+     },
+     {
+      "text": "mission",
+      "at": 9,
+      "meaning": "a task someone is sent to do"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In law it is the making over of a right or property; elsewhere it is a task allotted to someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +504,48 @@
     "text": "Sectarian articles by John",
     "enumeration": "10"
    },
-   "solution": "ANABAPTIST"
+   "solution": "ANABAPTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sectarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 19,
+       "note": "by means next to, so one part is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "articles",
+       "at": 10,
+       "gives": "ANA",
+       "note": "the two indefinite articles, the longer one first"
+      },
+      {
+       "words": "John",
+       "at": 22,
+       "gives": "BAPTIST",
+       "note": "the New Testament John who christened people in the Jordan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "John has been writing bigoted pieces for the press.",
+     "definitionFit": "A member of a radical Protestant group that held only adults should be christened."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +559,30 @@
     "text": "Goddess making periodical appearance in Oxford",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess",
+      "at": 0,
+      "meaning": "the Egyptian mother figure, wife of Osiris"
+     },
+     {
+      "text": "periodical appearance in Oxford",
+      "at": 15,
+      "meaning": "a student magazine published at Oxford University, named after the local stretch of the Thames"
+     }
+    ],
+    "explanation": {
+     "surface": "A deity turns up now and then in a university city.",
+     "definitionFit": "The name belongs both to the Egyptian wife of Osiris and to Oxford University's student magazine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "periodical"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +596,60 @@
     "text": "Set subject for his research? 'E needs college servant to see the point",
     "enumeration": "12"
    },
-   "solution": "EGYPTOLOGIST"
+   "solution": "EGYPTOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set subject for his research",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'E",
+       "at": 30,
+       "gives": "E",
+       "note": "the letter as printed, a dropped-aitch 'he'"
+      },
+      {
+       "words": "college servant",
+       "at": 39,
+       "gives": "GYP",
+       "note": "a gyp is a servant at a Cambridge college"
+      },
+      {
+       "words": "to",
+       "at": 55,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "words": "see",
+       "at": 58,
+       "gives": "LO",
+       "note": "lo is an old word for see or behold"
+      },
+      {
+       "words": "the point",
+       "at": 62,
+       "gives": "GIST",
+       "note": "the gist is the essential point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student given a research topic needs a college servant's help to understand it.",
+     "walkthrough": "'Set' looks like 'assigned', but he is the god of the Nile who killed Osiris.",
+     "definitionFit": "Set is an ancient god of the Nile valley, so this scholar might well study him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +669,40 @@
      }
     ]
    },
-   "solution": "SPARKINGPLUG"
+   "solution": "SPARKINGPLUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ignition device",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boxing champion",
+       "at": 0,
+       "gives": "SPARKING",
+       "note": "to box is to spar, and a champion is a king"
+      },
+      {
+       "words": "favourable mention",
+       "at": 21,
+       "gives": "PLUG",
+       "note": "a plug is a bit of free publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prizefighter is praised for inventing something that starts engines.",
+     "definitionFit": "It makes the electrical flash that fires the fuel in a petrol engine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +716,42 @@
     "text": "He prepares the news room topics various",
     "enumeration": "10"
    },
-   "solution": "COMPOSITOR"
+   "solution": "COMPOSITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He prepares the news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "various",
+       "at": 33,
+       "note": "various means differing, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "room topics",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist gets assorted subjects ready for the newsroom.",
+     "walkthrough": "'news room' reads as one phrase, but the split falls between its words: 'room' starts the anagram.",
+     "definitionFit": "He sets the type from which the newspaper is printed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +765,30 @@
     "text": "Feast that is taken for granted?",
     "enumeration": "10"
    },
-   "solution": "ASSUMPTION"
+   "solution": "ASSUMPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feast",
+      "at": 0,
+      "meaning": "a church festival on 15 August, marking Mary's being taken up to heaven"
+     },
+     {
+      "text": "that is taken for granted",
+      "at": 6,
+      "meaning": "something supposed true without proof"
+     }
+    ],
+    "explanation": {
+     "surface": "Nobody appreciates a lavish meal.",
+     "definitionFit": "It is the church festival of Mary's entry into heaven, and something supposed true without proof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feast"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +802,59 @@
     "text": "Hinders repair of courts outside our summertime",
     "enumeration": "9"
    },
-   "solution": "OBSTRUCTS"
+   "solution": "OBSTRUCTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hinders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 25,
+       "note": "one part stands outside another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "repair of",
+         "at": 8,
+         "note": "repairing means putting parts together afresh, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "courts",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "our summertime",
+       "at": 33,
+       "gives": "BST",
+       "note": "British Summer Time, the UK's daylight-saving hour, is abbreviated BST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tennis courts cannot be mended out of season.",
+     "definitionFit": "Both verbs mean gets in the way of progress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "courts"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +868,41 @@
     "text": "Scar on tree-bark caused by breaking Arctic ice",
     "enumeration": "9"
    },
-   "solution": "CICATRICE"
+   "solution": "CICATRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scar on tree-bark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 28,
+       "note": "breaking something up leaves its pieces, here letters, in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arctic ice",
+       "at": 37,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A northern tree has been gashed by splintering polar floes.",
+     "definitionFit": "It is the mark left by a healed wound, and in botany the mark on bark where a leaf has fallen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breaking"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +916,49 @@
     "text": "Tree comprehends the point of David's work",
     "enumeration": "5"
    },
-   "solution": "PSALM"
+   "solution": "PSALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "David's work",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comprehends",
+       "at": 5,
+       "note": "to comprehend can mean to include, so one part takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "PALM",
+       "note": "a palm is a tropical tree"
+      },
+      {
+       "words": "the point",
+       "at": 17,
+       "gives": "S",
+       "note": "a compass point: S for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever tree understands what David's art is about.",
+     "definitionFit": "King David is traditionally credited with writing these sacred songs of the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "comprehends"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +972,30 @@
     "text": "Underworld boss as submarine oil supplier",
     "enumeration": "5"
    },
-   "solution": "PLUTO"
+   "solution": "PLUTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underworld boss",
+      "at": 0,
+      "meaning": "the Roman god who ruled the dead"
+     },
+     {
+      "text": "submarine oil supplier",
+      "at": 19,
+      "meaning": "the wartime Pipe Line Under The Ocean, which carried fuel from Britain to France after D-Day, known by its initials"
+     }
+    ],
+    "explanation": {
+     "surface": "A gangland chief has a sideline selling fuel to naval vessels.",
+     "definitionFit": "The Roman god of the dead shares his name with the 1944 cross-Channel fuel line, Pipe Line Under The Ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "submarine"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1009,59 @@
     "text": "Stop embracing a rejected idol — find a medical solution",
     "enumeration": "9"
    },
-   "solution": "COLLODION"
+   "solution": "COLLODION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a medical solution",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 5,
+       "note": "to embrace is to hold in one's arms, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stop",
+       "at": 0,
+       "gives": "COLON",
+       "note": "a colon is a stop, or punctuation mark"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 17,
+         "note": "rejected means thrown back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "idol",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give up hugging a discarded hero and look for a cure instead.",
+     "definitionFit": "A syrupy liquid, nitrocellulose dissolved in ether and alcohol, painted on wounds to seal them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1075,72 @@
     "text": "Dumb actors get the bird and no one comes back? Belief is unjustified",
     "enumeration": "12"
    },
-   "solution": "SUPERSTITION"
+   "solution": "SUPERSTITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belief is unjustified",
+      "at": 48,
+      "note": "stated as a sentence, it stands for a noun: a belief that is unjustified"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dumb actors",
+       "at": 0,
+       "gives": "SUPERS",
+       "note": "supers, short for supernumeraries, are stage extras with no lines"
+      },
+      {
+       "words": "the bird",
+       "at": 16,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes back",
+         "at": 36,
+         "note": "coming back means returning, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "no",
+           "at": 29,
+           "gives": "NO",
+           "note": "taken as written"
+          },
+          {
+           "words": "one",
+           "at": 32,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Booed off by the audience, stupid performers play to an empty house after the interval.",
+     "walkthrough": "'comes back' turns NO + I into ION. 'Dumb' means silent here, and 'get the bird', theatre slang for being booed, hides a real bird.",
+     "definitionFit": "It is faith in luck or magic that no reason or evidence supports."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dumb"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1154,32 @@
     "text": "Such a role as eg The Prince of Denmark",
     "enumeration": "5"
    },
-   "solution": "TITLE"
+   "solution": "TITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a role as eg The Prince of Denmark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a role as eg The Prince of Denmark",
+       "at": 0,
+       "note": "Hamlet is the Prince of Denmark, and his part gives the play its name; what kind of role is that?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet is the part after which the play is named, and such a part is called the title role."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1193,53 @@
     "text": "He votes \"No\" if it comes up",
     "enumeration": "4"
    },
-   "solution": "ANTI"
+   "solution": "ANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He votes \"No\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "if",
+       "at": 14,
+       "gives": "AN",
+       "note": "an is an archaic word for if, as in Shakespeare"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 20,
+         "note": "in a down clue, coming up means the letters climb the grid, running backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member will oppose the motion should it be put forward.",
+     "walkthrough": "'if' looks like plain grammar but gives the Shakespearean AN; 'comes up' turns IT into TI.",
+     "definitionFit": "Someone opposed to a proposal casts a vote against it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,6 +1252,29 @@
    "clue": {
     "text": "Critically examine whether the poet's works do so",
     "enumeration": "4"
+   },
+   "solution": "SCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Critically examine",
+      "at": 0,
+      "meaning": "to look at something closely, point by point"
+     },
+     {
+      "text": "the poet's works do so",
+      "at": 27,
+      "meaning": "lines of verse do this when they fit the metre"
+     }
+    ],
+    "explanation": {
+     "surface": "Study whether a writer's output lives up to some standard.",
+     "definitionFit": "It means to study closely, and, of lines of verse, to have the correct metre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,7 +1289,29 @@
     "text": "Taunt the silly fool",
     "enumeration": "4"
    },
-   "solution": "TWIT"
+   "solution": "TWIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taunt",
+      "at": 0,
+      "meaning": "a verb: to tease or mock someone"
+     },
+     {
+      "text": "silly fool",
+      "at": 10,
+      "meaning": "a noun: British slang for an idiot"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged to tease an idiot.",
+     "definitionFit": "As a verb it means tease or reproach; as a noun it is an idiot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1325,57 @@
     "text": "Theatrical hits perhaps with right Greek dialect",
     "enumeration": "10"
    },
-   "solution": "HISTRIONIC"
+   "solution": "HISTRIONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theatrical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 16,
+         "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hits",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 29,
+       "gives": "R"
+      },
+      {
+       "words": "Greek dialect",
+       "at": 35,
+       "gives": "IONIC",
+       "note": "Ionic was the ancient Greek speech of Ionia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stage successes might depend on actors speaking the proper sort of Greek.",
+     "walkthrough": "'perhaps' rearranges HITS into HIST.",
+     "definitionFit": "Both describe acting, or behaviour as overdone as bad acting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -435,6 +1388,30 @@
    "clue": {
     "text": "Landlord's due to be seen in Caesar's mantle",
     "enumeration": "4"
+   },
+   "solution": "RENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Landlord's due",
+      "at": 0,
+      "meaning": "what a tenant pays"
+     },
+     {
+      "text": "seen in Caesar's mantle",
+      "at": 21,
+      "meaning": "the tear that Casca's dagger made, which Mark Antony shows the crowd in Shakespeare's Julius Caesar"
+     }
+    ],
+    "explanation": {
+     "surface": "A property owner is going to appear dressed in the dictator's cloak.",
+     "definitionFit": "It is a tenant's payment, and also a tear, as in Antony's 'See what a rent the envious Casca made'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
    }
   },
   {
@@ -449,7 +1426,31 @@
     "text": "Uninspired as the man in the street perhaps?",
     "enumeration": "10"
    },
-   "solution": "PEDESTRIAN"
+   "solution": "PEDESTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uninspired",
+      "at": 0,
+      "meaning": "dull and lacking imagination"
+     },
+     {
+      "text": "the man in the street perhaps",
+      "at": 14,
+      "meaning": "someone who is literally in the street, going on foot"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is as unimaginative as any ordinary citizen.",
+     "definitionFit": "The adjective means dull or prosaic; the noun is a person walking along the road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "street"
+    }
+   }
   }
  ]
 }
