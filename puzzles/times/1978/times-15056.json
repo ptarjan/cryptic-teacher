@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "DISCRETE",
+   "2-down": "INUNDATE",
+   "3-down": "COMMENDATION",
+   "4-down": "ELECTRIC",
+   "5-down": "ENTENTE",
+   "6-down": "ORDAIN",
+   "7-down": "ISLE",
+   "8-down": "GALOSHES",
+   "9-across": "NORTHSEA",
+   "10-across": "GUAM",
+   "11-across": "MICHELANGELO",
+   "12-down": "GAMESMANSHIP",
+   "13-across": "BANNER",
+   "14-across": "TINSMITH",
+   "15-across": "PENANCE",
+   "16-across": "PRISONS",
+   "17-down": "RICOCHET",
+   "18-down": "NAUTICAL",
+   "19-down": "DEIFIED",
+   "20-across": "DECIMATE",
+   "21-down": "ALEXIS",
+   "22-across": "CLAQUE",
+   "23-across": "SOUNDEFFECTS",
+   "24-down": "URGE",
+   "25-across": "HACK",
+   "26-across": "ANGELINE",
+   "27-across": "DATEPALM"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,66 @@
     "text": "Land's End is next to an island that's separate",
     "enumeration": "8"
    },
-   "solution": "DISCRETE"
+   "solution": "DISCRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "separate",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next to",
+       "at": 14,
+       "note": "next to means adjoining, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End",
+         "at": 7,
+         "note": "the end of something is its final part, so only a final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Land's",
+         "at": 0,
+         "gives": "LAND",
+         "note": "the possessive ending is dropped, leaving the plain word"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 11,
+       "gives": "IS"
+      },
+      {
+       "words": "an island",
+       "at": 22,
+       "gives": "CRETE",
+       "note": "Crete is the largest of the Greek islands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geography note: Cornwall's tip lies close to a detached island.",
+     "walkthrough": "Land's End, the south-western tip of England, is only a letter here: 'End' picks the last of 'Land', and 'next to' sets the pieces side by side.",
+     "definitionFit": "Things that are individually distinct and unconnected are kept apart from each other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +138,60 @@
     "text": "Joshua's father in a tide swirling in flood",
     "enumeration": "8"
    },
-   "solution": "INUNDATE"
+   "solution": "INUNDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flood",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "pick": 1,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swirling",
+         "at": 26,
+         "note": "swirling means whirling about, so letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tide",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "Joshua's father",
+       "at": 0,
+       "gives": "NUN",
+       "note": "in the Bible Joshua is called the son of Nun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biblical father is caught in rushing water during a deluge.",
+     "walkthrough": "'Swirling' makes IDATE from 'a tide', and the first 'in' puts the biblical father inside it.",
+     "definitionFit": "As a verb, to cover land with water, or to overwhelm someone with requests."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "flood"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +205,33 @@
     "text": "Swains' praise of the Duke of' Milan's daughter",
     "enumeration": "12"
    },
-   "solution": "COMMENDATION"
+   "solution": "COMMENDATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swains' praise of the Duke of' Milan's daughter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swains' praise of the Duke of' Milan's daughter",
+       "at": 0,
+       "note": "a song in Shakespeare's Two Gentlemen of Verona asks what Silvia is, that all the swains speak so well of her"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Duke of Milan's daughter is Silvia: 'Who is Silvia? What is she, that all our swains commend her?'",
+     "definitionFit": "Shakespeare's song about Silvia says the swains all commend her, so this is their tribute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +245,33 @@
     "text": "But this hare always wins the race",
     "enumeration": "8"
    },
-   "solution": "ELECTRIC"
+   "solution": "ELECTRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But this hare always wins the race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But this hare always wins the race",
+       "at": 0,
+       "note": "unlike the one that lost to the tortoise, this is the powered lure that greyhounds chase and never catch"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The mechanical lure at a greyhound track is powered round the rails ahead of the dogs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "hare"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +285,41 @@
     "text": "Silent entertainers show such understanding",
     "enumeration": "7"
    },
-   "solution": "ENTENTE"
+   "solution": "ENTENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such understanding",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "show",
+       "at": 20,
+       "note": "to show is to display, so the words put something on view within their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silent entertainers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mime artists display great empathy with one another.",
+     "walkthrough": "'Show' looks like the mime artists' performance; it says the two words display the answer across their join.",
+     "definitionFit": "A friendly agreement between nations, as in the Anglo-French one of 1904."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +333,52 @@
     "text": "Decree new form of radio pole",
     "enumeration": "6"
    },
-   "solution": "ORDAIN"
+   "solution": "ORDAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new form of",
+         "at": 7,
+         "note": "a new form means a different shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "radio",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "pole",
+       "at": 25,
+       "gives": "N",
+       "note": "N stands for north, one of the poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order goes out for a modern type of aerial mast.",
+     "walkthrough": "'New form of' makes ORDAI from 'radio'.",
+     "definitionFit": "To order something with authority, as fate or a ruler does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 7,
@@ -111,10 +389,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"The is Full of noises\" (Tempest)",
+    "text": "\"The ___ is full of noises\" (Tempest)",
     "enumeration": "4"
    },
-   "solution": "ISLE"
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The ___ is full of noises\" (Tempest)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The ___ is full of noises\" (Tempest)",
+       "at": 0,
+       "note": "a quotation to complete: Caliban tells Stephano not to be afraid of the place where they are stranded"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Caliban's line in Shakespeare's play describes the enchanted land surrounded by sea where Prospero rules."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +431,53 @@
     "text": "Lass has shoes ruined, lacking their protection ?",
     "enumeration": "8"
    },
-   "solution": "GALOSHES"
+   "solution": "GALOSHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking their protection ?",
+      "at": 23,
+      "note": "only 'their protection' names the thing; 'lacking' says the footwear suffered for want of it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lass",
+       "at": 0,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 15,
+         "note": "something ruined is wrecked, so letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shoes",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl's footwear is spoilt because she went out in the wet without overshoes.",
+     "walkthrough": "'Ruined' makes OSHES from 'shoes'. The whole clue explains the damage: the girl went out without these.",
+     "definitionFit": "Waterproof overshoes guard ordinary footwear from the wet, and shoes without them get spoilt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "ruined"
+    }
+   }
   },
   {
    "number": 9,
@@ -148,7 +497,34 @@
      }
     ]
    },
-   "solution": "NORTHSEA"
+   "solution": "NORTHSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our main fuel source",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our main fuel source",
+       "at": 0,
+       "note": "'main' is an old word for the open water, and Britain's oil and gas are drilled from beneath it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Britain's oil and gas come from under this stretch of water, and 'main' can mean the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 10,
@@ -162,7 +538,48 @@
     "text": "Pacific island article in Moscow emporium",
     "enumeration": "4"
    },
-   "solution": "GUAM"
+   "solution": "GUAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moscow emporium",
+       "at": 26,
+       "gives": "GUM",
+       "note": "GUM is the famous department store on Red Square"
+      },
+      {
+       "words": "article",
+       "at": 15,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object from the South Seas is on sale in a Russian department store.",
+     "definitionFit": "This American territory lies in the western Pacific, the largest of the Marianas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 11,
@@ -173,10 +590,63 @@
    },
    "length": 12,
    "clue": {
-    "text": "First German person in the medley, sec, is an old master",
+    "text": "First German person in the medley, see, is an old master",
     "enumeration": "12"
    },
-   "solution": "MICHELANGELO"
+   "solution": "MICHELANGELO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old master",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the medley",
+         "at": 23,
+         "gives": "MELANGE",
+         "note": "a mélange is a mixture or medley"
+        },
+        {
+         "words": "First German person",
+         "at": 0,
+         "gives": "ICH",
+         "note": "the first person singular pronoun in German is ich, meaning I"
+        }
+       ]
+      },
+      {
+       "words": "see",
+       "at": 35,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning see or behold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading German in a mixed race turns out to be a veteran expert.",
+     "walkthrough": "'First person' is grammatical: the German for 'I'. 'In' puts it inside the mixture before the old word for 'see'.",
+     "definitionFit": "The Renaissance painter of the Sistine Chapel ceiling is one of the great European artists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "person"
+    }
+   }
   },
   {
    "number": 12,
@@ -190,7 +660,35 @@
     "text": "Potter's Art, with its winning ways",
     "enumeration": "12"
    },
-   "solution": "GAMESMANSHIP"
+   "solution": "GAMESMANSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potter's Art, with its winning ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Potter's Art, with its winning ways",
+       "at": 0,
+       "note": "Stephen Potter was a British humorist who wrote a 1947 book on how to win without actually cheating"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing to do with clay: the capital P is for Stephen Potter, the British humorist.",
+     "definitionFit": "Stephen Potter's comic book taught ploys for beating opponents without actually cheating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Potter's"
+    }
+   }
   },
   {
    "number": 13,
@@ -204,7 +702,34 @@
     "text": "Not the standard of permissiveness",
     "enumeration": "6"
    },
-   "solution": "BANNER"
+   "solution": "BANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the standard of permissiveness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the standard of permissiveness",
+       "at": 0,
+       "note": "a standard is a flag, but the same word could name a person who forbids things, the reverse of permissive"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A flag is a standard, while a person who bans things is far from permissive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 14,
@@ -218,7 +743,34 @@
     "text": "Canny craftsman?",
     "enumeration": "8"
    },
-   "solution": "TINSMITH"
+   "solution": "TINSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canny craftsman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Canny craftsman?",
+       "at": 0,
+       "note": "'canny' is punningly 'to do with cans', so this is a worker in the metal they are made from"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A worker in the metal used for cans could whimsically be called 'canny'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Canny"
+    }
+   }
   },
   {
    "number": 15,
@@ -229,10 +781,71 @@
    },
    "length": 7,
    "clue": {
-    "text": "Modification of a national leader caught by coppers",
+    "text": "Mortification of a national leader caught by coppers",
     "enumeration": "7"
    },
-   "solution": "PENANCE"
+   "solution": "PENANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mortification",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught by",
+       "at": 35,
+       "note": "what is caught by something is held within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coppers",
+       "at": 45,
+       "gives": "PENCE",
+       "note": "pence are Britain's small copper coins"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 17
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 28,
+           "note": "a leader goes at the front, so an opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "national",
+           "at": 19
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head of state is humiliated when the police arrest him or her.",
+     "walkthrough": "'Coppers' look like police officers but are small British coins.",
+     "definitionFit": "Mortification of the flesh is self-punishment undergone to atone for sin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 15,
@@ -245,6 +858,59 @@
    "clue": {
     "text": "Persian leader voiced disgust about a food-bearer",
     "enumeration": "8"
+   },
+   "solution": "PADISHAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persian leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "voiced disgust",
+       "at": 15,
+       "gives": "PAH",
+       "note": "pah is an exclamation of disgust"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 36,
+         "gives": "A"
+        },
+        {
+         "words": "food-bearer",
+         "at": 38,
+         "gives": "DISH",
+         "note": "a dish is what food is carried in"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Iranian ruler complains loudly about a waiter.",
+     "walkthrough": "'About' puts the cry of disgust round the rest; the 'food-bearer' is crockery, not a waiter.",
+     "definitionFit": "It was a title of the Shah of Iran, meaning great king."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "food-bearer"
+    }
    }
   },
   {
@@ -259,7 +925,35 @@
     "text": "No results of Lovelace's stone-walling",
     "enumeration": "7"
    },
-   "solution": "PRISONS"
+   "solution": "PRISONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No results of Lovelace's stone-walling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No results of Lovelace's stone-walling",
+       "at": 0,
+       "note": "the poet Richard Lovelace wrote a famous line about what stone walls do not make"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lovelace's 'To Althea' has the line 'Stone walls do not a prison make', so these are what his stone walls fail to produce.",
+     "definitionFit": "Lovelace's poem 'To Althea' says that stone walls do not make a jail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stone-walling"
+    }
+   }
   },
   {
    "number": 17,
@@ -273,7 +967,60 @@
     "text": "Indirect way Roe hit double century",
     "enumeration": "8"
    },
-   "solution": "RICOCHET"
+   "solution": "RICOCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indirect way Roe hit double century",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Indirect way",
+       "at": 0,
+       "note": "an indirect way is a roundabout route, so the letters go in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roe hit",
+       "at": 13
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 21,
+         "note": "double means two of the same, so something is taken twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "century",
+         "at": 28,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A cricketer called Roe reached two hundred runs by an unorthodox method.",
+     "walkthrough": "'Indirect way' scrambles ROE HIT and CC. A century is a hundred runs in cricket; the whole clue suggests shots coming off at an angle.",
+     "definitionFit": "A rebound off a surface is an indirect way to hit something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "century"
+    }
+   }
   },
   {
    "number": 18,
@@ -287,7 +1034,34 @@
     "text": "Such is the mile-a-minute mile",
     "enumeration": "8"
    },
-   "solution": "NAUTICAL"
+   "solution": "NAUTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such is the mile-a-minute mile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such is the mile-a-minute mile",
+       "at": 0,
+       "note": "the minute is one of angle, not time: one sixtieth of a degree of latitude"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sea mile was defined as one minute of arc along a meridian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mile-a-minute"
+    }
+   }
   },
   {
    "number": 19,
@@ -301,7 +1075,43 @@
     "text": "Sent up to Olympus? Up and down",
     "enumeration": "7"
    },
-   "solution": "DEIFIED"
+   "solution": "DEIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sent up to Olympus?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Up and down",
+       "at": 20,
+       "note": "in a column, up and down means it reads the same in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sent up to Olympus?",
+       "at": 0,
+       "gives": "DEIFIED",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sent repeatedly up the Greek mountain and back again.",
+     "walkthrough": "'Up and down' says the entry is the same read from either end.",
+     "definitionFit": "Olympus was home to the Greek gods, so to be raised there is to be made a god."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Sent"
+    }
+   }
   },
   {
    "number": 20,
@@ -315,7 +1125,61 @@
     "text": "How greatly to cut back the rodents in time .",
     "enumeration": "8"
    },
-   "solution": "DECIMATE"
+   "solution": "DECIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How greatly to cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 39,
+       "gives": "DATE",
+       "note": "a date is a point in time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back means going the other way, so something is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the rodents",
+         "at": 24,
+         "gives": "MICE",
+         "note": "mice are small rodents"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how drastically a rodent population can be reduced before it is too late.",
+     "walkthrough": "'Cut back' wants to be one phrase, but 'back' turns MICE to ECIM, which goes 'in' a word for time.",
+     "definitionFit": "To reduce numbers drastically; the Roman army's original sense was killing one man in ten."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 21,
@@ -329,7 +1193,53 @@
     "text": "Tsar is supporting a Roman law",
     "enumeration": "6"
    },
-   "solution": "ALEXIS"
+   "solution": "ALEXIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tsar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 8,
+       "note": "in a down entry, what supports the rest stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "words": "Roman law",
+       "at": 21,
+       "gives": "LEX",
+       "note": "lex is the Latin word for law"
+      },
+      {
+       "words": "is",
+       "at": 5,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian emperor backs an ancient legal code.",
+     "walkthrough": "'Supporting' puts IS at the bottom of the column.",
+     "definitionFit": "A Romanov ruler of seventeenth-century Russia, father of Peter the Great, had this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supporting"
+    }
+   }
   },
   {
    "number": 22,
@@ -343,7 +1253,59 @@
     "text": "They applaud a question in your present reading matter",
     "enumeration": "6"
    },
-   "solution": "CLAQUE"
+   "solution": "CLAQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They applaud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "your present reading matter",
+       "at": 27,
+       "gives": "CLUE",
+       "note": "what you are reading at this moment is a crossword clue"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "words": "question",
+         "at": 15,
+         "gives": "Q",
+         "note": "Q is the usual abbreviation for question, as in Q and A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An audience claps at a query raised in the book you are reading.",
+     "walkthrough": "The clue points at itself: 'your present reading matter' is the very clue in front of you.",
+     "definitionFit": "A group hired to clap at a theatre performance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reading"
+    }
+   }
   },
   {
    "number": 23,
@@ -363,7 +1325,42 @@
      }
     ]
    },
-   "solution": "ROUNDEFFECTS"
+   "solution": "SOUNDEFFECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noises off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "OK",
+       "at": 11,
+       "gives": "SOUND",
+       "note": "something OK is sound, in good order"
+      },
+      {
+       "words": "properties",
+       "at": 16,
+       "gives": "EFFECTS",
+       "note": "a person's effects are their belongings or property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage manager confirms that the offstage noises and the props are all ready.",
+     "walkthrough": "'Properties' look like stage props but are belongings; 'too' simply adds them on.",
+     "definitionFit": "Theatre scripts use this phrase for offstage audio such as thunder or doorbells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "properties"
+    }
+   }
   },
   {
    "number": 24,
@@ -377,7 +1374,55 @@
     "text": "Son has in him this itch to be a theatre-performer",
     "enumeration": "4"
    },
-   "solution": "URGE"
+   "solution": "URGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this itch",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has in him",
+       "at": 4,
+       "note": "what he has in him is wanted, so the letters round the outside are taken away"
+      },
+      {
+       "text": "to be",
+       "at": 25,
+       "note": "with the wanted part inside, the outer word would become the longer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a theatre-performer",
+       "at": 31,
+       "gives": "SURGEON",
+       "note": "a surgeon performs operations in an operating theatre"
+      },
+      {
+       "words": "Son",
+       "at": 0,
+       "gives": "SON",
+       "note": "the word as written, the letters found round the outside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy has always longed to go on the stage.",
+     "walkthrough": "The wordplay runs backwards: the first word, with the answer put in, becomes the performer. 'Theatre' looks like the stage but is a hospital's operating room.",
+     "definitionFit": "An itch to do something is a strong desire or impulse."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "theatre-performer"
+    }
+   }
   },
   {
    "number": 25,
@@ -391,7 +1436,30 @@
     "text": "Kick from a horse?",
     "enumeration": "4"
    },
-   "solution": "HACK"
+   "solution": "HACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kick",
+      "at": 0,
+      "meaning": "to strike an opponent's shin with the boot, as in rugby or football"
+     },
+     {
+      "text": "a horse?",
+      "at": 10,
+      "meaning": "an ordinary riding animal, or one let out for hire"
+     }
+    ],
+    "explanation": {
+     "surface": "A horse lashes out with its hoof.",
+     "definitionFit": "In rugby it is a boot at the shins; in the stable it is a riding horse for hire."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 26,
@@ -405,7 +1473,71 @@
     "text": "Girl member back in a baseball team",
     "enumeration": "8"
    },
-   "solution": "ANGELINE"
+   "solution": "ANGELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "baseball team",
+         "at": 22,
+         "gives": "NINE",
+         "note": "a baseball side has nine players and is often called a nine"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 12,
+           "note": "back means going the other way, so something is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "member",
+           "at": 5,
+           "gives": "LEG",
+           "note": "a leg is a limb, and member is an old word for a limb"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female player returns to her place in a baseball side.",
+     "walkthrough": "The surface's 'member' is a player, but here it is a limb, which 'back' turns round.",
+     "definitionFit": "It is a female first name, a French form related to Angela."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 27,
@@ -425,7 +1557,48 @@
      }
     ]
    },
-   "solution": "DATEPALM"
+   "solution": "DATEPALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "appointment",
+       "at": 7,
+       "gives": "DATE",
+       "note": "a date is an arranged meeting"
+      },
+      {
+       "words": "friend",
+       "at": 24,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "married",
+       "at": 39,
+       "gives": "M",
+       "note": "m is the genealogist's abbreviation for married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Tree has an engagement with a friend whose wedding is taking place.",
+     "walkthrough": "'Getting' only adds the last piece to the others.",
+     "definitionFit": "It is a tall desert plant grown for its sweet brown fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tree's"
+    }
+   }
   }
  ]
 }
