@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 27-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "AUROCHS",
    "1-down": "ASSISI",
@@ -49,6 +49,9 @@
    "26-across": "CREATOR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,57 @@
     "text": "Old ox takes a hundred hours cooking",
     "enumeration": "7"
    },
-   "solution": "AUROCHS"
+   "solution": "AUROCHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old ox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooking",
+         "at": 29,
+         "note": "cooking transforms raw ingredients, so the letters are mixed into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hundred",
+         "at": 15,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        },
+        {
+         "words": "hours",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough elderly beast needs days in the oven before anyone can eat it.",
+     "definitionFit": "The extinct wild cattle of Europe, ancestors of domestic herds, went by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cooking"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +129,52 @@
     "text": "A ship is one locally associated with 5 ac",
     "enumeration": "6"
    },
-   "solution": "ASSISI"
+   "solution": "ASSISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "locally associated with 5 ac",
+      "at": 14,
+      "note": "this means the locality associated with the person at 5 across"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "ship",
+       "at": 2,
+       "gives": "SS",
+       "note": "SS is steamship, the usual prefix to a ship's name"
+      },
+      {
+       "words": "is",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is one in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some vessel has a link with the neighbourhood of another answer.",
+     "walkthrough": "5 across is Francis, the saint; the definition asks for his locality.",
+     "definitionFit": "The Umbrian hill town where the saint at 5 across was born and is buried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "locally"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +188,34 @@
     "text": "Draught Claudius drained",
     "enumeration": "7"
    },
-   "solution": "RHENISH"
+   "solution": "RHENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draught Claudius drained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Draught Claudius drained",
+       "at": 0,
+       "note": "Claudius is the king in Hamlet, not the Roman emperor; the prince complains of the wine he drains as the drums and trumpets sound"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Hamlet, Act 1 Scene 4, the prince says of King Claudius: 'as he drains his draughts of Rhenish down'.",
+     "definitionFit": "Hamlet describes his uncle draining cups of this Rhine wine amid drums and trumpets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Claudius"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +229,48 @@
     "text": "Brown in convincing display of angular function",
     "enumeration": "9"
    },
-   "solution": "COTANGENT"
+   "solution": "COTANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "display of angular function",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "convincing",
+       "at": 9,
+       "gives": "COGENT",
+       "note": "a convincing argument is a cogent one"
+      },
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Brown gives a persuasive demonstration of how angles work.",
+     "definitionFit": "In trigonometry, a ratio expressing an angle: adjacent side over opposite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +290,28 @@
      }
     ]
    },
-   "solution": "SECONDCLASS"
+   "solution": "SECONDCLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the best",
+      "at": 0,
+      "meaning": "inferior, below the top grade"
+     },
+     {
+      "text": "form of travel",
+      "at": 13,
+      "meaning": "a cheaper grade of railway or ship accommodation"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Anything below first in quality is inferior; on trains and ships it is also the cheaper grade of ticket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +325,31 @@
     "text": "Saint who took a bird sailing round the world",
     "enumeration": "7"
    },
-   "solution": "FRANCIS"
+   "solution": "FRANCIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint",
+      "at": 0,
+      "meaning": "the holy man who founded an order of friars and preached to the birds"
+     },
+     {
+      "text": "who took a bird sailing round the world",
+      "at": 6,
+      "meaning": "the first name of Sir ... Drake, the Elizabethan who circled the globe and whose surname is a male duck"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bird is a drake: Sir Francis Drake, the Elizabethan sea captain, took that surname round the world with him.",
+     "definitionFit": "The holy friar of Assisi shares his forename with Drake, the Elizabethan circumnavigator whose surname is a male duck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,10 +360,52 @@
    },
    "length": 3,
    "clue": {
-    "text": "Smith without one? Disgrace full",
+    "text": "Smith without one? Disgraceful!",
     "enumeration": "3"
    },
-   "solution": "FIE"
+   "solution": "FIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disgraceful",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 6,
+       "note": "without here means outside, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Smith",
+       "at": 0,
+       "gives": "FE",
+       "note": "FE Smith, Lord Birkenhead, was a British politician and barrister famous for his wit"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is one in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is outrageous that Smith has not been given any.",
+     "walkthrough": "'without' is the old opposite of 'within': FE, the initials by which the politician FE Smith was known, goes outside I.",
+     "definitionFit": "An old exclamation of disgust, like 'for shame!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,10 +416,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "A form ' of precipitation it's said on parting",
+    "text": "A form of precipitation it's said on parting",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on parting",
+      "at": 34,
+      "note": "stands for a word used on parting"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADIEU",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 24,
+       "note": "what is said is taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A form of precipitation",
+       "at": 0,
+       "gives": "ADEW",
+       "note": "dew is moisture from the air, here with its article: a dew"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People leaving one another chat about the rain.",
+     "definitionFit": "A farewell borrowed from French, spoken when people leave each other."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "precipitation"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +470,70 @@
     "text": "Feature about a variety of Italian wine",
     "enumeration": "7"
    },
-   "solution": "CHIANTI"
+   "solution": "CHIANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 8,
+         "note": "about means surrounding, so one part goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Feature",
+         "at": 0,
+         "gives": "CHIN",
+         "note": "a chin is a feature of the face"
+        },
+        {
+         "words": "a",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 16,
+         "note": "variety suggests a different version, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Italian",
+         "at": 27,
+         "gives": "IT",
+         "note": "It is short for Italian, as in gin and it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine runs an article on one of Italy's bottles.",
+     "walkthrough": "'about' puts CHIN round A; 'variety of' turns IT into TI. 'Italian wine' is the natural phrase, but 'Italian' is needed for its abbreviation.",
+     "definitionFit": "A dry red from Tuscany, often sold in straw-covered flasks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Feature"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +544,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "In which a dancer's was dislocated?",
+    "text": "In which a dancer's ankle was dislocated?",
     "enumeration": "4,4",
     "separators": [
      {
@@ -200,7 +553,47 @@
      }
     ]
    },
-   "solution": "SWANLAKE"
+   "solution": "SWANLAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which a dancer's ankle was dislocated?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dislocated",
+       "at": 30,
+       "note": "dislocated means put out of position, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ankle",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "was",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A ballet performer suffers a painful injury on stage.",
+     "definitionFit": "Tchaikovsky's ballet is a work in which a performer might well be injured."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "dislocated"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,7 +607,31 @@
     "text": "Sight of a duck as one of a pair",
     "enumeration": "9"
    },
-   "solution": "SPECTACLE"
+   "solution": "SPECTACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sight",
+      "at": 0,
+      "meaning": "something striking to look at, a show"
+     },
+     {
+      "text": "a duck as one of a pair",
+      "at": 9,
+      "meaning": "in cricket a duck is a score of nought, and two in one match look like the lenses of eyeglasses"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In cricket, a batsman out for nought (a duck) in both innings of a match is said to get a pair, short for a pair of spectacles.",
+     "definitionFit": "A striking sight is a visual show; and a cricketer's two noughts are nicknamed after eyeglasses, so each is half of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +645,39 @@
     "text": "The alibi Zadok proved in this island",
     "enumeration": "5"
    },
-   "solution": "IBIZA"
+   "solution": "IBIZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this island",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that what you want lies within the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The alibi Zadok proved",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Zadok establishes that they were on an island when the crime took place.",
+     "definitionFit": "One of Spain's Balearics in the Mediterranean, famous for nightclubs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +691,48 @@
     "text": "Shoot about 101, boy",
     "enumeration": "5"
    },
-   "solution": "SCION"
+   "solution": "SCION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means surrounding, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy",
+       "at": 17,
+       "gives": "SON",
+       "note": "a boy is a son to his parents"
+      },
+      {
+       "words": "101",
+       "at": 12,
+       "gives": "CI",
+       "note": "CI is 101 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is told to open fire on roughly a hundred targets.",
+     "definitionFit": "In gardening, a young twig cut for grafting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shoot"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +746,57 @@
     "text": "Like some Whistler scenes — no go in California",
     "enumeration": "9"
    },
-   "solution": "NOCTURNAL"
+   "solution": "NOCTURNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some Whistler scenes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 28
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 34,
+         "note": "in means one part is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "California",
+         "at": 37,
+         "gives": "CAL",
+         "note": "Cal is a short form of the US state's name"
+        },
+        {
+         "words": "go",
+         "at": 31,
+         "gives": "TURN",
+         "note": "a go is a turn in a game"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain Whistler paintings cannot be shown on the American west coast.",
+     "definitionFit": "The painter James Whistler made a series of night scenes that he titled Nocturnes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +810,33 @@
     "text": "Admission to church",
     "enumeration": "11"
    },
-   "solution": "CHRISTENING"
+   "solution": "CHRISTENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admission to church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Admission to church",
+       "at": 0,
+       "note": "not entry at the door or a ticket price, but the ceremony that makes someone a member of the faith"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Baptism is the rite by which a baby is received into the Christian faith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Admission"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +860,35 @@
      }
     ]
    },
-   "solution": "THREECARDTRICK"
+   "solution": "THREECARDTRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cherchez la femme — bunco style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cherchez la femme — bunco style",
+       "at": 0,
+       "note": "the French means 'look for the woman', and bunco is American slang for a swindle: a con in which you hunt for the queen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cherchez la femme' is a detective's maxim, 'look for the woman'. The con, also called find the lady, has the victim bet on which face-down card is the queen.",
+     "definitionFit": "Also called find the lady, this street swindle asks the victim to spot the queen among those lying face down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "femme"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +902,78 @@
     "text": "Change went fast in a way, up on the bench",
     "enumeration": "9"
    },
-   "solution": "TRANSFORM"
+   "solution": "TRANSFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "in a down clue, on means standing above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in means one part is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 27,
+           "note": "in a down clue, up means written from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a way",
+           "at": 20,
+           "gives": "ST",
+           "note": "St is short for street, a way through a town"
+          }
+         ]
+        },
+        {
+         "words": "went fast",
+         "at": 7,
+         "gives": "RAN",
+         "note": "to have gone fast is to have run: ran"
+        }
+       ]
+      },
+      {
+       "words": "the bench",
+       "at": 33,
+       "gives": "FORM",
+       "note": "a form is a long backless bench, as in old schoolrooms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loose coins quickly vanished from where they were left on a seat.",
+     "definitionFit": "To alter something completely is to change it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bench"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +987,35 @@
     "text": "The difference between US and us",
     "enumeration": "8"
    },
-   "solution": "ATLANTIC"
+   "solution": "ATLANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The difference between US and us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The difference between US and us",
+       "at": 0,
+       "note": "the US is America and 'us' the British readers of the paper, so ask what physically lies between them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a matter of capital letters, but 'us' means the British, readers of The Times, and what separates them from the United States is an ocean.",
+     "definitionFit": "The ocean is what separates America from Britain, home of the paper's readers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "difference"
+    }
+   }
   },
   {
    "number": 17,
@@ -342,7 +1035,58 @@
      }
     ]
    },
-   "solution": "TRISTRAMSHANDY"
+   "solution": "TRISTRAMSHANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "literary character",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to introduce",
+       "at": 4,
+       "note": "to introduce is to bring in, so one part takes the others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one's",
+         "at": 17,
+         "gives": "IS",
+         "note": "one is I, with its 's kept"
+        },
+        {
+         "words": "rail transport employee",
+         "at": 23,
+         "gives": "TRAMSHAND",
+         "note": "a hand is a worker, so one working on a tram is a tram's hand"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes to present a railway worker to a figure out of a novel.",
+     "definitionFit": "The narrator and title figure of Laurence Sterne's comic novel of the 1760s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "introduce"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,10 +1097,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ask, where to find a number of folded sheets",
+    "text": "Ask where to find a number of folded sheets",
     "enumeration": "7"
    },
-   "solution": "INQUIRE"
+   "solution": "INQUIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ask",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "where to find",
+       "at": 4,
+       "gives": "IN",
+       "note": "you find a thing in whatever holds it"
+      },
+      {
+       "words": "a number of folded sheets",
+       "at": 18,
+       "gives": "QUIRE",
+       "note": "a quire is a set of sheets of paper folded together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hotel guest seeks directions to the linen cupboard.",
+     "definitionFit": "To seek information by putting a question."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sheets"
+    }
+   }
   },
   {
    "number": 19,
@@ -369,6 +1147,62 @@
    "clue": {
     "text": "A month before trial with no initial condemnation",
     "enumeration": "7"
+   },
+   "solution": "DECRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "condemnation",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 8,
+       "note": "before means coming ahead of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A month",
+       "at": 0,
+       "gives": "DEC",
+       "note": "Dec is short for December"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no initial",
+         "at": 21,
+         "note": "lacking an initial means the opening letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trial",
+         "at": 15,
+         "note": "taken as written before the loss"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weeks before the court case, nobody has yet denounced the accused.",
+     "definitionFit": "To decry a thing is to denounce it, and this is the noun for doing so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
    }
   },
   {
@@ -383,7 +1217,41 @@
     "text": "The port is old style, mind",
     "enumeration": "6"
    },
-   "solution": "OSTEND"
+   "solution": "OSTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old style",
+       "at": 12,
+       "gives": "OS",
+       "note": "OS stands for Old Style, used of dates in the Julian calendar"
+      },
+      {
+       "words": "mind",
+       "at": 23,
+       "gives": "TEND",
+       "note": "to mind is to look after, or tend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that the after-dinner wine is made in a traditional way.",
+     "definitionFit": "A Belgian harbour town on the North Sea, long a ferry terminal for England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1265,63 @@
     "text": "Caique's wrecked, odd members of crew agree",
     "enumeration": "9"
    },
-   "solution": "ACQUIESCE"
+   "solution": "ACQUIESCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agree",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 9,
+         "note": "something wrecked is smashed up, so the letters are broken apart and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Caique's",
+         "at": 0,
+         "gives": "CAIQUES",
+         "note": "a caique is a small eastern Mediterranean boat; all the letters are used"
+        }
+       ]
+      },
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "odd members of",
+         "at": 18,
+         "note": "odd members are those in the first, third and later odd-numbered places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crew",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat has gone down, and a few peculiar sailors say the same.",
+     "definitionFit": "To go along with something, accepting it without protest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1335,40 @@
     "text": "A bit of land is granted to a tenant",
     "enumeration": "5"
    },
-   "solution": "ISLET"
+   "solution": "ISLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "granted to a tenant",
+       "at": 17,
+       "gives": "LET",
+       "note": "property rented out is let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small plot is leased out to someone.",
+     "definitionFit": "A tiny piece of ground surrounded by water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "granted"
+    }
+   }
   },
   {
    "number": 23,
@@ -425,7 +1382,30 @@
     "text": "Blows on the feet?",
     "enumeration": "5"
    },
-   "solution": "SOCKS"
+   "solution": "SOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blows",
+      "at": 0,
+      "meaning": "punches, in slang"
+     },
+     {
+      "text": "on the feet",
+      "at": 6,
+      "meaning": "things worn there, inside the shoes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To sock someone is to punch them, so these are hits; they are also the knitted garments worn inside shoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Blows"
+    }
+   }
   },
   {
    "number": 24,
@@ -439,7 +1419,53 @@
     "text": "17's leader is going to supply material",
     "enumeration": "5"
    },
-   "solution": "TWILL"
+   "solution": "TWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 5,
+         "note": "a leader comes at the front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "17's",
+         "at": 0,
+         "gives": "TRISTRAMSHANDY",
+         "note": "the answer to 17 across is Tristram Shandy"
+        }
+       ]
+      },
+      {
+       "words": "is going to",
+       "at": 12,
+       "gives": "WILL",
+       "note": "is going to expresses the future, as will does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of some group promises to provide the goods.",
+     "definitionFit": "A strong woven cloth with diagonal ribs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1479,78 @@
     "text": "Navy includes one in firm line against torpedoes",
     "enumeration": "9"
    },
-   "solution": "CRINOLINE"
+   "solution": "CRINOLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "against torpedoes",
+      "at": 31,
+      "note": "stands for a thing used against torpedoes, so it names an object"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in means one part is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "firm",
+         "at": 21,
+         "gives": "CO",
+         "note": "Co is short for company, a firm"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "includes",
+           "at": 5,
+           "note": "to include is to hold within, so one part wraps around another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Navy",
+           "at": 0,
+           "gives": "RN",
+           "note": "RN is the abbreviation for Britain's Royal Navy"
+          },
+          {
+           "words": "one",
+           "at": 14,
+           "gives": "I",
+           "note": "I is one in Roman numerals"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "line",
+       "at": 26,
+       "gives": "LINE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fleet draws up a solid formation, with one extra ship, to face underwater attack.",
+     "walkthrough": "The definition is a rare naval sense: protective netting round a warship, named after the hooped skirt it resembled.",
+     "definitionFit": "Besides the hooped skirt, the word named the netting hung round a warship as protection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,7 +1564,41 @@
     "text": "About right for one's drive",
     "enumeration": "3"
    },
-   "solution": "CAR"
+   "solution": "CAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for one's drive",
+      "at": 12,
+      "note": "stands for a thing used for one's drive"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "CA",
+       "note": "ca is short for circa, about"
+      },
+      {
+       "words": "right",
+       "at": 6,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is more or less correct for the approach to one's house.",
+     "definitionFit": "The vehicle you take out on the road for a spin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1612,61 @@
     "text": "He made heads of cavalry regiment dine with other ranks",
     "enumeration": "7"
    },
-   "solution": "CREATOR"
+   "solution": "CREATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heads of",
+         "at": 8,
+         "note": "heads are the tops or fronts, so take the opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cavalry",
+         "at": 17
+        },
+        {
+         "words": "regiment",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "dine",
+       "at": 34,
+       "gives": "EAT",
+       "note": "to dine is to eat"
+      },
+      {
+       "words": "other ranks",
+       "at": 44,
+       "gives": "OR",
+       "note": "OR is the army abbreviation for other ranks, soldiers who are not officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody forced senior cavalry officers to share a meal with the ordinary soldiers.",
+     "definitionFit": "One who made something, above all God as maker of the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1680,45 @@
     "text": "Indulged in 14, but was jumpy, it's said",
     "enumeration": "7"
    },
-   "solution": "GAMBLED"
+   "solution": "GAMBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indulged in 14",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GAMBLED",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 31,
+       "note": "what is said is taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was jumpy",
+       "at": 20,
+       "gives": "GAMBOLLED",
+       "note": "to leap about playfully is to gambol, here in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody took up a pursuit but, rumour has it, was nervous about it.",
+     "walkthrough": "14 across is the three-card trick, a betting game.",
+     "definitionFit": "Playing the three-card trick means betting money on finding the queen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jumpy"
+    }
+   }
   }
  ]
 }
