@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-down": "GAMP",
    "2-down": "EYRE",
@@ -46,6 +46,9 @@
    "27-across": "DETECTABLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,39 @@
     "text": "Young herds scattered by such fast movers",
     "enumeration": "10"
    },
-   "solution": "GREYHOUNDS"
+   "solution": "GREYHOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such fast movers",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scattered",
+       "at": 12,
+       "note": "scattered means thrown about in all directions, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young herds",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flocks of young animals flee in all directions as something speedy charges through.",
+     "definitionFit": "These are slim racing dogs, famous for their speed on the track."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +108,29 @@
     "text": "Sarah — the one sometimes forgotten",
     "enumeration": "4"
    },
-   "solution": "GAMP"
+   "solution": "GAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sarah",
+      "at": 0,
+      "meaning": "the disreputable nurse in Dickens's Martin Chuzzlewit, here named by her first name"
+     },
+     {
+      "text": "the one sometimes forgotten",
+      "at": 8,
+      "meaning": "an umbrella, which people are always leaving behind on trains"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sarah Gamp is Dickens's nurse in Martin Chuzzlewit; her bulky umbrella made her surname a word for one, and umbrellas get left behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +144,29 @@
     "text": "Lake circuit",
     "enumeration": "4"
    },
-   "solution": "EYRE"
+   "solution": "EYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake",
+      "at": 0,
+      "meaning": "a large salt lake in South Australia"
+     },
+     {
+      "text": "circuit",
+      "at": 5,
+      "meaning": "the round once made by travelling judges in medieval England"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Eyre is Australia's great salt lake, and also the old name for the tour made by itinerant English judges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circuit"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,6 +185,36 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HEARTRENDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "HEART + RENDING",
+     "parts": [
+      {
+       "words": "combination that could bring us to earth",
+       "at": 4,
+       "note": "read as a pair of words, one telling you to tear the other apart, with 'earth' as the result"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhappy mixture threatens to bring everyone down with a bump.",
+     "walkthrough": "The clue runs backwards: the answer is itself an anagram instruction. Rending, or tearing up, HEART can bring you to 'earth'.",
+     "definitionFit": "Something that tears at your emotions is deeply distressing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
    }
   },
   {
@@ -120,7 +229,45 @@
     "text": "Eccentric loses head say",
     "enumeration": "5"
    },
-   "solution": "UTTER"
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "say",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses head",
+       "at": 10,
+       "note": "in a down clue the head is the top letter, and it is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eccentric",
+       "at": 0,
+       "gives": "NUTTER",
+       "note": "a nutter is British slang for a crazy or odd person"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oddball panics, let us say.",
+     "definitionFit": "To speak words is to give voice to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +281,41 @@
     "text": "Note marriage a waste of time",
     "enumeration": "9"
    },
-   "solution": "DALLIANCE"
+   "solution": "DALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a waste of time",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "D",
+       "note": "D is one of the notes of the musical scale"
+      },
+      {
+       "words": "marriage",
+       "at": 5,
+       "gives": "ALLIANCE",
+       "note": "a marriage is an alliance between two people or families"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cynic remarks that getting wed is pointless.",
+     "definitionFit": "To dally is to dawdle or trifle, letting the hours go by idly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +329,30 @@
     "text": "Scot recognized English garden",
     "enumeration": "4"
    },
-   "solution": "KENT"
+   "solution": "KENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scot recognized",
+      "at": 0,
+      "meaning": "a Scots past tense: knew, as a person in Glasgow might say it"
+     },
+     {
+      "text": "English garden",
+      "at": 16,
+      "meaning": "a county in the south-east, nicknamed the Garden of England for its orchards and hop fields"
+     }
+    ],
+    "explanation": {
+     "surface": "A visitor from north of the border knows a garden when they see one.",
+     "definitionFit": "In Scots 'ken' is to know, with this as its past form; the south-eastern county is called the Garden of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "garden"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +366,39 @@
     "text": "Reorganize coal income to be cost-effective",
     "enumeration": "10"
    },
-   "solution": "ECONOMICAL"
+   "solution": "ECONOMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cost-effective",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Reorganize",
+       "at": 0,
+       "note": "to reorganize is to arrange afresh, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coal income",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mining revenues need restructuring to give value for money.",
+     "definitionFit": "Something thrifty gives good value for the money spent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +422,29 @@
      }
     ]
    },
-   "solution": "TAKETOTASK"
+   "solution": "TAKETOTASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Censure",
+      "at": 0,
+      "meaning": "to reprimand somebody for a fault"
+     },
+     {
+      "text": "what keen workers do",
+      "at": 8,
+      "meaning": "eager employees warm quickly to the job they are given"
+     }
+    ],
+    "explanation": {
+     "surface": "Surely nobody would criticise the way eager employees behave?",
+     "definitionFit": "The idiom means to reprimand; read literally, keen workers grow fond of the job in hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +458,62 @@
     "text": "Carmelites finally alter course 180 and turn commercial",
     "enumeration": "10"
    },
-   "solution": "MERCANTILE"
+   "solution": "MERCANTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commercial",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 40,
+       "note": "to turn is to change form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "finally alter course 180",
+         "at": 11,
+         "note": "the last letter is a compass point, and going 180 degrees about swaps it for the opposite point"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Carmelites",
+         "at": 0,
+         "note": "taken as written, before one letter changes"
+        },
+        {
+         "gives": "S",
+         "note": "S is the abbreviation for south"
+        },
+        {
+         "gives": "N",
+         "note": "N is the abbreviation for north"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order of friars gives up the spiritual life and goes into business.",
+     "walkthrough": "'finally alter course 180' turns the last letter of Carmelites from S (south) to N (north); then 'turn' rearranges CARMELITEN.",
+     "definitionFit": "Both words describe what has to do with trade and merchants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,6 +526,30 @@
    "clue": {
     "text": "Implement parting of ways",
     "enumeration": "4"
+   },
+   "solution": "FORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implement",
+      "at": 0,
+      "meaning": "a pronged tool for eating or digging"
+     },
+     {
+      "text": "parting of ways",
+      "at": 10,
+      "meaning": "a place where a road divides into two"
+     }
+    ],
+    "explanation": {
+     "surface": "Carry out a separation.",
+     "definitionFit": "It is a pronged tool for table or garden, and also the point where a road splits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Implement"
+    }
    }
   },
   {
@@ -227,7 +564,65 @@
     "text": "The antiquary in penniless old Peggotty is coming out",
     "enumeration": "12"
    },
-   "solution": "EGYPTOLOGIST"
+   "solution": "EGYPTOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The antiquary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coming out",
+       "at": 43,
+       "note": "coming out means emerging in a new form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "penniless",
+         "at": 17,
+         "note": "without a penny, whose old British abbreviation is D, so a D is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old",
+         "at": 27,
+         "note": "taken as written, before it loses a letter"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "Peggotty",
+       "at": 31
+      },
+      {
+       "words": "is",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The collector of relics hidden inside Dickens's poor old boatman is emerging.",
+     "walkthrough": "'penniless' removes D, the old penny, from 'old'; 'coming out' then rearranges OL, PEGGOTTY and IS.",
+     "definitionFit": "A scholar of the pharaohs' world is one kind of student of ancient things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "penniless"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +633,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Job of office boy at Aintree? 2",
+    "text": "Job of office boy at Aintree?",
     "enumeration": "8-4",
     "separators": [
      {
@@ -247,7 +642,35 @@
      }
     ]
    },
-   "solution": "STARTINGPOST"
+   "solution": "STARTINGPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Job of office boy at Aintree?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Job of office boy at Aintree?",
+       "at": 0,
+       "note": "the office boy is on the lowest rung of a career; Aintree is the Liverpool racecourse where the Grand National is run"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An office boy holds a first job, the bottom of the ladder. Aintree is the Liverpool racecourse, home of the Grand National, where the horses line up to begin.",
+     "definitionFit": "A junior's first position at work is named by the same words as the marker where a horse race begins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Job"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +690,40 @@
      }
     ]
    },
-   "solution": "STUDIOFLAT"
+   "solution": "STUDIOFLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "living quarters",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Workshop",
+       "at": 0,
+       "gives": "STUDIO",
+       "note": "an artist's workshop is a studio"
+      },
+      {
+       "words": "bulldozed",
+       "at": 10,
+       "gives": "FLAT",
+       "note": "something bulldozed has been knocked flat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small factory is demolished to make way for housing.",
+     "definitionFit": "It is a small home, with one main room to sit and sleep in."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +743,28 @@
      }
     ]
    },
-   "solution": "FARSIGHTED"
+   "solution": "FARSIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrewd",
+      "at": 0,
+      "meaning": "having good judgment about what lies ahead"
+     },
+     {
+      "text": "like eagles",
+      "at": 7,
+      "meaning": "able to spot things a great distance off"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes a person with prudent foresight, and literally the keen vision of birds of prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +778,48 @@
     "text": "Tree, a giant red variety, could bring the house down",
     "enumeration": "9"
    },
-   "solution": "TRAGEDIAN"
+   "solution": "TRAGEDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0,
+      "meaning": "the actor-manager Sir Herbert Beerbohm Tree, famous for his Shakespeare"
+     },
+     {
+      "text": "could bring the house down",
+      "at": 27,
+      "meaning": "a description of a stage performer: to bring the house down is to win wild applause"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 18,
+       "note": "a variety is a different form of something, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a giant red",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge redwood is in danger of toppling and flattening somebody's home.",
+     "walkthrough": "The capital hides a name: Sir Herbert Beerbohm Tree, the Victorian and Edwardian actor-manager. The house he could bring down is a theatre audience.",
+     "definitionFit": "Herbert Beerbohm Tree was an actor of the great Shakespearean roles, and such a performer wins huge applause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tree"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +833,48 @@
     "text": "Horse's handicap over water is a fraud",
     "enumeration": "9"
    },
-   "solution": "IMPOSTURE"
+   "solution": "IMPOSTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fraud",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "in a down clue, one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Horse's handicap",
+       "at": 0,
+       "gives": "IMPOST",
+       "note": "an impost is the weight a racehorse carries in a handicap race"
+      },
+      {
+       "words": "water",
+       "at": 22,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weight a steeplechaser carries at the water jump has been rigged.",
+     "definitionFit": "It is deception, above all by pretending to be someone else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +888,30 @@
     "text": "Show the way to score",
     "enumeration": "5"
    },
-   "solution": "POINT"
+   "solution": "POINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show the way",
+      "at": 0,
+      "meaning": "to direct someone with a finger"
+     },
+     {
+      "text": "score",
+      "at": 16,
+      "meaning": "a unit in the tally of a game"
+     }
+    ],
+    "explanation": {
+     "surface": "Teach a striker how to find the net.",
+     "definitionFit": "To direct with a finger is to show the way; a unit won in a game is part of the score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +925,30 @@
     "text": "Handed out medicine, being drenched",
     "enumeration": "5"
    },
-   "solution": "DOSED"
+   "solution": "DOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handed out medicine",
+      "at": 0,
+      "meaning": "gave a patient a measured amount of a remedy"
+     },
+     {
+      "text": "being drenched",
+      "at": 21,
+      "meaning": "a vet's sense: a drench is medicine poured down an animal's throat"
+     }
+    ],
+    "explanation": {
+     "surface": "A dispenser soldiers on, soaked to the skin.",
+     "definitionFit": "It is giving a measured amount of medicine; farm animals made to swallow medicine are said to be drenched."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drenched"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +962,42 @@
     "text": "Front teeth at the back",
     "enumeration": "9"
    },
-   "solution": "PREMOLARS"
+   "solution": "PREMOLARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Front teeth at the back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Front",
+       "at": 0,
+       "gives": "PRE",
+       "note": "pre is a prefix meaning in front of or before"
+      },
+      {
+       "words": "teeth at the back",
+       "at": 6,
+       "gives": "MOLARS",
+       "note": "molars are the big grinding teeth at the rear of the mouth"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody's teeth are in entirely the wrong place.",
+     "walkthrough": "The whole clue is also the definition: these teeth are the front ones of the group at the back of the jaw.",
+     "definitionFit": "These grinders come just before the largest ones, so they are the foremost of the back teeth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1011,63 @@
     "text": "Company possibly against having stars around",
     "enumeration": "12"
    },
-   "solution": "ORGANISATION"
+   "solution": "ORGANISATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 25,
+       "note": "having means holding, so one piece holds another within it"
+      },
+      {
+       "text": "around",
+       "at": 38,
+       "note": "around tells you that one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stars",
+       "at": 32,
+       "gives": "ORION",
+       "note": "Orion is a constellation, the Hunter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 8,
+         "note": "possibly suggests another arrangement, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "against",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm may object to celebrities hanging about the place.",
+     "definitionFit": "A business firm is a body of people structured for a purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stars"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1081,31 @@
     "text": "Fined say a small amount",
     "enumeration": "5"
    },
-   "solution": "TRACE"
+   "solution": "TRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fined say",
+      "at": 0,
+      "meaning": "said aloud, 'fined' becomes 'find', meaning to track down"
+     },
+     {
+      "text": "a small amount",
+      "at": 10,
+      "meaning": "a barely detectable quantity, such as a hint of poison"
+     }
+    ],
+    "explanation": {
+     "surface": "The magistrate imposed a light penalty.",
+     "walkthrough": "'say' asks for 'Fined' to be spoken, giving 'find', and it is that word which defines the answer.",
+     "definitionFit": "To find something by following clues is to do this to it; a minute quantity is the noun sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fined"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1119,41 @@
     "text": "Is noble art exploiting cobbler?",
     "enumeration": "4"
    },
-   "solution": "SNOB"
+   "solution": "SNOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cobbler",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "exploiting",
+       "at": 13,
+       "note": "exploiting means making use of, so some of the letters printed here are used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is noble art",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is boxing taking advantage of a humble shoemaker?",
+     "walkthrough": "'The noble art' is boxing, but that is only scenery.",
+     "definitionFit": "An old dialect word for a shoemaker, the sense it had before it meant a social climber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exploiting"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,6 +1166,35 @@
    "clue": {
     "text": "Stick with this go-between",
     "enumeration": "4"
+   },
+   "solution": "GLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick with this go-between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stick with this go-between",
+       "at": 0,
+       "note": "not staying loyal to a messenger: 'stick' is to fasten, using something that goes between two surfaces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to stay loyal to an intermediary.",
+     "definitionFit": "Adhesive goes between two surfaces and makes them stick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "go-between"
+    }
    }
   },
   {
@@ -426,7 +1209,30 @@
     "text": "Sound producer of clay",
     "enumeration": "4"
    },
-   "solution": "LUTE"
+   "solution": "LUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound producer",
+      "at": 0,
+      "meaning": "a stringed instrument, plucked by minstrels"
+     },
+     {
+      "text": "clay",
+      "at": 18,
+      "meaning": "a clay or cement used to seal joints and make them airtight"
+     }
+    ],
+    "explanation": {
+     "surface": "A reliable potter is at work.",
+     "definitionFit": "It is a plucked instrument that makes music, and also a clay for sealing joints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1246,31 @@
     "text": "Epithet for the bidding at auction — may be astronomical!",
     "enumeration": "10"
    },
-   "solution": "NUTATIONAL"
+   "solution": "NUTATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Epithet for the bidding at auction",
+      "at": 0,
+      "meaning": "an adjective for nodding, which is how buyers signal their offers to the auctioneer"
+     },
+     {
+      "text": "may be astronomical",
+      "at": 37,
+      "meaning": "an adjective for a slight wobble in the Earth's axis"
+     }
+    ],
+    "explanation": {
+     "surface": "The offers in the saleroom can climb sky-high.",
+     "definitionFit": "Nutation is nodding, as bidders do in a saleroom, and in astronomy a nodding wobble of the Earth's axis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "astronomical"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1284,28 @@
     "text": "Sizeable receptacle",
     "enumeration": "4"
    },
-   "solution": "TIDY"
+   "solution": "TIDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sizeable",
+      "at": 0,
+      "meaning": "considerable, as in a large sum of money"
+     },
+     {
+      "text": "receptacle",
+      "at": 9,
+      "meaning": "a container for odds and ends, such as pens on a desk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tidy sum is a considerable one, and a desk tidy is a British name for a small container for pens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1319,55 @@
     "text": "Apparent catch by sound third man",
     "enumeration": "10"
    },
-   "solution": "DETECTABLE"
+   "solution": "DETECTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "catch",
+       "at": 9,
+       "gives": "DETECT",
+       "note": "to catch someone doing wrong is to detect them"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ABLE",
+       "indicators": [
+        {
+         "text": "by sound",
+         "at": 15,
+         "note": "the word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "third man",
+         "at": 24,
+         "gives": "ABEL",
+         "note": "Abel was the third man in the Bible, after Adam and Cain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fielder at third man seems to have taken a safe catch at cricket.",
+     "walkthrough": "The cricket is a blind: 'third man' is a fielding position, but here it is the third male in Genesis. 'by sound' turns ABEL into ABLE.",
+     "definitionFit": "What can be noticed or perceived is evident."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "third"
+    }
+   }
   }
  ]
 }
