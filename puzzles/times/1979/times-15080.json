@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "2-down": "REGIMES",
    "3-down": "FRICANDEAU",
@@ -42,8 +42,28 @@
    "24-across": "WAFFLEIRON",
    "29-across": "LYSANDER",
    "30-across": "STRONG"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "STRIFE",
+    "sure": 93,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "AMAYING",
+    "sure": 99,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SUNLAMP",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,8 +74,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "It adds to the trouble of a cockney's 3",
+    "text": "It adds to the trouble of a cockney's 8",
     "enumeration": "6"
+   },
+   "solution": "STRIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It adds to the trouble of a cockney's 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It adds to the trouble of a cockney's 8",
+       "at": 0,
+       "note": "8 down is a Cockney word for a wife; another is rhyming slang, 'trouble and' something, and the missing word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is making matters worse for a Londoner.",
+     "walkthrough": "In Cockney rhyming slang, London's code of rhyming phrases, 'trouble and strife' means wife, and 'dutch' (8 down) is another Cockney word for her. So STRIFE is literally what is added to 'trouble'.",
+     "definitionFit": "Rhyming slang for a wife runs 'trouble and strife', so this is the word joined on to 'trouble'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trouble"
+    }
    }
   },
   {
@@ -69,6 +119,58 @@
    "clue": {
     "text": "In the City, insures jobs for the boys",
     "enumeration": "9"
+   },
+   "solution": "SINECURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jobs for the boys",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "split off the front of 'insures', in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sures",
+       "at": 15
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "In",
+         "at": 0,
+         "gives": "IN",
+         "note": "taken as written"
+        },
+        {
+         "words": "the City",
+         "at": 3,
+         "gives": "EC",
+         "note": "EC is the postcode of the City of London, its financial district"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London financier makes certain that his friends find employment.",
+     "walkthrough": "'Insures' must be split as 'in sures': IN and EC go inside SURES. 'Jobs for the boys' is British for posts handed to cronies.",
+     "definitionFit": "Sinecures are paid posts with little or no work, typically handed out to friends."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "insures"
+    }
    }
   },
   {
@@ -83,7 +185,65 @@
     "text": "Governments set up are half and half German",
     "enumeration": "7"
    },
-   "solution": "REGIMES"
+   "solution": "REGIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Governments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set up",
+       "at": 12,
+       "note": "in a down clue, set up means written upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "half",
+         "at": 23,
+         "gives": "SEMI",
+         "note": "semi is a prefix meaning half"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half",
+           "at": 32,
+           "pick": 2,
+           "note": "only the first half of the word is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "German",
+           "at": 37
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The administrations that have been established are partly German.",
+     "walkthrough": "'Set up' turns SEMI and GER (half of German) upwards together, giving REG and IMES.",
+     "definitionFit": "Regimes are ruling administrations, often ones the speaker dislikes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +257,44 @@
     "text": "Dish of veal, Friday, with can of water in France",
     "enumeration": "10"
    },
-   "solution": "FRICANDEAU"
+   "solution": "FRICANDEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish of veal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friday",
+       "at": 14,
+       "gives": "FRI"
+      },
+      {
+       "words": "can",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "of water in France",
+       "at": 31,
+       "gives": "DEAU",
+       "note": "d'eau is French for 'of water'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French meal at the end of the week comes with something to drink.",
+     "definitionFit": "A fricandeau is a larded cut of calf meat, braised or roasted and glazed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +314,42 @@
      }
     ]
    },
-   "solution": "WHIPHAND"
+   "solution": "WHIPHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the advantage",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Swish",
+       "at": 0,
+       "gives": "WHIP",
+       "note": "to swish someone is old slang for flogging or lashing them"
+      },
+      {
+       "words": "worker",
+       "at": 6,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as on a farm or a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smart, fashionable employee comes out on top.",
+     "definitionFit": "Whoever holds the whip hand is in control, as a coach driver is, and so has the upper position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Swish"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,6 +362,41 @@
    "clue": {
     "text": "One way the pony is put to sleep",
     "enumeration": "9"
+   },
+   "solution": "HYPNOTISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put to sleep",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One way",
+       "at": 0,
+       "note": "one way suggests one possible arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pony is",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vet has a method of ending a small horse's life.",
+     "walkthrough": "'Is' looks like part of 'is put to sleep', but its letters belong to the anagram, which 'One way' signals.",
+     "definitionFit": "To hypnotise someone is to send them into a sleep-like trance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -144,7 +411,29 @@
     "text": "Town carriage?",
     "enumeration": "4"
    },
-   "solution": "PORT"
+   "solution": "PORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town",
+      "at": 0,
+      "meaning": "a place with a harbour, such as Dover"
+     },
+     {
+      "text": "carriage?",
+      "at": 5,
+      "meaning": "carriage here is how a person holds themselves, their bearing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A port is a harbour town, and an old word for someone's bearing or deportment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,6 +452,32 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AMAYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come, my Corinna, come, let's go",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Come, my Corinna, come, let's go",
+       "at": 2,
+       "note": "a quotation to finish: the poet Robert Herrick urges Corinna out of bed to gather spring blossom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Herrick's poem 'Corinna's Going a-Maying' has this refrain; the phrase means celebrating May Day outdoors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -177,7 +492,35 @@
     "text": "This wife is caned for resting in bed!",
     "enumeration": "5"
    },
-   "solution": "DUTCH"
+   "solution": "DUTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This wife is caned for resting in bed!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This wife is caned for resting in bed!",
+       "at": 0,
+       "note": "no beating here: 'caned' means made of cane, and the 'wife' is an object with a nationality in its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'Dutch wife' is a frame of cane or rattan used in the tropics for resting the limbs on in bed.",
+     "definitionFit": "A Dutch wife is an open cane frame used in hot countries to support the limbs in bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "caned"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +534,34 @@
     "text": "Stable housing situation",
     "enumeration": "4"
    },
-   "solution": "MEWS"
+   "solution": "MEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stable housing situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stable housing situation",
+       "at": 0,
+       "note": "'stable' is not 'steady' but where horses live: think of old London stabling turned into homes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mews is a row of stables around a yard, many in London now converted into houses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stable"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +575,32 @@
     "text": "Dress Herrick would have approved. .",
     "enumeration": "7"
    },
-   "solution": "NEGLIGE"
+   "solution": "NEGLIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress Herrick would have approved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dress Herrick would have approved",
+       "at": 0,
+       "note": "the poet Robert Herrick wrote 'A sweet disorder in the dress', praising clothes that are carelessly worn"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Herrick's poem 'Delight in Disorder' loves careless clothing, and this French-derived word names informal, unstudied attire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +614,48 @@
     "text": "… For each one liable to charm",
     "enumeration": "7"
    },
-   "solution": "PERIAPT"
+   "solution": "PERIAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charm",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For each",
+       "at": 2,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "liable",
+       "at": 15,
+       "gives": "APT",
+       "note": "liable or inclined to do something is apt to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone who is likely to be captivating gets something.",
+     "walkthrough": "'Charm' reads as a verb after 'liable to', but it is a noun, the lucky kind.",
+     "definitionFit": "A periapt is an amulet, something worn on the body to ward off evil or disease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charm"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +669,40 @@
     "text": "Pity camp is soon broken up",
     "enumeration": "10"
    },
-   "solution": "COMPASSION"
+   "solution": "COMPASSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken up",
+       "at": 18,
+       "note": "something broken up is in pieces, so the letters come apart and are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "camp is soon",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is sad that the holiday camp will shortly be closing.",
+     "definitionFit": "Both name the sympathy and sorrow felt for another's suffering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pity"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +716,46 @@
     "text": "It's nearly bedtime",
     "enumeration": "4"
    },
-   "solution": "NIGH"
+   "solution": "NIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's nearly bedtime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nearly",
+       "at": 5,
+       "note": "nearly means not quite all of it, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bedtime",
+       "at": 12,
+       "gives": "NIGHT",
+       "note": "night is when people go to bed"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "It is late in the evening and someone should be heading upstairs.",
+     "walkthrough": "'Nearly' trims the T from NIGHT, and the whole clue also suggests something close at hand.",
+     "definitionFit": "When bedtime is nearly here, it is close at hand, as in 'the end is nigh'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +769,46 @@
     "text": "General's a good man to assess the point",
     "enumeration": "10"
    },
-   "solution": "STRATEGIST"
+   "solution": "STRATEGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a good man",
+       "at": 10,
+       "gives": "ST",
+       "note": "a saint is a good man, shortened to St"
+      },
+      {
+       "words": "to assess",
+       "at": 21,
+       "gives": "RATE",
+       "note": "to rate something is to judge its value"
+      },
+      {
+       "words": "the point",
+       "at": 31,
+       "gives": "GIST",
+       "note": "the gist is the main point of what is said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army commander is well suited to judging what matters.",
+     "definitionFit": "A general plans campaigns, and so is an example of a military planner."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +822,52 @@
     "text": "Rise possibly owed to the rest",
     "enumeration": "7"
    },
-   "solution": "RESIDUE"
+   "solution": "RESIDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rest",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 5,
+         "note": "possibly suggests one arrangement among several, so the letters can be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rise",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "owed",
+       "at": 14,
+       "gives": "DUE",
+       "note": "money owed is due"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps the other workers deserve a pay increase.",
+     "walkthrough": "'Possibly' rearranges RISE into RESI; 'the rest' is what is left over, not the other people.",
+     "definitionFit": "Both mean what remains after the main part has been taken away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +881,59 @@
     "text": "Terribly pleased about article, the Prom scene",
     "enumeration": "9"
    },
-   "solution": "ESPLANADE"
+   "solution": "ESPLANADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Prom scene",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Terribly",
+         "at": 0,
+         "note": "terribly suggests badly, with the letters in a mess"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pleased",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 23,
+       "gives": "AN",
+       "note": "an is a grammatical article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted by a newspaper piece on the Proms, the London summer concerts.",
+     "walkthrough": "The Prom looks like London's concert season, but it is short for a seaside promenade. 'Terribly' rearranges PLEASED into ESPLADE, and 'about' puts that round AN.",
+     "definitionFit": "An esplanade is a seafront walkway, the promenade or 'prom' of a British resort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Prom"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +947,49 @@
     "text": "The number, say, seen entering Bury",
     "enumeration": "7"
    },
-   "solution": "INTEGER"
+   "solution": "INTEGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen entering",
+       "at": 17,
+       "note": "what is seen entering something goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 31,
+       "gives": "INTER",
+       "note": "to bury a body is to inter it"
+      },
+      {
+       "words": "say",
+       "at": 12,
+       "gives": "EG",
+       "note": "say means for example, e.g."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A count of people is made as they arrive in a Lancashire town.",
+     "walkthrough": "The capital makes Bury look like the town near Manchester; it is the verb.",
+     "definitionFit": "An integer is a whole numeral, such as 3 or 12."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bury"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +1003,59 @@
     "text": "Boy holds containers taking it back",
     "enumeration": "9"
    },
-   "solution": "RECANTING"
+   "solution": "RECANTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taking it back",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 4,
+       "note": "what someone holds is kept inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "REG",
+       "note": "Reg is a boy's name, short for Reginald"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "containers",
+         "at": 10,
+         "gives": "CAN",
+         "note": "a can is one container for food or drink"
+        },
+        {
+         "words": "containers",
+         "at": 10,
+         "gives": "TIN",
+         "note": "a tin is another container for food"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad is carrying some boxes to return something.",
+     "definitionFit": "Someone recanting withdraws a statement or belief, so takes back what they said."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,6 +1074,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SUNLAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gets browned off with this in the home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One gets browned off with this in the home",
+       "at": 0,
+       "note": "'browned off' is British slang for fed up, but here it is literal: a person's skin changes colour indoors"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This domestic ultraviolet device tans the skin, so its user is literally browned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "browned"
+    }
    }
   },
   {
@@ -350,7 +1116,42 @@
     "text": "Messengers say there are none she owes",
     "enumeration": "7"
    },
-   "solution": "NUNCIOS"
+   "solution": "NUNCIOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Messengers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NUNCIOS",
+     "indicators": [
+      {
+       "text": "say there are",
+       "at": 11,
+       "note": "say tells you to speak the words and go by their sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "none she owes",
+       "at": 25,
+       "note": "three words that run together when spoken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Couriers report that a woman has no debts to any of them.",
+     "definitionFit": "Nuncios are the Pope's ambassadors, and the word comes from Latin for a bearer of news."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1165,53 @@
     "text": "It stretches back into times of illicit sales",
     "enumeration": "7"
    },
-   "solution": "ELASTIC"
+   "solution": "ELASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It stretches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 13,
+       "note": "back tells you to read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "into",
+         "at": 18,
+         "note": "into tells you to look inside the words that come next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "times of illicit sales",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something goes a long way back to the days of the black market.",
+     "walkthrough": "'Stretches back' looks like history, but only 'stretches' belongs to the definition: 'into' finds CITSALE inside 'illicit sales', and 'back' turns it round.",
+     "definitionFit": "Elastic is the rubbery material that extends when pulled and then springs to its old length."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stretches"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1225,39 @@
     "text": "Swirling odorant wind",
     "enumeration": "7"
    },
-   "solution": "TORNADO"
+   "solution": "TORNADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wind",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Swirling",
+       "at": 0,
+       "note": "swirling means spinning round and round, so the letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odorant",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smelly breeze is blowing in circles.",
+     "definitionFit": "A tornado is a violent whirling storm."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1271,29 @@
     "text": "Working party to go north of the border",
     "enumeration": "4"
    },
-   "solution": "GANG"
+   "solution": "GANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working party",
+      "at": 0,
+      "meaning": "a team of labourers, such as convicts chained together"
+     },
+     {
+      "text": "to go north of the border",
+      "at": 14,
+      "meaning": "north of the border means in Scotland, so this is a Scots verb meaning to go"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gang is a squad of labourers, and in Scots 'to gang' is to go, as in Burns's schemes that 'gang aft agley'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1307,35 @@
     "text": "For lots, It's a comedown",
     "enumeration": "5"
    },
-   "solution": "GAVEL"
+   "solution": "GAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For lots, It's a comedown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For lots, It's a comedown",
+       "at": 0,
+       "note": "'lots' are not many people but items for sale, and the 'comedown' is a literal tap on the desk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people find it a disappointment.",
+     "definitionFit": "An auctioneer brings this hammer down to show that a lot is sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lots"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1355,43 @@
      }
     ]
    },
-   "solution": "WAFFLEIRON"
+   "solution": "WAFFLEIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "takes the cake!",
+      "at": 22,
+      "note": "read literally: something that takes, or holds, a batter cake while it cooks"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Foolish talk",
+       "at": 0,
+       "gives": "WAFFLE",
+       "note": "waffle is British slang for vague, empty talk"
+      },
+      {
+       "words": "to press",
+       "at": 13,
+       "gives": "IRON",
+       "note": "to press clothes is to iron them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saying silly things to journalists is the most outrageous act of all.",
+     "definitionFit": "A waffle iron is the hinged metal mould that receives the batter and cooks it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,6 +1404,42 @@
    "clue": {
     "text": "Beat, so the game is up",
     "enumeration": "4"
+   },
+   "solution": "FLOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is up",
+       "at": 18,
+       "note": "in a down clue, up tells you to write it from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the game",
+       "at": 9,
+       "gives": "GOLF",
+       "note": "golf is a game played with clubs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has lost and knows it is all over.",
+     "definitionFit": "Both mean to whip someone as a punishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Beat"
+    }
    }
   },
   {
@@ -452,6 +1453,47 @@
    "clue": {
     "text": "Family keeps money in the oven",
     "enumeration": "4"
+   },
+   "solution": "KILN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the oven",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 7,
+       "note": "what something keeps is held inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "KIN",
+       "note": "kin are one's relatives"
+      },
+      {
+       "words": "money",
+       "at": 13,
+       "gives": "L",
+       "note": "L stands for pounds, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household hides its savings in the cooker.",
+     "definitionFit": "A kiln is a furnace for baking pottery or bricks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -465,6 +1507,41 @@
    "clue": {
     "text": "RLS collected mail via this address",
     "enumeration": "7"
+   },
+   "solution": "VAILIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "RLS collected mail via this address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "collected",
+       "at": 4,
+       "note": "things collected have been gathered together, here into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mail via",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Robert Louis Stevenson picked up his letters from a particular place.",
+     "walkthrough": "RLS is the writer Robert Louis Stevenson. 'Collected' rearranges MAIL VIA, and the whole clue describes his home in Samoa.",
+     "definitionFit": "Vailima was Robert Louis Stevenson's estate in Samoa, so his post would have come there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -478,6 +1555,47 @@
    "clue": {
     "text": "Love to trick French pal with paper folding",
     "enumeration": "7"
+   },
+   "solution": "ORIGAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paper folding",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      },
+      {
+       "words": "to trick",
+       "at": 5,
+       "gives": "RIG",
+       "note": "to rig something is to manipulate it dishonestly"
+      },
+      {
+       "words": "French pal",
+       "at": 14,
+       "gives": "AMI",
+       "note": "ami is French for friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys fooling a friend from Paris with a sheet of paper.",
+     "definitionFit": "Origami is the Japanese art of creasing sheets into shapes such as birds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -492,7 +1610,29 @@
     "text": "Hermia's lover no match for a British Grenadier",
     "enumeration": "8"
    },
-   "solution": "LYSANDER"
+   "solution": "LYSANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hermia's lover",
+      "at": 0,
+      "meaning": "Hermia elopes with him in Shakespeare's A Midsummer Night's Dream"
+     },
+     {
+      "text": "no match for a British Grenadier",
+      "at": 15,
+      "meaning": "the marching song 'The British Grenadiers' lists ancient heroes who cannot compare with the soldiers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lysander loves Hermia in Shakespeare; the Spartan general of that name is among the heroes outclassed in 'The British Grenadiers'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 30,
@@ -506,7 +1646,28 @@
     "text": "Like Samson and his source of sweetness",
     "enumeration": "6"
    },
-   "solution": "STRONG"
+   "solution": "STRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Samson",
+      "at": 0,
+      "meaning": "the biblical Samson was famous for his physical power"
+     },
+     {
+      "text": "his source of sweetness",
+      "at": 16,
+      "meaning": "in Samson's riddle about bees in a dead lion, sweetness came forth out of this"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Samson was mighty, and his riddle in Judges runs 'out of the strong came forth sweetness'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
