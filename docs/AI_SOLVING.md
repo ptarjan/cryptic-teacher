@@ -210,6 +210,22 @@ answers were not yet published. On 08-29 the annotation rules moved from
   parse is *reopened*: blanked once and solved again, with the solver shown
   the answer that failed (`tools/reopen_answers.py`). A clue solved twice with
   no parse ships with its answer and no hint, without an alert.
+- **A second look at definitions (12-06).** A cold solve's cryptic and double
+  definitions have no wordplay to prove the word, so it can fit every crossing
+  and still be wrong (10 of 2,010 on the graded book puzzles). After a puzzle
+  validates, one Opus medium call (`tools/second_look.py`) solves those lights
+  again from the clue, its enumeration and the crossing letters, never our
+  answer and with no tools; a light is flagged when its word differs or it is
+  70 sure or less. In the trial 6-8 of the 10 wrong ones were flagged and 0-2 of
+  300 right ones. A flagged light is reopened once (`solutions.reopened`), and
+  its solve is told only that a second solver was unsure or differed and that
+  keeping the answer is fine; the second solver's word is never shown, so a
+  right answer stands. Each light is looked at once (`solutions.looked`). A
+  call that fails ships the puzzle as it is. `python3 tools/second_look.py
+  --report` counts lights looked at, flagged, re-solved and changed (old to
+  new); the log is `.second_look.jsonl`. The same pass over puzzles already
+  published is the burn's last stage (`worker_second_look_sweep`), off unless
+  the file `second_look.switch_path()` names exists.
 - **Solve only when hinting (10-07).** Paul: "We shouldn't solve until we are
   hinting." A solved but unhinted puzzle is spend with nothing shipped, and
   splitting the solve and the hint into two conversations re-bought the

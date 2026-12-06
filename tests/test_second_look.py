@@ -140,5 +140,22 @@ both["solutions"]["reopened"]["16-across"] = "JUMP"
 check("both kinds in one packet each get their own line",
       pk(both).count("second solver") == 1 and pk(both).count("no parse") == 1)
 
+# --report counts what was looked at, flagged, re-solved and changed (was -> now).
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    for name, looked, reopened in (
+            ("a", {"1-across": {"answer": "X", "sure": 90, "flag": False}}, {}),
+            ("b", {"1-across": {"answer": "X", "sure": 50, "flag": True, "now": "PARENTAL"},
+                   "2-down": {"answer": "Y", "sure": 40, "flag": True, "now": "LEAP"},
+                   "3-down": {"answer": "Z", "sure": 40, "flag": True}},
+             {"1-across": "PARENTAL", "2-down": "JUMP", "3-down": "OLD"})):
+        Path(tmp, f"{name}.json").write_text(json.dumps({"solutions": {"looked": looked, "reopened": reopened}}))
+    Path(tmp, "c.json").write_text(json.dumps({"solutions": {"origin": "model"}}))
+    rep = S.report(tmp)
+check("the report counts lights, flags, re-solves and changed answers",
+      {k: rep[k] for k in ("puzzles", "lights", "flagged", "resolved", "changed")}
+      == {"puzzles": 2, "lights": 4, "flagged": 3, "resolved": 2, "changed": 1})
+check("it names each change, old -> new", rep["changes"] == [{"puzzle": "b", "light": "2-down", "was": "JUMP", "now": "LEAP"}])
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

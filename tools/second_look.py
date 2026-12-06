@@ -244,23 +244,37 @@ def second_look(pid, via="live", ask=call_claude):
 
 
 def report(root=None):
-    """Counts of looked, flagged, re-solved and changed lights over the files under `root`."""
-    n = {"lights": 0, "flagged": 0, "resolved": 0, "changed": 0}
-    for f in Path(root or ROOT / "puzzles").rglob("*.json"):
+    """Counts of looked, flagged, re-solved and changed lights over the files
+    under `root`, and each change as {puzzle, light, was, now}: `was` is
+    solutions.reopened's answer, `now` the answer after the re-solve."""
+    n = {"puzzles": 0, "lights": 0, "flagged": 0, "resolved": 0, "changed": 0, "changes": []}
+    for f in sorted(Path(root or ROOT / "puzzles").rglob("*.json")):
         try:
-            looked = ((json.loads(f.read_text(encoding="utf-8")).get("solutions") or {}).get("looked")) or {}
+            d = json.loads(f.read_text(encoding="utf-8")).get("solutions") or {}
         except (OSError, ValueError, AttributeError):
             continue
+        looked = d.get("looked")
+        if not isinstance(looked, dict) or not looked:
+            continue
+        n["puzzles"] += 1
         for eid, r in looked.items():
             n["lights"] += 1
             n["flagged"] += bool(r.get("flag"))
-            n["resolved"] += "now" in r
+            if "now" in r:
+                n["resolved"] += 1
+                was = (d.get("reopened") or {}).get(eid)
+                if was and was != r["now"]:
+                    n["changed"] += 1
+                    n["changes"].append({"puzzle": f.stem, "light": eid, "was": was, "now": r["now"]})
     return n
 
 
 def main(argv):
     if argv[:1] == ["--report"]:
-        print(json.dumps(report()))
+        r = report()
+        print(json.dumps({k: v for k, v in r.items() if k != "changes"}))
+        for c in r["changes"]:
+            print(f"{c['puzzle']} {c['light']}: {c['was']} -> {c['now']}")
         return 0
     if len(argv) != 1:
         print(__doc__)
