@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "EYELESS",
    "1-down": "EVINCE",
@@ -49,6 +49,9 @@
    "27-across": "SISTINE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,43 @@
     "text": "Like Polyphemus at last, far from egotistical, we hear",
     "enumeration": "7"
    },
-   "solution": "EYELESS"
+   "solution": "EYELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Polyphemus at last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYELESS",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 47,
+       "note": "what we hear is taken by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "far from egotistical",
+       "at": 25,
+       "gives": "ILESS",
+       "note": "someone with no ego never says I, so is whimsically I-less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Cyclops is rumoured to have turned modest in the end.",
+     "walkthrough": "'I-less' is a coined word for a person without an I, or ego; 'we hear' turns it into the same sound spelt differently.",
+     "definitionFit": "Polyphemus was the one-eyed Cyclops whom Odysseus blinded, so he finished with no sight organ at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +115,59 @@
     "text": "Indicate origins of Easter vigil in church",
     "enumeration": "6"
    },
-   "solution": "EVINCE"
+   "solution": "EVINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indicate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "origins of",
+         "at": 9,
+         "note": "origins are beginnings, so opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Easter",
+         "at": 20
+        },
+        {
+         "words": "vigil",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 33,
+       "gives": "IN"
+      },
+      {
+       "words": "church",
+       "at": 36,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Explain how the night service before Easter Sunday began.",
+     "definitionFit": "Both mean to show or reveal, as a blush may do with embarrassment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +181,40 @@
     "text": "Plant tops are blighted",
     "enumeration": "7"
    },
-   "solution": "ESPARTO"
+   "solution": "ESPARTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "blighted",
+       "at": 15,
+       "note": "blighted means spoiled or damaged, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tops are",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Disease has ruined the upper leaves of a garden specimen.",
+     "definitionFit": "It is a tough grass of Spain and North Africa, used in making paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +228,30 @@
     "text": "Being in management wielding the axe?",
     "enumeration": "9"
    },
-   "solution": "EXECUTIVE"
+   "solution": "EXECUTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being in management",
+      "at": 0,
+      "meaning": "a being is a person, here one of the bosses of a firm"
+     },
+     {
+      "text": "wielding the axe?",
+      "at": 20,
+      "meaning": "a fanciful adjective for one who carries out beheadings"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A senior manager is the first sense; the second fancifully takes the word as 'given to executing people'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Being"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +265,59 @@
     "text": "Experts gamble on rise of first-class portfolios",
     "enumeration": "11"
    },
-   "solution": "SPECIALISTS"
+   "solution": "SPECIALISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Experts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gamble",
+       "at": 8,
+       "gives": "SPEC",
+       "note": "a spec is a speculation, a commercial gamble"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on rise of",
+         "at": 15,
+         "note": "in a down entry, rising letters run upwards and so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first-class",
+         "at": 26,
+         "gives": "AI",
+         "note": "A1, meaning top quality, is written with I for the figure one"
+        }
+       ]
+      },
+      {
+       "words": "portfolios",
+       "at": 38,
+       "gives": "LISTS",
+       "note": "a portfolio of investments or clients is a list of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "City professionals bet that the best investments will go up.",
+     "walkthrough": "The surface joins 'first-class portfolios', but the two must be parted: 'on rise of' turns only the first of them, and works because this is a down entry.",
+     "definitionFit": "These are people with deep knowledge of one particular field."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -131,6 +330,42 @@
    "clue": {
     "text": "British king's cherished Italian physician",
     "enumeration": "7"
+   },
+   "solution": "CARADOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cherished Italian",
+       "at": 15,
+       "gives": "CARA",
+       "note": "the Italian for cherished or dear, in the feminine, is cara"
+      },
+      {
+       "words": "physician",
+       "at": 33,
+       "gives": "DOC",
+       "note": "doc is a familiar word for a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch of Britain has a favourite doctor from Italy.",
+     "walkthrough": "'Italian' seems to describe the physician, but it tells you to translate 'cherished'.",
+     "definitionFit": "This is the Welsh form of Caratacus, the ancient chieftain who resisted the Roman invasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -142,10 +377,33 @@
    },
    "length": 3,
    "clue": {
-    "text": "Jazz 'enthusiast' needs, space for swinging",
+    "text": "Jazz enthusiast needs space for swinging",
     "enumeration": "3"
    },
-   "solution": "CAT"
+   "solution": "CAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jazz enthusiast",
+      "at": 0,
+      "meaning": "old hip slang for a fan of the music"
+     },
+     {
+      "text": "needs space for swinging",
+      "at": 16,
+      "meaning": "a tiny room is proverbially one with no room to swing this animal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hip slang for a jazz fan; also the animal that a cramped room proverbially gives no room to swing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swinging"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +417,40 @@
     "text": "Pirate's run completed",
     "enumeration": "5"
    },
-   "solution": "ROVER"
+   "solution": "ROVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pirate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "run",
+       "at": 9,
+       "gives": "R",
+       "note": "r is the cricket abbreviation for run"
+      },
+      {
+       "words": "completed",
+       "at": 13,
+       "gives": "OVER",
+       "note": "something completed is over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buccaneer's career is finished.",
+     "definitionFit": "An old word for a sea robber, as in sea-raiders roaming for plunder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +464,60 @@
     "text": "There's no hope for health resort in dire trouble",
     "enumeration": "7"
    },
-   "solution": "DESPAIR"
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no hope",
+      "at": 0,
+      "note": "a sentence describing the state of hopelessness, where a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 42,
+         "note": "to trouble something is to disturb it, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dire",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "health resort",
+       "at": 20,
+       "gives": "SPA",
+       "note": "a spa is a resort with healing waters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struggling spa is sure to go under.",
+     "walkthrough": "'trouble' rearranges 'dire' to DEIR, and SPA goes 'in' it.",
+     "definitionFit": "This is the state of mind in which nothing good can be expected."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -192,6 +536,71 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COALTITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the birds",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "includes",
+         "at": 9,
+         "note": "what includes something holds it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Covering",
+         "at": 0,
+         "gives": "COAT",
+         "note": "a covering of paint is a coat"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "top",
+           "at": 26,
+           "note": "in a down clue the top is the first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "leather",
+           "at": 18
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "it's",
+       "at": 32,
+       "gives": "ITS",
+       "note": "taken as written, less the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leather-topped cover is dismissed as worthless.",
+     "walkthrough": "'For the birds' is slang for worthless, but here the birds are real. 'includes' puts L, the 'top' of leather, inside COAT.",
+     "definitionFit": "These are small black-capped European woodland songsters, so birds by example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "birds"
+    }
    }
   },
   {
@@ -206,7 +615,44 @@
     "text": "Tool which in France is simply without a head",
     "enumeration": "9"
    },
-   "solution": "IMPLEMENT"
+   "solution": "IMPLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without a head",
+       "at": 31,
+       "note": "a word lacking its head has lost its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "which in France is simply",
+       "at": 5,
+       "gives": "SIMPLEMENT",
+       "note": "the French adverb for simply is simplement"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French device that merely lacks its top.",
+     "definitionFit": "Both are general words for a utensil or instrument used to do a job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -217,10 +663,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Is. goddess a match for Lucifer?",
+    "text": "Is goddess a match for Lucifer?",
     "enumeration": "5"
    },
-   "solution": "VESTA"
+   "solution": "VESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goddess",
+      "at": 3,
+      "meaning": "the Roman deity of the hearth"
+     },
+     {
+      "text": "a match for Lucifer?",
+      "at": 11,
+      "meaning": "a lucifer is an old friction match, and this is another kind, so one equals the other"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "She was the Roman hearth deity, and her name was given to a short wax match, a fellow of the lucifer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +703,60 @@
     "text": "Island noted for development in copper",
     "enumeration": "5"
    },
-   "solution": "CORFU"
+   "solution": "CORFU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island noted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "copper",
+       "at": 32,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "development",
+         "at": 17,
+         "note": "development is change and evolution, so letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island is known for its growing copper industry.",
+     "walkthrough": "'for' looks like mere grammar, but 'development' rearranges it to ORF, which goes 'in' CU.",
+     "definitionFit": "It is a well-known Greek isle in the Ionian Sea, so one of note."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +770,41 @@
     "text": "To be in good shape hill-dweller needs grass",
     "enumeration": "9"
    },
-   "solution": "INFORMANT"
+   "solution": "INFORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grass",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To be in good shape",
+       "at": 0,
+       "gives": "INFORM",
+       "note": "a fit athlete playing well is in form"
+      },
+      {
+       "words": "hill-dweller",
+       "at": 20,
+       "gives": "ANT",
+       "note": "an ant lives in an anthill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone living up in the hills must eat greens to stay healthy.",
+     "definitionFit": "In British slang, to grass is to tell the police about others, and a grass is the person who does it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grass"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +824,52 @@
      }
     ]
    },
-   "solution": "FREELOADERS"
+   "solution": "FREELOADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spongers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rid",
+       "at": 0,
+       "gives": "FREE",
+       "note": "to rid someone of a burden is to free them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "corrupt",
+         "at": 4,
+         "note": "corrupt means spoiled or altered, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sea Lord",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get the hangers-on away from a crooked naval chief.",
+     "walkthrough": "'corrupt' rearranges 'Sea Lord', a title of senior Royal Navy officers, into LOADERS.",
+     "definitionFit": "Both are people who live off the generosity of others without paying."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +889,41 @@
      }
     ]
    },
-   "solution": "SOCIALDEMOCRAT"
+   "solution": "SOCIALDEMOCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a British one",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gregarious",
+       "at": 0,
+       "gives": "SOCIAL",
+       "note": "a gregarious person is social, enjoying company"
+      },
+      {
+       "words": "US politician",
+       "at": 11,
+       "gives": "DEMOCRAT",
+       "note": "a Democrat belongs to one of the two main American parties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outgoing American statesman is introduced to a counterpart from Britain.",
+     "walkthrough": "'one' stands for 'politician'. The party, the SDP, was launched in Britain in 1981 by former Labour ministers.",
+     "definitionFit": "Members of the SDP, a centrist party of the 1980s, were politicians in Britain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +937,70 @@
     "text": "Unsavoury (?) old bishop breaks rules about saint",
     "enumeration": "9"
    },
-   "solution": "ODOURLESS"
+   "solution": "ODOURLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsavoury (?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old bishop",
+       "at": 14,
+       "gives": "ODO",
+       "note": "Odo was Bishop of Bayeux and half-brother of William the Conqueror"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 38,
+         "note": "about means around, so one set of letters surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "breaks",
+           "at": 25,
+           "note": "something that breaks falls to pieces, so the letters are scattered"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rules",
+           "at": 32,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "saint",
+         "at": 44,
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disreputable former prelate flouts church law concerning a holy figure.",
+     "walkthrough": "'breaks' rearranges 'rules' to URLES, which goes 'about' S. The question mark owns up to reading 'unsavoury' as 'without savour'.",
+     "definitionFit": "Savour can mean smell, so taken literally a thing without savour has no scent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Unsavoury"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,10 +1011,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Diana once hated 'German braid",
+    "text": "Diana once hated German braid",
     "enumeration": "8"
    },
-   "solution": "HUNTRESS"
+   "solution": "HUNTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diana once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hated German",
+       "at": 11,
+       "gives": "HUN",
+       "note": "Hun was a hostile wartime name for a German"
+      },
+      {
+       "words": "braid",
+       "at": 24,
+       "gives": "TRESS",
+       "note": "a tress is a plait or lock of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Princess Diana used to dislike a Teutonic hairstyle.",
+     "walkthrough": "In 1982 'Diana' would suggest the new Princess of Wales, but this is the Roman goddess.",
+     "definitionFit": "In Roman myth Diana was the goddess of the chase, armed with a bow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Diana"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +1069,42 @@
      }
     ]
    },
-   "solution": "UNIVERSALJOINT"
+   "solution": "UNIVERSALJOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transmission link-up",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Worldwide",
+       "at": 0,
+       "gives": "UNIVERSAL",
+       "note": "something worldwide is universal, found everywhere"
+      },
+      {
+       "words": "cut",
+       "at": 10,
+       "gives": "JOINT",
+       "note": "a cut of meat for roasting is a joint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A global broadcast connection is interrupted.",
+     "walkthrough": "'transmission' suggests broadcasting, but it is the drive system of a car.",
+     "definitionFit": "It is the flexible coupling between shafts in a vehicle's drive system."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "transmission"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +1118,58 @@
     "text": "One Algerian governor receives everyone in the best possible way",
     "enumeration": "7"
    },
-   "solution": "IDEALLY"
+   "solution": "IDEALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the best possible way",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "receives",
+         "at": 22,
+         "note": "what receives something takes it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Algerian governor",
+         "at": 4,
+         "gives": "DEY",
+         "note": "a dey was the Ottoman ruler of Algiers"
+        },
+        {
+         "words": "everyone",
+         "at": 31,
+         "gives": "ALL",
+         "note": "everyone means all people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A North African ruler is the perfect host to all his guests.",
+     "definitionFit": "Both are adverbs saying that something is done perfectly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -361,10 +1180,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Wicked fib in' speech by the Argonauts",
+    "text": "Wicked fib in speech by the Argonauts",
     "enumeration": "7"
    },
-   "solution": "NAUTILI"
+   "solution": "NAUTILI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Argonauts",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NAUTILI",
+     "indicators": [
+      {
+       "text": "in speech",
+       "at": 11,
+       "note": "in speech a thing is known by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wicked fib",
+       "at": 0,
+       "gives": "NAUGHTYLIE",
+       "note": "a wicked fib is a naughty lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jason's crew tell an outrageous falsehood in an address.",
+     "walkthrough": "The Argonauts look like the crew who sought the Golden Fleece, but an argonaut is also a sea creature.",
+     "definitionFit": "An argonaut is a small octopus-like mollusc also called the paper nautilus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Argonauts"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1234,42 @@
     "text": "Blackbird taken for harrier?",
     "enumeration": "6"
    },
-   "solution": "BEAGLE"
+   "solution": "BEAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken for harrier?",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Black",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      },
+      {
+       "words": "bird",
+       "at": 5,
+       "gives": "EAGLE",
+       "note": "an eagle is a large bird of prey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher mistakes a humble blackbird for a hawk.",
+     "walkthrough": "'Blackbird' must be split in two. The harrier looks like a hawk, but it is a hare-hunting hound.",
+     "definitionFit": "The hound known as a harrier looks much like this smaller hunting dog, so one might be mistaken for the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "harrier"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1283,68 @@
     "text": "She comes from the Orient originally, as I do anyway",
     "enumeration": "9"
    },
-   "solution": "THEODOSIA"
+   "solution": "THEODOSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 15,
+       "gives": "THE"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 26,
+         "note": "originally means at the start, so an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Orient",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyway",
+         "at": 46,
+         "note": "anyway suggests in any manner at all, so letters may fall in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as I do",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people share roots in the East.",
+     "walkthrough": "'She' is the whole definition: old Times clues often let a pronoun stand for a first name. 'anyway' scrambles the last three words only.",
+     "definitionFit": "The pronoun stands for any female person, here a woman's name from the Greek for God's gift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,10 +1355,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "Introduction. of nutmeg in fish ball",
+    "text": "Introduction of nutmeg in fish ball",
     "enumeration": "5"
    },
-   "solution": "DANCE"
+   "solution": "DANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ball",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 26,
+       "gives": "DACE",
+       "note": "a dace is a small freshwater fish of the carp family"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Introduction of",
+         "at": 0,
+         "note": "an introduction is an opening, so the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nutmeg",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook adds some spice to a seafood snack.",
+     "walkthrough": "'fish ball' is split: N, the 'Introduction of' nutmeg, goes 'in' DACE.",
+     "definitionFit": "A ball is a formal social gathering for waltzing and the like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ball"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1424,48 @@
     "text": "The course of true love is devious",
     "enumeration": "5"
    },
-   "solution": "ROUTE"
+   "solution": "ROUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is devious",
+       "at": 24,
+       "note": "a devious path wanders and twists about, so the letters stray from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "true",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "love",
+       "at": 19,
+       "gives": "O",
+       "note": "love is a score of zero in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romance takes an indirect and troubled path.",
+     "walkthrough": "The clue echoes Shakespeare's 'the course of true love never did run smooth'.",
+     "definitionFit": "Both are the path followed in getting from one place to another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,10 +1476,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Spanish and' French articles name her",
+    "text": "Spanish and French articles name her",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spanish and French articles",
+       "at": 0,
+       "gives": "ELLE",
+       "note": "el is the Spanish for 'the' and le is the French"
+      },
+      {
+       "words": "name",
+       "at": 28,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspaper pieces in Spain and France reveal a woman's identity.",
+     "definitionFit": "The pronoun points to a female person, here by a woman's first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1526,41 @@
     "text": "Page, going back, is walking in front",
     "enumeration": "9"
    },
-   "solution": "PRECEDING"
+   "solution": "PRECEDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walking in front",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Page",
+       "at": 0,
+       "gives": "P"
+      },
+      {
+       "words": "going back",
+       "at": 6,
+       "gives": "RECEDING",
+       "note": "a tide or hairline that is going back is receding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A returning attendant is leading the way.",
+     "walkthrough": "'going back' looks like an instruction to turn letters round, but it is simply a synonym.",
+     "definitionFit": "One who goes ahead of others in a procession is in the lead on foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Page"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1574,32 @@
     "text": "Where a flash is of no consequence",
     "enumeration": "3"
    },
-   "solution": "PAN"
+   "solution": "PAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where a flash is of no consequence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where a flash is of no consequence",
+       "at": 0,
+       "note": "think of the idiom for a brief success that leads nowhere, from an old musket whose priming powder flared without firing the shot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A 'flash in the' this is a showy start that comes to nothing, from flintlock guns that misfired."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1619,41 @@
      }
     ]
    },
-   "solution": "SOYBEAN"
+   "solution": "SOYBEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a plant!",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Swindled",
+       "at": 0,
+       "note": "to swindle is to fiddle, so the letters have been fiddled with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by a nose",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone narrowly cheated at the races cries that the evidence was put there.",
+     "definitionFit": "It is a leguminous crop grown for its protein-rich seeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 27,
@@ -493,10 +1664,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Papal title conferred on 'chapel",
+    "text": "Papal title conferred on chapel",
     "enumeration": "7"
    },
-   "solution": "SISTINE"
+   "solution": "SISTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Papal title conferred on chapel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Papal title conferred on chapel",
+       "at": 0,
+       "note": "the adjective from a pope's own name, given to the Vatican building he had put up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Vatican's chapel is named after Pope Sixtus IV, who commissioned it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
