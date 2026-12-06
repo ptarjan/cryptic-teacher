@@ -24787,6 +24787,91 @@ def faint_stretch(cut):
     return Image.fromarray(out.astype(np.uint8)).convert("RGB")
 
 
+#: How many times larger than the page a solution crop is read: the recogniser reads the ~23px cells far surer at three times.
+CROP_SCALE = 3
+
+
+def scaled_crop(pic):
+    """`pic` (a solution grid's crop) CROP_SCALE times larger, as it is saved and read."""
+    from PIL import Image
+    return pic.resize((pic.width * CROP_SCALE, pic.height * CROP_SCALE), Image.BICUBIC)
+
+
+def crop_blocks(pic, grid):
+    """The best framing's block agreement (trove_solution_ocr.block_agreement, rounded as read_framed's lean fits are) of solution
+    crop `pic` as it is read (scaled_crop) with `grid`'s blocks; 0.0 where no framing lies on it. Pure and recogniser-free (one
+    framings(), ~3 s of CPU), so a picture whose blocks lose can be left unread."""
+    import numpy as np
+    try:
+        framed = trove_solution_ocr.framings(np.asarray(scaled_crop(pic).convert("L")), grid)
+        return max(round(trove_solution_ocr.block_agreement(g, grid, (ys, xs)), 3) for g, ys, xs in framed)
+    except (ValueError, IndexError):
+        return 0.0
+
+
+def crop_rank(answers, stats):
+    """How well one picture's reading stands against another's of the same grid, to be compared: its blocks' agreement with the
+    puzzle's up to trove_solution_ocr.SURE_BLOCKS (the grid is the puzzle's then, and more agreement says nothing), then the
+    lights it accepted, then its blocks. Higher is better."""
+    blocks = float((stats or {}).get("blocks") or 0)
+    return min(blocks, trove_solution_ocr.SURE_BLOCKS), len(answers), blocks
+
+
+def read_stretched_or_raw(cut, grid, path, read_png, blocks_of=None):
+    """(answers, stats) of solution-grid crop `cut` (a page's pixels), read from the better of its two pictures: as printed, and
+    as faint_stretch makes it (the stretch is no use where it changes nothing, and it clips a print whose letters' tiles differ
+    in brightness: ftcryptic-12856's blocks fell from 0.996 to 0.898 and 23 lights to 9 under it, while 2010's faint letters, ftcryptic-13563,
+    read nothing without it). Every paper alike, no gate. The picture as printed is read first, written at `path`
+    (the crop file every later check of the grid reads), and the stretched one only where that reading leaves a light unaccepted:
+    by `crop_rank`, and never mixing the two pictures' letters. The blocks are counted before the recogniser runs (`blocks_of(pic)`,
+    crop_blocks): where one picture's lie under the other's it alone is read (blocks come first in the rank, so the lower one
+    cannot win), and where the first reading is whole, or the stretched blocks lie under it, no second reading is made. Each picture is
+    a file of its own and every cache of a crop keeps it by its bytes, so the stretched one is never served as the printed one.
+    The stretched picture's file replaces `path` when it wins, and its stats gain "stretched"; `read_png(png)` is the
+    reading of a crop file, (answers {(number, direction): word}, stats)."""
+    blocks_of = blocks_of or (lambda pic: crop_blocks(pic, grid))
+    stretched = faint_stretch(cut)
+
+    def read(pic, png):
+        scaled_crop(pic).save(png)
+        return read_png(png)
+    if stretched is cut:
+        return read(cut, path)
+    side = path.with_name(f"{path.stem}.stretched.png")
+    sure = trove_solution_ocr.SURE_BLOCKS
+    order = ["raw", "stretched"]
+    seen = {}
+    raw_blocks = blocks_of(cut)
+    if raw_blocks < sure:
+        seen["stretched"] = blocks_of(stretched)
+        if min(seen["stretched"], sure) > raw_blocks:
+            order = ["stretched"]
+        elif min(seen["stretched"], sure) < raw_blocks:
+            order = ["raw"]
+    reads = {}
+    for kind in order:
+        if kind == "stretched" and "raw" in reads:
+            answers, stats = reads["raw"]
+            if len(answers) >= stats.get("lights", 0) > 0:
+                break
+            if "stretched" not in seen:
+                seen["stretched"] = blocks_of(stretched)
+            if min(seen["stretched"], sure) < min(float(stats.get("blocks") or 0), sure):
+                break
+        reads[kind] = read(cut, path) if kind == "raw" else read(stretched, side)
+    win = "raw"
+    for kind in order:
+        if kind in reads and (win not in reads or crop_rank(*reads[kind]) > crop_rank(*reads[win])):
+            win = kind
+    answers, stats = reads[win]
+    if win == "stretched":
+        side.replace(path)
+        stats = {**stats, "stretched": True}
+    else:
+        side.unlink(missing_ok=True)
+    return answers, stats
+
+
 def read_solution(img, sol, grid, above=False, lean=False, enums=None):
     """({light: answer}, stats) read off the solution grid under a "Solution
     to Puzzle No N" heading on page `img`, or with `above`, over it (the
@@ -24802,7 +24887,6 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
     if paper_of(d).key == "galeindysunday":
         # A Beelzebub's solution: a small barred grid with no heading, by the "Winners of N" notice (ios_solution).
         return ios_solution(img, sol, grid)
-    from PIL import Image
     w = x1 - x0
     crop = (max(0, x0 - 80), y1, min(img.width, x1 + 140), min(img.height, y1 + int(1.4 * w) + 60))
     if above:
@@ -24843,17 +24927,13 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
     best = None
 
     def read(b, framing=None):
-        # Cut afresh on every read, so the crop is always this code's cut.
-        cut = window.crop(b)
-        if paper_of(d).key == "galeft":
-            cut = faint_stretch(cut)
-        # The recogniser reads the ~23px cells far surer at three times the size.
-        cut.resize((cut.width * 3, cut.height * 3), Image.BICUBIC).save(path)
-        # The crop is the grid, frame to frame: read on its own rules; a Times
-        # print's cells by the cell classifier too, which was trained on them.
-        return trove_solution_ocr.read_answers(path, grid, tight=True, bounded=True,
-                                               classify=True, prove=not (classify or paper_of(d).key in PRINT_CLASSIFIED),
-                                               lean=lean, enums=enums, framing=framing)
+        # Cut afresh on every read, so the crop is always this code's cut. The crop as printed is read first, and
+        # faint_stretch's picture of it where that reads better (read_stretched_or_raw).
+        return read_stretched_or_raw(
+            window.crop(b), grid, path,
+            lambda png: trove_solution_ocr.read_answers(png, grid, tight=True, bounded=True,
+                                                        classify=True, prove=not (classify or paper_of(d).key in PRINT_CLASSIFIED),
+                                                        lean=lean, enums=enums, framing=framing))
     for b in boxes:
         answers, stats = read(b)
         if best is None or stats["blocks"] > best[1]["blocks"]:
@@ -26395,7 +26475,11 @@ _SOLUTION_PINS = {# wordnet() inflects by part of speech: the misread words it t
                   "c4fe093f152e3690": "432a5818529a9b11",
                   # FT_WINNERS: ft_headings reads the Saturday prize's "SOLUTION AND WINNERS OF PUZZLE No. N" heading, its
                   # box over the grid beside it: a scan's heading only, no reading of a heading's grid moves.
-                  "8be6e96f377be368": "432a5818529a9b11"}
+                  "8be6e96f377be368": "432a5818529a9b11",
+                  # read_stretched_or_raw (every paper's solution crop read as printed, faint_stretch's picture where that reads better;
+                  # was a Gale FT's stretched picture alone): a read of a crop read short or refused for its blocks reads otherwise, due
+                  # once as RAW_FIRST (raw_stale reads such a kept one again, raw_scope); the rest stand.
+                  "282105088f7942e0": "432a5818529a9b11"}
 #: {solution key a ledger row holds: the solution_key() whose code reads the same answers}, for a key move
 #: that no pin caught before rows were written under the new key (a pin now would move solution_key()
 #: off the key those rows hold). c69c4949fce (10-26 14:13 MDT, a lint fix: recognisers()'s
@@ -26442,7 +26526,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
-                and not reframe_stale(kept)):
+                and not reframe_stale(kept) and not raw_stale(kept, d, sol["number"])):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -26451,7 +26535,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
-                               "clashed": True, "reframed": True}))
+                               "clashed": True, "reframed": True, "raw": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -26609,7 +26693,6 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
     if stats.get("refused") != BLOCKS_REFUSED or not grid:
         return answers, stats
     import numpy as np
-    from PIL import Image
     d = sol["dir"]
     x0, y0, x1, y1 = sol["box"]
     reach = REFRAME_SIDES[1]
@@ -26629,16 +26712,14 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
            min(window.width, int(round(bx1 + pad))), min(window.height, int(round(by1 + pad))))
     if box[2] - box[0] < 2 or box[3] - box[1] < 2:
         return answers, stats
-    cut = window.crop(box)
-    if paper_of(d).key == "galeft":
-        cut = faint_stretch(cut)
     path = CROPS / "solutions" / f"{d.name}_{sol['number']}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
-    cut.resize((cut.width * 3, cut.height * 3), Image.BICUBIC).save(path)
     classify = paper_of(d).key in CELLS_CLASSIFIED
-    read, more = trove_solution_ocr.read_answers(path, grid, tight=True, bounded=True,
-                                                 classify=classify or paper_of(d).key in PRINT_CLASSIFIED,
-                                                 lean=lean, enums=enums, framing=None)
+    read, more = read_stretched_or_raw(
+        window.crop(box), grid, path,
+        lambda png: trove_solution_ocr.read_answers(png, grid, tight=True, bounded=True,
+                                                    classify=classify or paper_of(d).key in PRINT_CLASSIFIED,
+                                                    lean=lean, enums=enums, framing=None))
     if more.get("blocks", 0) < SOLUTION_BLOCKS and not near_read(read, more, grid, classify):
         return answers, stats
     return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3)}
@@ -26648,6 +26729,40 @@ def reframe_stale(kept):
     """Whether solved()'s kept reading `kept` was refused for its blocks before reframed (no "reframed" mark): read again
     once, the kept code key the same (_SOLVED_PINS not needed: reframed is outside read_solution's reach)."""
     return not kept.get("reframed") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
+
+
+#: One page in RAW_SAMPLE of the readings that never read a faint_stretch picture is read again for it (raw_scope), the first ~110 of
+#: the ~6,400 grids short of lights; the Gale FT's read under the stretch alone since REREAD_FT_FAINT (11-15) all are.
+RAW_SAMPLE = 63
+
+
+def raw_sampled(name, number):
+    """Whether solution `number` of edition dir `name` (a kept reading's file stem is name_number) is in the RAW_SAMPLE sample, by its
+    own hash: the same page every time, whatever else is read."""
+    return int(hashlib.sha256(f"{name}_{number}".encode()).hexdigest()[:8], 16) % RAW_SAMPLE == 0
+
+
+def raw_scope(key, name, number, stretched):
+    """Whether a reading short of lights of paper `key`'s solution `number` of edition dir `name` is read again for
+    read_stretched_or_raw: a Gale FT's read under faint_stretch alone (`stretched`: its kept reading has the "faint" mark, its row was
+    read since REREAD_FT_FAINT; the crop as printed is new for it), else the RAW_SAMPLE sample (read the crop as printed before, they gain only
+    the stretched attempt)."""
+    return (key == "galeft" and bool(stretched)) or raw_sampled(name, number)
+
+
+def raw_short(stats):
+    """Whether a solution reading's `stats` are a grid refused for its blocks, or one whose blocks match (SOLUTION_BLOCKS) with a
+    light unaccepted: the readings a second picture of the crop may mend."""
+    stats = stats or {}
+    return stats.get("refused") == BLOCKS_REFUSED or (stats.get("blocks", 0) >= SOLUTION_BLOCKS
+                                                       and stats.get("accepted", 0) < stats.get("lights", 0))
+
+
+def raw_stale(kept, d, number):
+    """Whether solved()'s kept reading `kept` of edition dir `d`'s solution grid `number` was read before the crop as printed was read
+    first and faint_stretch's picture second (no "raw" mark), is raw_short, and is in raw_scope: read again once, the kept code key the
+    same (_SOLVED_PINS)."""
+    return not kept.get("raw") and raw_short(kept.get("stats")) and raw_scope(paper_of(d).key, d.name, number, kept.get("faint"))
 
 
 def guessed_stale(kept):
@@ -26828,7 +26943,10 @@ _SOLVED_PINS = {# wordnet() inflects by part of speech: a kept reading with a mi
                 # the same fix, its numbers under 10,000 and no number twice: still a scan's title only.
                 "9c7e00d74133cffa": "9b3500cb5488df7c",
                 # FT_WINNERS: ft_headings reads the FT prize's winners heading: a scan's heading only, the same read.
-                "6e36558eb67047c5": "26cc0e7582bbd31f"}
+                "6e36558eb67047c5": "26cc0e7582bbd31f",
+                # read_stretched_or_raw: only a crop read short or refused for its blocks reads otherwise, and solved() reads such a kept
+                # one of raw_scope again (raw_stale).
+                "24ed82616fcdc1bd": "a3a5f0012035b095"}
 
 
 def input_hash(d):
