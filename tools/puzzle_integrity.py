@@ -1308,9 +1308,25 @@ def special_without_preamble(puzzle):
     return series_meta.of(puzzle) == "azed" and bool(m) and bool(set(m.group(1).split("-")) - AZED_PLAIN_WORDS)
 
 
+#: Starred clues that make a mark: one alone is a quotation's or a scan's stray asterisk (times-7080's
+#: "**.Let us go hence", cryptic-29414's "*one* flight"), measured over every filed puzzle.
+STARRED_MIN = 2
+
+
+def starred_without_preamble(puzzle):
+    """A puzzle whose clues print a leading asterisk ("*Loves singing ...") on
+    STARRED_MIN or more clues and which holds no preamble: the asterisk is the
+    paper's mark for what the preamble explains (Independent 7823: "Clues marked *
+    are missing something in their wordplay"), so the clues cannot be annotated
+    without it."""
+    return not puzzle.get("preamble") and sum(
+        ((e.get("clue") or {}).get("text") or "").startswith("*") for e in puzzle.get("entries") or []) >= STARRED_MIN
+
+
 def awaits_preamble(puzzle):
     """Whether the puzzle needs a preamble it does not hold: a clue says
-    "see preamble", it is a special filed without one, or an annotation run
+    "see preamble", a clue carries a leading asterisk (starred_without_preamble),
+    it is a special filed without one, or an annotation run
     found answers only the preamble defines (`awaitsPreamble`, written by
     tools/await_preamble.py). Such a puzzle stays
     in the corpus (its clues are all it must have) but no annotator is sent
@@ -1318,7 +1334,8 @@ def awaits_preamble(puzzle):
     carries it as `awaitsPreamble`, which both annotation pickers
     (tools/daily_update.sh, tools/prereset_plan.backlog) read."""
     return not puzzle.get("preamble") and (
-        puzzle.get("awaitsPreamble") is True or special_without_preamble(puzzle) or any(
+        puzzle.get("awaitsPreamble") is True or special_without_preamble(puzzle)
+        or starred_without_preamble(puzzle) or any(
         SEE_PREAMBLE.search((e.get("clue") or {}).get("text") or "")
         for e in puzzle.get("entries") or []))
 

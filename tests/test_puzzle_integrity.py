@@ -333,6 +333,11 @@ def block_out_await():
             e["annotation"]["wordplay"] = {"gives": e["solution"]}
     print("SUPPLIED", "-".join(await_preamble.left_to_preamble(supplied)) or "none")
     flagged = dict(bare, awaitsPreamble=True)
+    starred = copy.deepcopy(bare)
+    starred["entries"][0]["clue"]["text"] = "*" + starred["entries"][0]["clue"]["text"]
+    one = pi.awaits_preamble(starred)
+    starred["entries"][1]["clue"]["text"] = "*" + starred["entries"][1]["clue"]["text"]
+    print("STARRED", one, pi.awaits_preamble(starred), pi.awaits_preamble(dict(starred, preamble="Clues marked * lack a letter.")))
     print("FLAGGED", pi.awaits_preamble(flagged))
     print("ARRIVED", pi.awaits_preamble(dict(flagged, preamble="Unclued answers are birds.")))
     flags = []
@@ -1041,6 +1046,8 @@ try:
     same("a run that failed on anything else too is parked instead", field("OTHER", out_await), "none")
     same("a blank clue beside the preamble does not stop the hold", grep_c("[0-9][AD]", field("BLANK", out_await)), "1")
     same("a blank clue beside a real error is still parked", field("BLANKBROKEN", out_await), "none")
+    same("one stray star is no mark; two starred clues with no preamble await one, and not once it is filed",
+         awk(out_await, "STARRED", rest=True), "False True False")
     same("awaitsPreamble keeps it from the annotators", field("FLAGGED", out_await), "True")
     same("until a preamble is filed", field("ARRIVED", out_await), "False")
     same("the flag beside a preamble is flagged", field("BESIDE", out_await), "True")
