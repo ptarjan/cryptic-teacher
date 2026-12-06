@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 15-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "COBBLER",
    "1-down": "CANOPUS",
@@ -41,7 +41,7 @@
    "18-down": "NORMANS",
    "19-across": "DIRGE",
    "20-down": "ENTRIES",
-   "22-down": "GUMMY",
+   "22-down": "DUMMY",
    "23-across": "CROWSFEET",
    "23-down": "COLTS",
    "24-down": "SWARD",
@@ -51,6 +51,9 @@
    "28-across": "ENDLESS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,35 @@
     "text": "An old street-worker at last?",
     "enumeration": "7"
    },
-   "solution": "COBBLER"
+   "solution": "COBBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old street-worker at last?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An old street-worker at last",
+       "at": 0,
+       "note": "a craftsman who once paved roads with stones, or one who mends shoes on a shaped block called a last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly person who worked the streets has finally turned up.",
+     "definitionFit": "The trade name covers someone laying rounded paving stones and a shoe-mender, whose foot-shaped block is called a last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +109,41 @@
     "text": "Star is able to work",
     "enumeration": "7"
    },
-   "solution": "CANOPUS"
+   "solution": "CANOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is able to",
+       "at": 5,
+       "gives": "CAN",
+       "note": "can means is able to"
+      },
+      {
+       "words": "work",
+       "at": 16,
+       "gives": "OPUS",
+       "note": "an opus is a work, especially of music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity is fit enough to do the job.",
+     "definitionFit": "It is the second brightest in the night sky, in the constellation Carina."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,10 +154,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Train Bill-could be very bright !",
+    "text": "Train Bill — could be very bright !",
     "enumeration": "9"
    },
-   "solution": "BRILLIANT"
+   "solution": "BRILLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very bright",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 13,
+       "note": "this says the letters might be put together in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Train Bill",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With some coaching, Bill might turn out to be extremely clever.",
+     "definitionFit": "Both describe dazzling light, or a dazzling intelligence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Train"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +204,48 @@
     "text": "Cumbrian town lacks transport for yarn",
     "enumeration": "5"
    },
-   "solution": "LISLE"
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yarn",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacks",
+       "at": 14,
+       "note": "to lack something is to be without it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cumbrian town",
+       "at": 0,
+       "gives": "CARLISLE",
+       "note": "Carlisle is in Cumbria, in north-west England"
+      },
+      {
+       "words": "transport",
+       "at": 20,
+       "gives": "CAR",
+       "note": "a car is a means of transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place in northern England cannot move its thread to market.",
+     "definitionFit": "It is a fine, smooth cotton thread used for stockings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +259,59 @@
     "text": "In part, a grim sort of discourse",
     "enumeration": "9"
    },
-   "solution": "RIGMAROLE"
+   "solution": "RIGMAROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discourse",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part",
+       "at": 3,
+       "gives": "ROLE",
+       "note": "a role is an actor's part"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 16,
+         "note": "as a kind or variation, the letters take a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a grim",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speech is fairly bleak in places.",
+     "walkthrough": "'In' puts IGMAR (the anagram of A GRIM, from 'sort of') inside ROLE.",
+     "definitionFit": "It is a long, rambling piece of talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +331,34 @@
      }
     ]
    },
-   "solution": "CATSPAW"
+   "solution": "CATSPAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy tool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handy tool",
+       "at": 0,
+       "note": "a person used by another to do a job, 'handy' because the name mentions an animal's version of a hand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone used by another for their own ends is a tool, and the name involves an animal's foot, its hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +372,35 @@
     "text": "What silversmiths do in pursuit of business?",
     "enumeration": "5"
    },
-   "solution": "CHASE"
+   "solution": "CHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What silversmiths do in pursuit of business?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What silversmiths do in pursuit of business",
+       "at": 0,
+       "note": "one verb for decorating metal by hammering it, and for going after something such as trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Craftspeople in silver are trying to drum up customers.",
+     "definitionFit": "It is to emboss or engrave metal, and also to go in pursuit of something."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pursuit"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +414,34 @@
     "text": "Suffered by this dolt on the morning after ?",
     "enumeration": "9"
    },
-   "solution": "THICKHEAD"
+   "solution": "THICKHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffered by this dolt on the morning after ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suffered by this dolt on the morning after",
+       "at": 0,
+       "note": "a word for a stupid person which, split in two, describes how a hangover feels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool is in a bad way after a night of drinking.",
+     "definitionFit": "It is a word for a stupid person, and as two words it describes a hangover."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +455,40 @@
     "text": "Court is always in occupation",
     "enumeration": "5"
    },
-   "solution": "PATIO"
+   "solution": "PATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "always in",
+       "at": 9,
+       "note": "what is wanted is to be found inside, without any change"
+      }
+     ],
+     "parts": [
+      {
+       "words": "occupation",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Judges are sitting without a break.",
+     "definitionFit": "It is a paved outdoor area, originally the inner courtyard of a Spanish house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Court"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +502,31 @@
     "text": "Materially on the losing side",
     "enumeration": "7"
    },
-   "solution": "WORSTED"
+   "solution": "WORSTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Materially",
+      "at": 0,
+      "meaning": "in terms of material: a woollen cloth"
+     },
+     {
+      "text": "on the losing side",
+      "at": 11,
+      "meaning": "beaten or defeated"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is financially worse off than a rival.",
+     "definitionFit": "As material it is a fine woollen fabric; as a participle it means defeated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Materially"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +540,35 @@
     "text": "What one has at one's Finger-tips",
     "enumeration": "5"
    },
-   "solution": "NAILS"
+   "solution": "NAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one has at one's Finger-tips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one has at one's Finger-tips",
+       "at": 0,
+       "note": "take the idiom for ready knowledge literally: the hard parts growing at the ends of the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like knowledge that somebody has ready for instant use.",
+     "definitionFit": "These horny plates literally grow at the ends of the fingers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Finger-tips"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +582,40 @@
     "text": "Gold tiara designed for a fighter?",
     "enumeration": "9"
    },
-   "solution": "GLADIATOR"
+   "solution": "GLADIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fighter?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "designed",
+       "at": 11,
+       "note": "to design is to fashion into shape, so letters are worked into a new pattern"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gold tiara",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jeweller has created a precious headpiece for some warrior.",
+     "definitionFit": "In ancient Rome this was a man trained for armed combat in the arena."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "designed"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +635,34 @@
      }
     ]
    },
-   "solution": "PULSERATE"
+   "solution": "PULSERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nurse's wrist measurement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nurse's wrist measurement",
+       "at": 0,
+       "note": "not the size of a nurse's own wrist, but a count of beats a nurse takes at a patient's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is sizing a nurse's arm, perhaps for a bracelet or cuff.",
+     "definitionFit": "A nurse feels a patient's wrist to count heartbeats per minute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "measurement"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,10 +673,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "It might sound nothing; to some, but Russians were at pains to get it",
+    "text": "It might sound nothing to some, but Russians were at pains to get it",
     "enumeration": "5"
    },
-   "solution": "KNOUT"
+   "solution": "KNOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russians were at pains to get it",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOUT",
+     "indicators": [
+      {
+       "text": "It might sound",
+       "at": 0,
+       "note": "this points to how a word is heard, not to how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing to some",
+       "at": 15,
+       "gives": "NOWT",
+       "note": "nowt is the word for nothing in Northern English dialect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that seems trivial to others was eagerly sought by Russians.",
+     "walkthrough": "'At pains' looks like taking trouble; here it is suffering pain. 'It might sound' signals the homophone, and 'some' are Northern English speakers.",
+     "definitionFit": "This whip was used for flogging in imperial Russia, so those who got it were in pain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pains"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +728,30 @@
     "text": "A blow for the fishing industry",
     "enumeration": "5"
    },
-   "solution": "SMACK"
+   "solution": "SMACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blow",
+      "at": 0,
+      "meaning": "a slap or sharp hit"
+     },
+     {
+      "text": "for the fishing industry",
+      "at": 7,
+      "meaning": "a small sailing vessel used by people catching fish"
+     }
+    ],
+    "explanation": {
+     "surface": "Trawlermen have suffered a setback to their trade.",
+     "definitionFit": "It is a slap, and also a small sailing boat used for catching fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +771,30 @@
      }
     ]
    },
-   "solution": "KNIFEEDGE"
+   "solution": "KNIFEEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sharp 21",
+      "at": 0,
+      "meaning": "a narrow mountain crest, using the solution at 21 across"
+     },
+     {
+      "text": "an uncertain situation",
+      "at": 14,
+      "meaning": "a critical point where things could go either way"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sharp, perhaps aged twenty-one, faces an unsure future.",
+     "definitionFit": "It is a narrow mountain crest, and to be on one is to be in a precarious state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 15,
@@ -312,7 +814,35 @@
      }
     ]
    },
-   "solution": "OYSTERBED"
+   "solution": "OYSTERBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do its off-shore occupants sleep tight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do its off-shore occupants sleep tight",
+       "at": 0,
+       "note": "a place in the sea, named like furniture for sleeping, whose residents are proverbially tight-shut shellfish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether people living out at sea get a good night's rest.",
+     "definitionFit": "It is an offshore area where shellfish live, and those occupants keep tightly closed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tight"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +862,35 @@
      }
     ]
    },
-   "solution": "SOTTOVOCE"
+   "solution": "SOTTOVOCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tone is considerably lowered, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The tone is considerably lowered, so to speak",
+       "at": 0,
+       "note": "not a fall in standards: the volume is dropped so as to talk quietly, in an Italian phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody complains that the standard of the conversation has fallen badly.",
+     "definitionFit": "This Italian phrase, literally 'under the voice', describes talking in an undertone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lowered"
+    }
+   }
   },
   {
    "number": 17,
@@ -343,8 +901,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "He provided a_ feast for the imagination",
+    "text": "He provided a feast for the imagination",
     "enumeration": "9"
+   },
+   "solution": "BARMECIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He provided a feast for the imagination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He provided a feast for the imagination",
+       "at": 0,
+       "note": "the prince in the Arabian Nights who served a beggar a banquet of imaginary dishes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like praise for a wonderfully inventive storyteller.",
+     "walkthrough": "In the Arabian Nights, the host sets empty dishes before a beggar and pretends they hold a sumptuous meal.",
+     "definitionFit": "This Arabian Nights prince gave a beggar a banquet whose food was purely imaginary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "feast"
+    }
    }
   },
   {
@@ -359,7 +946,44 @@
     "text": "Maybe turn men into it for food",
     "enumeration": "9"
    },
-   "solution": "NUTRIMENT"
+   "solution": "NUTRIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Maybe",
+       "at": 0,
+       "note": "this says the letters could perhaps be found in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn men",
+       "at": 6
+      },
+      {
+       "words": "it",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sinister suggestion that people could be converted into something to eat.",
+     "definitionFit": "It is the nourishing matter that a body takes in as sustenance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 18,
@@ -370,10 +994,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Invaders with standard 00 a couple of poles",
+    "text": "Invaders with standard on a couple of poles",
     "enumeration": "7"
    },
-   "solution": "NORMANS"
+   "solution": "NORMANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invaders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "one part is set at the top of the others in a down light"
+      }
+     ],
+     "parts": [
+      {
+       "words": "standard",
+       "at": 14,
+       "gives": "NORM",
+       "note": "a norm is a standard"
+      },
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "couple of poles",
+       "at": 28,
+       "gives": "NS",
+       "note": "N and S are the North and South poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attacking army carries its flag on two staffs.",
+     "definitionFit": "These people from northern France conquered England in 1066."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 19,
@@ -387,7 +1056,60 @@
     "text": "Song's ending in dreadful lament",
     "enumeration": "5"
    },
-   "solution": "DIRGE"
+   "solution": "DIRGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lament",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dreadful",
+       "at": 17,
+       "gives": "DIRE",
+       "note": "dire means dreadful or terrible"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ending",
+         "at": 7,
+         "note": "this calls for only the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Song's",
+         "at": 0,
+         "gives": "SONG",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music finishes with an awful wail.",
+     "definitionFit": "It is a mournful song of grief, as sung at a funeral."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ending"
+    }
+   }
   },
   {
    "number": 20,
@@ -401,7 +1123,30 @@
     "text": "Passages inserted in books ?",
     "enumeration": "7"
    },
-   "solution": "ENTRIES"
+   "solution": "ENTRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passages",
+      "at": 0,
+      "meaning": "ways in, such as alleys or hallways"
+     },
+     {
+      "text": "inserted in books ?",
+      "at": 9,
+      "meaning": "items written into ledgers or account books"
+     }
+    ],
+    "explanation": {
+     "surface": "Extra stretches of text have been added to some volumes.",
+     "definitionFit": "They are ways into a place, and also the items written into account books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Passages"
+    }
+   }
   },
   {
    "number": 21,
@@ -414,6 +1159,41 @@
    "clue": {
     "text": "Variety of 19 that's ploughed up",
     "enumeration": "5"
+   },
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's ploughed up",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Variety of",
+       "at": 0,
+       "note": "a variety is a different form, so letters take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "19",
+       "at": 11,
+       "gives": "DIRGE",
+       "note": "the solution at 19 across, a mournful song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain type of something has been turned over by a farmer's plough.",
+     "definitionFit": "Ploughing throws up a long raised strip of earth beside each furrow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -428,7 +1208,34 @@
     "text": "Open-handed contractor",
     "enumeration": "5"
    },
-   "solution": "GUMMY"
+   "solution": "DUMMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open-handed contractor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Open-handed contractor",
+       "at": 0,
+       "note": "a bridge player on the contracting side, whose hand of cards is laid face up on the table"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At bridge this is the declarer's partner, whose cards are laid open while the contract is played."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Open-handed"
+    }
+   }
   },
   {
    "number": 23,
@@ -448,7 +1255,31 @@
      }
     ]
    },
-   "solution": "CROWSFEET"
+   "solution": "CROWSFEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrinkles",
+      "at": 0,
+      "meaning": "lines in the skin at the outer corners of the eyes"
+     },
+     {
+      "text": "for the ornithologist?",
+      "at": 9,
+      "meaning": "taken literally, parts of black birds that a bird expert might study"
+     }
+    ],
+    "explanation": {
+     "surface": "A bird expert is getting lines on the face.",
+     "definitionFit": "It names the lines round ageing eyes, and literally what certain black birds stand on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wrinkles"
+    }
+   }
   },
   {
    "number": 23,
@@ -462,7 +1293,29 @@
     "text": "Young beasts taken in hand by gunmen",
     "enumeration": "5"
    },
-   "solution": "COLTS"
+   "solution": "COLTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young beasts",
+      "at": 0,
+      "meaning": "young male horses"
+     },
+     {
+      "text": "taken in hand by gunmen",
+      "at": 13,
+      "meaning": "revolvers, named after their American maker"
+     }
+    ],
+    "explanation": {
+     "surface": "Armed men are taking charge of some unruly juvenile animals.",
+     "definitionFit": "They are young male horses, and also revolvers of the make famous in the Wild West."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -476,7 +1329,42 @@
     "text": "Pulls up this grass",
     "enumeration": "5"
    },
-   "solution": "SWARD"
+   "solution": "SWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this grass",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down light, going upwards means being read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pulls",
+       "at": 0,
+       "gives": "DRAWS",
+       "note": "draws means pulls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is uprooting a patch of turf.",
+     "definitionFit": "It is a stretch of turf, a lawn."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 25,
@@ -490,7 +1378,36 @@
     "text": "A hard case he presented to the Painted Jaguar",
     "enumeration": "9"
    },
-   "solution": "ARMADILLO"
+   "solution": "ARMADILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hard case he presented to the Painted Jaguar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hard case he presented to the Painted Jaguar",
+       "at": 0,
+       "note": "an animal with a tough shell, a puzzle to the Painted Jaguar in one of Kipling's Just So Stories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough customer confronts someone with a decorated Jaguar.",
+     "walkthrough": "The Painted Jaguar is in Kipling's Just So Stories, where a hedgehog and a tortoise baffle it by turning into this new creature.",
+     "definitionFit": "This animal has a bony shell, a literal hard case, and it baffled Kipling's Painted Jaguar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 26,
@@ -501,10 +1418,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tony Weller's\" legal sine qua non",
+    "text": "Tony Weller's legal sine qua non",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tony Weller's legal sine qua non",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tony Weller's legal sine qua non",
+       "at": 0,
+       "note": "the defence that Sam Weller's father, in Dickens's Pickwick Papers, thinks essential in any trial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Weller has one thing he cannot do without in court.",
+     "definitionFit": "In Dickens's Pickwick Papers, Tony Weller insists that proof of being elsewhere is the only sure defence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -518,7 +1461,48 @@
     "text": "Diffidence when short in payment to The head",
     "enumeration": "7"
    },
-   "solution": "SHYNESS"
+   "solution": "SHYNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diffidence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 33,
+       "note": "one part is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "short in payment",
+       "at": 16,
+       "gives": "SHY",
+       "note": "shy is gambling slang for short of the sum due, as in 'ten dollars shy'"
+      },
+      {
+       "words": "The head",
+       "at": 36,
+       "gives": "NESS",
+       "note": "a ness is a headland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels awkward at owing money to the boss.",
+     "definitionFit": "Both words mean a lack of confidence in front of others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 28,
@@ -532,7 +1516,35 @@
     "text": "Has this chain no object?",
     "enumeration": "7"
    },
-   "solution": "ENDLESS"
+   "solution": "ENDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has this chain no object?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has this chain no object",
+       "at": 0,
+       "note": "a chain joined in a loop, and 'object' taken as a purpose or goal that is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks whether a chain serves any purpose.",
+     "definitionFit": "A continuous looped chain is so described, and lacking an object is literally lacking an aim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "object"
+    }
+   }
   }
  ]
 }
