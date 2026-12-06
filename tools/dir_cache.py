@@ -13,9 +13,11 @@ rewritten in place (its bytes before the mark moved) whole again. Its
 accumulator is per thread: a caller iterates it while appended() folds new
 lines into it in place, so no other thread may hold the same one.
 """
+import errno
 import json
 import os
 import pickle
+import sqlite3
 import threading
 import time
 
@@ -51,27 +53,92 @@ def _thread_key():
 
 #: The memo entries save() keeps: facts of the files (each name's size, a
 #: meta.json's title), not values derived by code that may change.
-FACTS = ("sizes", "title", "with_pages", "sources", "staged")
+FACTS = ("sizes", "title", "with_pages", "sources", "staged", "cited")
 
 #: {(file, derive): ((mtime_ns, size), derive(its parsed JSON))} (derived).
 _DERIVED = {}
 
 
+#: errnos of a share that is busy or was interrupted, not of a path that is wrong (a CIFS listing under load raised
+#: BlockingIOError [Errno 11] from os.listdir and failed a whole unit).
+TRANSIENT = (errno.EAGAIN, errno.EINTR, errno.EWOULDBLOCK, errno.EBUSY)
+#: Seconds slept before each retry of a transient error (so at most ~1.1 s in all, then the error stands).
+BACKOFF = (0.05, 0.25, 0.8)
+
+
+def retried(fn, *args):
+    """fn(*args), again after a short BACKOFF sleep while it raises a TRANSIENT OSError; the last error stands."""
+    for pause in BACKOFF:
+        try:
+            return fn(*args)
+        except OSError as e:
+            if e.errno not in TRANSIENT:
+                raise
+            time.sleep(pause)
+    return fn(*args)
+
+
 def dir_key(d):
     """(key, settled): dir `d`'s (mtime, ctime) and whether it last
     changed over SETTLED seconds ago. Raises FileNotFoundError."""
-    st = os.stat(d)
+    st = retried(os.stat, d)
     return (st.st_mtime_ns, st.st_ctime_ns), time.time() - st.st_mtime > SETTLED
+
+
+#: The planner's listings and FACTS for the other processes (save() writes it beside its pickle): one row per dir
+#: in a sqlite file, so a unit asks for the dirs it needs (a handful) and holds none of the ~24k others (the whole
+#: pickle is +51 MB resident). Off with CT_DIR_SHARED=0.
+SHARED = os.path.expanduser("~/.cache/corpus_queue/dir_cache.pickle.sqlite")
+_SHARED_CONN = {}
+_CONN_LOCK = threading.Lock()
+
+
+def _shared_conn():
+    """This process's read-only connection to SHARED, or None (off, missing, unreadable); tried again after a minute."""
+    if os.environ.get("CT_DIR_SHARED", "1") in ("", "0"):
+        return None
+    me = os.getpid()
+    hit = _SHARED_CONN.get("c")
+    if hit and hit[0] == me and (hit[1] is not None or time.monotonic() - hit[2] < 60):
+        return hit[1]
+    conn = None
+    try:
+        if os.path.exists(SHARED):
+            conn = sqlite3.connect(f"file:{SHARED}?mode=ro", uri=True, timeout=5, check_same_thread=False)
+            conn.execute("PRAGMA cache_size=-512")
+    except (sqlite3.Error, OSError):
+        conn = None
+    _SHARED_CONN["c"] = (me, conn, time.monotonic())
+    return conn
+
+
+def shared(d, key):
+    """(key, names, facts) the planner saved of dir `d` when its dir_key was `key` still, else None. The listing
+    is as old as the planner's last save (DIR_SAVE_EVERY, ten minutes): a dir changed since has another key and is
+    listed afresh, so an edition that appeared stays seen; only the facts of an unmoved dir are taken."""
+    conn = _shared_conn()
+    if conn is None:
+        return None
+    try:
+        with _CONN_LOCK:
+            row = conn.execute("SELECT mt, ct, blob FROM dirs WHERE d=?", (os.fspath(d),)).fetchone()
+        if row is None or (row[0], row[1]) != key:
+            return None
+        names, facts = pickle.loads(row[2])
+        return key, names, facts
+    except (sqlite3.Error, pickle.UnpicklingError, EOFError, ValueError, TypeError, AttributeError):
+        return None
 
 
 def seen(d):
     """Dir `d`'s (key, sorted names, memo), listed afresh only when its
-    dir_key moved; `memo` holds what callers derive from the listing."""
+    dir_key moved; `memo` holds what callers derive from the listing. A settled dir this process has not
+    listed is taken from the planner's save (shared) while its dir_key is unmoved: a stat, not a listing."""
     key, settled = dir_key(d)
     hit = _SEEN.get(d)
     if hit and hit[0] == key:
         return hit
-    hit = (key, sorted(os.listdir(d)), {})
+    hit = settled and shared(d, key) or (key, sorted(retried(os.listdir, d)), {})
     if settled:
         _SEEN[d] = hit
     else:
@@ -290,13 +357,37 @@ def derived(path, derive):
 
 def save(path):
     """Write the settled dirs' listings and FACTS to `path`, for load() in
-    the next process (a re-exec or the next slice) to start warm."""
-    snap = {d: (key, names, {k: memo[k] for k in FACTS if k in memo}) for d, (key, names, memo) in _SEEN.items()}
+    the next process (a re-exec or the next slice) to start warm, and to `path`.sqlite (SHARED's layout) for the
+    units, which read a dir of it at a time."""
+    snap = {d: (key, names, {k: memo[k] for k in FACTS if k in memo}) for d, (key, names, memo) in list(_SEEN.items())}
     tmp = f"{os.fspath(path)}.{os.getpid()}.tmp"
     os.makedirs(os.path.dirname(os.fspath(path)) or ".", exist_ok=True)
     with open(tmp, "wb") as f:
         pickle.dump(snap, f, protocol=pickle.HIGHEST_PROTOCOL)
     os.replace(tmp, path)
+    _save_shared(f"{os.fspath(path)}.sqlite", snap)
+
+
+def _save_shared(path, snap):
+    tmp = f"{path}.{os.getpid()}.tmp"
+    try:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        conn = sqlite3.connect(tmp)
+        try:
+            conn.execute("CREATE TABLE dirs (d TEXT PRIMARY KEY, mt INTEGER, ct INTEGER, blob BLOB) WITHOUT ROWID")
+            conn.executemany("INSERT INTO dirs VALUES (?, ?, ?, ?)",
+                             ((os.fspath(d), key[0], key[1], pickle.dumps((names, facts), protocol=pickle.HIGHEST_PROTOCOL))
+                              for d, (key, names, facts) in snap.items()))
+            conn.commit()
+        finally:
+            conn.close()
+        os.replace(tmp, path)
+    except (sqlite3.Error, OSError):
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
 
 
 def load(path):

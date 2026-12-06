@@ -9884,19 +9884,31 @@ def cited_paper(paper):
 
 
 def page_citation(d):
-    """(number or None, has_grid) Gale's citation of edition directory `d`'s page gives (its sources-*.json "cited"), memoized."""
+    """(number or None, has_grid) Gale's citation of edition directory `d`'s page gives (its sources-*.json "cited"), memoized.
+    Kept too as the dir's "cited" fact (dir_cache.FACTS) while its dir_key is unmoved, so the planner's save lets a unit take its
+    neighbouring issues' citations without a listing and a read of each index (sources-*.json is only replaced whole, which moves
+    the dir). A read that failed is no fact."""
     d = Path(d)
     if d not in _CITED_PAGES:
-        rows = []
-        for p in sorted(dir_cache.listed(d)):
-            if p.startswith("sources-") and p.endswith(".json"):
-                try:
-                    got = json.loads((d / p).read_text())
-                except (OSError, ValueError):
-                    continue
-                rows += got if isinstance(got, list) else []
-        _CITED_PAGES[d] = gale_citation.of_rows(rows)
-        _CITED_GRIDS[d] = gale_citation.grid_rows(rows)
+        try:
+            _, names, memo = dir_cache.seen(d)
+        except (FileNotFoundError, NotADirectoryError):
+            names, memo = [], {}
+        got = memo.get("cited")
+        if got is None:
+            rows, whole = [], True
+            for p in names:
+                if p.startswith("sources-") and p.endswith(".json"):
+                    try:
+                        got = json.loads((d / p).read_text())
+                    except (OSError, ValueError):
+                        whole = False
+                        continue
+                    rows += got if isinstance(got, list) else []
+            got = (gale_citation.of_rows(rows), gale_citation.grid_rows(rows))
+            if whole:
+                memo["cited"] = got
+        _CITED_PAGES[d], _CITED_GRIDS[d] = got
     return _CITED_PAGES[d]
 
 
