@@ -15,8 +15,38 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "1-across": "STITCH",
+   "2-down": "TREAT",
+   "3-down": "TAILLIGHT",
+   "4-down": "HERMIT",
+   "5-across": "SURPRISE",
+   "5-down": "SECONDCLASSMAIL",
+   "6-down": "RELATION",
+   "8-down": "SNAPSHOTS",
+   "11-across": "STALLION",
+   "12-across": "TERESA",
+   "14-down": "RAINWATER",
+   "15-across": "CROSSBOW",
+   "16-down": "SIGNALLER",
+   "18-across": "WISTARIA",
+   "19-across": "GASH",
+   "20-down": "BRIGHT",
+   "21-across": "SWELLS",
+   "23-across": "STREAMER",
+   "24-down": "ESSEN",
+   "26-across": "EVANGELIST",
+   "27-across": "ORIENTAL",
+   "28-across": "TYRANT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +60,29 @@
     "text": "Complaint after running repair?",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint after running",
+      "at": 0,
+      "meaning": "the sharp pain in the side that a runner may suffer"
+     },
+     {
+      "text": "repair?",
+      "at": 24,
+      "meaning": "to mend a tear with needle and thread"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Runners get this sharp pain in the side, and sewing up a tear is one way to mend it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +96,57 @@
     "text": "Handle matter without starting confusion",
     "enumeration": "5"
    },
-   "solution": "TREAT"
+   "solution": "TREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 31,
+       "note": "confusion is disorder, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without starting",
+         "at": 14,
+         "note": "without its start, a word loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "matter",
+         "at": 7,
+         "note": "taken as written"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to deal with some business smoothly and avoid causing a muddle.",
+     "walkthrough": "'Without starting' takes the M from MATTER, and 'confusion' mixes up the ATTER left over.",
+     "definitionFit": "To handle people well is to deal with or behave towards them well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "starting"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +166,34 @@
      }
     ]
    },
-   "solution": "TAILLIGHT"
+   "solution": "TAILLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it shouldn't make your car nose-heavy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it shouldn't make your car nose-heavy",
+       "at": 0,
+       "note": "something fitted at the back of a car, whose name sounds as if the back weighed very little and the front would dip"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This lamp at the rear of a car has a name suggesting the back end weighs little."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nose-heavy"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +207,52 @@
     "text": "A solitary Channel island — centre for rite",
     "enumeration": "6"
    },
-   "solution": "HERMIT"
+   "solution": "HERMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A solitary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Channel island",
+       "at": 11,
+       "gives": "HERM",
+       "note": "Herm is one of the Channel Islands, the British islands off the French coast"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre for",
+         "at": 28,
+         "note": "the centre of a word is its middle letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rite",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely isle off France is where some ceremony is held.",
+     "walkthrough": "'Solitary' looks like an adjective for the island but is a noun here.",
+     "definitionFit": "As a noun, a solitary is a recluse who lives apart from everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "solitary"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +266,48 @@
     "text": "Astonishment on getting taken to the French quarter",
     "enumeration": "8"
    },
-   "solution": "SURPRISE"
+   "solution": "SURPRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Astonishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 13,
+       "gives": "SUR",
+       "note": "sur is the French for on, since 'to the French' covers this word too"
+      },
+      {
+       "words": "getting taken to the French",
+       "at": 16,
+       "gives": "PRIS",
+       "note": "pris is the French for taken"
+      },
+      {
+       "words": "quarter",
+       "at": 44,
+       "gives": "E",
+       "note": "E is east, a quarter of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is amazed to be led off to the French part of a city such as New Orleans.",
+     "walkthrough": "'To the French' does double duty, translating both 'on' and 'taken'; the 'French quarter' is a phrase to be split.",
+     "definitionFit": "Both are the feeling of being amazed by something unexpected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 5,
@@ -116,7 +331,45 @@
      }
     ]
    },
-   "solution": "SECONDCLASSMAIL"
+   "solution": "SECONDCLASSMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SECONDCLASSMAIL",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 36,
+       "note": "say tells you to speak, so the words are taken by their sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a man not yet in top form",
+       "at": 9,
+       "gives": "SECONDCLASSMALE",
+       "note": "a man who is not first-rate, or not in the top class at school, is a second-class male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What job might suit a fellow who has not quite regained his fitness?",
+     "walkthrough": "'Post' suggests a job, but it is letters: Britain's slower, cheaper postal service.",
+     "definitionFit": "It is the cheaper, slower sort of letter delivery in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Post"
+    }
+   }
   },
   {
    "number": 6,
@@ -130,7 +383,29 @@
     "text": "Telling one of the family",
     "enumeration": "8"
    },
-   "solution": "RELATION"
+   "solution": "RELATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telling",
+      "at": 0,
+      "meaning": "a noun here: the act of narrating a story"
+     },
+     {
+      "text": "one of the family",
+      "at": 8,
+      "meaning": "a cousin or aunt, for instance"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Narrating a tale is relating it, and an aunt or cousin is kin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Telling"
+    }
+   }
   },
   {
    "number": 7,
@@ -141,8 +416,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Jolly chap ?",
+    "text": "Jolly chap?",
     "enumeration": "5"
+   },
+   "solution": "ROGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jolly chap?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jolly chap?",
+       "at": 0,
+       "note": "not a cheerful fellow: the man's name that follows 'Jolly' in the name of the pirates' skull-and-crossbones flag"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The pirates' black flag puts 'Jolly' in front of this man's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jolly"
+    }
    }
   },
   {
@@ -157,7 +460,54 @@
     "text": "Vessels overturned attempts to get pictures",
     "enumeration": "9"
    },
-   "solution": "SNAPSHOTS"
+   "solution": "SNAPSHOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pictures",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 8,
+         "note": "overturned means upside down, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vessels",
+         "at": 0,
+         "gives": "PANS",
+         "note": "pans are cooking vessels"
+        }
+       ]
+      },
+      {
+       "words": "attempts",
+       "at": 19,
+       "gives": "SHOTS",
+       "note": "a shot at something is an attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boats have capsized, and people are trying to photograph the scene.",
+     "walkthrough": "'Overturned' makes SNAP from PANS, which are kitchen vessels and not ships.",
+     "definitionFit": "These are informal photographs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Vessels"
+    }
+   }
   },
   {
    "number": 9,
@@ -170,6 +520,33 @@
    "clue": {
     "text": "What is half of two?",
     "enumeration": "10"
+   },
+   "solution": "RECIPROCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is half of two?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What is half of two?",
+       "at": 0,
+       "note": "not a sum with the result one: it asks for the mathematical term for how the fraction one half is related to the number two"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Multiply a half by two and you get one, so each is the other's inverse in arithmetic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -183,6 +560,60 @@
    "clue": {
     "text": "Score returned would be a record-breaker",
     "enumeration": "4"
+   },
+   "solution": "GOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned would be",
+       "at": 6,
+       "note": "something returned goes back the way it came, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "breaker",
+         "at": 33,
+         "note": "a breaker splits something open, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 26,
+         "gives": "LOG",
+         "note": "a log is a written record, as on a ship"
+        },
+        {
+         "words": "a",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sporting total, sent in, would beat every earlier one.",
+     "walkthrough": "'Breaker' splits LOG with A to give LAOG, and 'returned' turns that round.",
+     "definitionFit": "Getting the ball in the net is how a football side adds to its total."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -194,10 +625,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "Possibly last beast to be mounted ? 1",
+    "text": "Possibly last beast to be mounted?",
     "enumeration": "8"
    },
-   "solution": "STALLION"
+   "solution": "STALLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be mounted",
+      "at": 20,
+      "note": "read as a noun: one that a rider may get up on"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly suggests one of several arrangements the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "beast",
+       "at": 14,
+       "gives": "LION",
+       "note": "a lion is a wild beast, the so-called king of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider eyes the animal nobody has yet dared to climb on.",
+     "walkthrough": "'Possibly' makes STAL from LAST. 'Beast' looks like part of the definition but supplies letters, though the whole clue does suggest a difficult horse.",
+     "definitionFit": "It is a male horse, which a rider may get up on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "beast"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +688,40 @@
    "clue": {
     "text": "Austere, sad girl apparently"
    },
-   "solution": "TERESA"
+   "solution": "TERESA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "apparently",
+       "at": 18,
+       "note": "apparently means visibly, so something can be seen there in the words as printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Austere, sad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman seems stern and unhappy.",
+     "definitionFit": "It is a woman's forename, borne by the saint of Avila."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "apparently"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,6 +734,29 @@
    "clue": {
     "text": "Jumper's ornamental fastening",
     "enumeration": "4"
+   },
+   "solution": "FROG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jumper's",
+      "at": 0,
+      "meaning": "an animal that gets about by leaping; the 's stands for 'is'"
+     },
+     {
+      "text": "ornamental fastening",
+      "at": 9,
+      "meaning": "a looped braid and button used to close a military coat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The amphibian leaps about, and the same name is given to the braided loop that closes a military coat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jumper's"
+    }
    }
   },
   {
@@ -234,7 +768,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rare win at 'scrambling in the fall",
+    "text": "Rare win at scrambling in the fall",
     "enumeration": "4-5",
     "separators": [
      {
@@ -243,7 +777,42 @@
      }
     ]
    },
-   "solution": "RAINWATER"
+   "solution": "RAINWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fall",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scrambling",
+       "at": 12,
+       "note": "scrambling means mixing up, as with eggs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rare win at",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has an unusual motorcycle victory one American autumn.",
+     "walkthrough": "'The fall' suggests autumn in America, and 'scrambling' is a sport of rough-ground motorcycling as well as the anagram signal.",
+     "definitionFit": "It is what comes down from the clouds in wet weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 15,
@@ -257,7 +826,34 @@
     "text": "Old killer bolted?",
     "enumeration": "8"
    },
-   "solution": "CROSSBOW"
+   "solution": "CROSSBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old killer bolted?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old killer bolted?",
+       "at": 0,
+       "note": "not a murderer who ran away or was locked up: 'bolted' means supplied with the short arrows called bolts, so this is a weapon of long ago"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This medieval weapon killed by shooting short arrows known as bolts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bolted"
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +867,33 @@
     "text": "One who named the R7",
     "enumeration": "9"
    },
-   "solution": "SIGNALLER"
+   "solution": "SIGNALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who named the R7",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who named the R7",
+       "at": 0,
+       "note": "the 7 stands for the solution at 7 down, which was the code word for the letter R in the old radio alphabet, so this is someone who sent messages"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A forces radio operator spelt out R as 'Roger', the solution at 7 down, in the old phonetic alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "R7"
+    }
+   }
   },
   {
    "number": 17,
@@ -284,6 +906,63 @@
    "clue": {
     "text": "View of poor coppers and their leader",
     "enumeration": "8"
+   },
+   "solution": "PROSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "View",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 8,
+         "note": "poor means badly made, so the letters are in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coppers",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 31,
+         "note": "the leader of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "their",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opinion of some bad policemen and the chief in charge of them.",
+     "walkthrough": "'Poor' makes PROSPEC from COPPERS. The 'leader' is not the chief of police but the head of the word 'their'.",
+     "definitionFit": "Both can be the scene you look out on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -295,10 +974,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Is Knew old song of the climber",
+    "text": "Knew old song of the climber",
     "enumeration": "8"
    },
-   "solution": "WISTARIA"
+   "solution": "WISTARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the climber",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knew old",
+       "at": 0,
+       "gives": "WIST",
+       "note": "wist is an archaic past tense meaning knew"
+      },
+      {
+       "words": "song",
+       "at": 9,
+       "gives": "ARIA",
+       "note": "an aria is a song from an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was familiar with a mountaineer's traditional tune.",
+     "walkthrough": "'Old' wants to describe the song; it describes 'knew', asking for the archaic form.",
+     "definitionFit": "It is a spelling of the garden plant that grows up walls and hangs with mauve blossom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "climber"
+    }
+   }
   },
   {
    "number": 19,
@@ -312,7 +1026,58 @@
     "text": "Cut fuel by end of March",
     "enumeration": "4"
    },
-   "solution": "GASH"
+   "solution": "GASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 9,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 4,
+       "gives": "GAS",
+       "note": "gas is a fuel for cooking and heating"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 12,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "March",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to reduce energy consumption before spring is out.",
+     "definitionFit": "Both name a deep slash in the flesh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 20,
@@ -326,7 +1091,48 @@
     "text": "Seaside resort hasn't got on, that's clear",
     "enumeration": "6"
    },
-   "solution": "BRIGHT"
+   "solution": "BRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hasn't got",
+       "at": 15,
+       "note": "hasn't got means lacks, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seaside resort",
+       "at": 0,
+       "gives": "BRIGHTON",
+       "note": "Brighton is a resort on the south coast of England"
+      },
+      {
+       "words": "on",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plainly, a holiday town has failed to prosper.",
+     "walkthrough": "'Got on' suggests prospering, but 'hasn't got' takes ON off the end of the resort.",
+     "definitionFit": "A cloudless day may be described by either word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 21,
@@ -340,7 +1146,11 @@
     "text": "Toffs spring aboard",
     "enumeration": "6"
    },
-   "solution": "SWELLS"
+   "solution": "SWELLS",
+   "annotationWithheld": {
+    "why": "Toffs spring aboard (6): WELL (spring) is inside SS (a ship), so 'aboard' has to be both the container indicator and the only word giving SS; it does two jobs.",
+    "clue": "Toffs spring aboard"
+   }
   },
   {
    "number": 22,
@@ -353,6 +1163,43 @@
    "clue": {
     "text": "Mistake made by north Europeans, we hear",
     "enumeration": "5"
+   },
+   "solution": "LAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LAPSE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 33,
+       "note": "what we hear is a sound, so a word is taken as spoken and not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "north Europeans",
+       "at": 16,
+       "gives": "LAPPS",
+       "note": "Lapps is an old name for the Sami people of northern Scandinavia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that some Scandinavians have blundered.",
+     "definitionFit": "Each is a slip or failure, as of memory or concentration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -367,7 +1214,42 @@
     "text": "Pennon repaired by a Mrs Tree",
     "enumeration": "8"
    },
-   "solution": "STREAMER"
+   "solution": "STREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pennon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repaired",
+       "at": 7,
+       "note": "repaired means put together again, so the letters are refitted in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Mrs Tree",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady called Mrs Tree has been mending a flag.",
+     "walkthrough": "'By' joins the signal to its fodder, as if Mrs Tree had done the mending.",
+     "definitionFit": "Both are long narrow flags that flutter in the wind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Tree"
+    }
+   }
   },
   {
    "number": 24,
@@ -378,10 +1260,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "German city gets up point- to-point",
+    "text": "German city gets up point-to-point",
     "enumeration": "5"
    },
-   "solution": "ESSEN"
+   "solution": "ESSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gets up",
+       "at": 12,
+       "note": "to get up is to rise, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "point",
+         "at": 20,
+         "gives": "NESS",
+         "note": "a ness is a headland, a point of land"
+        },
+        {
+         "words": "point",
+         "at": 29,
+         "gives": "E",
+         "note": "E is east, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Germany organises an amateur steeplechase.",
+     "walkthrough": "A point-to-point is a British amateur steeplechase, but here it is two points joined by 'to'. 'Gets up' turns NESS and E over together.",
+     "definitionFit": "It is an industrial centre in the Ruhr, home of the Krupp steelworks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point-to-point"
+    }
+   }
   },
   {
    "number": 25,
@@ -394,6 +1323,43 @@
    "clue": {
     "text": "Arrest Pole with revolver",
     "enumeration": "4"
+   },
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 7,
+       "gives": "S",
+       "note": "S is south, as in the South Pole"
+      },
+      {
+       "words": "revolver",
+       "at": 17,
+       "gives": "TOP",
+       "note": "a top is a toy that spins, so it revolves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police are told to seize an armed man from Warsaw.",
+     "walkthrough": "The revolver is no gun but a thing that revolves.",
+     "definitionFit": "To arrest a process, such as decay, is to halt it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "revolver"
+    }
    }
   },
   {
@@ -405,10 +1371,70 @@
    },
    "length": 10,
    "clue": {
-    "text": "Preacher is in Paris about six— -appears without spirit",
+    "text": "Preacher is in Paris about six — appears without spirit",
     "enumeration": "10"
    },
-   "solution": "EVANGELIST"
+   "solution": "EVANGELIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is in Paris",
+       "at": 9,
+       "gives": "EST",
+       "note": "est is the French for is"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "appears without",
+         "at": 33,
+         "note": "without has its old sense of outside, so one piece stands on the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "six",
+         "at": 27,
+         "gives": "VI",
+         "note": "VI is six in Roman numerals"
+        },
+        {
+         "words": "spirit",
+         "at": 49,
+         "gives": "ANGEL",
+         "note": "an angel is a heavenly spirit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman turns up listlessly in the French capital early one evening.",
+     "walkthrough": "'Without' means outside: VI goes round ANGEL to give VANGELI, then 'about' puts EST round that.",
+     "definitionFit": "Such a person spreads the Christian gospel by public sermons."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 27,
@@ -422,7 +1448,42 @@
     "text": "6 could be a Chinaman",
     "enumeration": "8"
    },
-   "solution": "ORIENTAL"
+   "solution": "ORIENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Chinaman",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 2,
+       "note": "could be suggests the letters might turn into something else if rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6",
+       "at": 0,
+       "gives": "RELATION",
+       "note": "the figure stands for the solution at 6 down, whose letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a group of six may come from China.",
+     "definitionFit": "An old-fashioned word for a person from East Asia, of whom someone Chinese is an example; both terms are now considered offensive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
+   }
   },
   {
    "number": 28,
@@ -433,10 +1494,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "The little of his fields — withstood \"\" (Gray)",
+    "text": "\"The little —— of his fields withstood\" (Gray)",
     "enumeration": "6"
    },
-   "solution": "TYRANT"
+   "solution": "TYRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The little —— of his fields withstood\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The little —— of his fields withstood\" (Gray)",
+       "at": 0,
+       "note": "a line to complete from Thomas Gray's Elegy Written in a Country Churchyard, where a brave villager defies a petty oppressor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's Elegy imagines a 'village Hampden' who stood up to a local oppressor, and this word fills the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
