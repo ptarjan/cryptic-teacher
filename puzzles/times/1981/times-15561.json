@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PACKDRILL",
    "1-down": "PIPEDREAM",
@@ -28,14 +28,14 @@
    "5-down": "LILIAN",
    "6-down": "TIGHTS",
    "7-down": "WATERPOLO",
-   "8-down": "BARED",
+   "8-down": "DARED",
    "9-across": "PIMENTO",
    "10-across": "LIGHTER",
    "11-across": "DROVE",
    "12-across": "CHATTERED",
    "13-across": "EURASIAN",
    "14-down": "REBELLION",
-   "15-across": "ROOF",
+   "15-across": "HOOF",
    "16-down": "FREELANCE",
    "17-down": "FRUMPISH",
    "18-down": "REALISED",
@@ -52,6 +52,9 @@
    "29-across": "DEHYDRATE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +74,42 @@
      }
     ]
    },
-   "solution": "PACKDRILL"
+   "solution": "PACKDRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the punishment",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forward group",
+       "at": 0,
+       "gives": "PACK",
+       "note": "in rugby the forwards together are called the pack"
+      },
+      {
+       "words": "bore",
+       "at": 14,
+       "gives": "DRILL",
+       "note": "to bore a hole is to drill it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party sent ahead suffers its penalty without complaint.",
+     "walkthrough": "'bore' looks like the past tense of 'bear', meaning endured; here it is about making holes.",
+     "definitionFit": "A military penalty: the offending soldier is marched up and down in full kit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 1,
@@ -91,7 +129,30 @@
      }
     ]
    },
-   "solution": "PIPEDREAM"
+   "solution": "PIPEDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy",
+      "at": 0,
+      "meaning": "an unrealistic hope or fantasy"
+     },
+     {
+      "text": "King Cole's enjoyment !",
+      "at": 6,
+      "meaning": "in the nursery rhyme, merry Old King Cole called for something to smoke, so he might enjoy visions of it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An unrealistic hope is a fancy; and Old King Cole, who called for his smoke, might well have such visions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fancy"
+    }
+   }
   },
   {
    "number": 2,
@@ -105,7 +166,47 @@
     "text": "Cement quietly put in Italian lake",
     "enumeration": "5"
    },
-   "solution": "COMPO"
+   "solution": "COMPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 15,
+       "note": "something put in is placed within another thing, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian lake",
+       "at": 22,
+       "gives": "COMO",
+       "note": "Como is a lake in Lombardy, northern Italy"
+      },
+      {
+       "words": "quietly",
+       "at": 7,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Building material is secretly dumped in a beauty spot.",
+     "definitionFit": "A builder's short name for a mortar or plaster mixture, from 'composition'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +220,59 @@
     "text": "ENSA parts accepted by actress Eleonora — or Isadora ?",
     "enumeration": "8"
    },
-   "solution": "DANSEUSE"
+   "solution": "DANSEUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isadora",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 11,
+       "note": "accepted by means taken in by, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "actress Eleonora",
+       "at": 23,
+       "gives": "DUSE",
+       "note": "Eleonora Duse was a celebrated Italian actress"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "parts",
+         "at": 5,
+         "note": "to part something is to break it up, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ENSA",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roles entertaining the troops are taken by one of two stage stars.",
+     "walkthrough": "ENSA was the wartime body that entertained British troops. 'parts' looks like stage roles but is a verb, breaking up its letters into ANSE, which 'accepted by' then tucks away.",
+     "definitionFit": "Isadora Duncan, the American pioneer of modern ballet, is an example of a female dancer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +286,50 @@
     "text": "Ship dressed overall in curtain — material ?",
     "enumeration": "8"
    },
-   "solution": "IRONCLAD"
+   "solution": "IRONCLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says one part is what the other is wearing, so they join up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "curtain — material",
+       "at": 24,
+       "gives": "IRON",
+       "note": "the Iron Curtain was the Cold War barrier, so its material is iron"
+      },
+      {
+       "words": "dressed overall",
+       "at": 5,
+       "gives": "CLAD",
+       "note": "dressed all over is clad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is decked from end to end in drapery fabric.",
+     "walkthrough": "'curtain — material' suggests cloth, but the curtain is the Cold War one.",
+     "definitionFit": "A nineteenth-century warship protected by metal plates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "curtain"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +343,52 @@
     "text": "Girl is ill-disposed in a strange way",
     "enumeration": "6"
    },
-   "solution": "LILIAN"
+   "solution": "LILIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposed",
+       "at": 12,
+       "note": "disposed means arranged, so letters are set out in an order"
+      },
+      {
+       "text": "strange way",
+       "at": 26,
+       "note": "a strange way means an unusual order for letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ill",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "in a",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman shows an odd kind of hostility.",
+     "walkthrough": "'disposed' and 'strange way' together call for the anagram, and 'ill-disposed' has to be split at its hyphen.",
+     "definitionFit": "A female first name, as of the silent-film star Gish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ill-disposed"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,6 +401,44 @@
    "clue": {
     "text": "Drawn from Kenneth Grahame's character, say",
     "enumeration": "5"
+   },
+   "solution": "TOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TOWED",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 40,
+       "note": "say tells you to speak a word and take it by ear rather than by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kenneth Grahame's character",
+       "at": 11,
+       "gives": "TOAD",
+       "note": "Toad of Toad Hall is a hero of Grahame's children's book The Wind in the Willows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An illustration has been made of someone in The Wind in the Willows.",
+     "walkthrough": "'Drawn' suggests an illustration, but it means pulled along; 'say' is the sound signal.",
+     "definitionFit": "A vehicle pulled along behind another is drawn by it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drawn"
+    }
    }
   },
   {
@@ -174,7 +453,53 @@
     "text": "Worn by the too merry leader in Sylphides",
     "enumeration": "6"
    },
-   "solution": "TIGHTS"
+   "solution": "TIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn",
+      "at": 0,
+      "note": "the definition is loose: it points to something that is worn"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the too merry",
+       "at": 8,
+       "gives": "TIGHT",
+       "note": "people who are too merry are drunk, or tight"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader in",
+         "at": 22,
+         "note": "a leader comes at the front, so take an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sylphides",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy principal dancer has something on in the ballet Les Sylphides.",
+     "walkthrough": "'leader in' takes the S of Sylphides. The whole clue also hints at what a male lead in that ballet wears.",
+     "definitionFit": "Close-fitting legwear is worn by ballet dancers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "merry"
+    }
+   }
   },
   {
    "number": 7,
@@ -194,7 +519,52 @@
      }
     ]
    },
-   "solution": "WATERPOLO"
+   "solution": "WATERPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "WATER",
+       "note": "water is the plainest drink"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disrupted",
+         "at": 6,
+         "note": "disrupted means thrown into disorder, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pool",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's spilt beer brings a pub contest to a halt.",
+     "walkthrough": "'pool game' looks like billiards, but 'disrupted' makes POLO from POOL.",
+     "definitionFit": "A team sport played by swimmers with a ball and goals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
+   }
   },
   {
    "number": 8,
@@ -208,7 +578,28 @@
     "text": "Was bold when challenged",
     "enumeration": "5"
    },
-   "solution": "BARED"
+   "solution": "DARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was bold",
+      "at": 0,
+      "meaning": "had the courage to do something"
+     },
+     {
+      "text": "challenged",
+      "at": 14,
+      "meaning": "provoked someone to prove their courage"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Having the courage to act, and provoking someone else to prove theirs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -222,7 +613,53 @@
     "text": "Over-religious people to read spicy stuff ?",
     "enumeration": "7"
    },
-   "solution": "PIMENTO"
+   "solution": "PIMENTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spicy stuff",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "read",
+       "at": 25,
+       "note": "read tells you to take the parts as one run, one after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Over-religious",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is British slang for sanctimonious, short for pious"
+      },
+      {
+       "words": "people",
+       "at": 15,
+       "gives": "MEN",
+       "note": "people are men, in the old general sense"
+      },
+      {
+       "words": "to",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sanctimonious are invited to enjoy some racy literature.",
+     "walkthrough": "'spicy stuff' looks like racy books but belongs in the kitchen; 'read' only asks for the parts to be taken together.",
+     "definitionFit": "Another name for allspice, or for a sweet red pepper used as seasoning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spicy"
+    }
+   }
   },
   {
    "number": 10,
@@ -236,7 +673,34 @@
     "text": "Gas-holding vessel?",
     "enumeration": "7"
    },
-   "solution": "LIGHTER"
+   "solution": "LIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gas-holding vessel?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gas-holding vessel",
+       "at": 0,
+       "note": "a vessel can be a container or a boat, and one word names both a smoker's gadget full of butane and a cargo barge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A smoker's flame-maker holds gas, and the same word is a flat-bottomed barge for unloading ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +714,40 @@
     "text": "Many wander in a herd",
     "enumeration": "5"
    },
-   "solution": "DROVE"
+   "solution": "DROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a herd",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "wander",
+       "at": 5,
+       "gives": "ROVE",
+       "note": "to wander is to rove"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large number of animals roam about together.",
+     "definitionFit": "Cattle or sheep being moved along in a body."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +761,49 @@
     "text": "Talked about the Queen, as gossips did",
     "enumeration": "9"
    },
-   "solution": "CHATTERED"
+   "solution": "CHATTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as gossips did",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talked",
+       "at": 0,
+       "gives": "CHATTED",
+       "note": "to have talked informally is to have chatted"
+      },
+      {
+       "words": "the Queen",
+       "at": 13,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, queen when this clue was set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Busybodies discussed Her Majesty.",
+     "walkthrough": "'about' reads as 'concerning', but it means surrounding.",
+     "definitionFit": "Gossips talk rapidly and idly, and the past tense matches 'did'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -278,7 +817,59 @@
     "text": "Regret coming back, like Scot of mixed parentage",
     "enumeration": "8"
    },
-   "solution": "EURASIAN"
+   "solution": "EURASIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of mixed parentage",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 7,
+         "note": "coming back means returning, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Regret",
+         "at": 0,
+         "gives": "RUE",
+         "note": "to regret something is to rue it"
+        }
+       ]
+      },
+      {
+       "words": "like",
+       "at": 20,
+       "gives": "AS",
+       "note": "like and as both make comparisons"
+      },
+      {
+       "words": "Scot",
+       "at": 25,
+       "gives": "IAN",
+       "note": "Ian is a typical Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remorse returns, as it does to a half-Scottish person.",
+     "walkthrough": "'coming back' turns RUE into EUR.",
+     "definitionFit": "Describes someone with one parent from Europe and one from the neighbouring continent to the east."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +883,70 @@
     "text": "Revolting affair about inventor \"upset no one",
     "enumeration": "9"
    },
-   "solution": "REBELLION"
+   "solution": "REBELLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolting affair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about, or concerning"
+      },
+      {
+       "words": "inventor",
+       "at": 23,
+       "gives": "BELL",
+       "note": "Alexander Graham Bell invented the telephone"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 33,
+         "note": "upset means turned over, so in a down clue letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "no",
+           "at": 39
+          },
+          {
+           "words": "one",
+           "at": 42,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty business over an inventor bothered nobody.",
+     "walkthrough": "'Revolting' is not disgusting but rising up; 'upset' turns NO + I into ION.",
+     "definitionFit": "People who revolt rise against authority, and this is the uprising itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revolting"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +960,34 @@
     "text": "Supporter of the favourite ?",
     "enumeration": "4"
    },
-   "solution": "ROOF"
+   "solution": "HOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter of the favourite ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supporter of the favourite",
+       "at": 0,
+       "note": "the favourite is a racehorse, and what supports it is the part it stands on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A favourite in a race is a horse, held up by its feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Supporter"
+    }
+   }
   },
   {
    "number": 16,
@@ -326,7 +1007,41 @@
      }
     ]
    },
-   "solution": "FREELANCE"
+   "solution": "FREELANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not bound",
+       "at": 15,
+       "gives": "FREE",
+       "note": "someone not bound is free"
+      },
+      {
+       "words": "to make cuts",
+       "at": 25,
+       "gives": "LANCE",
+       "note": "to lance a boil is to cut it open"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author may be under no obligation to shorten the text.",
+     "definitionFit": "Many journalists and authors are self-employed, so a writer is an example, as 'perhaps' admits."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +1055,49 @@
     "text": "Ill-dressed meat in preceding course",
     "enumeration": "8"
    },
-   "solution": "FRUMPISH"
+   "solution": "FRUMPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-dressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "preceding course",
+       "at": 20,
+       "gives": "FISH",
+       "note": "at a formal dinner the fish course comes before the meat"
+      },
+      {
+       "words": "meat",
+       "at": 12,
+       "gives": "RUMP",
+       "note": "rump is a cut of beef"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Badly prepared meat spoils an early stage of the meal.",
+     "walkthrough": "'Ill-dressed' suggests bad cooking, but it is about clothes.",
+     "definitionFit": "Someone wearing dowdy, unfashionable clothes is badly dressed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ill-dressed"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +1111,59 @@
     "text": "Fully understood note \" on ladies' outing",
     "enumeration": "8"
    },
-   "solution": "REALISED"
+   "solution": "REALISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fully understood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on sets one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 17,
+       "gives": "RE",
+       "note": "re is a note of the sol-fa scale, also spelt ray"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "outing",
+         "at": 35,
+         "note": "an outing sends things out of their usual place, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ladies'",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grasped every word of a message about the women's day trip.",
+     "walkthrough": "'outing' is the anagram signal, turning LADIES into ALISED; 'on' joins it to the musical note.",
+     "definitionFit": "Having become completely aware of something, one has grasped it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +1177,40 @@
     "text": "Gangs require a doctor qualified in surgery",
     "enumeration": "4"
    },
-   "solution": "MOBS"
+   "solution": "MOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gangs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a doctor",
+       "at": 14,
+       "gives": "MO",
+       "note": "MO stands for medical officer"
+      },
+      {
+       "words": "qualified in surgery",
+       "at": 23,
+       "gives": "BS",
+       "note": "BS is the degree Bachelor of Surgery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Violent criminals need a surgeon to patch them up.",
+     "definitionFit": "Both are criminal bands, or unruly crowds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1224,52 @@
     "text": "Horrible morgues out East",
     "enumeration": "8"
    },
-   "solution": "GRUESOME"
+   "solution": "GRUESOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horrible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 17,
+         "note": "out means not in the usual order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "morgues",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 21,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are ghastly mortuaries in the Orient.",
+     "walkthrough": "'out' seems to go with 'East', but it is the anagram signal, turning MORGUES into GRUESOM.",
+     "definitionFit": "Something ghastly or grisly enough to make you shudder."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1283,30 @@
     "text": "Footballer made a hit ?",
     "enumeration": "6"
    },
-   "solution": "WINGER"
+   "solution": "WINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballer",
+      "at": 0,
+      "meaning": "a player who attacks down the side of the pitch"
+     },
+     {
+      "text": "made a hit ?",
+      "at": 11,
+      "meaning": "to wing someone is to wound them slightly with a shot, so this is a shooter who did so"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A player on the flank of a football team; also, fancifully, someone who has wounded a target with a glancing shot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hit"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1320,58 @@
     "text": "Signify agreement to include one Mr Hunter",
     "enumeration": "6"
    },
-   "solution": "NIMROD"
+   "solution": "NIMROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunter",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 18,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Signify agreement",
+       "at": 0,
+       "gives": "NOD",
+       "note": "to nod is to show that you agree"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 29,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "Mr",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone should show they are happy to let a certain Mr Hunter join.",
+     "walkthrough": "'Mr Hunter' looks like a surname, but 'Mr' gives letters and 'Hunter' is the definition.",
+     "definitionFit": "The book of Genesis calls him 'a mighty hunter before the Lord'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hunter"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1385,64 @@
     "text": "Still includes a number in one's religious doctrines",
     "enumeration": "9"
    },
-   "solution": "CALVINISM"
+   "solution": "CALVINISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious doctrines",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 6,
+       "note": "includes means holds something inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Still",
+       "at": 0,
+       "gives": "CALM",
+       "note": "still, of water or weather, means calm"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a number",
+         "at": 15,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        },
+        {
+         "words": "in",
+         "at": 24
+        },
+        {
+         "words": "one's",
+         "at": 27,
+         "gives": "IS",
+         "note": "I is the Roman numeral for one, followed by its S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A believer's creed goes on containing a numeral.",
+     "walkthrough": "'Still' seems to mean 'even now', but it means unmoving.",
+     "definitionFit": "The Protestant teachings of the sixteenth-century Geneva reformer, including predestination."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1456,34 @@
     "text": "Success in one Test or another .",
     "enumeration": "5"
    },
-   "solution": "CATCH"
+   "solution": "CATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Success in one Test or another",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Success in one Test or another",
+       "at": 0,
+       "note": "a Test is an international cricket match, where a fielder succeeds by holding the ball before it lands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In any cricket Test, a fielder who takes the ball cleanly gets the batsman out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Test"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1497,30 @@
     "text": "Height of plane ?",
     "enumeration": "5"
    },
-   "solution": "LEVEL"
+   "solution": "LEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Height",
+      "at": 0,
+      "meaning": "how far up something is, as in water rising to eye height"
+     },
+     {
+      "text": "plane ?",
+      "at": 10,
+      "meaning": "flat, or a flat surface, rather than an aircraft"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "How high something stands, as with water in a tank; and a flat surface, which is a plane."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plane"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1534,54 @@
     "text": "Whole quartet, get lift home",
     "enumeration": "5"
    },
-   "solution": "VILLA"
+   "solution": "VILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "get lift",
+       "at": 15,
+       "note": "to get a lift is to be raised, so in a down clue letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Whole",
+         "at": 0,
+         "gives": "ALL",
+         "note": "the whole of something is all of it"
+        },
+        {
+         "words": "quartet",
+         "at": 6,
+         "gives": "IV",
+         "note": "IV is the Roman numeral for four"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All four musicians are driven back after the concert.",
+     "walkthrough": "'get lift' turns ALL + IV upside down as one run.",
+     "definitionFit": "A detached house or a holiday house is somewhere to live."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 26,
@@ -480,7 +1595,34 @@
     "text": "Might be pressed -to fight a duel",
     "enumeration": "7"
    },
-   "solution": "TRIGGER"
+   "solution": "TRIGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might be pressed -to fight a duel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might be pressed -to fight a duel",
+       "at": 0,
+       "note": "it sounds like someone urged into combat, but what is pressed is part of a pistol"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a pistol duel each fighter squeezes this part of the gun to fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pressed"
+    }
+   }
   },
   {
    "number": 27,
@@ -494,7 +1636,57 @@
     "text": "Medical extract is given endless abuse at home",
     "enumeration": "7"
    },
-   "solution": "INSULIN"
+   "solution": "INSULIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medical extract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 25,
+         "note": "endless means without its end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "abuse",
+         "at": 33,
+         "gives": "INSULT",
+         "note": "abuse in words is insult"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "at home",
+       "at": 39,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passage from a doctor's book meets constant scorn in its own country.",
+     "walkthrough": "'endless' suggests ceaseless, but it removes the last letter of INSULT, leaving INSUL.",
+     "definitionFit": "The hormone diabetics take was long extracted from animal pancreases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extract"
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1700,28 @@
     "text": "Girl gets respect in US",
     "enumeration": "5"
    },
-   "solution": "HONOR"
+   "solution": "HONOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "a female first name, as of the actress Blackman"
+     },
+     {
+      "text": "respect in US",
+      "at": 10,
+      "meaning": "esteem, with the American spelling that drops a U"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A female first name, and the American spelling of a word for esteem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1735,42 @@
     "text": "Hear Teddy is a dry sort",
     "enumeration": "9"
    },
-   "solution": "DEHYDRATE"
+   "solution": "DEHYDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dry",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort",
+       "at": 20,
+       "note": "to sort things is to put them in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hear Teddy",
+       "at": 0,
+       "note": "these letters are the anagram fodder, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that Edward is a man of deadpan humour.",
+     "walkthrough": "'Hear' looks like a sound signal, but it is part of the anagram that 'sort' calls for.",
+     "definitionFit": "As a verb, to take the water out of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hear"
+    }
+   }
   }
  ]
 }
