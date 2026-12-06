@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 22-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "KINGFISHER",
    "2-down": "ISRAEL",
@@ -46,6 +46,9 @@
    "27-across": "ANSWERABLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,35 @@
     "text": "The 5 of the royal line?",
     "enumeration": "10"
    },
-   "solution": "KINGFISHER"
+   "solution": "KINGFISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 5 of the royal line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The 5 of the royal line",
+       "at": 0,
+       "note": "the number points to the solution at 5 down, an old name for a bird; the line is an angler's, held by a monarch, not a dynasty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands fifth in a royal dynasty.",
+     "definitionFit": "The mythical bird named at 5 down is identified with this one, whose name suggests a monarch out angling with a line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 2,
@@ -73,7 +104,34 @@
     "text": "Jacobean country?",
     "enumeration": "6"
    },
-   "solution": "ISRAEL"
+   "solution": "ISRAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jacobean country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jacobean country",
+       "at": 0,
+       "note": "not the England of James I but a land bearing the later name of the biblical Jacob"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Genesis, Jacob is given this new name after wrestling with the angel, and the nation took it from him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jacobean"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +145,34 @@
     "text": "Couturier at Oxbridge?",
     "enumeration": "8"
    },
-   "solution": "GOWNSMAN"
+   "solution": "GOWNSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couturier at Oxbridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Couturier at Oxbridge",
+       "at": 0,
+       "note": "the dressmaker's elegant garments are the same word as the academic robes worn at Oxford and Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A university member who wears academic dress, as at Oxford or Cambridge; the word could equally suggest a male dress designer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Couturier"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +186,60 @@
     "text": "Student in new education imbued against ills",
     "enumeration": "10"
    },
-   "solution": "INOCULATED"
+   "solution": "INOCULATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imbued against ills",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece goes within another, which surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 11,
+         "note": "made new, so put into a fresh arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "education",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Student",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the learner, from the plate on a learner driver's car in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil under modern schooling is armed against life's troubles.",
+     "walkthrough": "'New' rearranges EDUCATION into INOCUATED, and 'in' puts L within it.",
+     "definitionFit": "Injected with a vaccine, so given protection from disease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ills"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,10 +250,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Happy days for!.1",
+    "text": "Happy days for 1",
     "enumeration": "7"
    },
-   "solution": "HALCYON"
+   "solution": "HALCYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy days for 1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Happy days for 1",
+       "at": 0,
+       "note": "the number points to the bird at 1 across, whose poetic name describes a calm and contented time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person is having a blissful time.",
+     "definitionFit": "The bird of legend calmed the sea while it nested, so days given its name are peaceful and joyful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "1"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +294,35 @@
     "text": "Underlying fears of some about to retire",
     "enumeration": "4"
    },
-   "solution": "REDS"
+   "solution": "REDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underlying fears of some about to retire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Underlying fears of some about to retire",
+       "at": 0,
+       "note": "to retire is to go to bed, and the fears are literally lying under it: Communists, in a Cold War catchphrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People close to the end of their careers have deep anxieties.",
+     "definitionFit": "Communists, whom the nervous were said to imagine lurking under the bed at night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retire"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +336,40 @@
     "text": "Bird of a crazy brood ?",
     "enumeration": "8"
    },
-   "solution": "NUTHATCH"
+   "solution": "NUTHATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a crazy",
+       "at": 8,
+       "gives": "NUT",
+       "note": "a crazy person is a nut"
+      },
+      {
+       "words": "brood",
+       "at": 16,
+       "gives": "HATCH",
+       "note": "a group of young from one set of eggs is a hatch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chick comes from a mad family.",
+     "definitionFit": "A small woodland songbird, able to climb head first down tree trunks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -154,10 +380,46 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dog-bite for misuse pedestrian crossing",
+    "text": "Dog-bite for misuse of pedestrian crossing",
     "enumeration": "10"
    },
-   "solution": "FOOTBRIDGE"
+   "solution": "FOOTBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pedestrian crossing",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misuse of",
+       "at": 13,
+       "note": "to misuse something is to treat it wrongly, so letters are put out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dog-bite for",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who abuses a zebra crossing is punished by an animal's teeth.",
+     "walkthrough": "'For' looks like a joining word, but it is part of the fodder for 'misuse of'.",
+     "definitionFit": "A structure carrying walkers over a road, river or railway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +433,47 @@
     "text": "Worried small company used foreign money",
     "enumeration": "6"
    },
-   "solution": "ESCUDO"
+   "solution": "ESCUDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign money",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Worried",
+       "at": 0,
+       "note": "a worried thing is agitated and shaken about, so its letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small company",
+       "at": 8,
+       "gives": "CO",
+       "note": "Co is the short form of company"
+      },
+      {
+       "words": "used",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anxious little firm dealt in overseas currency.",
+     "walkthrough": "'Worried' is an adjective about the firm's mood on the surface, but it stirs CO and USED together.",
+     "definitionFit": "Portugal's currency before the euro, so it is cash from abroad to a British reader."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Worried"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +484,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "This might hooter brings on the junior guides",
+    "text": "This night hooter brings on the junior guides",
     "enumeration": "5,3",
     "separators": [
      {
@@ -191,7 +493,30 @@
      }
     ]
    },
-   "solution": "BROWNOWL"
+   "solution": "BROWNOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This night hooter",
+      "at": 0,
+      "meaning": "a nocturnal bird that hoots, also called the tawny"
+     },
+     {
+      "text": "brings on the junior guides",
+      "at": 18,
+      "meaning": "trains the Brownies, the younger section of the Girl Guides"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The tawny bird of prey calls after dark, and the same title belongs to the adult leader of a Brownie pack, the youngest Girl Guides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hooter"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +536,40 @@
      }
     ]
    },
-   "solution": "CASESHOT"
+   "solution": "CASESHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrapnel",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Patient",
+       "at": 0,
+       "gives": "CASE",
+       "note": "a doctor may refer to someone under treatment as a case"
+      },
+      {
+       "words": "hit",
+       "at": 8,
+       "gives": "SHOT",
+       "note": "struck by a bullet, so shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital casualty has been wounded by flying metal.",
+     "definitionFit": "Both are anti-personnel ammunition: small projectiles packed in a container that bursts and scatters them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +583,30 @@
     "text": "Fruit one gets at the top of the tree",
     "enumeration": "4"
    },
-   "solution": "PLUM"
+   "solution": "PLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0,
+      "meaning": "something that grows in an orchard, such as a damson"
+     },
+     {
+      "text": "one gets at the top of the tree",
+      "at": 6,
+      "meaning": "the top of the tree is the height of a profession, where the choicest jobs are to be had"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The orchard crop also names a choice, well-paid post, the sort held by people at the head of their profession."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +626,43 @@
      }
     ]
    },
-   "solution": "PACESETTER"
+   "solution": "PACESETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He takes the lead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "walk",
+       "at": 21,
+       "gives": "PACE",
+       "note": "to pace is to walk steadily"
+      },
+      {
+       "words": "the dog",
+       "at": 26,
+       "gives": "SETTER",
+       "note": "a setter is a breed of gundog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet owner picks up the leash for an outing.",
+     "walkthrough": "'Lead' is the British word for a leash, but here it is the front position in a race.",
+     "definitionFit": "A runner who goes out in front to fix the speed of a race."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +682,34 @@
      }
     ]
    },
-   "solution": "LIONHUNTER"
+   "solution": "LIONHUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hostess whose parties are a roaring success",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hostess whose parties are a roaring success",
+       "at": 0,
+       "note": "roaring suggests big cats, and celebrities sought after as guests are called by a big cat's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who pursues celebrities, known as social lions, to adorn their parties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roaring"
+    }
+   }
   },
   {
    "number": 14,
@@ -285,7 +729,29 @@
      }
     ]
    },
-   "solution": "HOBBYHORSE"
+   "solution": "HOBBYHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourite pursuit",
+      "at": 0,
+      "meaning": "a pet interest or subject to which a person keeps returning"
+     },
+     {
+      "text": "of Morris dancers",
+      "at": 18,
+      "meaning": "a mock animal worn by a performer in English folk dancing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a pet topic or pastime, and also the wicker-framed animal costume that features in English folk dance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pursuit"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +771,36 @@
      }
     ]
    },
-   "solution": "COBNUTS"
+   "solution": "COBNUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pick of the dandy-horses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pick of the dandy-horses",
+       "at": 0,
+       "note": "a sturdy horse is joined to an old slang name for dandies, and the pick is what is gathered from a hazel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chooses the finest of the early pedal-less bicycles.",
+     "walkthrough": "A dandy-horse was an early bicycle. Here a cob is a stocky horse, and 'nut' was Edwardian slang for a dandy.",
+     "definitionFit": "These hazel fruits are picked, and their name joins a stocky horse to Edwardian slang for fashionable young men."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pick"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +820,42 @@
      }
     ]
    },
-   "solution": "BOBMAJOR"
+   "solution": "BOBMAJOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a shilling",
+       "at": 11,
+       "gives": "BOB",
+       "note": "a bob was slang for a shilling, the old British coin worth twelve pence"
+      },
+      {
+       "words": "officer",
+       "at": 23,
+       "gives": "MAJOR",
+       "note": "a major is an army rank above captain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man is asked to break a small coin.",
+     "walkthrough": "'Change' looks like coins, but it comes from bell-ringing.",
+     "definitionFit": "In bell-ringing, a change is an order of striking, and this is a method rung on eight bells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +869,47 @@
     "text": "Disconcerted as result of smoking in a bed?",
     "enumeration": "7"
    },
-   "solution": "ABASHED"
+   "solution": "ABASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disconcerted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one piece is placed within another, which surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bed",
+       "at": 37,
+       "gives": "ABED",
+       "note": "taken as written, the two words run together"
+      },
+      {
+       "words": "result of smoking",
+       "at": 16,
+       "gives": "ASH",
+       "note": "what a burning cigarette leaves behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is upset after a cigarette mishap between the sheets.",
+     "definitionFit": "Both describe a person embarrassed and put out of countenance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -350,10 +920,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "0. I say, MPs thrown out of conferences!",
+    "text": "O, I say, MPs thrown out of conferences!",
     "enumeration": "8"
    },
-   "solution": "SYMPOSIA"
+   "solution": "SYMPOSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "conferences",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "thrown out",
+       "at": 14,
+       "note": "to be thrown out is to be put into disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O, I say, MPs",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims that politicians have been ejected from meetings.",
+     "definitionFit": "Meetings where experts gather to discuss a particular subject."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "thrown"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +971,48 @@
     "text": "Race in Cambria for Innisfree building material",
     "enumeration": "7"
    },
-   "solution": "WATTLES"
+   "solution": "WATTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Innisfree building material",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece goes within another, which surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cambria",
+       "at": 8,
+       "gives": "WALES",
+       "note": "the Latin name for Wales"
+      },
+      {
+       "words": "Race",
+       "at": 0,
+       "gives": "TT",
+       "note": "the TT is the Isle of Man motorcycle race, the Tourist Trophy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Welsh competition offers supplies for an Irish construction project.",
+     "definitionFit": "In Yeats's 'The Lake Isle of Innisfree' the small cabin is made of clay and these woven twigs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Race"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1026,59 @@
     "text": "Assistant junior editor is back with journal",
     "enumeration": "10"
    },
-   "solution": "SUBSIDIARY"
+   "solution": "SUBSIDIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "junior editor",
+       "at": 10,
+       "gives": "SUB",
+       "note": "a newspaper sub-editor, who corrects copy, is a sub for short"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "going back means running in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "journal",
+       "at": 37,
+       "gives": "DIARY",
+       "note": "a daily personal record is a diary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lowly newspaper worker has returned to the magazine.",
+     "walkthrough": "'Back' turns IS into SI. 'Assistant' reads as part of a job title, but it is the definition.",
+     "definitionFit": "As an adjective or noun, each describes something serving to help in a secondary role."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Assistant"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1092,29 @@
     "text": "Footwear for riding",
     "enumeration": "4"
    },
-   "solution": "MULE"
+   "solution": "MULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footwear",
+      "at": 0,
+      "meaning": "a backless slipper"
+     },
+     {
+      "text": "for riding",
+      "at": 9,
+      "meaning": "an animal that carries a person, part horse and part donkey"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a backless slipper, and also the sure-footed horse and donkey cross that people sit on to travel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "riding"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,10 +1125,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "The French mistake I for Gulliver",
+    "text": "The French mistake 21 for Gulliver",
     "enumeration": "6"
    },
-   "solution": "LYFULL"
+   "solution": "LEMUEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gulliver",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mistake",
+         "at": 11,
+         "note": "to mistake something is to get it wrong, so letters fall in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "21",
+         "at": 19,
+         "gives": "MULE",
+         "note": "the solution at 21 across, the slipper or the animal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France confuse some other figure with Swift's traveller.",
+     "walkthrough": "'Mistake' rearranges the solution at 21 across into MUEL.",
+     "definitionFit": "The first name of the hero of Swift's 'Gulliver's Travels'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,6 +1188,60 @@
    "clue": {
     "text": "Brother of very soft-hearted sort of artist",
     "enumeration": "8"
+   },
+   "solution": "TRAPPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hearted",
+       "at": 21,
+       "note": "something is set at the heart, in the middle of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 29,
+         "note": "to sort things is to put them in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "very soft",
+       "at": 11,
+       "gives": "PP",
+       "note": "pp, for pianissimo, is the musical marking for very soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tender-hearted painter of sorts has a sibling.",
+     "walkthrough": "'Sort of' rearranges ARTIST into TRAIST, and 'hearted' puts PP at its centre.",
+     "definitionFit": "A monk of the strict Cistercian order known for silence, addressed by a religious title rather than a family one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brother"
+    }
    }
   },
   {
@@ -435,6 +1255,54 @@
    "clue": {
     "text": "Peruvian in Central America originally",
     "enumeration": "4"
+   },
+   "solution": "INCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peruvian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 28,
+         "note": "at the origin, so only the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Central",
+         "at": 12
+        },
+        {
+         "words": "America",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Lima first lived further north.",
+     "definitionFit": "A member of the people who ruled an empire based at Cuzco before the Spanish conquest."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
    }
   },
   {
@@ -449,7 +1317,56 @@
     "text": "Birds sound like cats in the garden!",
     "enumeration": "8"
    },
-   "solution": "LARKSPUR"
+   "solution": "LARKSPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the garden",
+      "at": 22,
+      "note": "something found growing in a flower bed"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Birds",
+       "at": 0,
+       "gives": "LARKS",
+       "note": "larks are songbirds"
+      },
+      {
+       "op": "homophone",
+       "spelt": "PUR",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 6,
+         "note": "a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like cats",
+         "at": 12,
+         "gives": "PURR",
+         "note": "to behave as contented cats do is to purr"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is mewing on the lawn, but it turns out to be feathered.",
+     "definitionFit": "A plant related to the delphinium, grown for its tall flower spikes in borders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cats"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,6 +1379,41 @@
    "clue": {
     "text": "Formerly pertaining to the ear that's alien",
     "enumeration": "6"
+   },
+   "solution": "EXOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alien",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Formerly",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex marks what someone or something used to be"
+      },
+      {
+       "words": "pertaining to the ear",
+       "at": 9,
+       "gives": "OTIC",
+       "note": "otic is the medical adjective for the ear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that once concerned hearing is now quite foreign.",
+     "definitionFit": "Both mean coming from a foreign place, as of plants brought from overseas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "alien"
+    }
    }
   },
   {
@@ -476,7 +1428,62 @@
     "text": "Responsible for outbreak of endless Lebanese war",
     "enumeration": "10"
    },
-   "solution": "ANSWERABLE"
+   "solution": "ANSWERABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Responsible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "outbreak of",
+       "at": 16,
+       "note": "an outbreak is a burst of disorder, so letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 28,
+         "note": "without its end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lebanese",
+         "at": 36,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "war",
+       "at": 45,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to blame for starting the interminable conflict in Beirut.",
+     "walkthrough": "'Endless' trims Lebanese to LEBANES, and 'outbreak of' rearranges that with WAR.",
+     "definitionFit": "Both describe a person who must account for what has been done."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   }
  ]
 }
