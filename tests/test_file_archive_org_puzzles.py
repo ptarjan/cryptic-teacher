@@ -833,8 +833,10 @@ _filed_state = f.filed_state
 f.filed_state = lambda series, number: (False,)
 try:
     check("a grid refused just under the blocks bar with half its lights read is a rank 2 answers-only reread, once "
-          "(NEAR_GRID): not one read after REREAD_NEAR_GRID, further under the bar, or with fewer lights read",
-          (2, True, True, False, False, False, f.NEAR_GRID),
+          "(NEAR_GRID): not one read after REREAD_NEAR_GRID, further under the bar, or with fewer lights read; the "
+          "reframed grid's rank 1 reread takes the row first",
+          (2, True, True, False, False, False,
+           "solution grid refused for its blocks, read again on the puzzle's own lattice found in a window round its heading"),
           (f.RANKS[f.NEAR_GRID], f.NEAR_GRID in f.SOLUTION_FIXES, f.near_refused(_near(0.849, 26)),
            f.near_refused(_near(0.849, 26, "2099-01-01T00:00:00+00:00")), f.near_refused(_near(0.7, 26)),
            f.near_refused(_near(0.849, 10)), f.due_reason(_near(0.849, 26), "h", [], "v")))
