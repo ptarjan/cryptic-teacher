@@ -792,6 +792,72 @@ def r_double_indicator(node, parent, ctx):
     return new
 
 
+def _link_coverage(tree, clue, ann):
+    """Boolean per clue character: claimed by a leaf, an indicator, a definition or a definition's indicator."""
+    cov = _claimed(tree, clue)
+    for d in ann.get("definitions") or []:
+        text = d.get("text") or ""
+        at = d["at"] if isinstance(d.get("at"), int) else clue.find(text)
+        if text and at >= 0:
+            cov[at:at + len(text)] = [True] * len(clue[at:at + len(text)])
+        for i in d.get("indicators") or []:
+            if isinstance(i.get("at"), int) and i.get("text"):
+                cov[i["at"]:i["at"] + len(i["text"])] = [True] * len(i["text"])
+    return cov
+
+
+def r_link_hidden_pad(node, parent, ctx):
+    """linkVocab, hidden word: the clue words touching a hid() leaf (spaces only between) that no leaf,
+    indicator or definition holds, and that carry a word outside the link vocabulary, are the rest of the
+    phrase the answer hides in ("Worker in an American textile mill": ANT in "American textile", "mill"
+    unused). A hidden word's host is a phrase and the answer need not span all of it, so the leaf grows over
+    those words, each side on its own; the answer is still found in its letters (the gate evaluates it).
+    Only a hid() of one plain leaf, never a leaf with `gives`. Run once, at the root, with the annotation's
+    definitions in ctx["ann"] (a word in a definition is the definition's)."""
+    ann, clue = ctx.get("ann"), ctx.get("clue")
+    if parent is not None or not ann or not clue:
+        return None
+    if any(not isinstance(x.get("at"), int) for x, _ in walk(node) if leaf(x) and x.get("words")):
+        return None
+    cov = _link_coverage(node, clue, ann)
+    vocab = V.link_vocabulary()
+    tokens = [m for m in re.finditer(r"[^\W\d_][\w'’]*", clue)]
+    for op, _ in walk(node):
+        kids = [p for p in op.get("parts") or [] if isinstance(p, dict)]
+        if op.get("op") != "hidden" or op.get("unchecked") or id(op) in ctx["under_unchecked"] \
+                or len(kids) != 1 or not leaf(kids[0]) or not kids[0].get("words") or "gives" in kids[0]:
+            continue
+        at = kids[0]["at"]
+        start, end = at, at + len(kids[0]["words"])
+        right, left = [], []
+        pos = end                                   # words after the leaf, nearest first
+        for m in tokens:
+            if m.start() < pos:
+                continue
+            if clue[pos:m.start()].strip(" ") or any(cov[m.start():m.end()]):
+                break
+            right.append(m)
+            pos = m.end()
+        pos = start                                 # words before it, nearest first
+        for m in reversed(tokens):
+            if m.end() > pos:
+                continue
+            if clue[m.end():pos].strip(" ") or any(cov[m.start():m.end()]):
+                break
+            left.append(m)
+            pos = m.start()
+        new_end = right[-1].end() if right and V.bad_link_tokens(" ".join(m.group() for m in right), vocab) else end
+        new_start = left[-1].start() if left and V.bad_link_tokens(" ".join(m.group() for m in left), vocab) else start
+        if (new_start, new_end) == (start, end):
+            continue
+        new = copy.deepcopy(node)
+        for x, _ in walk(new):
+            if leaf(x) and x.get("at") == at and x.get("words") == kids[0]["words"]:
+                x["words"], x["at"] = clue[new_start:new_end], new_start
+                return new
+    return None
+
+
 def r_link_indicator(node, parent, ctx):
     """linkVocab: a link-slot word that is the rest of an indicator the clue already marks. The word touches
     (spaces only between) an op's own indicator, no leaf, indicator or definition holds it, and the phrase the
@@ -805,15 +871,7 @@ def r_link_indicator(node, parent, ctx):
     clue = ctx["clue"]
     if any(not isinstance(x.get("at"), int) for x, _ in walk(node) if leaf(x) and x.get("words")):
         return None
-    cov = _claimed(node, clue)
-    for d in ann.get("definitions") or []:
-        text = d.get("text") or ""
-        at = d["at"] if isinstance(d.get("at"), int) else clue.find(text)
-        if text and at >= 0:
-            cov[at:at + len(text)] = [True] * len(clue[at:at + len(text)])
-        for i in d.get("indicators") or []:
-            if isinstance(i.get("at"), int) and i.get("text"):
-                cov[i["at"]:i["at"] + len(i["text"])] = [True] * len(i["text"])
+    cov = _link_coverage(node, clue, ann)
     vocab = V.link_vocabulary()
     found = []
     for op, _ in walk(node):

@@ -92,7 +92,10 @@ that is your `surface`, your `joke`.
 
 **Parsing.**
 - Every clue word has one job: in `def`, in a `[leaf]`, or in an `<indicator>` right
-  after the operation it signals. Leftover words are link words, worked out for you; an
+  after the operation it signals. Leftover words are link words, worked out for you, and a link word must be
+  an equals sign (is, gives, makes, for, from, 's, to, with, and): a leftover "to incur", "will suffice" or
+  "recipe for" is refused, so decide before the first check which of `def`, a leaf or an indicator holds it
+  (a hidden word's leaf may run on past the answer: `hid<in>([the next radio broadcast])`). An
   indicator you leave out becomes a link word the check questions: every `ins`, `hid`, `move`
   and `del` names its own word (a container's "in", "outside", "circling"; a hidden word's
   "in" or its "'s" for "has"), so write `ins<in>`, not a bare `ins`. Copy clue words

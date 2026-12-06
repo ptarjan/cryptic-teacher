@@ -644,7 +644,10 @@ so the rule applies to all of them and the `times-link-vocabulary` band is gone.
 (`shape_reannotate.json`, reason `linkVocab`), allowances seeded at the survey's count. The mechanical fixer is `r_link_indicator` (`repairs.RULES["linkVocab"]`,
 run on every fresh annotation by `apply_annotations.landed`, so by annotate_check): a link-slot word that touches an op's indicator and makes with it a phrase the
 corpus files under that op's type (20+ uses, 80%) joins the indicator. It changes 0 of 2,246 stored hits: the other faults (an unfiled content word, a definition cut short)
-need the model. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
+need the model. Second fixer (12-06), `r_link_hidden_pad`: words no field holds that touch a hid() leaf of one plain leaf (spaces only) and carry a
+word outside the vocabulary are the rest of the phrase the answer hides in, so the leaf grows over them (the gate checks the answer is still in its letters). Replayed on the
+first checks of 155 sessions that failed on linkVocab on 12-05 (165 flagged clues): it clears 25 clues, 23 sessions, 19 of them with nothing else failing. The rule itself is
+untouched: verb phrases between wordplay and definition ("to incur", "will suffice", "recipe for") still fail and are for the owner to judge. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
 **Azed/Genius past their allowance (12-03, `queue_debt.py survey --series azed genius`, then `queue --exempted --write`).** With the
 blanket exemption gone, 933 annotated Azed/Genius puzzles were surveyed once. Newly past their allowance in rules the redo gate knows:
 inDefinition 119 clues (13 puzzles), unindicatedBare 443 (133 puzzles; the brief did not list it, but the validator refuses it too),

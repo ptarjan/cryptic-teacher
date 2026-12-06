@@ -688,29 +688,36 @@ def link_vocab_misuse(tree, ann, clue):
         # hides each answer's definition and letter mixture in filler prose, whose words no field files.
         return ""
     vocab = link_vocabulary()
-    out = []
     # A letters-only leaf ("Researcher, not Roman Catholic": RC given, no words) stands for the clue words that
     # name it, and the leaf has no place to say which: each such leaf forgives one link-slot run, the shortest.
     forgiven = sum(1 for n in _walk(tree) if "gives" in n and "words" not in n and "op" not in n)
     found = []
     for lw in stored_link_words(tree, ann, clue):
-        pointer = bool(re.search(r"\d", lw))
-        bad = []
-        for tok in re.findall(r"[^\W\d_][\w'’]*", lw):
-            low = tok.lower().replace("’", "'")
-            base = low.split("'")[0]
-            if low.endswith("n't") and (base[:-1] in vocab or base in CONJUNCTIONS):
-                continue
-            glued = any(low[:i] in vocab and low[i:] in vocab for i in range(2, len(low) + 1))   # "fora": for a
-            if (low in vocab or base in vocab or base in CONJUNCTIONS or tok[:1].isupper() or len(low) <= 2 or glued
-                    or low in XREF_ALWAYS or re.search(r"(?:s|ed|ing)$", low)
-                    or (pointer and low.rstrip(".") in XREF_WORDS)):
-                continue
-            bad.append(low)
+        bad = bad_link_tokens(lw, vocab)
         if bad:
             found.append((len(bad), f"{lw!r} ({', '.join(bad)})"))
     out = [text for _, text in sorted(found, key=lambda f: f[0])[forgiven:]]
     return "; ".join(out)
+
+
+def bad_link_tokens(lw, vocab):
+    """The words of link-slot run `lw` that are real misuse (lowercase, outside `vocab` and every exemption
+    link_vocab_misuse lists), in order; [] when the run is clean. The one test, shared with the mends that
+    read a run the way the check does (fix_shape_indicators.r_link_hidden_pad)."""
+    pointer = bool(re.search(r"\d", lw))
+    bad = []
+    for tok in re.findall(r"[^\W\d_][\w'’]*", lw):
+        low = tok.lower().replace("’", "'")
+        base = low.split("'")[0]
+        if low.endswith("n't") and (base[:-1] in vocab or base in CONJUNCTIONS):
+            continue
+        glued = any(low[:i] in vocab and low[i:] in vocab for i in range(2, len(low) + 1))   # "fora": for a
+        if (low in vocab or base in vocab or base in CONJUNCTIONS or tok[:1].isupper() or len(low) <= 2 or glued
+                or low in XREF_ALWAYS or re.search(r"(?:s|ed|ing)$", low)
+                or (pointer and low.rstrip(".") in XREF_WORDS)):
+            continue
+        bad.append(low)
+    return bad
 
 
 def ana_spans(tree):

@@ -271,7 +271,7 @@ from validate_shape_warn import (
     redo_keep_words, redo_regressions, lesson_warnings, shape_warnings, TRANSFORMING_OPS, ADJACENT_OPS,
     WALKTHROUGH_GAP, INDICATOR_APART, _stem_match, _PHRASE_FILLER, _FIRST_WORDS, _LAST_WORDS,
     _mentions_phrase, walkthrough_gaps, _span_of, apart_indicators, follow_warnings,
-    LINK_VOCAB, link_vocab_misuse, META_DRAFT, META_COINCIDENCE, meta_draft, meta_coincidence,
+    LINK_VOCAB, link_vocab_misuse, bad_link_tokens, META_DRAFT, META_COINCIDENCE, meta_draft, meta_coincidence,
     coincidence_note, drop_coincidence_clause, ANA_APART, ANA_IND_IN_FODDER, ana_spans, ana_apart, ana_ind_in_fodder,
 )
 

@@ -38,7 +38,7 @@ from fix_shape_leaves import (
 from fix_shape_indicators import (
     r_role_swap, r_role_move, r_ind_trade, r_shared_indicator, r_unindicated_move, r_unindicated_spare,
     r_hidden_link, r_hidden_possessive, r_swapped_pair, r_misplaced_indicator, r_shared_charade,
-    r_split_shared_indicator, r_double_indicator, r_link_indicator, r_shared_paired_ends,
+    r_split_shared_indicator, r_double_indicator, r_link_indicator, r_link_hidden_pad, r_shared_paired_ends,
 )
 from fix_shape_container import (
     r_container_inside, r_nested_container, r_container_cut, r_extremes_outer, r_extremes_pair, r_pool_gap,
@@ -202,7 +202,8 @@ _FIXES = (
     ("del_single", r_del_single), ("indInLeaf", r_ind_in_leaf), ("ind_in_leaf", r_ind_in_leaf),
     ("selectWordInLeaf", r_own_ind_leaf), ("ownIndInLeaf", r_own_ind_leaf), ("truncInLeaf", r_trunc_leaf),
     ("doesNotGive", r_does_not_give), ("indicatorNote", r_indicator_note), ("blockNote", r_block_note),
-    ("selectorInLeaf", r_leaf_select), ("linkVocab", r_link_indicator), ("metaCoincidence", r_meta_coincidence),
+    ("selectorInLeaf", r_leaf_select), ("linkVocab", _first(r_link_indicator, r_link_hidden_pad)),
+    ("metaCoincidence", r_meta_coincidence),
     ("bareInitial", r_compound_pick), ("nonWordOperand", r_literal_operand),
 )
 _COUNTS = _counters()

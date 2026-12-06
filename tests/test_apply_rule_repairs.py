@@ -456,4 +456,50 @@ ann2["definitions"] = [{"text": "rats", "at": 22}]
 check("linkVocab: a word the corpus does not file under the op is left alone",
       A.mend_rules(ann2, entry2)["wordplay"]["indicators"][0]["text"] == "on")
 
+# linkVocab, hidden word (replayed 12-05: 25 of 165 flagged clues): words no field holds that touch a hid() leaf are the
+# rest of the phrase the answer hides in, so the leaf grows over them; the answer is still in its letters.
+def hid_ann(clue, words, at, def_text, ind_text, ind_at):
+    return {"definitions": [{"text": def_text, "at": clue.find(def_text)}],
+            "wordplay": {"op": "hidden", "indicators": [{"text": ind_text, "at": ind_at, "note": "n"}],
+                         "parts": [{"words": words, "at": at, "note": "taken as written"}]}}
+
+clue = "Worker in an American textile mill"
+entry = {"solution": "ANT", "clue": {"text": clue}}
+ann = hid_ann(clue, "American textile", 13, "Worker", "in", 7)
+check("linkVocab fires on a word after a hidden leaf", counters["linkVocab"](ann["wordplay"], ann, clue))
+fired = []
+new = A.mend_rules(ann, entry, None, fired)
+check("linkVocab: the hidden leaf grows over the unused word after it",
+      new["wordplay"]["parts"][0]["words"] == "American textile mill" and new["wordplay"]["parts"][0]["at"] == 13
+      and fired == ["linkVocab"] and not counters["linkVocab"](new["wordplay"], new, clue))
+
+clue = "Worker in the fancy American textile"
+entry = {"solution": "ANT", "clue": {"text": clue}}
+ann = hid_ann(clue, "American textile", 20, "Worker", "in", 7)
+new = A.mend_rules(ann, entry)
+check("linkVocab: the hidden leaf grows over the run before it, the link word 'the' with it",
+      new["wordplay"]["parts"][0]["words"] == "the fancy American textile" and new["wordplay"]["parts"][0]["at"] == 10
+      and not counters["linkVocab"](new["wordplay"], new, clue))
+
+clue = "Worker in an American textile is"
+entry = {"solution": "ANT", "clue": {"text": clue}}
+ann = hid_ann(clue, "American textile", 13, "Worker", "in", 7)
+check("linkVocab: a link word after the hidden leaf is no misuse and the leaf stays",
+      A.mend_rules(ann, entry)["wordplay"]["parts"][0]["words"] == "American textile")
+
+# a word the definition holds is the definition's, never the leaf's
+clue = "Worker in an American textile mill"
+entry = {"solution": "ANT", "clue": {"text": clue}}
+ann = hid_ann(clue, "American textile", 13, "mill", "in", 7)
+ann["definitions"] = [{"text": "mill", "at": 30}, {"text": "Worker", "at": 0}]
+check("linkVocab: a definition word beside the hidden leaf is left alone",
+      A.mend_rules(ann, entry)["wordplay"]["parts"][0]["words"] == "American textile")
+
+# a hidden leaf with letters of its own (`gives`) is the model's to read
+clue = "Worker in an American textile mill"
+ann = hid_ann(clue, "American textile", 13, "Worker", "in", 7)
+ann["wordplay"]["parts"][0]["gives"] = "ANT"
+check("linkVocab: a hidden leaf that gives letters is not grown",
+      A.mend_rules(ann, {"solution": "ANT", "clue": {"text": clue}})["wordplay"]["parts"][0]["words"] == "American textile")
+
 sys.exit(1 if fails else 0)
