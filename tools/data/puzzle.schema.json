@@ -1476,7 +1476,7 @@
    }
   },
   "solutions": {
-   "description": "Whose answers are in the grid. `blog`, `url`, `model`, `date`, `check`, `officialKey`, `printed`, `corrected`, `partial` and `reopened` back an origin that is not the publisher's: a writeup carries blog, url, date and check; a model solve carries model, date and check; any other origin carries none of them (tools/provenance.py check).",
+   "description": "Whose answers are in the grid. `blog`, `url`, `model`, `date`, `check`, `officialKey`, `printed`, `corrected`, `partial`, `reopened` and `looked` back an origin that is not the publisher's: a writeup carries blog, url, date and check; a model solve carries model, date and check; any other origin carries none of them (tools/provenance.py check).",
    "type": "object",
    "required": [
     "origin"
@@ -1603,6 +1603,22 @@
       "pattern": "^[a-z0-9-]+(\\+[a-z0-9-]+)*$"
      },
      "description": "Entry id -> the copy (or copies, joined by +) a model answer was graded against once it arrived with answers: a solver's blog, a scan (tools/cross_validate.py all --model). Each guess is graded once."
+    },
+    "looked": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {
+      "type": "object",
+      "required": ["answer", "sure", "flag"],
+      "additionalProperties": false,
+      "properties": {
+       "answer": {"type": "string", "pattern": "^[A-Z]+$"},
+       "sure": {"type": "integer", "minimum": 0, "maximum": 100},
+       "flag": {"type": "boolean"},
+       "now": {"type": "string", "pattern": "^[A-Z]+$"}
+      }
+     },
+     "description": "Entry id -> what the blind second look (tools/second_look.py) made of a model answer to a cryptic or double definition: the second solver's answer, its 0-100 surety, and whether the light was flagged (a different answer, or surety 70 or less). A flagged light is then reopened once; `now` is its answer after that re-solve. Each light is looked at once."
     }
    }
   },

@@ -642,6 +642,12 @@ Other fields:
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps
   it on every write.
+- `solutions.looked` ({entry id: {answer, sure, flag, now?}}) records the blind second look
+  (`tools/second_look.py`) a cold-solved puzzle's cryptic and double-definition lights get once
+  after validation: `answer` and `sure` (0-100) are a second solver's, given the clue and crossing
+  letters but never our answer; `flag` is true when it differed or was 70 sure or less. A flagged light
+  is reopened once (`solutions.reopened`); `now` is its answer after that re-solve. It is solution
+  detail (`provenance.SOLUTION_DETAIL`), carried across a re-solve, and never on a light the paper printed.
 - `solutions.previousOrigin` appears when the answers in the file replaced
   answers of a different origin. Example: a grid was cold-solved, then the
   paper published the same answers.
