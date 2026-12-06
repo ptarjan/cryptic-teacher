@@ -14,7 +14,7 @@ of a filed Saturday puzzle still lacking answers (solution_serving's lags), read
 from fix_reasons import Reason
 
 TEXT = "Gale Telegraph page printing the Saturday prize solution of an unanswered puzzle, its \"PRIZE Solution Of\" heading's second line read since"
-REREAD = "2026-12-06T10:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 _MEMO = {}
 
