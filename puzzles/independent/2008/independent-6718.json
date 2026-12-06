@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "26 entries, 47 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "PIKELET",
+    "sure": 88,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "MINCER",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ARTHURSSEAT",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +53,32 @@
    "clue": {
     "text": "Part of bakery production that's short-staffed?",
     "enumeration": "7"
+   },
+   "solution": "PIKELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of bakery production",
+      "at": 0,
+      "meaning": "one of the items a baker turns out, a small round bread toasted like a crumpet"
+     },
+     {
+      "text": "that's short-staffed?",
+      "at": 26,
+      "meaning": "a pun: a long-shafted weapon with the ending that means 'little', as in booklet, would be a staff on the short side"
+     }
+    ],
+    "explanation": {
+     "surface": "One section of a bakery does not have enough workers.",
+     "walkthrough": "'Short-staffed' is a pun: a pike is a long staff with a spearhead, and the ending -LET makes a thing small, as in 'booklet'.",
+     "definitionFit": "A pikelet is a small British crumpet sold by bakers; read as a 'little pike', it is a staff made short."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short-staffed"
+    }
    }
   },
   {
@@ -43,6 +92,58 @@
    "clue": {
     "text": "Weapon that's moved close to police for armistice",
     "enumeration": "8"
+   },
+   "solution": "SCIMITAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "that's moved",
+       "at": 7,
+       "note": "things that are moved change position, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "armistice",
+       "at": 40,
+       "note": "taken as written, it holds every letter of the answer plus one more"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "close to",
+         "at": 20,
+         "note": "the close of something is its end, so take a final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "police",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arms are being shifted near the police as part of a truce.",
+     "walkthrough": "'that's moved' says the answer rearranged, plus E ('close to' police), supplies the letters 'for' ARMISTICE.",
+     "definitionFit": "A scimitar is a short curved sword of the Middle East."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
    }
   },
   {
@@ -56,6 +157,78 @@
    "clue": {
     "text": "Horse, born jumper, catches National's leading colt",
     "enumeration": "6"
+   },
+   "solution": "BRONCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "born",
+       "at": 7,
+       "gives": "B"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "catches",
+         "at": 20,
+         "note": "to catch something is to hold it, so one part grips the rest inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jumper",
+         "at": 12,
+         "gives": "ROO",
+         "note": "a kangaroo, or roo for short, is an animal that jumps"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "leading",
+             "at": 39,
+             "note": "the leading letter of a word is the one at its front"
+            }
+           ],
+           "parts": [
+            {
+             "words": "National's",
+             "at": 28
+            }
+           ]
+          },
+          {
+           "words": "colt",
+           "at": 47,
+           "gives": "C"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A natural steeplechaser overtakes the young front-runner in the Grand National.",
+     "definitionFit": "A bronco is a wild or half-tamed mount of the American West."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "jumper"
+    }
    }
   },
   {
@@ -75,6 +248,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIGBUCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pile",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prominent",
+       "at": 0,
+       "gives": "BIG",
+       "note": "a prominent name in a field is a big one"
+      },
+      {
+       "words": "division of this country",
+       "at": 10,
+       "gives": "BUCKS",
+       "note": "Bucks is short for Buckinghamshire, a county of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stately home stands out in one part of the land.",
+     "walkthrough": "'Country pile' reads as a grand house, but 'this country' is Britain, the division is the county of Buckinghamshire, and 'pile' is money.",
+     "definitionFit": "To make a pile is slang for making a fortune, a great deal of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pile"
+    }
    }
   },
   {
@@ -88,6 +297,58 @@
    "clue": {
     "text": "Virgin train's beginning to block track",
     "enumeration": "6"
+   },
+   "solution": "CHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virgin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to block",
+       "at": 25,
+       "note": "to block something is to stand in the middle of it, so one part sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "track",
+       "at": 34,
+       "gives": "CHASE",
+       "note": "to track someone is to chase or pursue them"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 15,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "train's",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train run by Richard Branson's company is about to obstruct the railway line.",
+     "definitionFit": "As an adjective, virgin describes someone sexually pure or untouched."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Virgin"
+    }
    }
   },
   {
@@ -101,6 +362,69 @@
    "clue": {
     "text": "Car alarm protects limousine Ian's opening",
     "enumeration": "7"
+   },
+   "solution": "FERRARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "protects",
+         "at": 10,
+         "note": "what protects something surrounds it, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alarm",
+         "at": 4,
+         "gives": "FEAR",
+         "note": "alarm is sudden fear"
+        },
+        {
+         "words": "limousine",
+         "at": 19,
+         "gives": "RR",
+         "note": "RR stands for Rolls-Royce, a maker of luxury cars"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 35,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ian's",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anti-theft device guards the limo that Ian is trying to get into.",
+     "definitionFit": "The Italian firm's sports models make it an example of the vehicle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "alarm"
+    }
    }
   },
   {
@@ -114,6 +438,31 @@
    "clue": {
     "text": "Culinary device one's given to camp?",
     "enumeration": "6"
+   },
+   "solution": "MINCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Culinary device",
+      "at": 0,
+      "meaning": "a kitchen machine that cuts meat up very small"
+     },
+     {
+      "text": "one's given to camp?",
+      "at": 16,
+      "meaning": "someone inclined to be camp may walk in an affected way, with short dainty steps"
+     }
+    ],
+    "explanation": {
+     "surface": "A cooking gadget is handed to someone sleeping in a tent.",
+     "definitionFit": "A mincer grinds meat in the kitchen, and is also a person who walks with camp, affected steps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "camp"
+    }
    }
   },
   {
@@ -127,6 +476,52 @@
    "clue": {
     "text": "Man adapted the gin to become stronger",
     "enumeration": "8"
+   },
+   "solution": "HEIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "become stronger",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "adapted",
+         "at": 4,
+         "note": "to adapt something is to alter it, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the gin",
+         "at": 12,
+         "note": "taken as written, the six letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tinkered with the spirit to raise its alcohol level.",
+     "definitionFit": "When tension or feelings intensify they grow in strength, and both verbs describe that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gin"
+    }
    }
   },
   {
@@ -140,6 +535,63 @@
    "clue": {
     "text": "Present for daughter and other heirs — an English region",
     "enumeration": "13"
+   },
+   "solution": "HEREFORDSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an English region",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Present",
+       "at": 0,
+       "gives": "HERE",
+       "note": "someone present at a roll call is here"
+      },
+      {
+       "words": "for",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "daughter",
+       "at": 12,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "other",
+         "at": 25,
+         "note": "other means different, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heirs",
+         "at": 31,
+         "note": "taken as written, the five letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl and her fellow inheritors are being given a whole piece of England.",
+     "definitionFit": "The county lies in the west of England, on the border with Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
    }
   },
   {
@@ -159,6 +611,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEOMINOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stars",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "intermittently",
+         "at": 6,
+         "note": "something intermittent comes and goes, so letters are taken by turns"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sleep",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "old",
+       "at": 26,
+       "gives": "O"
+      },
+      {
+       "words": "insignificant",
+       "at": 31,
+       "gives": "MINOR",
+       "note": "something insignificant is minor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dozes fitfully beside faded, unimportant celebrities.",
+     "definitionFit": "This is a small northern constellation, the 'lesser lion', between the Great Bear and the zodiac's lion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stars"
+    }
    }
   },
   {
@@ -172,6 +674,70 @@
    "clue": {
     "text": "Restaurant cooked British, so cutting is hard",
     "enumeration": "6"
+   },
+   "solution": "BISTRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restaurant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 11,
+       "note": "cooking transforms the ingredients, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cutting",
+         "at": 30,
+         "note": "to cut something is to remove it, so some letters come out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "British, so",
+         "at": 18,
+         "note": "taken as written, before anything is removed"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "is",
+           "at": 38,
+           "note": "taken as written"
+          },
+          {
+           "words": "hard",
+           "at": 41,
+           "gives": "H",
+           "note": "H is the abbreviation for hard, as on pencils"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The eatery made UK dishes, so slicing the food is difficult.",
+     "walkthrough": "'cutting' takes out IS and H, leaving BRIT + SO, and 'cooked' rearranges those six letters.",
+     "definitionFit": "This is a small, informal, French-style place to eat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
    }
   },
   {
@@ -191,6 +757,71 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MEATLOAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big singer",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "arrests",
+       "at": 30,
+       "note": "to arrest is to seize and hold, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 21,
+         "note": "involved can mean complicated or tangled, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fame",
+         "at": 16,
+         "note": "taken as written, four letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stoned",
+         "at": 45,
+         "note": "someone stoned is out of order on drugs, and so are these letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lot",
+         "at": 38,
+         "note": "taken as written, four letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stardom for a huge vocalist meant being high and in trouble with the police.",
+     "walkthrough": "'arrests' is a verb: MEAF (FAME 'involved') holds ATLO (A LOT 'stoned').",
+     "definitionFit": "The stage name of the heavily built American rock vocalist behind 'Bat Out of Hell'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "arrests"
+    }
    }
   },
   {
@@ -204,6 +835,57 @@
    "clue": {
     "text": "Opposing sides in clash misjudge variable ball",
     "enumeration": "6"
+   },
+   "solution": "CHERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ball",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Opposing sides in",
+         "at": 0,
+         "note": "the sides of a word that face each other are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clash",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "misjudge",
+       "at": 24,
+       "gives": "ERR",
+       "note": "to misjudge is to err"
+      },
+      {
+       "words": "variable",
+       "at": 33,
+       "gives": "Y",
+       "note": "y is a common algebraic variable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two teams in a match both misread a delivery that bounces unpredictably.",
+     "definitionFit": "In cricket slang, the red leather one that is bowled goes by this fruit's name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "variable"
+    }
    }
   },
   {
@@ -223,6 +905,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ARTHURSSEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Camelot",
+      "at": 0,
+      "meaning": "the legendary court where the king of the Round Table had his base"
+     },
+     {
+      "text": "attraction in former home of Thunderball player?",
+      "at": 18,
+      "meaning": "Sean Connery, who played James Bond in Thunderball, grew up in Edinburgh, where visitors climb a famous hill"
+     }
+    ],
+    "spelling": "ARTHUR'S SEAT",
+    "explanation": {
+     "surface": "The lottery operator puts on an event where someone who plays its Thunderball game used to live.",
+     "walkthrough": "Camelot ran Britain's National Lottery and Thunderball is one of its games, but this is the king's court and the Bond film.",
+     "definitionFit": "Camelot was the king's seat of power; the hill of that name overlooks Edinburgh, where Sean Connery was born."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Camelot"
+    }
    }
   },
   {
@@ -236,6 +945,54 @@
    "clue": {
     "text": "That man's a giant, dropping his top on the fence",
     "enumeration": "8"
+   },
+   "solution": "HESITANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the fence",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "That man's",
+       "at": 0,
+       "gives": "HES",
+       "note": "'that man's' as 'that man is' gives he's"
+      },
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "dropping his top",
+         "at": 20,
+         "note": "in a down entry the top letter is the first, and dropping it sends it to the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a giant",
+         "at": 11,
+         "gives": "TITAN",
+         "note": "a titan is a giant, from Greek myth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge fellow lets his shirt fall over a garden fence.",
+     "walkthrough": "'dropping his top' moves the first T of TITAN to the bottom, making ITANT.",
+     "definitionFit": "Someone sitting on the fence is undecided and unwilling to commit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fence"
+    }
    }
   },
   {
@@ -247,8 +1004,69 @@
    },
    "length": 8,
    "clue": {
-    "text": "Seaman in Wales once caught leaves-delicious food",
+    "text": "Seaman in Wales once caught leaves delicious food",
     "enumeration": "8"
+   },
+   "solution": "AMBROSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delicious food",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 28,
+         "note": "what leaves goes away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wales once",
+         "at": 10,
+         "gives": "CAMBRIA",
+         "note": "Cambria is an old Latin name for Wales"
+        },
+        {
+         "words": "caught",
+         "at": 21,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        }
+       ]
+      },
+      {
+       "words": "Seaman",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is the abbreviation for ordinary seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor once seized in Wales abandons a tasty meal.",
+     "walkthrough": "C 'leaves' CAMBRIA, giving AMBRIA, and OS goes 'in' it. The usual seaman, AB, is a false start.",
+     "definitionFit": "In Greek myth it fed the gods, so the word is used for anything exquisite to eat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {
@@ -268,6 +1086,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROUGHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "live basically",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "retreat",
+       "at": 29,
+       "gives": "ROUT",
+       "note": "a rout is a disorderly retreat"
+      },
+      {
+       "words": "Three characters together",
+       "at": 0,
+       "gives": "GHI",
+       "note": "G, H and I are three neighbouring letters of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trio of people share a simple life in a secluded hideaway.",
+     "definitionFit": "Campers who do without ordinary comforts are said to do this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {
@@ -287,6 +1147,74 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GLUEEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "organ problem",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 33,
+       "note": "during means in the course of, so one part comes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treatment of",
+         "at": 40,
+         "note": "treating something changes it, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large",
+         "at": 53,
+         "note": "taken as written, the five letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Starts to",
+         "at": 0,
+         "note": "the starts of words are their first letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "undress",
+         "at": 10
+        },
+        {
+         "words": "embarrassingly",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient having an oversized organ seen to awkwardly begins taking clothes off.",
+     "walkthrough": "This is nothing to do with large organs: 'large' is only raw material, and 'treatment of' makes it GLEAR.",
+     "definitionFit": "A childhood condition in which sticky fluid collects in the middle part of the hearing organ."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -300,6 +1228,45 @@
    "clue": {
     "text": "Gangs have the latest shaving",
     "enumeration": "6"
+   },
+   "solution": "POSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gangs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the latest shaving",
+       "at": 11,
+       "note": "the latest is the last one, and shaving it means trimming it off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "have",
+       "at": 6,
+       "gives": "POSSESS",
+       "note": "to have something is to possess it"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Groups of thugs are sporting the newest razor cut.",
+     "definitionFit": "Bands of people, such as a sheriff's men or a youth's street crew, go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "latest"
+    }
    }
   },
   {
@@ -313,6 +1280,52 @@
    "clue": {
     "text": "Go away on vacation in Tenby distracted",
     "enumeration": "6"
+   },
+   "solution": "SCATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distracted",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go away",
+       "at": 0,
+       "gives": "SCAT",
+       "note": "'scat!' is an order to go away"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "on vacation in",
+         "at": 8,
+         "note": "to vacate is to empty out, so only the first and last letters remain"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tenby",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a seaside holiday in Wales with their mind elsewhere.",
+     "walkthrough": "Tenby is a Welsh seaside resort, so 'vacation' looks like a holiday; it means emptying the word, leaving TY.",
+     "definitionFit": "British slang for someone absent-minded and disorganised, whose attention wanders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vacation"
+    }
    }
   },
   {
@@ -326,6 +1339,69 @@
    "clue": {
     "text": "Elitist hosts start to watch everyone drink at party?",
     "enumeration": "8"
+   },
+   "solution": "SNOWBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink at party?",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "hosts",
+         "at": 8,
+         "note": "a host takes guests in, so one part takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Elitist",
+         "at": 0,
+         "gives": "SNOB",
+         "note": "an elitist who looks down on others is a snob"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "start to",
+           "at": 14,
+           "note": "the start of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "watch",
+           "at": 23
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "everyone",
+       "at": 29,
+       "gives": "ALL",
+       "note": "everyone is all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Posh people giving a party begin to eye up their guests' boozing.",
+     "definitionFit": "A cocktail of advocaat and lemonade, popular in Britain at Christmas gatherings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hosts"
+    }
    }
   },
   {
@@ -339,6 +1415,48 @@
    "clue": {
     "text": "Model pursues surgery to face",
     "enumeration": "6"
+   },
+   "solution": "OPPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to face",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursues",
+       "at": 6,
+       "note": "to pursue is to come after, so one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "surgery",
+       "at": 14,
+       "gives": "OP",
+       "note": "an op, short for operation, is a piece of surgery"
+      },
+      {
+       "words": "Model",
+       "at": 0,
+       "gives": "POSE",
+       "note": "to model for an artist is to pose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model wants a facelift.",
+     "definitionFit": "To face a rival team is to be set against it in a contest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -352,6 +1470,44 @@
    "clue": {
     "text": "Branagh as Tarzan? Some leave horrified",
     "enumeration": "6"
+   },
+   "solution": "AGHAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horrified",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some leave",
+       "at": 19,
+       "note": "if some of the letters leave, those that come out are the ones wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Branagh as Tarzan",
+       "at": 0,
+       "gives": "AGHAST",
+       "note": "the letters run across the ends of three neighbouring words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kenneth Branagh in a loincloth sends part of the audience fleeing the cinema in dismay.",
+     "walkthrough": "The definition is 'horrified' alone, an adjective; 'leave' belongs with 'Some', telling you that some letters come out.",
+     "definitionFit": "Both adjectives describe someone struck with shock and dread."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -365,6 +1521,66 @@
    "clue": {
     "text": "Dressed prim in tie? On the contrary",
     "enumeration": "8"
+   },
+   "solution": "IMPROPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressed prim in tie? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one part inside another, though which goes in which is still to be settled"
+      },
+      {
+       "text": "On the contrary",
+       "at": 21,
+       "note": "on the contrary turns the statement round, so what seems to be the outside goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Dressed",
+         "at": 0,
+         "note": "dressing something arranges it, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prim",
+         "at": 8,
+         "note": "taken as written, the four letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "tie",
+       "at": 16,
+       "gives": "ROPE",
+       "note": "to tie something up is to rope it"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Is this person in smart, proper clothes? Far from it.",
+     "walkthrough": "'On the contrary' swaps 'prim in tie' to tie in prim: ROPE goes 'in' IMPR (PRIM 'Dressed'). The whole clue also defines the answer.",
+     "definitionFit": "The opposite of being primly turned out in a tie is to be unseemly or indecorous."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Dressed"
+    }
    }
   },
   {
@@ -378,6 +1594,59 @@
    "clue": {
     "text": "Regularly snacked on bread, peanuts",
     "enumeration": "8"
+   },
+   "solution": "PITTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peanuts",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "a piece put on another is added to its end, so the first mentioned comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bread",
+       "at": 21,
+       "gives": "PITTA",
+       "note": "pitta is a flat Middle Eastern bread"
+      },
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "Regularly",
+         "at": 0,
+         "note": "regularly means at even intervals, so every other letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "snacked",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone often nibbled a loaf and some nuts.",
+     "walkthrough": "'on' puts NCE, the letters taken 'Regularly', after the bread.",
+     "definitionFit": "Being paid peanuts is slang for getting a tiny sum of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "peanuts"
+    }
    }
   },
   {
@@ -391,6 +1660,62 @@
    "clue": {
     "text": "Split hairs, selecting centre-piece of boozer's wine",
     "enumeration": "6"
+   },
+   "solution": "SHIRAZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Split",
+         "at": 0,
+         "note": "what is split is broken apart, so the letters are scattered and reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hairs",
+         "at": 6,
+         "note": "taken as written, the five letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "selecting centre-piece of",
+         "at": 13,
+         "note": "the centre-piece is the middle item, so pick the letter in the middle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boozer's",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fussy drinker quibbles over choosing the pub's showpiece bottle.",
+     "definitionFit": "A full-bodied red, also the name of its grape, known in France as Syrah."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Split"
+    }
    }
   }
  ]
