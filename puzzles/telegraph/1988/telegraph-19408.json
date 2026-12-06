@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "TOORDER",
+    "sure": 95,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "CABINET",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LUCERNE",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HITANDRUN",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "WHACK",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "RARER",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "PRIDE",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "ADDER",
+    "sure": 99,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "TRIMMER",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DIEHARD",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +93,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specifically",
+      "at": 0,
+      "meaning": "made as a customer particularly asked, like a bespoke suit"
+     },
+     {
+      "text": "where the aspiring monk is directed",
+      "at": 13,
+      "meaning": "someone hoping to become a monk heads for a religious community"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Goods made specifically for a customer are made to their instructions; a would-be monk is sent to a religious community such as the Benedictines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -48,6 +129,40 @@
    "clue": {
     "text": "Instructor finds a beverage expensive in France",
     "enumeration": "7"
+   },
+   "solution": "TEACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instructor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a beverage",
+       "at": 17,
+       "gives": "TEA",
+       "note": "tea is a drink"
+      },
+      {
+       "words": "expensive in France",
+       "at": 28,
+       "gives": "CHER",
+       "note": "cher is the French word for expensive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tutor on holiday abroad is stung by the price of a drink.",
+     "definitionFit": "Someone who gives lessons, at a school for instance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -61,6 +176,41 @@
    "clue": {
     "text": "He's lived for many years in a Cotswolds terrace",
     "enumeration": "7"
+   },
+   "solution": "OLDSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's lived for many years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 26,
+       "note": "what is wanted lies inside the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cotswolds terrace",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has long had a home in a row of houses in a pretty part of England.",
+     "walkthrough": "The surface reads as a man's long-standing address, but the definition stops at 'years': he has simply been alive a long time.",
+     "definitionFit": "An elderly person, informally, is one who has been alive a long time."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "lived"
+    }
    }
   },
   {
@@ -74,6 +224,59 @@
    "clue": {
     "text": "The devil of a public protest on the first of november",
     "enumeration": "5"
+   },
+   "solution": "DEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The devil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "in a down entry, one piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a public protest",
+       "at": 13,
+       "gives": "DEMO",
+       "note": "a demo, short for demonstration, is a public protest"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first of",
+         "at": 33,
+         "note": "only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "november",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was a tremendous street march at the start of a month.",
+     "walkthrough": "'The first of november' looks like a date, but it is only the letter N.",
+     "definitionFit": "An evil spirit, a fiend from hell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -93,6 +296,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RINGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make one call after another",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unscrupulous antique dealers",
+       "at": 0,
+       "gives": "RING",
+       "note": "a ring is a group of dealers who agree not to bid against each other at auction"
+      },
+      {
+       "words": "about",
+       "at": 29,
+       "gives": "ROUND",
+       "note": "round means about, as in walking about the town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooked traders are getting ready to phone a string of people.",
+     "walkthrough": "'About to' reads as 'on the point of', but 'about' stands alone and gives ROUND.",
+     "definitionFit": "British phrase for telephoning several people in turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -106,6 +345,28 @@
    "clue": {
     "text": "The government case",
     "enumeration": "7"
+   },
+   "solution": "CABINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The government",
+      "at": 0,
+      "meaning": "the group of senior ministers who run the country"
+     },
+     {
+      "text": "case",
+      "at": 15,
+      "meaning": "a piece of furniture for storing or showing things"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Britain's senior ministers form the first; a display case for china or curios is the second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -117,8 +378,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Stop firm acquiring half the capital England",
+    "text": "Stop firm acquiring half the capital of England",
     "enumeration": "5"
+   },
+   "solution": "COLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "firm acquiring",
+       "at": 5,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 20,
+         "note": "only three of the six letters are used, the opening ones"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the capital of England",
+         "at": 25,
+         "gives": "LONDON",
+         "note": "London is the capital of England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to prevent a company from buying up much of a city.",
+     "walkthrough": "'Stop' reads as an order to prevent something, but it is a punctuation mark. 'Half' keeps LON.",
+     "definitionFit": "A punctuation mark, as a full stop is, that makes the reader pause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
    }
   },
   {
@@ -132,6 +441,41 @@
    "clue": {
     "text": "Offer support to hospital areas in reverse",
     "enumeration": "9"
+   },
+   "solution": "BACKWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in reverse",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Offer support to",
+       "at": 0,
+       "gives": "BACK",
+       "note": "to back someone is to support them"
+      },
+      {
+       "words": "hospital areas",
+       "at": 17,
+       "gives": "WARDS",
+       "note": "wards are the rooms where hospital patients stay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone proposes helping failing parts of the health service.",
+     "definitionFit": "A car in this gear travels rear end first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -145,6 +489,59 @@
    "clue": {
     "text": "Leading men in Iran resolved to establish an unworldly state",
     "enumeration": "7"
+   },
+   "solution": "NIRVANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an unworldly state",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "resolved",
+         "at": 20,
+         "note": "sorted out or broken up afresh, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Iran",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "Leading men",
+       "at": 0,
+       "gives": "VAN",
+       "note": "the van, short for vanguard, is the troops at the front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Iran's rulers are determined to found a nation devoted to religion.",
+     "walkthrough": "'State' looks like a country, but it is a state of mind; 'resolved' makes NIRA, which is split by what is 'in' it.",
+     "definitionFit": "In Buddhism, the blissful release from all worldly desire and suffering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -158,6 +555,47 @@
    "clue": {
     "text": "Edward, being internally frail, got a twitch",
     "enumeration": "7"
+   },
+   "solution": "TWEAKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got a twitch",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being internally",
+       "at": 8,
+       "note": "one piece is to be found inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      },
+      {
+       "words": "frail",
+       "at": 25,
+       "gives": "WEAK",
+       "note": "weak means frail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a poor constitution developed a tic.",
+     "definitionFit": "A twitch is a sudden sharp pull, and something pulled that way has got one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -171,6 +609,52 @@
    "clue": {
     "text": "Unusually bad forecast requires guts",
     "enumeration": "7"
+   },
+   "solution": "ABDOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guts",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusually",
+         "at": 0,
+         "note": "not in the usual way, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "forecast",
+       "at": 14,
+       "gives": "OMEN",
+       "note": "an omen is a sign that foretells what is coming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grim weather outlook calls for courage.",
+     "walkthrough": "'Unusually' rearranges BAD into ABD. 'Guts' suggests courage, but it is the part of the body.",
+     "definitionFit": "Guts here are the belly, the part of the body below the chest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "guts"
+    }
    }
   },
   {
@@ -184,6 +668,28 @@
    "clue": {
     "text": "Fodder grown in Switzerland",
     "enumeration": "7"
+   },
+   "solution": "LUCERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fodder grown",
+      "at": 0,
+      "meaning": "a clover-like crop for feeding cattle, also known as alfalfa"
+     },
+     {
+      "text": "in Switzerland",
+      "at": 13,
+      "meaning": "a place to be found there, a lakeside city"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is the British name for alfalfa, a crop fed to livestock; the other is a Swiss lakeside city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -207,6 +713,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HITANDRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advice to the batsman",
+      "at": 0,
+      "meaning": "in cricket, what to do to score: strike the ball, then go to the other end"
+     },
+     {
+      "text": "a rapid attack",
+      "at": 33,
+      "meaning": "a raid that is over before anyone can respond"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cricket batsman scores by striking the ball and racing to the other wicket; a raid of this kind strikes and flees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -220,6 +748,28 @@
    "clue": {
     "text": "Attempt to strike",
     "enumeration": "5"
+   },
+   "solution": "WHACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attempt",
+      "at": 0,
+      "meaning": "a try or a go at something"
+     },
+     {
+      "text": "strike",
+      "at": 11,
+      "meaning": "to give a sharp blow"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To have a go at something is informally to take one of these; as a verb it means to hit hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -233,6 +783,28 @@
    "clue": {
     "text": "More red meat? It's not so common",
     "enumeration": "5"
+   },
+   "solution": "RARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More red meat?",
+      "at": 0,
+      "meaning": "a steak left redder in the middle is cooked for less time"
+     },
+     {
+      "text": "not so common",
+      "at": 20,
+      "meaning": "found less often"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Meat that is redder has been cooked less; things less often found are scarcer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -246,6 +818,49 @@
    "clue": {
     "text": "Mother goes after a despicable fellow to get Dutch port",
     "enumeration": "9"
+   },
+   "solution": "ROTTERDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dutch port",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes after",
+       "at": 7,
+       "note": "one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a despicable fellow",
+       "at": 18,
+       "gives": "ROTTER",
+       "note": "rotter is an old-fashioned British word for a nasty man"
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "DAM",
+       "note": "a dam is the mother of an animal, such as a foal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman chases a scoundrel to obtain wine from Holland.",
+     "walkthrough": "'Mother' comes first in the clue, but 'goes after' sends it to the end.",
+     "definitionFit": "A city in the Netherlands with Europe's largest harbour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -259,6 +874,40 @@
    "clue": {
     "text": "Junior workman proves to be deceitful",
     "enumeration": "9"
+   },
+   "solution": "UNDERHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deceitful",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Junior",
+       "at": 0,
+       "gives": "UNDER",
+       "note": "someone junior is under others in rank"
+      },
+      {
+       "words": "workman",
+       "at": 7,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a farm hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young tradesman turns out to be a liar.",
+     "definitionFit": "Sly, secretive dealings, meant to mislead, are described this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -272,6 +921,42 @@
    "clue": {
     "text": "Rush to get on the panel",
     "enumeration": "9"
+   },
+   "solution": "DASHBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the panel",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rush",
+       "at": 0,
+       "gives": "DASH",
+       "note": "to dash is to rush"
+      },
+      {
+       "words": "get on",
+       "at": 8,
+       "gives": "BOARD",
+       "note": "to board a train or ship is to get on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are scrambling for a place on a committee or quiz team.",
+     "walkthrough": "The panel looks like a group of people, but it is found in a car; 'get on' is taken as one phrase.",
+     "definitionFit": "The part of a car in front of the driver, holding the dials and controls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "panel"
+    }
    }
   },
   {
@@ -285,6 +970,52 @@
    "clue": {
     "text": "Old German poorly suited to heights",
     "enumeration": "9"
+   },
+   "solution": "ALTITUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heights",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old German",
+       "at": 0,
+       "gives": "ALT",
+       "note": "alt is the German word for old"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poorly",
+         "at": 11,
+         "note": "done badly, so the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suited",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man from Germany does not cope with high places.",
+     "walkthrough": "'Old German' is not a person but the German word for 'old'. 'Poorly' rearranges SUITED into ITUDES.",
+     "definitionFit": "Elevations above sea level, as an aircraft's instruments give them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -298,6 +1029,47 @@
    "clue": {
     "text": "Stop after snake is found on the road",
     "enumeration": "7"
+   },
+   "solution": "ASPHALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found on the road",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 5,
+       "note": "one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snake",
+       "at": 11,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake"
+      },
+      {
+       "words": "Stop",
+       "at": 0,
+       "gives": "HALT",
+       "note": "to halt is to stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver pulls up on discovering a serpent in the way.",
+     "definitionFit": "The black tarry material that roads are surfaced with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +1083,53 @@
    "clue": {
     "text": "Tour oil-refinery in North Africa",
     "enumeration": "7"
+   },
+   "solution": "TRIPOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in North Africa",
+      "at": 18,
+      "note": "this names where the place is to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tour",
+       "at": 0,
+       "gives": "TRIP",
+       "note": "a trip is a tour"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "refinery",
+         "at": 9,
+         "note": "a refinery processes its raw material into something new, so the letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors look round a petroleum plant in somewhere like Algeria.",
+     "walkthrough": "'Refinery' rearranges OIL into OLI.",
+     "definitionFit": "The capital of Libya, which lies on the Mediterranean coast."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "refinery"
+    }
    }
   },
   {
@@ -324,6 +1143,45 @@
    "clue": {
     "text": "The way a politician makes an impression",
     "enumeration": "5"
+   },
+   "solution": "STAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an impression",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The way",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is short for street, a way through town"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "politician",
+       "at": 10,
+       "gives": "MP",
+       "note": "an MP is a member of parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public figure's manner wins people over.",
+     "definitionFit": "The mark pressed on paper or metal by a die or an inked block."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -337,6 +1195,57 @@
    "clue": {
     "text": "The state in which a graduate joins a scientific research area",
     "enumeration": "7"
+   },
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 30,
+       "note": "the pieces are put side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 36
+      },
+      {
+       "words": "scientific research area",
+       "at": 38,
+       "gives": "LAB",
+       "note": "a lab, short for laboratory, is where scientists work"
+      },
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "graduate",
+       "at": 21,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, someone with a degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fresh from university takes a job in a science park.",
+     "walkthrough": "The graduate comes first in the clue but 'joins' the research area, so it goes at the end.",
+     "definitionFit": "One of the fifty in America, in the Deep South, with Montgomery as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -350,6 +1259,35 @@
    "clue": {
     "text": "Have a prior inclination to indulge in make-believe?",
     "enumeration": "7"
+   },
+   "solution": "PRETEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indulge in make-believe?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PRE TEND",
+     "parts": [
+      {
+       "words": "Have a prior inclination",
+       "at": 0,
+       "note": "a prefix meaning beforehand joins a verb meaning to be inclined"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is already disposed to live in a fantasy.",
+     "definitionFit": "To act as though something imaginary were real, as children do in play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -363,6 +1301,28 @@
    "clue": {
     "text": "Arrogance that belongs to the king of the jungle?",
     "enumeration": "5"
+   },
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrogance",
+      "at": 0,
+      "meaning": "too high an opinion of oneself"
+     },
+     {
+      "text": "that belongs to the king of the jungle?",
+      "at": 10,
+      "meaning": "the king of the jungle is the lion, and this is its family group"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Conceit is one of the seven deadly sins under this name; a lion's family group has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -376,6 +1336,58 @@
    "clue": {
     "text": "Judge a little speed to be about right",
     "enumeration": "9"
+   },
+   "solution": "ARBITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to be about",
+         "at": 21,
+         "note": "to be about something is to surround it, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a little",
+         "at": 6,
+         "gives": "ABIT",
+         "note": "a bit means a little"
+        },
+        {
+         "words": "right",
+         "at": 33,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "speed",
+       "at": 15,
+       "gives": "RATE",
+       "note": "a rate is how fast something goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reckons that going slightly fast is fine.",
+     "definitionFit": "To settle a dispute between two sides, as a referee or tribunal does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -389,6 +1401,30 @@
    "clue": {
     "text": "Summer provides something of ophiological interest",
     "enumeration": "5"
+   },
+   "solution": "ADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summer",
+      "at": 0,
+      "meaning": "one who does sums, not the season"
+     },
+     {
+      "text": "something of ophiological interest",
+      "at": 16,
+      "meaning": "ophiology is the study of snakes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone totting up figures does this job; ophiologists study snakes, such as the venomous British one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Summer"
+    }
    }
   },
   {
@@ -402,6 +1438,41 @@
    "clue": {
     "text": "Time to relax, kid",
     "enumeration": "5"
+   },
+   "solution": "TEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kid",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "T"
+      },
+      {
+       "words": "to relax",
+       "at": 5,
+       "gives": "EASE",
+       "note": "to ease is to relax or slacken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster is told to take a break.",
+     "walkthrough": "'Kid' looks like a child being spoken to, but it is a verb.",
+     "definitionFit": "To kid someone is to make playful fun of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kid"
+    }
    }
   },
   {
@@ -413,8 +1484,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Steered clear of video nasty with commercialinvestment",
+    "text": "Steered clear of video nasty with commercial investment",
     "enumeration": "7"
+   },
+   "solution": "AVOIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steered clear of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "investment",
+       "at": 45,
+       "note": "to invest can mean to surround, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commercial",
+       "at": 34,
+       "gives": "AD",
+       "note": "an ad is a commercial"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nasty",
+         "at": 23,
+         "note": "unpleasant or in a bad state, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "video",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kept away from a gory film backed by business money.",
+     "walkthrough": "A video nasty was a 1980s British name for a gory horror tape; here 'nasty' only signals the jumbling, and 'investment' is a wrapping rather than money.",
+     "definitionFit": "Dodged or kept away from something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nasty"
+    }
    }
   },
   {
@@ -438,6 +1562,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ATAPACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how quickly he may dance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "dancing",
+       "at": 2,
+       "gives": "TAP",
+       "note": "tap is a style of dancing with metal-tipped shoes"
+      },
+      {
+       "words": "champion",
+       "at": 10,
+       "gives": "ACE",
+       "note": "an ace is a top performer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ballroom winner is remarkable for the speed of their footwork.",
+     "definitionFit": "Going fast, at some speed, is how a brisk dancer would move."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -451,6 +1613,29 @@
    "clue": {
     "text": "Halifax is comparatively tidy",
     "enumeration": "7"
+   },
+   "solution": "TRIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Halifax",
+      "at": 0,
+      "meaning": "the Marquess of Halifax, a 17th-century English statesman nicknamed for shifting between parties"
+     },
+     {
+      "text": "comparatively tidy",
+      "at": 11,
+      "meaning": "the comparative form of a word for neat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "George Savile, Marquess of Halifax, was nicknamed this for steering between parties; the comparative of a word for neat matches too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Halifax"
+    }
    }
   },
   {
@@ -470,6 +1655,28 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DIEHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reactionary",
+      "at": 0,
+      "meaning": "someone who stubbornly resists change"
+     },
+     {
+      "text": "make a painful exit",
+      "at": 18,
+      "meaning": "to depart this life with a struggle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A stubborn opponent of change is one; read as two words, it is to perish with a struggle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
