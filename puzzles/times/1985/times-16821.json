@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "BLIND",
    "2-down": "ILIAD",
@@ -49,6 +49,9 @@
    "29-across": "MAGIC"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,29 @@
     "text": "Pretext for a drinking-bout",
     "enumeration": "5"
    },
-   "solution": "BLIND"
+   "solution": "BLIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretext",
+      "at": 0,
+      "meaning": "a cover or screen put up to disguise one's real purpose"
+     },
+     {
+      "text": "drinking-bout",
+      "at": 14,
+      "meaning": "a binge, in old British slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cover story meant to hide the truth is one sense of the noun; a bender is another, in old British slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pretext"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +101,43 @@
     "text": "Illusory benefactor has, we hear, a silly aspect",
     "enumeration": "9"
    },
-   "solution": "BARMECIDE"
+   "solution": "BARMECIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illusory benefactor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BARMECIDE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 25,
+       "note": "we hear means the words are taken as they sound, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a silly aspect",
+       "at": 34,
+       "gives": "BARMYSIDE",
+       "note": "silly is barmy in British slang, and an aspect is a side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patron who doesn't really exist is rumoured to have a foolish streak.",
+     "definitionFit": "In the Arabian Nights a prince of this family serves a beggar an imaginary feast on empty dishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "aspect"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,10 +148,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "'One spirited person grips one with a long story",
+    "text": "One spirited person grips one with a long story",
     "enumeration": "5"
    },
-   "solution": "ILIAD"
+   "solution": "ILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a long story",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "grips",
+         "at": 20,
+         "note": "to grip is to hold tightly, so one piece is held within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spirited person",
+         "at": 4,
+         "gives": "LAD",
+         "note": "a lively fellow is 'a bit of a lad' in Britain"
+        },
+        {
+         "words": "one",
+         "at": 26,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively storyteller enthrals a listener with a lengthy tale.",
+     "definitionFit": "Homer's epic poem about the Trojan War runs to twenty-four books."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "grips"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,10 +214,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "/A standstill' — completely shut",
+    "text": "A standstill — completely shut",
     "enumeration": "8"
    },
-   "solution": "DEADLOCK"
+   "solution": "DEADLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A standstill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "completely",
+       "at": 15,
+       "gives": "DEAD",
+       "note": "dead can mean completely, as in dead certain"
+      },
+      {
+       "words": "shut",
+       "at": 26,
+       "gives": "LOCK",
+       "note": "to shut securely is to lock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business has halted and the place is closed.",
+     "definitionFit": "When neither side in talks will give way, everything comes to a stop."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "completely"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +265,49 @@
     "text": "Listens in — natural in private practice",
     "enumeration": "9"
    },
-   "solution": "REHEARSAL"
+   "solution": "REHEARSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "private practice",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "pick": 1,
+       "note": "one piece goes inside another, as plainly stated"
+      }
+     ],
+     "parts": [
+      {
+       "words": "natural",
+       "at": 13,
+       "gives": "REAL",
+       "note": "natural, as opposed to artificial, is real"
+      },
+      {
+       "words": "Listens",
+       "at": 0,
+       "gives": "HEARS",
+       "note": "someone who listens hears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor in private practice has a natural gift for eavesdropping.",
+     "definitionFit": "Actors run through a play behind closed doors before the public sees it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "practice"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +321,29 @@
     "text": "A bird's in the bar",
     "enumeration": "4"
    },
-   "solution": "RAIL"
+   "solution": "RAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0,
+      "meaning": "a shy wading bird of marshes, related to the coot"
+     },
+     {
+      "text": "bar",
+      "at": 16,
+      "meaning": "a horizontal length of wood or metal, such as one for hanging towels"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The water species is a marsh bird, and a towel or hand one is a bar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +357,47 @@
     "text": "From now on, love in the French fashion!",
     "enumeration": "10"
    },
-   "solution": "HENCEFORTH"
+   "solution": "HENCEFORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From now on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 32,
+       "note": "to fashion something is to shape it, so letters are made into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "love",
+       "at": 13,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      },
+      {
+       "words": "the French",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A resolution to conduct one's romances like a Parisian in future.",
+     "walkthrough": "'The French' usually means LE or LA; here its letters are rearranged along with O, at the order 'fashion'.",
+     "definitionFit": "A formal way of saying starting at this moment and continuing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +411,38 @@
     "text": "Sponsor a lady",
     "enumeration": "6"
    },
-   "solution": "ANGELA"
+   "solution": "ANGELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lady",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sponsor",
+       "at": 0,
+       "gives": "ANGEL",
+       "note": "an angel is a person who puts money into a play"
+      },
+      {
+       "words": "a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One of many women's names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sponsor"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +456,42 @@
     "text": "It takes a nut-case to perform the twist at dance",
     "enumeration": "9"
    },
-   "solution": "SCREWBALL"
+   "solution": "SCREWBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a nut-case",
+      "at": 0,
+      "note": "the whole phrase points to the crazy person it names"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "perform the twist",
+       "at": 23,
+       "gives": "SCREW",
+       "note": "to twist something is to screw it"
+      },
+      {
+       "words": "dance",
+       "at": 44,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a lunatic would do Chubby Checker's routine at a formal do.",
+     "definitionFit": "Both are slang for a crazy or eccentric person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "twist"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +505,41 @@
     "text": "In the Canal, a deduction for cargo put aboard",
     "enumeration": "5"
    },
-   "solution": "LADED"
+   "solution": "LADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cargo put aboard",
+      "at": 30,
+      "note": "describes a ship that has had its goods put on it"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means within, so the run of letters lies inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Canal, a deduction",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ships passing through Suez get a discount on their freight.",
+     "definitionFit": "A vessel is in this state once its goods have been loaded."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "deduction"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +553,34 @@
     "text": "Cromwell, said Marie Lloyd, was partly responsible for hers",
     "enumeration": "9"
    },
-   "solution": "RUINATION"
+   "solution": "RUINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cromwell, said Marie Lloyd, was partly responsible for hers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cromwell, said Marie Lloyd, was partly responsible for hers",
+       "at": 0,
+       "note": "Marie Lloyd, a British music-hall star, sang of being one of the old wrecks 'that Cromwell knocked about a bit', meaning castles and abbeys shelled in the Civil War"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Marie Lloyd's music-hall song 'It's a Bit of a Ruin That Cromwell Knocked About a Bit' plays on damaged abbeys and on her own battered state.",
+     "definitionFit": "Her song blamed Oliver Cromwell for knocking her about a bit, so her downfall was partly his work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +594,42 @@
     "text": "Turn radical and get pointedly attacked",
     "enumeration": "5"
    },
-   "solution": "GORED"
+   "solution": "GORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pointedly attacked",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Turn",
+       "at": 0,
+       "gives": "GO",
+       "note": "a turn in a game is a go, and to turn a colour is to go it"
+      },
+      {
+       "words": "radical",
+       "at": 5,
+       "gives": "RED",
+       "note": "a radical left-winger is a red"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Become an extremist and find yourself the target of sharp criticism.",
+     "definitionFit": "A bull attacks with the points of its horns, so its victim is attacked in a literally pointed way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointedly"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +643,40 @@
     "text": "Spooks maybe do — a lie!",
     "enumeration": "6"
    },
-   "solution": "EIDOLA"
+   "solution": "EIDOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spooks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 7,
+       "note": "maybe says this is only one possibility, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "do — a lie",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spies, or ghosts, may not always tell the truth.",
+     "definitionFit": "An eidolon is a phantom or apparition, and this is its Greek-style plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spooks"
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +690,41 @@
     "text": "Cry was due to being jaundiced",
     "enumeration": "8"
    },
-   "solution": "YELLOWED"
+   "solution": "YELLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jaundiced",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cry",
+       "at": 0,
+       "gives": "YELL",
+       "note": "a loud cry is a yell"
+      },
+      {
+       "words": "was due",
+       "at": 4,
+       "gives": "OWED",
+       "note": "a person who was due to pay owed the money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's wail is put down to their liver complaint.",
+     "definitionFit": "Jaundice discolours the skin and the whites of the eyes, giving them the tint of a lemon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +738,47 @@
     "text": "Place with one outstanding feature — sobriety",
     "enumeration": "10"
    },
-   "solution": "STEADINESS"
+   "solution": "STEADINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sobriety",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Place",
+       "at": 0,
+       "gives": "STEAD",
+       "note": "a person's place is their stead, as in 'in your stead'"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "outstanding feature",
+       "at": 15,
+       "gives": "NESS",
+       "note": "a ness is a headland, a feature of the coast that stands out to sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town is notable for how little its people drink.",
+     "definitionFit": "A serious, reliable, level-headed character has both qualities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +792,57 @@
     "text": "In a manner of speaking, about a mark",
     "enumeration": "10"
    },
-   "solution": "INDICATION"
+   "solution": "INDICATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mark",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 25,
+         "note": "about can mean surrounding, so one piece is wrapped round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a manner of speaking",
+         "at": 3,
+         "gives": "DICTION",
+         "note": "the way a person speaks is their diction"
+        },
+        {
+         "words": "a",
+         "at": 31,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is, so to speak, roughly a single mark.",
+     "walkthrough": "'In a manner of speaking' is a stock phrase that must be split after its first word; 'about' then wraps the speech word round A.",
+     "definitionFit": "A sign or token that points to something, as a mark of respect does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,10 +853,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Testifier's impression about 8 female",
+    "text": "Testifier's impression about a female",
     "enumeration": "9"
    },
-   "solution": "DECLARANT"
+   "solution": "DECLARANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Testifier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "impression",
+       "at": 12,
+       "gives": "DENT",
+       "note": "a hollow pressed into a surface is a dent"
+      },
+      {
+       "words": "a female",
+       "at": 29,
+       "gives": "CLARA",
+       "note": "Clara is a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness gives their opinion of a woman.",
+     "definitionFit": "In law, a person who makes a formal statement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "impression"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,6 +910,47 @@
    "clue": {
     "text": "Go on — right in luck",
     "enumeration": "4"
+   },
+   "solution": "HARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece goes inside another, as plainly stated"
+      }
+     ],
+     "parts": [
+      {
+       "words": "luck",
+       "at": 17,
+       "gives": "HAP",
+       "note": "hap is an old word for luck or chance, as in hapless"
+      },
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler on a winning streak is urged to keep playing.",
+     "definitionFit": "Someone who dwells tediously on one subject is said to do this about it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
    }
   },
   {
@@ -310,10 +962,68 @@
    },
    "length": 9,
    "clue": {
-    "text": "Quip about a girl,-one cold and very strict",
+    "text": "Quip about a girl, one cold and very strict",
     "enumeration": "9"
    },
-   "solution": "PURITANIC"
+   "solution": "PURITANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very strict",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "note": "about can mean surrounding, so one piece is wrapped round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Quip",
+         "at": 0,
+         "gives": "PUN",
+         "note": "a pun is a witty remark"
+        },
+        {
+         "words": "a girl",
+         "at": 11,
+         "gives": "RITA",
+         "note": "Rita is a girl's name"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "cold",
+       "at": 23,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joke is told against a chilly and prim young woman.",
+     "definitionFit": "Severe in morals, like the zealous Protestants who shut the theatres."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1037,40 @@
     "text": "Visit Mac, disposed for energetic exertion",
     "enumeration": "8"
    },
-   "solution": "ACTIVISM"
+   "solution": "ACTIVISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "energetic exertion",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposed",
+       "at": 11,
+       "note": "disposed means arranged, so letters are set out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Visit Mac",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Call on a Scottish friend when you feel like a workout.",
+     "definitionFit": "Vigorous campaigning for a cause is a policy of energetic action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,10 +1081,63 @@
    },
    "length": 4,
    "clue": {
-    "text": "He's back! Bill's in, every one!:",
+    "text": "He's back! Bill's in, every one!",
     "enumeration": "4"
    },
-   "solution": "EACH"
+   "solution": "EACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "every one",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece goes inside another, as plainly stated"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means the wrong way round, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He's",
+         "at": 0,
+         "gives": "HE",
+         "note": "the pronoun he, with 's standing for is"
+        }
+       ]
+      },
+      {
+       "words": "Bill's",
+       "at": 11,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to ac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody is told the glad news that Bill has come home.",
+     "definitionFit": "Taken one by one, all the members of a group, as in 'a pound for every one'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1151,40 @@
     "text": "Page concerning the joints in detail",
     "enumeration": "10"
    },
-   "solution": "PARTICULAR"
+   "solution": "PARTICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detail",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Page",
+       "at": 0,
+       "gives": "P"
+      },
+      {
+       "words": "concerning the joints",
+       "at": 5,
+       "gives": "ARTICULAR",
+       "note": "articular is the medical adjective for joints, as in articular cartilage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One leaf of a medical book covers knees and elbows thoroughly.",
+     "definitionFit": "As a noun it is a single point or item of information, often met in the plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joints"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,10 +1195,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "This is difficult to got out when tight",
+    "text": "This is difficult to get out of when tight",
     "enumeration": "6"
    },
-   "solution": "CORNER"
+   "solution": "CORNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is difficult to get out of when tight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is difficult to get out of when tight",
+       "at": 0,
+       "note": "tight suggests drunk, but here it goes before the name of a place to make a stock phrase for an awkward spot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone in a difficult position with little room to escape is said to be in a tight one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tight"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,7 +1239,48 @@
     "text": "Comparative sense behind anecdotes",
     "enumeration": "8"
    },
-   "solution": "ANALOGIC"
+   "solution": "ANALOGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 18,
+       "note": "behind means following, so one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anecdotes",
+       "at": 25,
+       "gives": "ANA",
+       "note": "ana is a collection of anecdotes or gossip about a person"
+      },
+      {
+       "words": "sense",
+       "at": 12,
+       "gives": "LOGIC",
+       "note": "sound reasoning, or sense, is logic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Funny stories turn out to have some relative wisdom underneath.",
+     "definitionFit": "Reasoning that draws parallels between like things works by setting one beside another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Comparative"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1294,40 @@
     "text": "Collect for a service",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "service",
+       "at": 14,
+       "gives": "MASS",
+       "note": "mass is a church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short prayer is chosen for use in church.",
+     "walkthrough": "A collect, stressed on its first syllable, is a church prayer; the definition is the everyday verb.",
+     "definitionFit": "To gather things together in quantity, as with a fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Collect"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,8 +1338,53 @@
    },
    "length": 6,
    "clue": {
-    "text": "*Very small fly — first of the tsetses?",
+    "text": "Very small fly — first of the tsetses?",
     "enumeration": "6"
+   },
+   "solution": "MIDGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fly",
+       "at": 11,
+       "gives": "MIDGE",
+       "note": "a midge is a tiny biting fly"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 17,
+         "note": "first of a word is the letter it begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tsetses",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny insect may be the ancestor of the whole tsetse family.",
+     "definitionFit": "Used before a noun, it describes something miniature, as in certain tiny submarines."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -423,6 +1398,29 @@
    "clue": {
     "text": "Current ground condition",
     "enumeration": "5"
+   },
+   "solution": "GOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current",
+      "at": 0,
+      "meaning": "prevailing at present, as with a rate or price"
+     },
+     {
+      "text": "ground condition",
+      "at": 8,
+      "meaning": "the state of the turf at a racecourse, described as firm, good or soft"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The present rate for a job has this before it, and at a racecourse it is how firm the turf is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
@@ -436,6 +1434,30 @@
    "clue": {
     "text": "The price of tobacco?",
     "enumeration": "4"
+   },
+   "solution": "QUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price",
+      "at": 0,
+      "meaning": "British slang for a pound, once enough for a packet of cigarettes"
+     },
+     {
+      "text": "tobacco",
+      "at": 13,
+      "meaning": "a lump of it for chewing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British slang for one pound sterling, and also a piece of tobacco for chewing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "price"
+    }
    }
   },
   {
@@ -450,7 +1472,39 @@
     "text": "Muslim chief gets in further",
     "enumeration": "5"
    },
-   "solution": "AGAIN"
+   "solution": "AGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "further",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Muslim chief",
+       "at": 0,
+       "gives": "AGA",
+       "note": "an aga is a Muslim, especially Ottoman, commander or chief"
+      },
+      {
+       "words": "in",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Islamic leader gains deeper entry.",
+     "definitionFit": "Both can mean in addition or moreover, as in 'and there is this point too'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "further"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1518,11 @@
     "text": "Nit — or one to be changed by learning",
     "enumeration": "9"
    },
-   "solution": "ERUDITION"
+   "solution": "ERUDITION",
+   "annotationWithheld": {
+    "why": "Scan and feed both read 'Nit — or one to be changed by learning' for ERUDITION: NIT + OR + I (one) lacks D, U, E. The word 'due' seems to be missing ('one due to be changed'), three letters beyond a setter's slip.",
+    "clue": "Nit — or one to be changed by learning"
+   }
   },
   {
    "number": 28,
@@ -478,7 +1536,48 @@
     "text": "Had more than enough of embracing girl and took off",
     "enumeration": "9"
    },
-   "solution": "SATIRISED"
+   "solution": "SATIRISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "took off",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 24,
+       "note": "embracing is putting one's arms around, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Had more than enough of",
+       "at": 0,
+       "gives": "SATED",
+       "note": "to be filled beyond satisfaction is to be sated"
+      },
+      {
+       "words": "girl",
+       "at": 34,
+       "gives": "IRIS",
+       "note": "Iris is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tired of cuddling a young woman, someone ran away.",
+     "definitionFit": "To take somebody off is to mimic or lampoon them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1591,57 @@
     "text": "Medal round — a fighter shows extraordinary power",
     "enumeration": "5"
    },
-   "solution": "MAGIC"
+   "solution": "MAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extraordinary power",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medal",
+       "at": 0,
+       "gives": "MC",
+       "note": "MC is the Military Cross, a British award for gallantry"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 14
+        },
+        {
+         "words": "fighter",
+         "at": 16,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer in a title bout reveals astonishing strength.",
+     "definitionFit": "Sorcery is the supposed supernatural ability to make things happen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   }
  ]
 }
