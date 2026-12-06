@@ -342,6 +342,8 @@ def answer_typos(puzzle, raw, fill, sources=None):
         key = f"{puzzle['id']}/{eid}"
         served = (rows[key][0] if key in rows else answer_typo.letters(printed.get(eid))
                   or blog_served(filled, eid, fixed, sources))
+        if served == fixed:   # corrected already (a re-solve repeating its claim): nothing to file
+            continue
         found = answer_typo.judge(filled, eid, claims[eid], served, fixes)
         problems += [f"{eid}: answerTypo {p}" for p in found]
         if not found:
