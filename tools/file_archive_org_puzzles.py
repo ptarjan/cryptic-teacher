@@ -7455,6 +7455,8 @@ def scan_anywhere(d):
     found = ft_sol_run_on(d, found)
     # A Gale Telegraph page whose "SOLUTION No. N" heading has the next column's words run on after it (TELE_SOL_RUN_ON).
     found = tele_sol_run_on(d, found)
+    # An archive.org FT page whose solution heading its own text has with "Puzzle" misspelt or a digit torn (FT_SOL_DJVU).
+    found = ft_sol_djvu(d, found)
     # Still none on a page of a Gale paper: the title bands round each ruled lattice block (LATTICE_READ; a Gale FT's through ft_tolerant_lines).
     found = lattice_titled(d, found)
     # Still none on a Gale FT or Telegraph page: its one clue block in the cached whole-page reads, numbered by its date (GALE_CLUE_DATED).
@@ -9570,6 +9572,62 @@ def tele_sol_run_on(d, found):
     if found.get("failed") or paper_of(d) is not GALE_TELEGRAPH or not found.get("puzzles"):
         return found
     return run_on_added(d, found, TELE_SOL_RUN_ON, tele_run_on_solutions)
+
+
+#: FT_SOL_DJVU: the stamp of an archive.org FT scan ft_sol_djvu looked over: its FT_SOL_DJVU rescan is done.
+FT_SOL_DJVU = "ftSolDjvu"
+#: How far (pixels) from a loose heading's top a solution read by ft_headings stands for the same heading.
+FT_SOL_SAME_ROW = 40
+
+
+def ft_djvu_solutions(lines, titles, weekday):
+    """[(number, box)] of each solution heading in `lines` (an archive.org FT leaf's text lines) that the generic
+    solution_at reads (a misspelt word or "Puzzle": "Solution to Puz/lc No. 5,039", "Solution to Punk No. 5,957"; a number
+    torn or specked: "No. 2^05", "No. &176", "No. 3,254" for 5,254, which solution_number repairs to the one number the page's
+    titles imply) as a number FT_SOL_DAYS' day before a title (any other weekday: FT_RUN_ON_LAGS before one), the box
+    FT_SOLUTION_SPAN wide as ft_headings'."""
+    expected = {t - lag for t in titles for lag in ((1,) if weekday in FT_SOL_DAYS else FT_RUN_ON_LAGS)}
+    found = []
+    for ws in lines:
+        k = 0
+        while k < len(ws):
+            end = solution_at(ws, k, expected)
+            if end is None:
+                k += 1
+                continue
+            n, j = end
+            found.append((n, centred(box_of(ws[k:j + 1]), FT_SOLUTION_SPAN)))
+            k = j + 1
+    return found
+
+
+def ft_sol_djvu(d, found):
+    """Scan `found` of edition directory `d` with the solution headings ft_djvu_solutions reads in the leaf's own archive.org
+    text added to its solutions, where it is an archive.org FT edition whose scan titled a puzzle and the number is not
+    among its solutions already (12-06 gap audit, FT 1970s-80s weekday puzzles lacking answers: of 21 sampled with a host
+    edition, 8 had the heading in the text with "Puzzle" misspelt or a digit torn, ft_headings' FT_SOLUTION taking neither,
+    and 3 had a heading kept under a wrong number: 3,254 for 5,254). A solution the scan read at the same place under a
+    number no title implies is replaced by the repaired one. The grid is read from the heading's box and checked against the
+    puzzle's blocks, lengths and crossings before an answer files. Stamped FT_SOL_DJVU. Outside scan()."""
+    if found.get("failed") or paper_of(d) is not FT or not found.get("puzzles"):
+        return found
+    try:
+        day = datetime.date.fromisoformat(found["date"])
+        text = leaf_lines(d / "djvu.xml.gz", {p["leaf"] for p in found["puzzles"]})
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
+        return found
+    have = {x["number"] for x in found.get("solutions") or ()}
+    solutions = list(found.get("solutions") or ())
+    for leaf in sorted(text):
+        titles = [p["number"] for p in found["puzzles"] if p["leaf"] == leaf]
+        for n, box in ft_djvu_solutions(text[leaf], titles, day.weekday()):
+            if n in have:
+                continue
+            have.add(n)
+            solutions = [x for x in solutions if not (x["leaf"] == leaf and abs(x["box"][1] - box[1]) <= FT_SOL_SAME_ROW
+                                                      and x["number"] not in {t - lag for t in titles for lag in FT_RUN_ON_LAGS})]
+            solutions.append({"number": n, "leaf": leaf, "box": list(box)})
+    return {**found, FT_SOL_DJVU: True, "solutions": solutions}
 
 
 #: FT_LATTICE: a Gale FT page printing its crossword as a small block among full newspaper columns (a Saturday's prize puzzle: 1984-09-08,
