@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,28 @@
     "text": "Beat the unbeatable",
     "enumeration": "4"
    },
-   "solution": "BEST"
+   "solution": "BEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0,
+      "meaning": "a verb here: to defeat or get the better of someone"
+     },
+     {
+      "text": "the unbeatable",
+      "at": 5,
+      "meaning": "whatever nothing else can surpass, the top of the class"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to defeat a rival; as a noun, it is whatever cannot be surpassed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -41,10 +65,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Certainly anythingbut a square dance",
+    "text": "Certainly anything but a square dance",
     "enumeration": "4"
    },
-   "solution": "BALL"
+   "solution": "BALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly anything but a square",
+      "at": 0,
+      "meaning": "something thoroughly round, with no corners at all"
+     },
+     {
+      "text": "dance",
+      "at": 32,
+      "meaning": "a grand formal evening of waltzing and the like"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A round object is as far from square as a shape can be, and a formal social event is the other sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +105,40 @@
     "text": "At work, presumably as a steeplejack",
     "enumeration": "4"
    },
-   "solution": "ATOP"
+   "solution": "ATOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "presumably as a steeplejack",
+      "at": 9,
+      "note": "a steeplejack repairs church spires and tall chimneys, so this says where such a person would be"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At",
+       "at": 0
+      },
+      {
+       "words": "work",
+       "at": 3,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is busy on the job, probably mending a church spire.",
+     "definitionFit": "Someone repairing a spire is on the very highest point of the building."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +152,50 @@
     "text": "After experimentation, got stuck into the food with a will",
     "enumeration": "7"
    },
-   "solution": "TESTATE"
+   "solution": "TESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a will",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one part comes later than the other, fixing their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "experimentation",
+       "at": 6,
+       "gives": "TEST",
+       "note": "experimentation is trying things out, which is to test"
+      },
+      {
+       "words": "got stuck into the food",
+       "at": 23,
+       "gives": "ATE",
+       "note": "someone who got stuck into a meal ate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook, having tried things out, tucks in with enthusiasm.",
+     "walkthrough": "'With a will' reads as 'eagerly', but the will is the legal document.",
+     "definitionFit": "The legal term for someone who has left a valid document disposing of their property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +209,60 @@
     "text": "A remark about a malformed lip could hardly be taken as one",
     "enumeration": "10"
    },
-   "solution": "COMPLIMENT"
+   "solution": "COMPLIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could hardly be taken as one",
+      "at": 31,
+      "note": "'one' stands for the thing the remark fails to be"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "remark",
+       "at": 2,
+       "gives": "COMMENT",
+       "note": "a remark is a comment"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "malformed",
+         "at": 17,
+         "note": "something malformed is out of shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lip",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Commenting on somebody's misshapen mouth is unlikely to please them.",
+     "walkthrough": "'One' is the answer itself: the whole sentence helps define it by saying what it is not. 'About' looks like 'concerning' but means 'around', and 'malformed' scrambles only the short word.",
+     "definitionFit": "It is an expression of praise, which a comment on somebody's misshapen mouth would not be."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +276,47 @@
     "text": "Drive mad around part, major part of France",
     "enumeration": "10"
    },
-   "solution": "DEPARTMENT"
+   "solution": "DEPARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "major part of France",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 10,
+       "note": "around means on both sides, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drive mad",
+       "at": 0,
+       "gives": "DEMENT",
+       "note": "to dement someone is to make them insane"
+      },
+      {
+       "words": "part",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is motoring recklessly across a large area of France.",
+     "walkthrough": "'Drive' looks like motoring, but 'Drive mad' means to make insane.",
+     "definitionFit": "France is divided into about a hundred of these administrative districts, such as Dordogne."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
+   }
   },
   {
    "number": 7,
@@ -120,7 +336,41 @@
      }
     ]
    },
-   "solution": "TOYTRAINS"
+   "solution": "TOYTRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to amuse boys",
+      "at": 21,
+      "note": "the phrase gives the purpose of the playthings rather than naming them"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "designed",
+       "at": 12,
+       "note": "designed means laid out to a plan, so letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Story ain't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some tale was never meant to entertain young lads.",
+     "definitionFit": "Miniature railways were the traditional present for entertaining young lads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "designed"
+    }
+   }
   },
   {
    "number": 8,
@@ -134,7 +384,28 @@
     "text": "Metal press",
     "enumeration": "4"
    },
-   "solution": "IRON"
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0,
+      "meaning": "a common element, the one that rusts"
+     },
+     {
+      "text": "press",
+      "at": 6,
+      "meaning": "a verb here: to smooth the creases out of clothes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a metallic element, and also means to flatten laundry with a hot implement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +419,46 @@
     "text": "One's entered the sub-continent to find an eastern state",
     "enumeration": "9"
    },
-   "solution": "INDONESIA"
+   "solution": "INDONESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an eastern state",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entered",
+       "at": 6,
+       "note": "entered means went inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sub-continent",
+       "at": 14,
+       "gives": "INDIA",
+       "note": "the subcontinent of southern Asia is India"
+      },
+      {
+       "words": "One's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller arrives in southern Asia looking for an oriental country.",
+     "definitionFit": "It is a country of islands in south-east Asia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "One's"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +472,34 @@
     "text": "Thoughtful communication",
     "enumeration": "9"
    },
-   "solution": "TELEPATHY"
+   "solution": "TELEPATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thoughtful communication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thoughtful communication",
+       "at": 0,
+       "note": "not a considerate message: 'thoughtful' is taken literally, as made of thoughts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the supposed passing of messages directly from mind to mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Thoughtful"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +513,43 @@
     "text": "Before being pronounced heir",
     "enumeration": "3"
    },
-   "solution": "ERE"
+   "solution": "ERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ERE",
+     "indicators": [
+      {
+       "text": "being pronounced",
+       "at": 7,
+       "note": "pronounced means spoken, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heir",
+       "at": 24,
+       "gives": "HEIR",
+       "note": "the word as printed, with its silent H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happens ahead of a person's being declared the inheritor.",
+     "definitionFit": "An old poetic word for earlier than."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pronounced"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +563,41 @@
     "text": "One taken in the wild upended",
     "enumeration": "4"
    },
-   "solution": "DUPE"
+   "solution": "DUPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One taken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means within, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wild upended",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody or something captured in the wilderness is turned upside down.",
+     "walkthrough": "'One taken in' is a natural definition, but 'in' is also needed to say where to look, so 'taken' alone means cheated.",
+     "definitionFit": "Somebody who has been taken has been swindled or fooled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +611,30 @@
     "text": "The deuce of a pair",
     "enumeration": "3"
    },
-   "solution": "TWO"
+   "solution": "TWO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The deuce",
+      "at": 0,
+      "meaning": "a playing card, the lowest in number after the ace"
+     },
+     {
+      "text": "a pair",
+      "at": 13,
+      "meaning": "a couple of things"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A deuce is the card or dice throw of that number, and a pair has that many members."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "deuce"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +654,34 @@
      }
     ]
    },
-   "solution": "FIREEATER"
+   "solution": "FIREEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He can't possibly keep a cool tongue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He can't possibly keep a cool tongue",
+       "at": 0,
+       "note": "not someone with a temper: the tongue is literally hot, because of a circus act"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The circus performer puts flames in the mouth, so the tongue gets hot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cool"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +695,43 @@
     "text": "Twelve inch torches which show up those in the act",
     "enumeration": "10"
    },
-   "solution": "FOOTLIGHTS"
+   "solution": "FOOTLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which show up those in the act",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Twelve inch",
+       "at": 0,
+       "gives": "FOOT",
+       "note": "twelve inches make a foot"
+      },
+      {
+       "words": "torches",
+       "at": 12,
+       "gives": "LIGHTS",
+       "note": "torches, which Americans call flashlights, are lights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Long torches catch wrongdoers red-handed.",
+     "walkthrough": "'In the act' suggests being caught misbehaving, but it means performing on stage.",
+     "definitionFit": "They are the row of lamps at the front of a stage that illuminate the performers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +745,30 @@
     "text": "Put right clothes on again it would seem",
     "enumeration": "9"
    },
-   "solution": "REDRESSED"
+   "solution": "REDRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put right",
+      "at": 0,
+      "meaning": "remedied, as a wrong or an imbalance is"
+     },
+     {
+      "text": "clothes on again it would seem",
+      "at": 10,
+      "meaning": "with garments back on; 'it would seem' warns that this reading splits off a prefix meaning again"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means remedied, and would also describe a person whose garments have gone back on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +782,49 @@
     "text": "Came up with a diet devised to make one very thin",
     "enumeration": "9"
    },
-   "solution": "EMACIATED"
+   "solution": "EMACIATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very thin",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "up can mean out of order or disturbed, so letters are stirred"
+      },
+      {
+       "text": "devised",
+       "at": 20,
+       "note": "devised means contrived, so letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Came",
+       "at": 0
+      },
+      {
+       "words": "a diet",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody invented an eating plan designed for drastic slimming.",
+     "definitionFit": "It describes a body wasted away through hunger or illness."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +838,40 @@
     "text": "Rather innocent North American condition",
     "enumeration": "4"
    },
-   "solution": "NAIF"
+   "solution": "NAIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather innocent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North American",
+       "at": 16,
+       "gives": "NA"
+      },
+      {
+       "words": "condition",
+       "at": 31,
+       "gives": "IF",
+       "note": "an 'if' is a condition, as in 'no ifs or buts'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fairly harmless illness is found in the US or Canada.",
+     "definitionFit": "It describes someone artless and lacking in worldly experience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +885,28 @@
     "text": "A friendly drink",
     "enumeration": "7"
    },
-   "solution": "CORDIAL"
+   "solution": "CORDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "friendly",
+      "at": 2,
+      "meaning": "warm and welcoming in manner"
+     },
+     {
+      "text": "drink",
+      "at": 11,
+      "meaning": "a sweet fruit concentrate, usually diluted with water"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means warm in manner, and is also a fruit-flavoured beverage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -305,10 +917,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Important church in which would become minister",
+    "text": "Important church in which I would become minister",
     "enumeration": "7"
    },
-   "solution": "MINSTER"
+   "solution": "MINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Important church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 17,
+       "note": "something has to go inside the answer, so here it is taken away"
+      },
+      {
+       "text": "would become",
+       "at": 28,
+       "note": "the answer would turn into the word that follows, so work backwards from it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "minister",
+       "at": 41,
+       "note": "taken as written"
+      },
+      {
+       "words": "I",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be cleric dreams of being ordained in a grand church.",
+     "walkthrough": "Read it as an equation: put I in the answer and you would get MINISTER. So 'in which' and 'would become' tell you to take the I out.",
+     "definitionFit": "It is the title of certain great English churches, such as the one at York."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +979,28 @@
     "text": "Cutting and running",
     "enumeration": "7"
    },
-   "solution": "SCORING"
+   "solution": "SCORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting",
+      "at": 0,
+      "meaning": "making notches or scratched lines in a surface"
+     },
+     {
+      "text": "running",
+      "at": 12,
+      "meaning": "in cricket, dashing between the wickets to add to the total"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means marking a surface with a blade, and a batter in cricket does it by making runs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -336,7 +1014,30 @@
     "text": "Feeling depressed-certainly not in the pink",
     "enumeration": "4"
    },
-   "solution": "BLUE"
+   "solution": "BLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling depressed",
+      "at": 0,
+      "meaning": "sad or down in the dumps"
+     },
+     {
+      "text": "certainly not in the pink",
+      "at": 18,
+      "meaning": "'in the pink' is British for in good health, but here it is taken as a colour, so a different colour is wanted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means sad, and is a colour quite different from pink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pink"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1051,40 @@
     "text": "An insect's metamorphosis is going on continuously",
     "enumeration": "9"
    },
-   "solution": "INCESSANT"
+   "solution": "INCESSANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going on continuously",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "metamorphosis",
+       "at": 12,
+       "note": "a metamorphosis is a change of form, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An insect's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caterpillar or the like never stops changing form.",
+     "definitionFit": "It describes something that never stops, like unending noise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "metamorphosis"
+    }
+   }
   },
   {
    "number": 22,
@@ -364,7 +1098,29 @@
     "text": "What the prolonged parliament did after Friday",
     "enumeration": "3"
    },
-   "solution": "SAT"
+   "solution": "SAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the prolonged parliament did",
+      "at": 0,
+      "meaning": "the Long Parliament met from 1640, in the time of Charles I; this is the verb for a parliament being in session"
+     },
+     {
+      "text": "after Friday",
+      "at": 34,
+      "meaning": "the short form of the day that comes next in the week"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A parliament in session is sitting, and the abbreviated weekend day follows Friday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1134,50 @@
     "text": "What is it about the coastline of south east Avonmouth?",
     "enumeration": "3"
    },
-   "solution": "SEA"
+   "solution": "SEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is it about the coastline of south east Avonmouth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "the coastline of",
+       "at": 17,
+       "note": "a coastline is an edge, so take the edge letter of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "south",
+       "at": 34
+      },
+      {
+       "words": "east",
+       "at": 40
+      },
+      {
+       "words": "Avonmouth",
+       "at": 45
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks what is special about the shore near Avonmouth, a port by Bristol.",
+     "walkthrough": "The whole clue also defines the answer, with 'about' meaning 'around'. Avonmouth is a port near Bristol.",
+     "definitionFit": "It is the water that lies around a coast."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -392,7 +1191,29 @@
     "text": "Gets on for ever such a long time",
     "enumeration": "4"
    },
-   "solution": "AGES"
+   "solution": "AGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets on",
+      "at": 0,
+      "meaning": "grows older, as in 'getting on a bit'"
+     },
+     {
+      "text": "for ever such a long time",
+      "at": 8,
+      "meaning": "how long you complain of waiting when a delay drags on"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means grows older, and is also an informal way of saying a very lengthy period."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gets"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1237,34 @@
      }
     ]
    },
-   "solution": "TURNITOFF"
+   "solution": "TURNITOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to avoid a mainstream TV drama!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to avoid a mainstream TV drama!",
+       "at": 0,
+       "note": "an instruction that stops a programme you dislike; the 'main stream' inside 'mainstream' hints at water, which a tap can stop too"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Switching the set to silence is the sure way to miss a programme."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mainstream"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1278,42 @@
     "text": "Holly recalls one Roman law",
     "enumeration": "4"
    },
-   "solution": "ILEX"
+   "solution": "ILEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "Roman law",
+       "at": 18,
+       "gives": "LEX",
+       "note": "lex is the Latin word for law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody named Holly remembers a statute from ancient Rome.",
+     "walkthrough": "'Holly' poses as a person's name, but it is the plant.",
+     "definitionFit": "It is the botanical name of the prickly evergreen's genus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Holly"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,10 +1324,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Art galleries should know they don 't mix with water",
+    "text": "Art galleries should know they don't mix with water",
     "enumeration": "4"
    },
-   "solution": "OILS"
+   "solution": "OILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Art galleries should know they don't mix with water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Art galleries should know they don't mix with water",
+       "at": 0,
+       "note": "'they' are paintings of one kind, hung apart from watercolours, and also the greasy liquids that float on water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are pictures hung in galleries, and the greasy liquids that proverbially stay separate from water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mix"
+    }
+   }
   },
   {
    "number": 28,
@@ -458,7 +1368,28 @@
     "text": "The quick way to lose weight",
     "enumeration": "4"
    },
-   "solution": "FAST"
+   "solution": "FAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quick",
+      "at": 4,
+      "meaning": "rapid, moving at speed"
+     },
+     {
+      "text": "way to lose weight",
+      "at": 10,
+      "meaning": "a spell of going without food"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means rapid, and is also a period of eating nothing, which makes you slimmer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -472,7 +1403,29 @@
     "text": "Boss for bloodstock establishment",
     "enumeration": "4"
    },
-   "solution": "STUD"
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boss",
+      "at": 0,
+      "meaning": "a raised round knob, as on a shield"
+     },
+     {
+      "text": "bloodstock establishment",
+      "at": 9,
+      "meaning": "a farm where thoroughbred horses are bred"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a decorative knob, and also a place where thoroughbred horses are bred."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Boss"
+    }
+   }
   },
   {
    "number": 30,
@@ -492,7 +1445,30 @@
      }
     ]
    },
-   "solution": "DANGERLIST"
+   "solution": "DANGERLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The roll at which a ship may capsize",
+      "at": 0,
+      "meaning": "a vessel's tilt that has become perilous"
+     },
+     {
+      "text": "on which a patient may expire",
+      "at": 41,
+      "meaning": "the hospital's register of people who are critically ill"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A ship leaning perilously is one reading; the hospital's record of critically ill people is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roll"
+    }
+   }
   }
  ]
 }
