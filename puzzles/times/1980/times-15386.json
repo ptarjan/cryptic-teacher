@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "DEFECTS",
    "1-down": "DOWSER",
@@ -50,6 +50,9 @@
    "27-across": "EASTERN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,49 @@
     "text": "Failing to get direction in deserts",
     "enumeration": "7"
    },
-   "solution": "DEFECTS"
+   "solution": "DEFECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deserts",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 8,
+       "note": "one part acquires another, so the second is joined on to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Failing",
+       "at": 0,
+       "gives": "DEFECT",
+       "note": "a failing is a fault or defect"
+      },
+      {
+       "words": "direction",
+       "at": 15,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers cannot find their bearings among the sand dunes.",
+     "walkthrough": "'Deserts' looks like sandy wastes but is a verb: he deserts the army. 'To get' adds the compass point to the fault.",
+     "definitionFit": "Someone who abandons a country or cause for the other side is said to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deserts"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +122,34 @@
     "text": "Well, who found it ?",
     "enumeration": "6"
    },
-   "solution": "DOWSER"
+   "solution": "DOWSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well, who found it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well, who found it",
+       "at": 0,
+       "note": "'Well' is no mere exclamation but a water source, and the question is who located it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who searches for underground water with a divining rod may locate a well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +163,40 @@
     "text": "Sport a gypsy fellow found in island capital",
     "enumeration": "7"
    },
-   "solution": "FUNCHAL"
+   "solution": "FUNCHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island capital",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sport",
+       "at": 0,
+       "gives": "FUN",
+       "note": "sport in the sense of amusement or fun"
+      },
+      {
+       "words": "a gypsy fellow",
+       "at": 6,
+       "gives": "CHAL",
+       "note": "chal is a Romany word for a man or fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone games with a Romany man they met in an overseas city.",
+     "definitionFit": "It is the chief city of Madeira, the Portuguese island in the Atlantic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +210,29 @@
     "text": "Instruction to players is the reverse of dim",
     "enumeration": "9"
    },
-   "solution": "CRESCENDO"
+   "solution": "CRESCENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruction to players",
+      "at": 0,
+      "meaning": "the players are musicians, and the instruction is a marking in their score"
+     },
+     {
+      "text": "the reverse of dim",
+      "at": 26,
+      "meaning": "dim. is short for diminuendo, getting quieter, so the opposite is getting louder"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A score marking telling musicians to grow louder, the opposite of diminuendo, written dim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dim"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +252,33 @@
      }
     ]
    },
-   "solution": "SAFETYCATCH"
+   "solution": "SAFETYCATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put it on as a precaution against gunfire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put it on as a precaution against gunfire",
+       "at": 0,
+       "note": "not body armour to wear: 'put on' means engage, and the device is on the weapon itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Engaging this device on a weapon stops it being fired by accident."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +298,39 @@
      }
     ]
    },
-   "solution": "POSTWAR"
+   "solution": "POSTWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "after peace declared",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destroyed",
+       "at": 9,
+       "note": "something destroyed is broken to pieces, so its letters are out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Port was",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harbour was wrecked although hostilities had already ended.",
+     "definitionFit": "The period following a conflict begins once the fighting is formally over."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -159,7 +344,41 @@
     "text": "Chum, drink up",
     "enumeration": "3"
    },
-   "solution": "PAL"
+   "solution": "PAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 12,
+       "note": "in a down entry, going up means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 6,
+       "gives": "LAP",
+       "note": "to lap is to drink as a cat does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is urged to finish a glass.",
+     "definitionFit": "Both are informal words for a friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -173,7 +392,28 @@
     "text": "Ante post",
     "enumeration": "5"
    },
-   "solution": "STAKE"
+   "solution": "STAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ante",
+      "at": 0,
+      "meaning": "the sum a poker player puts in before the cards are dealt"
+     },
+     {
+      "text": "post",
+      "at": 5,
+      "meaning": "an upright piece of wood driven into the ground"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is money put up in a gamble, and also a pointed wooden upright driven into the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -187,7 +427,40 @@
     "text": "Dane was troubled with the old throat",
     "enumeration": "7"
    },
-   "solution": "WEASAND"
+   "solution": "WEASAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old throat",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "troubled",
+       "at": 9,
+       "note": "troubled means disturbed or agitated, so letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dane was",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scandinavian is bothered by a recurring sore gullet.",
+     "walkthrough": "The clue puts the fodder before its indicator, 'troubled'; 'old' signals that the word is archaic.",
+     "definitionFit": "An archaic word for the gullet or windpipe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +474,59 @@
     "text": "Christmas transport always carries the odd diner",
     "enumeration": "8"
    },
-   "solution": "REINDEER"
+   "solution": "REINDEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christmas transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 27,
+       "note": "in a down entry, whatever carries something else is underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the odd",
+         "at": 35,
+         "note": "odd means strange or irregular, so letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diner",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "always",
+       "at": 20,
+       "gives": "EER",
+       "note": "e'er is the poetic short form of ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Festive trains invariably have an occasional passenger in the dining car.",
+     "walkthrough": "'Carries' suggests a container, but in a down entry it means supports: E'ER stands below REIND, from 'the odd' anagram.",
+     "definitionFit": "These animals pull Santa's sleigh on Christmas Eve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "carries"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +540,32 @@
     "text": "\"Clothed in white samite, mystic, \" (Tennyson)",
     "enumeration": "9"
    },
-   "solution": "WONDERFUL"
+   "solution": "WONDERFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Clothed in white samite, mystic, \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Clothed in white samite, mystic, \" (Tennyson)",
+       "at": 0,
+       "note": "a quotation to complete: the arm that rises from the lake to take Excalibur in Idylls of the King"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the adjective that ends this line about Excalibur and the lake in Idylls of the King."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +579,48 @@
     "text": "Sailor Bill has one of these computers",
     "enumeration": "5"
    },
-   "solution": "ABACI"
+   "solution": "ABACI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these computers",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman, a naval rank"
+      },
+      {
+       "words": "Bill",
+       "at": 7,
+       "gives": "AC",
+       "note": "AC is short for account, a bill to be paid"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman called Bill owns a PC.",
+     "walkthrough": "'Bill' is not the sailor's name but a separate piece, an account. The computers are far older than electronics.",
+     "definitionFit": "Bead frames were used for computing sums long before electronic machines; this is their Latin plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "computers"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,10 +631,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "And here, for Terence, is 2 code",
+    "text": "And here, for Terence, is a code",
     "enumeration": "5"
    },
-   "solution": "ETHIC"
+   "solution": "ETHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "code",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "And",
+       "at": 0,
+       "gives": "ET",
+       "note": "et is the Latin word for and"
+      },
+      {
+       "words": "here, for Terence",
+       "at": 4,
+       "gives": "HIC",
+       "note": "Terence was a Roman playwright, so his word for here is the Latin hic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Terence is being handed a secret cipher.",
+     "walkthrough": "Terence is the Roman comic dramatist, so both 'and' and 'here' are to be put into Latin.",
+     "definitionFit": "A set of moral principles that governs conduct, as in a work rule someone lives by."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Terence"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +683,34 @@
     "text": "Area of the high-rise flat ?",
     "enumeration": "9"
    },
-   "solution": "TABLELAND"
+   "solution": "TABLELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area of the high-rise flat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Area of the high-rise flat",
+       "at": 0,
+       "note": "not an apartment in a tower block: 'flat' is level ground, and it has risen high above its surroundings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A plateau is a stretch of level country at a high elevation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 13,
@@ -277,7 +730,35 @@
      }
     ]
    },
-   "solution": "BARBERSPOLE"
+   "solution": "BARBERSPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clip-joint sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clip-joint sign",
+       "at": 0,
+       "note": "not a nightclub that overcharges: a joint where hair is clipped, and what hangs outside it"
+      }
+     ]
+    },
+    "spelling": "BARBER'S POLE",
+    "explanation": {
+     "definitionFit": "The red and white striped sign stands outside a shop where hair is cut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Clip-joint"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +778,33 @@
      }
     ]
    },
-   "solution": "BLANKCARTRIDGE"
+   "solution": "BLANKCARTRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmless banger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Harmless banger",
+       "at": 0,
+       "note": "neither a sausage nor an old car, both 'bangers' in Britain: something that goes bang in a gun but fires no bullet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It makes the noise of a shot but holds no bullet, so it hurts nobody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "banger"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +818,41 @@
     "text": "Repairing oil-rig, use this kind of service",
     "enumeration": "9"
    },
-   "solution": "RELIGIOUS"
+   "solution": "RELIGIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this kind of service",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Repairing",
+       "at": 0,
+       "note": "repairing is putting parts back together, so letters are refitted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oil-rig, use",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on which maintenance firm to call to a damaged drilling platform.",
+     "walkthrough": "'Use' looks like an instruction but is part of the fodder, and the service is held in church.",
+     "definitionFit": "A service of worship, such as one in church, is described by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +866,29 @@
     "text": "St James's golfing country ?",
     "enumeration": "8"
    },
-   "solution": "CLUBLAND"
+   "solution": "CLUBLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St James's",
+      "at": 0,
+      "meaning": "the district of central London known for its gentlemen's social institutions"
+     },
+     {
+      "text": "golfing country",
+      "at": 11,
+      "meaning": "a fanciful name for terrain full of the sticks used to hit the ball"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "St James's is the London area full of gentlemen's social institutions, and golfers would need a territory named for their irons and woods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +916,34 @@
      }
     ]
    },
-   "solution": "LORDOFTHEFLIES"
+   "solution": "LORDOFTHEFLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beelzebub booked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beelzebub booked",
+       "at": 0,
+       "note": "'booked' means put into a book: the literal meaning of the devil's Hebrew name became the title of a William Golding novel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Beelzebub's Hebrew name translates as this, and William Golding took it as a novel's title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "booked"
+    }
+   }
   },
   {
    "number": 18,
@@ -373,7 +963,34 @@
      }
     ]
    },
-   "solution": "RANDOWN"
+   "solution": "RANDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the clock eventually emulated the mouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the clock eventually emulated the mouse",
+       "at": 0,
+       "note": "the mouse in Hickory Dickory Dock descended the clock; an unwound clock does the same in another sense"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Hickory Dickory Dock the mouse descended this way, and a clock left unwound lost power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "emulated"
+    }
+   }
   },
   {
    "number": 19,
@@ -387,7 +1004,65 @@
     "text": "Atone for Irishman catching one in the river",
     "enumeration": "7"
    },
-   "solution": "EXPIATE"
+   "solution": "EXPIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Atone for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 35,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "catching",
+         "at": 19,
+         "note": "what catches something holds it, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irishman",
+         "at": 10,
+         "gives": "PAT",
+         "note": "Pat, short for Patrick, is a typical Irish name"
+        },
+        {
+         "words": "one",
+         "at": 28,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes amends for an angler's catch.",
+     "definitionFit": "To make amends for a wrong or sin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -401,7 +1076,58 @@
     "text": "Heraldic beast very unusual in some quarters",
     "enumeration": "6"
    },
-   "solution": "WYVERN"
+   "solution": "WYVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heraldic beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some quarters",
+       "at": 31,
+       "gives": "WN",
+       "note": "west and north are two of the compass quarters, W and N"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 20,
+         "note": "unusual means out of the ordinary, so letters are not in normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature on coats of arms is rarely seen in certain places.",
+     "definitionFit": "A winged two-legged dragon with a barbed tail, found on coats of arms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 21,
@@ -421,7 +1147,34 @@
      }
     ]
    },
-   "solution": "BUNFIGHTS"
+   "solution": "BUNFIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bath v Chelsea one of these shindigs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bath v Chelsea one of these shindigs",
+       "at": 0,
+       "note": "not a sports fixture: Bath and Chelsea each name a sweet bakery item, here set against each other"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British slang for noisy parties; Bath and Chelsea are kinds of sweet bread roll, pictured in combat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 22,
@@ -435,7 +1188,47 @@
     "text": "How silly can Miss Oakley be ?",
     "enumeration": "5"
    },
-   "solution": "INANE"
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How silly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can",
+       "at": 10,
+       "note": "can is about possibility: letters are able to form something else"
+      },
+      {
+       "text": "be",
+       "at": 26,
+       "note": "to be something else is to take on a different form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miss Oakley",
+       "at": 14,
+       "gives": "ANNIE",
+       "note": "Annie Oakley was the American sharpshooter of Annie Get Your Gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders just how daft the famous sharpshooter gets.",
+     "walkthrough": "The letters to rearrange are not printed: you must first recall the sharpshooter's first name, ANNIE, then 'can' and 'be' turn it into something else.",
+     "definitionFit": "Senseless or foolish, as of an empty remark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -449,7 +1242,47 @@
     "text": "Fish a fellow devours by proxy",
     "enumeration": "5"
    },
-   "solution": "GUPPY"
+   "solution": "GUPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "devours",
+       "at": 14,
+       "note": "to devour is to swallow, so one part takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fellow",
+       "at": 5,
+       "gives": "GUY",
+       "note": "a guy is an informal word for a man"
+      },
+      {
+       "words": "by proxy",
+       "at": 22,
+       "gives": "PP",
+       "note": "pp, per procurationem, marks a letter signed on another's behalf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gets someone else to eat his seafood for him.",
+     "definitionFit": "A small, brightly coloured freshwater species often kept in home aquariums."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -462,6 +1295,40 @@
    "clue": {
     "text": "An Adriatic wind from Coleridge's Mount",
     "enumeration": "5"
+   },
+   "solution": "ABORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coleridge's Mount",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an is a form of the indefinite article a"
+      },
+      {
+       "words": "Adriatic wind",
+       "at": 3,
+       "gives": "BORA",
+       "note": "the bora is a cold north-easterly wind that blows on the Adriatic coast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breeze over the sea blows down from a poet's mountain.",
+     "definitionFit": "In Coleridge's poem Kubla Khan, the Abyssinian maid with a dulcimer sings of this mountain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -476,7 +1343,29 @@
     "text": "Sweet love of a musical soldier",
     "enumeration": "9"
    },
-   "solution": "CHOCOLATE"
+   "solution": "CHOCOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0,
+      "meaning": "a sweet is a piece of confectionery"
+     },
+     {
+      "text": "love of a musical soldier",
+      "at": 6,
+      "meaning": "in the Oscar Straus operetta, based on Shaw's Arms and the Man, the soldier prefers carrying confectionery to carrying ammunition"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a cocoa confection, and what Bumerli, hero of the Straus operetta named after it, carries instead of bullets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
+   }
   },
   {
    "number": 25,
@@ -490,7 +1379,28 @@
     "text": "Tin jug",
     "enumeration": "3"
    },
-   "solution": "CAN"
+   "solution": "CAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tin",
+      "at": 0,
+      "meaning": "a metal container for preserved food"
+     },
+     {
+      "text": "jug",
+      "at": 4,
+      "meaning": "slang for prison"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a metal food container, and also slang for jail, as jug is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -504,7 +1414,57 @@
     "text": "Prison cell for debt-collector who has gone wrong",
     "enumeration": "7"
    },
-   "solution": "DUNGEON"
+   "solution": "DUNGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prison cell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who has",
+       "at": 31,
+       "note": "one part possesses another, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "debt-collector",
+       "at": 16,
+       "gives": "DUN",
+       "note": "a dun is a person who presses for payment of debts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 44,
+         "note": "something wrong is not as it should be, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bailiff turned criminal ends up behind bars.",
+     "definitionFit": "A dark underground place of confinement, typically beneath a castle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -518,7 +1478,35 @@
     "text": "From these parts ship's impliedly heading west",
     "enumeration": "7"
    },
-   "solution": "EASTERN"
+   "solution": "EASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From these parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "E ASTERN",
+     "parts": [
+      {
+       "words": "ship's impliedly heading west",
+       "at": 17,
+       "note": "a vessel sailing west has the opposite compass point behind it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel from this neighbourhood is apparently sailing westwards.",
+     "walkthrough": "If the point behind the vessel is E, its bow must face W. 'These parts' are the ones it is leaving.",
+     "definitionFit": "A ship sailing west is leaving the Orient side, and this adjective means belonging to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
