@@ -9,7 +9,7 @@ Due: a ledger row with a "corrected" write not yet read with ORIGIN_FIX (gale_ju
 from fix_reasons import Reason
 
 TEXT = "Times Jumbo page whose held clues were replaced by a reread, read again asking each clue's line its list (the cryptic's, under the light's direction)"
-REREAD = "2026-12-31T23:59:00+00:00"  # the placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-06T02:45:00+00:00"  # the placeholder land_batch.sh stamps with the push time
 
 
 def due(row):
