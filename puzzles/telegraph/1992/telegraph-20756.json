@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,30 @@
     "text": "Puts quickly away when one laughs at",
     "enumeration": "6"
    },
-   "solution": "SCOFFS"
+   "solution": "SCOFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts quickly away",
+      "at": 0,
+      "meaning": "to put food away is to eat it, here in a great hurry"
+     },
+     {
+      "text": "laughs at",
+      "at": 27,
+      "meaning": "mocks or jeers at somebody"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hurriedly hides a thing the moment another person laughs at it.",
+     "definitionFit": "The word is British slang for wolfing down food, and also means mocks or treats with derision."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Puts"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +70,34 @@
     "text": "It's stranded on the beach",
     "enumeration": "7"
    },
-   "solution": "SEAWEED"
+   "solution": "SEAWEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's stranded on the beach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's stranded on the beach",
+       "at": 0,
+       "note": "suggests a whale or a boat, but think of something in strands that the tide leaves behind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Marine algae grow in strands and are left lying on the sand by the tide."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stranded"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +111,30 @@
     "text": "An artist in copper",
     "enumeration": "9"
    },
-   "solution": "CONSTABLE"
+   "solution": "CONSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An artist",
+      "at": 0,
+      "meaning": "the English landscape painter John, who made The Hay Wain"
+     },
+     {
+      "text": "copper",
+      "at": 13,
+      "meaning": "British slang for a police officer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone makes works of art out of metal.",
+     "definitionFit": "John, painter of The Hay Wain, shares his surname with the lowest rank in the British police, a copper in slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +148,58 @@
     "text": "Argue, but be proved wrong in time",
     "enumeration": "6"
    },
-   "solution": "DEBATE"
+   "solution": "DEBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 30,
+       "gives": "DATE",
+       "note": "a date is a particular point in time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "proved wrong",
+         "at": 14,
+         "note": "something wrong is out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "be",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go ahead and dispute it, though events will eventually show you were mistaken.",
+     "walkthrough": "'proved wrong' disorders BE to give EB, and 'in' sets that inside DATE.",
+     "definitionFit": "Both verbs mean to dispute a matter by putting opposing points."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +213,35 @@
     "text": "Not fit to be a member of the staff",
     "enumeration": "6"
    },
-   "solution": "INFIRM"
+   "solution": "INFIRM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not fit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN FIRM",
+     "parts": [
+      {
+       "words": "to be a member of the staff",
+       "at": 8,
+       "note": "someone on the staff belongs inside the company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate is judged unsuitable for a job.",
+     "definitionFit": "Someone in poor health or physically weak is not fit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +255,42 @@
     "text": "Extra fashionable line in trousers",
     "enumeration": "8"
    },
-   "solution": "INCREASE"
+   "solution": "INCREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 6,
+       "gives": "IN",
+       "note": "something in is currently in vogue"
+      },
+      {
+       "words": "line in trousers",
+       "at": 18,
+       "gives": "CREASE",
+       "note": "the crease is the line pressed down a trouser leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clothes shop has an additional stylish range of trousers.",
+     "walkthrough": "'line' looks like a range of goods, but it is the mark pressed into the leg.",
+     "definitionFit": "As nouns, both can mean an amount added on top of what was there before."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +304,48 @@
     "text": "Let out again to be given the nosebag outside",
     "enumeration": "5"
    },
-   "solution": "FREED"
+   "solution": "FREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 38,
+       "note": "one part goes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be given the nosebag",
+       "at": 14,
+       "gives": "FED",
+       "note": "a horse eats from a nosebag hung on its head, so one given it is fed"
+      },
+      {
+       "words": "again",
+       "at": 8,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse is released once more so it can eat in the open air.",
+     "definitionFit": "A prisoner who has been let out has been released."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +365,37 @@
      }
     ]
    },
-   "solution": "RUNSOVER"
+   "solution": "RUNSOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rehearses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RUN S OVER",
+     "parts": [
+      {
+       "words": "when the play's folded",
+       "at": 10,
+       "note": "a show that has folded has closed, so its series of performances has ended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor keeps practising after the show has already closed.",
+     "walkthrough": "Put an apostrophe before the S: once a play folds, its run is finished.",
+     "definitionFit": "To go quickly through a speech or part for practice is to rehearse it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "folded"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,7 +415,47 @@
      }
     ]
    },
-   "solution": "CHEWOVER"
+   "solution": "CHEWOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "through",
+       "at": 23,
+       "note": "one part passes into the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the outside",
+       "at": 31,
+       "gives": "COVER",
+       "note": "a cover is the outside of something, such as a book"
+      },
+      {
+       "words": "you cut",
+       "at": 15,
+       "gives": "HEW",
+       "note": "to hew is to cut with an axe or sword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reflect while you are slicing into the outer layer of something.",
+     "definitionFit": "Mulling a matter slowly, as if working it between the teeth, is considering it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +469,30 @@
     "text": "Shows they're the cause of many separations",
     "enumeration": "7"
    },
-   "solution": "SCREENS"
+   "solution": "SCREENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shows",
+      "at": 0,
+      "meaning": "puts a film or programme before an audience"
+     },
+     {
+      "text": "they're the cause of many separations",
+      "at": 6,
+      "meaning": "they're partitions that divide one part of a room from another"
+     }
+    ],
+    "explanation": {
+     "surface": "Touring productions break up a lot of marriages.",
+     "definitionFit": "A cinema does this when it shows a film, and folding panels separate areas of a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "separations"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +506,32 @@
     "text": "Tries to please and does, perhaps, when young",
     "enumeration": "5"
    },
-   "solution": "FAWNS"
+   "solution": "FAWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tries to please",
+      "at": 0,
+      "meaning": "flatters or grovels to win favour"
+     },
+     {
+      "text": "does, perhaps, when young",
+      "at": 20,
+      "meaning": "does here are female deer, so think of them as babies"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone works at being agreeable, and manages it in youth.",
+     "walkthrough": "'does' looks like a verb, but it is the plural of 'doe', a female deer.",
+     "definitionFit": "To grovel for favour is to try to please, and deer in their first year, future does perhaps, have this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +555,28 @@
      }
     ]
    },
-   "solution": "TAKEADROP"
+   "solution": "TAKEADROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "have a little alcohol"
+     },
+     {
+      "text": "be demoted",
+      "at": 10,
+      "meaning": "suffer a fall in rank or position"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Having a small amount of liquor is drinking, and accepting a fall in rank is being demoted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +590,58 @@
     "text": "When hit, it dropped from the tree",
     "enumeration": "3"
    },
-   "solution": "ASH"
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the tree",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "When",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean when or while"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropped",
+         "at": 13,
+         "note": "something dropped is let go, so letters are discarded"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hit",
+         "at": 5,
+         "note": "taken as written"
+        },
+        {
+         "words": "it",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fruit or nut falls from its branch after being struck.",
+     "walkthrough": "'dropped' removes IT from HIT, leaving just H.",
+     "definitionFit": "A common European woodland species with tough pale timber and winged seeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dropped"
+    }
+   }
   },
   {
    "number": 13,
@@ -234,7 +655,49 @@
     "text": "Trickles and spots the paper lining",
     "enumeration": "8"
    },
-   "solution": "SEEPAGES"
+   "solution": "SEEPAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trickles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lining",
+       "at": 29,
+       "note": "a lining is fitted on the inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spots",
+       "at": 13,
+       "gives": "SEES",
+       "note": "sees or notices"
+      },
+      {
+       "words": "the paper",
+       "at": 19,
+       "gives": "PAGE",
+       "note": "a page is a sheet of paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Damp runs down the wall and stains the lining paper.",
+     "walkthrough": "'spots' looks like stains, but here it is a verb meaning notices.",
+     "definitionFit": "Slow leaks of liquid are trickles."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "spots"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +711,30 @@
     "text": "Lots and lots of chips?",
     "enumeration": "6"
    },
-   "solution": "SCORES"
+   "solution": "SCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots",
+      "at": 0,
+      "meaning": "a great many, counted in twenties"
+     },
+     {
+      "text": "lots of chips?",
+      "at": 9,
+      "meaning": "a chip can be a nick or cut in a surface, so think of many such marks"
+     }
+    ],
+    "explanation": {
+     "surface": "A hungry diner contemplates a huge helping of chips.",
+     "definitionFit": "Twenties stand loosely for large numbers, and the word also means notches or cuts made in a surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chips"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +754,60 @@
      }
     ]
    },
-   "solution": "CONGEREEL"
+   "solution": "CONGEREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It had gone off in the angler's basket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the angler's basket",
+       "at": 19,
+       "gives": "CREEL",
+       "note": "a creel is a wicker basket for holding a catch"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 12,
+         "note": "something off has gone bad or wrong, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An angler's catch has turned rotten in the basket.",
+     "walkthrough": "'off' disturbs GONE to give ONGE, and 'in' sets it inside CREEL. The whole clue also hints at the fish.",
+     "definitionFit": "This long sea fish may be caught by an angler and left to spoil in the basket."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -279,10 +818,63 @@
    },
    "length": 8,
    "clue": {
-    "text": "People pass-ones hemmed in",
+    "text": "People pass-one's hemmed in",
     "enumeration": "8"
    },
-   "solution": "COLONISE"
+   "solution": "COLONISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pass",
+       "at": 7,
+       "gives": "COL",
+       "note": "a col is a mountain pass"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "hemmed in",
+         "at": 18,
+         "note": "something hemmed in is enclosed on both sides"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 12,
+         "gives": "ONE",
+         "note": "the number one, spelt out"
+        },
+        {
+         "words": "'s",
+         "at": 15,
+         "gives": "IS",
+         "note": "short for is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd goes by and somebody is trapped among them.",
+     "walkthrough": "'People' looks like a noun, but it is a verb. 'hemmed in' puts IS inside ONE, giving ONISE.",
+     "definitionFit": "As a verb, to people a land is to settle it with inhabitants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "People"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +888,30 @@
     "text": "Sanction the small supplement",
     "enumeration": "3"
    },
-   "solution": "LET"
+   "solution": "LET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sanction",
+      "at": 0,
+      "meaning": "permit or allow"
+     },
+     {
+      "text": "the small supplement",
+      "at": 9,
+      "meaning": "a suffix added to a noun to mean a little one, as in pig and book"
+     }
+    ],
+    "explanation": {
+     "surface": "Officials approve a minor extra payment.",
+     "definitionFit": "To allow something is to sanction it, and as a suffix it makes things small, as in 'piglet' or 'booklet'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "supplement"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +925,48 @@
     "text": "Went into greater detail about the grand finale",
     "enumeration": "8"
    },
-   "solution": "ENLARGED"
+   "solution": "ENLARGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went into greater detail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finale",
+       "at": 41,
+       "gives": "END",
+       "note": "the finale is the end of a show"
+      },
+      {
+       "words": "the grand",
+       "at": 31,
+       "gives": "LARGE",
+       "note": "grand can mean large or imposing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic described a spectacular closing number more fully.",
+     "definitionFit": "A speaker who expanded on a subject gave more detail about it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +980,35 @@
     "text": "The name of the game",
     "enumeration": "3"
    },
-   "solution": "LEO"
+   "solution": "LEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The name of the game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The name of the game",
+       "at": 0,
+       "note": "not the idiom for what matters most: game here is a wild animal that is hunted, and this is what it is called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody declares what really matters.",
+     "definitionFit": "A lion is big game, and this is its Latin name, used for the zodiac sign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +1022,40 @@
     "text": "Try to win a home-timbered",
     "enumeration": "6"
    },
-   "solution": "WOODEN"
+   "solution": "WOODEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "timbered",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Try to win",
+       "at": 0,
+       "gives": "WOO",
+       "note": "to woo is to court, trying to win somebody's love"
+      },
+      {
+       "words": "a home",
+       "at": 11,
+       "gives": "DEN",
+       "note": "a den is a wild animal's home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competition offers a house built with beams as its prize.",
+     "definitionFit": "Something timbered is made of boards or beams cut from trees."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -352,7 +1069,43 @@
     "text": "As before, it's music to the ears",
     "enumeration": "3"
    },
-   "solution": "ERE"
+   "solution": "ERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ERE",
+     "indicators": [
+      {
+       "text": "to the ears",
+       "at": 22,
+       "note": "what reaches the ears is heard, so go by sound rather than spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "music",
+       "at": 16,
+       "gives": "AIR",
+       "note": "an air is a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something remains as delightful to hear as it used to be.",
+     "definitionFit": "An old poetic word for earlier than."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1119,59 @@
     "text": "Rather like the mail order the gentleman is holding",
     "enumeration": "7"
    },
-   "solution": "SIMILAR"
+   "solution": "SIMILAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is holding",
+       "at": 41,
+       "note": "to hold something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gentleman",
+       "at": 27,
+       "gives": "SIR",
+       "note": "sir is a polite address for a gentleman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "order",
+         "at": 21,
+         "note": "to order things is to arrange them, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mail",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something resembles the catalogue purchase in a man's hands.",
+     "walkthrough": "'order' rearranges MAIL into MILA, which 'is holding' puts inside SIR.",
+     "definitionFit": "Things that resemble each other are rather like one another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -380,7 +1185,34 @@
     "text": "Where every round is close",
     "enumeration": "8"
    },
-   "solution": "RINGSIDE"
+   "solution": "RINGSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where every round is close",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where every round is close",
+       "at": 0,
+       "note": "the rounds belong to a boxing match, and close means nearby rather than evenly contested"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Boxing spectators in the front seats are very near the action in each round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 24,
@@ -394,7 +1226,59 @@
     "text": "Pressed on, in dire trouble",
     "enumeration": "6"
    },
-   "solution": "IRONED"
+   "solution": "IRONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 20,
+         "note": "trouble is disturbance, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dire",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kept going despite being in terrible difficulties.",
+     "walkthrough": "'Pressed on' looks like one phrase, but 'on' belongs to the wordplay: 'trouble' turns DIRE into IRED, and ON goes 'in' that.",
+     "definitionFit": "Clothes that have been pressed have had creases removed by heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pressed"
+    }
+   }
   },
   {
    "number": 25,
@@ -408,7 +1292,30 @@
     "text": "Side with one another",
     "enumeration": "6"
    },
-   "solution": "ELEVEN"
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Side",
+      "at": 0,
+      "meaning": "a team in cricket or football"
+     },
+     {
+      "text": "one another",
+      "at": 10,
+      "meaning": "write the figure for one, then write another beside it"
+     }
+    ],
+    "explanation": {
+     "surface": "People support each other in an argument.",
+     "definitionFit": "A cricket or football team is called this from its number of players, and the figure 1 beside another 1 shows that number."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Side"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1335,30 @@
      }
     ]
    },
-   "solution": "TOPDRAWER"
+   "solution": "TOPDRAWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High-class",
+      "at": 0,
+      "meaning": "of the best quality or social standing"
+     },
+     {
+      "text": "way of saying \"main attraction\"",
+      "at": 11,
+      "meaning": "main is chief, and an attraction is something that pulls in a crowd"
+     }
+    ],
+    "explanation": {
+     "surface": "A posh person has a refined phrase for the star turn.",
+     "definitionFit": "The idiom describes first-rate people or things, and the chief act that draws a crowd could be called this too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1372,59 @@
     "text": "Detail I omitted, foolishly, from the letter",
     "enumeration": "5"
    },
-   "solution": "DELTA"
+   "solution": "DELTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the letter",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "foolishly",
+       "at": 18,
+       "note": "done in a silly, muddled way, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "omitted",
+         "at": 9,
+         "note": "something omitted is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Detail",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "I",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A correspondent regrets leaving something out of what they wrote.",
+     "walkthrough": "'omitted' takes I from DETAIL, and 'foolishly' jumbles the DETAL that remains.",
+     "definitionFit": "The fourth character of the Greek alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1438,43 @@
     "text": "Jack-fish, we're told",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAISE",
+     "indicators": [
+      {
+       "text": "we're told",
+       "at": 11,
+       "note": "what we are told reaches us by ear, so go by sound rather than spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 5,
+       "gives": "RAYS",
+       "note": "rays are flat-bodied fish related to sharks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody mentions a fish called a jack.",
+     "definitionFit": "To jack a car, usually 'jack up', is to lift it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,7 +1488,49 @@
     "text": "For looting in the store, convict",
     "enumeration": "7"
    },
-   "solution": "PILLAGE"
+   "solution": "PILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looting",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the store",
+       "at": 15,
+       "gives": "PILE",
+       "note": "a pile is a heap of things stored up"
+      },
+      {
+       "words": "convict",
+       "at": 26,
+       "gives": "LAG",
+       "note": "lag is British slang for a convict, as in 'old lag'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court is urged to find someone guilty of stealing from a shop.",
+     "walkthrough": "'convict' looks like a verb, but it is the noun, a prisoner.",
+     "definitionFit": "Both nouns mean plundering, as by soldiers or rioters."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "convict"
+    }
+   }
   },
   {
    "number": 30,
@@ -484,7 +1544,34 @@
     "text": "Bars intended for the bedroom window",
     "enumeration": "8"
    },
-   "solution": "SERENADE"
+   "solution": "SERENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bars intended for the bedroom window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bars intended for the bedroom window",
+       "at": 0,
+       "note": "not security bars: these are bars of music, directed at a loved one upstairs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lover's evening song, made of bars of music, is traditionally performed beneath a sweetheart's window."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bars"
+    }
+   }
   },
   {
    "number": 31,
@@ -498,7 +1585,53 @@
     "text": "Ask the sea to recede as well",
     "enumeration": "6"
    },
-   "solution": "DEMAND"
+   "solution": "DEMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ask",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to recede",
+         "at": 12,
+         "note": "to recede is to go back, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the sea",
+         "at": 4,
+         "gives": "MED",
+         "note": "the Med is the Mediterranean Sea"
+        }
+       ]
+      },
+      {
+       "words": "as well",
+       "at": 22,
+       "gives": "AND",
+       "note": "and joins on something as well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone, like King Canute, orders the tide to go out too.",
+     "walkthrough": "'to recede' turns MED round to give DEM.",
+     "definitionFit": "Both verbs can mean to put a question, one more forcefully than the other."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
