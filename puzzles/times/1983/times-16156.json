@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed; printed-crossing fills: 21-across",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "6-down": "PIASTRE",
    "16-down": "RECOVER",
@@ -30,6 +30,9 @@
    "24-across": "BRIDAL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +45,35 @@
    "clue": {
     "text": "What a company must do before going public",
     "enumeration": "8"
+   },
+   "solution": "REHEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a company must do before going public",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a company must do before going public",
+       "at": 0,
+       "note": "the company is a troupe of actors, and going public means performing in front of an audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business prepares to sell its shares on the stock market.",
+     "definitionFit": "Actors practise a play together before an audience sees it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -55,6 +87,49 @@
    "clue": {
     "text": "Way of life for soldiers off the square",
     "enumeration": "7"
+   },
+   "solution": "REGIMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way of life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 25,
+       "note": "off means gone or removed, so something is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 16,
+       "gives": "REGIMENT",
+       "note": "a regiment is a body of soldiers"
+      },
+      {
+       "words": "the square",
+       "at": 29,
+       "gives": "T",
+       "note": "a T-square is a drawing instrument, so this gives T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is how troops live when they are not drilling on the parade ground.",
+     "walkthrough": "The parade-ground square is really a draughtsman's T-square; 'off' takes the T from REGIMENT.",
+     "definitionFit": "It is a regulated routine of diet, exercise and habits, hence how one lives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -68,6 +143,46 @@
    "clue": {
     "text": "\"Scoop\" hero involved in star cast",
     "enumeration": "9"
+   },
+   "solution": "HOROSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "star cast",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 13,
+       "note": "involved can mean tangled or complicated, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scoop",
+       "at": 1
+      },
+      {
+       "words": "hero",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hero of Evelyn Waugh's novel 'Scoop' is played among a cast of famous actors.",
+     "walkthrough": "The cast has no actors: an astrologer casts a chart of the stars. 'involved' tangles the letters of 'Scoop' and 'hero'.",
+     "definitionFit": "An astrologer casts one by plotting the positions of the stars at a birth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cast"
+    }
    }
   },
   {
@@ -81,6 +196,46 @@
    "clue": {
     "text": "Drugger had a short way as writer of love letters",
     "enumeration": "7"
+   },
+   "solution": "ABELARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer of love letters",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drugger",
+       "at": 0,
+       "gives": "ABEL",
+       "note": "Abel Drugger is the tobacconist in Ben Jonson's play 'The Alchemist'"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "short way",
+       "at": 14,
+       "gives": "RD",
+       "note": "Rd is the shortened form of road, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drug dealer wrote brief romantic notes.",
+     "walkthrough": "The capital of 'Drugger' hides a surname from Jonson's 'The Alchemist'.",
+     "definitionFit": "The medieval philosopher exchanged famous love letters with Héloïse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drugger"
+    }
    }
   },
   {
@@ -94,6 +249,35 @@
    "clue": {
     "text": "Are drums so thoroughly beaten?",
     "enumeration": "7"
+   },
+   "solution": "SOUNDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are drums so thoroughly beaten?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are drums so thoroughly beaten?",
+       "at": 0,
+       "note": "an adverb used of a thorough thrashing, which also suggests the noise a drum makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener wonders how hard drummers hit their instruments.",
+     "definitionFit": "To be thrashed this way is to be well beaten, and beating a drum makes a noise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beaten"
+    }
    }
   },
   {
@@ -107,6 +291,42 @@
    "clue": {
     "text": "Make portrayal of French old man of the North",
     "enumeration": "6"
+   },
+   "solution": "DEPICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make portrayal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 15,
+       "gives": "DE",
+       "note": "'de' is the French word for 'of'"
+      },
+      {
+       "words": "old man of the North",
+       "at": 25,
+       "gives": "PICT",
+       "note": "the Picts were an ancient people of northern Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is painting an elderly Frenchman from the north.",
+     "walkthrough": "'French' looks like it describes the old man, but 'of French' asks for the French word for 'of'.",
+     "definitionFit": "To represent someone in a picture or in words is to make a portrayal of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -126,6 +346,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DRYSALTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cured",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Teetotal",
+       "at": 0,
+       "gives": "DRY",
+       "note": "dry means not drinking alcohol"
+      },
+      {
+       "words": "girl",
+       "at": 9,
+       "gives": "SAL",
+       "note": "Sal is a girl's name, short for Sally"
+      },
+      {
+       "words": "boy",
+       "at": 18,
+       "gives": "TED",
+       "note": "Ted is a boy's name, short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A non-drinking young woman has got her boyfriend off the bottle.",
+     "definitionFit": "Meat or fish preserved by rubbing with salt, without brine, has been cured this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cured"
+    }
    }
   },
   {
@@ -140,7 +401,40 @@
     "text": "Silver a priest distributed",
     "enumeration": "7"
    },
-   "solution": "PIASTRE"
+   "solution": "PIASTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributed",
+       "at": 16,
+       "note": "distributed means spread around, so the letters are scattered into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a priest",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman's coins were handed out to the poor.",
+     "definitionFit": "It is a coin of Middle Eastern countries, historically silver, so the metal stands for the money."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "distributed"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,6 +447,57 @@
    "clue": {
     "text": "Guilty one of the pair I found in fan club",
     "enumeration": "7"
+   },
+   "solution": "CULPRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guilty one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 25,
+       "note": "what is found in something sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fan club",
+       "at": 34,
+       "gives": "CULT",
+       "note": "a cult is a group of devoted followers"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the pair",
+         "at": 14,
+         "gives": "PR",
+         "note": "pr is the abbreviation for pair"
+        },
+        {
+         "words": "I",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of two people met at a fan club, one is the wrongdoer.",
+     "definitionFit": "It is the person responsible for a crime, so the one who is guilty."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pair"
+    }
    }
   },
   {
@@ -166,6 +511,52 @@
    "clue": {
     "text": "Cheddar uncommonly lousy in a highly coloured way",
     "enumeration": "10"
+   },
+   "solution": "GORGEOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a highly coloured way",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cheddar",
+       "at": 0,
+       "gives": "GORGE",
+       "note": "Cheddar Gorge is a famous limestone ravine in Somerset, England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "uncommonly",
+         "at": 8,
+         "note": "uncommonly means in an unusual way, so the letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lousy",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cheese is exceptionally bad and alarmingly bright.",
+     "walkthrough": "Cheddar suggests cheese, but it is the Somerset village with the ravine. 'uncommonly' rearranges 'lousy' into OUSLY.",
+     "definitionFit": "Something splendidly or showily bright is richly coloured, and this is the adverb for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cheddar"
+    }
    }
   },
   {
@@ -179,6 +570,49 @@
    "clue": {
     "text": "One on the same side ('e could be put in for bowling)",
     "enumeration": "4"
+   },
+   "solution": "ALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One on the same side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "could be put in for",
+       "at": 25,
+       "note": "if a letter could be put in to make something, the answer is that thing with the letter still missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bowling",
+       "at": 45,
+       "gives": "ALLEY",
+       "note": "bowling is played in an alley"
+      },
+      {
+       "words": "'e",
+       "at": 22,
+       "gives": "E",
+       "note": "the letter E, dressed up as a dropped-aitch 'he'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket team-mate might be brought on to bowl.",
+     "walkthrough": "The bracket works backwards: 'could be put in for' says adding E to the answer makes ALLEY, so take the E out.",
+     "definitionFit": "A friend or supporter in a conflict fights on your side."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "'e"
+    }
    }
   },
   {
@@ -198,6 +632,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MUSTARDPLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of keenness one sees in this application",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Type of keenness one sees in this application",
+       "at": 0,
+       "note": "the application is a medicinal dressing for the skin, and it contains the hot condiment that the proverbial simile says is keen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job applicant's letter shows a certain enthusiasm.",
+     "walkthrough": "The saying 'keen as mustard' supplies the keenness; the application is something applied to the skin, with no job involved.",
+     "definitionFit": "It is a poultice of hot powder applied to the chest, whose ingredient features in the British simile for being very keen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "application"
+    }
    }
   },
   {
@@ -211,6 +675,34 @@
    "clue": {
     "text": "Kind of gun ignored by Englishmen in Hong Kong",
     "enumeration": "7"
+   },
+   "solution": "NOONDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of gun ignored by Englishmen in Hong Kong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of gun ignored by Englishmen in Hong Kong",
+       "at": 0,
+       "note": "Noël Coward's song 'Mad Dogs and Englishmen' says they go out in the hottest sun, though Hong Kong fires a gun to mark that hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "British residents of the colony take no notice of a weapon.",
+     "definitionFit": "Coward's 'Mad Dogs and Englishmen' mentions the daily Hong Kong gun fired at twelve, when Englishmen still go out in the midday sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "gun"
+    }
    }
   },
   {
@@ -224,6 +716,35 @@
    "clue": {
     "text": "Such people usually have affected voices",
     "enumeration": "9"
+   },
+   "solution": "ADENOIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such people usually have affected voices",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such people usually have affected voices",
+       "at": 0,
+       "note": "affected means altered by a medical condition: swollen tissue at the back of the nose makes the speech nasal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pretentious people put on posh accents.",
+     "definitionFit": "People with enlarged adenoids tend to speak in a blocked, nasal tone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "affected"
+    }
    }
   },
   {
@@ -237,6 +758,44 @@
    "clue": {
     "text": "Sworn word commonly sounds as if it's genuine",
     "enumeration": "7"
+   },
+   "solution": "STREWTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sworn word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STREWTH",
+     "indicators": [
+      {
+       "text": "commonly sounds as if",
+       "at": 11,
+       "note": "these words ask for a casual spoken version, taken by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's genuine",
+       "at": 33,
+       "gives": "STRUTH",
+       "note": "clipped to 's plus the noun for what is real and not false"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A term given under oath generally seems to be true.",
+     "walkthrough": "'Sworn' is about swearing in the sense of cursing. 'commonly sounds as if' points to the slangy pronunciation of \"'s truth\".",
+     "definitionFit": "It is a mild British and Australian oath, short for 'God's truth'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Sworn"
+    }
    }
   },
   {
@@ -250,6 +809,40 @@
    "clue": {
     "text": "Clucker today went crazy",
     "enumeration": "9"
+   },
+   "solution": "WYANDOTTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clucker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crazy",
+       "at": 19,
+       "note": "crazy means wild or disordered, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "today went",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hen has gone mad this very day.",
+     "definitionFit": "It is an American breed of domestic chicken, and hens cluck."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "went"
+    }
    }
   },
   {
@@ -263,6 +856,31 @@
    "clue": {
     "text": "Creative person, though can be reactionary",
     "enumeration": "7"
+   },
+   "solution": "BREEDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creative person",
+      "at": 0,
+      "meaning": "someone who produces new life, such as a farmer raising animals"
+     },
+     {
+      "text": "though can be reactionary",
+      "at": 17,
+      "meaning": "a pun on nuclear reactors: the word names the type that makes more fuel than it uses"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist may nevertheless hold very conservative views.",
+     "definitionFit": "A person who raises animals brings new ones into being, and a nuclear reactor of this kind makes its own fuel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reactionary"
+    }
    }
   },
   {
@@ -277,7 +895,30 @@
     "text": "Put on another coat and feel, better",
     "enumeration": "7"
    },
-   "solution": "RECOVER"
+   "solution": "RECOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on another coat",
+      "at": 0,
+      "meaning": "give a chair or a book a fresh outer layer"
+     },
+     {
+      "text": "feel, better",
+      "at": 24,
+      "meaning": "get well again after an illness"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wraps up in a warmer coat and cheers up.",
+     "definitionFit": "To give something a new outer layer is to cover it again, and to get well is to feel better."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,6 +931,42 @@
    "clue": {
     "text": "Determined the finish as is the habit of a judge",
     "enumeration": "7"
+   },
+   "solution": "ERMINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as is the habit of a judge",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "the finish",
+       "at": 11,
+       "note": "the finish is the end part, so only the closing letters of something are used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Determined",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The result was decided in the manner of a race judge.",
+     "walkthrough": "'Determined' looks like a verb but supplies its own closing letters, and the habit is a robe.",
+     "definitionFit": "A senior British judge's robe, or habit, is trimmed with white stoat fur."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
    }
   },
   {
@@ -304,7 +981,41 @@
     "text": "First male worker proves intransigent",
     "enumeration": "7"
    },
-   "solution": "ADAMANT"
+   "solution": "ADAMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intransigent",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First male",
+       "at": 0,
+       "gives": "ADAM",
+       "note": "Adam is the first man in the Bible"
+      },
+      {
+       "words": "worker",
+       "at": 11,
+       "gives": "ANT",
+       "note": "an ant is a worker in its colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first man on the job turns out to be stubborn.",
+     "definitionFit": "Both words describe someone who refuses to change their mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +1029,54 @@
     "text": "Drum about to be lifted by circus performer",
     "enumeration": "7"
    },
-   "solution": "ACROBAT"
+   "solution": "ACROBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "circus performer",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to be lifted",
+       "at": 11,
+       "note": "in a down clue, lifting something makes it read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Drum",
+         "at": 0,
+         "gives": "TABOR",
+         "note": "a tabor is a small drum"
+        },
+        {
+         "words": "about",
+         "at": 5,
+         "gives": "CA",
+         "note": "ca is short for circa, meaning about"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strongman in the big top prepares to pick up a drum.",
+     "walkthrough": "'to be lifted' turns the whole run TABOR + CA upside down, since this is a down entry.",
+     "definitionFit": "A tumbler or tightrope walker is a typical circus act."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1090,65 @@
     "text": "Not on in a macaroni form of language",
     "enumeration": "7"
    },
-   "solution": "ARAMAIC"
+   "solution": "ARAMAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "language",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 21,
+       "note": "a form of something is another shape it takes, so the letters are re-formed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 0,
+         "note": "not says that something is to be absent"
+        },
+        {
+         "text": "in",
+         "at": 7,
+         "note": "in marks where the missing letters would have been"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a macaroni",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "words": "on",
+         "at": 4,
+         "gives": "ON",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is absent from a jumbled mixture of tongues.",
+     "walkthrough": "'Not' ... 'in' removes ON from 'a macaroni', leaving AMACARI, which 'form of' rearranges. Macaronic verse mixes languages.",
+     "definitionFit": "It is an ancient Semitic tongue, spoken in the time of Jesus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "macaroni"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,7 +1163,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TENURES"
+   "solution": "TENURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terms for being kept in the office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Terms for being kept in the office",
+       "at": 0,
+       "note": "terms are periods of time, and the office is a post that somebody holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss sets conditions for making staff stay late at work.",
+     "definitionFit": "They are the periods for which people hold their posts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Terms"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1215,47 @@
      }
     ]
    },
-   "solution": "COMMONORGARDEN"
+   "solution": "COMMONORGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing special",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "public",
+       "at": 34,
+       "gives": "COMMON",
+       "note": "public ground, open to everybody, is a common"
+      },
+      {
+       "words": "choice between",
+       "at": 19,
+       "gives": "OR",
+       "note": "the conjunction that offers two alternatives"
+      },
+      {
+       "words": "private ground",
+       "at": 45,
+       "gives": "GARDEN",
+       "note": "the plot belonging to one's own house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It hardly matters whether you choose public land or private land.",
+     "walkthrough": "'Ground' serves both adjectives: land open to all, or the plot beside one's own house.",
+     "definitionFit": "It is a British idiom for something quite ordinary, like a plant found everywhere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 22,
@@ -384,6 +1268,35 @@
    "clue": {
     "text": "Scene of Yorkshire risings",
     "enumeration": "4"
+   },
+   "solution": "OVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of Yorkshire risings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of Yorkshire risings",
+       "at": 0,
+       "note": "the Yorkshire is a pudding, a British batter dish that puffs up as it bakes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rebels once revolted somewhere in a northern English county.",
+     "definitionFit": "Yorkshire puddings rise while they bake inside this kitchen appliance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "risings"
+    }
    }
   },
   {
@@ -404,7 +1317,43 @@
      }
     ]
    },
-   "solution": "DUMBWAITER"
+   "solution": "DUMBWAITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lazy Susan 'some call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silly",
+       "at": 24,
+       "gives": "DUMB",
+       "note": "dumb means silly or stupid"
+      },
+      {
+       "words": "dawdler",
+       "at": 30,
+       "gives": "WAITER",
+       "note": "someone who hangs about is one who waits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People call idle Susan a foolish slowcoach.",
+     "walkthrough": "Lazy Susan looks like an idle person but is the revolving tray on a dining table. 'Some call' marks the name as one of two in use.",
+     "definitionFit": "In British use this can name the revolving tray at table as well as the small food lift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Susan"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1367,60 @@
     "text": "Baldric changed and cape taken off for the wedding",
     "enumeration": "6"
    },
-   "solution": "BRIDAL"
+   "solution": "BRIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the wedding",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 8,
+       "note": "changed means altered, so the letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "taken off",
+         "at": 25,
+         "note": "what is taken off is removed, so something drops out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Baldric",
+         "at": 0,
+         "note": "taken as written; a baldric is a sword belt worn across the chest"
+        },
+        {
+         "words": "cape",
+         "at": 20,
+         "gives": "C",
+         "note": "C is the map abbreviation for cape"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swaps a sword belt and removes a cloak before a marriage.",
+     "walkthrough": "'taken off' removes C from Baldric, leaving BALDRI, and 'changed' rearranges that.",
+     "definitionFit": "The adjective describes anything belonging to a marriage, such as a gown or suite."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cape"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,6 +1433,33 @@
    "clue": {
     "text": "Labels difficult to get rid of",
     "enumeration": "8"
+   },
+   "solution": "STICKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labels difficult to get rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Labels difficult to get rid of",
+       "at": 0,
+       "note": "labels that cling to a surface, and also people or things that will not go away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tags refuse to come off.",
+     "definitionFit": "These are adhesive labels, and the word also fits persistent people who cling on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
