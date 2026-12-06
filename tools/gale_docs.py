@@ -38,7 +38,7 @@ PACE = 2.0
 #: entries cached by an older one are looked up again (stale), and an
 #: edition an older one fetched with no grid found is fetched again
 #: (gale_fetch.have_docs).
-MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 8, "FTHA": 3, "INDA": 3, "STHA": 5, "TLSH": 2}
+MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 9, "FTHA": 4, "INDA": 3, "STHA": 5, "TLSH": 2}
 REPORT_WEEKS = 5
 PORTAL = "https://abresearchportal.ca"
 GALE = "https://go.gale.com/ps"
@@ -244,8 +244,10 @@ def crosswords(prod, titles, number=None, sunday=False):
     kind = re.compile(f"{KIND.pattern}|{ACROSS.pattern}|{SUNDAY_PUZZLE.pattern}|{TELEGRAPH_CW}|{PRIZE_COMPETITION.pattern}",
                       re.IGNORECASE) if prod == "TGRH" else \
         TIMES_KIND if prod == "TTDA" else KIND
-    cands = [i for i, t in enumerate(titles) if (kind.search(t) or prod == "STHA" and STHA_WORD.search(t))
-             and not bad.search(t)]
+    cands = [i for i, t in enumerate(titles) if (kind.search(t) or prod == "STHA" and STHA_WORD.search(t)
+                                                  or prod == "FTHA" and ft_ocr_title(t)) and not bad.search(t)]
+    # The Telegraph's solution pages come after any puzzle title, the day's only candidates otherwise.
+    solutions = [i for i, t in enumerate(titles) if prod == "TGRH" and not sunday and TELEGRAPH_SOLUTION.search(t)]
     if sunday and prod in SUNDAY_PAPER:
         cands = [i for i in cands if sunday_numbered(prod, titles[i])]
     # A children's puzzle never outranks the paper's main one (the 1930 Telegraph
@@ -285,10 +287,11 @@ def crosswords(prod, titles, number=None, sunday=False):
         # The puzzle itself is titled "Crossword" or "Crossword / N"; promos
         # ("Tomorrow: Out 10,000th Crossword") and "Ft Money Crossword" come after.
         cands = [i for i in cands if not re.search(r"money|tomorrow", titles[i], re.IGNORECASE)] or cands
+        cands.sort(key=lambda i: not ft_ocr_title(titles[i]))
         cands.sort(key=lambda i: not FT_DAILY.search(titles[i]))
     if number is not None:
         cands.sort(key=lambda i: not named(number).search(titles[i]))
-    return cands
+    return cands + [i for i in solutions if i not in cands]
 
 
 #: A children's puzzle ("Children's Crossword Puzzle"), never the main crossword.
@@ -370,7 +373,8 @@ def numbered(title):
     21,053", "No. 12,212 across") or is the "Prize Crossword": not a
     competition article ("... Win £5,000", "Crossword Competition / 14"), or
     its plain "Crossword", "Today's Crossword Puzzle" (TELEGRAPH_PLAIN)."""
-    return bool(TELEGRAPH_PLAIN.search(title) or re.search(r"(?<![£\d,.])\d{1,2},?\d{3}(?![\d,])", title)
+    return bool(TELEGRAPH_PLAIN.search(title) or ACROSS.search(title) or TELEGRAPH_SOLUTION.search(title)
+                or re.search(r"(?<![£\d,.])\d{1,2},?\d{3}(?![\d,])", title)
                 or re.search(rf"prize\s+{TELEGRAPH_CW}", title, re.IGNORECASE) or PRIZE_COMPETITION.search(title)
                 or re.search(r"[cg]ross-? ?w[oa]rd\W*no\.?\W*\d", title, re.IGNORECASE) or SUNDAY_PUZZLE.search(title))  # the Sunday's "Crossword No. 214"
 
@@ -605,7 +609,35 @@ def stale(prod, e):
 
 
 KIND = re.compile(r"[cg]ross-? ?(word|ward|world|number)", re.IGNORECASE)
-ACROSS = re.compile(r"^\W*no\.? ?\d{1,2},?\d{3} across\W*$", re.IGNORECASE)
+#: The Telegraph's 1950s-80s clue heading, "No. 12,212 across", as Gale's OCR reads it: the comma a full
+#: stop or space ("No. 10.146", "No. 15. 256"), "No" as "No," / "No-" / "Mo.", a 2-digit tail ("No. 99,99"),
+#: a letter after the number ("No. 12,345B"), "across" run on to the number.
+ACROSS = re.compile(r"^\W*[nm]o\W{0,2}\s?\d{1,2}[,.]?\s?\d{2,3}[a-z]?\s*across\W*$", re.IGNORECASE)
+#: The Telegraph's 1971-78 solution page, indexed "Solution to Last Week's Crossword" or "Crossword Solution":
+#: a crossword() candidate only when the day has no puzzle title (it is kept last).
+TELEGRAPH_SOLUTION = re.compile(r"^\W*(?:solution\W+to\W+last\W+week's\W+cross\w*|cross\w*\W+solution)\W*$", re.IGNORECASE)
+
+
+def ocr_crossword(word):
+    """Whether one `word` is "crossword" as Gale's OCR misreads it (FT 1966-2002: "Crossworld", "Crosswrod",
+    "Crossoword", "Frossword", "Crosswork"): a close spelling, not "Across" or "Crossing"."""
+    import difflib
+    w = word.lower()
+    return len(w) >= 7 and difflib.SequenceMatcher(None, w, "crossword").ratio() >= 0.8
+
+
+#: The FT's puzzle title, "F. T. Crossworld Puzzle No. 9,999" with any OCR misspelling of the middle
+#: word, or the bare misspelt "Crossworld" ("Crossword" itself is KIND's).
+FT_OCR_PUZZLE = re.compile(r"^\W*f\.?\s?t\.?\W+(\w+)\W+puzzle\W*no\.?\W*\d", re.IGNORECASE)
+
+
+def ft_ocr_title(title):
+    """Whether FT `title` is its puzzle's title with the word "crossword" OCR-misspelt."""
+    m = FT_OCR_PUZZLE.search(title)
+    if m:
+        return ocr_crossword(m.group(1)) or m.group(1).lower() in ("cross", "crossw")
+    bare = re.fullmatch(r"\W*(\w+)\W*", title)
+    return bool(bare) and ocr_crossword(bare.group(1))
 
 
 def named(number):
