@@ -99,6 +99,7 @@ REPRINTS = {
         (("book-43043", "sundaytimes-2487"), "The Penguin Book of Sunday Times Crosswords vol 2 No 43, reprinting the Sunday Times of 1972-10-29"),
         (("book-43050", "sundaytimes-2497"), "The Penguin Book of Sunday Times Crosswords vol 2 No 50, reprinting the Sunday Times of 1973-01-07"),
         (("book-33046", "times-17677"), "The Penguin Book of The Times Crosswords vol 12 No 46, reprinting the Times of 1988-05-24 (the book's OCR leaves stray numbers on six clues)"),
+        (("book-32020", "times-15548"), "Times of 1981-06-10, reprinted in a 1984 book as No 20 (the book's OCR leaves stray numbers on two clues)"),
         (("book-14050", "times-17102"), "The Penguin Book of The Times Crosswords vol 9 No 50, reprinting the Times of 1986-07-19 (the book's OCR misreads four clues and spells out '17 across' in a fifth)"),
         (("canberra-720523", "canberra-720926"), "the Canberra Times printed one Times puzzle twice, 1972-05 and 1972-09"),
         (("cryptic-25328", "cryptic-26328"), "Pasquale prize, rerun 2011 -> 2014"),
