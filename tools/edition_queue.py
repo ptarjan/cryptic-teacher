@@ -3726,6 +3726,8 @@ def gpu_fill(read_cands, tried, busy, waits, vlm_waits, spooled, full, running_f
 
 def cpu_only_unit(unit):
     """Whether `unit` never asks the VLM: a "scan stale" scan or an answer-linked reread."""
+    if solution_unit(unit):
+        return False  # it leads the plan; no cap holds it back
     reason = unit.get("reason") or ""
     if unit["kind"] == "scan":
         return reason.startswith("scan stale")
