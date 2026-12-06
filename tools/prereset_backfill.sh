@@ -2245,6 +2245,16 @@ if [ -n "$(git --no-optional-locks status --porcelain -- puzzles/)" ]; then
   git checkout -- puzzles/
   git clean -qf -- 'puzzles/*/*/*.json'
 fi
+# Their rows of the source-correction tables go too: each puzzle's own commit
+# carried its rows (own_rows.py stage), so any still uncommitted is from a run
+# that never finished, whether or not it had touched its puzzle file yet.
+mapfile -t row_paths < <(python3 tools/own_rows.py paths | grep -v shape_reannotate)  # not the redo list, which no puzzle owns
+if [ "${#row_paths[@]}" -gt 0 ] &&
+    [ -n "$(git --no-optional-locks status --porcelain -- "${row_paths[@]}")" ]; then
+  echo "dropping unfinished puzzles' correction rows: $(git --no-optional-locks status --porcelain -- "${row_paths[@]}" | awk '{print $2}' | tr '\n' ' ')"
+  git checkout -- "${row_paths[@]}"
+  git clean -qf -- "${row_paths[@]}"
+fi
 
 # Its per-puzzle report lists every puzzle it checked, which would trim the
 # run's own story out of the log; only the summary and a failure are kept.
