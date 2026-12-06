@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "ACCURATE",
    "1-down": "ARMATURE",
@@ -50,6 +50,9 @@
    "30-across": "STEALTHY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,50 @@
     "text": "Exact electrical charge given to one taking the cure",
     "enumeration": "8"
    },
-   "solution": "ACCURATE"
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exact",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 24,
+       "note": "one thing given to another is handed over and attached, so the parts are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "electrical charge",
+       "at": 6,
+       "gives": "AC",
+       "note": "AC is the abbreviation for alternating current, a flow of electricity"
+      },
+      {
+       "words": "one taking the cure",
+       "at": 33,
+       "gives": "CURATE",
+       "note": "a junior cleric in the Church of England, who takes on the cure (the spiritual care) of souls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient undergoing treatment gets a precise jolt of electricity.",
+     "walkthrough": "'Cure' is the church sense, the care of a parish's souls, not medical treatment. 'Given to' simply joins the two parts.",
+     "definitionFit": "Both describe something precise and free from error, such as a measurement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cure"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +123,54 @@
     "text": "Mounted soldiers, no longer young, getting defensive cover",
     "enumeration": "8"
    },
-   "solution": "ARMATURE"
+   "solution": "ARMATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defensive cover",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Mounted",
+         "at": 0,
+         "note": "mounted means gone up, so in a down clue the letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 8,
+         "gives": "RA",
+         "note": "RA is the Royal Artillery, a regiment of the British Army"
+        }
+       ]
+      },
+      {
+       "words": "no longer young",
+       "at": 18,
+       "gives": "MATURE",
+       "note": "fully grown and adult"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ageing cavalrymen are supplied with protection.",
+     "walkthrough": "'Mounted' suggests cavalry, but it turns RA upwards to make AR.",
+     "definitionFit": "An old word for armour, and in biology for the protective covering of a plant or animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mounted"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +184,53 @@
     "text": "A Spaniard caught with revolutionary Italians",
     "enumeration": "9"
    },
-   "solution": "CASTILIAN"
+   "solution": "CASTILIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Spaniard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "caught",
+       "at": 11,
+       "gives": "C",
+       "note": "C is the cricket scorecard abbreviation for caught"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 23,
+         "note": "a revolution overturns the existing order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Italians",
+         "at": 37,
+         "note": "taken as written, letters to be used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Spain is arrested among rebels from Italy.",
+     "walkthrough": "'Revolutionary' signals an anagram: ITALIANS becomes ASTILIAN.",
+     "definitionFit": "Someone from the central region around Madrid and Toledo is one example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +244,42 @@
     "text": "Music for some worker on double-time",
     "enumeration": "5"
    },
-   "solution": "RONDO"
+   "solution": "RONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 10,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worker on double-time",
+       "at": 15,
+       "gives": "RONDO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tunes are played for an employee earning twice the usual pay.",
+     "definitionFit": "A piece whose main theme keeps returning is one example, often a sonata's last movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +293,49 @@
     "text": "Males in the wrong environment, and suffering for it",
     "enumeration": "7"
    },
-   "solution": "TORMENT"
+   "solution": "TORMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffering for it",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wrong environment",
+       "at": 9,
+       "gives": "TORT",
+       "note": "a tort is a legal wrong, and it is called an environment because it surrounds something"
+      },
+      {
+       "words": "Males",
+       "at": 0,
+       "gives": "MEN",
+       "note": "adult males are men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men out of their element are having a miserable time.",
+     "walkthrough": "'Wrong' is a noun here, the legal term for a civil injury. 'In' places the males inside it.",
+     "definitionFit": "Both name great pain or anguish that someone goes through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +349,29 @@
     "text": "Due to leave",
     "enumeration": "6"
    },
-   "solution": "DESERT"
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Due",
+      "at": 0,
+      "meaning": "as a noun, what someone is owed or has earned"
+     },
+     {
+      "text": "to leave",
+      "at": 4,
+      "meaning": "to abandon, as a soldier quits a post without permission"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person's due is what they deserve, and to abandon a post or a spouse is to go away from them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Due"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +385,60 @@
     "text": "Given directions, trip around the old city -such stamina!",
     "enumeration": "9"
    },
-   "solution": "ENDURANCE"
+   "solution": "ENDURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such stamina",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "directions",
+       "at": 6,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 23,
+         "note": "around says that one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trip",
+         "at": 18,
+         "gives": "DANCE",
+         "note": "to trip is to dance with light steps, as in 'trip the light fantastic'"
+        },
+        {
+         "words": "the old city",
+         "at": 30,
+         "gives": "UR",
+         "note": "Ur was an ancient city of Mesopotamia"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a map in hand, a tireless tourist does the sights of the historic quarter.",
+     "walkthrough": "'Trip' is not a journey but a light-footed movement to music. 'Around' wraps it about the ancient city.",
+     "definitionFit": "Both name the power to keep going for a long time, as a marathon runner needs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,10 +449,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Halfof them aim to improve",
+    "text": "Half of them aim to improve",
     "enumeration": "5"
    },
-   "solution": "EMEND"
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to improve",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "half of says that only two of the next word's four letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "aim",
+       "at": 13,
+       "gives": "END",
+       "note": "an end is a goal, as in 'the end justifies the means'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty per cent of the group are trying to get better.",
+     "definitionFit": "To correct a text is to make it better by removing its errors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aim"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +510,30 @@
     "text": "A canopy the examiner required",
     "enumeration": "6"
    },
-   "solution": "TESTER"
+   "solution": "TESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A canopy",
+      "at": 0,
+      "meaning": "the covering over a four-poster bed"
+     },
+     {
+      "text": "the examiner required",
+      "at": 9,
+      "meaning": "the person needed to try out or assess something"
+     }
+    ],
+    "explanation": {
+     "surface": "An invigilator insisted on sitting under an awning.",
+     "definitionFit": "The roof over a four-poster bed has this name, and so does anyone who sets or carries out trials."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "required"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +547,49 @@
     "text": "The dog lay being injected with dope",
     "enumeration": "6"
    },
-   "solution": "BASSET"
+   "solution": "BASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being injected with",
+       "at": 12,
+       "note": "something injected goes inside, so one part is put into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lay",
+       "at": 8,
+       "gives": "BET",
+       "note": "to lay money on something is to bet it"
+      },
+      {
+       "words": "dope",
+       "at": 32,
+       "gives": "ASS",
+       "note": "a dope is a fool, as is an ass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hound lies still while it is drugged.",
+     "walkthrough": "'Lay' is to stake money and 'dope' is a fool. 'Being injected with' puts the fool inside the stake.",
+     "definitionFit": "A short-legged, long-eared hound is one example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dope"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +603,43 @@
     "text": "The artisan is to some degree a child",
     "enumeration": "5"
    },
-   "solution": "MASON"
+   "solution": "MASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The artisan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some degree",
+       "at": 18,
+       "gives": "MA",
+       "note": "MA is Master of Arts, one of the university awards"
+      },
+      {
+       "words": "a child",
+       "at": 30,
+       "gives": "SON",
+       "note": "a male offspring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The craftsman has a rather childish side.",
+     "walkthrough": "'To some degree' looks like 'partly', inviting a hunt for hidden letters, but the degree is a university one.",
+     "definitionFit": "A skilled craftsman who works in stone is one example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +653,60 @@
     "text": "Forward a note in compensation",
     "enumeration": "9"
    },
-   "solution": "READDRESS"
+   "solution": "READDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "compensation",
+       "at": 18,
+       "gives": "REDRESS",
+       "note": "redress is amends made for a wrong"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 8,
+         "gives": "A",
+         "note": "taken as written"
+        },
+        {
+         "words": "note",
+         "at": 10,
+         "gives": "D",
+         "note": "D is one of the musical notes, A to G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to send on a message by way of making amends.",
+     "walkthrough": "'Forward' is a verb here, and the note is musical. 'In' places A and D inside the word for compensation.",
+     "definitionFit": "To send a letter on to someone's new home, you cross out the old destination and write another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +720,34 @@
     "text": "She'd suit any man!",
     "enumeration": "9"
    },
-   "solution": "TAILORESS"
+   "solution": "TAILORESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She'd suit any man!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She'd suit any man!",
+       "at": 0,
+       "note": "read suit as a verb meaning to provide with a jacket and trousers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A woman who makes men's clothes would kit out any male customer in a two-piece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +761,54 @@
     "text": "Free back for example — spine",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spine",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Free",
+       "at": 0,
+       "gives": "RID",
+       "note": "to free someone of a thing is to rid them of it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back says that something is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 10,
+         "gives": "EG",
+         "note": "e.g. is the Latin abbreviation for this"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loosens up their back, the spine for instance.",
+     "walkthrough": "'Back' looks like the body part the spine belongs to, but it turns EG into GE.",
+     "definitionFit": "Both name a long raised line, as along the crest of a range of hills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +822,49 @@
     "text": "Dress hire cut by intention",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cut by",
+       "at": 11,
+       "note": "something cut by another thing is split open, with that thing in the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hire",
+       "at": 6,
+       "gives": "RENT",
+       "note": "to hire something is to rent it"
+      },
+      {
+       "words": "intention",
+       "at": 18,
+       "gives": "AIM",
+       "note": "a person's aim is what they mean to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop rents out fewer gowns on purpose.",
+     "walkthrough": "'Dress hire' reads as one phrase, but the two words have separate jobs. 'Cut by' splits the word for hire around the one for intention.",
+     "definitionFit": "Both are general words for clothing, one of them old-fashioned and literary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dress"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +878,34 @@
     "text": "Times when not only politically-minded people get cross",
     "enumeration": "9"
    },
-   "solution": "ELECTIONS"
+   "solution": "ELECTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Times when not only politically-minded people get cross",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Times when not only politically-minded people get cross",
+       "at": 0,
+       "note": "the cross is not bad temper but the X pencilled beside a candidate's name in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "On polling days British voters mark an X on a ballot paper, so many candidates get a cross."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +919,43 @@
     "text": "Offer rented accommodation",
     "enumeration": "6"
    },
-   "solution": "TENDER"
+   "solution": "TENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "accommodation",
+       "at": 13,
+       "note": "in the sense of adaptation or adjustment, it says that letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rented",
+       "at": 6,
+       "note": "taken as written, letters to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landlord puts up lodgings for let.",
+     "walkthrough": "'Rented accommodation' looks like a flat, but accommodation here means adjustment and signals an anagram of RENTED.",
+     "definitionFit": "A formal bid for a contract, or as a verb to present something such as a resignation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "accommodation"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +969,42 @@
     "text": "Financial expert causing some difference to incomes",
     "enumeration": "9"
    },
-   "solution": "ECONOMIST"
+   "solution": "ECONOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Financial expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "causing some difference",
+       "at": 17,
+       "note": "making a difference changes things, so letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to incomes",
+       "at": 41,
+       "note": "taken as written, letters to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A money adviser has an effect on what people earn.",
+     "walkthrough": "'Difference to' reads as one phrase, but 'to' belongs to the fodder: the letters of TO INCOMES are rearranged.",
+     "definitionFit": "A specialist who studies money, trade and markets is one example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "difference"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,7 +1018,60 @@
     "text": "Knowing about gold, acted in a mean way",
     "enumeration": "8"
    },
-   "solution": "SORDIDLY"
+   "solution": "SORDIDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a mean way",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about says that one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Knowing",
+       "at": 0,
+       "gives": "SLY",
+       "note": "a knowing look is a sly one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "gold",
+         "at": 14,
+         "gives": "OR",
+         "note": "or is gold in heraldry"
+        },
+        {
+         "words": "acted",
+         "at": 20,
+         "gives": "DID",
+         "note": "to act is to do, so this is did"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone aware of hidden treasure behaved like a miser.",
+     "walkthrough": "'Knowing about' looks like a single phrase, but 'about' wraps the crafty word round the gold and the deed.",
+     "definitionFit": "Both describe acting from base, selfish or squalid motives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Knowing"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1085,42 @@
     "text": "Certainly not out — a notable achievement",
     "enumeration": "6"
    },
-   "solution": "INDEED"
+   "solution": "INDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not out",
+       "at": 10,
+       "gives": "IN",
+       "note": "in cricket a batsman who has not been dismissed is still in"
+      },
+      {
+       "words": "a notable achievement",
+       "at": 20,
+       "gives": "DEED",
+       "note": "a feat, as performed by a hero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer proudly finishes an innings undefeated.",
+     "walkthrough": "'Certainly not' belongs together in the surface, but the first word is the definition and 'not' goes with 'out'.",
+     "definitionFit": "Both are emphatic ways of saying yes, it is true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Certainly"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1134,54 @@
     "text": "Fed-up and take food, with worst result",
     "enumeration": "6"
    },
-   "solution": "DEFEAT"
+   "solution": "DEFEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worst result",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down clue, up says that letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fed",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "take food",
+       "at": 11,
+       "gives": "EAT",
+       "note": "to have a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone miserable turns to comfort eating, with dire consequences.",
+     "walkthrough": "'Fed-up' looks like an adjective, but its halves separate: 'up' turns FED into DEF.",
+     "definitionFit": "Losing is the least welcome outcome of a match or battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1195,42 @@
     "text": "Bond the explorer and painter",
     "enumeration": "7"
    },
-   "solution": "TIEPOLO"
+   "solution": "TIEPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painter",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bond",
+       "at": 0,
+       "gives": "TIE",
+       "note": "a bond is a tie that links people"
+      },
+      {
+       "words": "the explorer",
+       "at": 5,
+       "gives": "POLO",
+       "note": "Marco Polo was the Venetian traveller who journeyed to China"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "James Bond turns out to be an explorer and an artist.",
+     "walkthrough": "'Bond' is an ordinary noun here, not the spy. The artist is the 18th-century Venetian Giambattista.",
+     "definitionFit": "Giambattista of that name was an 18th-century Venetian artist famous for his frescoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bond"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1244,48 @@
     "text": "Everyone entering the examination is most lofty",
     "enumeration": "7"
    },
-   "solution": "TALLEST"
+   "solution": "TALLEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most lofty",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 9,
+       "note": "entering means going in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the examination",
+       "at": 18,
+       "gives": "TEST",
+       "note": "an exam is a test"
+      },
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all the people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every candidate sitting the exam is rather high and mighty.",
+     "definitionFit": "Both are superlatives for the thing of greatest height."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lofty"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,6 +1298,55 @@
    "clue": {
     "text": "A supporter trains with one on the river",
     "enumeration": "6"
+   },
+   "solution": "BRACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A supporter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "on says one part sits above another, as they stand in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trains",
+       "at": 12,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national railway company"
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "ACE",
+       "note": "an ace is the one in a pack of cards"
+      },
+      {
+       "words": "the river",
+       "at": 31,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan practises with somebody by the water.",
+     "walkthrough": "'Trains' looks like a verb, but it is the old British railway company. 'On' stacks the card above the river.",
+     "definitionFit": "A guard or strap that holds something firm, such as an archer's wrist, gives it support."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trains"
+    }
    }
   },
   {
@@ -397,6 +1360,29 @@
    "clue": {
     "text": "Correct title",
     "enumeration": "5"
+   },
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Correct",
+      "at": 0,
+      "meaning": "free from mistakes, or to put a mistake straight"
+     },
+     {
+      "text": "title",
+      "at": 8,
+      "meaning": "a legal claim, as to the ownership of property"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An error-free sum is this, and so is a legal entitlement to property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "title"
+    }
    }
   },
   {
@@ -410,6 +1396,29 @@
    "clue": {
     "text": "Square a dozen — it's quite flagrant!",
     "enumeration": "5"
+   },
+   "solution": "GROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Square a dozen",
+      "at": 0,
+      "meaning": "multiply twelve by twelve, giving 144"
+     },
+     {
+      "text": "it's quite flagrant",
+      "at": 17,
+      "meaning": "glaringly bad, as of negligence or misconduct"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Twelve dozen, 144, has this name, and blatant misconduct or negligence is described by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
    }
   },
   {
@@ -421,10 +1430,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "is worse in kings than beggars.\" (Cymbeline)",
+    "text": "\"—— is worse in kings than beggars.\" (Cymbeline)",
     "enumeration": "9"
    },
-   "solution": "FALSEHOOD"
+   "solution": "FALSEHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"—— is worse in kings than beggars.\" (Cymbeline)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"—— is worse in kings than beggars.\" (Cymbeline)",
+       "at": 0,
+       "note": "a gap to fill in a line of Shakespeare, spoken by Imogen about people who tell lies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Shakespeare holds that royalty has less excuse than the poor for a certain vice.",
+     "definitionFit": "Imogen in Cymbeline says that lying is a graver fault in the rich and royal than in the needy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1473,49 @@
     "text": "She's got a thousand to leave the USA",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to leave",
+       "at": 21,
+       "note": "something told to leave goes away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the USA",
+       "at": 30,
+       "gives": "AMERICA",
+       "note": "the everyday short name for the country"
+      },
+      {
+       "words": "a thousand",
+       "at": 10,
+       "gives": "AM",
+       "note": "A as written, with M the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has been paid a large sum to get out of the country.",
+     "walkthrough": "'To leave' removes A and M, the thousand, from the front of the country's name.",
+     "definitionFit": "A woman's first name, so one particular female person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 27,
@@ -452,7 +1529,34 @@
     "text": "A non-alcoholic drink obtainable in the bar",
     "enumeration": "9"
    },
-   "solution": "CHOCOLATE"
+   "solution": "CHOCOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A non-alcoholic drink obtainable in the bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A non-alcoholic drink obtainable in the bar",
+       "at": 0,
+       "note": "the bar is a slab of confectionery, not a pub counter, and the same stuff can be drunk hot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is drunk hot from a mug, and the same cocoa product is sold as a solid sweet slab."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,7 +1570,53 @@
     "text": "Work one mislaid",
     "enumeration": "5"
    },
-   "solution": "ILIAD"
+   "solution": "ILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for 1"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mis",
+         "at": 9,
+         "note": "the prefix mis- means wrongly, so letters are put down in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "laid",
+         "at": 12,
+         "note": "taken as written, letters to be used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has lost a piece of work.",
+     "walkthrough": "'Mislaid' looks like one word meaning lost; split it after 'mis', which then signals the anagram making LIAD.",
+     "definitionFit": "Homer's epic poem about the siege of Troy is a famous literary example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mislaid"
+    }
+   }
   },
   {
    "number": 29,
@@ -480,7 +1630,60 @@
     "text": "Service is in a way rebuff",
     "enumeration": "6"
    },
-   "solution": "RESIST"
+   "solution": "RESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rebuff",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Service",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in says that one part sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a way",
+         "at": 14,
+         "gives": "ST",
+         "note": "St is the abbreviation for street"
+        },
+        {
+         "words": "is",
+         "at": 8,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being waited on can amount to something of a snub.",
+     "walkthrough": "'In a way' looks like 'sort of', but the way is a street, and 'in' places IS inside its abbreviation.",
+     "definitionFit": "Both can mean to repel or fend off, as one does an attack or an advance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 30,
@@ -494,7 +1697,47 @@
     "text": "Dispersing last, they may appear furtive",
     "enumeration": "8"
    },
-   "solution": "STEALTHY"
+   "solution": "STEALTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "furtive",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dispersing",
+       "at": 0,
+       "note": "things dispersing scatter in all directions, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "last",
+       "at": 11,
+       "note": "taken as written, letters to be used"
+      },
+      {
+       "words": "they",
+       "at": 17,
+       "note": "taken as written, letters to be used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final stragglers to leave a crowd may look suspicious.",
+     "walkthrough": "'They' looks like the people who are furtive, but it is only fodder: 'Dispersing' mixes the two words either side of the comma.",
+     "definitionFit": "Both describe moving or acting secretly so as not to be noticed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "they"
+    }
+   }
   }
  ]
 }
