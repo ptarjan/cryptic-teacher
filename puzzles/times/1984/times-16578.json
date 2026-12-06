@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "CLAMBERING",
+   "1-down": "CUBE",
+   "2-down": "AJAR",
+   "3-down": "BEDTIMESTORY",
+   "4-down": "RAOUL",
+   "5-down": "NOMINATES",
+   "6-across": "ACIS",
+   "7-down": "CIRCASSIAN",
+   "8-down": "SOLIDSTATE",
+   "9-across": "BOARDROOMS",
+   "11-down": "ABSOLUTEZERO",
+   "12-across": "PIGLINGBLAND",
+   "13-down": "GREENPOUND",
+   "14-down": "SPURIOUSLY",
+   "15-across": "REPRESENT",
+   "16-down": "EDDYSTONE",
+   "17-across": "ONSET",
+   "18-across": "EGRET",
+   "19-across": "DISPUTANT",
+   "20-across": "PROGRESSIVES",
+   "21-down": "INGLE",
+   "22-down": "BALI",
+   "23-down": "REAL",
+   "24-across": "URSA",
+   "25-across": "CONGREGATE",
+   "26-across": "DAYS",
+   "27-across": "CEREMONIAL"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,69 @@
     "text": "Climbing awkwardly, hold tight round loose beam, right?",
     "enumeration": "10"
    },
-   "solution": "CLAMBERING"
+   "solution": "CLAMBERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climbing awkwardly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 31,
+       "note": "round means surrounding, so one part is wrapped about the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hold tight",
+       "at": 20,
+       "gives": "CLING",
+       "note": "to hold tight is to cling"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "loose",
+           "at": 37,
+           "note": "something loose is not fixed in place, so the letters may move about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "beam",
+           "at": 43,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "right",
+         "at": 49,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous climber is told to grip a wobbly beam.",
+     "walkthrough": "'round' puts AMBE (the anagram of BEAM, from 'loose') and R inside CLING.",
+     "definitionFit": "Someone going up clumsily on hands and feet is doing this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +141,30 @@
     "text": "Die, maybe, by taking a certain root",
     "enumeration": "4"
    },
-   "solution": "CUBE"
+   "solution": "CUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Die, maybe",
+      "at": 0,
+      "meaning": "a die is the singular of dice, a solid with six square faces"
+     },
+     {
+      "text": "a certain root",
+      "at": 22,
+      "meaning": "in arithmetic, the root that goes with the third power"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone may be killed by eating a poisonous plant.",
+     "definitionFit": "A die is an example of the six-sided solid, and the same word names the root that undoes a third power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Die"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +178,59 @@
     "text": "Eastern prince turned up with a pot half-opened",
     "enumeration": "4"
    },
-   "solution": "AJAR"
+   "solution": "AJAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "half-opened",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 15,
+       "note": "in a down clue, turned up means read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eastern prince",
+       "at": 0,
+       "gives": "RAJA",
+       "note": "a raja is an Indian prince"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "charade",
+      "parts": [
+       {
+        "words": "a",
+        "at": 30
+       },
+       {
+        "words": "pot",
+        "at": 32,
+        "gives": "JAR",
+        "note": "a pot, say of jam, is a jar"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "An Indian ruler arrived carrying a partly opened container.",
+     "walkthrough": "The clue builds the answer twice: RAJA read upwards ('turned up'), and then A with JAR.",
+     "definitionFit": "Said of a door that is neither shut nor wide open."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +250,33 @@
      }
     ]
    },
-   "solution": "BEDTIMESTORY"
+   "solution": "BEDTIMESTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Childish tale that may send one to sleep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Childish tale that may send one to sleep",
+       "at": 0,
+       "note": "childish means for children, and sending the hearer to sleep is the aim rather than a sign of dullness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Parents read it to a child at night to help the child drop off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Childish"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +290,59 @@
     "text": "No born Labour constituent, this chap",
     "enumeration": "5"
    },
-   "solution": "RAOUL"
+   "solution": "RAOUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this chap",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "constituent",
+       "at": 15,
+       "note": "a constituent is a component, so the letters are parts to be put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "No",
+         "at": 0,
+         "note": "no means there is none of something, so it is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Labour",
+         "at": 8,
+         "note": "taken as written"
+        },
+        {
+         "words": "born",
+         "at": 3,
+         "gives": "B",
+         "note": "B is the abbreviation for born, as in family trees"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This man is no natural supporter of Britain's Labour Party.",
+     "walkthrough": "'No' takes B out of LABOUR, and 'constituent' treats the remaining LAOUR as parts to rearrange.",
+     "definitionFit": "A man's name, the French form of Ralph."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -103,10 +353,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Proposes no minimum setback",
+    "text": "Proposes no minimum — a setback",
     "enumeration": "9"
    },
-   "solution": "NOMINATES"
+   "solution": "NOMINATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 9
+      },
+      {
+       "words": "minimum",
+       "at": 12,
+       "gives": "MIN"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back means in the opposite direction, so letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A negotiator suggests having no lower limit, which is a blow.",
+     "walkthrough": "'setback' must be split into 'set back': SET is turned to make TES.",
+     "definitionFit": "Puts a candidate's name forward for a post or prize."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "setback"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +423,40 @@
     "text": "Bill is linked with musical nymph",
     "enumeration": "4"
    },
-   "solution": "ACIS"
+   "solution": "ACIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "linked with musical nymph",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to AC"
+      },
+      {
+       "words": "is",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Bill is romantically attached to a tuneful nymph.",
+     "walkthrough": "The nymph is Galatea, 'musical' because Handel set the pair's story in a famous masque.",
+     "definitionFit": "The shepherd loved the sea nymph Galatea, and Handel's masque couples their two names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +470,41 @@
     "text": "This Russian chap is terrible as a C-in-C, Sir",
     "enumeration": "10"
    },
-   "solution": "CIRCASSIAN"
+   "solution": "CIRCASSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Russian chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terrible",
+       "at": 21,
+       "note": "terrible means in a dreadful state, so the letters are in a mess"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as a C-in-C, Sir",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer complains to a superior that the Russian makes an awful commander.",
+     "walkthrough": "A C-in-C is a commander-in-chief.",
+     "definitionFit": "Someone from Circassia, a region of the north Caucasus now within Russia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -154,7 +524,42 @@
      }
     ]
    },
-   "solution": "SOLIDSTATE"
+   "solution": "SOLIDSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Physics branch that deals with properties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sound",
+       "at": 45,
+       "gives": "SOLID",
+       "note": "sound, as in a sound investment, means solid"
+      },
+      {
+       "words": "condition",
+       "at": 51,
+       "gives": "STATE",
+       "note": "a condition is a state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some physicists study acoustic conditions, or perhaps buildings in good repair.",
+     "walkthrough": "'sound' suggests acoustics, itself a branch of physics; here it means firm and reliable.",
+     "definitionFit": "The branch of physics studying the properties of crystals and semiconductors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +573,42 @@
     "text": "Food and lodging for governors?",
     "enumeration": "10"
    },
-   "solution": "BOARDROOMS"
+   "solution": "BOARDROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for governors",
+      "at": 17,
+      "note": "describes places meant for the use of those who run an institution"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Food",
+       "at": 0,
+       "gives": "BOARD",
+       "note": "board is meals, as in bed and board"
+      },
+      {
+       "words": "lodging",
+       "at": 9,
+       "gives": "ROOMS",
+       "note": "lodging is rented rooms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Meals and accommodation are laid on for the people in charge.",
+     "definitionFit": "The governors of a company or school meet in these, so they are chambers meant for directors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,6 +621,45 @@
    "clue": {
     "text": "Examination of the choir after church",
     "enumeration": "4"
+   },
+   "solution": "ORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "only what comes after the opening part is kept, so that opening is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of the choir",
+       "at": 12,
+       "gives": "CHORAL",
+       "note": "choral means of, or sung by, a choir"
+      },
+      {
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The choristers are tested once the service is over.",
+     "walkthrough": "Start with CHORAL and keep only what follows CH: 'after' signals the removal.",
+     "definitionFit": "Short for a test in which a candidate speaks the replies, as in a language viva."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -201,7 +680,41 @@
      }
     ]
    },
-   "solution": "ABSOLUTEZERO"
+   "solution": "ABSOLUTEZERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can never be colder than this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Anthony",
+       "at": 34,
+       "gives": "ABSOLUTE",
+       "note": "Sir Anthony Absolute is the father in Sheridan's comedy The Rivals"
+      },
+      {
+       "words": "love",
+       "at": 42,
+       "gives": "ZERO",
+       "note": "love is a score of nothing in tennis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shivering grumbles to a sweetheart called Anthony.",
+     "definitionFit": "The lowest possible temperature, about minus 273 degrees Celsius."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,7 +734,55 @@
      }
     ]
    },
-   "solution": "PIGLINGBLAND"
+   "solution": "PIGLINGBLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potter made this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go to",
+       "at": 30,
+       "note": "one part travels up to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little swine",
+       "at": 17,
+       "gives": "PIGLING",
+       "note": "a pigling is a young pig"
+      },
+      {
+       "words": "Black",
+       "at": 40,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils and chessboards"
+      },
+      {
+       "words": "Country",
+       "at": 46,
+       "gives": "LAND",
+       "note": "a country is a land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ceramics maker sends a naughty piglet off to the industrial Midlands.",
+     "walkthrough": "The Black Country is an industrial area of the English West Midlands, and Staffordshire next door is famous for pottery; the Potter here is Beatrix, the children's author.",
+     "definitionFit": "Beatrix Potter created this pig, hero of one of her children's tales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Potter"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +802,33 @@
      }
     ]
    },
-   "solution": "GREENPOUND"
+   "solution": "GREENPOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sterling worth of European agriculture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sterling worth of European agriculture",
+       "at": 0,
+       "note": "sterling seems to mean excellent, but it is British money, used to price farm goods in the Common Market"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The special exchange rate once used to turn European farm prices into British money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sterling"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,7 +842,53 @@
     "text": "Falsely urge acceptance of liability on wily tinker",
     "enumeration": "10"
    },
-   "solution": "SPURIOUSLY"
+   "solution": "SPURIOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falsely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "in a down clue, one part sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "urge",
+       "at": 8,
+       "gives": "SPUR",
+       "note": "to urge on is to spur"
+      },
+      {
+       "words": "acceptance of liability",
+       "at": 13,
+       "gives": "IOU",
+       "note": "an IOU is a signed note accepting a debt"
+      },
+      {
+       "words": "wily tinker",
+       "at": 40,
+       "gives": "SLY",
+       "note": "sly means wily, and Christopher Sly is the tinker in The Taming of the Shrew"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dishonestly presses a crafty travelling mender to take the blame.",
+     "definitionFit": "Both mean in a way that is not genuine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -269,7 +902,40 @@
     "text": "Deputise for King of Italy this time",
     "enumeration": "9"
    },
-   "solution": "REPRESENT"
+   "solution": "REPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deputise for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King of Italy",
+       "at": 13,
+       "gives": "RE",
+       "note": "re is the Italian word for king"
+      },
+      {
+       "words": "this time",
+       "at": 27,
+       "gives": "PRESENT",
+       "note": "this time is the present, now"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to stand in for the Italian monarch on this occasion.",
+     "definitionFit": "To act on another person's behalf, as a lawyer or delegate does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -283,7 +949,49 @@
     "text": "Being light, Mary Baker put on weight",
     "enumeration": "9"
    },
-   "solution": "EDDYSTONE"
+   "solution": "EDDYSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 24,
+       "note": "in a down clue, one part is placed on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mary Baker",
+       "at": 13,
+       "gives": "EDDY",
+       "note": "Mary Baker Eddy founded Christian Science"
+      },
+      {
+       "words": "weight",
+       "at": 31,
+       "gives": "STONE",
+       "note": "a stone is a British weight of 14 pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slim woman called Mary Baker got heavier.",
+     "walkthrough": "'Being light' suggests not being heavy; the light is a lighthouse.",
+     "definitionFit": "A famous lighthouse off the coast of Devon and Cornwall in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +1005,40 @@
     "text": "Attack Eton's duplicity",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "duplicity",
+       "at": 14,
+       "note": "duplicity is crooked dealing, so the letters are not played straight"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eton's",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to condemn the double-dealing of a famous English private school.",
+     "definitionFit": "An assault or a charge by an enemy, an older noun sense seen in battle writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -311,7 +1052,45 @@
     "text": "Be sorry right away for this bird",
     "enumeration": "5"
    },
-   "solution": "EGRET"
+   "solution": "EGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this bird",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 15,
+       "note": "what is away is missing, so something is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be sorry",
+       "at": 0,
+       "gives": "REGRET",
+       "note": "to be sorry about something is to regret it"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You should feel immediate pity for the poor bird.",
+     "walkthrough": "'right away' is split: 'away' removes R from REGRET.",
+     "definitionFit": "A white heron, once hunted for its plumes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -325,7 +1104,46 @@
     "text": "Underworld placed worker as contentious type",
     "enumeration": "9"
    },
-   "solution": "DISPUTANT"
+   "solution": "DISPUTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contentious type",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Underworld",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the underworld and its god"
+      },
+      {
+       "words": "placed",
+       "at": 11,
+       "gives": "PUT",
+       "note": "placed means put"
+      },
+      {
+       "words": "worker",
+       "at": 18,
+       "gives": "ANT",
+       "note": "an ant is a typical worker in crosswords, after the insect's worker caste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gangsters planted an employee to stir up trouble.",
+     "definitionFit": "Someone who argues or takes a side in a quarrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1157,33 @@
     "text": "Go-ahead party-members",
     "enumeration": "12"
    },
-   "solution": "PROGRESSIVES"
+   "solution": "PROGRESSIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go-ahead party-members",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go-ahead party-members",
+       "at": 0,
+       "note": "go-ahead means enterprising and forward-looking, and the party is political, not a celebration"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Members of a political party favouring reform, whose name suggests moving forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party-members"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,7 +1197,39 @@
     "text": "Fire breaks out from smouldering leaves",
     "enumeration": "5"
    },
-   "solution": "INGLE"
+   "solution": "INGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "breaks out from",
+       "at": 5,
+       "note": "to break out from a place is to emerge from inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smouldering leaves",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heap of leaves that was only smoking bursts into flame.",
+     "definitionFit": "An old Scots word for a blaze in a hearth, surviving in nooks beside the chimney."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -367,7 +1243,51 @@
     "text": "Island where I had laboratory set-up",
     "enumeration": "4"
    },
-   "solution": "BALI"
+   "solution": "BALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set-up",
+       "at": 30,
+       "note": "in a down clue, set up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 13
+        },
+        {
+         "words": "laboratory",
+         "at": 19,
+         "gives": "LAB"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist recalls the remote place used for experiments.",
+     "walkthrough": "'set-up' turns the whole run, I then LAB.",
+     "definitionFit": "A tourist destination in Indonesia, east of Java."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set-up"
+    }
+   }
   },
   {
    "number": 23,
@@ -381,7 +1301,29 @@
     "text": "Actual currency unit for pieces of eight?",
     "enumeration": "4"
    },
-   "solution": "REAL"
+   "solution": "REAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actual",
+      "at": 0,
+      "meaning": "existing in fact, not imagined"
+     },
+     {
+      "text": "currency unit for pieces of eight?",
+      "at": 7,
+      "meaning": "a piece of eight was an old Spanish dollar, worth eight smaller silver coins"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks what pirate treasure was truly worth.",
+     "definitionFit": "Actual means genuine, and the old Spanish coin of the same spelling went eight to the dollar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -395,7 +1337,33 @@
     "text": "Minor location for Polaris",
     "enumeration": "4"
    },
-   "solution": "URSA"
+   "solution": "URSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minor location for Polaris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Minor location for Polaris",
+       "at": 0,
+       "note": "Polaris is the Pole Star, not the submarine missile, and Minor is the second word of its constellation's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Pole Star lies in the Little Bear, whose Latin name puts this word before Minor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Minor"
+    }
+   }
   },
   {
    "number": 25,
@@ -409,7 +1377,47 @@
     "text": "Assemble at once round little Gregory",
     "enumeration": "10"
    },
-   "solution": "CONGREGATE"
+   "solution": "CONGREGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assemble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 17,
+       "note": "letters sent round are moved about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at once",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "little Gregory",
+       "at": 23,
+       "gives": "GREG",
+       "note": "Greg is the short form of Gregory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are told to crowd about a small boy immediately.",
+     "walkthrough": "'round' is the anagram signal. GREG happens to stay whole in the middle, with the letters of AT ONCE rearranged on either side.",
+     "definitionFit": "To gather together in a crowd, as a flock or a church meeting does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -423,7 +1431,44 @@
     "text": "Times confesses bewilderment",
     "enumeration": "4"
    },
-   "solution": "DAYS"
+   "solution": "DAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DAYS",
+     "indicators": [
+      {
+       "text": "confesses",
+       "at": 6,
+       "note": "to confess is to speak out, so a word is taken as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bewilderment",
+       "at": 16,
+       "gives": "DAZE",
+       "note": "a daze is a state of bewilderment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper admits that it is baffled.",
+     "walkthrough": "The Times looks like the newspaper, but it is plain periods of time. 'confesses' makes DAZE a spoken word.",
+     "definitionFit": "Both mean a period or era, as in the old ones people look back on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Times"
+    }
+   }
   },
   {
    "number": 27,
@@ -437,7 +1482,60 @@
     "text": "Scotsman, one without a grain of formality",
     "enumeration": "10"
    },
-   "solution": "CEREMONIAL"
+   "solution": "CEREMONIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of formality",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without has its old sense of outside, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a grain",
+       "at": 22,
+       "gives": "CEREAL",
+       "note": "a grain such as wheat is a cereal"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Scotsman",
+         "at": 0,
+         "gives": "MON",
+         "note": "mon is a Scots form of man"
+        },
+        {
+         "words": "one",
+         "at": 10,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very relaxed Scot does not stand on ceremony in the least.",
+     "walkthrough": "'without' seems to mean lacking; here it means outside, the opposite of within, so CEREAL goes round MON and I.",
+     "definitionFit": "An adjective for anything done with ritual and pomp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   }
  ]
 }
