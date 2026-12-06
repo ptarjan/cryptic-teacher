@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 12-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "FLYBYNIGHT",
    "2-down": "LOUVRE",
@@ -46,8 +46,18 @@
    "24-down": "REEF",
    "25-across": "INNUENDO",
    "27-across": "FINISTERRE"
+  },
+  "looked": {
+   "12-down": {
+    "answer": "SAFEGUARDS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +68,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "The Owl-of the Remove ?",
+    "text": "The Owl — of the Remove?",
     "enumeration": "3-2-5",
     "separators": [
      {
@@ -71,7 +81,35 @@
      }
     ]
    },
-   "solution": "FLYBYNIGHT"
+   "solution": "FLYBYNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Owl — of the Remove?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Owl — of the Remove?",
+       "at": 0,
+       "note": "Billy Bunter, the fat schoolboy of British comic stories, was 'the Owl of the Remove' (his form); here think of when the bird is on the wing, and of people who remove themselves in the dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nickname of Billy Bunter, the bespectacled schoolboy in the Remove form at Greyfriars.",
+     "definitionFit": "An owl goes about on the wing after dark, and so does someone who slips away to dodge creditors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Remove"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,10 +120,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Means, of ventilating the, museum",
+    "text": "Means of ventilating the museum",
     "enumeration": "6"
    },
-   "solution": "LOUVRE"
+   "solution": "LOUVRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of ventilating",
+      "at": 0,
+      "meaning": "a slatted opening that lets air into a building"
+     },
+     {
+      "text": "the museum",
+      "at": 21,
+      "meaning": "the famous Paris gallery where the Mona Lisa hangs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A slatted opening lets air through, and the Paris home of the Mona Lisa has the same name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +158,58 @@
     "text": "Careless babbler accepts one being corrupt",
     "enumeration": "8"
    },
-   "solution": "BRIBABLE"
+   "solution": "BRIBABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "corrupt",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepts",
+       "at": 17,
+       "note": "to accept is to take in, so one piece is received inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Careless",
+         "at": 0,
+         "note": "careless means untidy, so the letters fall into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "babbler",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loose-tongued gossip takes a dishonest person at face value.",
+     "definitionFit": "A corrupt official is one who can be bought with money."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +220,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "His, spirit not so blithe at .Christmas?",
+    "text": "His spirit not so blithe at Christmas?",
     "enumeration": "4,6",
     "separators": [
      {
@@ -119,7 +229,35 @@
      }
     ]
    },
-   "solution": "NOELCOWARD"
+   "solution": "NOELCOWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His spirit not so blithe at Christmas?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His spirit not so blithe at Christmas?",
+       "at": 0,
+       "note": "Blithe Spirit is a famous comedy, so look for its playwright, whose first name is a word for Christmas and whose surname suggests a poor spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is gloomy over the festive season.",
+     "definitionFit": "He wrote the play Blithe Spirit, while his names suggest the festive season and a faint heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +271,48 @@
     "text": "Pole surrounded by gaudy embellishment",
     "enumeration": "7"
    },
-   "solution": "GARNISH"
+   "solution": "GARNISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "embellishment",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 5,
+       "note": "one piece has another all round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gaudy",
+       "at": 19,
+       "gives": "GARISH",
+       "note": "gaudy means garish, too bright and showy"
+      },
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "N",
+       "note": "N stands for north, one of the Earth's poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Warsaw stands among showy decorations.",
+     "definitionFit": "Something added as decoration, such as parsley on a dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +326,52 @@
     "text": "A row raised about it",
     "enumeration": "4"
    },
-   "solution": "TIER"
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 6,
+       "note": "in a down clue raised means going upwards, so the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 13,
+         "gives": "RE",
+         "note": "re means about, concerning, as in a business letter"
+        },
+        {
+         "words": "it",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People start a quarrel over something.",
+     "walkthrough": "'Row' looks like a quarrel because of 'raised', but it is a line of seats. 'Raised' turns all of REIT upwards.",
+     "definitionFit": "A line of seats in a theatre, one of several rising ranks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +385,60 @@
     "text": "He makes the unruly tamer, putting in the can",
     "enumeration": "8"
    },
-   "solution": "MARTINET"
+   "solution": "MARTINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes the unruly tamer, putting in the can",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting in",
+       "at": 27,
+       "note": "one piece is inserted into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unruly",
+         "at": 13,
+         "note": "unruly means disorderly, so the letters misbehave"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tamer",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "the can",
+       "at": 38,
+       "gives": "TIN",
+       "note": "a can is a tin"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A stern disciplinarian subdues troublemakers by locking them in jail.",
+     "walkthrough": "The whole clue also describes the person: 'the can' is slang for prison, where a stern disciplinarian might send troublemakers.",
+     "definitionFit": "A strict disciplinarian subdues the disorderly, if need be by locking them up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +452,35 @@
     "text": "Position won by General Culbertson?",
     "enumeration": "10"
    },
-   "solution": "BRIDGEHEAD"
+   "solution": "BRIDGEHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position won by General Culbertson?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Position won by General Culbertson?",
+       "at": 0,
+       "note": "Ely Culbertson was no soldier but a star of a card game; a commander in charge of that game suggests a foothold an army wins across a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander captures a strategic point.",
+     "definitionFit": "An army gains this foothold in enemy ground, and Culbertson led the world of contract card play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "General"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +494,36 @@
     "text": "Damage has a slightly diabolical look",
     "enumeration": "6"
    },
-   "solution": "IMPAIR"
+   "solution": "IMPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IMP AIR",
+     "parts": [
+      {
+       "words": "a slightly diabolical look",
+       "at": 11,
+       "note": "a little devil's manner or appearance, said in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something broken has taken on a faintly devilish appearance.",
+     "definitionFit": "Both verbs mean to harm something or make it weaker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +537,11 @@
     "text": "He rebelled at the end of Hamlet's scene",
     "enumeration": "8"
    },
-   "solution": "MUTINEER"
+   "solution": "MUTINEER",
+   "annotationWithheld": {
+    "why": "Clue as held and as the scan prints it: 'He rebelled at the end of Hamlet's scene'. The definition is 'He rebelled', but no wordplay was found in 'at the end of Hamlet's scene' that builds MUTINEER.",
+    "clue": "He rebelled at the end of Hamlet's scene"
+   }
   },
   {
    "number": 11,
@@ -214,10 +552,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Account *thus published of a northern trader in distress",
+    "text": "Account thus published of a northern trader in distress",
     "enumeration": "8"
    },
-   "solution": "NARRATED"
+   "solution": "NARRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account thus published",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in distress",
+       "at": 44,
+       "note": "distress is turmoil, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "northern",
+       "at": 28,
+       "gives": "N"
+      },
+      {
+       "words": "trader",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A news story tells of a merchant from the north who is in trouble.",
+     "definitionFit": "A story that has been told to the public has been given out in this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "distress"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +611,51 @@
     "text": "European 22s in some early Roman baths",
     "enumeration": "4"
    },
-   "solution": "SERB"
+   "solution": "SERB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "22s in",
+       "at": 9,
+       "note": "the answer to 22 down, made plural, points to whatever stands at the front of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some",
+       "at": 16
+      },
+      {
+       "words": "early",
+       "at": 21
+      },
+      {
+       "words": "Roman",
+       "at": 27
+      },
+      {
+       "words": "baths",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Europeans are found in ancient Roman bathing places.",
+     "definitionFit": "Someone from Belgrade, for example, belongs to this Balkan nation of the continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +669,35 @@
     "text": "Peter's burglar alarms for instance",
     "enumeration": "10"
    },
-   "solution": "SAFEGUARDS"
+   "solution": "SAFEGUARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peter's burglar alarms for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peter's burglar alarms for instance",
+       "at": 0,
+       "note": "a peter is thieves' slang for a strongbox, so think of what protects one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Peter has security devices fitted at home.",
+     "definitionFit": "Alarms are protective measures, and a 'peter' in criminal slang is a strongbox that such devices defend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peter's"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,10 +708,62 @@
    },
    "length": 10,
    "clue": {
-    "text": "Keeping, watch outside dance centre",
+    "text": "Keeping watch outside dance centre",
     "enumeration": "10"
    },
-   "solution": "OBSERVANCE"
+   "solution": "OBSERVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keeping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "one piece stands around the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "watch",
+       "at": 8,
+       "gives": "OBSERVE",
+       "note": "to watch is to observe"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 28,
+         "note": "only the inner part of a word is wanted, without its ends"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dance",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands guard at the door of a ballroom.",
+     "walkthrough": "'Keeping watch' looks like one phrase, but the two words split: the first is the definition and the second is wordplay.",
+     "definitionFit": "The keeping of a law, custom or festival is the act of complying with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Keeping"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +783,35 @@
      }
     ]
    },
-   "solution": "REALTENNIS"
+   "solution": "REALTENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sport of the Royal Court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sport of the Royal Court",
+       "at": 0,
+       "note": "the court is one for a racket game, the old indoor kind played by Henry VIII, whose name carries an old word for royal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Courtiers amuse themselves around the monarch.",
+     "definitionFit": "The old indoor racket game played by kings on a court, as at Hampton Court."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Court"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +825,36 @@
     "text": "Gang leader being the driver of course?",
     "enumeration": "7"
    },
-   "solution": "FOREMAN"
+   "solution": "FOREMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gang leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FORE MAN",
+     "parts": [
+      {
+       "words": "the driver of course",
+       "at": 18,
+       "note": "a golfer driving on the course shouts a warning, so he is the fellow with that cry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the criminal gang naturally takes the wheel of the car.",
+     "definitionFit": "The person in charge of a gang of workmen has this job title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "driver"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +874,35 @@
      }
     ]
    },
-   "solution": "ROOFTREE"
+   "solution": "ROOFTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ridge of highest timber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ridge of highest timber",
+       "at": 0,
+       "note": "not a wooded hill: the ridge is on a house, and the timber is the beam at its very top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hilltop is covered with the tallest trees.",
+     "definitionFit": "The beam along the ridge at the top of a house, its uppermost piece of wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ridge"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +916,46 @@
     "text": "Measure to get Authorized Version revised",
     "enumeration": "7"
    },
-   "solution": "GAVOTTE"
+   "solution": "GAVOTTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 34,
+       "note": "to revise is to alter, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to get",
+       "at": 8
+      },
+      {
+       "words": "Authorized Version",
+       "at": 15,
+       "gives": "AV",
+       "note": "AV is short for the Authorized Version, the King James Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A step is taken to have the King James Bible updated.",
+     "definitionFit": "A measure can be a dance, and this is a lively old French one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Measure"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,10 +966,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Out of a 'job? So let-em be no longer employed",
+    "text": "Out of a job? So let 'em be no longer employed",
     "enumeration": "8"
    },
-   "solution": "OBSOLETE"
+   "solution": "OBSOLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no longer employed",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Out of",
+       "at": 0,
+       "note": "the letters wanted are taken out of a longer run of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a job? So let 'em be",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-hearted comment says the unemployed can stay that way.",
+     "definitionFit": "Something that has gone out of use, replaced by newer things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "employed"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,10 +1013,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bird-boy captures, a Well, sian invader",
+    "text": "Bird-boy captures a Wellsian invader",
     "enumeration": "7"
    },
-   "solution": "MARTIAN"
+   "solution": "MARTIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wellsian invader",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captures",
+       "at": 9,
+       "note": "to capture is to take and hold inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bird-boy",
+       "at": 0,
+       "gives": "MARTIN",
+       "note": "Martin is both a bird of the swallow family and a boy's name"
+      },
+      {
+       "words": "a",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A winged superhero lad catches a space alien.",
+     "definitionFit": "In H. G. Wells's The War of the Worlds, the invaders come from the red planet."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1065,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Walk about round Beachy Head — it's tempting, no .strings attached",
+    "text": "Walk about round Beachy Head — it's tempting, no strings attached",
     "enumeration": "6-4",
     "separators": [
      {
@@ -375,7 +1074,68 @@
      }
     ]
    },
-   "solution": "GROUNDBAIT"
+   "solution": "GROUNDBAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's tempting, no strings attached",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around, so one piece goes on either side of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walk",
+       "at": 0,
+       "gives": "GAIT",
+       "note": "a person's walk is their gait"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "round",
+         "at": 11
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Head",
+           "at": 24,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Beachy",
+           "at": 17
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A free ramble round Beachy Head, a famous Sussex sea cliff, is an attractive offer.",
+     "definitionFit": "An angler throws this food loose into the water to lure fish, with no line or hook on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strings"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1149,46 @@
     "text": "(Sounds like) the last thing done to a new shoe?",
     "enumeration": "4"
    },
-   "solution": "SOLD"
+   "solution": "SOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "(Sounds like) the last thing done to a new shoe?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SOLD",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 1,
+       "note": "what follows is to be taken by ear rather than as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last thing done to a new shoe",
+       "at": 14,
+       "gives": "SOLED",
+       "note": "a shoe being made on a last is soled, given its bottom"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A shoemaker puts the finishing touch to a pair just made.",
+     "walkthrough": "'Last' is both 'final' and the shoemaker's foot-shaped block. 'Sounds like' points to SOLED, and the final thing done to a new shoe in the shop is also the answer.",
+     "definitionFit": "The final event for a new shoe in the shop is that a customer buys it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,10 +1199,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sound of songs from this -first violin",
+    "text": "Sound of songs from this first violin",
     "enumeration": "6"
    },
-   "solution": "LEADER"
+   "solution": "LEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first violin",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEADER",
+     "indicators": [
+      {
+       "text": "Sound of",
+       "at": 0,
+       "note": "go by how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "songs",
+       "at": 9,
+       "gives": "LIEDER",
+       "note": "lieder are German art songs, such as Schubert's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violinist plays tunes on the best instrument.",
+     "definitionFit": "In a British orchestra, the principal first violinist has this title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1251,65 @@
     "text": "To the French a dictator, sadly dismissing the Savoy princess",
     "enumeration": "8"
    },
-   "solution": "AUTOCRAT"
+   "solution": "AUTOCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To the French a dictator, sadly dismissing the Savoy princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To the French",
+       "at": 0,
+       "gives": "AU",
+       "note": "'to the' in French is au"
+      },
+      {
+       "op": "composite",
+       "indicators": [
+        {
+         "text": "sadly",
+         "at": 26,
+         "note": "sadly means in a sorry state, so the letters are disordered"
+        },
+        {
+         "text": "dismissing",
+         "at": 32,
+         "note": "dismissing means sending away, so some letters are thrown out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a dictator",
+         "at": 14,
+         "note": "taken as written"
+        },
+        {
+         "words": "the Savoy princess",
+         "at": 43,
+         "gives": "IDA",
+         "note": "Princess Ida is one of the Savoy operas of Gilbert and Sullivan"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The French regard someone as a tyrant for sending away a princess of the House of Savoy.",
+     "walkthrough": "'Dismissing' takes IDA out of A DICTATOR, and 'sadly' rearranges what is left into TOCRAT. The word 'dictator' is fodder and also tells you what the whole clue describes.",
+     "definitionFit": "A dictator who banishes royalty at will is a ruler with absolute power."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Savoy"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,10 +1320,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Undo this knot to get free -.",
+    "text": "Undo this knot to get free",
     "enumeration": "4"
    },
-   "solution": "REEF"
+   "solution": "REEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undo this knot to get free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Undo",
+       "at": 0,
+       "note": "to undo is to take apart, so the letters come loose and are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A captive must untie the rope to escape.",
+     "walkthrough": "The trick runs both ways: undoing the knot's letters gives FREE, and 'Undo' applied to FREE gives the knot.",
+     "definitionFit": "A common square knot used by sailors, untied to release something."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Undo"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1372,58 @@
     "text": "Some hint of purpose in union reform",
     "enumeration": "8"
    },
-   "solution": "INNUENDO"
+   "solution": "INNUENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some hint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reform",
+         "at": 30,
+         "note": "to reform is to shape again, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "union",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "purpose",
+       "at": 13,
+       "gives": "END",
+       "note": "an end is a purpose or aim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a suggestion that trade union reform has a goal.",
+     "definitionFit": "A sly or suggestive remark conveys its meaning indirectly, without stating it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,8 +1434,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "French type of' container -of new pipe of port",
+    "text": "French type of container of new pipe of port",
     "enumeration": "6"
+   },
+   "solution": "DIEPPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "container of",
+       "at": 15,
+       "note": "a container holds something, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French type of",
+       "at": 0,
+       "gives": "DE",
+       "note": "the French word for 'of' is de"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 28,
+         "note": "new suggests a fresh arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pipe",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cask made in France holds a fresh supply of port wine.",
+     "walkthrough": "'French type of' is not an adjective before 'container': it means the French version of the word 'of'. A pipe is also a wine cask, which keeps the port looking drinkable.",
+     "definitionFit": "A harbour town on the Normandy coast, long a ferry terminal for Channel crossings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -469,10 +1501,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "Cape, where the Spanish -Main begins?'",
+    "text": "Cape, where the Spanish Main begins?",
     "enumeration": "10"
    },
-   "solution": "FINISTERRE"
+   "solution": "FINISTERRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cape, where the Spanish Main begins?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cape, where the Spanish Main begins?",
+       "at": 0,
+       "note": "the main is the open sea, so look for a headland in Spain whose name means the end of the land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headland marks the edge of the Caribbean waters once sailed by pirates.",
+     "definitionFit": "This headland in north-west Spain takes its name from Latin for 'land's end', where the ocean starts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
+   }
   }
  ]
 }
