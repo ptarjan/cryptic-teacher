@@ -12,7 +12,7 @@ the rest NOT scanned; counting only a clue the reread has with the held words ta
 source_clue_wrong / setter_error row): 410 puzzles, 749 lights; 161 letter-only differences and 19 clues the reread adds words to
 are left out (OCR slips, the reread often the worse: "Jove"/"love", "ship"/"slip"). Of the 569 clues with words taken out, those whose
 reread is the held text minus whole whitespace tokens, none of them a bracket, are 415 lights in 248 puzzles (Independent 158, FT cryptic 65,
-Telegraph 11, Sunday Times 7, Beelzebub 2, Sunday Telegraph 2, Cryptic 3); the list is /data/home/.cache/unfiled_rounds/crossed_cols_1206.tsv. Checked
+Telegraph 11, Sunday Times 7, Beelzebub 2, Sunday Telegraph 2, Cryptic 3). Checked
 by eye on 15 random clues against the page crops: 13 were the print (stray letters of the grid, a neighbour's "more", "terrible noise,
 brought", "initial", "Tuesday's solute"); 2 were not (ftcryptic-3267 6d "former S. American" and ftcryptic-13398 4a "(A for American?)" are
 printed, the reread cut them), and those two are what the whole-token and no-bracket test removes. That test was written after seeing the two.
