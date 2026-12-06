@@ -16,8 +16,42 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "27 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "HAZARD",
+   "2-down": "ALES",
+   "3-down": "ANTIPASTI",
+   "4-down": "DENIAL",
+   "5-across": "BANKNOTE",
+   "5-down": "BACKSEATDRIVERS",
+   "6-down": "NICOTINE",
+   "7-down": "NANCY",
+   "9-across": "TEUTONIC",
+   "10-across": "CONDOM",
+   "11-across": "PLAYSITBYEAR",
+   "12-down": "DEGENERACY",
+   "13-across": "LENS",
+   "14-across": "AGNUSDEI",
+   "15-down": "SIDEPATHS",
+   "16-down": "CLANGOUR",
+   "17-across": "DEVILLED",
+   "18-across": "DOLE",
+   "19-down": "ORANGE",
+   "20-across": "LETTINGITRIP",
+   "21-down": "TOURS",
+   "22-down": "NICE",
+   "23-across": "CARUSO",
+   "24-across": "EINSTEIN",
+   "25-across": "EYESORES",
+   "26-across": "EASTER"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +65,53 @@
     "text": "It's dangerous using street map in tough surroundings",
     "enumeration": "6"
    },
-   "solution": "HAZARD"
+   "solution": "HAZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's dangerous",
+      "at": 0,
+      "note": "the noun is described by a short sentence: it is a thing that is dangerous"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "one piece sits inside another, as the word plainly says"
+      },
+      {
+       "text": "surroundings",
+       "at": 41,
+       "note": "what surrounds goes round the outside, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tough",
+       "at": 35,
+       "gives": "HARD",
+       "note": "tough means hard, as in a tough exam"
+      },
+      {
+       "words": "street map",
+       "at": 21,
+       "gives": "AZ",
+       "note": "an A-Z is the British name for a street atlas, after the London map publisher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is navigating a rough neighbourhood with a map, and it is risky.",
+     "definitionFit": "A risk or peril is something of which you would say 'it's dangerous'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +125,40 @@
     "text": "Draughts extracted from herbal essence",
     "enumeration": "4"
    },
-   "solution": "ALES"
+   "solution": "ALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draughts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "extracted from",
+       "at": 9,
+       "note": "something extracted is taken out of a larger whole, so look within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "herbal essence",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medicinal potions are distilled from plants.",
+     "definitionFit": "Draught is the British spelling of draft, so draughts can be beers drawn from a barrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Draughts"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +172,86 @@
     "text": "For starters, aubergine nuggets tossed in pesto, for example, Italian served up?",
     "enumeration": "9"
    },
-   "solution": "ANTIPASTI"
+   "solution": "ANTIPASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For starters, aubergine nuggets tossed in pesto, for example, Italian served up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "For starters",
+         "at": 0,
+         "note": "a starter is what comes at the beginning, so initial letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aubergine",
+         "at": 14
+        },
+        {
+         "words": "nuggets",
+         "at": 24
+        },
+        {
+         "words": "tossed",
+         "at": 32
+        },
+        {
+         "words": "in",
+         "at": 39
+        },
+        {
+         "words": "pesto",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "for example",
+       "at": 49,
+       "gives": "AS",
+       "note": "as can mean for example, as in 'some animals, as the fox'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "served up",
+         "at": 70,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Italian",
+         "at": 62,
+         "gives": "IT",
+         "note": "It is an abbreviation for Italian, as in vermouth"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An Italian meal opens with bits of aubergine in basil sauce.",
+     "walkthrough": "The whole clue doubles as the definition: it describes the sort of dish the wordplay spells. 'served up' turns IT into TI.",
+     "definitionFit": "Italian hors d'oeuvres are starters, and vegetables dressed in pesto could well be among them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +265,60 @@
     "text": "Queued up to receive a rejection",
     "enumeration": "6"
    },
-   "solution": "DENIAL"
+   "solution": "DENIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rejection",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to receive",
+       "at": 10,
+       "note": "to receive something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Queued",
+         "at": 0,
+         "gives": "LINED",
+         "note": "people who queued have lined up"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone waits patiently in a line only to be turned down.",
+     "walkthrough": "'Queued up' tempts you to read it whole, but 'up' is the reversal: LINED becomes DENIL, which 'to receive' opens for the A.",
+     "definitionFit": "Refusing a request or rejecting a claim as untrue are both called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 5,
@@ -87,7 +332,41 @@
     "text": "Crisis-hit institution's record bill?",
     "enumeration": "8"
    },
-   "solution": "BANKNOTE"
+   "solution": "BANKNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bill?",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Crisis-hit institution's",
+       "at": 0,
+       "gives": "BANK",
+       "note": "a bank, the sort of institution struck by the 2008 financial crisis, not long before this puzzle appeared"
+      },
+      {
+       "words": "record",
+       "at": 25,
+       "gives": "NOTE",
+       "note": "to record something is to note it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troubled organisation has run up its largest ever invoice.",
+     "definitionFit": "Americans call a piece of paper money a bill, as in a dollar bill; the question mark allows for the American usage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +390,57 @@
      }
     ]
    },
-   "solution": "BACKSEATDRIVERS"
+   "solution": "BACKSEATDRIVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chipping in!",
+      "at": 25,
+      "note": "a loose description: they are people who keep chipping in, hence the exclamation mark"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 14,
+       "note": "in a down entry, what is over something is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Players",
+       "at": 0,
+       "gives": "BACKS",
+       "note": "backs are players in rugby or football"
+      },
+      {
+       "words": "worry",
+       "at": 8,
+       "gives": "EAT",
+       "note": "to eat someone is to worry them, as in 'what's eating you?'"
+      },
+      {
+       "words": "clubs",
+       "at": 19,
+       "gives": "DRIVERS",
+       "note": "drivers are golf clubs for hitting the ball a long way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golfers fret about which clubs to use for a short shot into the hole.",
+     "walkthrough": "The golf is a blind: 'chipping in' means interrupting with remarks.",
+     "definitionFit": "Passengers who keep offering unwanted advice to the person at the wheel are forever chipping in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chipping"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +454,58 @@
     "text": "Confusing notice about popular drug",
     "enumeration": "8"
    },
-   "solution": "NICOTINE"
+   "solution": "NICOTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Confusing",
+         "at": 0,
+         "note": "confusing is mixing up, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "notice",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "popular",
+       "at": 23,
+       "gives": "IN",
+       "note": "in means popular or fashionable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unclear sign has been put up concerning a widely used drug.",
+     "definitionFit": "The addictive stimulant in tobacco is a drug."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +519,49 @@
     "text": "Bill's other half has party for Mandela in New York",
     "enumeration": "5"
    },
-   "solution": "NANCY"
+   "solution": "NANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill's other half",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "one piece sits inside another, as the word plainly says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 43,
+       "gives": "NY",
+       "note": "NY is the postal abbreviation for the state"
+      },
+      {
+       "words": "party for Mandela",
+       "at": 22,
+       "gives": "ANC",
+       "note": "the ANC, African National Congress, was Nelson Mandela's political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hillary Clinton throws a bash in America for the South African leader.",
+     "walkthrough": "'Bill's other half' suggests Hillary Clinton; this Bill is Sikes, the burglar in Dickens.",
+     "definitionFit": "In Dickens's Oliver Twist she is the girlfriend of the brutal Bill Sikes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 8,
@@ -158,6 +580,82 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWOFACEDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With deceit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 51,
+       "note": "in a down entry, up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "then",
+         "at": 25,
+         "note": "then says that one piece follows another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "started",
+           "at": 17,
+           "note": "the start of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "you",
+           "at": 13
+          }
+         ]
+        },
+        {
+         "words": "left",
+         "at": 30,
+         "gives": "L"
+        },
+        {
+         "words": "coffee",
+         "at": 35,
+         "gives": "DECAF",
+         "note": "decaf is coffee without the caffeine"
+        },
+        {
+         "words": "anything",
+         "at": 42,
+         "gives": "OWT",
+         "note": "owt is northern English dialect for anything, as in 'owt or nowt'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slyly begins a drink, abandons it, and is asked whether something is wrong.",
+     "walkthrough": "'up' turns the whole run, YLDECAFOWT, at once.",
+     "definitionFit": "To act hypocritically, saying one thing and doing another, is to act deceitfully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -172,7 +670,48 @@
     "text": "The northern European accent's this, perhaps",
     "enumeration": "8"
    },
-   "solution": "TEUTONIC"
+   "solution": "TEUTONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The northern European accent's this, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The northern",
+       "at": 0,
+       "gives": "T",
+       "note": "in northern English dialect 'the' is cut down to t', as in 'down t'pit'"
+      },
+      {
+       "words": "European",
+       "at": 13,
+       "gives": "EU",
+       "note": "EU, the European Union, used as an adjective"
+      },
+      {
+       "words": "accent's this, perhaps",
+       "at": 22,
+       "gives": "TONIC",
+       "note": "in phonetics an accent carried by pitch is called a tonic accent"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is guessing where a foreign speaker's accent comes from.",
+     "walkthrough": "The whole clue serves twice: read straight it describes a German-sounding voice, and read in pieces it spells the word.",
+     "definitionFit": "A northern European accent may well be Germanic, the sort heard from a German speaker."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +725,62 @@
     "text": "60s rebel turned prominent Conservative — possible cause of generation gap?",
     "enumeration": "6"
    },
-   "solution": "CONDOM"
+   "solution": "CONDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possible cause of generation gap?",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "prominent",
+       "at": 17,
+       "note": "prominent means standing out in front, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 27,
+       "gives": "CON",
+       "note": "Con is the abbreviation for the UK's Conservative Party"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 10,
+         "note": "turned means made to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "60s rebel",
+         "at": 0,
+         "gives": "MOD",
+         "note": "a mod was one of the scooter-riding British youth tribe of the 1960s"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youthful rebel became a leading Tory, and now old and young no longer understand each other.",
+     "walkthrough": "'Generation' is not an age group here but the act of generating children.",
+     "definitionFit": "A contraceptive sheath prevents generating offspring, so it could leave a gap where a generation should be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "generation"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +808,67 @@
      }
     ]
    },
-   "solution": "PLAYSITBYEAR"
+   "solution": "PLAYSITBYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improvises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "performance",
+       "at": 11,
+       "gives": "PLAY",
+       "note": "a play is a performance on stage"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 34,
+         "note": "badly means in a poor or faulty way, so the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "missing",
+           "at": 41,
+           "note": "missing means lacking, so something has to be taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "as Britney",
+           "at": 23,
+           "note": "taken as written"
+          },
+          {
+           "gives": "N"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does a poor, off-key Britney Spears impression, making it up on the spot.",
+     "definitionFit": "The idiom, from performing music without a score, means making things up as one goes along."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +882,60 @@
     "text": "Young Conservative Academy turned back on rising immorality",
     "enumeration": "10"
    },
-   "solution": "DEGENERACY"
+   "solution": "DEGENERACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "immorality",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 42,
+       "note": "in a down entry, rising means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Young Conservative",
+         "at": 0,
+         "gives": "YC",
+         "note": "a YC was a member of the youth wing of Britain's Conservative Party"
+        },
+        {
+         "words": "Academy",
+         "at": 19,
+         "gives": "A",
+         "note": "A is the abbreviation for Academy, as in RA, the Royal Academy"
+        },
+        {
+         "words": "turned back on",
+         "at": 27,
+         "gives": "RENEGED",
+         "note": "to have reneged is to have gone back on a promise"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory school has stopped caring about declining standards of behaviour.",
+     "walkthrough": "'rising' turns the whole run, YCARENEGED, at once; 'turned back' looks like the reversal but is a piece.",
+     "definitionFit": "Moral decline or corruption is a state of immorality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +949,48 @@
     "text": "Aliens wanting artificial intelligence separately making contact?",
     "enumeration": "4"
    },
-   "solution": "LENS"
+   "solution": "LENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contact?",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "wanting",
+       "at": 7,
+       "note": "wanting means lacking, so something is to be taken away"
+      },
+      {
+       "text": "separately",
+       "at": 39,
+       "note": "the letters to go are apart from each other, not next to one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aliens",
+       "at": 0
+      },
+      {
+       "gives": "AI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extraterrestrials in need of thinking machines each get in touch with us.",
+     "definitionFit": "A contact is an informal name for one of these worn on the eye to correct sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contact"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +1010,57 @@
      }
     ]
    },
-   "solution": "AGNUSDEI"
+   "solution": "AGNUSDEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sacred animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "words": "buffalo-like creature",
+       "at": 17,
+       "gives": "GNU",
+       "note": "a gnu, or wildebeest, is a heavy-built African antelope resembling an ox"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unnaturally",
+         "at": 45,
+         "note": "not in the natural way, so the letters are not in their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dies",
+         "at": 40,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy beast resembling a buffalo meets a suspicious end.",
+     "definitionFit": "The Latin for 'Lamb of God', a title of Christ, so a holy animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "animal"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +1074,61 @@
     "text": "Team parking at edges of highways and byways",
     "enumeration": "9"
    },
-   "solution": "SIDEPATHS"
+   "solution": "SIDEPATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "byways",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Team",
+       "at": 0,
+       "gives": "SIDE",
+       "note": "a side is a sports team"
+      },
+      {
+       "words": "parking",
+       "at": 5,
+       "gives": "P",
+       "note": "P is the road-sign abbreviation for parking"
+      },
+      {
+       "words": "at",
+       "at": 13,
+       "gives": "AT"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "edges of",
+         "at": 16,
+         "note": "the edges of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "highways",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squad of players leaves its cars along the verges of roads large and small.",
+     "definitionFit": "Minor routes leading off the main one are byways."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +1142,69 @@
     "text": "Family group docked rent for loud noise",
     "enumeration": "8"
    },
-   "solution": "CLANGOUR"
+   "solution": "CLANGOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loud noise",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "CLAN",
+       "note": "a clan is an extended family"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rent",
+         "at": 20,
+         "note": "rent means torn apart, so the letters are pulled out of order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "docked",
+           "at": 13,
+           "note": "a docked tail has been cut short, so a letter is lost from the end"
+          }
+         ],
+         "parts": [
+          {
+           "words": "group",
+           "at": 7,
+           "note": "taken as written"
+          },
+          {
+           "gives": "P",
+           "note": "the final letter, cut off"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relatives had money withheld from their landlord because of the din next door.",
+     "walkthrough": "'Family group' looks like one phrase, but the second word is material to be 'docked', then torn up by 'rent', which is not a payment here.",
+     "definitionFit": "A loud ringing din, like metal being struck again and again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +1218,49 @@
     "text": "Seasoned fellow went first — crossed off eight answers here?",
     "enumeration": "8"
    },
-   "solution": "DEVILLED"
+   "solution": "DEVILLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seasoned",
+      "at": 0,
+      "meaning": "made hot and spicy in the kitchen"
+     },
+     {
+      "text": "crossed off eight answers here?",
+      "at": 29,
+      "meaning": "eight answers in this grid are also towns in France; a French town is a ville, and the prefix de- takes things away"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 9,
+       "gives": "DEVIL",
+       "note": "a devil can be a fellow, as in 'poor devil' or 'lucky devil'"
+      },
+      {
+       "words": "went first",
+       "at": 16,
+       "gives": "LED",
+       "note": "to have gone first is to have led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An experienced man takes the lead and ticks off eight solutions in a crossword.",
+     "walkthrough": "The second definition is an invented verb: eight answers are French towns (villes), so to be rid of them is to 'de-ville' the grid.",
+     "definitionFit": "Food cooked this way is spiced with mustard or cayenne; the pun treats the word as having had its French towns (villes) removed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Seasoned"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +1274,53 @@
     "text": "Benefit cheat's empty lie",
     "enumeration": "4"
    },
-   "solution": "DOLE"
+   "solution": "DOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cheat's",
+       "at": 8,
+       "gives": "DO",
+       "note": "to do someone is to cheat or swindle them"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "empty",
+         "at": 16,
+         "note": "something empty has had its contents taken out, leaving only the outside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A welfare fraudster tells a hollow untruth.",
+     "walkthrough": "'Benefit cheat' reads as one phrase but must be split: the definition stops after its first word.",
+     "definitionFit": "British slang for unemployment pay from the state, a welfare payment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cheat's"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1334,44 @@
     "text": "One's pipped point-blank?",
     "enumeration": "6"
    },
-   "solution": "ORANGE"
+   "solution": "ORANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's pipped",
+      "at": 0,
+      "note": "read it as 'one that has pips', like many a fruit"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point-blank",
+       "at": 13,
+       "gives": "O",
+       "note": "a shot fired point-blank travels no distance to speak of: that is nought, O"
+      },
+      {
+       "words": "point-blank",
+       "at": 13,
+       "gives": "RANGE",
+       "note": "point-blank describes how far a shot has to travel, which is its range"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is narrowly beaten, or shot, from very close up.",
+     "walkthrough": "One phrase supplies both pieces: point-blank is a range of zero.",
+     "definitionFit": "The citrus fruit contains pips, so it can be called pipped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pipped"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1395,61 @@
      }
     ]
    },
-   "solution": "LETTINGITRIP"
+   "solution": "LETTINGITRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Removing restraint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rental sector",
+       "at": 24,
+       "gives": "LETTING",
+       "note": "letting is the British term for the business of renting out property"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leads to",
+         "at": 38,
+         "note": "the lead is what goes at the front, so initial letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "increase",
+         "at": 47
+        },
+        {
+         "words": "trebling",
+         "at": 57
+        }
+       ]
+      },
+      {
+       "words": "rent",
+       "at": 66,
+       "gives": "RIP",
+       "note": "a rent in cloth is a tear or rip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Deregulating the housing market makes what tenants pay shoot up threefold.",
+     "definitionFit": "To let something rip is to allow it to go at full speed or force, unchecked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1463,46 @@
     "text": "University sort, dissolute, plays around",
     "enumeration": "5"
    },
-   "solution": "TOURS"
+   "solution": "TOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plays around",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dissolute",
+       "at": 17,
+       "note": "dissolute means loose and disordered, so the letters are put in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "University",
+       "at": 0,
+       "gives": "U"
+      },
+      {
+       "words": "sort",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debauched student type sleeps with all and sundry.",
+     "definitionFit": "A band or theatre company on the road plays around the country, at one venue after another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1516,40 @@
     "text": "Lovely ulster protestants",
     "enumeration": "4"
    },
-   "solution": "NICE"
+   "solution": "NICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lovely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ulster",
+       "at": 7,
+       "gives": "NI",
+       "note": "Ulster is often used for Northern Ireland, NI"
+      },
+      {
+       "words": "protestants",
+       "at": 14,
+       "gives": "CE",
+       "note": "CE is the Church of England, a Protestant body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Churchgoers in Northern Ireland are delightful people.",
+     "definitionFit": "Pleasant or delightful, as in having a lovely time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1563,65 @@
     "text": "Singer to party endlessly, deferring love",
     "enumeration": "6"
    },
-   "solution": "CARUSO"
+   "solution": "CARUSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "deferring",
+       "at": 27,
+       "note": "deferring is putting off until later, so something moves further along"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 16,
+         "note": "with no end, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to party",
+         "at": 7,
+         "gives": "CAROUSE",
+         "note": "to carouse is to party with plenty of drink"
+        },
+        {
+         "gives": "E",
+         "note": "the final letter, lost"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 37,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist means to live it up for ever and put off romance.",
+     "walkthrough": "'endlessly' cuts CAROUSE to CAROUS, then 'deferring' shifts its O to the end.",
+     "definitionFit": "Enrico Caruso was the celebrated Italian operatic tenor of the early twentieth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1635,46 @@
     "text": "Genius, intense one, tortured",
     "enumeration": "8"
    },
-   "solution": "EINSTEIN"
+   "solution": "EINSTEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genius",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tortured",
+       "at": 21,
+       "note": "tortured means twisted out of shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intense",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant mind is also a driven and tormented soul.",
+     "definitionFit": "The physicist's name has become a byword for an exceptionally brilliant person."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1688,40 @@
     "text": "Checks out natural resources, not beauty spots",
     "enumeration": "8"
    },
-   "solution": "EYESORES"
+   "solution": "EYESORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not beauty spots",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Checks out",
+       "at": 0,
+       "gives": "EYES",
+       "note": "to eye something is to check it out"
+      },
+      {
+       "words": "natural resources",
+       "at": 11,
+       "gives": "ORES",
+       "note": "ores are minerals dug from the ground, a natural resource"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone surveys the countryside for its minerals rather than its views.",
+     "definitionFit": "Ugly sights that spoil a view are the very opposite of places known for lovely scenery."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1735,46 @@
     "text": "Festival set are smashed",
     "enumeration": "6"
    },
-   "solution": "EASTER"
+   "solution": "EASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Festival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "smashed",
+       "at": 17,
+       "note": "smashed means broken to bits, so the letters are scattered and reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "are",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crowd that goes to music festivals has had far too much to drink.",
+     "definitionFit": "The Christian feast marking the resurrection is a religious festival."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Festival"
+    }
+   }
   }
  ]
 }
