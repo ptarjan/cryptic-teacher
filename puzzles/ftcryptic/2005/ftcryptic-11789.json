@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-06",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-across": "FORMBY",
    "1-down": "FASTNESS",
@@ -55,6 +55,9 @@
    "31-across": "JERSEY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +71,46 @@
     "text": "School class next to George near Southport",
     "enumeration": "6"
    },
-   "solution": "FORMBY"
+   "solution": "FORMBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "George",
+      "at": 21,
+      "meaning": "a British comic singer of the 1930s and 40s, known for playing the ukulele"
+     },
+     {
+      "text": "near Southport",
+      "at": 28,
+      "meaning": "a coastal town a few miles south of Southport, in north-west England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "School class",
+       "at": 0,
+       "gives": "FORM",
+       "note": "a British school year group or class is called a form"
+      },
+      {
+       "words": "next to",
+       "at": 13,
+       "gives": "BY",
+       "note": "next to means beside, or by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are sitting beside a boy called George, not far from a seaside town.",
+     "definitionFit": "George was a ukulele-playing Lancashire film star, and his surname is also a Merseyside coastal town just down the line from Southport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +124,28 @@
     "text": "Solidity at speed?",
     "enumeration": "8"
    },
-   "solution": "FASTNESS"
+   "solution": "FASTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solidity",
+      "at": 0,
+      "meaning": "the quality of being firmly fixed and hard to shift"
+     },
+     {
+      "text": "speed",
+      "at": 12,
+      "meaning": "the quality of being quick"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Being fast can mean being firmly fixed, as in 'stuck fast', or being quick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +159,52 @@
     "text": "Throw out measure in Northamptonshire",
     "enumeration": "8"
    },
-   "solution": "ROTHWELL"
+   "solution": "ROTHWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Northamptonshire",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 6,
+         "note": "out can mean astray or dislocated, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Throw",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "measure",
+       "at": 10,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length, used for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proposal is being rejected in the English Midlands.",
+     "walkthrough": "'Throw out' reads as 'reject', but 'Throw' is only letters: 'out' rearranges them into ROTHW.",
+     "definitionFit": "A small market town near Kettering, in the English Midlands, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Throw"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +218,53 @@
     "text": "Chemistry workroom upset afterwards in Aberdeenshire",
     "enumeration": "8"
    },
-   "solution": "BALLATER"
+   "solution": "BALLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Aberdeenshire",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 19,
+         "note": "upset means turned over, so in a down entry letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chemistry workroom",
+         "at": 0,
+         "gives": "LAB",
+         "note": "a lab is a room for chemistry"
+        }
+       ]
+      },
+      {
+       "words": "afterwards",
+       "at": 25,
+       "gives": "LATER",
+       "note": "afterwards means later"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chaos in a science room has consequences in north-east Scotland.",
+     "walkthrough": "'upset' turns LAB over to make BAL.",
+     "definitionFit": "A village on the River Dee near Balmoral Castle in north-east Scotland lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +278,59 @@
     "text": "Meditate about new post in Monmouthshire",
     "enumeration": "8"
    },
-   "solution": "CHEPSTOW"
+   "solution": "CHEPSTOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Monmouthshire",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meditate",
+       "at": 0,
+       "gives": "CHEW",
+       "note": "to chew something over is to meditate on it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 15,
+         "note": "new suggests a fresh arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "post",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ponders whether to take up a fresh job in Wales.",
+     "walkthrough": "'about' puts PSTO (the anagram of POST, from 'new') inside CHEW. Monmouthshire is a county in south-east Wales.",
+     "definitionFit": "A Welsh border town on the River Wye, known for its castle and racecourse, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +344,50 @@
     "text": "Manchester's orchestra starts the year with \"Comet\"",
     "enumeration": "6"
    },
-   "solution": "HALLEY"
+   "solution": "HALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comet",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Manchester's orchestra",
+       "at": 0,
+       "gives": "HALLE",
+       "note": "the Hallé is the symphony orchestra based in Manchester, England"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts the",
+         "at": 23,
+         "note": "what starts a thing is its opening, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "year",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Northern musicians open their January season by playing a piece named after a heavenly body.",
+     "definitionFit": "The famous body that returns to our skies about every 76 years carries this astronomer's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +401,49 @@
     "text": "Square meal about one",
     "enumeration": "6"
    },
-   "solution": "PIAZZA"
+   "solution": "PIAZZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Square",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meal",
+       "at": 7,
+       "gives": "PIZZA",
+       "note": "a pizza is an example of a meal"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "A",
+       "note": "one gives A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a filling lunch at roughly one o'clock.",
+     "walkthrough": "'Square meal' is a ready-made phrase that must be split: only the first word is the definition.",
+     "definitionFit": "An Italian town's open public space, such as St Peter's in Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +457,40 @@
     "text": "Norse God from Tyneside in Yorkshire",
     "enumeration": "6"
    },
-   "solution": "THORNE"
+   "solution": "THORNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Yorkshire",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Norse God",
+       "at": 0,
+       "gives": "THOR",
+       "note": "Thor is the Norse god of thunder"
+      },
+      {
+       "words": "Tyneside",
+       "at": 15,
+       "gives": "NE",
+       "note": "Tyneside, the area around Newcastle, is in the north-east of England, NE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Viking deity comes down from Newcastle to visit the next big county.",
+     "definitionFit": "A market town near Doncaster, in the south of that northern English county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +504,59 @@
     "text": "Women's Institute at send-up in Cheshire",
     "enumeration": "6"
    },
-   "solution": "WIDNES"
+   "solution": "WIDNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Cheshire",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 18,
+       "note": "at means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Women's Institute",
+       "at": 0,
+       "gives": "WI",
+       "note": "the WI is a British women's community organisation, known for jam and cakes"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 26,
+         "note": "in a down entry, up means letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "send",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of a respectable women's club watch a parody in north-west England.",
+     "walkthrough": "'send-up' looks like a parody; instead SEND goes up, making DNES.",
+     "definitionFit": "An industrial town on the River Mersey, across from Runcorn, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "send-up"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +570,33 @@
     "text": "Land on high-backed seat in North Yorkshire",
     "enumeration": "6"
    },
-   "solution": "SETTLE"
+   "solution": "SETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land on",
+      "at": 0,
+      "meaning": "to come down and rest on something, as a bird does on a branch"
+     },
+     {
+      "text": "high-backed seat",
+      "at": 8,
+      "meaning": "a wooden bench with a tall back and arms, often found in old pubs"
+     },
+     {
+      "text": "in North Yorkshire",
+      "at": 25,
+      "meaning": "a market town in the Yorkshire Dales, in northern England"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bird alighting on a branch, a tall wooden pub bench and a Dales market town all share the one word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +610,39 @@
     "text": "A folder's torn in Lincolnshire",
     "enumeration": "8"
    },
-   "solution": "SLEAFORD"
+   "solution": "SLEAFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Lincolnshire",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "torn",
+       "at": 11,
+       "note": "something torn is ripped to pieces, so letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A folder's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some stationery has been ripped in an eastern English county.",
+     "definitionFit": "A market town in eastern England, south of Lincoln, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +656,40 @@
     "text": "Fresh meat in London borough",
     "enumeration": "6"
    },
-   "solution": "NEWHAM"
+   "solution": "NEWHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London borough",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "NEW",
+       "note": "fresh means new"
+      },
+      {
+       "words": "meat",
+       "at": 6,
+       "gives": "HAM",
+       "note": "ham is a kind of meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher in the capital sells good produce.",
+     "definitionFit": "It is one of the capital's eastern districts, with Stratford and the 2012 Olympic stadium inside it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +703,47 @@
     "text": "Unknown consumed by feeling of regret in Cornwall",
     "enumeration": "8"
    },
-   "solution": "PENZANCE"
+   "solution": "PENZANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Cornwall",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed by",
+       "at": 8,
+       "note": "consumed means eaten, so one piece is swallowed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feeling of regret",
+       "at": 20,
+       "gives": "PENANCE",
+       "note": "penance is repentance, sorrow for wrongdoing"
+      },
+      {
+       "words": "Unknown",
+       "at": 0,
+       "gives": "Z",
+       "note": "z is one of the letters used for an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mysterious person is eaten up by remorse in the far south-west of England.",
+     "definitionFit": "A harbour town near Land's End, home of Gilbert and Sullivan's pirates, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +757,54 @@
     "text": "Blyton's policeman upset radical slow worker",
     "enumeration": "7"
    },
-   "solution": "PLODDER"
+   "solution": "PLODDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slow worker",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Blyton's policeman",
+       "at": 0,
+       "gives": "PLOD",
+       "note": "Mr Plod is the policeman in Enid Blyton's Noddy children's books"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 19,
+         "note": "upset means turned over, so in a down entry letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "radical",
+         "at": 25,
+         "gives": "RED",
+         "note": "a red is a left-wing radical"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A children's book constable annoyed a left-wing employee who took too long.",
+     "walkthrough": "'upset' turns RED over to make DER.",
+     "definitionFit": "Someone who toils along steadily without any haste or spark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +818,39 @@
     "text": "Middle of steelyard in cathedral city",
     "enumeration": "3"
    },
-   "solution": "ELY"
+   "solution": "ELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cathedral city",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "Middle of",
+       "at": 0,
+       "note": "the middle of something is its centre, so only central letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steelyard",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are standing in the centre of a metalworks in a city with a great church.",
+     "definitionFit": "This small Cambridgeshire city in the Fens is famous for its medieval church, the 'Ship of the Fens'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +864,53 @@
     "text": "Affirmative reply to Corrie's Battersby is rejected in Sussex",
     "enumeration": "6"
    },
-   "solution": "SELSEY"
+   "solution": "SELSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Sussex",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rejected",
+       "at": 43,
+       "note": "to reject something is to send it back, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Affirmative reply",
+         "at": 0,
+         "gives": "YES",
+         "note": "yes is the affirmative answer"
+        },
+        {
+         "words": "Corrie's Battersby",
+         "at": 21,
+         "gives": "LES",
+         "note": "Les Battersby was a character in the British TV soap Coronation Street, nicknamed Corrie"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says yes to a soap opera character, only to be turned down on the south coast.",
+     "walkthrough": "'rejected' turns the whole run YESLES backwards.",
+     "definitionFit": "A seaside town on England's south coast, near Chichester, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +924,39 @@
     "text": "Somerset river is somewhat of an eye-opener",
     "enumeration": "3"
    },
-   "solution": "YEO"
+   "solution": "YEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somerset river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "somewhat of",
+       "at": 18,
+       "note": "somewhat of means a part of, so only a run of letters is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an eye-opener",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterway in the west of England turns out to be quite a revelation.",
+     "definitionFit": "It is the waterway in south-west England that gives the town of Yeovil its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +970,28 @@
     "text": "Dec's partner is a worker",
     "enumeration": "3"
    },
-   "solution": "ANT"
+   "solution": "ANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dec's partner",
+      "at": 0,
+      "meaning": "Declan Donnelly's fellow presenter in a British TV double act"
+     },
+     {
+      "text": "a worker",
+      "at": 17,
+      "meaning": "an insect that toils for its colony"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Anthony McPartlin presents British television with Declan Donnelly, and the colony insect is crosswords' favourite labourer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +1005,28 @@
     "text": "Enjoying a book in Berkshire",
     "enumeration": "7"
    },
-   "solution": "READING"
+   "solution": "READING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enjoying a book",
+      "at": 0,
+      "meaning": "what someone absorbed in a novel is doing"
+     },
+     {
+      "text": "in Berkshire",
+      "at": 16,
+      "meaning": "the county town of Berkshire, west of London, which is pronounced to rhyme with 'bedding'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Anyone absorbed in a novel is doing this, and the large town west of London is spelt the same way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +1046,40 @@
      }
     ]
    },
-   "solution": "GREATAPE"
+   "solution": "GREATAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orang-utan, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "enthusiastic",
+       "at": 29,
+       "gives": "GREAT",
+       "note": "a great fan or supporter is an enthusiastic one"
+      },
+      {
+       "words": "mimic",
+       "at": 42,
+       "gives": "APE",
+       "note": "to ape someone is to mimic them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A red-haired primate loves copying others.",
+     "definitionFit": "The orang-utan is one of the large tailless primates, along with the gorilla and chimpanzee."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1093,28 @@
     "text": "Firmly holds the broods",
     "enumeration": "8"
    },
-   "solution": "CLUTCHES"
+   "solution": "CLUTCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firmly holds",
+      "at": 0,
+      "meaning": "grips tightly with the hands"
+     },
+     {
+      "text": "the broods",
+      "at": 13,
+      "meaning": "sets of eggs or chicks hatched together"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb means grips tightly, and the noun means sets of eggs or chicks in nests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1128,28 @@
     "text": "One of the singing sisters in East Yorkshire",
     "enumeration": "8"
    },
-   "solution": "BEVERLEY"
+   "solution": "BEVERLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the singing sisters",
+      "at": 0,
+      "meaning": "any member of a British vocal trio popular in the 1950s"
+     },
+     {
+      "text": "in East Yorkshire",
+      "at": 27,
+      "meaning": "a market town near Hull with a fine minster"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Joy, Teddie and Babs sang as a trio under this surname, which is also a minster town near Hull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1163,40 @@
     "text": "Odd to relate in Co. Kerry",
     "enumeration": "6"
    },
-   "solution": "TRALEE"
+   "solution": "TRALEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Co. Kerry",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd",
+       "at": 0,
+       "note": "odd means strange or irregular, so letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "relate",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something strange to tell from the south-west of Ireland.",
+     "definitionFit": "The county town of Kerry in south-west Ireland is famous for its annual Rose festival."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "relate"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1210,39 @@
     "text": "Graham collapsed in Ulster",
     "enumeration": "6"
    },
-   "solution": "ARMAGH"
+   "solution": "ARMAGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ulster",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "collapsed",
+       "at": 7,
+       "note": "something that has collapsed has fallen apart, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Graham",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has fainted in the north of Ireland.",
+     "definitionFit": "The Northern Irish city with two cathedrals, seat of Ireland's archbishops, lies in that province."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1256,51 @@
     "text": "Sean fell next to 27 in Northamptonshire",
     "enumeration": "6"
    },
-   "solution": "NASEBY"
+   "solution": "NASEBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "27 in Northamptonshire",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fell",
+         "at": 5,
+         "note": "to fall is to tumble, so letters are tumbled into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sean",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "next to",
+       "at": 10,
+       "gives": "BY",
+       "note": "next to means beside, or by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irishman took a tumble beside a numbered spot in the English Midlands.",
+     "walkthrough": "27 is the answer at 27 across, BATTLE. 'fell' tumbles SEAN into NASE.",
+     "definitionFit": "Parliament's army defeated King Charles I here in 1645, in the English Civil War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -424,7 +1314,40 @@
     "text": "The musicians are playing in Co. Cork",
     "enumeration": "6"
    },
-   "solution": "BANDON"
+   "solution": "BANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Co. Cork",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The musicians",
+       "at": 0,
+       "gives": "BAND",
+       "note": "a band is a group of musicians"
+      },
+      {
+       "words": "are playing",
+       "at": 14,
+       "gives": "ON",
+       "note": "performers who are playing are on, as in on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group is giving a concert in the south of Ireland.",
+     "definitionFit": "A town on the river of the same name in southern Ireland lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1361,44 @@
     "text": "Incomplete action on Chester's river",
     "enumeration": "3"
    },
-   "solution": "DEE"
+   "solution": "DEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chester's river",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Incomplete",
+       "at": 0,
+       "note": "incomplete means not whole, so a word is missing its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 11,
+       "gives": "DEED",
+       "note": "a deed is an action, something done"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was left half-done on the water in a north-western English city.",
+     "definitionFit": "The waterway flowing from Wales through the English city of Chester has this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1412,49 @@
     "text": "9 resist accepting the artillery",
     "enumeration": "6"
    },
-   "solution": "DEFRAY"
+   "solution": "DEFRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 9,
+       "note": "to accept something is to take it in, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "resist",
+       "at": 2,
+       "gives": "DEFY",
+       "note": "to defy is to resist"
+      },
+      {
+       "words": "the artillery",
+       "at": 19,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British Army's gunners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nine people refuse to take delivery of the big guns.",
+     "walkthrough": "9 is the answer at 9 across, SETTLE, here in the sense of paying a bill.",
+     "definitionFit": "The number points to SETTLE at 9 across, and both words mean to pay, as with costs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1468,60 @@
     "text": "Artist accepts fodder by the German town in Powys",
     "enumeration": "8"
    },
-   "solution": "RHAYADER"
+   "solution": "RHAYADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town in Powys",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepts",
+         "at": 7,
+         "note": "to accept something is to take it in, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Artist",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        },
+        {
+         "words": "fodder",
+         "at": 15,
+         "gives": "HAY",
+         "note": "hay is dried grass fed to animals"
+        }
+       ]
+      },
+      {
+       "words": "the German",
+       "at": 25,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is given animal feed near a place in Wales settled by Germans.",
+     "walkthrough": "The surface joins 'German' to 'town', but the break falls between them. Powys is a county in mid Wales.",
+     "definitionFit": "A small market town in mid Wales, close to the Elan Valley reservoirs, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1535,51 @@
     "text": "Belfry resident let out in East Sussex",
     "enumeration": "6"
    },
-   "solution": "BATTLE"
+   "solution": "BATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in East Sussex",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Belfry resident",
+       "at": 0,
+       "gives": "BAT",
+       "note": "a bat lives in a belfry, as in 'bats in the belfry'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 20,
+         "note": "out can mean astray or dislocated, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature from the bell tower is released in the south of England.",
+     "walkthrough": "'let out' reads as 'released', but only 'out' is the signal: it rearranges LET into TLE.",
+     "definitionFit": "The East Sussex town grew up where the armies fought at Hastings in 1066."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1593,46 @@
     "text": "Sailor and Queen venture to town in the Rhondda",
     "enumeration": "8"
    },
-   "solution": "ABERDARE"
+   "solution": "ABERDARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town in the Rhondda",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman"
+      },
+      {
+       "words": "Queen",
+       "at": 11,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the cipher of Queen Elizabeth"
+      },
+      {
+       "words": "venture",
+       "at": 17,
+       "gives": "DARE",
+       "note": "to dare is to venture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman and a monarch set off for a Welsh mining valley.",
+     "definitionFit": "A former mining town in the valleys of South Wales, in the county of Rhondda Cynon Taf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -507,6 +1645,11 @@
    "clue": {
     "text": "Loose change (one pound) in Co. Tipperary",
     "enumeration": "6"
+   },
+   "solution": "CASHEL",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Loose change (one pound) in Co. Tipperary'. CASH is loose change and L is pound, but nothing in 'one' gives the E; the print may have read 'euro' or similar.",
+    "clue": "Loose change (one pound) in Co. Tipperary"
    }
   },
   {
@@ -531,7 +1674,53 @@
      }
     ]
    },
-   "solution": "HAYONWYE"
+   "solution": "HAYONWYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Powys",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyhow",
+         "at": 8,
+         "pick": 2,
+         "note": "anyhow can mean in a careless, disordered way, so letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anyhow",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "You, in the past, were",
+       "at": 16,
+       "gives": "YE",
+       "note": "ye is what the word 'you' once was in older English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody insists that, regardless, you used to be in Wales.",
+     "walkthrough": "The same word does duty twice: the first 'Anyhow' is the letters and the second is the instruction, giving HAYONW.",
+     "definitionFit": "The Welsh border town famous for its second-hand bookshops and literary festival lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -545,7 +1734,33 @@
     "text": "Woolly cow on the isle",
     "enumeration": "6"
    },
-   "solution": "JERSEY"
+   "solution": "JERSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woolly",
+      "at": 0,
+      "meaning": "a knitted garment, called a jumper in Britain and a sweater in America"
+     },
+     {
+      "text": "cow",
+      "at": 7,
+      "meaning": "a breed of dairy cattle known for rich milk"
+     },
+     {
+      "text": "the isle",
+      "at": 14,
+      "meaning": "the largest of the Channel Islands, between England and France"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A knitted sweater and a breed of dairy cattle both take their name from the largest Channel Island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
