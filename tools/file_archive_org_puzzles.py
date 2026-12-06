@@ -34305,7 +34305,10 @@ def full_short(row, paper):
     """Whether Times ledger `row` (of `paper`) has a verdict, by a full read answers_only did not try first
     (no "answersOnly" or "answersTried"), whose linked solution grid it read for a puzzle held with every
     clue and not every answer, from this page, its cells classified and its crop kept (held_blanks), none
-    of its clues shared or faulty (answers_only refuses those to the full read)."""
+    of its clues shared or faulty (answers_only refuses those to the full read). Never for a row shown as of
+    its last full read (edition_commit.full_row's "answersOnlyAt"): the answers-only read since is the one asked for."""
+    if row.get("answersOnlyAt"):
+        return False
     from fetch_puzzle import duplicated_clues
     for v in row.get("verdicts", ()):
         s = v.get("solution")
