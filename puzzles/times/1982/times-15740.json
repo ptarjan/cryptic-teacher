@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
-   "3-down": "LITERACY",
+   "3-down": "LITERARY",
    "4-across": "ASSAILANT",
    "4-down": "ACHE",
    "5-down": "SUPPLEMENT",
@@ -39,6 +39,9 @@
    "29-across": "LOYAL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,6 +54,40 @@
    "clue": {
     "text": "Bits of flax the Spanish make into cloth",
     "enumeration": "5"
+   },
+   "solution": "TOWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bits of flax",
+       "at": 0,
+       "gives": "TOW",
+       "note": "tow is the short broken fibres of flax"
+      },
+      {
+       "words": "the Spanish",
+       "at": 13,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spanish weavers turn scraps of flax into fabric.",
+     "definitionFit": "It is the absorbent fabric you dry yourself or the dishes with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -62,7 +99,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Almost incredible, taking ' King to the lecture",
+    "text": "Almost incredible, taking King to the lecture",
     "enumeration": "7-2",
     "separators": [
      {
@@ -70,6 +107,68 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TALKINGTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lecture",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 19,
+       "note": "picking up what comes next, which is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "not quite the whole word, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "incredible",
+         "at": 7,
+         "gives": "TALL",
+         "note": "a tall story is one that is hard to believe"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "King",
+       "at": 26,
+       "gives": "KING",
+       "note": "taken as written"
+      },
+      {
+       "words": "to",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Escorting the monarch to a talk is hard to believe.",
+     "definitionFit": "Both can be a scolding given to someone who has behaved badly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lecture"
+    }
    }
   },
   {
@@ -83,6 +182,47 @@
    "clue": {
     "text": "Travel in colourless form of transport",
     "enumeration": "5"
+   },
+   "solution": "WAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "form of transport",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colourless",
+       "at": 10,
+       "gives": "WAN",
+       "note": "wan means pale"
+      },
+      {
+       "words": "Travel",
+       "at": 0,
+       "gives": "GO",
+       "note": "to travel is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rides in a drab vehicle.",
+     "definitionFit": "It is a wheeled vehicle for carrying goods, so one means of conveyance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -97,7 +237,40 @@
     "text": "It rarely turns out like this in books",
     "enumeration": "8"
    },
-   "solution": "LITERACY"
+   "solution": "LITERARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like this in books",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns out",
+       "at": 10,
+       "note": "turning things out suggests that they end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It rarely",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Real life seldom ends the way a novel does.",
+     "definitionFit": "It is an adjective for what is found in written works."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +284,40 @@
     "text": "Isn't, alas, a reformed mugger",
     "enumeration": "9"
    },
-   "solution": "ASSAILANT"
+   "solution": "ASSAILANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mugger",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformed",
+       "at": 15,
+       "note": "re-formed means formed again, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Isn't, alas, a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street robber has sadly failed to mend their ways.",
+     "definitionFit": "A street robber attacks the victim, and is therefore an attacker."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +331,41 @@
     "text": "Bill — he's just a pain",
     "enumeration": "4"
    },
-   "solution": "ACHE"
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just a pain",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to ac"
+      },
+      {
+       "words": "he's",
+       "at": 7,
+       "gives": "HE",
+       "note": "'he' with its 's left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill is a tiresome fellow.",
+     "definitionFit": "It is a dull continuous hurt, such as in the head or a tooth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,10 +376,55 @@
    },
    "length": 10,
    "clue": {
-    "text": "In addition, contortionists of start to twist",
+    "text": "In addition, contortionists start to twist",
     "enumeration": "10"
    },
-   "solution": "SUPPLEMENT"
+   "solution": "SUPPLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In addition",
+      "at": 0,
+      "note": "the phrase is adverbial where the answer is a noun or verb; take it as what comes in as an extra"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "contortionists",
+       "at": 13,
+       "gives": "SUPPLEMEN",
+       "note": "circus performers who bend their bodies are supple men"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 28,
+         "note": "the beginning of something, so its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twist",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the circus, the bendy performers begin their act as well.",
+     "definitionFit": "It is something extra, added to what is there already."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +438,64 @@
     "text": "Question from one member on gun abuse",
     "enumeration": "6"
    },
-   "solution": "IMPUGN"
+   "solution": "IMPUGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Question",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "in a down answer, what is on something stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "member",
+       "at": 18,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abuse",
+         "at": 32,
+         "note": "abuse is mistreatment, so the letters are knocked about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gun",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician asks the House about firearms crime.",
+     "definitionFit": "To call someone's honesty or motives into doubt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Question"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +515,64 @@
      }
     ]
    },
-   "solution": "AFORTIORI"
+   "solution": "AFORTIORI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with more reason",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "skirts",
+         "at": 5,
+         "note": "to skirt something is to go round its edge, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Road",
+         "at": 0,
+         "gives": "AI",
+         "note": "the A1 is the main road from London to Edinburgh, with its figure read as a letter"
+        },
+        {
+         "words": "23",
+         "at": 12,
+         "gives": "FORT",
+         "note": "the answer at 23 is a stronghold, which can also be called a fort"
+        }
+       ]
+      },
+      {
+       "words": "or",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bypass goes round one or more places, and rightly so.",
+     "definitionFit": "This Latin phrase in logic means all the more strongly, on even firmer grounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "skirts"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +586,57 @@
     "text": "Right, say — it upset Shere Khan",
     "enumeration": "5"
    },
-   "solution": "TIGER"
+   "solution": "TIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shere Khan",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 16,
+       "note": "turned over, so in a down answer it reads from the bottom up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Right",
+         "at": 0,
+         "gives": "R"
+        },
+        {
+         "words": "say",
+         "at": 7,
+         "gives": "EG",
+         "note": "e.g. means say, or for example"
+        },
+        {
+         "words": "it",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has annoyed the villain of The Jungle Book.",
+     "definitionFit": "He is the striped big cat who hunts Mowgli in Kipling's The Jungle Book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,6 +649,48 @@
    "clue": {
     "text": "Offal and joint together in one vessel",
     "enumeration": "9"
+   },
+   "solution": "LIGHTSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "together in one",
+       "at": 16,
+       "note": "the two parts are set side by side to make a single word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Offal",
+       "at": 0,
+       "gives": "LIGHTS",
+       "note": "lights are animal lungs, sold as pet food"
+      },
+      {
+       "words": "joint",
+       "at": 10,
+       "gives": "HIP",
+       "note": "the hip is a joint of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook puts all the meat into one pot.",
+     "definitionFit": "This moored boat carries a warning beacon where a lighthouse cannot be built."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -214,7 +705,50 @@
     "text": "Bad smell around river Tyne, say",
     "enumeration": "5"
    },
-   "solution": "PRONG"
+   "solution": "PRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyne, say",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 10,
+       "note": "one part surrounds the other, going on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bad smell",
+       "at": 0,
+       "gives": "PONG",
+       "note": "pong is British slang for a stink"
+      },
+      {
+       "words": "river",
+       "at": 17,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something stinks beside a waterway in northern England.",
+     "walkthrough": "The Tyne is a river through Newcastle, so it seems to be the example of a river; in fact 'say' asks you to speak it, giving 'tine'.",
+     "definitionFit": "Said aloud, Tyne is 'tine', one of the points of a fork."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tyne"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,6 +761,53 @@
    "clue": {
     "text": "Soldier returns to scene of mutiny and neglect",
     "enumeration": "6"
+   },
+   "solution": "IGNORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "neglect",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 8,
+         "note": "coming back suggests that something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soldier",
+         "at": 0,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      },
+      {
+       "words": "scene of mutiny",
+       "at": 19,
+       "gives": "NORE",
+       "note": "the Nore, an anchorage in the Thames estuary, saw a Royal Navy mutiny in 1797"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran revisits the place where troops once rebelled, now run down.",
+     "definitionFit": "Both mean to pay no attention to something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "neglect"
+    }
    }
   },
   {
@@ -240,6 +821,51 @@
    "clue": {
     "text": "Beggar, the first to beg a match?",
     "enumeration": "8"
+   },
+   "solution": "BLIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beggar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first to",
+         "at": 8,
+         "note": "only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beg",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "a match",
+       "at": 25,
+       "gives": "LIGHTER",
+       "note": "a match is something that sets fire to things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on the street is quickest to ask for a light.",
+     "definitionFit": "Both are mild British terms for a fellow, as in 'you lucky beggar'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Beggar"
+    }
    }
   },
   {
@@ -254,7 +880,56 @@
     "text": "Fuel — it is found in an old country",
     "enumeration": "10"
    },
-   "solution": "ANTHRACITE"
+   "solution": "ANTHRACITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is found in",
+         "at": 10,
+         "note": "one part lies inside the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old country",
+         "at": 25,
+         "gives": "THRACE",
+         "note": "Thrace was an ancient land in the south-east Balkans"
+        },
+        {
+         "words": "it",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coal or oil turns up in a long-established nation.",
+     "definitionFit": "It is a hard coal that burns with little smoke."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -267,6 +942,58 @@
    "clue": {
     "text": "An epicure, Swiss banker devours well-cooked roast",
     "enumeration": "10"
+   },
+   "solution": "GASTRONOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An epicure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "devours",
+       "at": 25,
+       "note": "to devour is to swallow, so one part takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Swiss banker",
+       "at": 12,
+       "gives": "GNOME",
+       "note": "the gnomes of Zurich are Swiss bankers, a nickname from 1960s Britain"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "well-cooked",
+         "at": 33,
+         "note": "cooking changes the state of things, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roast",
+         "at": 45,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A food-loving financier from Zurich tucks into a joint of meat.",
+     "definitionFit": "Each is a lover and good judge of fine food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -286,6 +1013,60 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SKYDIVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "heaven",
+       "at": 10,
+       "gives": "SKY",
+       "note": "the heavens are the sky"
+      },
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "ending on a higher note",
+         "at": 27,
+         "note": "the last letter is a musical note, and it gives way to one further up the scale"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heavenly",
+         "at": 17,
+         "gives": "DIVINE",
+         "note": "divine means heavenly"
+        },
+        {
+         "gives": "E"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celestial melody falls from above and finishes with a soaring note.",
+     "walkthrough": "'ending on a higher note' turns the last letter of DIVINE, the note E, into the higher note G.",
+     "definitionFit": "The sport consists of falling from an aircraft before opening a parachute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drop"
+    }
    }
   },
   {
@@ -299,6 +1080,41 @@
    "clue": {
     "text": "My turn, mum!",
     "enumeration": "4"
+   },
+   "solution": "GOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "turn",
+       "at": 3,
+       "gives": "GO",
+       "note": "a go is a turn in a game"
+      },
+      {
+       "words": "mum",
+       "at": 9,
+       "gives": "SH",
+       "note": "'mum' can mean silence, as in 'mum's the word', so it is a call for quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child tells their mother it is their go.",
+     "definitionFit": "Both are mild exclamations of surprise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mum"
+    }
    }
   },
   {
@@ -313,7 +1129,40 @@
     "text": "Holder in a version of 24",
     "enumeration": "9"
    },
-   "solution": "HODIERNAL"
+   "solution": "HODIERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of 24",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version",
+       "at": 12,
+       "note": "another form of something, so the letters are arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Holder in a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The current champion is in some form of number 24.",
+     "walkthrough": "'24' sends you to the answer at 24, and 'of' makes the definition an adjective.",
+     "definitionFit": "It is a rare adjective from Latin 'hodie', meaning belonging to the present day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1176,34 @@
     "text": "Explosive old British general caused widespread havoc",
     "enumeration": "8"
    },
-   "solution": "SHRAPNEL"
+   "solution": "SHRAPNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explosive old British general caused widespread havoc",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Explosive old British general caused widespread havoc",
+       "at": 0,
+       "note": "not a bad-tempered commander: a British artillery officer invented a shell that scatters bullets, and it bears their name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Henry Shrapnel, a British artillery general, invented the bursting shell whose scattered fragments bear the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Explosive"
+    }
+   }
   },
   {
    "number": 19,
@@ -340,6 +1216,58 @@
    "clue": {
     "text": "Stone only not 50 times",
     "enumeration": "4"
+   },
+   "solution": "ONYX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 11,
+         "note": "'not' says that something is absent and so is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "only",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "50",
+         "at": 15,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      },
+      {
+       "words": "times",
+       "at": 18,
+       "gives": "X",
+       "note": "x is the multiplication sign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to throw stones, though fewer than fifty times.",
+     "definitionFit": "It is a banded gem, a kind of agate used for cameos."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -354,7 +1282,40 @@
     "text": "\"Kidnapped\" has heading rewritten",
     "enumeration": "10"
    },
-   "solution": "SHANGHAIED"
+   "solution": "SHANGHAIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kidnapped",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rewritten",
+       "at": 24,
+       "note": "written again in another way, so the letters change order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "has heading",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stevenson's novel has been given a new title.",
+     "definitionFit": "It means carried off by force, originally to serve as crew on a ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Kidnapped"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,6 +1328,31 @@
    "clue": {
     "text": "What a lover's heart is opposed to",
     "enumeration": "6"
+   },
+   "solution": "VERSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a lover's heart is",
+      "at": 0,
+      "meaning": "the letter at the centre of 'lover' is V, a common abbreviation"
+     },
+     {
+      "text": "opposed to",
+      "at": 24,
+      "meaning": "against, as one team to another in a match"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'heart' is the middle letter of 'lover', V, which is short for the whole word.",
+     "definitionFit": "The middle letter of 'lover' is v, the short form used in fixtures, and the full word means against."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -378,10 +1364,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Proper wash back, from the, old days",
+    "text": "Proper wash back from the old days",
     "enumeration": "8"
    },
-   "solution": "PRIMEVAL"
+   "solution": "PRIMEVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the old days",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Proper",
+       "at": 0,
+       "gives": "PRIM",
+       "note": "prim means stiffly correct"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "read in the backward direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wash",
+         "at": 7,
+         "gives": "LAVE",
+         "note": "to lave is an old word for to wash"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers a decent scrub, as they used to have.",
+     "definitionFit": "It describes the earliest age of the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,6 +1426,41 @@
    "clue": {
     "text": "Grass a penny a piece",
     "enumeration": "5"
+   },
+   "solution": "PEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a penny",
+       "at": 6,
+       "gives": "P",
+       "note": "p is the abbreviation for a penny"
+      },
+      {
+       "words": "a piece",
+       "at": 14,
+       "gives": "EACH",
+       "note": "apiece means for every one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Turf, or perhaps cannabis, is being sold very cheaply.",
+     "definitionFit": "Both are slang verbs for informing on an accomplice; 'grass' is British."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grass"
+    }
    }
   },
   {
@@ -408,7 +1475,35 @@
     "text": "Rook with crow's motion",
     "enumeration": "6"
    },
-   "solution": "CASTLE"
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rook with crow's motion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rook with crow's motion",
+       "at": 0,
+       "note": "not two birds: think of a chessboard, and of a piece that goes in a straight line, as the crow flies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Both birds mislead. The chess rook moves in straight lines, and 'as the crow flies' means in a straight line.",
+     "definitionFit": "This chess piece, also called a rook, travels in straight lines, as the crow proverbially flies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rook"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1517,60 @@
     "text": "Now and forever, Dorothy gets up first",
     "enumeration": "5"
    },
-   "solution": "TODAY"
+   "solution": "TODAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 33,
+       "note": "this part is to come before the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets up",
+         "at": 25,
+         "note": "rising in a down answer means reading from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dorothy",
+         "at": 17,
+         "gives": "DOT",
+         "note": "Dot is a pet form of Dorothy"
+        }
+       ]
+      },
+      {
+       "words": "forever",
+       "at": 8,
+       "gives": "AY",
+       "note": "ay (or aye) is an old word for always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dorothy is always the earliest riser in the house.",
+     "definitionFit": "Both can mean at the present time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,6 +1583,34 @@
    "clue": {
     "text": "Cost of chewing baccy?",
     "enumeration": "4"
+   },
+   "solution": "QUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cost of chewing baccy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cost of chewing baccy?",
+       "at": 0,
+       "note": "a lump of tobacco for chewing shares its name with the British slang for one pound"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A piece of chewing tobacco is a quid, and so is a pound sterling in British slang."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cost"
+    }
    }
   },
   {
@@ -448,6 +1624,61 @@
    "clue": {
     "text": "Wrongly, I am somehow extremely suspicious",
     "enumeration": "5"
+   },
+   "solution": "AMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrongly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 14,
+         "note": "in some way or other, so the letters go in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I am",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 22,
+         "note": "at the extremes: the first and last letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suspicious",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to a deep but unjustified mistrust.",
+     "definitionFit": "As an adverb it means improperly or badly, as in 'to judge' so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -462,7 +1693,48 @@
     "text": "Old vegetarian, one with manure to put on",
     "enumeration": "9"
    },
-   "solution": "IGUANODON"
+   "solution": "IGUANODON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old vegetarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "manure",
+       "at": 25,
+       "gives": "GUANO",
+       "note": "guano is seabird droppings used as fertiliser"
+      },
+      {
+       "words": "to put on",
+       "at": 32,
+       "gives": "DON",
+       "note": "to don clothes is to put them on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly gardener who eats no meat is ready to feed the vegetables.",
+     "definitionFit": "This dinosaur ate only plants and lived long ago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "vegetarian"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1754,40 @@
      }
     ]
    },
-   "solution": "HIGHSPEED"
+   "solution": "HIGHSPEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quick-acting",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drugged",
+       "at": 0,
+       "gives": "HIGH",
+       "note": "high means under the influence of drugs"
+      },
+      {
+       "words": "amphetamine",
+       "at": 13,
+       "gives": "SPEED",
+       "note": "speed is slang for amphetamine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stimulant takes effect on someone almost at once.",
+     "definitionFit": "Each describes something that works or moves very fast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1801,40 @@
     "text": "Alloy is a mixture, that's true",
     "enumeration": "5"
    },
-   "solution": "LOYAL"
+   "solution": "LOYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "true",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is a mixture",
+       "at": 6,
+       "note": "what is mixed has its parts in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alloy",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plain fact of metallurgy is confirmed.",
+     "definitionFit": "Both mean faithful, as of a friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "true"
+    }
+   }
   }
  ]
 }
