@@ -40259,6 +40259,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         cleared = guessed_cleared(verdict, puzzle, held_path)
     if cleared is None:
         cleared = lone_cleared(verdict, puzzle["id"], held_path, before)
+    if cleared is None:
+        cleared = foreign_cleared(verdict, puzzle, series, held_path)
     if cleared is not None:
         commit(held_at, cleared, verdict)
     if verdict.get("solutionFrom") and not verdict.get("answersOnly"):
@@ -40625,6 +40627,49 @@ def lone_cleared(verdict, pid, held_path, before=None):
         return None
     sync_printed(old, changed)
     verdict["loneCleared"] = sorted(changed)
+    return old
+
+
+def foreign_cleared(verdict, puzzle, series, held_path, load=None):
+    """The held file of `puzzle` with the answers blank that another held puzzle of the series owns at the same lights
+    (puzzle_integrity.foreign_answers: the rule the write gate refuses a file by, put to a file already held), or None.
+    A reading refused now (few_unsure, foreign_owner, a heading box read as two numbers: one_number_per_box) cannot
+    contradict the answers an older reading wrote off the same page, and merge_answers drops none a reading gives none
+    for: ftcryptic-12096 sat holding 12,098's answers. Another puzzle's answers at the same words and lights, under other
+    clues, are what contradicts them; a light read by hand, vouched for (vouched_held), or one the clue speaks for and its
+    crossers fit (kept_answer) stays, and a held file with no such owner is left whole. verdict["foreignCleared"] lists
+    the lights."""
+    if not held_path.exists():
+        return None
+    old = json.loads(held_path.read_text())
+    if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
+        return None
+    import puzzle_integrity
+
+    def held_of(pid):
+        tail = pid.rsplit("-", 1)[1]
+        return held_file(series, int(tail)) if tail.isdigit() else None
+    found = puzzle_integrity.foreign_answers({**old, "id": puzzle["id"]}, load or held_of)
+    if not found:
+        return None
+    shared = set(found[1])
+    hand = provenance.hand_lights(old)
+    vouched = vouched_held(puzzle["id"], old["entries"])
+    restored = provenance.restored_lights(old)
+    going = {entry_id(e) for e in old["entries"]
+             if e.get("solution") and f'{e["position"]["x"]},{e["position"]["y"]} {e["direction"]} {e["solution"]}' in shared
+             and entry_id(e) not in hand and entry_id(e) not in vouched and restored.get(entry_id(e)) != e["solution"]}
+    changed = {}
+    for e in old["entries"]:
+        lid = entry_id(e)
+        if lid in going and not kept_answer(old, e, going):
+            e["solution"] = None
+            e.pop("annotation", None)
+            changed[lid] = None
+    if not changed:
+        return None
+    sync_printed(old, changed)
+    verdict["foreignCleared"] = sorted(changed)
     return old
 
 
