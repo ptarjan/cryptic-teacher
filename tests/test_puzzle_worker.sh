@@ -504,7 +504,7 @@ check "anything else (a RefusedWrite, a CLI log): its last line, as before" \
   "$(verdict_line $'Traceback\nthe model said the check REJECTED it\n  quoted\npuzzle_integrity.RefusedWrite: refusing to write x: SETTER\n\n')" \
   "puzzle_integrity.RefusedWrite: refusing to write x: SETTER"
 check "the burn's log, the ledger and the mend note all use it" \
-  "$(grep -c 'worker_verdict_line "\$verdict"' tools/prereset_backfill.sh) $(grep -c 'worker_verdict_line "\$said"\|worker_verdict_line "\$verdict"' tools/puzzle_worker.sh)" "1 3"
+  "$(grep -c 'worker_verdict_line "\$verdict"' tools/prereset_backfill.sh) $(grep -c 'worker_verdict_line "\$said"\|worker_verdict_line "\$verdict"' tools/puzzle_worker.sh)" "2 3"
 
 echo "a finished puzzle's scratch in tools/ is deleted, nobody else's"
 check "worker_finish cleans up after the puzzle" \
