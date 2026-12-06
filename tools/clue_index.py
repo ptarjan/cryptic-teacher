@@ -63,6 +63,7 @@ REPRINTS = {
         (("book-22051", "telegraph-19068"), "Telegraph of 1987-05-13, reprinted in Telegraph big book 6 No 51 (the book's OCR leaves stray marks on twelve clues)"),
         (("book-22004", "telegraph-19121"), "Telegraph of 1987-07-14, reprinted in Telegraph big book 6 No 4 (the book's OCR leaves stray marks on six clues)"),
         (("book-22124", "telegraph-19238"), "Telegraph of 1987-11-27, reprinted in Telegraph big book 6 No 124 (the book rewords two clues and its OCR cuts three)"),
+        (("book-22125", "telegraph-19237"), "Telegraph of 1987-11-26, reprinted in Telegraph big book 6 No 125 (the book rewords four clues and its OCR misreads three)"),
         (("book-22011", "telegraph-19113"), "Telegraph of 1987-07-04, reprinted in Telegraph big book 6 No 11 (the book's OCR leaves stray marks on six clues)"),
         (("book-19039", "book-23195"), "Telegraph Book 28 No 39, reprinted as Big Book of Brain Sharpener vol 1 No 195 (the later book drops its trailing clause in six clues)"),
         (("book-12059", "times-25545"), "Times Cryptic Crossword Book 21 No 59, reprinting the Times of 2013-08-05 (the book's OCR leaves a stray mark on eleven clues)"),
