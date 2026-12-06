@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "THROW",
    "1-down": "TEAGARDEN",
@@ -51,6 +51,9 @@
    "28-across": "DRAWL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,40 @@
     "text": "Cast worth changing",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 11,
+       "note": "what is changing takes on a different form, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worth",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list of actors good enough to be swapped around.",
+     "definitionFit": "To cast a stone or a fishing line is to hurl it through the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cast"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +111,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "In dn is its production going all to pot?",
+    "text": "In 21 dn is its production going all to pot?",
     "enumeration": "3-6",
     "separators": [
      {
@@ -84,7 +120,34 @@
      }
     ]
    },
-   "solution": "TEAGARDEN"
+   "solution": "TEAGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In 21 dn is its production going all to pot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In 21 dn is its production going all to pot?",
+       "at": 0,
+       "note": "'going to pot' is not decay: the crop of this Indian plantation ends up in a vessel for brewing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A plantation in north-east India grows leaves for brewing, so all its output ends in a teapot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pot"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +161,48 @@
     "text": "Speech, avoiding extremes, shows a sense of proportion",
     "enumeration": "5"
    },
-   "solution": "RATIO"
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sense of proportion",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "avoiding extremes",
+       "at": 8,
+       "note": "the extremes are the first and last letters, and avoiding them means leaving them off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Speech",
+       "at": 0,
+       "gives": "ORATION",
+       "note": "a formal speech is an oration"
+      },
+      {
+       "gives": "O"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moderate address proves the speaker has balanced judgment.",
+     "definitionFit": "It expresses how one quantity stands in relation to another, such as 3:1."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +216,40 @@
     "text": "City disrupted by secret row",
     "enumeration": "9"
    },
-   "solution": "WORCESTER"
+   "solution": "WORCESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disrupted by",
+       "at": 5,
+       "note": "disruption throws things into disorder, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secret row",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hushed-up quarrel throws a whole town into turmoil.",
+     "definitionFit": "It is an English cathedral town on the River Severn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +263,34 @@
     "text": "They remain conservative only in a sartorial context",
     "enumeration": "9"
    },
-   "solution": "TURNCOATS"
+   "solution": "TURNCOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They remain conservative only in a sartorial context",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They remain conservative only in a sartorial context",
+       "at": 0,
+       "note": "people who desert their political side, yet whose name also describes thrifty dressers getting more wear from an old garment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Deserters change political sides, but someone who has an old jacket remade inside out is being thrifty: conservative in clothing alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conservative"
+    }
+   }
   },
   {
    "number": 4,
@@ -140,7 +304,40 @@
     "text": "Beat in a recount, perhaps",
     "enumeration": "7"
    },
-   "solution": "TROUNCE"
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 19,
+       "note": "perhaps suggests another possibility, so the letters might be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recount",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Defeat an electoral rival when the votes are tallied again.",
+     "definitionFit": "To defeat an opponent heavily is to thrash them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Beat"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +351,34 @@
     "text": "In the race for the presidency?",
     "enumeration": "7"
    },
-   "solution": "RUNNING"
+   "solution": "RUNNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the race for the presidency?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the race for the presidency?",
+       "at": 0,
+       "note": "a race can be on foot or at the polls, and one word says what the entrants in both are doing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Athletes in a race go at speed on foot, and American candidates are said to do the same for office."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +392,30 @@
     "text": "Train, singularly, for road service",
     "enumeration": "5"
    },
-   "solution": "COACH"
+   "solution": "COACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0,
+      "meaning": "a verb: to teach or prepare, as with a sports team"
+     },
+     {
+      "text": "singularly, for road service",
+      "at": 7,
+      "meaning": "a single passenger vehicle, as against a train's string of them, running on the roads"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To train a team is to instruct it; a train has several such carriages, but just one makes a long-distance bus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Train"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +429,33 @@
     "text": "Classic beauty prize winner",
     "enumeration": "9"
    },
-   "solution": "APHRODITE"
+   "solution": "APHRODITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classic beauty prize winner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Classic beauty prize winner",
+       "at": 0,
+       "note": "'Classic' points to Greek myth: the goddess to whom Paris awarded the golden apple"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek myth Paris judged her fairest of three goddesses, and she took the golden apple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Classic"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +469,34 @@
     "text": "Man's episcopal associate",
     "enumeration": "5"
    },
-   "solution": "SODOR"
+   "solution": "SODOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's episcopal associate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man's episcopal associate",
+       "at": 0,
+       "note": "'Man' is the Isle of Man, between England and Ireland: which name goes with it in its bishop's title?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Isle of Man's bishopric is called 'Sodor and Man', so the two names are linked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man's"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +510,34 @@
     "text": "Time to back a politician, initially",
     "enumeration": "9"
    },
-   "solution": "AFTERNOON"
+   "solution": "AFTERNOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time to back a politician, initially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time to back a politician, initially",
+       "at": 0,
+       "note": "the top politician's initials, PM, are also the two letters written after an hour in one half of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Prime Minister's initials, PM, also stand for post meridiem, the part of the day following twelve o'clock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "politician"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +551,42 @@
     "text": "Reached finally, but not without taking pains",
     "enumeration": "5"
    },
-   "solution": "ACHED"
+   "solution": "ACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not without taking pains",
+      "at": 21,
+      "note": "the two negatives cancel out: experiencing pains, stated loosely as a past action"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "finally",
+       "at": 8,
+       "note": "at the end, so only the closing stretch of letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reached",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got there in the end, after a great deal of effort.",
+     "walkthrough": "'Finally' takes the last five letters of 'Reached'. The pains in the definition are physical soreness, not careful effort.",
+     "definitionFit": "Someone who hurt all over was suffering, and so certainly not free of pains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pains"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +600,54 @@
     "text": "Almost everything one gets by oneself",
     "enumeration": "5"
    },
-   "solution": "ALONE"
+   "solution": "ALONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by oneself",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "nearly but not completely, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everything",
+         "at": 7,
+         "gives": "ALL",
+         "note": "everything means all"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly all that a person acquires comes through their own efforts.",
+     "definitionFit": "A person with no company is on their own, as in living solo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +661,34 @@
     "text": "But not necessarily a close friend",
     "enumeration": "9"
    },
-   "solution": "NEIGHBOUR"
+   "solution": "NEIGHBOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But not necessarily a close friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But not necessarily a close friend",
+       "at": 0,
+       "note": "'close' is about distance: a person living near you, whether or not you like them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The person next door is certainly close in distance, but need not be a friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +702,28 @@
     "text": "One who loves being an addict?",
     "enumeration": "7"
    },
-   "solution": "DEVOTEE"
+   "solution": "DEVOTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who loves",
+      "at": 0,
+      "meaning": "a person who adores somebody or something"
+     },
+     {
+      "text": "an addict?",
+      "at": 20,
+      "meaning": "a person hooked on something, a fanatical enthusiast; the question mark admits the stretch"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An ardent admirer loves the object of worship, and an enthusiast can be so keen as to be hooked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +737,39 @@
     "text": "Is Ivor any different for being a dreamer?",
     "enumeration": "9"
    },
-   "solution": "VISIONARY"
+   "solution": "VISIONARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dreamer",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 12,
+       "note": "different means changed from what it was, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is Ivor any",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We wonder whether a fellow's fantasising sets him apart from others.",
+     "definitionFit": "It can be a noun for someone with fanciful, imaginative ideas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +783,51 @@
     "text": "Soldier spies strange nomadic types",
     "enumeration": "7"
    },
-   "solution": "GIPSIES"
+   "solution": "GIPSIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nomadic types",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 14,
+         "note": "strange means odd or out of the ordinary, so the letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spies",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man catches sight of some odd wandering people.",
+     "definitionFit": "The word is an older spelling for a traditionally travelling people, with no fixed home."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "spies"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,10 +838,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "The lady did too much, -said Queen Gertrude",
+    "text": "The lady did too much, said Queen Gertrude",
     "enumeration": "9"
    },
-   "solution": "PROTESTED"
+   "solution": "PROTESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lady did too much, said Queen Gertrude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The lady did too much, said Queen Gertrude",
+       "at": 0,
+       "note": "in Hamlet the Queen watches a play and remarks on what a lady does 'too much': here in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Hamlet, Gertrude says 'The lady doth protest too much, methinks'; 'did' puts it in the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "did"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +881,36 @@
     "text": "Flower for a parting guest",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SPEED WELL",
+     "parts": [
+      {
+       "words": "a parting guest",
+       "at": 11,
+       "note": "what a host might wish somebody setting out: to travel prosperously, echoing Pope's line about sending guests on their way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host hands a bloom to somebody leaving the house.",
+     "walkthrough": "Pope's line runs 'Welcome the coming, speed the parting guest', where 'speed' means to wish someone a good journey.",
+     "definitionFit": "It is a small blue wild plant, also called veronica."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "parting"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +924,34 @@
     "text": "It's breath-taking",
     "enumeration": "7"
    },
-   "solution": "NOSTRIL"
+   "solution": "NOSTRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's breath-taking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's breath-taking",
+       "at": 0,
+       "note": "not stunning at all, but literally taking in air: look for a part of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Air is drawn in through this opening in the nose, so it literally takes breath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breath-taking"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +971,34 @@
      }
     ]
    },
-   "solution": "LONGBOW"
+   "solution": "LONGBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's drawn in extravagant fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's drawn in extravagant fashion",
+       "at": 0,
+       "note": "'drawn' is not sketched: a weapon pulled back by archers, and in an old idiom drawn by people who exaggerate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To draw this archer's weapon is an old idiom for exaggerating, which is extravagant talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawn"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1012,34 @@
     "text": "See the authority for this area",
     "enumeration": "7"
    },
-   "solution": "DIOCESE"
+   "solution": "DIOCESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See the authority for this area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See the authority for this area",
+       "at": 0,
+       "note": "'See' is a noun: a bishop's seat of authority, and the question is which territory it governs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bishop's see holds church authority over this district."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1053,30 @@
     "text": "Vessel that could have a load of sugar on board",
     "enumeration": "7"
    },
-   "solution": "DREDGER"
+   "solution": "DREDGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0,
+      "meaning": "a ship that scoops up mud to clear a channel"
+     },
+     {
+      "text": "that could have a load of sugar on board",
+      "at": 7,
+      "meaning": "a kitchen container with a pierced lid for sprinkling sugar"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a boat that clears a riverbed; the other is a container for sprinkling sugar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Vessel"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1090,30 @@
     "text": "A dodgy business if in an empty church",
     "enumeration": "9"
    },
-   "solution": "AVOIDANCE"
+   "solution": "AVOIDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dodgy business",
+      "at": 0,
+      "meaning": "'dodgy' taken as 'involving dodging': the business of evading something, such as tax"
+     },
+     {
+      "text": "if in an empty church",
+      "at": 17,
+      "meaning": "what it means when said of the church: a post there standing empty, with no clergyman in it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dodging something, such as tax, is the everyday sense; in church use it is the vacancy of a benefice, a clergyman's post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dodgy"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,10 +1124,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "-21 Areturn service im India",
+    "text": "A return service in India",
     "enumeration": "5"
    },
-   "solution": "ASSAM"
+   "solution": "ASSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 17,
+      "note": "loosely, somewhere situated in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 2,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "service",
+         "at": 9,
+         "gives": "MASS",
+         "note": "a Mass is a church service"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Indian railway or airline offers trips there and back.",
+     "definitionFit": "It is a state in the north-east of that country, known for tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1186,42 @@
     "text": "Live part of 17",
     "enumeration": "5"
    },
-   "solution": "DWELL"
+   "solution": "DWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 5,
+       "note": "only a section is wanted, so take a run of consecutive letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "17",
+       "at": 13,
+       "gives": "SPEEDWELL",
+       "note": "the solution at 17 down is SPEEDWELL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of something is broadcast as it happens.",
+     "definitionFit": "To reside somewhere is to have one's home there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Live"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1235,42 @@
     "text": "Record made by brick-carrier providing cover for priest",
     "enumeration": "5"
    },
-   "solution": "EPHOD"
+   "solution": "EPHOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cover for priest",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "words": "brick-carrier",
+       "at": 15,
+       "gives": "HOD",
+       "note": "a hod is the trough on a pole in which builders carry bricks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singing labourer's disc gives a clergyman an alibi.",
+     "walkthrough": "The brick-carrier is the tool, not the labourer who holds it.",
+     "definitionFit": "It is a vestment worn by the priests of ancient Israel, so it covers one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1284,34 @@
     "text": "Jump on board for a game",
     "enumeration": "5"
    },
-   "solution": "HALMA"
+   "solution": "HALMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jump on board for a game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jump on board for a game",
+       "at": 0,
+       "note": "the 'board' is a games board, on which pieces travel by leaping over others"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pieces leap over one another on a squared board, and the name is Greek for a leap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,6 +1324,34 @@
    "clue": {
     "text": "It's bad form to be out of this",
     "enumeration": "5"
+   },
+   "solution": "SHAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's bad form to be out of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's bad form to be out of this",
+       "at": 0,
+       "note": "'bad form' is not bad manners but poor physical condition: what are the unfit said to be out of?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An unfit or distorted thing is 'out of' it, and the word itself is a synonym of form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -481,7 +1366,29 @@
     "text": "Not big game",
     "enumeration": "9"
    },
-   "solution": "BAGATELLE"
+   "solution": "BAGATELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not big",
+      "at": 0,
+      "meaning": "trifling: a thing of little importance, described here by an adjective phrase"
+     },
+     {
+      "text": "game",
+      "at": 8,
+      "meaning": "a table game in which balls are struck into holes or past pins"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means a mere trifle, and is also a billiards-like table game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1402,38 @@
     "text": "Blooming possibility of some Transatlantic travel",
     "enumeration": "9"
    },
-   "solution": "MAYFLOWER"
+   "solution": "MAYFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some Transatlantic travel",
+      "at": 24,
+      "note": "a loose pointer to the means of a famous ocean crossing"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAY FLOWER",
+     "parts": [
+      {
+       "words": "Blooming possibility",
+       "at": 0,
+       "note": "'possibility' says that something might happen, and 'Blooming' says what: a plant might come out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone annoyed or excited faces the chance of a trip across the ocean.",
+     "walkthrough": "'Blooming' looks like a mild British oath, but it is meant literally, of a plant.",
+     "definitionFit": "The Pilgrims' ship crossed from England to America in 1620, a famous Atlantic voyage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Blooming"
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1447,49 @@
     "text": "Something boring by the doctor, so to speak",
     "enumeration": "5"
    },
-   "solution": "DRAWL"
+   "solution": "DRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so to speak",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 24,
+       "gives": "DR"
+      },
+      {
+       "words": "Something boring",
+       "at": 0,
+       "gives": "AWL",
+       "note": "an awl is a pointed tool for boring holes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The medic has apparently said or written something dull.",
+     "walkthrough": "'So to speak' is read literally, as an infinitive: to speak in such a way.",
+     "definitionFit": "It is a verb for talking slowly with drawn-out vowels: to speak so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
+   }
   }
  ]
 }
