@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "WILLOWPATTERN",
    "1-down": "WALPURGISNIGHT",
@@ -45,8 +45,23 @@
    "27-across": "GRISAILLE",
    "28-across": "TIMONOFATHENS",
    "6-down": "ENVY"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "VESTA",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "GOON",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +81,57 @@
      }
     ]
    },
-   "solution": "WILLOWPATTERN"
+   "solution": "WILLOWPATTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chinese design",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Will",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 13,
+         "note": "about can mean around, so one piece is placed on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "confess",
+         "at": 5,
+         "gives": "OWN",
+         "note": "to confess is to own, or own up"
+        },
+        {
+         "words": "glib talk",
+         "at": 19,
+         "gives": "PATTER",
+         "note": "patter is the smooth, rapid talk of a salesman or conjuror"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is going to own up about slick sales talk concerning an oriental plot.",
+     "definitionFit": "The blue-and-white picture on crockery, with its bridge, pagoda and two birds, is in an oriental style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "design"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +151,83 @@
      }
     ]
    },
-   "solution": "WALPURGISNIGHT"
+   "solution": "WALPURGISNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Brocken now?",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "pick": 2,
+       "note": "in places everything so far within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the isle",
+       "at": 33,
+       "gives": "WIGHT",
+       "note": "Wight is an island off the south coast of England"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "pick": 1,
+         "note": "in places one piece within another"
+        },
+        {
+         "text": "enclosure",
+         "at": 20,
+         "note": "an enclosure surrounds its contents, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an",
+         "at": 17
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "Wild",
+           "at": 0,
+           "note": "wild means disorderly, so letters are thrown into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "girls up",
+           "at": 5,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unruly young women are penned up on an island, or perhaps are on a German mountain.",
+     "walkthrough": "'Wild' gives LPURGIS, which 'in' and 'enclosure' surround before the second 'in' adds the island. The Brocken is the German mountain where witches gather in Goethe's Faust.",
+     "definitionFit": "On 30 April witches were said to gather on the Brocken, a German peak, so this is the time to be there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "isle"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,10 +238,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "The fast broken by this 7 . On the contrary",
+    "text": "The fast broken by this? On the contrary",
     "enumeration": "5"
    },
-   "solution": "LIMIT"
+   "solution": "LIMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fast broken by this? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fast broken by this? On the contrary",
+       "at": 0,
+       "note": "turn it round: the fast are speeding drivers, and they are the ones who break something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Speeding motorists, the fast, break the maximum permitted speed, not the other way round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 3,
@@ -120,7 +288,34 @@
      }
     ]
    },
-   "solution": "OPERAHOUSE"
+   "solution": "OPERAHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Marxists spent a night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Marxists spent a night",
+       "at": 0,
+       "note": "the Marxists are Groucho, Chico and Harpo, and the night is in a film title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Marx Brothers' 1935 film was A Night at the Opera, so that kind of theatre is where they spent it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Marxists"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +329,29 @@
     "text": "Coach-maker supplies Peter's diet",
     "enumeration": "7"
    },
-   "solution": "PUMPKIN"
+   "solution": "PUMPKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coach-maker",
+      "at": 0,
+      "meaning": "what the fairy godmother turned into Cinderella's carriage"
+     },
+     {
+      "text": "Peter's diet",
+      "at": 21,
+      "meaning": "what a Peter in a nursery rhyme was known for eating"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cinderella's coach was made from one, and the nursery-rhyme Peter was a pumpkin-eater."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Coach-maker"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +365,52 @@
     "text": "From which Army volunteers drank perhaps",
     "enumeration": "7"
    },
-   "solution": "TANKARD"
+   "solution": "TANKARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From which Army volunteers drank perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Army volunteers",
+       "at": 11,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former volunteer reserve force"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 33,
+         "note": "perhaps suggests one possible arrangement, so letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drank",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Part-time soldiers might have had their beer out of this.",
+     "definitionFit": "Soldiers might well have swallowed their beer out of this large handled mug."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,10 +421,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "'Tis not through — of thy happy lot \" (Keats)",
+    "text": "\"'Tis not through — of thy happy lot\" (Keats)",
     "enumeration": "4"
    },
-   "solution": "ENVY"
+   "solution": "ENVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"'Tis not through — of thy happy lot\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "'Tis not through — of thy happy lot\" (Keats)",
+       "at": 1,
+       "note": "a gap in a line of Ode to a Nightingale: the poet denies begrudging the bird its happiness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in Ode to a Nightingale is the resentful longing for another's good fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -173,10 +460,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" What a piece of work is a man 1 \"\"-Quality, alas, of some pieces",
+    "text": "\"What a piece of work is a man!\"—Quality, alas, of some pieces",
     "enumeration": "9"
    },
-   "solution": "NASTINESS"
+   "solution": "NASTINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"What a piece of work is a man!\"—Quality, alas, of some pieces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a piece of work is a man!\"—Quality, alas, of some pieces",
+       "at": 1,
+       "note": "Hamlet's praise is set against the insulting idiom for an unpleasant person, a certain kind of 'piece of work'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An unpleasant person is called a nasty piece of work, so this is the quality such pieces have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pieces"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +510,60 @@
      }
     ]
    },
-   "solution": "CARPETSLIPPERS"
+   "solution": "CARPETSLIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "footwear",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailing ships",
+       "at": 3,
+       "gives": "CLIPPERS",
+       "note": "clippers were fast sailing ships"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new-style",
+         "at": 26,
+         "note": "a new style is a fresh arrangement, so letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pater's",
+         "at": 18,
+         "note": "taken as written, with its S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aboard yachts, Father is wearing his fashionable shoes.",
+     "walkthrough": "'Pater' is old British public-school slang for father; 'new-style' makes ARPETS, and the opening 'In' does the enclosing.",
+     "definitionFit": "Soft indoor shoes, worn about the house."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "new-style"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,10 +574,64 @@
    },
    "length": 9,
    "clue": {
-    "text": "SO chaps, including Brown they're the fellers",
+    "text": "50 chaps, including Brown — they're the fellers",
     "enumeration": "9"
    },
-   "solution": "LUMBERMEN"
+   "solution": "LUMBERMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they're the fellers",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 10,
+       "note": "including means having within, so one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "50",
+         "at": 0,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        },
+        {
+         "words": "chaps",
+         "at": 3,
+         "gives": "MEN",
+         "note": "chaps are men"
+        }
+       ]
+      },
+      {
+       "words": "Brown",
+       "at": 20,
+       "gives": "UMBER",
+       "note": "umber is a brown earth pigment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty men, one of them called Brown, are the fellows in question.",
+     "walkthrough": "'Fellers' looks like slang for fellows, matching 'chaps', but it means people who fell trees.",
+     "definitionFit": "People who cut down trees for timber fell them, which makes them fellers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fellers"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +645,33 @@
     "text": "Fire-raising goddess",
     "enumeration": "5"
    },
-   "solution": "VESTA"
+   "solution": "VESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire-raising goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fire-raising goddess",
+       "at": 0,
+       "note": "the Roman deity of the hearth shares her name with a short match, which is what raises the fire"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Roman deity of the hearth gave her name to a type of match, which starts a blaze."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fire-raising"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +685,52 @@
     "text": "Naturally at heart a potential extremist",
     "enumeration": "5"
    },
-   "solution": "ULTRA"
+   "solution": "ULTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extremist",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "potential",
+       "at": 21,
+       "note": "potential means capable of becoming something else, so letters may be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "at heart",
+         "at": 10,
+         "note": "the heart of something is its centre, so only the central letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Naturally",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who by nature could one day hold radical views.",
+     "walkthrough": "'At heart' picks the middle five letters, TURAL, and 'potential' signals that they are rearranged.",
+     "definitionFit": "A person whose political or religious views go beyond those of the mainstream, such as a hard-line royalist."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -251,6 +743,43 @@
    "clue": {
     "text": "Break for forty winks, say",
     "enumeration": "4"
+   },
+   "solution": "KNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNAP",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 23,
+       "note": "say tells you to speak a word, so it is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forty winks",
+       "at": 10,
+       "gives": "NAP",
+       "note": "forty winks is a short sleep, a nap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Time out for a quick sleep.",
+     "definitionFit": "Stone, especially flint, is shaped by snapping or chipping it with a hammer, and this is the verb for that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
    }
   },
   {
@@ -264,6 +793,48 @@
    "clue": {
     "text": "I am taken in by the doctor's yarn",
     "enumeration": "4"
+   },
+   "solution": "GIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yarn",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 5,
+       "note": "taken in by means absorbed within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the doctor's",
+       "at": 17,
+       "gives": "GP",
+       "note": "GP is a general practitioner, the British term for a family doctor"
+      },
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "I am shortens to I'm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gullible patient believes the tall story told by their physician.",
+     "definitionFit": "A twisted thread of silk or cotton with a wire or cord core, used as a trimming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
    }
   },
   {
@@ -278,7 +849,60 @@
     "text": "Dante going mad swallows iron as sedative",
     "enumeration": "10"
    },
-   "solution": "DEPRESSANT"
+   "solution": "DEPRESSANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sedative",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 16,
+       "note": "to swallow is to take inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going mad",
+         "at": 6,
+         "note": "going mad means becoming disordered, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dante",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "iron",
+       "at": 25,
+       "gives": "PRESS",
+       "note": "to iron clothes is to press them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Italian poet, losing his mind, takes a mineral to calm himself.",
+     "walkthrough": "'Iron' suggests the mineral and the letters FE, but it is the laundry verb. 'Going mad' gives DEANT, which 'swallows' opens up.",
+     "definitionFit": "A drug that lowers nervous activity has a calming effect."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +916,41 @@
     "text": "Binding material for a girl diver",
     "enumeration": "7"
    },
-   "solution": "GALLOON"
+   "solution": "GALLOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Binding material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 23,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      },
+      {
+       "words": "diver",
+       "at": 28,
+       "gives": "LOON",
+       "note": "a loon is a diving bird, called a diver in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to tie up, or kit out, a young woman who swims underwater.",
+     "definitionFit": "A narrow braid or ribbon used to edge and trim clothes and upholstery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "diver"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +970,32 @@
      }
     ]
    },
-   "solution": "LIEDIRECT"
+   "solution": "LIEDIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Touchstone's ultimate mendacity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Touchstone's ultimate mendacity",
+       "at": 0,
+       "note": "Touchstone, the clown in As You Like It, ranks seven degrees of contradicting a man; this is the last"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In As You Like It the clown's seventh and final degree of quarrel is to accuse someone outright of falsehood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +1009,43 @@
     "text": "Steeped in this sort of dye?",
     "enumeration": "7"
    },
-   "solution": "DEEPEST"
+   "solution": "DEEPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steeped in this sort of dye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 16,
+       "note": "to sort things is to put them in a different order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Steeped",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Cloth has been soaked in a particular colouring.",
+     "walkthrough": "'Sort of' signals the rearrangement, while the whole clue points to the idiom 'of the ... dye', said of a thorough villain.",
+     "definitionFit": "A rogue steeped in wickedness is a villain 'of the deepest dye', the most intense colour possible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +1059,53 @@
     "text": "Glasses must be returned? One's in some doubt",
     "enumeration": "7"
    },
-   "solution": "SCEPSIS"
+   "solution": "SCEPSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some doubt",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "must be returned",
+         "at": 8,
+         "note": "to be returned is to be sent back, so this part is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Glasses",
+         "at": 0,
+         "gives": "SPECS",
+         "note": "specs is short for spectacles"
+        }
+       ]
+      },
+      {
+       "words": "One's",
+       "at": 26,
+       "gives": "IS",
+       "note": "I is the Roman numeral one, and the 's adds its letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unsure whether the borrowed glasses have to go back.",
+     "definitionFit": "This is the philosophical word for an attitude of scepticism or questioning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Glasses"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1125,11 @@
      }
     ]
    },
-   "solution": "SHOTGUN"
+   "solution": "SHOTGUN",
+   "annotationWithheld": {
+    "why": "This weapon disheartened old Japanese ruler: reverse deletion, SHOTGUN less its heart T is SHOGUN; no clue word supplies the T, and the grammar has no form for an operation done to the answer itself",
+    "clue": "This weapon disheartened old Japanese ruler"
+   }
   },
   {
    "number": 20,
@@ -374,7 +1143,34 @@
     "text": "Fine for this put-up Job",
     "enumeration": "7"
    },
-   "solution": "PARASOL"
+   "solution": "PARASOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine for this put-up Job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fine for this put-up Job",
+       "at": 0,
+       "note": "fine describes the weather, and the job is something opened and held overhead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sunshade is put up when the weather is fine, so it is nothing to do with penalties for a rigged crime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fine"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1184,55 @@
     "text": "Parliamentary leader on quarrel with Pope",
     "enumeration": "7"
    },
-   "solution": "PONTIFF"
+   "solution": "PONTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pope",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 14,
+         "note": "a leader goes at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Parliamentary",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 21
+      },
+      {
+       "words": "quarrel",
+       "at": 24,
+       "gives": "TIFF",
+       "note": "a tiff is a minor quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior politician comments on a dispute with the head of the Catholic Church.",
+     "definitionFit": "A title for the Bishop of Rome, from the Latin for a high priest."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1246,34 @@
     "text": "Goddess of the Ark ('tis said) of the Covenant?",
     "enumeration": "4"
    },
-   "solution": "IRIS"
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess of the Ark ('tis said) of the Covenant?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goddess of the Ark ('tis said) of the Covenant?",
+       "at": 0,
+       "note": "said aloud, Ark is also arc: the bow in the sky that God gave Noah as the sign of a covenant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She was the Greek personification of the rainbow, the arc that sealed God's promise to Noah in Genesis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ark"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,6 +1286,28 @@
    "clue": {
     "text": "Proceed, idiot!",
     "enumeration": "4"
+   },
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proceed",
+      "at": 0,
+      "meaning": "to continue or carry on, as two words run together"
+     },
+     {
+      "text": "idiot",
+      "at": 9,
+      "meaning": "a foolish or silly person"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Split as GO ON it tells someone to continue; as a single word it is a fool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -435,7 +1328,28 @@
      }
     ]
    },
-   "solution": "SETUP"
+   "solution": "SETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrangement",
+      "at": 0,
+      "meaning": "the way something is organised"
+     },
+     {
+      "text": "advantageous to a tennis-player",
+      "at": 12,
+      "meaning": "describes being ahead by one of the blocks of games in a match"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an organised layout, and a tennis player who is a set up is leading the match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1363,60 @@
     "text": "Repair of lute, about a pound net",
     "enumeration": "5"
    },
-   "solution": "TULLE"
+   "solution": "TULLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "net",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Repair of",
+         "at": 0,
+         "note": "repair means putting back together, so letters are reassembled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lute",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a pound",
+       "at": 22,
+       "gives": "L",
+       "note": "L stands for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mending a musical instrument costs roughly one pound after deductions.",
+     "walkthrough": "'Repair of' makes TULE from LUTE, and 'about' wraps it round L.",
+     "definitionFit": "A fine mesh fabric used for veils and ballet skirts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "net"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,7 +1430,56 @@
     "text": "From top of beer — a jolly froth",
     "enumeration": "4"
    },
-   "solution": "BARM"
+   "solution": "BARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "froth",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 5,
+         "note": "the top of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "jolly",
+       "at": 21,
+       "gives": "RM",
+       "note": "jolly is old naval slang for a Royal Marine, RM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful head of foam comes off the pint.",
+     "walkthrough": "'Jolly' reads as an adjective for the foam, but it is a noun here: a Royal Marine.",
+     "definitionFit": "The yeasty foam that rises on fermenting malt liquor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 26,
@@ -477,7 +1493,55 @@
     "text": "Girl sounds intoxicated ? He's a brute to laugh",
     "enumeration": "5"
    },
-   "solution": "HYENA"
+   "solution": "HYENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's a brute to laugh",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "HY",
+       "indicators": [
+        {
+         "text": "sounds",
+         "at": 5,
+         "note": "sounds means it is taken by ear and not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intoxicated",
+         "at": 12,
+         "gives": "HIGH",
+         "note": "someone intoxicated by drink or drugs is high"
+        }
+       ]
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "ENA",
+       "note": "Ena is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman seems drunk, and some cruel man finds it funny.",
+     "definitionFit": "The spotted scavenging beast is known for a cry that resembles human laughter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brute"
+    }
+   }
   },
   {
    "number": 27,
@@ -491,7 +1555,55 @@
     "text": "Framed in the grating is a kind of painting.",
     "enumeration": "9"
    },
-   "solution": "GRISAILLE"
+   "solution": "GRISAILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of painting",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Framed in",
+       "at": 0,
+       "note": "what is framed has something all around it, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the grating",
+       "at": 10,
+       "gives": "GRILLE",
+       "note": "a grille is a grating of bars"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "is",
+         "at": 22
+        },
+        {
+         "words": "a",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture is mounted inside a set of metal bars.",
+     "definitionFit": "This technique works entirely in shades of grey, often imitating sculpture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Framed"
+    }
+   }
   },
   {
    "number": 28,
@@ -515,7 +1627,11 @@
      }
     ]
    },
-   "solution": "TIMONOFATHENS"
+   "solution": "TIMONOFATHENS",
+   "annotationWithheld": {
+    "why": "Greek play, featuring finally no well-nourished birds: the wordplay gives only the last nine letters (NO FAT HENS); no clue word supplies the opening TIMO, which comes from the definition alone",
+    "clue": "Greek play, featuring finally no well-nourished birds"
+   }
   }
  ]
 }
