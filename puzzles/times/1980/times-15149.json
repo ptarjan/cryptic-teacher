@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "AFRIT",
    "3-down": "HELPINGS",
@@ -45,8 +45,18 @@
    "26-across": "ANENT",
    "27-across": "ICTERIDAE",
    "28-across": "GOSSAMERY"
+  },
+  "looked": {
+   "22-across": {
+    "answer": "CRISPIAN",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +69,71 @@
    "clue": {
     "text": "Caesar's canine friend gets back half of it in loot",
     "enumeration": "5"
+   },
+   "solution": "LUATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caesar's canine friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gets back",
+       "at": 23,
+       "note": "to get back is to return, so what is built is read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 44,
+         "note": "one piece is placed within another, splitting it open"
+        }
+       ],
+       "parts": [
+        {
+         "words": "loot",
+         "at": 47,
+         "gives": "HAUL",
+         "note": "loot is a thief's haul"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "half of",
+           "at": 33,
+           "note": "only one of the two letters on offer is wanted, here the later one"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it",
+           "at": 41
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Julius Caesar's dog recovers fifty per cent of some plunder.",
+     "walkthrough": "The Caesar is no Roman: he is the gentleman's dog in Burns's poem 'The Twa Dogs'. 'In' puts T inside HAUL, giving HTAUL, and 'gets back' turns it round.",
+     "definitionFit": "In Robert Burns's poem 'The Twa Dogs', the ploughman's collie Luath chats with the rich man's dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Caesar's"
+    }
    }
   },
   {
@@ -70,8 +145,48 @@
    },
    "length": 9,
    "clue": {
-    "text": "Western rider from lake in ..French department",
+    "text": "Western rider from lake in French department",
     "enumeration": "9"
+   },
+   "solution": "LOCHINVAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Western rider",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lake",
+       "at": 19,
+       "gives": "LOCH",
+       "note": "a loch is a Scottish lake"
+      },
+      {
+       "words": "in",
+       "at": 24
+      },
+      {
+       "words": "French department",
+       "at": 27,
+       "gives": "VAR",
+       "note": "Var is a department in the south of France"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cowboy hails from a lakeside spot in France.",
+     "walkthrough": "'Western rider' suggests a cowboy; he is the hero of Walter Scott's ballad, who 'is come out of the west'.",
+     "definitionFit": "Scott's 'young Lochinvar is come out of the west' on the best steed in the Border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Western"
+    }
    }
   },
   {
@@ -86,7 +201,28 @@
     "text": "Demon crossword-maker",
     "enumeration": "5"
    },
-   "solution": "AFRIT"
+   "solution": "AFRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demon",
+      "at": 0,
+      "meaning": "an evil spirit of Arabian myth"
+     },
+     {
+      "text": "crossword-maker",
+      "at": 6,
+      "meaning": "the pen name of Prebendary A. F. Ritchie, a famous British setter"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A powerful evil jinn in Arabian myth, and the pseudonym of the Listener setter A. F. Ritchie."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -97,10 +233,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "They succour the inner 'man",
+    "text": "They succour the inner man",
     "enumeration": "8"
    },
-   "solution": "HELPINGS"
+   "solution": "HELPINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They succour the inner man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They succour the inner man",
+       "at": 0,
+       "note": "the inner man is the stomach, so this is aid that arrives on a plate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Inner man' suggests the soul, but it is a humorous name for the stomach.",
+     "definitionFit": "Portions of food sustain the stomach, the 'inner man', and the word contains help, or succour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inner"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,10 +275,73 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cat king wild about Hudson's girl 'student",
+    "text": "Cat king wild about Hudson's girl student",
     "enumeration": "9"
    },
-   "solution": "GRIMALKIN"
+   "solution": "GRIMALKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 9,
+         "note": "something wild is out of order, so the letters run loose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hudson's girl",
+         "at": 20,
+         "gives": "RIMA",
+         "note": "Rima is the jungle girl in W. H. Hudson's novel Green Mansions"
+        },
+        {
+         "words": "student",
+         "at": 34,
+         "gives": "L",
+         "note": "L stands for learner"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat king is infatuated with a schoolgirl belonging to Hudson.",
+     "walkthrough": "'Wild' rearranges KING into GKIN, and 'about' wraps that round the rest.",
+     "definitionFit": "It is an old name for a cat, especially an elderly she-cat or a witch's pet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hudson's"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +355,43 @@
     "text": "Note girl who flew high as a pheasant",
     "enumeration": "4"
    },
-   "solution": "GAMY"
+   "solution": "GAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high as a pheasant",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is a musical note"
+      },
+      {
+       "words": "girl who flew",
+       "at": 5,
+       "gives": "AMY",
+       "note": "Amy Johnson was the pioneering British pilot who flew solo to Australia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at the young woman who soared like a game bird.",
+     "walkthrough": "'High' is not about altitude: pheasant is hung until it smells strong, and such meat is called high.",
+     "definitionFit": "Game hung until strong-flavoured is said to be high, as pheasant often is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +405,39 @@
     "text": "Like the kangaroo's pride in a mathematical line",
     "enumeration": "10"
    },
-   "solution": "INORDINATE"
+   "solution": "INORDINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the kangaroo's pride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 26
+      },
+      {
+       "words": "a mathematical line",
+       "at": 29,
+       "gives": "ORDINATE",
+       "note": "an ordinate is the line giving a point's y-coordinate on a graph"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marsupial's self-esteem is somehow plotted on a graph.",
+     "definitionFit": "In Kipling's Just So Stories, Old Man Kangaroo's pride was inordinate, meaning excessive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,10 +448,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Whence Don Jose's French dragon",
+    "text": "Whence Don José's French dragon",
     "enumeration": "6"
    },
-   "solution": "ALCALA"
+   "solution": "ALCALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence Don José's French dragon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whence Don José's French dragon",
+       "at": 0,
+       "note": "Don José is the soldier in Bizet's Carmen, and a dragon in French is a dragoon: from which town does he sing that his comes?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dragon' is French for a dragoon, a cavalryman; in Carmen Don José sings of the 'Dragon d'Alcala'.",
+     "definitionFit": "Don José's song in Bizet's Carmen is about a dragoon from this Spanish town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dragon"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +493,42 @@
     "text": "Scottish writer I even like, oddly enough",
     "enumeration": "9"
    },
-   "solution": "KEELIVINE"
+   "solution": "KEELIVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly enough",
+       "at": 29,
+       "note": "oddly suggests something out of the usual order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I even like",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confession of enjoying an unlikely author from north of the border.",
+     "walkthrough": "'Writer' is no author: it is a thing that writes.",
+     "definitionFit": "A Scots word for a lead pencil, which is something that writes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +542,53 @@
     "text": "Love to upset an African banker",
     "enumeration": "5"
    },
-   "solution": "NILOT"
+   "solution": "NILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an African banker",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "NIL",
+       "note": "love is a score of nil in tennis"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 8,
+         "note": "upset means turned over, so in a down entry it runs upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody relishes annoying a financier from Africa.",
+     "walkthrough": "The 'banker' lives on a river bank. 'Upset' turns TO into OT.",
+     "definitionFit": "A native of the banks of the Nile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banker"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,8 +599,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Amoret's captor gives 100 for new-style pulpit",
+    "text": "Amoret's captor gives £100 for new-style pulpit",
     "enumeration": "9"
+   },
+   "solution": "CORFLAMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amoret's captor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "100",
+       "at": 23,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new-style",
+         "at": 31,
+         "note": "a new style is a fresh arrangement, so the letters are restyled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "£",
+       "at": 22,
+       "gives": "L",
+       "note": "L stands for pounds, from the Latin libra"
+      },
+      {
+       "words": "pulpit",
+       "at": 41,
+       "gives": "AMBO",
+       "note": "an ambo is a raised reading desk or pulpit in an early Christian church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kidnapper donates money to a church for modern furniture.",
+     "walkthrough": "'New-style' rearranges L, C and FOR into CORFL.",
+     "definitionFit": "Corflambo is the giant in Spenser's Faerie Queene, Book IV, a taker of prisoners in the part where Amoret is a captive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "new-style"
+    }
    }
   },
   {
@@ -211,7 +673,59 @@
     "text": "Caught fish put right in this",
     "enumeration": "5"
    },
-   "solution": "CREEL"
+   "solution": "CREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caught fish put right in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 12,
+       "note": "something is to be placed within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Caught",
+         "at": 0,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        },
+        {
+         "words": "fish",
+         "at": 7,
+         "gives": "EEL",
+         "note": "an eel is a long thin fish"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 16,
+       "gives": "R"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An angler is told to drop the catch straight into a container.",
+     "definitionFit": "An angler's wicker basket, into which the catch goes straight away."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +739,45 @@
     "text": "Observe 'ampshire's bowling prowess. Sounds like what the doctor ordered",
     "enumeration": "6"
    },
-   "solution": "IATRIC"
+   "solution": "IATRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like what the doctor ordered",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "IATRIC",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 37,
+       "note": "a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Observe 'ampshire's bowling prowess",
+       "at": 0,
+       "gives": "EYEATTRICK",
+       "note": "to observe is to eye, and the bowling feat is a hat-trick (three cricket wickets in three balls) with its H dropped, as it is from Hampshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watching a county cricket side bowl well seems just the tonic.",
+     "walkthrough": "Hampshire is an English county with a cricket team; the dropped H there tells you to drop another, so you hear 'eye 'at-trick'.",
+     "definitionFit": "The adjective means relating to physicians or medical treatment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +791,34 @@
     "text": "Alfred on Arthur",
     "enumeration": "8"
    },
-   "solution": "IDYLLIST"
+   "solution": "IDYLLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alfred on Arthur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alfred on Arthur",
+       "at": 0,
+       "note": "not two kings: the poet Alfred, Lord Tennyson, writing on the subject of King Arthur, so what sort of poet does that make him?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Both look like English kings, but Alfred is Tennyson, whose Arthurian poems are the Idylls of the King.",
+     "definitionFit": "Tennyson wrote Idylls of the King about Arthur, and a writer of idylls has this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Alfred"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +832,75 @@
     "text": "Old judge to work with a soldier in a network",
     "enumeration": "10"
    },
-   "solution": "AREOPAGITE"
+   "solution": "AREOPAGITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 36,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 33,
+         "note": "one group of letters is placed within another, splitting it open"
+        }
+       ],
+       "parts": [
+        {
+         "words": "network",
+         "at": 38,
+         "gives": "RETE",
+         "note": "a rete is an anatomical network, as of nerves or blood vessels"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "work",
+           "at": 13,
+           "gives": "OP",
+           "note": "op, short for opus, is a work"
+          },
+          {
+           "words": "a",
+           "at": 23,
+           "gives": "A"
+          },
+          {
+           "words": "soldier",
+           "at": 25,
+           "gives": "GI",
+           "note": "a GI is an American soldier"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran magistrate will collaborate with an army man in an organisation.",
+     "walkthrough": "'In' puts OP, A and GI inside A RETE.",
+     "definitionFit": "A member of the Areopagus, the ancient high court of Athens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "network"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +914,59 @@
     "text": "Acting for Greece maybe in Russian bridge",
     "enumeration": "10"
    },
-   "solution": "VICEGERENT"
+   "solution": "VICEGERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acting for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one piece is placed within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russian bridge",
+       "at": 27,
+       "gives": "VINT",
+       "note": "vint is a Russian card game resembling bridge"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 18,
+         "note": "maybe suggests other possibilities, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Greece",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat perhaps represents Athens on a bridge in Russia.",
+     "walkthrough": "'Maybe' rearranges GREECE into CEGERE, and 'in' puts it inside VINT.",
+     "definitionFit": "It describes someone exercising delegated power on behalf of a ruler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bridge"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +980,35 @@
     "text": "Not the only girl to succeed",
     "enumeration": "9"
    },
-   "solution": "COHEIRESS"
+   "solution": "COHEIRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the only girl to succeed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the only girl to succeed",
+       "at": 0,
+       "note": "to succeed here is to come into an estate, and she shares it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Succeed' suggests doing well, but it means to inherit.",
+     "definitionFit": "She inherits jointly with another, so she is one of several who succeed to an estate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "succeed"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,6 +1021,43 @@
    "clue": {
     "text": "One retired, retreating from this jackal",
     "enumeration": "4"
+   },
+   "solution": "DIEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jackal",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreating",
+       "at": 13,
+       "note": "to retreat is to go backwards, so read the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One retired",
+       "at": 0,
+       "gives": "BEID",
+       "note": "to have retired is to be in bed, so one (I) lies inside BED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pensioner backs away from a wild dog.",
+     "walkthrough": "'Retired' means gone to bed: I in BED makes BEID, which 'retreating' turns round.",
+     "definitionFit": "It is a name for a North African jackal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
@@ -308,7 +1072,31 @@
     "text": "Mrs Troy, Oaks favourite, say?",
     "enumeration": "9"
    },
-   "solution": "BATHSHEBA"
+   "solution": "BATHSHEBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs Troy",
+      "at": 0,
+      "meaning": "the wife of Sergeant Troy in Hardy's Far from the Madding Crowd"
+     },
+     {
+      "text": "Oaks favourite, say",
+      "at": 10,
+      "meaning": "said out loud, Oaks could be Oak's: the woman loved by Gabriel Oak in the same novel"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Oaks is an English horse race, so this looks like a betting tip; 'say' lets you hear it as Oak's, for Gabriel Oak.",
+     "definitionFit": "Bathsheba Everdene, in Hardy's novel, marries Sergeant Troy and is loved by Gabriel Oak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Oaks"
+    }
+   }
   },
   {
    "number": 18,
@@ -321,6 +1109,54 @@
    "clue": {
     "text": "Scrap backing of sacred book, Götterdämmerung",
     "enumeration": "8"
+   },
+   "solution": "RAGNAROK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Götterdämmerung",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scrap",
+       "at": 0,
+       "gives": "RAG",
+       "note": "a scrap of cloth is a rag"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing of",
+         "at": 6,
+         "note": "backing means going backwards, so read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sacred book",
+         "at": 17,
+         "gives": "KORAN",
+         "note": "the Koran is Islam's sacred book"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Binding is torn off a holy text at the end of the world.",
+     "walkthrough": "'Backing of' turns KORAN into NAROK.",
+     "definitionFit": "The twilight of the gods: this is its Norse name, Wagner's title the German one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -335,7 +1171,41 @@
     "text": "Look here for a hunter of the sun",
     "enumeration": "4"
    },
-   "solution": "RAHU"
+   "solution": "RAHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look here for a hunter of the sun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Look here",
+       "at": 0,
+       "note": "you are told to search among the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for a hunter of the sun",
+       "at": 10
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Directions for finding someone who stalks the sun.",
+     "walkthrough": "The whole clue defines the answer, and 'Look here' sends you into its own words.",
+     "definitionFit": "In Hindu myth this demon chases and swallows the sun, causing eclipses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1219,64 @@
     "text": "He agrees when satisfied about detailed 19",
     "enumeration": "10"
    },
-   "solution": "CONTRAHENT"
+   "solution": "CONTRAHENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He agrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "satisfied",
+       "at": 15,
+       "gives": "CONTENT",
+       "note": "satisfied means content"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 31,
+         "note": "read it as de-tailed: the tail, the last letter, comes off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "19",
+         "at": 40,
+         "gives": "RAHU",
+         "note": "the number sends you to the answer at 19 across"
+        },
+        {
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone consents once content with the particulars of number nineteen.",
+     "walkthrough": "'Detailed' is de-tailed, taking the U from the demon at 19 to leave RAH; 'about' wraps CONTENT round it.",
+     "definitionFit": "It is an old word for a party entering into a contract."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1290,47 @@
     "text": "Inflammable oil beheaded the thrush",
     "enumeration": "6"
    },
-   "solution": "APHTHA"
+   "solution": "APHTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the thrush",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 16,
+       "note": "to behead is to take off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inflammable oil",
+       "at": 0,
+       "gives": "NAPHTHA",
+       "note": "naphtha is a highly inflammable oil"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Burning fuel takes the head off a poor songbird.",
+     "walkthrough": "'Thrush' is the mouth infection, not the bird; 'beheaded' takes the N off NAPHTHA.",
+     "definitionFit": "The small white mouth ulcer found in thrush, and a medical name for that infection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "thrush"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1344,35 @@
     "text": "A bardic spelling of the last saint",
     "enumeration": "8"
    },
-   "solution": "CRISPIAN"
+   "solution": "CRISPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bardic spelling of the last saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bardic spelling of the last saint",
+       "at": 0,
+       "note": "the last is a shoemaker's foot-shaped block, so this is the cobblers' saint, in a form of his name Shakespeare uses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Last' looks like 'final', but it is the cobbler's block: Shakespeare's Henry V names the shoemakers' saint in his Agincourt speech.",
+     "definitionFit": "Henry V's Agincourt speech uses this form for St Crispin, patron of shoemakers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1386,34 @@
     "text": "A strange sail seen by this rock",
     "enumeration": "5"
    },
-   "solution": "CRAIG"
+   "solution": "CRAIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A strange sail seen by this rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A strange sail seen by this rock",
+       "at": 0,
+       "note": "A SAIL made strange is AILSA, the word seen beside this one in the name of a rocky Scottish island"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Strange' rearranges A SAIL into AILSA, the partner of the answer in Ailsa Craig, an island rock off south-west Scotland.",
+     "definitionFit": "A Scots form of crag, best known from Ailsa Craig in the Firth of Clyde."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,10 +1424,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Grassy, hunting-grounds for hansom-cab wheels",
+    "text": "Grassy hunting-grounds for hansom-cab wheels",
     "enumeration": "6"
    },
-   "solution": "KNOLLS"
+   "solution": "KNOLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grassy hunting-grounds for hansom-cab wheels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grassy hunting-grounds for hansom-cab wheels",
+       "at": 0,
+       "note": "in Through the Looking-Glass, the old man in the White Knight's song says where he hunts for wheels of hansom-cabs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is a quotation: Lewis Carroll's aged man will 'sometimes search the grassy knolls / For wheels of Hansom-cabs'.",
+     "definitionFit": "Carroll's aged man on the gate searches these small grassy hills for cab wheels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1467,34 @@
     "text": "Croesus's girl",
     "enumeration": "5"
    },
-   "solution": "LYDIA"
+   "solution": "LYDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Croesus's girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Croesus's girl",
+       "at": 0,
+       "note": "the kingdom that the famously rich Croesus ruled is also a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "What Croesus had was no daughter but a kingdom, and its name is also a woman's.",
+     "definitionFit": "Croesus was king of this ancient land in Asia Minor, which is also a female name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1508,47 @@
     "text": "He painted Miss Martin topless",
     "enumeration": "4"
    },
-   "solution": "ETTY"
+   "solution": "ETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He painted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless",
+       "at": 23,
+       "note": "with the top missing, so in a down entry the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miss Martin",
+       "at": 11,
+       "gives": "BETTY",
+       "note": "Betty Martin, from the British saying 'all my eye and Betty Martin', meaning nonsense"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist had a half-naked woman as his model.",
+     "walkthrough": "'Topless' takes the B off BETTY.",
+     "definitionFit": "William Etty was an English painter known for his nudes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "topless"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1562,40 @@
     "text": "Concerning Treebeard for instance",
     "enumeration": "5"
    },
-   "solution": "ANENT"
+   "solution": "ANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for instance",
+       "at": 21,
+       "gives": "AN",
+       "note": "he is only one example of his kind, so the indefinite article goes before it"
+      },
+      {
+       "words": "Treebeard",
+       "at": 11,
+       "gives": "ENT",
+       "note": "Treebeard is an Ent, one of Tolkien's tree-like giants in The Lord of the Rings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Information about a character in Tolkien, as an example.",
+     "definitionFit": "An old preposition, now chiefly Scots, meaning about or with regard to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1609,40 @@
     "text": "Cooked a rice diet for the birds",
     "enumeration": "9"
    },
-   "solution": "ICTERIDAE"
+   "solution": "ICTERIDAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the birds",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cooked",
+       "at": 0,
+       "note": "cooking changes the raw ingredients into something new, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rice diet",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has prepared a boiled cereal menu for the aviary.",
+     "definitionFit": "The Latin family name for American blackbirds, orioles and cowbirds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cooked"
+    }
+   }
   },
   {
    "number": 28,
@@ -475,7 +1656,60 @@
     "text": "Flimsy point lost by Sir Edmund to Tory statesman",
     "enumeration": "9"
    },
-   "solution": "GOSSAMERY"
+   "solution": "GOSSAMERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flimsy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost by",
+         "at": 13,
+         "note": "what is lost by something is taken away from it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sir Edmund",
+         "at": 21,
+         "gives": "GOSSE",
+         "note": "Sir Edmund Gosse was the English critic who wrote Father and Son"
+        },
+        {
+         "words": "point",
+         "at": 7,
+         "gives": "E",
+         "note": "E for east is a compass point"
+        }
+       ]
+      },
+      {
+       "words": "Tory statesman",
+       "at": 35,
+       "gives": "AMERY",
+       "note": "Leo Amery was a British Conservative minister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight loses a weak argument to a Conservative politician.",
+     "walkthrough": "'Lost by' takes the E off GOSSE, leaving GOSS.",
+     "definitionFit": "Gossamer is fine spider's thread, so this is as light and frail as that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 29,
@@ -486,8 +1720,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Python graduated in sacred black 'stone building:",
+    "text": "Python graduated in sacred black stone building",
     "enumeration": "5"
+   },
+   "solution": "KAABA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacred black stone building",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Python",
+       "at": 0,
+       "gives": "KAA",
+       "note": "Kaa is the python in Kipling's The Jungle Book"
+      },
+      {
+       "words": "graduated",
+       "at": 7,
+       "gives": "BA",
+       "note": "to have graduated is to be a BA, Bachelor of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snake takes its degree inside a dark temple.",
+     "definitionFit": "The cube-shaped shrine at Mecca houses Islam's sacred Black Stone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "graduated"
+    }
    }
   }
  ]
