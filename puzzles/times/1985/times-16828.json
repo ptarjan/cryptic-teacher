@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "HUGGERMUGGER",
    "1-down": "HISTORY",
@@ -50,6 +50,9 @@
    "28-across": "SCHOOLMASTER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,33 @@
      }
     ]
    },
-   "solution": "HUGGERMUGGER"
+   "solution": "HUGGERMUGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polonius was buried in such secrecy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polonius was buried in such secrecy",
+       "at": 0,
+       "note": "in Hamlet, King Claudius regrets how furtively the old counsellor was interred, using one odd rhyming phrase for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Claudius says of Polonius: 'we have done but greenly, In hugger-mugger to inter him' (Hamlet, Act IV).",
+     "definitionFit": "Shakespeare's Claudius uses this phrase for the furtive, hushed-up way the old courtier was put in the ground."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -80,10 +109,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "What Gibbon :wrote sounds, autobiographical",
+    "text": "What Gibbon wrote sounds autobiographical",
     "enumeration": "7"
    },
-   "solution": "HISTORY"
+   "solution": "HISTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Gibbon wrote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HISTORY",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 18,
+       "note": "a word is to be taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "autobiographical",
+       "at": 25,
+       "gives": "HISSTORY",
+       "note": "an account a man gives of his own life is the tale belonging to him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The works of Edward Gibbon seem to be about his own life.",
+     "definitionFit": "Edward Gibbon is famous for The Decline and Fall of the Roman Empire, a record of the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +161,47 @@
     "text": "Course soldier has got to finish",
     "enumeration": "5"
    },
-   "solution": "GIGOT"
+   "solution": "GIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to finish",
+       "at": 23,
+       "note": "what it points at comes at the end, after the other part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldier",
+       "at": 7,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "got",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainee in the army must complete his training.",
+     "definitionFit": "It is a leg of lamb or mutton, served as part of a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Course"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,10 +212,87 @@
    },
    "length": 9,
    "clue": {
-    "text": ".Painter on the QE is four feet below the rising main, they say",
+    "text": "Painter on the QE is four feet below the rising main, they say",
     "enumeration": "9"
    },
-   "solution": "ENAMELLER"
+   "solution": "ENAMELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "below",
+       "at": 31,
+       "note": "in a down clue, below places one part underneath another"
+      },
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down clue, on sets one part above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 41,
+         "note": "in a down clue, rising means going upwards, so letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "homophone",
+         "spelt": "MANE",
+         "indicators": [
+          {
+           "text": "they say",
+           "at": 54,
+           "note": "a word is taken as it is heard, not as it is spelt"
+          }
+         ],
+         "parts": [
+          {
+           "words": "main",
+           "at": 48,
+           "gives": "MAIN",
+           "note": "main is said just like mane, a horse's hair"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "four feet",
+       "at": 21,
+       "gives": "ELL",
+       "note": "an ell is an old cloth measure of 45 inches, roughly four feet"
+      },
+      {
+       "words": "the QE",
+       "at": 11,
+       "gives": "ER",
+       "note": "QE is Queen Elizabeth, whose royal cipher is ER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone decorating the liner QE is working just below a swelling sea.",
+     "definitionFit": "This craftsman coats surfaces in glossy colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +306,50 @@
     "text": "Mother Earth's first musical",
     "enumeration": "4"
    },
-   "solution": "MAME"
+   "solution": "MAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MAM",
+       "note": "mam is a northern English and Welsh word for mother"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 15,
+         "note": "only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Earth's",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The planet goddess has put on her debut show.",
+     "definitionFit": "Jerry Herman's 1966 Broadway show, about an eccentric aunt, has this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +369,41 @@
      }
     ]
    },
-   "solution": "GUNMETAL"
+   "solution": "GUNMETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of bronze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "piece",
+       "at": 19,
+       "gives": "GUN",
+       "note": "a piece is a firearm, a gun"
+      },
+      {
+       "words": "iron perhaps",
+       "at": 28,
+       "gives": "METAL",
+       "note": "iron is an example of a metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lump of some alloy, or maybe a scrap of iron.",
+     "definitionFit": "It is an alloy of copper, tin and zinc once used for casting cannon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +417,42 @@
     "text": "F for foreign magistrate? Sounds like it",
     "enumeration": "5"
    },
-   "solution": "EPHOR"
+   "solution": "EPHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign magistrate",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EPHOR",
+     "indicators": [
+      {
+       "text": "Sounds like it",
+       "at": 26,
+       "note": "words are taken as they are heard, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "F for",
+       "at": 0,
+       "gives": "EFFOR",
+       "note": "the letter's name followed by the next word, run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is F the code letter for an overseas judge?",
+     "definitionFit": "Ancient Sparta elected five of these officials each year to check its kings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +466,41 @@
     "text": "Came down on Sennacherib like awful rains, say",
     "enumeration": "8"
    },
-   "solution": "ASSYRIAN"
+   "solution": "ASSYRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Came down on Sennacherib",
+      "at": 0,
+      "note": "a quotation to complete rather than a synonym: Byron's poem about Sennacherib names who came down, so a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awful",
+       "at": 30,
+       "note": "awful means in a bad state, so the letters are in a mess"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rains, say",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something descended on an ancient king as hard as a terrible downpour.",
+     "walkthrough": "Byron's The Destruction of Sennacherib begins 'The Assyrian came down like the wolf on the fold'.",
+     "definitionFit": "Byron's poem on Sennacherib opens by saying that this invader came down like the wolf on the fold."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +514,39 @@
     "text": "Lady tumbled inside chamber",
     "enumeration": "6"
    },
-   "solution": "ADYTUM"
+   "solution": "ADYTUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chamber",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 13,
+       "note": "the letters are found within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lady tumbled",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noblewoman fell over in her room.",
+     "definitionFit": "It is the innermost sanctuary of an ancient temple, a room only priests could enter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +560,42 @@
     "text": "Conspicuous fellow, possibly a flasher",
     "enumeration": "9"
    },
-   "solution": "SIGNALMAN"
+   "solution": "SIGNALMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possibly a flasher",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conspicuous",
+       "at": 0,
+       "gives": "SIGNAL",
+       "note": "as an adjective, signal means striking or notable, as in a signal failure"
+      },
+      {
+       "words": "fellow",
+       "at": 12,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who stands out may be exposing himself in public.",
+     "definitionFit": "Someone who sends messages by flashing a lamp could be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flasher"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +609,29 @@
     "text": "Covered members perhaps got drenched?",
     "enumeration": "5"
    },
-   "solution": "HOSED"
+   "solution": "HOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Covered members perhaps",
+      "at": 0,
+      "meaning": "members are limbs, here legs, and stockings or tights cover them"
+     },
+     {
+      "text": "got drenched",
+      "at": 24,
+      "meaning": "soaked by a jet of water from a garden pipe"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Legs dressed in stockings are covered members, and anyone sprayed with a water pipe was drenched."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +645,41 @@
     "text": "Beginning of old hat firm",
     "enumeration": "6"
    },
-   "solution": "OUTSET"
+   "solution": "OUTSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old hat",
+       "at": 13,
+       "gives": "OUT",
+       "note": "something old hat is out of fashion, or out"
+      },
+      {
+       "words": "firm",
+       "at": 21,
+       "gives": "SET",
+       "note": "firm, like jelly or concrete that has hardened, is set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The founding of a company that makes old-fashioned headgear.",
+     "definitionFit": "Both words name the start of something, as in 'from the very start'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +699,57 @@
      }
     ]
    },
-   "solution": "PEERGYNT"
+   "solution": "PEERGYNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "During",
+       "at": 0,
+       "note": "during means in the course of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "PT",
+       "at": 7,
+       "note": "taken as written, the usual short form of physical training"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a burst of",
+         "at": 10,
+         "note": "a burst breaks things up and scatters them, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a gym lesson someone suddenly becomes very lively.",
+     "definitionFit": "Ibsen wrote this verse drama in 1867, and Grieg supplied its music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +763,40 @@
     "text": "Annual agreement to a sort of 21",
     "enumeration": "6"
    },
-   "solution": "YEARLY"
+   "solution": "YEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "agreement",
+       "at": 7,
+       "gives": "YEA",
+       "note": "yea is an old word for yes, a vote in favour"
+      },
+      {
+       "words": "a sort of 21",
+       "at": 20,
+       "gives": "RLY",
+       "note": "21 is the number of another clue, whose answer is a track; RLY is a short form of railway, a related kind of track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Each year a deal is made about something numbered 21.",
+     "definitionFit": "Each describes something happening once every twelve months."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +810,39 @@
     "text": "Xenophon's work, exposing bias as an error",
     "enumeration": "8"
    },
-   "solution": "ANABASIS"
+   "solution": "ANABASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Xenophon's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "error",
+       "at": 37,
+       "note": "an error is something gone wrong, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bias as an",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book by the Greek writer Xenophon shows that prejudice is a mistake.",
+     "definitionFit": "Xenophon's famous book recounts the march of ten thousand Greek mercenaries through Persia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +856,39 @@
     "text": "Drunken anti-mass in devil worship",
     "enumeration": "8"
    },
-   "solution": "SATANISM"
+   "solution": "SATANISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "devil worship",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Drunken",
+       "at": 0,
+       "note": "a drunken person staggers about, so the letters end up out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anti-mass",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boozy celebrants hold a black mass for the devil.",
+     "definitionFit": "It is the cult that venerates Lucifer instead of God."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +902,32 @@
     "text": "Books withheld from general circulation",
     "enumeration": "9"
    },
-   "solution": "APOCRYPHA"
+   "solution": "APOCRYPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books withheld from general circulation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Books withheld from general circulation",
+       "at": 0,
+       "note": "these are no library's locked shelf, but Biblical writings kept out of the accepted canon; the Greek name means things put away"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greek name means 'hidden away', and these scriptures are left out of many Bibles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +941,39 @@
     "text": "The cavalry officer to sound the charge?",
     "enumeration": "8"
    },
-   "solution": "CORNETTO"
+   "solution": "CORNETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound the charge",
+      "at": 23,
+      "note": "the words describe the use of the thing: it is a wind instrument that might be blown to give the call"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cavalry officer",
+       "at": 4,
+       "gives": "CORNET",
+       "note": "a cornet was the junior cavalry officer who carried the colours"
+      },
+      {
+       "words": "to",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it the mounted officer's job to blow the signal for attack?",
+     "definitionFit": "It is an old wind instrument, related to the trumpet family, so it could be blown to signal an attack."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +987,41 @@
     "text": "Get clearance from the highest office",
     "enumeration": "8"
    },
-   "solution": "HEADROOM"
+   "solution": "HEADROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clearance",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "highest",
+       "at": 23,
+       "gives": "HEAD",
+       "note": "head as an adjective means chief or top, as in head waiter"
+      },
+      {
+       "words": "office",
+       "at": 31,
+       "gives": "ROOM",
+       "note": "an office is a room to work in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Obtain permission from the top authority.",
+     "definitionFit": "It is the space left overhead, such as the gap under a bridge for a lorry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clearance"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1041,34 @@
      }
     ]
    },
-   "solution": "HATPIN"
+   "solution": "HATPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it secure tile to shingle, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it secure tile to shingle, perhaps",
+       "at": 0,
+       "note": "no roofing here: tile is old slang for headgear, and a shingle is a short 1920s women's hairstyle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A long sharp fastener keeps a lady's headgear (a 'tile') fixed to her hair (a 'shingle')."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shingle"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +1082,59 @@
     "text": "Engaged to a big wheel, can put back a drink",
     "enumeration": "6"
    },
-   "solution": "COGNAC"
+   "solution": "COGNAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Engaged to",
+       "at": 0,
+       "note": "engaged means coupled or locked together, as gears are, so one part is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "big wheel",
+       "at": 13,
+       "gives": "COG",
+       "note": "a cog is a toothed gear wheel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 28,
+         "note": "put back means turned round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone betrothed to a bigwig is able to down some alcohol.",
+     "definitionFit": "This brandy from western France is served in a glass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Engaged"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1148,29 @@
     "text": "Virginia's soft-soled shoe",
     "enumeration": "7"
    },
-   "solution": "CREEPER"
+   "solution": "CREEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virginia's",
+      "at": 0,
+      "meaning": "Virginia here is the first word of the name of a climbing plant that covers walls"
+     },
+     {
+      "text": "soft-soled shoe",
+      "at": 11,
+      "meaning": "a quiet shoe with a thick crêpe or rubber sole, such as Teddy boys wore"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Virginia variety is a climbing plant that reddens on walls, and the name is also used for quiet rubber-soled footwear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia's"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1184,33 @@
     "text": "It fixes the traveller's itinerary",
     "enumeration": "8"
    },
-   "solution": "TRAMLINE"
+   "solution": "TRAMLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It fixes the traveller's itinerary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It fixes the traveller's itinerary",
+       "at": 0,
+       "note": "fixes is meant physically: rails set in the street allow the passenger's vehicle to go only one way"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rails laid in the road decide exactly where the passenger's vehicle can go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fixes"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1224,29 @@
     "text": "Made to sing in the theatre",
     "enumeration": "5"
    },
-   "solution": "LYRIC"
+   "solution": "LYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made to sing",
+      "at": 0,
+      "meaning": "describes verse meant to be sung, originally to a harp-like instrument"
+     },
+     {
+      "text": "the theatre",
+      "at": 16,
+      "meaning": "the name of a playhouse on Shaftesbury Avenue in London, and of another in Hammersmith"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Verse of this kind is meant for singing, and a London West End playhouse bears the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "theatre"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1260,34 @@
     "text": "People will mind if you dump your kids here",
     "enumeration": "6"
    },
-   "solution": "CRECHE"
+   "solution": "CRECHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People will mind if you dump your kids here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People will mind if you dump your kids here",
+       "at": 0,
+       "note": "mind means look after rather than object: the staff are there to take care of the children"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a nursery, where staff look after small children for their parents."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mind"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1301,42 @@
     "text": "A blackguard — and at Saint-Cyr!",
     "enumeration": "5"
    },
-   "solution": "CADET"
+   "solution": "CADET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blackguard — and at Saint-Cyr",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "blackguard",
+       "at": 2,
+       "gives": "CAD",
+       "note": "a cad is a scoundrel"
+      },
+      {
+       "words": "and at Saint-Cyr",
+       "at": 15,
+       "gives": "ET",
+       "note": "Saint-Cyr was the home of the French military academy, so this asks for the French for 'and'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A scoundrel has got into the French military academy.",
+     "walkthrough": "Saint-Cyr was France's officer school, so the place name both asks for a French 'and' and tells you what sort of person to expect.",
+     "definitionFit": "Saint-Cyr was France's military academy, so a person there would be a trainee officer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -450,6 +1349,29 @@
    "clue": {
     "text": "Tobermory's island brood",
     "enumeration": "4"
+   },
+   "solution": "MULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tobermory's island",
+      "at": 0,
+      "meaning": "Tobermory is the main town on this island in the Scottish Hebrides"
+     },
+     {
+      "text": "brood",
+      "at": 19,
+      "meaning": "to think something over at length"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Tobermory is the chief town of this Hebridean isle, and as a verb it means to ponder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brood"
+    }
    }
   },
   {
@@ -464,7 +1386,33 @@
     "text": "Better for winter sports than Greenland's mountains",
     "enumeration": "5"
    },
-   "solution": "ICIER"
+   "solution": "ICIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Better for winter sports than Greenland's mountains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Better for winter sports than Greenland's mountains",
+       "at": 0,
+       "note": "Bishop Heber's hymn opens 'From Greenland's icy mountains', so going one better needs a comparative"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old missionary hymn begins 'From Greenland's icy mountains'; anything that outdoes them takes the comparative of that adjective.",
+     "definitionFit": "A well-known hymn calls those peaks icy, so a place that beats them for skating takes the comparative."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1432,43 @@
      }
     ]
    },
-   "solution": "TRUMPEDUP"
+   "solution": "TRUMPEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the charge may be this",
+      "at": 45,
+      "note": "the words describe a charge, so they call for an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Played rough, it is said",
+       "at": 0,
+       "gives": "TRUMPED",
+       "note": "said aloud, 'rough' is 'ruff', which in bridge or whist is to play a winning-suit card, to trump"
+      },
+      {
+       "words": "at university",
+       "at": 26,
+       "gives": "UP",
+       "note": "in British usage a student in residence at Oxford or Cambridge is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is accused of being violent in a university game.",
+     "definitionFit": "A false accusation, invented to get someone convicted, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rough"
+    }
+   }
   },
   {
    "number": 28,
@@ -498,7 +1482,40 @@
     "text": "He doesn't keep order in the classroom, 'though he should",
     "enumeration": "12"
    },
-   "solution": "SCHOOLMASTER"
+   "solution": "SCHOOLMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't keep order in the classroom, 'though he should",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "doesn't keep order in",
+       "at": 3,
+       "note": "where order is not kept, things fall into disarray, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the classroom",
+       "at": 25
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A weak teacher cannot control the pupils.",
+     "definitionFit": "A teacher is the person whose job is to keep pupils under control."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   }
  ]
 }
