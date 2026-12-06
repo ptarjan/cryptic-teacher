@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "SLEEPY",
    "1-down": "SECONDARY",
@@ -47,6 +47,9 @@
    "30-across": "ESTOPS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,30 @@
     "text": "Weary of a Conference, perhaps, in such poor taste",
     "enumeration": "6"
    },
-   "solution": "SLEEPY"
+   "solution": "SLEEPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weary",
+      "at": 0,
+      "meaning": "tired and ready for bed"
+     },
+     {
+      "text": "of a Conference, perhaps, in such poor taste",
+      "at": 6,
+      "meaning": "a Conference is a variety of pear, and this describes one gone soft and brown inside so that it tastes bad"
+     }
+    ],
+    "explanation": {
+     "surface": "A jaded delegate has had enough of a vulgar meeting.",
+     "definitionFit": "Someone weary needs rest, and a pear starting to rot from within is described by the same adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Conference"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +100,43 @@
     "text": "Support a railway school, perhaps",
     "enumeration": "9"
    },
-   "solution": "SECONDARY"
+   "solution": "SECONDARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school, perhaps",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "SECOND",
+       "note": "to second a motion in a debate is to support it"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "railway",
+       "at": 10,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to back a training college for train staff.",
+     "definitionFit": "It is a type of school, for pupils from about eleven upwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +150,39 @@
     "text": "Puzzling things in games somehow",
     "enumeration": "7"
    },
-   "solution": "ENIGMAS"
+   "solution": "ENIGMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzling things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 25,
+       "note": "somehow means in one way or another, so the letters may fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in games",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Games contain mysteries nobody can explain.",
+     "definitionFit": "Riddles or mysteries are hard to make sense of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +196,49 @@
     "text": "Hot stuff from philosopher under shower",
     "enumeration": "10"
    },
-   "solution": "PEPPERMILL"
+   "solution": "PEPPERMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot stuff from",
+      "at": 0,
+      "note": "the phrase points to the place the hot stuff comes out of"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 27,
+       "note": "in a down entry, under means one part comes below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shower",
+       "at": 33,
+       "gives": "PEPPER",
+       "note": "to pepper someone with questions or shot is to shower them"
+      },
+      {
+       "words": "philosopher",
+       "at": 15,
+       "gives": "MILL",
+       "note": "John Stuart Mill was an English philosopher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thinker having a wash comes out with steamy ideas.",
+     "definitionFit": "A kitchen grinder is where a fiery seasoning comes from, so the phrase asks for the source."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "shower"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +252,46 @@
     "text": "Singular 2 I'd change in thought",
     "enumeration": "8"
    },
-   "solution": "IMAGINED"
+   "solution": "IMAGINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 15,
+       "note": "to change is to alter, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Singular 2",
+       "at": 0,
+       "gives": "ENIGMA",
+       "note": "the answer to 2 down is a plural, so its singular loses the final S"
+      },
+      {
+       "words": "I'd",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muses over altering one odd number.",
+     "definitionFit": "In 'I thought I heard a noise', the verb means pictured or supposed in the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Singular"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +305,31 @@
     "text": "Still, its production was nonsense",
     "enumeration": "9"
    },
-   "solution": "MOONSHINE"
+   "solution": "MOONSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still, its production",
+      "at": 0,
+      "meaning": "a still is distilling apparatus, and what an illegal one produces is illicit liquor"
+     },
+     {
+      "text": "nonsense",
+      "at": 26,
+      "meaning": "foolish talk or ideas"
+     }
+    ],
+    "explanation": {
+     "surface": "Even so, making it was a silly idea.",
+     "definitionFit": "Illegally distilled spirit is what a secret still turns out, and the word also means empty talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +343,30 @@
     "text": "Joy for a catch in parts",
     "enumeration": "4"
    },
-   "solution": "GLEE"
+   "solution": "GLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joy",
+      "at": 0,
+      "meaning": "great delight"
+     },
+     {
+      "text": "a catch in parts",
+      "at": 8,
+      "meaning": "a catch is a kind of song, and this one is sung in several voice parts"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is delighted by pieces of a good haul.",
+     "definitionFit": "Delight is one sense; the other is an unaccompanied English song for several voices."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +380,41 @@
     "text": "Fixing a Pole in poor health",
     "enumeration": "7"
    },
-   "solution": "NAILING"
+   "solution": "NAILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a Pole",
+       "at": 7,
+       "gives": "N",
+       "note": "N is for north, as in the North Pole"
+      },
+      {
+       "words": "in poor health",
+       "at": 14,
+       "gives": "AILING",
+       "note": "someone ailing is in poor health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is curing a sick man from Warsaw.",
+     "definitionFit": "Fastening something in place with a hammer is one way of securing it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +428,43 @@
     "text": "For Indian mail a right to W African base",
     "enumeration": "5"
    },
-   "solution": "DAKAR"
+   "solution": "DAKAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "W African base",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Indian mail",
+       "at": 4,
+       "gives": "DAK",
+       "note": "dak is the word for the post in India, once carried by relays of runners"
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "right",
+       "at": 18,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Post for India may properly go by way of an African station.",
+     "definitionFit": "The capital of Senegal, a major port, served as a French naval base."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +478,38 @@
     "text": "A non-existent dye?",
     "enumeration": "4"
    },
-   "solution": "ANIL"
+   "solution": "ANIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dye",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "non-existent",
+       "at": 2,
+       "gives": "NIL",
+       "note": "nil means none, so of no existence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about a colouring that isn't there.",
+     "definitionFit": "It is the indigo plant, and the blue colouring got from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +523,35 @@
     "text": "\" Snobbish\" patron of 27?",
     "enumeration": "7"
    },
-   "solution": "CRISPIN"
+   "solution": "CRISPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Snobbish\" patron of 27?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Snobbish\" patron of 27?",
+       "at": 0,
+       "note": "'snob' is an old word for a shoemaker, so the patron wanted is the saint who looks after the trade at 27 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stuck-up customer supports a business.",
+     "definitionFit": "The saint who protects shoemakers, once called 'snobs', has his feast on 25 October, the day of Agincourt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Snobbish"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +565,51 @@
     "text": "Old Mark's order of Empire variety of silk",
     "enumeration": "7"
    },
-   "solution": "OBELISK"
+   "solution": "OBELISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "order of Empire",
+       "at": 11,
+       "gives": "OBE",
+       "note": "the OBE is a British honour, the Order of the British Empire"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 27,
+         "note": "a variety is a different form, so the letters take a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silk",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old Mark has ordered some imperial silk.",
+     "definitionFit": "It is the printer's dagger sign, long used in manuscripts to mark doubtful passages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,6 +622,33 @@
    "clue": {
     "text": "What a lot of subscribers are ex-directory!",
     "enumeration": "10"
+   },
+   "solution": "NUMBERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a lot of subscribers are ex-directory!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a lot of subscribers are ex-directory!",
+       "at": 0,
+       "note": "a lot of people may be too many to count, and British phone customers who are ex-directory have nothing listed beside their names"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A vast crowd is beyond counting, and an ex-directory subscriber has no phone listing to look up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -240,6 +662,34 @@
    "clue": {
     "text": "Mole running out to sea",
     "enumeration": "4"
+   },
+   "solution": "PIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mole running out to sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mole running out to sea",
+       "at": 0,
+       "note": "this mole is no animal but a harbour structure, which runs only in the sense of extending over the water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mole is also a breakwater or jetty, a structure stretching from the shore into the water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mole"
+    }
    }
   },
   {
@@ -253,6 +703,34 @@
    "clue": {
     "text": "They made notes on opening most of 13",
     "enumeration": "10"
+   },
+   "solution": "BLACKBIRDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They made notes on opening most of 13",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They made notes on opening most of 13",
+       "at": 0,
+       "note": "most of the answer to 13 across is a dish, and in the nursery rhyme 'Sing a Song of Sixpence' those inside began to sing when it was opened"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Four and twenty of them were baked in the nursery-rhyme pie and sang when it was cut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -267,7 +745,39 @@
     "text": "Medusa's involvement taken for granted",
     "enumeration": "7"
    },
-   "solution": "ASSUMED"
+   "solution": "ASSUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken for granted",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involvement",
+       "at": 9,
+       "note": "involvement can mean entanglement, so the letters are tangled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medusa's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody doubts that the snake-haired Gorgon had a hand in it.",
+     "definitionFit": "Something accepted as true without proof or question is treated as a given."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -278,10 +788,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"A beast, that wants of reason\" (Hamlet)",
+    "text": "\"A beast, that wants — of reason\" (Hamlet)",
     "enumeration": "9"
    },
-   "solution": "DISCOURSE"
+   "solution": "DISCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A beast, that wants — of reason\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A beast, that wants — of reason\" (Hamlet)",
+       "at": 0,
+       "note": "the dash is a missing word in Hamlet's first soliloquy, where he says a beast would have mourned longer than his mother did"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet's line uses it for the faculty of reasoning, which animals lack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -295,7 +830,46 @@
     "text": "Unfortunate oriental lass is not 23 dn",
     "enumeration": "7"
    },
-   "solution": "ILLEGAL"
+   "solution": "ILLEGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not 23 dn",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unfortunate",
+       "at": 0,
+       "gives": "ILL",
+       "note": "ill means unfortunate or bad, as in ill luck"
+      },
+      {
+       "words": "oriental",
+       "at": 12,
+       "gives": "E",
+       "note": "oriental means eastern, abbreviated to E"
+      },
+      {
+       "words": "lass",
+       "at": 21,
+       "gives": "GAL",
+       "note": "a lass is a girl, or gal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky girl from the East is missing some quality.",
+     "definitionFit": "The answer to 23 down means allowed, so its opposite is against the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -309,7 +883,45 @@
     "text": "Peculiar ink smell one gets from these furnaces",
     "enumeration": "9"
    },
-   "solution": "LIMEKILNS"
+   "solution": "LIMEKILNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these furnaces",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Peculiar",
+       "at": 0,
+       "note": "peculiar means odd, so the letters are in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ink smell",
+       "at": 9
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strange inky odours drift from some ovens.",
+     "definitionFit": "They are ovens in which limestone is burnt to make quicklime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +935,39 @@
     "text": "Woodpeckers fly safe detours",
     "enumeration": "7"
    },
-   "solution": "YAFFLES"
+   "solution": "YAFFLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woodpeckers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "detours",
+       "at": 21,
+       "note": "to detour is to go a roundabout way, so the letters take a different route"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fly safe",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds choose a roundabout route to avoid danger.",
+     "definitionFit": "It is a dialect name for the green birds, imitating their laughing call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +981,31 @@
     "text": "Like fish and chips, say, but tending to crumble",
     "enumeration": "7"
    },
-   "solution": "FRIABLE"
+   "solution": "FRIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like fish and chips, say",
+      "at": 0,
+      "meaning": "fish and chips, the British takeaway, are foods that can be cooked in hot fat"
+     },
+     {
+      "text": "tending to crumble",
+      "at": 30,
+      "meaning": "easily broken into small pieces, as dry soil is"
+     }
+    ],
+    "explanation": {
+     "surface": "A takeaway supper falls apart in the hand.",
+     "walkthrough": "The first half is a pun: food suitable for frying.",
+     "definitionFit": "Dry soil breaks up easily; the word can also be read as 'suitable for frying'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,7 +1019,72 @@
     "text": "Cry out for return of £110 in the East End",
     "enumeration": "7"
    },
-   "solution": "EXCLAIM"
+   "solution": "EXCLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "East",
+         "at": 34,
+         "gives": "E",
+         "note": "E is the compass abbreviation for east"
+        },
+        {
+         "words": "End",
+         "at": 39,
+         "gives": "AIM",
+         "note": "an end is a goal or aim"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 12,
+         "note": "a return is a trip back, so what follows is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "£110",
+         "at": 22,
+         "gives": "LCX",
+         "note": "£ is L, for pounds, and 110 in Roman numerals is CX"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner loudly demands a refund.",
+     "walkthrough": "London's East End is not one place here: take it as two separate words, one for each outer part.",
+     "definitionFit": "To shout something suddenly, as in surprise or pain, is to cry out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1098,30 @@
     "text": "Sherry drunk tenderly in the bars",
     "enumeration": "7"
    },
-   "solution": "AMOROSO"
+   "solution": "AMOROSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sherry drunk",
+      "at": 0,
+      "meaning": "a sweet, dark kind of sherry"
+     },
+     {
+      "text": "tenderly in the bars",
+      "at": 13,
+      "meaning": "the bars are in a musical score, where this Italian direction says to play lovingly"
+     }
+    ],
+    "explanation": {
+     "surface": "Drinkers in pubs sip their fortified wine with affection.",
+     "definitionFit": "It names a sweetened sherry, and as an Italian musical direction it means lovingly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1135,32 @@
     "text": "Retreat of Peel's fox",
     "enumeration": "4"
    },
-   "solution": "LAIR"
+   "solution": "LAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retreat of Peel's fox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Retreat of Peel's fox",
+       "at": 0,
+       "note": "John Peel is the huntsman of the English song 'D'ye ken John Peel', whose horn would bring the fox from its den"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A wild animal's den is its retreat, and the hunting song says Peel's hounds brought the fox from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1174,40 @@
     "text": "Some garlic Italians find permissible",
     "enumeration": "5"
    },
-   "solution": "LICIT"
+   "solution": "LICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "permissible",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so take a run of letters from what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "garlic Italians",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Italian cooks allow only a little garlic.",
+     "walkthrough": "'find' only joins the two halves: permissible is the adjective being defined.",
+     "definitionFit": "Something allowed by law is permissible; the opposite is more familiar with an IL- prefix."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -406,6 +1220,34 @@
    "clue": {
     "text": "It was a fair riot near Dublin",
     "enumeration": "10"
+   },
+   "solution": "DONNYBROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was a fair riot near Dublin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was a fair riot near Dublin",
+       "at": 0,
+       "note": "'fair' is a noun here: a yearly Irish gathering so famous for brawling that its place name came to mean a riot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The annual fair held there, once just outside Dublin, was so violent that its name now means a brawl."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
    }
   },
   {
@@ -420,7 +1262,34 @@
     "text": "Such ties are refinements …",
     "enumeration": "4"
    },
-   "solution": "NICE"
+   "solution": "NICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such ties are refinements …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such ties are refinements …",
+       "at": 0,
+       "note": "put the missing word directly before 'ties' and the two run together into one word for subtle refinements"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Placed before 'ties' it makes a word for fine points of detail or politeness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ties"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,10 +1300,33 @@
    },
    "length": 4,
    "clue": {
-    "text": ". but stick with a black suit!",
+    "text": "… but stick with a black suit!",
     "enumeration": "4"
    },
-   "solution": "CLUB"
+   "solution": "CLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stick",
+      "at": 6,
+      "meaning": "a heavy stick used as a weapon or in golf"
+     },
+     {
+      "text": "a black suit",
+      "at": 17,
+      "meaning": "one card from either of the two dark suits in a pack"
+     }
+    ],
+    "explanation": {
+     "surface": "A dresser is advised to keep to sober black tailoring.",
+     "definitionFit": "It is a heavy stick, and also a playing card of a black suit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 27,
@@ -447,6 +1339,34 @@
    "clue": {
     "text": "Heel-taps associated with this drink?",
     "enumeration": "7"
+   },
+   "solution": "COBBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heel-taps associated with this drink?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heel-taps associated with this drink?",
+       "at": 0,
+       "note": "heel-taps are dregs left in a glass, but also layers of leather in a shoe's heel, so a shoe trade shares its name with a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A shoe mender deals in heel-taps, and the same word names an iced drink of sherry or wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heel-taps"
+    }
    }
   },
   {
@@ -460,6 +1380,43 @@
    "clue": {
     "text": "Sound song writer",
     "enumeration": "7"
+   },
+   "solution": "CARROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CARROLL",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound tells you to go by what the ear catches, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "song",
+       "at": 6,
+       "gives": "CAROL",
+       "note": "a carol is a song, especially one for Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable composer of songs.",
+     "definitionFit": "Lewis, the author of Alice's Adventures in Wonderland, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
@@ -474,7 +1431,30 @@
     "text": "Frightened bird makes and breaks the circuit",
     "enumeration": "8"
    },
-   "solution": "TREMBLER"
+   "solution": "TREMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightened bird",
+      "at": 0,
+      "meaning": "a Caribbean bird whose name suggests it is shaking with fear"
+     },
+     {
+      "text": "makes and breaks the circuit",
+      "at": 16,
+      "meaning": "a vibrating device that does this, as in an electric bell or an old car's ignition"
+     }
+    ],
+    "explanation": {
+     "surface": "A panicking bird plays havoc with the wiring.",
+     "definitionFit": "A West Indian bird known for its shaking wings shares its name with a vibrating electrical contact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frightened"
+    }
+   }
   },
   {
    "number": 30,
@@ -488,7 +1468,41 @@
     "text": "Points to the very best bars",
     "enumeration": "6"
    },
-   "solution": "ESTOPS"
+   "solution": "ESTOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bars",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Points",
+       "at": 0,
+       "gives": "ES",
+       "note": "E and S are compass points, east and south"
+      },
+      {
+       "words": "the very best",
+       "at": 10,
+       "gives": "TOPS",
+       "note": "'the tops' is slang for the very best"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody shows the way to the finest pubs.",
+     "definitionFit": "It is a legal verb: to prevent a person from going back on an earlier statement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
+   }
   }
  ]
 }
