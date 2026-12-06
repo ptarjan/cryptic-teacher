@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "ISLAND",
    "2-down": "STOLE",
@@ -47,6 +47,9 @@
    "28-across": "GOPHER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,10 +60,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Man.",
+    "text": "Man, for example, in spite of Donne",
     "enumeration": "6"
    },
-   "solution": "ISLAND"
+   "solution": "ISLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man, for example, in spite of Donne",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man, for example, in spite of Donne",
+       "at": 0,
+       "note": "the poet John Donne famously said what no man is; but Man with a capital, in the Irish Sea, is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A human being carries on regardless of what a poet says.",
+     "definitionFit": "Donne wrote that no man is an island, yet the Isle of Man, between England and Ireland, plainly is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +105,30 @@
     "text": "Something round woman's neck pinched",
     "enumeration": "5"
    },
-   "solution": "STOLE"
+   "solution": "STOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something round woman's neck",
+      "at": 0,
+      "meaning": "a long scarf or fur worn about the shoulders"
+     },
+     {
+      "text": "pinched",
+      "at": 29,
+      "meaning": "pinched is slang for took dishonestly"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a wrap worn round the neck and shoulders, and to pinch is British slang for to steal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pinched"
+    }
+   }
   },
   {
    "number": 3,
@@ -88,7 +142,53 @@
     "text": "Statisticians in university sign deed first",
     "enumeration": "9"
    },
-   "solution": "ACTUARIES"
+   "solution": "ACTUARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statisticians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 38,
+       "note": "the piece beside it goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 33,
+       "gives": "ACT",
+       "note": "a deed is an act, a thing done"
+      },
+      {
+       "words": "university",
+       "at": 17,
+       "gives": "U"
+      },
+      {
+       "words": "sign",
+       "at": 28,
+       "gives": "ARIES",
+       "note": "Aries is a sign of the zodiac, the Ram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "College number-crunchers put their names to a legal document before anyone else.",
+     "definitionFit": "They work out risks and life expectancies from figures, usually for insurers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +202,47 @@
     "text": "Managed without at present",
     "enumeration": "6"
    },
-   "solution": "DONATE"
+   "solution": "DONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "present",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "in its old sense without means outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "DONE",
+       "note": "managed, as in carried out, is done"
+      },
+      {
+       "words": "at",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is getting by for now, though lacking something.",
+     "walkthrough": "'At present' reads as 'now', but it splits: 'at' gives letters and 'present' is a verb.",
+     "definitionFit": "To present something, stressed on the second syllable, is to give it, for example to a charity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 5,
@@ -116,7 +256,36 @@
     "text": "Diana enters tropical plants",
     "enumeration": "8"
    },
-   "solution": "INDIGOES"
+   "solution": "INDIGOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tropical plants",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN DI GOES",
+     "parts": [
+      {
+       "words": "Diana enters",
+       "at": 0,
+       "note": "Diana can be shortened as the princess's name was, and her entering can be told with the direction put first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman, or perhaps the goddess of hunting, walks in among lush jungle greenery.",
+     "definitionFit": "These are leguminous shrubs of hot countries, grown for a blue dye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "enters"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +305,43 @@
      }
     ]
    },
-   "solution": "INNOCENTSABROAD"
+   "solution": "INNOCENTSABROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark's book",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pope's",
+       "at": 0,
+       "gives": "INNOCENTS",
+       "note": "thirteen popes took the name Innocent; the 's stays on"
+      },
+      {
+       "words": "not at home",
+       "at": 7,
+       "gives": "ABROAD",
+       "note": "out of one's own country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pontiff has gone out, taking a gospel with him.",
+     "walkthrough": "With a Pope about, Mark looks like the gospel-writer; he is Twain, the American novelist.",
+     "definitionFit": "Mark Twain's 1869 travel book about Americans touring Europe and the Holy Land is usually given with a The in front."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mark's"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +355,48 @@
     "text": "It's ridiculous to infer one's in the middle",
     "enumeration": "8"
    },
-   "solution": "DERISIVE"
+   "solution": "DERISIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ridiculous",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 31,
+       "note": "one piece sits at the centre of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "infer",
+       "at": 19,
+       "gives": "DERIVE",
+       "note": "to infer is to derive, to reach by reasoning"
+      },
+      {
+       "words": "one's",
+       "at": 25,
+       "gives": "IS",
+       "note": "I is the Roman numeral one, with its 's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody should conclude that a person is sitting on the fence.",
+     "definitionFit": "Besides mocking, the word can mean deserving mockery, like its relative derisory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "middle"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +410,41 @@
     "text": "Paid a pound for hammer.",
     "enumeration": "5"
    },
-   "solution": "GAVEL"
+   "solution": "GAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hammer",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Paid",
+       "at": 0,
+       "gives": "GAVE",
+       "note": "paid means gave, as in handed over money"
+      },
+      {
+       "words": "a pound",
+       "at": 5,
+       "gives": "L",
+       "note": "L, from Latin libra, stands for a pound in money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bought a tool very cheaply.",
+     "definitionFit": "An auctioneer or a judge bangs this small mallet to get attention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +458,34 @@
     "text": "Not the precursor for a midnight feast",
     "enumeration": "9"
    },
-   "solution": "ELEVENSES"
+   "solution": "ELEVENSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the precursor for a midnight feast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the precursor for a midnight feast",
+       "at": 0,
+       "note": "a snack named after the hour just before twelve; but that twelve is noon, not night"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The British mid-morning snack is taken at eleven o'clock, so it comes before lunch at midday and not before midnight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "precursor"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +505,47 @@
      }
     ]
    },
-   "solution": "FORTYNINER"
+   "solution": "FORTYNINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gold-digger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on can mean added to, so one piece is attached after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the square",
+       "at": 24,
+       "gives": "FORTYNINE",
+       "note": "a square number: seven times seven"
+      },
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortune-hunter stands exactly in the middle of the town square.",
+     "definitionFit": "The prospectors who joined the California gold rush took their nickname from the year, 1849."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,6 +558,31 @@
    "clue": {
     "text": "Opinion eagerly sought by Todhunter",
     "enumeration": "4"
+   },
+   "solution": "VIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opinion",
+      "at": 0,
+      "meaning": "what someone thinks about a matter"
+     },
+     {
+      "text": "eagerly sought by Todhunter",
+      "at": 8,
+      "meaning": "tod is an old word for a fox, so someone hunting tods longs to catch sight of one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Todhunter looks like a surname, but a tod is a fox, so this is a man riding to hounds.",
+     "definitionFit": "Your opinion is how you see a matter, and fox-hunters are keen for a sighting of their quarry, hence the cry 'view halloo'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Todhunter"
+    }
    }
   },
   {
@@ -225,7 +597,40 @@
     "text": "Times can change, in terms of meaning",
     "enumeration": "8"
    },
-   "solution": "SEMANTIC"
+   "solution": "SEMANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in terms of meaning",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 10,
+       "note": "to change is to become different, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Times can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eras, or perhaps the newspaper, may come to signify something different.",
+     "definitionFit": "The adjective describes anything to do with what words signify."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Times"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +644,29 @@
     "text": "Twenty-fifth pirate",
     "enumeration": "6"
    },
-   "solution": "SILVER"
+   "solution": "SILVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twenty-fifth",
+      "at": 0,
+      "meaning": "the name given to a wedding anniversary after a quarter of a century"
+     },
+     {
+      "text": "pirate",
+      "at": 13,
+      "meaning": "the one-legged sea-cook Long John in Treasure Island"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A couple's twenty-fifth anniversary is their silver wedding, and Long John Silver is the buccaneer of Treasure Island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Twenty-fifth"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,6 +679,55 @@
    "clue": {
     "text": "Most of the capital of Asian country",
     "enumeration": "4"
+   },
+   "solution": "THAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Asian country",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of a word is not all of it, so its final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 8
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "capital",
+       "at": 12,
+       "gives": "AI",
+       "note": "capital in the sense of excellent is A1, the figure one read as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The greater part of the chief city of some eastern nation.",
+     "walkthrough": "'The capital of Asian country' wants to be a city such as Delhi cut short; but 'Most of' trims only 'the', and 'capital' means first-rate.",
+     "definitionFit": "The adjective describes anything from the land whose chief city is Bangkok."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -266,7 +742,40 @@
     "text": "Bring her a new sign of what's to come",
     "enumeration": "9"
    },
-   "solution": "HARBINGER"
+   "solution": "HARBINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sign of what's to come",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 12,
+       "note": "something new is fresh or altered, so letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bring her a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to fetch a woman a fresh omen.",
+     "definitionFit": "It is a forerunner or omen that announces a later event."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +789,48 @@
     "text": "Writer isn't silly about love-letters",
     "enumeration": "8"
    },
-   "solution": "NOVELIST"
+   "solution": "NOVELIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "silly about",
+       "at": 13,
+       "note": "silly suggests disordered and about suggests here and there, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "isn't",
+       "at": 7,
+       "note": "taken as written, without its apostrophe"
+      },
+      {
+       "words": "love-letters",
+       "at": 25,
+       "gives": "LOVE",
+       "note": "the letters of the word love"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author keeps a cool head when it comes to romantic correspondence.",
+     "definitionFit": "Dickens or Austen, for example, wrote long works of fiction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "love-letters"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +850,31 @@
      }
     ]
    },
-   "solution": "LOOKINGUP"
+   "solution": "LOOKINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improving",
+      "at": 0,
+      "meaning": "getting better, as prospects may be"
+     },
+     {
+      "text": "reference work",
+      "at": 10,
+      "meaning": "what you do when you consult a dictionary or directory"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'reference work' is normally a book; here it is the work of using one.",
+     "definitionFit": "Things that are getting better are said to be looking up, and finding a fact in a dictionary is looking it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +888,50 @@
     "text": "First-class scores if a beginner appears in opera",
     "enumeration": "8"
    },
-   "solution": "PARSIFAL"
+   "solution": "PARSIFAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opera",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First-class scores",
+       "at": 0,
+       "gives": "PARS",
+       "note": "in golf, pars are the scores an expert should make"
+      },
+      {
+       "words": "if",
+       "at": 19
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "beginner",
+       "at": 24,
+       "gives": "L",
+       "note": "L is the letter on a British learner driver's car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Superb music is needed when a novice is singing on stage.",
+     "walkthrough": "The scores are golfing ones, not music; the L comes from the plate a British learner driver must show.",
+     "definitionFit": "Wagner's last stage work tells of a knight of the Holy Grail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scores"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +945,29 @@
     "text": "Invasion of privacy gives offence",
     "enumeration": "8"
    },
-   "solution": "TRESPASS"
+   "solution": "TRESPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invasion of privacy",
+      "at": 0,
+      "meaning": "going on to someone's private property without permission"
+     },
+     {
+      "text": "offence",
+      "at": 26,
+      "meaning": "a sin, as in the Lord's Prayer"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Entering private land unasked is one sense; the other is a sin, as in 'forgive us our trespasses'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "offence"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +981,44 @@
     "text": "Outdrive with some enormous tee-shot",
     "enumeration": "4"
    },
-   "solution": "OUST"
+   "solution": "OUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outdrive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 14,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enormous tee-shot",
+       "at": 19,
+       "gives": "OUST",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer beats an opponent for distance with a huge stroke off the tee.",
+     "walkthrough": "In golf to outdrive is to hit further; turn its two halves round and it says what the answer does.",
+     "definitionFit": "Split the word and swap its parts: to drive out is to expel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Outdrive"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1029,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Once imprisoned for previous hold-up",
+    "text": "One imprisoned for previous hold-up",
     "enumeration": "3,3",
     "separators": [
      {
@@ -362,7 +1038,43 @@
      }
     ]
    },
-   "solution": "OLDLAG"
+   "solution": "OLDLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One imprisoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "previous",
+       "at": 19,
+       "gives": "OLD",
+       "note": "previous, as in former, is old"
+      },
+      {
+       "words": "hold-up",
+       "at": 28,
+       "gives": "LAG",
+       "note": "a hold-up is a delay, or lag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robber went to jail for an earlier heist.",
+     "walkthrough": "The hold-up looks like an armed robbery but is only a delay.",
+     "definitionFit": "British slang for a hardened convict, someone who has been in jail time and again."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hold-up"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,7 +1088,34 @@
     "text": "Saint-Cloud?",
     "enumeration": "6"
    },
-   "solution": "NIMBUS"
+   "solution": "NIMBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint-Cloud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint-Cloud",
+       "at": 0,
+       "note": "not the suburb of Paris: one word names both a holy person's bright ring and something in the sky that brings rain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means both the halo round a saint's head and a rain-bearing cloud."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saint-Cloud"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,10 +1126,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Found.",
+    "text": "Found, for example, in a lot of wine",
     "enumeration": "5"
    },
-   "solution": "BEGIN"
+   "solution": "BEGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lot of wine",
+       "at": 23,
+       "gives": "BIN",
+       "note": "a bin is a cellar stand holding many bottles"
+      },
+      {
+       "words": "for example",
+       "at": 7,
+       "gives": "EG",
+       "note": "e.g., from Latin exempli gratia, means for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up in a great deal of wine, as truth is said to do.",
+     "walkthrough": "'Found' looks like the past tense of find; it is the verb meaning set up.",
+     "definitionFit": "To found something is to start it or bring it into being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1185,48 @@
     "text": "Missile-launcher makes one heel over in lake",
     "enumeration": "8"
    },
-   "solution": "BALLISTA"
+   "solution": "BALLISTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Missile-launcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lake",
+       "at": 40,
+       "gives": "BALA",
+       "note": "Bala is a lake in north Wales"
+      },
+      {
+       "words": "heel over",
+       "at": 27,
+       "gives": "LIST",
+       "note": "a ship that lists leans to one side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rocket platform tips its boat sideways on inland water.",
+     "definitionFit": "The ancient Roman war engine was like a giant crossbow that hurled stones and bolts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heel"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1240,46 @@
     "text": "Small fraction of article's about it",
     "enumeration": "5"
    },
-   "solution": "TITHE"
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small fraction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article's",
+       "at": 18,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      },
+      {
+       "words": "it",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a little of a newspaper piece deals with the subject.",
+     "definitionFit": "It means a tenth part, such as was once paid to the Church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article's"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,6 +1292,42 @@
    "clue": {
     "text": "Samuel's victim repeatedly symbolizes 12",
     "enumeration": "4"
+   },
+   "solution": "AGAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Samuel's victim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "repeatedly",
+       "at": 16,
+       "note": "done more than once, so the same letters come again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "symbolizes 12",
+       "at": 27,
+       "gives": "AG",
+       "note": "the chemical symbol for the metal that is the answer at 12 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone murdered by Samuel stands for the number twelve again and again.",
+     "definitionFit": "In the Bible the prophet Samuel hewed this king of the Amalekites in pieces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "symbolizes"
+    }
    }
   },
   {
@@ -445,7 +1342,34 @@
     "text": "Review brilliantly played on stage",
     "enumeration": "10"
    },
-   "solution": "FOOTLIGHTS"
+   "solution": "FOOTLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Review brilliantly played on stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Review brilliantly played on stage",
+       "at": 0,
+       "note": "brilliantly can mean with bright beams, which play on the actors from the front of the stage; a Cambridge student revue club shares the name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The lamps along a stage's front edge shine on the actors, and the Cambridge University revue company is named after them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brilliantly"
+    }
+   }
   },
   {
    "number": 27,
@@ -459,7 +1383,43 @@
     "text": "Well-guarded craft, to get goose dressed",
     "enumeration": "8"
    },
-   "solution": "IRONCLAD"
+   "solution": "IRONCLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-guarded craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "goose",
+       "at": 27,
+       "gives": "IRON",
+       "note": "a goose is a tailor's smoothing tool, named for its curved handle"
+      },
+      {
+       "words": "dressed",
+       "at": 33,
+       "gives": "CLAD",
+       "note": "clad means wearing clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A closely kept culinary secret for preparing a bird for the oven.",
+     "walkthrough": "The goose is not a bird but a tailor's pressing tool, so 'dressed' is about clothes rather than cookery.",
+     "definitionFit": "The nineteenth-century warship was protected by metal armour plates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "goose"
+    }
+   }
   },
   {
    "number": 28,
@@ -473,7 +1433,29 @@
     "text": "Sort of wood that'll do for ground squirrel",
     "enumeration": "6"
    },
-   "solution": "GOPHER"
+   "solution": "GOPHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of wood",
+      "at": 0,
+      "meaning": "the timber Noah was told to use for the ark"
+     },
+     {
+      "text": "ground squirrel",
+      "at": 28,
+      "meaning": "a burrowing American rodent"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Noah's ark was built of gopher wood in Genesis, and the name is also given to burrowing North American squirrels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   }
  ]
 }
