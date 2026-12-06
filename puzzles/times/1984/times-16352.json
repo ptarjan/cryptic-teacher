@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-27",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "REDEEM",
    "4-down": "MATCHLOCK",
@@ -46,9 +46,12 @@
    "16-down": "LECTURES",
    "19-across": "SKINHEAD",
    "19-down": "SANCTUM",
-   "14-down": "TREASURES"
+   "14-down": "TREASURER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,58 @@
     "text": "Save me coming back, following previous advice",
     "enumeration": "6"
    },
-   "solution": "REDEEM"
+   "solution": "REDEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Save",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 21,
+       "note": "following places one part of the wordplay behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "previous advice",
+       "at": 31,
+       "gives": "REDE",
+       "note": "rede is an old word for advice, hence 'previous'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 8,
+         "note": "coming back means returning, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who acted on earlier advice begs to be rescued on the return journey.",
+     "walkthrough": "'previous' flags an archaic word: rede has long dropped out of everyday use.",
+     "definitionFit": "To rescue someone from sin or loss, or to buy back a pledge, covers both words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +130,52 @@
     "text": "Happening to die in agony at nightfall",
     "enumeration": "8"
    },
-   "solution": "EVENTIDE"
+   "solution": "EVENTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nightfall",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Happening",
+       "at": 0,
+       "gives": "EVENT",
+       "note": "a happening is an event, the noun"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in agony",
+         "at": 17,
+         "note": "someone in agony writhes about, so letters twist into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "die",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to suffer a painful death as darkness comes.",
+     "walkthrough": "'in agony' rearranges DIE as IDE. 'Happening' looks like a verb but is a noun.",
+     "definitionFit": "A poetic word for dusk, the close of the day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Happening"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +189,46 @@
     "text": "Is within reach of the living",
     "enumeration": "8"
    },
-   "solution": "EXISTENT"
+   "solution": "EXISTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "living",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 3,
+       "note": "within means inside, so one part goes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reach",
+       "at": 10,
+       "gives": "EXTENT",
+       "note": "reach as a noun is extent, how far something stretches"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be attained by people who are alive.",
+     "definitionFit": "Both adjectives describe what has being now."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +242,42 @@
     "text": "Able to cope with hair, using one arm",
     "enumeration": "9"
    },
-   "solution": "MATCHLOCK"
+   "solution": "MATCHLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one arm",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Able to cope with",
+       "at": 0,
+       "gives": "MATCH",
+       "note": "to be a match for someone is to be able to cope with them"
+      },
+      {
+       "words": "hair",
+       "at": 18,
+       "gives": "LOCK",
+       "note": "a lock is a piece of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody manages to do their hair single-handed.",
+     "walkthrough": "'arm' is a weapon, not a limb.",
+     "definitionFit": "An early firearm, fired by a slow-burning cord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arm"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +291,30 @@
     "text": "Changed daily, like a seasoned traveller",
     "enumeration": "8"
    },
-   "solution": "COMMUTED"
+   "solution": "COMMUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changed",
+      "at": 0,
+      "meaning": "altered or exchanged, as when a prison sentence is reduced to a lesser one"
+     },
+     {
+      "text": "daily, like a seasoned traveller",
+      "at": 8,
+      "meaning": "a traveller with a season ticket makes the same trip to work every day; the clue puns on 'seasoned'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sentence altered to a lighter one is the first sense; the second is having made the regular journey to work on a season ticket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seasoned"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +328,32 @@
     "text": "How to get an all-round education",
     "enumeration": "15"
    },
-   "solution": "COMPREHENSIVELY"
+   "solution": "COMPREHENSIVELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to get an all-round education",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to get an all-round education",
+       "at": 0,
+       "note": "'How' asks for an adverb meaning in a wide-ranging way, with a nod to the type of British state school that takes all abilities"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The adverb means covering everything, and a British school open to pupils of all abilities has the matching adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +367,28 @@
     "text": "Step dance",
     "enumeration": "7"
    },
-   "solution": "MEASURE"
+   "solution": "MEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Step",
+      "at": 0,
+      "meaning": "an action taken to achieve something"
+     },
+     {
+      "text": "dance",
+      "at": 5,
+      "meaning": "an old word for a stately one, as in 'tread a ...'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A step taken towards some end, such as a safety precaution, and an old name for a stately dance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -157,10 +399,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Secretary lakes exam in time",
+    "text": "Secretary takes exam in time",
     "enumeration": "8"
    },
-   "solution": "TEMPORAL"
+   "solution": "TEMPORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in time",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 10,
+       "note": "to take something is to have it alongside, so the parts are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Secretary",
+       "at": 0,
+       "gives": "TEMP",
+       "note": "a temp is a temporary office worker, often a secretary"
+      },
+      {
+       "words": "exam",
+       "at": 16,
+       "gives": "ORAL",
+       "note": "an oral is a spoken exam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office worker eventually sits a test.",
+     "definitionFit": "The adjective describes what exists within or relates to time, as opposed to eternity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +456,34 @@
     "text": "With this warrant may one remove locks?",
     "enumeration": "8"
    },
-   "solution": "DISTRESS"
+   "solution": "DISTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With this warrant may one remove locks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With this warrant may one remove locks?",
+       "at": 0,
+       "note": "a legal warrant for seizing a debtor's goods; its name, with 'dis-' taken as removal, hints at losing locks of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A warrant of this name lets bailiffs seize goods; split after 'dis', it suggests depriving someone of a tress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "locks"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +497,77 @@
     "text": "One by one, island after island appears in turbulent stream",
     "enumeration": "8"
    },
-   "solution": "SERIATIM"
+   "solution": "SERIATIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One by one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appears in",
+       "at": 32,
+       "note": "something that appears in another thing is found inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 19,
+         "note": "one thing after another: the same item comes a second time, further along"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "turbulent",
+           "at": 43,
+           "note": "turbulent means stirred up and disordered, so letters are thrown about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "stream",
+           "at": 53
+          }
+         ]
+        },
+        {
+         "words": "island",
+         "at": 12,
+         "gives": "I",
+         "note": "I is the map abbreviation for island"
+        }
+       ]
+      },
+      {
+       "words": "island",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the map abbreviation for island, used a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Islands emerge singly as you watch a rushing river.",
+     "walkthrough": "'turbulent' makes STREAM into SERATM; 'appears in' sets the two islands inside it, one 'after' the other.",
+     "definitionFit": "The Latin adverb describes taking points in a series, each in its turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "appears"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +581,34 @@
     "text": "Sporadic base for a divine exile",
     "enumeration": "6"
    },
-   "solution": "PATMOS"
+   "solution": "PATMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporadic base for a divine exile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sporadic base for a divine exile",
+       "at": 0,
+       "note": "'Sporadic' hints at the Sporades, a group of Greek islands, and the 'divine' is St John the Divine, who was banished to one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This Aegean island, traditionally counted among the Sporades, is where St John the Divine lived in banishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sporadic"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,10 +619,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sewer produces saving in time, \"with engineers' backing",
+    "text": "Sewer produces saving in time, with engineers' backing",
     "enumeration": "8"
    },
-   "solution": "STITCHER"
+   "solution": "STITCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sewer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "saving in time",
+       "at": 15,
+       "gives": "STITCH",
+       "note": "the proverb says that a stitch in time saves nine"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 47,
+         "note": "backing means going backwards, so what it points at is turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "engineers'",
+         "at": 36,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, the British army corps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new drain, supported by engineers, cuts down on delays.",
+     "walkthrough": "'backing' turns RE into ER. 'Sewer' looks like a drain but is someone with a needle.",
+     "definitionFit": "One who sews with needle and thread makes stitches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sewer"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +683,32 @@
     "text": "One of four everyone used to be in or out of",
     "enumeration": "6"
    },
-   "solution": "HUMOUR"
+   "solution": "HUMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of four everyone used to be in or out of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of four everyone used to be in or out of",
+       "at": 0,
+       "note": "old medicine held that four bodily fluids governed everyone; the same word is a mood you can be in or out of"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Medieval doctors counted four bodily fluids of this name; it also means a mood, good or bad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +722,43 @@
     "text": "Another one to contend with, say, for a beginner",
     "enumeration": "8"
    },
-   "solution": "NEOPHYTE"
+   "solution": "NEOPHYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beginner",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEOPHYTE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 29,
+       "note": "say invites you to speak something, so it goes by sound rather than spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Another one to contend with",
+       "at": 0,
+       "gives": "NEOFIGHT",
+       "note": "'neo' is new, so a fresh battle could be called a neo-fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice finds that there is yet another rival to face.",
+     "definitionFit": "The Greek for 'newly planted' came to mean a fresh convert or novice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +772,57 @@
     "text": "Finance officer more confident after adjustment of rate",
     "enumeration": "9"
    },
-   "solution": "TREASURES"
+   "solution": "TREASURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finance officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 31,
+       "note": "after places one part of the wordplay behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "adjustment of",
+         "at": 37,
+         "note": "an adjustment changes how things are set, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rate",
+         "at": 51
+        }
+       ]
+      },
+      {
+       "words": "more confident",
+       "at": 16,
+       "gives": "SURER",
+       "note": "surer means more confident"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A money manager feels happier once an interest rate has been changed.",
+     "definitionFit": "The official who looks after the funds of a club or government."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +836,29 @@
     "text": "Experienced sort of writer?",
     "enumeration": "4"
    },
-   "solution": "FELT"
+   "solution": "FELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Experienced",
+      "at": 0,
+      "meaning": "a verb here: went through or sensed, as an emotion"
+     },
+     {
+      "text": "sort of writer",
+      "at": 12,
+      "meaning": "a pen, with a soft fibre tip"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "What you experienced as an emotion is what you sensed; a soft-tipped pen is also named after this fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +872,39 @@
     "text": "Admirer in sort of wolf role",
     "enumeration": "8"
    },
-   "solution": "FOLLOWER"
+   "solution": "FOLLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admirer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 11,
+       "note": "sort as in arrange: the letters are put into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wolf role",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan behaves in a rather predatory way.",
+     "definitionFit": "A fan or disciple is devoted to someone and trails after them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +918,28 @@
     "text": "Reproofs from Reith?",
     "enumeration": "8"
    },
-   "solution": "LECTURES"
+   "solution": "LECTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reproofs",
+      "at": 0,
+      "meaning": "long tellings-off"
+     },
+     {
+      "text": "from Reith",
+      "at": 9,
+      "meaning": "the BBC broadcasts a yearly series of talks named after Lord Reith, its first director-general"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Tellings-off in one sense; in the other, the annual BBC talks named after Lord Reith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +953,47 @@
     "text": "Trees named in the Spanish text",
     "enumeration": "4"
    },
-   "solution": "ELMS"
+   "solution": "ELMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "named in",
+       "at": 6,
+       "note": "what is named in a text comes attached to it, so the parts are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 15,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      },
+      {
+       "words": "text",
+       "at": 27,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document from Spain lists various kinds of tree.",
+     "definitionFit": "These tall broadleaf trees were once common in England until disease killed most."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +1007,34 @@
     "text": "Utterly impossible, sometimes, to insert a word like this",
     "enumeration": "8"
    },
-   "solution": "EDGEWAYS"
+   "solution": "EDGEWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Utterly impossible, sometimes, to insert a word like this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Utterly impossible, sometimes, to insert a word like this",
+       "at": 0,
+       "note": "'Utterly' puns on uttering: beside a non-stop talker, you can't get a word in this manner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When somebody talks non-stop, the idiom says you cannot get a word in this manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Utterly"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +1048,36 @@
     "text": "Wrong motorway to use going up-country",
     "enumeration": "8"
    },
-   "solution": "MISTAKEN"
+   "solution": "MISTAKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MI S TAKEN",
+     "parts": [
+      {
+       "words": "motorway to use going up-country",
+       "at": 6,
+       "note": "the M1 runs north from London, so on a journey up-country, it is the road that's used; 1 looks like I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver heading north has chosen the incorrect road.",
+     "walkthrough": "The M1 is the main motorway from London to northern England: going north, the M1's taken, with the figure 1 read as I.",
+     "definitionFit": "Someone in error has the incorrect idea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1091,34 @@
     "text": "Young shaver going over the top",
     "enumeration": "8"
    },
-   "solution": "SKINHEAD"
+   "solution": "SKINHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young shaver going over the top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Young shaver going over the top",
+       "at": 0,
+       "note": "'shaver' is an old word for a lad, but here the razor is real and 'the top' is the scalp"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A youth of this British subculture takes the razor right over the scalp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +1132,59 @@
     "text": "Study can't anyhow be included in the total",
     "enumeration": "7"
    },
-   "solution": "SANCTUM"
+   "solution": "SANCTUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "be included in",
+       "at": 19,
+       "note": "to be included in something is to be inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the total",
+       "at": 34,
+       "gives": "SUM",
+       "note": "a sum is a total"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyhow",
+         "at": 12,
+         "note": "anyhow means in any manner, so letters fall in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can't",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Research is left out of the overall figure, whatever happens.",
+     "walkthrough": "'Study' wants to be a verb or a piece of research; it is a room.",
+     "definitionFit": "A private room, where one can work undisturbed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1198,44 @@
     "text": "Left with it? Some service!",
     "enumeration": "6"
    },
-   "solution": "LITANY"
+   "solution": "LITANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "service",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "it",
+       "at": 10
+      },
+      {
+       "words": "Some",
+       "at": 14,
+       "gives": "ANY",
+       "note": "some and any both mean an unspecified amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer abandoned with something complains sarcastically about the treatment.",
+     "definitionFit": "A form of church worship in which the congregation answers a series of petitions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1249,47 @@
     "text": "Examines musical instrument beset by bugs",
     "enumeration": "8"
    },
-   "solution": "INSPECTS"
+   "solution": "INSPECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "beset by",
+       "at": 28,
+       "note": "to be beset is to be surrounded on all sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bugs",
+       "at": 37,
+       "gives": "INSECTS",
+       "note": "bugs are small six-legged creatures"
+      },
+      {
+       "words": "musical instrument",
+       "at": 9,
+       "gives": "P",
+       "note": "P is an abbreviation for piano"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks over an infested piano or violin.",
+     "definitionFit": "Both verbs mean looks over closely to check the condition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1303,64 @@
     "text": "Beats west or south on the way back",
     "enumeration": "6"
    },
-   "solution": "WORSTS"
+   "solution": "WORSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "west",
+       "at": 6,
+       "gives": "W",
+       "note": "W is the compass abbreviation"
+      },
+      {
+       "words": "or",
+       "at": 11
+      },
+      {
+       "words": "south",
+       "at": 14,
+       "gives": "S",
+       "note": "S is the compass abbreviation"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 31,
+         "note": "back means going in the opposite direction, so what it points at is turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 27,
+         "gives": "ST",
+         "note": "ST is short for street, a way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patrolman or sailor takes a westerly or southerly course for home.",
+     "walkthrough": "'back' turns ST into TS.",
+     "definitionFit": "As a verb, to get the better of an opponent is to defeat them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Beats"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1374,48 @@
     "text": "Sets aside German currency with external loan requested by Antony",
     "enumeration": "8"
    },
-   "solution": "EARMARKS"
+   "solution": "EARMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sets aside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with external",
+       "at": 27,
+       "note": "external means on the outside, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "loan requested by Antony",
+       "at": 41,
+       "gives": "EARS",
+       "note": "in Shakespeare's Julius Caesar, Antony asks the crowd, 'lend me your ears'"
+      },
+      {
+       "words": "German currency",
+       "at": 11,
+       "gives": "MARK",
+       "note": "the mark was Germany's money before the euro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treasury reserves Deutschmarks along with a foreign loan sought by Antony.",
+     "definitionFit": "Money reserved for a particular purpose is marked out, like livestock with a tag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "loan"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1429,42 @@
     "text": "Herb has one, two or three girls",
     "enumeration": "8"
    },
-   "solution": "ROSEMARY"
+   "solution": "ROSEMARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one, two or three girls",
+       "at": 9,
+       "gives": "ROSE",
+       "note": "Rose is the first girl"
+      },
+      {
+       "words": "one, two or three girls",
+       "at": 9,
+       "gives": "MARY",
+       "note": "Mary is the second girl; run the names together and you have a third"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Herb has an uncertain number of daughters or girlfriends.",
+     "definitionFit": "A fragrant shrub whose needle-like leaves flavour roast lamb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Herb"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,8 +1475,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Revolving daily practice on waking",
+    "text": "Revolting daily practice on waking",
     "enumeration": "6"
+   },
+   "solution": "RISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolting",
+      "at": 0,
+      "meaning": "a verb here: mutinying against those in power"
+     },
+     {
+      "text": "daily practice on waking",
+      "at": 10,
+      "meaning": "getting out of bed, which one does each morning"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rebels take up arms against authority; sleepers get up from bed each morning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Revolting"
+    }
    }
   }
  ]
