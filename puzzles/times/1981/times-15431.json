@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 4-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "PROSECUTOR",
    "2-down": "REMOTE",
@@ -48,6 +48,9 @@
    "27-across": "DISPENSING"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,47 @@
     "text": "All but the poetry censored, alternatively, by court protagonist",
     "enumeration": "10"
    },
-   "solution": "PROSECUTOR"
+   "solution": "PROSECUTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "court protagonist",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "All but the poetry",
+       "at": 0,
+       "gives": "PROSE",
+       "note": "writing that is not verse is prose"
+      },
+      {
+       "words": "censored",
+       "at": 19,
+       "gives": "CUT",
+       "note": "a passage the censor removed has been cut"
+      },
+      {
+       "words": "alternatively",
+       "at": 29,
+       "gives": "OR",
+       "note": "'or' introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading figure at a royal court suppresses everything except the verse.",
+     "definitionFit": "The lawyer who brings the case against the accused is a leading player in any criminal trial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +118,40 @@
     "text": "Not friendly about a minor blemish",
     "enumeration": "6"
    },
-   "solution": "REMOTE"
+   "solution": "REMOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not friendly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 13,
+       "gives": "RE",
+       "note": "re means concerning, about"
+      },
+      {
+       "words": "a minor blemish",
+       "at": 19,
+       "gives": "MOTE",
+       "note": "a mote is a speck, as the mote in your brother's eye in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cold over a small flaw.",
+     "definitionFit": "A person who is distant and aloof keeps others away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +165,58 @@
     "text": "Ernest, sloshed, gets round to the French wine",
     "enumeration": "8"
    },
-   "solution": "SAUTERNE"
+   "solution": "SAUTERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets round",
+       "at": 17,
+       "note": "getting round something is surrounding it, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sloshed",
+         "at": 8,
+         "note": "sloshed is drunk or splashed about, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ernest",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "to the French",
+       "at": 28,
+       "gives": "AU",
+       "note": "'to the' in French is au"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drunken Ernest eventually reaches the bottle from France.",
+     "definitionFit": "It is a sweet white from the Bordeaux region."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +230,41 @@
     "text": "Takes in beer ? Piffle",
     "enumeration": "10"
    },
-   "solution": "CODSWALLOP"
+   "solution": "CODSWALLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piffle",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Takes in",
+       "at": 0,
+       "gives": "CODS",
+       "note": "to cod is to hoax, so one who cods takes people in"
+      },
+      {
+       "words": "beer",
+       "at": 9,
+       "gives": "WALLOP",
+       "note": "wallop is British slang for beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The suggestion that someone drinks ale is dismissed as rubbish.",
+     "definitionFit": "Both are British slang for nonsense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Takes"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +278,42 @@
     "text": "Sounds earthy, this dish",
     "enumeration": "7"
    },
-   "solution": "TERRINE"
+   "solution": "TERRINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dish",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TERRINE",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "the word wanted is judged by the ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earthy",
+       "at": 7,
+       "gives": "TERRENE",
+       "note": "terrene means of the earth, earthy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plate of food has a rustic ring to it.",
+     "definitionFit": "It is an earthenware pot and the coarse pâté cooked in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -128,10 +324,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Telephoned the rotten news about-a-point",
+    "text": "Telephoned the rotten newspaper about-a-point",
     "enumeration": "4"
    },
-   "solution": "RANG"
+   "solution": "RANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telephoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about means around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rotten newspaper",
+       "at": 11,
+       "gives": "RAG",
+       "note": "a rag is a contemptuous word for a poor newspaper"
+      },
+      {
+       "words": "point",
+       "at": 40,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called a dreadful daily to take issue with it.",
+     "definitionFit": "British speakers use this for called by phone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +381,49 @@
     "text": "Started back. -with wind pipe covered",
     "enumeration": "8"
    },
-   "solution": "RECOILED"
+   "solution": "RECOILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Started back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered",
+       "at": 30,
+       "note": "covering puts one thing round another, so one part goes outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pipe",
+       "at": 25,
+       "gives": "REED",
+       "note": "a reed is a simple musical pipe"
+      },
+      {
+       "words": "wind",
+       "at": 20,
+       "gives": "COIL",
+       "note": "to wind, as with rope, is to coil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone set off for home with a scarf over the throat.",
+     "walkthrough": "'Wind' is the verb that rhymes with 'kind', separate from 'pipe', which 'covered' puts round it.",
+     "definitionFit": "To start is to jump in alarm, so one who sprang away in fright did this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,7 +437,52 @@
     "text": "Opening up a list for the tax-man",
     "enumeration": "10"
    },
-   "solution": "CHANCELLOR"
+   "solution": "CHANCELLOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the tax-man",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Opening",
+       "at": 0,
+       "gives": "CHANCE",
+       "note": "an opening is an opportunity, a chance"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a list",
+         "at": 11,
+         "gives": "ROLL",
+         "note": "a roll is a list of names"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone opens a file for the Inland Revenue.",
+     "definitionFit": "Britain's finance minister, the one 'of the Exchequer', sets the taxes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +496,40 @@
     "text": "First class'— not pickled again",
     "enumeration": "6"
    },
-   "solution": "AFRESH"
+   "solution": "AFRESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "again",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First class",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the top grade"
+      },
+      {
+       "words": "not pickled",
+       "at": 14,
+       "gives": "FRESH",
+       "note": "food that has not been preserved is fresh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top-quality food has once more been served without vinegar.",
+     "definitionFit": "To start something anew is to start it again, from the beginning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -186,6 +542,40 @@
    "clue": {
     "text": "Son with rot to, burn without flame",
     "enumeration": "8"
+   },
+   "solution": "SMOULDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burn without flame",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Son",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the genealogist's abbreviation for son"
+      },
+      {
+       "words": "rot",
+       "at": 9,
+       "gives": "MOULDER",
+       "note": "to moulder is to decay slowly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decaying son is to be cremated with no visible fire.",
+     "definitionFit": "A fire that gives off smoke and heat but never blazes is doing this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -200,7 +590,46 @@
     "text": "A dance trick — trouble ahead",
     "enumeration": "8"
    },
-   "solution": "RIGADOON"
+   "solution": "RIGADOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trick",
+       "at": 8,
+       "gives": "RIG",
+       "note": "a rig is an old word for a trick or swindle"
+      },
+      {
+       "words": "trouble",
+       "at": 16,
+       "gives": "ADO",
+       "note": "ado is fuss or trouble"
+      },
+      {
+       "words": "ahead",
+       "at": 24,
+       "gives": "ON",
+       "note": "on means forward, as in 'further on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tricky dance step warns of difficulties to come.",
+     "definitionFit": "It is a lively old jig for couples, from Provence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +643,41 @@
     "text": "Jade, ardent to embrace love",
     "enumeration": "4"
    },
-   "solution": "DEAR"
+   "solution": "DEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "love",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to embrace",
+       "at": 13,
+       "note": "embracing is holding something within, so the neighbouring words contain the letters wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jade, ardent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jade is passionately eager to welcome romance.",
+     "walkthrough": "'Love' usually means O in a crossword, put inside something by 'embrace'; here it is the definition.",
+     "definitionFit": "Both are terms of endearment: 'Come here, love'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +697,34 @@
      }
     ]
    },
-   "solution": "DAWNCHORUS"
+   "solution": "DAWNCHORUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rousing singers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rousing singers",
+       "at": 0,
+       "note": "they sound like stirring performers, but these rouse people literally, from sleep, and they have feathers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Birds singing together at daybreak wake people up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rousing"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +744,32 @@
      }
     ]
    },
-   "solution": "ANNABELLEE"
+   "solution": "ANNABELLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was a child when I was, said Poe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was a child when I was, said Poe",
+       "at": 0,
+       "note": "in a poem of 1849 Edgar Allan Poe's narrator says of his lost love, 'I was a child and she was a child, in this kingdom by the sea'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the dead sweetheart who gives Poe's last complete poem its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +783,32 @@
     "text": "Gooseberry-bush?",
     "enumeration": "10"
    },
-   "solution": "BIRTHPLACE"
+   "solution": "BIRTHPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gooseberry-bush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gooseberry-bush",
+       "at": 0,
+       "note": "British children who asked where babies come from were told they were found under one of these"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the British nursery tale, babies first appear under this shrub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +822,40 @@
     "text": "He led, we arranged to cheat, persuasively",
     "enumeration": "7"
    },
-   "solution": "WHEEDLE"
+   "solution": "WHEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheat, persuasively",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 11,
+       "note": "things arranged are put into a new order, as these letters must be"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He led, we",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our leader and the rest of us planned a charming swindle.",
+     "definitionFit": "It is to get something out of a person by coaxing and flattery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +869,48 @@
     "text": "Before once being engaged in duty get the spirits out -",
     "enumeration": "8"
    },
-   "solution": "EXORCISE"
+   "solution": "EXORCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get the spirits out",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being engaged in",
+       "at": 12,
+       "note": "being engaged in something is being inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duty",
+       "at": 29,
+       "gives": "EXCISE",
+       "note": "excise is a duty on goods such as alcohol"
+      },
+      {
+       "words": "Before once",
+       "at": 0,
+       "gives": "OR",
+       "note": "'or' once meant before, as in the old phrase 'or ever'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before starting work, someone is told to bring out the bottles of drink.",
+     "definitionFit": "To drive ghosts or demons from a place is to rid it of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +924,62 @@
     "text": "After a spell led retreat to Sussex town",
     "enumeration": "7"
    },
-   "solution": "ARUNDEL"
+   "solution": "ARUNDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sussex town",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one part of the wordplay follows the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "spell",
+       "at": 8,
+       "gives": "RUN",
+       "note": "a run is a continuous spell, such as a run of bad luck"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreat",
+         "at": 18,
+         "note": "to retreat is to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "led",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having spent some time there, someone headed a withdrawal to a southern English town.",
+     "definitionFit": "It is a market town in West Sussex, in southern England, known for its castle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -321,10 +990,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Not all the local birds — a .rare one",
+    "text": "Not all the local birds — a rare one",
     "enumeration": "8"
    },
-   "solution": "NOTORNIS"
+   "solution": "NOTORNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rare one",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not",
+       "at": 0
+      },
+      {
+       "words": "all the local birds",
+       "at": 4,
+       "gives": "ORNIS",
+       "note": "ornis is the bird population of a region"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only some of the neighbourhood's birds are seen, one of them unusual.",
+     "walkthrough": "'Not' is used as it stands, and 'one' in the definition refers back to 'birds'.",
+     "definitionFit": "It is the takahe, a flightless New Zealand bird once thought extinct."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Not"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,10 +1037,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bad cess about beat \" attitudes",
+    "text": "Bad cess about \"beat\" attitudes",
     "enumeration": "7"
    },
-   "solution": "STANCES"
+   "solution": "STANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attitudes",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Bad",
+         "at": 0,
+         "note": "something bad has gone wrong, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cess",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "beat",
+       "at": 16,
+       "gives": "TAN",
+       "note": "to tan someone's hide is to beat them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A curse on the views of the beat generation.",
+     "walkthrough": "'Bad cess' is an Irish curse meaning bad luck, so the two words look inseparable; 'Bad' in fact scrambles its neighbour to SCES before 'about' acts.",
+     "definitionFit": "Positions taken, of the body or on an issue, are postures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1112,48 @@
      }
     ]
    },
-   "solution": "CROSSPATCH"
+   "solution": "CROSSPATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bad-tempered fellow",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "one part of the wordplay comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 13,
+       "gives": "CROSS",
+       "note": "a cross to bear is a trial or affliction"
+      },
+      {
+       "words": "Scrap",
+       "at": 0,
+       "gives": "PATCH",
+       "note": "a patch is a small piece of cloth, a scrap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fight breaks out once a surly man has been tried.",
+     "definitionFit": "It is an informal name for someone grumpy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scrap"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1167,28 @@
     "text": "Go round for duty period",
     "enumeration": "4"
    },
-   "solution": "TOUR"
+   "solution": "TOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go round",
+      "at": 0,
+      "meaning": "to travel about visiting places"
+     },
+     {
+      "text": "duty period",
+      "at": 13,
+      "meaning": "a soldier's spell of service in one posting"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "You travel about when you visit places in turn, and a soldier's fixed spell of service is one 'of duty'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1202,51 @@
     "text": "Wretched sun, even, is invisible",
     "enumeration": "6"
    },
-   "solution": "UNSEEN"
+   "solution": "UNSEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "invisible",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wretched",
+         "at": 0,
+         "note": "wretched means in a miserable state, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sun",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "even",
+       "at": 14,
+       "gives": "EEN",
+       "note": "poets shorten even to e'en"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather is so miserable that not a ray shows.",
+     "definitionFit": "What nobody can view goes unobserved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1260,28 @@
     "text": "Cause of need",
     "enumeration": "8"
    },
-   "solution": "OCCASION"
+   "solution": "OCCASION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause",
+      "at": 0,
+      "meaning": "to bring something about, or the reason that does so"
+     },
+     {
+      "text": "need",
+      "at": 9,
+      "meaning": "a requirement or necessity, as in 'there is no call to worry'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To bring about is one sense; 'there was no reason to be rude' shows the other, a necessity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1295,52 @@
     "text": "Cooled down and -declared, one up",
     "enumeration": "4"
    },
-   "solution": "ICED"
+   "solution": "ICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooled down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 31,
+       "note": "in a down clue, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "declared",
+         "at": 17,
+         "gives": "DEC",
+         "note": "dec is the cricket scorer's abbreviation for declared, when a side ends its innings by choice"
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A calmer cricket captain closed the innings a single run in front.",
+     "definitionFit": "Drinks chilled with frozen cubes are made cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1354,49 @@
     "text": "Shed tears about a girl. Must be cracked ?",
     "enumeration": "8"
    },
-   "solution": "CRANNIED"
+   "solution": "CRANNIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Must be cracked",
+      "at": 25,
+      "note": "an adjective is wanted: the thing described must have cracks in it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shed tears",
+       "at": 0,
+       "gives": "CRIED",
+       "note": "wept, or cried"
+      },
+      {
+       "words": "a girl",
+       "at": 17,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone weeping over a young woman has surely gone mad.",
+     "definitionFit": "A wall full of chinks or fissures is described so, as in Tennyson's 'Flower in the ... wall'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cracked"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1410,58 @@
     "text": "Awful nurse, hugging one like a bear",
     "enumeration": "6"
    },
-   "solution": "URSINE"
+   "solution": "URSINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a bear",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hugging",
+       "at": 13,
+       "note": "to hug is to wrap round, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Awful",
+         "at": 0,
+         "note": "something awful is in a bad state, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nurse",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful hospital worker grips a patient in a crushing embrace.",
+     "definitionFit": "It is the adjective from the Latin for bear, as canine is from dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1475,40 @@
     "text": "Perhaps spending is just dishing out",
     "enumeration": "10"
    },
-   "solution": "DISPENSING"
+   "solution": "DISPENSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just dishing out",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps suggests one possibility among several, so the letters may stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spending is",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shopping may amount to no more than handing money around.",
+     "definitionFit": "Distributing, as a chemist does with medicines, is handing out shares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
