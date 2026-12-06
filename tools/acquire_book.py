@@ -63,6 +63,9 @@ one costs now.
      --puzzle-dir to touch puzzles/.
   5. REPORT. One JSON row per puzzle: lights recovered, status, the
      measurements behind the status, and the reason for every refusal.
+  6. KEY (with --file). A book that prints its answers as a typeset list has
+     them filed on its puzzles at once (tools/book_keys.py): no model solves
+     a puzzle the book answers. A book whose key is grid pictures files nothing.
 
 WHY THE LIGHT COUNT IS THE HEADLINE NUMBER, not the clue numbers. Clue
 numbers OCR badly and are recoverable: the reconstructor takes a list with
