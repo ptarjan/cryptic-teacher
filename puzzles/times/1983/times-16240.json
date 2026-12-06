@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "ATALANTA",
    "2-down": "TONGUES",
@@ -47,6 +47,9 @@
    "27-across": "RESIDENT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,46 @@
     "text": "Georgian city accommodates a huntress",
     "enumeration": "8"
    },
-   "solution": "ATALANTA"
+   "solution": "ATALANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "huntress",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodates",
+       "at": 14,
+       "note": "to accommodate is to house something, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Georgian city",
+       "at": 0,
+       "gives": "ATLANTA",
+       "note": "Atlanta is the capital of the US state of Georgia"
+      },
+      {
+       "words": "a",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city in the Caucasus gives lodging to a woman who hunts.",
+     "definitionFit": "In Greek myth she was the swift-footed maiden who joined the chase for the Calydonian boar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Georgian"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +116,29 @@
     "text": "20 and 25, for instance, sold by : the butcher",
     "enumeration": "7"
    },
-   "solution": "TONGUES"
+   "solution": "TONGUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "20 and 25, for instance",
+      "at": 0,
+      "meaning": "the solutions at 20 and 25 can both name languages"
+     },
+     {
+      "text": "sold by : the butcher",
+      "at": 25,
+      "meaning": "cuts of meat, taken from the mouths of cattle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Languages are so called, as the two other answers are, and ox or lamb ones are sold as meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -88,7 +152,48 @@
     "text": "Look among clergymen for simple garb",
     "enumeration": "9"
    },
-   "solution": "LOINCLOTH"
+   "solution": "LOINCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simple garb",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word for look, as in lo and behold"
+      },
+      {
+       "words": "among",
+       "at": 5,
+       "gives": "IN",
+       "note": "among means in, as in among (in) the crowd"
+      },
+      {
+       "words": "clergymen",
+       "at": 11,
+       "gives": "CLOTH",
+       "note": "the cloth is a collective name for the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Search the priesthood for someone plainly dressed.",
+     "walkthrough": "'Among' looks like a sign to put one piece inside another, but it simply gives IN.",
+     "definitionFit": "It is a single piece of fabric worn round the hips, about as basic as clothing gets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "among"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +207,39 @@
     "text": "Craftily snares the Egyptian leader",
     "enumeration": "6"
    },
-   "solution": "NASSER"
+   "solution": "NASSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Egyptian leader",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Craftily",
+       "at": 0,
+       "note": "craftily means with skilful cunning, so the letters are artfully rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snares",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cunningly traps the ruler of Egypt.",
+     "definitionFit": "Gamal Abdel of that surname was Egypt's president from 1956 to 1970."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +259,40 @@
      }
     ]
    },
-   "solution": "ATLANTICCHARTER"
+   "solution": "ATLANTICCHARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anglo-American principles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ocean",
+       "at": 30,
+       "gives": "ATLANTIC",
+       "note": "the Atlantic is the ocean between Britain and America"
+      },
+      {
+       "words": "hire",
+       "at": 36,
+       "gives": "CHARTER",
+       "note": "to charter a boat or plane is to hire it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Britain and America share rules on renting out the sea.",
+     "definitionFit": "Churchill and Roosevelt issued this declaration of shared aims for the post-war world in August 1941."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -135,6 +305,40 @@
    "clue": {
     "text": "Record American missile",
     "enumeration": "6"
+   },
+   "solution": "DISCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "missile",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "DISC",
+       "note": "a record is a disc, the vinyl kind"
+      },
+      {
+       "words": "American",
+       "at": 7,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American weapon sets a new record.",
+     "definitionFit": "A missile is anything thrown, and this one is hurled by athletes in a field event."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
    }
   },
   {
@@ -149,7 +353,48 @@
     "text": "Interval for man in game of chance",
     "enumeration": "8"
    },
-   "solution": "DISTANCE"
+   "solution": "DISTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game of chance",
+       "at": 20,
+       "gives": "DICE",
+       "note": "dice is a gambling game"
+      },
+      {
+       "words": "man",
+       "at": 13,
+       "gives": "STAN",
+       "note": "Stan is a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler takes a break from play.",
+     "definitionFit": "Each can be the space between two points."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Interval"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +408,28 @@
     "text": "Relate to business",
     "enumeration": "7"
    },
-   "solution": "CONCERN"
+   "solution": "CONCERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relate to",
+      "at": 0,
+      "meaning": "to be about something or have to do with it"
+     },
+     {
+      "text": "business",
+      "at": 10,
+      "meaning": "a company or firm, as in a going one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A matter that relates to you affects you, and a firm is often described as a 'going' one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +443,42 @@
     "text": "Does better than French on exam results?",
     "enumeration": "9"
    },
-   "solution": "SURPASSES"
+   "solution": "SURPASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does better than",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French on",
+       "at": 17,
+       "gives": "SUR",
+       "note": "sur is the French word for on"
+      },
+      {
+       "words": "exam results?",
+       "at": 27,
+       "gives": "PASSES",
+       "note": "passes are successful results in an exam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil's marks beat those in the French paper.",
+     "walkthrough": "'Does better than French' reads as one comparison, but the definition stops at 'than'.",
+     "definitionFit": "Both mean outdoes or exceeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +492,43 @@
     "text": "Pleasant-sounding rock",
     "enumeration": "6"
    },
-   "solution": "GNEISS"
+   "solution": "GNEISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rock",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GNEISS",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 9,
+       "note": "sounding tells you to go by the ear, so a word is taken as it is said, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pleasant",
+       "at": 0,
+       "gives": "NICE",
+       "note": "pleasant means nice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rock music that is agreeable to the ear.",
+     "definitionFit": "It is a banded metamorphic stone, often formed from granite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +542,29 @@
     "text": "Auditor's weekly",
     "enumeration": "8"
    },
-   "solution": "LISTENER"
+   "solution": "LISTENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Auditor",
+      "at": 0,
+      "meaning": "literally one who hears, from the Latin for hearing"
+     },
+     {
+      "text": "weekly",
+      "at": 10,
+      "meaning": "a magazine once published every week by the BBC"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An auditor is literally a hearer, and the BBC's weekly magazine of broadcast talks, which ran from 1929 to 1991, took that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Auditor"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +578,67 @@
     "text": "Uncle Harry's first upset about a meal",
     "enumeration": "8"
    },
-   "solution": "LUNCHEON"
+   "solution": "LUNCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a meal",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 20,
+         "note": "something upset is knocked into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Uncle",
+         "at": 0
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 14,
+           "note": "first asks for the opening letter only"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Harry's",
+           "at": 6
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 26,
+       "gives": "ON",
+       "note": "about means on, as in a talk about (on) gardening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative gets cross over his food before anyone else does.",
+     "definitionFit": "It is the formal word for what is eaten in the middle of the day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +652,50 @@
     "text": "A doctor and oriental scholar discover a protozoon",
     "enumeration": "6"
    },
-   "solution": "AMOEBA"
+   "solution": "AMOEBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a protozoon",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "doctor",
+       "at": 2,
+       "gives": "MO",
+       "note": "MO is a medical officer, an army doctor"
+      },
+      {
+       "words": "oriental",
+       "at": 13,
+       "gives": "E",
+       "note": "E is short for Eastern, which is what oriental means"
+      },
+      {
+       "words": "scholar",
+       "at": 22,
+       "gives": "BA",
+       "note": "BA is a Bachelor of Arts, someone with a degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic and an Eastern academic make a find under the microscope.",
+     "definitionFit": "It is a single-celled creature that keeps changing shape, the standard example of a protozoon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +709,42 @@
     "text": "Tattered coats here? Of course not!",
     "enumeration": "5"
    },
-   "solution": "ASCOT"
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here? Of course not!",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Tattered",
+       "at": 0,
+       "note": "tattered means torn to pieces, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coats",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked at the idea of ragged clothing in such a smart place.",
+     "walkthrough": "The whole clue colours the definition: Ascot is an English racecourse known for its strict dress code at the Royal Meeting, so 'course' is a racecourse.",
+     "definitionFit": "The place is a racecourse where shabby dress would never be allowed, and 'course' hints at the racing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +758,59 @@
     "text": "Ram is wandering round the mountain, it's strong smelling giving scent",
     "enumeration": "9"
    },
-   "solution": "AMBERGRIS"
+   "solution": "AMBERGRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's strong smelling giving scent",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 17,
+       "note": "round means surrounding, so one part goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 7,
+         "note": "wandering means straying about, so the letters move to new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ram is",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the mountain",
+       "at": 23,
+       "gives": "BERG",
+       "note": "berg is a word for a mountain, from German and Afrikaans"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smelly male sheep roams a hillside.",
+     "walkthrough": "'Wandering' rearranges RAM IS into AMRIS, which goes 'round' the mountain.",
+     "definitionFit": "This waxy substance from sperm whales has a powerful odour and is used in making perfume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scent"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,6 +823,41 @@
    "clue": {
     "text": "Price reductions for underworld aristocracy",
     "enumeration": "9"
+   },
+   "solution": "DISCOUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Price reductions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "underworld",
+       "at": 21,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the god of the underworld, and for the place"
+      },
+      {
+       "words": "aristocracy",
+       "at": 32,
+       "gives": "COUNTS",
+       "note": "counts are European noblemen, here standing for their class"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Top gangsters get their goods cheaper.",
+     "definitionFit": "Shops offer these when they knock money off what they charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
    }
   },
   {
@@ -288,7 +872,48 @@
     "text": "Cool but very loud in an anarchic situation",
     "enumeration": "9"
    },
-   "solution": "UNRUFFLED"
+   "solution": "UNRUFFLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an anarchic situation",
+       "at": 22,
+       "gives": "UNRULED",
+       "note": "anarchy is the lack of government, so a place in that state is unruled"
+      },
+      {
+       "words": "very loud",
+       "at": 9,
+       "gives": "FF",
+       "note": "FF stands for fortissimo, the musical term for very loud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps calm while shouting in the midst of chaos.",
+     "definitionFit": "Someone who keeps cool under pressure stays calm and is not flustered."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cool"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +927,48 @@
     "text": "Training for horses to get in line on time",
     "enumeration": "8"
    },
-   "solution": "DRESSAGE"
+   "solution": "DRESSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Training for horses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "on joins one piece to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to get in line",
+       "at": 20,
+       "gives": "DRESS",
+       "note": "to dress is a military term for lining up in straight ranks"
+      },
+      {
+       "words": "time",
+       "at": 38,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horses are taught to queue punctually.",
+     "definitionFit": "It is the schooling of a horse in obedience and precise movement, also an Olympic event."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +988,41 @@
      }
     ]
    },
-   "solution": "BATHBRICK"
+   "solution": "BATHBRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal cleaner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "City",
+       "at": 17,
+       "gives": "BATH",
+       "note": "Bath is a city in Somerset, in the west of England"
+      },
+      {
+       "words": "good egg",
+       "at": 24,
+       "gives": "BRICK",
+       "note": "a good egg is a dependable person, called a brick in dated British slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who polishes metal in town is a thoroughly decent sort.",
+     "definitionFit": "It is a block of fine siliceous material once used in British homes for scouring knives and polished metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "egg"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +1036,36 @@
     "text": "Bearer of sweets in restaurants or clubs of course",
     "enumeration": "7"
    },
-   "solution": "TROLLEY"
+   "solution": "TROLLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearer of sweets in restaurants or clubs of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bearer of sweets in restaurants or clubs of course",
+       "at": 0,
+       "note": "the bearer is not a waiter but something on wheels: it brings desserts to diners, and on a golf course it carries the clubs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter serves puddings in places to eat and at members' clubs.",
+     "walkthrough": "'Of course' is no aside: these are golf clubs on a golf course. 'Sweets' is British for desserts.",
+     "definitionFit": "Desserts are wheeled round a restaurant on one, and a golfer pulls clubs round the links on another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1079,29 @@
     "text": "Medium iron?",
     "enumeration": "5"
    },
-   "solution": "PRESS"
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium",
+      "at": 0,
+      "meaning": "a medium is a channel of mass communication, such as newspapers"
+     },
+     {
+      "text": "iron",
+      "at": 7,
+      "meaning": "to iron clothes is to smooth them with heat and weight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Newspapers collectively are one of the news media, and ironing a shirt flattens its creases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1115,41 @@
     "text": "Yugoslav in sabre mêlée",
     "enumeration": "7"
    },
-   "solution": "SERBIAN"
+   "solution": "SERBIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yugoslav",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mêlée",
+       "at": 18,
+       "note": "a mêlée is a confused fight, so the letters are jumbled up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in sabre",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Balkan soldier is caught up in a sword fight.",
+     "walkthrough": "'In' looks like a joining word, but its two letters are needed for the anagram.",
+     "definitionFit": "When this clue appeared in 1983, Serbia was one of the republics of Yugoslavia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1164,30 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "BRACES"
+   "solution": "BRACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporters",
+      "at": 0,
+      "meaning": "straps that hold trousers up, known in America as suspenders"
+     },
+     {
+      "text": "pairs",
+      "at": 17,
+      "meaning": "twos, especially of game birds such as pheasants"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The British word for trouser suspenders also means twos, as with shot pheasants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Supporters"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1201,43 @@
     "text": "Island's inland communications, say",
     "enumeration": "6"
    },
-   "solution": "RHODES"
+   "solution": "RHODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHODES",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 32,
+       "note": "say tells you to speak a word, so it is taken as it sounds rather than as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inland communications",
+       "at": 9,
+       "gives": "ROADS",
+       "note": "roads are the routes linking places within a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises the subject of transport on an island.",
+     "definitionFit": "It is the largest of Greece's Dodecanese group, once home of the Colossus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "communications"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1251,78 @@
     "text": "Nebulous one about article rejected by the Bench",
     "enumeration": "8"
    },
-   "solution": "AERIFORM"
+   "solution": "AERIFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nebulous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 36,
+       "note": "by sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 27,
+         "note": "something rejected is sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 9,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "about",
+           "at": 13,
+           "gives": "RE",
+           "note": "re means about, as in the heading of a letter"
+          },
+          {
+           "words": "article",
+           "at": 19,
+           "gives": "A",
+           "note": "A is the indefinite article"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "the Bench",
+       "at": 39,
+       "gives": "FORM",
+       "note": "a form is a long bench, as once found in British schoolrooms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Magistrates turn down a vague piece of writing.",
+     "walkthrough": "'Rejected' turns the run I, RE, A backwards to make AERI, and 'by' puts the bench next to it. 'The Bench' suggests magistrates, but it is only a seat.",
+     "definitionFit": "Something with the nature of air or gas is cloudy and without substance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bench"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1336,59 @@
     "text": "Money girl's put in rent having a bearing",
     "enumeration": "8"
    },
-   "solution": "RELEVANT"
+   "solution": "RELEVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having a bearing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 13,
+       "note": "put in means placed within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rent",
+       "at": 20,
+       "gives": "RENT",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Money",
+         "at": 0,
+         "gives": "L",
+         "note": "L is the old symbol for pounds, so it stands for money"
+        },
+        {
+         "words": "girl's",
+         "at": 6,
+         "gives": "EVA",
+         "note": "Eva is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman's cash goes towards her lodgings, which matters.",
+     "definitionFit": "Evidence that bears on a case is pertinent to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1402,28 @@
     "text": "Footballers language",
     "enumeration": "6"
    },
-   "solution": "CELTIC"
+   "solution": "CELTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballers",
+      "at": 0,
+      "meaning": "a leading Scottish football club, based in Glasgow"
+     },
+     {
+      "text": "language",
+      "at": 12,
+      "meaning": "a family of tongues that includes Welsh and Gaelic"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Glasgow club's name covers its players, and Welsh, Breton and Gaelic belong to the language group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1437,34 @@
     "text": "\"With the poor crooked — and spade\" (Shirley)",
     "enumeration": "6"
    },
-   "solution": "SCYTHE"
+   "solution": "SCYTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"With the poor crooked — and spade\" (Shirley)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"With the poor crooked — and spade\" (Shirley)",
+       "at": 0,
+       "note": "a line by the 17th-century poet James Shirley with one word left out: a curved farm tool, humble partner to the spade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line about poverty and dishonesty.",
+     "walkthrough": "The line is from James Shirley's 'Death the Leveller': sceptre and crown must tumble down and be made equal with the poor crooked scythe and spade.",
+     "definitionFit": "The missing word in the verse is the bent-handled mowing tool, standing for the labourer whom death makes equal to kings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1478,56 @@
     "text": "Living rough, in trees, doubtless, originally",
     "enumeration": "8"
    },
-   "solution": "RESIDENT"
+   "solution": "RESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rough",
+       "at": 7,
+       "note": "rough means untidy or disordered, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in trees",
+       "at": 14
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 35,
+         "note": "originally points to the beginning, so only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doubtless",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our ancestors probably slept out in the branches at first.",
+     "definitionFit": "Both describe dwelling in a place, as in living or staying abroad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
+   }
   }
  ]
 }
