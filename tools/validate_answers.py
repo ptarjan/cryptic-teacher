@@ -26,7 +26,10 @@ DOUBTS = re.compile(
     r"|\b(?:unconfirmed|unverified|a placeholder|placeholder) until\b"
     r"|\btreat (?:this|it|that)\b[^.]{0,40}\bas (?:unconfirmed|unverified)\b"
     r"|\bnot fully parsed\b|\bparse is (?:only )?partial\b"
-    r"|\bno wordplay\b[^.]{0,40}\bwas found\b|\bnothing found explains\b",
+    r"|\bno wordplay\b[^.]{0,40}\bwas found\b|\bnothing found explains\b"
+    # book-30050 27A: TENDERS shipped for CONFERS under "does not yield a convincing wordplay"
+    r"|\bwordplay (?:is|remains|seems) (?:unclear|obscure|garbled)\b"
+    r"|\b(?:does not|doesn't) (?:yield|give|offer)\b[^.]{0,20}\b(?:wordplay|parse)\b",
     re.I | re.M)
 
 # "usually spelt X", where X is the answer one or two letters away: the grid

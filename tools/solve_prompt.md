@@ -1,6 +1,6 @@
 # Solving a puzzle that has no published answers
 
-No answers are published yet: solve cold, then annotate this turn.
+Solve cold, then annotate this turn.
 
 ## Input
 
@@ -30,14 +30,14 @@ length, and `from` as clued:
 A printed answer (or the blog's) one letter misread off a scan or mistyped: give the right one, plus
 `"answerTypo": ["DOPE", "<evidence, 40+ characters>"]`.
 
-Spaces, hyphens, apostrophes are stripped. Write it after each pass; a run ending
+Write it after each pass; a run ending
 without it is discarded. Every entry gets an answer of the grid's length;
 one that beats you gets your best crossing fit, `"guess": true`.
-Then check it:
+Check:
 
     python3 tools/apply_solution.py <number> --fill <path> --view
 
-Fix what it reports and rerun. Once it passes, it files the fill and prints the copy to annotate.
+Fix and rerun. Once it passes, it files the fill and prints the copy to annotate.
 
 A blog puzzle takes no model fill ("not written" is no error): give its answers in your `_ann` file.
 
@@ -54,6 +54,7 @@ end with the confidence line: no summary, no further pass.
 The check misses two wrong answers sharing a crossing letter, and an answer
 fitting letters without wordplay: an unparsed answer is suspect. A half-parse is unparsed: each half of a double
 definition must define the answer alone; a homophone needs a second, differently spelled word.
+Before settling for a cryptic or double definition (most misses), try other fitting words for letter wordplay.
 ## Confidence
 
 Your final message is one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:
