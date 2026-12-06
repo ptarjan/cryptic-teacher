@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 24-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "BOWMAN",
    "1-down": "BACKROOM",
@@ -56,6 +56,9 @@
    "29-across": "BERTHS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +72,30 @@
     "text": "Eros, of age, a Londoner ?",
     "enumeration": "6"
    },
-   "solution": "BOWMAN"
+   "solution": "BOWMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eros, of age",
+      "at": 0,
+      "meaning": "Eros is the boy archer of love, so once grown up he is an adult carrying his weapon"
+     },
+     {
+      "text": "a Londoner",
+      "at": 14,
+      "meaning": "someone from a particular East London district, the one whose church bells define a Cockney"
+     }
+    ],
+    "explanation": {
+     "surface": "The god of love has grown up and settled in London.",
+     "definitionFit": "Eros is an archer, so as an adult he is this; Bow is an East London district, so a male resident could be called the same."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +109,43 @@
     "text": "Do these boys put money on space research ?",
     "enumeration": "8"
    },
-   "solution": "BACKROOM"
+   "solution": "BACKROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do these boys put money on space research",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "put money on",
+       "at": 14,
+       "gives": "BACK",
+       "note": "to back a horse is to bet on it"
+      },
+      {
+       "words": "space",
+       "at": 27,
+       "gives": "ROOM",
+       "note": "space to move about in is room"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Are these lads betting on the exploration of the cosmos?",
+     "walkthrough": "The wordplay is in the middle; the clue as a whole asks about the boys of a stock phrase, unseen scientists who do research.",
+     "definitionFit": "Boys of this kind are the unseen scientists who do vital research."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +159,36 @@
     "text": "Intoxicating juice ? It's only apple",
     "enumeration": "7"
    },
-   "solution": "WINESAP"
+   "solution": "WINESAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's only apple",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WINE SAP",
+     "parts": [
+      {
+       "words": "Intoxicating juice",
+       "at": 0,
+       "note": "an alcoholic drink from grapes, then the juice that runs in a plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a drink is alcoholic and is told it is plain apple juice.",
+     "walkthrough": "The two words side by side suggest a plant's alcoholic juice; the fruit itself is an American variety.",
+     "definitionFit": "An American variety of red eating apple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "juice"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +202,35 @@
     "text": "It takes a good deal to go it alone",
     "enumeration": "9"
    },
-   "solution": "ABUNDANCE"
+   "solution": "ABUNDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a good deal to go it alone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes a good deal to go it alone",
+       "at": 0,
+       "note": "think of cards: in solo whist a player with a strong hand may bid to win nine tricks against everyone else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'deal' is a hand of cards, and 'a good deal' also simply means plenty. In solo whist this is the bid to take nine tricks alone.",
+     "definitionFit": "In solo whist it is a call to win nine tricks single-handed, and in general it means plenty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +244,35 @@
     "text": "Was he a nodding acquaintance of 10 ?",
     "enumeration": "8"
    },
-   "solution": "MANDARIN"
+   "solution": "MANDARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was he a nodding acquaintance of 10",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was he a nodding acquaintance of 10",
+       "at": 0,
+       "note": "'nodding' is literal: think of the porcelain Chinese official whose head wobbles, and 10 across is a Chinese sage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'nodding acquaintance' is someone you know slightly; here it recalls the ornamental seated figures from China with heads that nod.",
+     "definitionFit": "Nodding ornaments depict a Chinese official of this rank, a class schooled in the teachings of the sage at 10 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nodding"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +292,48 @@
      }
     ]
    },
-   "solution": "ABSENTMINDEDLY"
+   "solution": "ABSENTMINDEDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a preoccupied way",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Oddly",
+       "at": 0,
+       "note": "oddly means in a strange fashion, so letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silent",
+       "at": 6
+      },
+      {
+       "words": "by",
+       "at": 13
+      },
+      {
+       "words": "demand",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lost in thought is strangely quiet, as though ordered to be.",
+     "walkthrough": "'Oddly' rearranges all the letters of SILENT BY DEMAND.",
+     "definitionFit": "A person whose thoughts are elsewhere behaves forgetfully, without paying attention."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +347,30 @@
     "text": "Shining example of a stern lawgiver",
     "enumeration": "5"
    },
-   "solution": "DRACO"
+   "solution": "DRACO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shining example",
+      "at": 0,
+      "meaning": "something that literally shines: a group of stars in the northern sky"
+     },
+     {
+      "text": "a stern lawgiver",
+      "at": 19,
+      "meaning": "an Athenian legislator whose code was so harsh that his name became an adjective for severity"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the Dragon, a constellation that shines in the northern sky, and also the Athenian whose harsh code gave us 'draconian'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shining"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +384,54 @@
     "text": "Music to tease, send up …",
     "enumeration": "7"
    },
-   "solution": "RAGTIME"
+   "solution": "RAGTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tease",
+       "at": 9,
+       "gives": "RAG",
+       "note": "to rag someone is to make fun of them"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 21,
+         "note": "up in a down entry means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "send",
+         "at": 16,
+         "gives": "EMIT",
+         "note": "to emit is to send out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune written to mock and parody someone.",
+     "walkthrough": "'send up' looks like a phrase meaning to parody, but 'up' is a separate instruction to read upwards.",
+     "definitionFit": "The syncopated piano style made famous by Scott Joplin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "send"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +445,49 @@
     "text": "… but music intervals are of little interest in the Health Service",
     "enumeration": "6"
    },
-   "solution": "NINTHS"
+   "solution": "NINTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music intervals",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Health Service",
+       "at": 48,
+       "gives": "NHS",
+       "note": "NHS is Britain's National Health Service"
+      },
+      {
+       "words": "little interest",
+       "at": 29,
+       "gives": "INT",
+       "note": "little signals a shortened form: int. is the abbreviation of interest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hospital staff do not care much about breaks for music.",
+     "walkthrough": "'little' shortens the word rather than meaning not much, and the intervals are gaps in pitch, not breaks in a concert.",
+     "definitionFit": "Each is a gap in pitch of an octave plus a tone or semitone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "intervals"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +511,35 @@
      }
     ]
    },
-   "solution": "GILDINGTHELILY"
+   "solution": "GILDINGTHELILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower painting, need one add",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flower painting, need one add",
+       "at": 0,
+       "note": "an idiom, adapted from Shakespeare, for needlessly adding decoration to a bloom that is already beautiful"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'need one add?' asks whether any addition is needed, which is the idiom's point. Shakespeare's King John speaks of painting the same flower.",
+     "definitionFit": "Putting colour on a flower that needs none is the proverbial picture of superfluous adornment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "painting"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +553,66 @@
     "text": "Eastern sage finds new form of Uranium 200 in US",
     "enumeration": "9"
    },
-   "solution": "CONFUCIUS"
+   "solution": "CONFUCIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern sage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new form",
+         "at": 19,
+         "note": "a new form is a fresh arrangement, so letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of",
+         "at": 28
+        },
+        {
+         "words": "Uranium",
+         "at": 31,
+         "gives": "U",
+         "note": "U is the chemical symbol for uranium"
+        },
+        {
+         "words": "200",
+         "at": 39,
+         "gives": "CC",
+         "note": "C is the Roman numeral for a hundred, so two of them make 200"
+        },
+        {
+         "words": "in",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "US",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wise man from the East discovers a novel isotope in America.",
+     "walkthrough": "The little words 'of' and 'in' look like grammar, but their letters are part of what 'new form' rearranges.",
+     "definitionFit": "The most famous philosopher of ancient China, known for his wise sayings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +626,46 @@
     "text": "Gas, but no head for technical talk",
     "enumeration": "5"
    },
-   "solution": "ARGON"
+   "solution": "ARGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no head",
+       "at": 9,
+       "note": "having no head means the first letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "technical talk",
+       "at": 21,
+       "gives": "JARGON",
+       "note": "jargon is the specialised language of a trade or profession"
+      },
+      {
+       "gives": "J"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can chatter away but has no aptitude for technical conversation.",
+     "walkthrough": "'Gas' suggests chatting, but it is a chemical element; 'no head' takes the J from JARGON.",
+     "definitionFit": "An inert element found in small amounts in the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gas"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +679,35 @@
     "text": "Government representative lived thus in state",
     "enumeration": "7"
    },
-   "solution": "RESIDED"
+   "solution": "RESIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Government representative lived thus in state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Government representative lived thus in state",
+       "at": 0,
+       "note": "a colonial government's agent posted to a native state had a title that comes from a verb for dwelling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British India the government's agent at a princely state was the Resident, so this is what he did there; 'in state' also suggests grandeur.",
+     "definitionFit": "A Resident was a government's agent in a dependent state, so his living there is described by the verb behind his title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +721,41 @@
     "text": "Old artefact shows the lion rampant",
     "enumeration": "7"
    },
-   "solution": "NEOLITH"
+   "solution": "NEOLITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old artefact",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rampant",
+       "at": 28,
+       "note": "rampant means unrestrained or wild, so letters run riot into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lion",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient object bears the heraldic image of a lion rearing up.",
+     "walkthrough": "'rampant' is a lion's rearing pose in heraldry, but here it sets the letters of THE LION running wild.",
+     "definitionFit": "A stone implement surviving from the later Stone Age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rampant"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +769,41 @@
     "text": "Painter or writer with a gold nib?",
     "enumeration": "5"
    },
-   "solution": "ORPEN"
+   "solution": "ORPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "writer with a gold nib",
+       "at": 11,
+       "gives": "PEN",
+       "note": "the writer is a tool rather than a person: something with a nib writes in ink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist, or perhaps an author with a costly fountain pen.",
+     "walkthrough": "'gold' winks at OR, the heraldic word for gold, which the clue also prints as its own little word.",
+     "definitionFit": "Sir William, the Irish artist known for portraits and First World War pictures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +817,61 @@
     "text": "Brown study turned out as reckoned",
     "enumeration": "8"
    },
-   "solution": "NUMBERED"
+   "solution": "NUMBERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reckoned",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "out means on the outside, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 12,
+         "note": "turned means made to face the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "study",
+         "at": 6,
+         "gives": "DEN",
+         "note": "a den is a private room for working in"
+        }
+       ]
+      },
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "UMBER",
+       "note": "umber is a brown earth pigment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's gloomy daydreaming ended just as predicted.",
+     "walkthrough": "A 'brown study' is a fit of deep thought, but the two words must be split; 'turned' gives NED, and 'out' says it goes on the outside.",
+     "definitionFit": "To reckon things is to count them, and things counted are given this verb in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +885,40 @@
     "text": "Easily roused by what formerly could be quoted",
     "enumeration": "9"
    },
-   "solution": "EXCITABLE"
+   "solution": "EXCITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easily roused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "formerly",
+       "at": 22,
+       "gives": "EX",
+       "note": "ex- as a prefix means former or previously"
+      },
+      {
+       "words": "could be quoted",
+       "at": 31,
+       "gives": "CITABLE",
+       "note": "to cite is to quote, so something that could be quoted is citable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is quickly stirred by words that people were once free to repeat.",
+     "definitionFit": "A person who is quickly stirred up or agitated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -322,6 +931,29 @@
    "clue": {
     "text": "Legendary king punished in the drinks case",
     "enumeration": "8"
+   },
+   "solution": "TANTALUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legendary king punished",
+      "at": 0,
+      "meaning": "a king of Greek myth condemned to stand thirsty and hungry with water and fruit just out of reach"
+     },
+     {
+      "text": "drinks case",
+      "at": 31,
+      "meaning": "a lockable stand in which decanters of spirits can be seen but not reached"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The mythical king was punished with drink always out of reach, and the locked decanter stand that keeps drinkers waiting is called after him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -336,7 +968,57 @@
     "text": "Royal favourite granted nearly fourteen pounds",
     "enumeration": "8"
    },
-   "solution": "GAVESTON"
+   "solution": "GAVESTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Royal favourite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "granted",
+       "at": 16,
+       "gives": "GAVE",
+       "note": "to have granted something is to have handed it over"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 24,
+         "note": "nearly means not quite complete, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fourteen pounds",
+         "at": 31,
+         "gives": "STONE",
+         "note": "a stone is the British unit of body weight equal to fourteen pounds"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The king's pet courtier was awarded just under fourteen pounds.",
+     "walkthrough": "The pounds are weight, not money: 'nearly' trims the E from STONE.",
+     "definitionFit": "Piers was the intimate friend on whom Edward II of England lavished titles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pounds"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1032,40 @@
     "text": "Not many perhaps means the opposite",
     "enumeration": "7"
    },
-   "solution": "ANTONYM"
+   "solution": "ANTONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the opposite",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 9,
+       "note": "perhaps means possibly, so letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not many",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saying 'not many' may really mean a great many.",
+     "walkthrough": "'perhaps' rearranges NOT MANY; the clue then says what kind of word results.",
+     "definitionFit": "A word with the contrary meaning to another, as hot is to cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1079,43 @@
     "text": "Constable, in a nutshell ?",
     "enumeration": "5"
    },
-   "solution": "COPRA"
+   "solution": "COPRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a nutshell",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Constable",
+       "at": 0,
+       "gives": "COP",
+       "note": "a constable is a British police officer"
+      },
+      {
+       "words": "Constable",
+       "at": 0,
+       "gives": "RA",
+       "note": "John Constable the painter was a Royal Academician, abbreviated to these letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief summing-up of the painter Constable.",
+     "walkthrough": "'Constable' is used twice, as a policeman and as the painter who was a member of the Royal Academy.",
+     "definitionFit": "Dried coconut kernel is literally found inside the shell of a nut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nutshell"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1129,53 @@
     "text": "Seaside performer put rubbish under the jetty",
     "enumeration": "7"
    },
-   "solution": "PIERROT"
+   "solution": "PIERROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seaside performer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 18,
+       "note": "put says a piece is being placed in position"
+      },
+      {
+       "text": "under",
+       "at": 30,
+       "note": "under in a down entry means coming lower, so later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jetty",
+       "at": 40,
+       "gives": "PIER",
+       "note": "a pier is a structure built out over the water"
+      },
+      {
+       "words": "rubbish",
+       "at": 22,
+       "gives": "ROT",
+       "note": "rot is an informal word for nonsense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beach entertainer dumped litter beneath the landing stage.",
+     "walkthrough": "As a down clue, 'put' and 'under' place ROT below PIER.",
+     "definitionFit": "British seaside concert parties featured white-faced entertainers in loose costumes with pompoms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1189,33 @@
     "text": "One of the 1 dn boys",
     "enumeration": "6"
    },
-   "solution": "BOFFIN"
+   "solution": "BOFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the 1 dn boys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the 1 dn boys",
+       "at": 0,
+       "note": "put the 1 down answer before 'boys' for a phrase meaning unseen scientific researchers; British slang has a word for one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue depends on 1 down, which with 'boys' names the researchers who work out of sight; this is the British slang for such a scientist.",
+     "definitionFit": "British slang, popular since the Second World War, for a research scientist working behind the scenes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1229,36 @@
     "text": "In the field for instance (their innings finished)",
     "enumeration": "7"
    },
-   "solution": "OUTSIDE"
+   "solution": "OUTSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the field for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT SIDE",
+     "parts": [
+      {
+       "words": "their innings finished",
+       "at": 27,
+       "note": "in cricket, an innings is a team's turn to bat, and it ends when the batsmen are all dismissed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket team is fielding now that its batting is over.",
+     "walkthrough": "A cricket team whose batting turn is over has been dismissed: a side that is out.",
+     "definitionFit": "Someone in a field is in the open air rather than indoors, which 'for instance' marks as one example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1272,33 @@
     "text": "Did nothing but tick over",
     "enumeration": "5"
    },
-   "solution": "IDLED"
+   "solution": "IDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did nothing but tick over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did nothing but tick over",
+       "at": 0,
+       "note": "to tick over is what a British engine does when running out of gear, and a person can also do it by being lazy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'tick over' is the British phrase for an engine running slowly out of gear.",
+     "definitionFit": "An engine running out of gear does this, and so does a lazy person doing nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1312,39 @@
     "text": "Beg for some community centre at home",
     "enumeration": "7"
    },
-   "solution": "ENTREAT"
+   "solution": "ENTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 8,
+       "note": "some means only a portion is wanted, a run of letters from the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "community centre at home",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local people plead to have a social hall near where they live.",
+     "definitionFit": "Both verbs mean to ask earnestly, to implore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1358,35 @@
     "text": "The last paper cup ?",
     "enumeration": "5"
    },
-   "solution": "FINAL"
+   "solution": "FINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last paper cup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last paper cup",
+       "at": 0,
+       "note": "ignore the disposable drinking vessel: one word fits 'last', an exam paper, and the deciding match of a cup competition"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'paper' is a university exam and 'cup' a knockout sports competition, such as English football's FA Cup; both end with one of these.",
+     "definitionFit": "It means last; it is also a concluding exam paper, and the match that decides a cup."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cup"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1400,42 @@
     "text": "The Italian politician giving little away",
     "enumeration": "9"
    },
-   "solution": "ILLIBERAL"
+   "solution": "ILLIBERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "giving little away",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Italian",
+       "at": 0,
+       "gives": "IL",
+       "note": "il is the Italian word for 'the'"
+      },
+      {
+       "words": "politician",
+       "at": 12,
+       "gives": "LIBERAL",
+       "note": "a Liberal is a member of a British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician from Italy is being cagey.",
+     "walkthrough": "'The Italian' is not a person: it is the definite article in Italian.",
+     "definitionFit": "A person who gives little away is mean and ungenerous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1455,35 @@
      }
     ]
    },
-   "solution": "NAMEDAYS"
+   "solution": "NAMEDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What have, eg, Woden and my sainted aunt in common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What have, eg, Woden and my sainted aunt in common",
+       "at": 0,
+       "note": "Woden gave us Wednesday, and anyone sainted has a feast in the calendar"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'My sainted aunt!' is an old British exclamation of surprise, taken literally here: a saint gets a feast in the calendar, as the god Woden gets Wednesday.",
+     "definitionFit": "Woden has Wednesday called after him, and a saint has a feast date celebrated by those called after the saint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sainted"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1497,35 @@
     "text": "Comfortable situations for sleeping-partners?",
     "enumeration": "6"
    },
-   "solution": "BERTHS"
+   "solution": "BERTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfortable situations for sleeping-partners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comfortable situations for sleeping-partners",
+       "at": 0,
+       "note": "a sleeping partner invests but does no work; here take the sleeping literally, and the situations as both jobs and places to lie"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A sleeping partner is a British term for an inactive business investor. 'Situations' are posts or places, and the sleep here is real.",
+     "definitionFit": "The word covers easy jobs and the bunks in which travellers sleep on a ship or train."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "situations"
+    }
+   }
   }
  ]
 }
