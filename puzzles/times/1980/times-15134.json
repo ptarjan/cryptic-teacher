@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "UGLYDUCKLING",
    "1-down": "UPSTART",
@@ -46,8 +46,28 @@
    "24-down": "PLUTO",
    "27-across": "LONGITUDE",
    "28-across": "BRIGHTONROCK"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "PURBECK",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "RIDER",
+    "sure": 82,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "UNIT",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +78,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Not a fair description of a rubious cygnet",
+    "text": "Not a fair description of a fabulous cygnet",
     "enumeration": "4,8",
     "separators": [
      {
@@ -67,7 +87,35 @@
      }
     ]
    },
-   "solution": "UGLYDUCKLING"
+   "solution": "UGLYDUCKLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a fair description of a fabulous cygnet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a fair description of a fabulous cygnet",
+       "at": 0,
+       "note": "fair means beautiful as well as just, and fabulous means belonging to a fable: think of Hans Christian Andersen's young swan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been unjust in describing a marvellous young swan.",
+     "definitionFit": "Andersen's tale calls the young swan plain and mistakes its species, a label neither just nor flattering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +129,34 @@
     "text": "Bottom rung of this parvenu's ladder",
     "enumeration": "7"
    },
-   "solution": "UPSTART"
+   "solution": "UPSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bottom rung of this parvenu's ladder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bottom rung of this parvenu's ladder",
+       "at": 0,
+       "note": "a social climber begins the ascent on the lowest step, and the name for such a person can be split to say so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A social climber is only beginning the ascent.",
+     "definitionFit": "A parvenu is someone newly risen to wealth or rank, and the lowest rung is where a climb begins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +170,42 @@
     "text": "Bounded by a section of grassland",
     "enumeration": "5"
    },
-   "solution": "LEAPT"
+   "solution": "LEAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bounded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grassland",
+       "at": 24,
+       "gives": "LEA",
+       "note": "lea is a poetic word for a meadow"
+      },
+      {
+       "words": "a section of",
+       "at": 11,
+       "gives": "PT",
+       "note": "pt is short for part, a section of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Land with a stretch of meadow along its border.",
+     "walkthrough": "'Bounded' looks like 'enclosed', but the sense wanted is jumping.",
+     "definitionFit": "To bound is to spring or jump, so this is the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bounded"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +219,42 @@
     "text": "Adorn a record, we hear, of divine laws",
     "enumeration": "9"
    },
-   "solution": "DECALOGUE"
+   "solution": "DECALOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divine laws",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DECALOGUE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 16,
+       "note": "we hear means words are taken as they strike the ear, not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adorn a record",
+       "at": 0,
+       "gives": "DECKALOG",
+       "note": "to deck is to adorn and a log is a record: deck a log"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book of God's commands is said to be getting decorated.",
+     "definitionFit": "It is the formal name for the Ten Commandments given to Moses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +268,40 @@
     "text": "Firm in the money",
     "enumeration": "4"
    },
-   "solution": "COIN"
+   "solution": "COIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the money",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "CO",
+       "note": "co. is short for company, a firm"
+      },
+      {
+       "words": "in",
+       "at": 5,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business is making plenty of cash.",
+     "definitionFit": "Metal currency, and slang for cash generally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +315,41 @@
     "text": "A worker who is not short of script",
     "enumeration": "8"
    },
-   "solution": "LONGHAND"
+   "solution": "LONGHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "script",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "who is not short",
+       "at": 9,
+       "gives": "LONG",
+       "note": "long is the opposite of short"
+      },
+      {
+       "words": "A worker",
+       "at": 0,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in farm hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer or actor with plenty of text to work with.",
+     "definitionFit": "Ordinary handwriting with every word written out in full is a kind of script."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,10 +360,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Arctic freezer, to be more at, Particular",
+    "text": "Arctic freezer, to be more particular",
     "enumeration": "5"
    },
-   "solution": "NICER"
+   "solution": "NICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more particular",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arctic",
+       "at": 0,
+       "gives": "N",
+       "note": "the Arctic is in the north, N"
+      },
+      {
+       "words": "freezer",
+       "at": 7,
+       "gives": "ICER",
+       "note": "taken as something that ices, an icer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being precise about which polar cold store is meant.",
+     "definitionFit": "In its older sense nice means precise or fussy, so the comparative is more fastidious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -162,10 +407,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Horse friend had on order need in the ring",
+    "text": "Horse friend had on order in the ring",
     "enumeration": "8"
    },
-   "solution": "PALOMINO"
+   "solution": "PALOMINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "had on",
+       "at": 13,
+       "note": "having something on means carrying it attached, so one piece adjoins another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 6,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "order",
+       "at": 20,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "words": "in",
+       "at": 26,
+       "gives": "IN"
+      },
+      {
+       "words": "the ring",
+       "at": 29,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riding friend has reserved an animal for the show ring.",
+     "definitionFit": "It is a golden animal with a pale mane and tail."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,10 +473,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Refugepossibly say on Jock's chimney",
+    "text": "Refuge — possibly say on Jock's chimney",
     "enumeration": "6"
    },
-   "solution": "ASYLUM"
+   "solution": "ASYLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on places one piece above another in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 9,
+         "note": "possibly hints that the letters could stand in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "say",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Jock's chimney",
+       "at": 25,
+       "gives": "LUM",
+       "note": "Jock is a nickname for a Scot, and a lum is a Scottish chimney"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A safe place, perhaps on a Scotsman's roof.",
+     "definitionFit": "A place of safety, as sought by people fleeing persecution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +541,44 @@
     "text": "Cannot be involved with his supporter on board",
     "enumeration": "9"
    },
-   "solution": "STANCHION"
+   "solution": "STANCHION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supporter on board",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be involved with",
+       "at": 7,
+       "note": "involved means tangled or intricate, so letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cannot",
+       "at": 0
+      },
+      {
+       "words": "his",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is barred from dealings with a director who backs them.",
+     "definitionFit": "On a ship it is an upright post holding up a rail or deck, and 'on board' means on a ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +592,44 @@
     "text": "With which to grasp a sound legal provision",
     "enumeration": "5"
    },
-   "solution": "CLAWS"
+   "solution": "CLAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which to grasp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CLAWS",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 22,
+       "note": "sound tells you to take a word by its noise, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "legal provision",
+       "at": 28,
+       "gives": "CLAUSE",
+       "note": "a clause is a provision in a contract or law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tool for understanding a solid piece of law.",
+     "definitionFit": "An animal or bird seizes and holds things using its hooked nails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +643,34 @@
     "text": "Top hundred's leaders led thousands",
     "enumeration": "6"
    },
-   "solution": "ATTILA"
+   "solution": "ATTILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top hundred's leaders led thousands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top hundred's leaders led thousands",
+       "at": 0,
+       "note": "the leading letters of 'hundred' are HUN, so this is the top man among that people, who commanded a great horde"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chiefs of an elite hundred commanded far bigger numbers.",
+     "definitionFit": "The most famous of the Huns was their king, who commanded huge armies against Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hundred's"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +685,41 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "CHARCOAL"
+   "solution": "CHARCOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the daily",
+       "at": 16,
+       "gives": "CHAR",
+       "note": "a daily is old British slang for a cleaning woman who comes each day, also called a char"
+      },
+      {
+       "words": "fuel",
+       "at": 26,
+       "gives": "COAL",
+       "note": "coal is a fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pulling in the day's supply of fuel.",
+     "definitionFit": "Artists sketch with burnt sticks, and the resulting picture takes the material's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +733,47 @@
     "text": "Island's order of exile to Buenos Aires",
     "enumeration": "6"
    },
-   "solution": "TOBAGO"
+   "solution": "TOBAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 24,
+       "gives": "TO"
+      },
+      {
+       "words": "Buenos Aires",
+       "at": 27,
+       "gives": "BA",
+       "note": "BA is the usual short form of the Argentine capital's name"
+      },
+      {
+       "words": "order of exile",
+       "at": 9,
+       "gives": "GO",
+       "note": "'Go!' is what someone being banished is told"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island government banishes someone to Argentina.",
+     "walkthrough": "The banishing command comes last, as if a ruler were saying it in an old-fashioned word order.",
+     "definitionFit": "This Caribbean isle forms a republic with Trinidad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +787,45 @@
     "text": "Exclude it with a single voice",
     "enumeration": "8"
    },
-   "solution": "BARITONE"
+   "solution": "BARITONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "voice",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Exclude",
+       "at": 0,
+       "gives": "BAR",
+       "note": "to bar is to exclude"
+      },
+      {
+       "words": "it",
+       "at": 8,
+       "gives": "IT"
+      },
+      {
+       "words": "a single",
+       "at": 16,
+       "gives": "ONE",
+       "note": "a single means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody unanimously votes to keep something out.",
+     "definitionFit": "It is a male singing range between tenor and bass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +839,74 @@
     "text": "Praise once embarrassed one in quiet surroundings",
     "enumeration": "8"
    },
-   "solution": "ENCOMIUM"
+   "solution": "ENCOMIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "embarrassed",
+         "at": 12,
+         "note": "embarrassed means thrown into confusion, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "once",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 28,
+         "note": "in says one piece sits within another"
+        },
+        {
+         "text": "surroundings",
+         "at": 37,
+         "note": "surroundings are what lies all round something, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quiet",
+         "at": 31,
+         "gives": "MUM",
+         "note": "mum means silent, as in 'keep mum'"
+        },
+        {
+         "words": "one",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A compliment once made somebody blush in a hushed place.",
+     "definitionFit": "A formal word for a speech or piece of writing that extols someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "embarrassed"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +920,48 @@
     "text": "Could be two to one in open heart surgery for instance",
     "enumeration": "9"
    },
-   "solution": "OPERATION"
+   "solution": "OPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heart surgery for instance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "open",
+       "at": 23,
+       "gives": "OPEN"
+      },
+      {
+       "words": "Could be two to one",
+       "at": 0,
+       "gives": "RATIO",
+       "note": "two to one is an example of a ratio"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The odds of a patient pulling through a cardiac procedure.",
+     "walkthrough": "'open heart' wants to be read together, but 'open' is the container.",
+     "definitionFit": "Surgery on the heart is one example of a surgical procedure."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +981,35 @@
      }
     ]
    },
-   "solution": "BLACKLEG"
+   "solution": "BLACKLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neither a striking nor a colourful member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Neither a striking nor a colourful member",
+       "at": 0,
+       "note": "striking means refusing to work, and a member can be a limb: think of a worker who won't join a walk-out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some dull person in a club.",
+     "definitionFit": "It is British slang for a strike-breaker; a leg is a member, and black is not a colourful shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +1023,42 @@
     "text": "The tower of Charles Frank, see!",
     "enumeration": "8"
    },
-   "solution": "MARTELLO"
+   "solution": "MARTELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Charles Frank",
+       "at": 13,
+       "gives": "MARTEL",
+       "note": "Charles Martel was the ruler of the Franks who won the battle of Tours in 732"
+      },
+      {
+       "words": "see",
+       "at": 28,
+       "gives": "LO",
+       "note": "lo! is an old word for look!"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a tower belonging to a Mr Charles Frank.",
+     "walkthrough": "'Frank' looks like a surname but gives the man's people.",
+     "definitionFit": "Squat round coastal forts of this name were built in Britain against a Napoleonic invasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +1072,64 @@
     "text": "A great deal of money in a famous Manx mouse?",
     "enumeration": "6"
    },
-   "solution": "MICKLE"
+   "solution": "MICKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great deal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "famous Manx",
+         "at": 27,
+         "note": "Manx cats, a well-known breed from the Isle of Man, have no tail, so a last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mouse",
+         "at": 39,
+         "gives": "MICKEY",
+         "note": "Mickey is the famous Disney mouse"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "money",
+       "at": 16,
+       "gives": "L",
+       "note": "L is the pound sign's letter, from Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated rodent from the Isle of Man is worth a fortune.",
+     "walkthrough": "'Manx' takes the Y off MICKEY, leaving MICKE, and 'in' places L within it.",
+     "definitionFit": "It is a Scots and northern word for a large amount, as in the proverb about many a little."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Manx"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1143,64 @@
     "text": "About 100 up ? Nothing in it. Make good loss",
     "enumeration": "6"
    },
-   "solution": "RECOUP"
+   "solution": "RECOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make good loss",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 23,
+       "note": "in it says one piece goes within what has been built"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "About",
+         "at": 0,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        },
+        {
+         "words": "100",
+         "at": 6,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        },
+        {
+         "words": "up",
+         "at": 10,
+         "gives": "UP"
+        }
+       ]
+      },
+      {
+       "words": "Nothing",
+       "at": 15,
+       "gives": "O",
+       "note": "O looks like zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler who seems a hundred ahead really has no gain and must win back losses.",
+     "definitionFit": "The verb means to win back what one has lost, such as money spent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1214,32 @@
     "text": "Marmoreal isle",
     "enumeration": "7"
    },
-   "solution": "PURBECK"
+   "solution": "PURBECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marmoreal isle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Marmoreal isle",
+       "at": 0,
+       "note": "marmoreal means of marble: think of the Dorset peninsula called an isle, known for its decorative stone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The so-called Isle in Dorset, southern England, is really a peninsula, and gives its name to a polished limestone called marble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1253,33 @@
     "text": "Waterfall haunted Wordsworth like a passion",
     "enumeration": "8"
    },
-   "solution": "CATARACT"
+   "solution": "CATARACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waterfall haunted Wordsworth like a passion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Waterfall haunted Wordsworth like a passion",
+       "at": 0,
+       "note": "a quotation from the poem Tintern Abbey, where the poet says a 'sounding' one did this to him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nature poet could not stop thinking about falling water.",
+     "definitionFit": "In Tintern Abbey the poet writes of the sounding one that haunted him: a great rush of falling water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -395,6 +1292,34 @@
    "clue": {
     "text": "Something one put on a horse?",
     "enumeration": "5"
+   },
+   "solution": "RIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something one put on a horse?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something one put on a horse?",
+       "at": 0,
+       "note": "not a bet or a saddle: think of who sits there, and of the name for an extra clause put on to a document"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has placed a bet at the races.",
+     "definitionFit": "A jockey is put up on a mount, and an added clause is something put on to a bill or contract."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -409,7 +1334,29 @@
     "text": "Wet blanket for fire control",
     "enumeration": "6"
    },
-   "solution": "DAMPER"
+   "solution": "DAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wet blanket",
+      "at": 0,
+      "meaning": "a person or thing that spoils everyone's enjoyment"
+     },
+     {
+      "text": "fire control",
+      "at": 16,
+      "meaning": "a metal plate in a flue that regulates the draught"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something depressing puts one on the proceedings, and the plate in a chimney flue that slows burning is one too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blanket"
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1370,30 @@
     "text": "Underworld boss as submarine fuel supplier",
     "enumeration": "5"
    },
-   "solution": "PLUTO"
+   "solution": "PLUTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underworld boss",
+      "at": 0,
+      "meaning": "the Roman god ruling the dead, not a gangster"
+     },
+     {
+      "text": "submarine fuel supplier",
+      "at": 19,
+      "meaning": "the wartime Pipe Line Under The Ocean, which carried petrol beneath the Channel to France"
+     }
+    ],
+    "explanation": {
+     "surface": "A gang leader sells oil to the navy.",
+     "definitionFit": "The Roman god ruled the dead below ground; the same letters named the undersea pipeline that fuelled the Allies after D-Day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "submarine"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,6 +1407,35 @@
     "text": "One regiment to trust with the investment",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0,
+      "meaning": "the number one, a single thing"
+     },
+     {
+      "text": "regiment",
+      "at": 4,
+      "meaning": "an example of a military formation"
+     },
+     {
+      "text": "trust with the investment",
+      "at": 16,
+      "meaning": "a word that goes before 'trust' to name a British pooled fund, like a mutual fund"
+     }
+    ],
+    "explanation": {
+     "surface": "A single body of soldiers can be relied on with the money.",
+     "definitionFit": "The number one, a body of troops, and the kind of British trust that pools small investors' money all share this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trust"
+    }
    }
   },
   {
@@ -450,6 +1449,37 @@
    "clue": {
     "text": "Like the face of ELD",
     "enumeration": "5"
+   },
+   "solution": "LINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the face of ELD",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "rebus",
+     "reading": "ED with an L between its letters",
+     "parts": [
+      {
+       "words": "Like the face of ELD",
+       "at": 0,
+       "note": "look at the three capitals: the middle one stands inside the other two"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "How an aged person's features look.",
+     "walkthrough": "ELD is an old word for old age, and its capitals also show L in ED.",
+     "definitionFit": "Eld is a poetic word for old age, whose face is wrinkled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ELD"
+    }
    }
   },
   {
@@ -464,7 +1494,34 @@
     "text": "Degrees of difference with Kipling's twain",
     "enumeration": "9"
    },
-   "solution": "LONGITUDE"
+   "solution": "LONGITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Degrees of difference with Kipling's twain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Degrees of difference with Kipling's twain",
+       "at": 0,
+       "note": "Kipling wrote 'East is East, and West is West, and never the twain shall meet': think of how a map measures the distance between them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How far one thing differs from a pair described by Kipling.",
+     "definitionFit": "Kipling's twain are East and West, and position east or west on the globe is measured in degrees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Degrees"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1541,34 @@
      }
     ]
    },
-   "solution": "BRIGHTONROCK"
+   "solution": "BRIGHTONROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweetly sticky novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sweetly sticky novel",
+       "at": 0,
+       "note": "a Graham Greene book that shares its title with a stick of hard seaside candy, so 'sticky' is a pun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Graham Greene's 1938 book is named after the stick of hard candy sold at an English seaside resort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sticky"
+    }
+   }
   }
  ]
 }
