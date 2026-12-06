@@ -102,6 +102,7 @@ import argparse
 import ctypes
 import datetime
 import errno
+import faulthandler
 import functools
 import hashlib
 import itertools
@@ -210,6 +211,9 @@ def unit_status(unit, run):
     if titled():
         import setproctitle
         setproctitle.setproctitle(unit_title(unit))
+    # SIGUSR2 prints every thread's stack to the unit's log: a unit grown past its memory says where
+    # it is (py-spy may not attach here).
+    faulthandler.register(signal.SIGUSR2, file=2, all_threads=True)
     try:
         return edition_commit.EXITS.get(run(), 1)
     except ocr_remote.DesktopLost as e:
