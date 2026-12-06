@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 3-down",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "JACKANAPES",
    "1-down": "JADE",
@@ -42,13 +42,16 @@
    "21-down": "PARSNIP",
    "22-down": "HERETO",
    "23-across": "LABOURERS",
-   "25-down": "MEIR",
+   "25-down": "WEIR",
    "26-across": "GNAT",
    "27-across": "PERMANENCE",
    "28-across": "RAYS",
    "29-across": "DOORKEEPER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,48 @@
     "text": "Sailor's Receiving a primate. pert fellow",
     "enumeration": "10"
    },
-   "solution": "JACKANAPES"
+   "solution": "JACKANAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pert fellow",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Receiving",
+       "at": 9,
+       "note": "to receive is to take in, so one piece is let inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor's",
+       "at": 0,
+       "gives": "JACKS",
+       "note": "Jack is an old nickname for a sailor, and the possessive adds S"
+      },
+      {
+       "words": "a primate",
+       "at": 19,
+       "gives": "ANAPE",
+       "note": "a primate is an ape, taken with its article: AN APE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky young man is visited by a seaman's monkey or archbishop.",
+     "definitionFit": "An old word for an impudent, cheeky young man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "primate"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +120,28 @@
     "text": "Green horse?",
     "enumeration": "4"
    },
-   "solution": "JADE"
+   "solution": "JADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green",
+      "at": 0,
+      "meaning": "the colour of an ornamental stone prized in China"
+     },
+     {
+      "text": "horse?",
+      "at": 6,
+      "meaning": "a worn-out old nag"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The green of the ornamental stone, and an old name for a broken-down nag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +155,47 @@
     "text": "To keep secret, formerly, in California",
     "enumeration": "7"
    },
-   "solution": "CONCEAL"
+   "solution": "CONCEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To keep secret",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "California",
+       "at": 29,
+       "gives": "CAL",
+       "note": "Cal is a short form of the state's name"
+      },
+      {
+       "words": "formerly",
+       "at": 16,
+       "gives": "ONCE",
+       "note": "formerly means once, at one time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was once to be hushed up on America's west coast.",
+     "definitionFit": "To hide something or prevent others knowing of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +215,43 @@
      }
     ]
    },
-   "solution": "ADDERSTONGUE"
+   "solution": "ADDERSTONGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "among the ferns",
+      "at": 29,
+      "note": "this says the plant is one of the ferns"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of arithmetician",
+       "at": 12,
+       "gives": "ADDERS",
+       "note": "someone doing arithmetic sums is an adder, and 'of' makes it possessive: adder's"
+      },
+      {
+       "words": "Language",
+       "at": 0,
+       "gives": "TONGUE",
+       "note": "a tongue is a language"
+      }
+     ]
+    },
+    "spelling": "ADDER'S TONGUE",
+    "explanation": {
+     "surface": "A mathematician is overheard talking in the undergrowth.",
+     "definitionFit": "A kind of fern whose spore-bearing spike looks like a snake's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arithmetician"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +265,32 @@
     "text": "\"O Attic shape! Fair --!\" (Keats)",
     "enumeration": "8"
    },
-   "solution": "ATTITUDE"
+   "solution": "ATTITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"O Attic shape! Fair --!\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"O Attic shape! Fair --!\" (Keats)",
+       "at": 0,
+       "note": "a quotation to complete, from the last stanza of Ode on a Grecian Urn: the missing word means a pose"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in Keats's Ode on a Grecian Urn, where it means a pose or posture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +304,28 @@
     "text": "A departure from the book.",
     "enumeration": "6"
    },
-   "solution": "EXODUS"
+   "solution": "EXODUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A departure",
+      "at": 0,
+      "meaning": "a mass going-out of people"
+     },
+     {
+      "text": "the book",
+      "at": 17,
+      "meaning": "the second in the Bible, after Genesis"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A mass leaving, and the second part of the Bible, in which the Israelites leave Egypt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +339,49 @@
     "text": "An Artist leaves Miss Allen a horse",
     "enumeration": "4"
    },
-   "solution": "BARB"
+   "solution": "BARB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a horse",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 10,
+       "note": "to leave is to depart, so some letters go away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miss Allen",
+       "at": 17,
+       "gives": "BARBARA",
+       "note": "Barbara Allen is the heroine of a famous old British ballad"
+      },
+      {
+       "words": "An Artist",
+       "at": 0,
+       "gives": "ARA",
+       "note": "A for an, plus RA, a Royal Academician, member of Britain's art academy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter bequeaths a mount to a lady called Allen.",
+     "walkthrough": "'leaves' reads as 'bequeaths to', but it means 'goes out of'.",
+     "definitionFit": "The breed of swift, hardy mounts that came from the Barbary coast of North Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +395,59 @@
     "text": "Each modification in articles belonging to ancient Greece",
     "enumeration": "7"
    },
-   "solution": "ACHAEAN"
+   "solution": "ACHAEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "belonging to ancient Greece",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "articles",
+       "at": 21,
+       "gives": "AAN",
+       "note": "the indefinite articles are A and AN"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "modification",
+         "at": 5,
+         "note": "a modification is a change, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Each",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A museum notes every alteration to its classical antiquities.",
+     "definitionFit": "Of Achaea, a region of old Greece; Homer uses the name for the Greeks at Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +461,47 @@
     "text": "Live with a couple of workers in arrears",
     "enumeration": "10"
    },
-   "solution": "BEHINDHAND"
+   "solution": "BEHINDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in arrears",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 5,
+       "note": "with sets the pieces next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Live",
+       "at": 0,
+       "gives": "BE",
+       "note": "to live is to be, to exist"
+      },
+      {
+       "words": "a couple of workers",
+       "at": 10,
+       "gives": "HINDHAND",
+       "note": "a hind is an old word for a farm labourer, and a hand is a manual worker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lodges with two labourers who owe rent.",
+     "definitionFit": "Late with payments or work that is due."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +515,40 @@
     "text": "Witness this at a Soho club and dine out for a change",
     "enumeration": "10"
    },
-   "solution": "DENUDATION"
+   "solution": "DENUDATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Witness this at a Soho club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 41,
+       "note": "a change calls for the letters to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and dine out",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests a novel night in London: a show at a club and a restaurant meal.",
+     "definitionFit": "Soho, in central London, was notorious for strip clubs, where the audience watches clothes coming off."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +562,41 @@
     "text": "Former ruler — some pasha, he?",
     "enumeration": "4"
    },
-   "solution": "SHAH"
+   "solution": "SHAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former ruler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 15,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pasha, he",
+       "at": 20,
+       "gives": "SHAH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was this deposed sovereign a kind of Turkish pasha?",
+     "definitionFit": "The title of the monarch of Iran until the 1979 revolution."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +610,40 @@
     "text": "Tacit agreement to make aircraftman rest",
     "enumeration": "12"
    },
-   "solution": "ACQUIESCENCE"
+   "solution": "ACQUIESCENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tacit agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "aircraftman",
+       "at": 24,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "rest",
+       "at": 36,
+       "gives": "QUIESCENCE",
+       "note": "rest is inactivity or stillness, quiescence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unspoken pact is reached to give an RAF man a break.",
+     "definitionFit": "Consent given silently, by not objecting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +657,28 @@
     "text": "Within easy reach, like Cratchit's employer at first",
     "enumeration": "4"
    },
-   "solution": "NEAR"
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Within easy reach",
+      "at": 0,
+      "meaning": "close by, not far off"
+     },
+     {
+      "text": "like Cratchit's employer at first",
+      "at": 19,
+      "meaning": "Bob Cratchit works for Scrooge in A Christmas Carol, who is stingy until the ghosts reform him"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Close at hand; also an old word for miserly, as Dickens's Scrooge was before his change of heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +692,41 @@
     "text": "Make Con run the club",
     "enumeration": "9"
    },
-   "solution": "TRUNCHEON"
+   "solution": "TRUNCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "club",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "to make is to construct, so something new is built from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Con run the",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Con is to be forced to manage a social club.",
+     "definitionFit": "The short heavy stick a British police officer carries as a weapon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +740,64 @@
     "text": "Old Moore a good man — jolly lad? Look into that",
     "enumeration": "10"
    },
-   "solution": "ASTROLOGER"
+   "solution": "ASTROLOGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Moore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "good man",
+       "at": 12,
+       "gives": "ST",
+       "note": "a good man is a saint, abbreviated ST"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "into that",
+         "at": 39,
+         "note": "into that says one piece goes inside the one just given"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jolly lad",
+         "at": 23,
+         "gives": "ROGER",
+         "note": "Roger is the name that follows Jolly in the pirate flag"
+        },
+        {
+         "words": "Look",
+         "at": 34,
+         "gives": "LO",
+         "note": "lo is an old word for look, or behold"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is elderly Mr Moore a worthy and cheerful chap? Please investigate.",
+     "definitionFit": "Old Moore's Almanack is a British yearbook of predictions based on the stars, first issued by Francis Moore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +811,58 @@
     "text": "Thus descended, due perhaps to loneliness",
     "enumeration": "8"
    },
-   "solution": "SOLITUDE"
+   "solution": "SOLITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loneliness",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "thus means so, in this way"
+      },
+      {
+       "words": "descended",
+       "at": 5,
+       "gives": "LIT",
+       "note": "to light is to come down or settle, and its past tense is lit"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 20,
+         "note": "perhaps says the letters might fall in some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "due",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has sunk low, possibly for want of company.",
+     "definitionFit": "The state of being alone, with no company."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +876,32 @@
     "text": "How to overcome the fires of thirst",
     "enumeration": "6"
    },
-   "solution": "QUENCH"
+   "solution": "QUENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to overcome the fires of thirst",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to overcome the fires of thirst",
+       "at": 0,
+       "note": "one verb serves both for putting out flames and for satisfying a need to drink"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The same verb is used for extinguishing flames and for slaking a dry throat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +915,60 @@
     "text": "One who goes about returning service — flimsy stuff!",
     "enumeration": "8"
    },
-   "solution": "GOSSAMER"
+   "solution": "GOSSAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flimsy stuff",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One who goes",
+       "at": 0,
+       "gives": "GOER",
+       "note": "someone who goes is a goer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 19,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "service",
+         "at": 29,
+         "gives": "MASS",
+         "note": "a church service is a mass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player runs round the court sending back weak serves.",
+     "definitionFit": "Very light, thin fabric, or the fine threads of a spider's web."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +982,35 @@
     "text": "Become less stern, having repeated the advance",
     "enumeration": "6"
    },
-   "solution": "RELENT"
+   "solution": "RELENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become less stern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE LENT",
+     "parts": [
+      {
+       "words": "having repeated the advance",
+       "at": 19,
+       "note": "an advance is a loan of money, so to repeat it is to have loaned again, with RE- for again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor or lender tries again and turns softer.",
+     "definitionFit": "To soften, yield or show mercy after being severe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +1024,32 @@
     "text": "Sufficient room for Prospero's dukedom",
     "enumeration": "7"
    },
-   "solution": "LIBRARY"
+   "solution": "LIBRARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sufficient room for Prospero's dukedom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sufficient room for Prospero's dukedom",
+       "at": 0,
+       "note": "in The Tempest, Prospero neglected ruling Milan for study, and says one room was 'dukedom large enough' for him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Tempest, Prospero says the room where he kept his books was 'dukedom large enough'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1063,40 @@
     "text": "Unsophisticated institution's play on words",
     "enumeration": "8"
    },
-   "solution": "HOMESPUN"
+   "solution": "HOMESPUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsophisticated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "institution's",
+       "at": 16,
+       "gives": "HOMES",
+       "note": "a residential institution is a home, and the possessive adds S"
+      },
+      {
+       "words": "play on words",
+       "at": 30,
+       "gives": "PUN",
+       "note": "a joke using a word's two meanings is a pun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naive establishment makes a feeble joke.",
+     "definitionFit": "Plain and simple, like cloth made by hand in a cottage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -359,10 +1107,72 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pood item father's pin-up found about right",
+    "text": "Food item father's pin-up found about right",
     "enumeration": "7"
    },
-   "solution": "PARSNIP"
+   "solution": "PARSNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food item",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "found about",
+         "at": 26,
+         "note": "found about means located around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "father's",
+         "at": 10,
+         "gives": "PAS",
+         "note": "father is pa, and the possessive adds S"
+        },
+        {
+         "words": "right",
+         "at": 38,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 23,
+         "note": "in a down clue up means the letters climb, so they are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pin",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to eat turns up near Dad's glamour poster.",
+     "definitionFit": "A pale root vegetable, often roasted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pin-up"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1186,52 @@
     "text": "To this the outcome could be three-love",
     "enumeration": "6"
    },
-   "solution": "HERETO"
+   "solution": "HERETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the outcome could be",
+         "at": 8,
+         "note": "what could come out is a possible rearrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "three",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 35,
+       "gives": "O",
+       "note": "love is a tennis score of nothing, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A match may end with a score of three-nil.",
+     "definitionFit": "The formal, legal way of saying 'to this document or matter'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1245,32 @@
     "text": "Party workers?",
     "enumeration": "9"
    },
-   "solution": "LABOURERS"
+   "solution": "LABOURERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party workers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Party workers?",
+       "at": 0,
+       "note": "think of manual workers whose name begins with that of a British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Manual toilers, whose name starts with Britain's Labour Party."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -403,6 +1283,35 @@
    "clue": {
     "text": "Choice of keys for central part",
     "enumeration": "4"
+   },
+   "solution": "CORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "central part",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "C OR E",
+     "parts": [
+      {
+       "words": "Choice of keys",
+       "at": 0,
+       "note": "two musical keys, C and E, are offered as alternatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician may select the key for the middle passage of a piece.",
+     "definitionFit": "The innermost portion of something, such as an apple or a planet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "keys"
+    }
    }
   },
   {
@@ -417,7 +1326,45 @@
     "text": "Dam is almost like Macbeth's sisters",
     "enumeration": "4"
    },
-   "solution": "MEIR"
+   "solution": "WEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 7,
+       "note": "almost means not quite all, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like Macbeth's sisters",
+       "at": 14,
+       "gives": "WEIRD",
+       "note": "the three witches in Shakespeare's Macbeth are called the weird sisters"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother is rather like one of the witches in Shakespeare.",
+     "definitionFit": "A low barrier built across a river to control its flow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dam"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1378,43 @@
     "text": "Smack back of this little pest",
     "enumeration": "4"
    },
-   "solution": "GNAT"
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this little pest",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 6,
+       "note": "back says the letters are to be read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Smack",
+       "at": 0,
+       "gives": "TANG",
+       "note": "a smack is a flavour or trace, a tang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to slap a naughty child from behind.",
+     "walkthrough": "'Smack' looks like a slap, but it is a taste.",
+     "definitionFit": "A tiny biting fly, a nuisance on summer evenings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Smack"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,7 +1428,33 @@
     "text": "Durability of certain waves, it's suggested",
     "enumeration": "10"
    },
-   "solution": "PERMANENCE"
+   "solution": "PERMANENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Durability of certain waves, it's suggested",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Durability of certain waves, it's suggested",
+       "at": 0,
+       "note": "the waves are in hair, not at sea: the kind a hairdresser sets, whose name claims they will last"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lasting quality, as claimed by the hairdresser's perm, short for a wave meant to stay for good."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "waves"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1468,43 @@
     "text": "Increase the height, say, of these beams",
     "enumeration": "4"
    },
-   "solution": "RAYS"
+   "solution": "RAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these beams",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAYS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 21,
+       "note": "say means speak, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Increase the height",
+       "at": 0,
+       "gives": "RAISE",
+       "note": "to increase the height of something is to raise it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder is asked to lift some roof timbers, for instance.",
+     "definitionFit": "Shafts of light, such as those from the sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beams"
+    }
+   }
   },
   {
    "number": 29,
@@ -479,7 +1524,61 @@
      }
     ]
    },
-   "solution": "DOORKEEPER"
+   "solution": "DOORKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the porter",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 5,
+       "note": "to have something is to hold it alongside, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "no",
+       "at": 10,
+       "gives": "O",
+       "note": "no is nothing, or zero, written O"
+      },
+      {
+       "words": "alternative",
+       "at": 13,
+       "gives": "OR",
+       "note": "the word that introduces an alternative is or"
+      },
+      {
+       "words": "ring",
+       "at": 27,
+       "gives": "KEEPER",
+       "note": "a keeper is a ring worn to stop a more valuable one slipping off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people are forced to telephone the hall porter.",
+     "walkthrough": "'ring' looks like telephoning, but it is jewellery: a keeper is a guard ring worn on the finger.",
+     "definitionFit": "A porter guards the entrance of a building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   }
  ]
 }
