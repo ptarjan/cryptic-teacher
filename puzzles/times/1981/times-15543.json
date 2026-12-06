@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "MORNINGDRESS",
    "1-down": "MOHICAN",
@@ -55,6 +55,9 @@
    "26-across": "WELFARESTATE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -74,7 +77,49 @@
      }
     ]
    },
-   "solution": "MORNINGDRESS"
+   "solution": "MORNINGDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worn at Ascot",
+      "at": 19,
+      "note": "this names the thing worn: the formal clothes seen at the smart English race meeting"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "non",
+       "at": 8,
+       "note": "non means not having, so something is to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sables",
+       "at": 0,
+       "gives": "MOURNINGDRESS",
+       "note": "sables is a literary word for black garments, or mourning dress"
+      },
+      {
+       "words": "U",
+       "at": 12,
+       "note": "the letter as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone snobbish judges fur coats to be vulgar at a smart race meeting.",
+     "walkthrough": "'Sables' suggests furs, but here they are the black clothes of grief. 'U' is British slang for upper-class, so 'non-U' looks like a social verdict; 'non' just removes the U.",
+     "definitionFit": "Royal Ascot is an English race meeting where men in the smartest enclosure must wear tailcoat and top hat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Sables"
+    }
+   }
   },
   {
    "number": 1,
@@ -88,7 +133,55 @@
     "text": "Indian medical officer I am able to understand",
     "enumeration": "7"
    },
-   "solution": "MOHICAN"
+   "solution": "MOHICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "understand",
+       "at": 36,
+       "note": "read it as 'stand under': in a down light, one part is placed below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "medical officer",
+       "at": 7,
+       "gives": "MOH",
+       "note": "MOH stands for Medical Officer of Health, an old British public health post"
+      },
+      {
+       "words": "I",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "am able to",
+       "at": 25,
+       "gives": "CAN",
+       "note": "'am able to' means can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can follow what a doctor from India is saying.",
+     "walkthrough": "'understand' is a play on 'stand under': I CAN stands under MOH in this down entry.",
+     "definitionFit": "The word names a member of a Native American people, formerly called Indians, known from Fenimore Cooper's novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Indian"
+    }
+   }
   },
   {
    "number": 2,
@@ -102,7 +195,36 @@
     "text": "Makes another copy for the Sappers",
     "enumeration": "7"
    },
-   "solution": "RETYPES"
+   "solution": "RETYPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes another copy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE TYPES",
+     "parts": [
+      {
+       "words": "the Sappers",
+       "at": 23,
+       "note": "Sappers are soldiers of the Royal Engineers (RE), so they are the sort of people found in that corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clerk duplicates a document for army engineers.",
+     "walkthrough": "Sappers belong to the Royal Engineers, a British army corps known as the RE; its members are 'RE types'.",
+     "definitionFit": "A typist who keys a document again produces a second copy of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sappers"
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +238,37 @@
     "text": "Struck by claim of Times leader ?",
     "enumeration": "9"
    },
-   "solution": "IMPRESSED"
+   "solution": "IMPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Struck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PRESS ED",
+     "parts": [
+      {
+       "words": "claim of Times leader",
+       "at": 10,
+       "note": "the Times is a newspaper and its leader is the editor, so this is how that person might introduce themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is taken by an argument in the newspaper's main editorial.",
+     "walkthrough": "A 'leader' in a British paper is its main opinion article, but here it is the person in charge, who could say 'I'm press ed'.",
+     "definitionFit": "If something strikes you favourably, it makes a strong mark on your mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +282,60 @@
     "text": "Wellington omitted to return soup",
     "enumeration": "5"
    },
-   "solution": "GUMBO"
+   "solution": "GUMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soup",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "omitted",
+       "at": 11,
+       "note": "what is omitted is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wellington",
+       "at": 0,
+       "gives": "GUMBOOT",
+       "note": "a wellington is a rubber boot, also called a gumboot"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 22,
+         "note": "to return is to go back, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Duke forgot to send back his bowl of soup.",
+     "walkthrough": "The Duke of Wellington is a decoy for the waterproof boot. 'return' turns TO into OT, which is 'omitted' from GUMBOOT.",
+     "definitionFit": "It is a thick soup of the American South, usually thickened with okra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wellington"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +349,48 @@
     "text": "-Favour meaningless repetition about a group",
     "enumeration": "7"
    },
-   "solution": "ROSETTE"
+   "solution": "ROSETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favour",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean around, so one thing surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meaningless repetition",
+       "at": 8,
+       "gives": "ROTE",
+       "note": "rote is mechanical repetition without thought for the meaning"
+      },
+      {
+       "words": "a group",
+       "at": 37,
+       "gives": "SET",
+       "note": "a set is a group of things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone likes hearing the same empty remarks again and again about a band.",
+     "definitionFit": "A favour is a ribbon badge worn to show support, like the rose-shaped ones at British elections."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Favour"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +404,35 @@
     "text": "-Cook's vessel, but later than the \" Discovery \"",
     "enumeration": "7"
    },
-   "solution": "STEAMER"
+   "solution": "STEAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook's vessel, but later than the \" Discovery \"",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cook's vessel, but later than the \" Discovery \"",
+       "at": 1,
+       "note": "Captain Cook's Discovery was a sailing ship; a later kind of ship has the same name as a vessel used by a cook in the kitchen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cook' looks like Captain James Cook, whose ship Discovery went by sail; a kitchen cook has a vessel that shares its name with later, engine-driven ships.",
+     "definitionFit": "It is a pan for cooking in hot vapour, and also a powered ship of the age after sail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cook's"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,6 +451,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FINEFEATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanking turnout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "great",
+       "at": 19,
+       "gives": "FINE",
+       "note": "fine can mean great or excellent"
+      },
+      {
+       "words": "achievement",
+       "at": 25,
+       "gives": "FEAT",
+       "note": "a feat is a notable achievement"
+      },
+      {
+       "words": "by lady",
+       "at": 37,
+       "gives": "HERS",
+       "note": "something done by a lady is hers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has done splendidly to draw such a large crowd.",
+     "walkthrough": "'turnout' suggests attendance, but it is the way someone is dressed; 'Spanking' means strikingly good.",
+     "definitionFit": "A turnout is a person's outfit, and showy clothes are called this in the proverb about what makes fine birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turnout"
+    }
    }
   },
   {
@@ -191,7 +507,41 @@
     "text": "Old Egyptian doctor declares his high temperature record",
     "enumeration": "7"
    },
-   "solution": "IMHOTEP"
+   "solution": "IMHOTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Egyptian doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "declares his high temperature",
+       "at": 20,
+       "gives": "IMHOT",
+       "note": "a feverish man would declare 'I'm hot'"
+      },
+      {
+       "words": "record",
+       "at": 50,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly physician from Egypt announces that he has a record fever.",
+     "definitionFit": "He was an ancient Egyptian physician and architect, later worshipped as a god of medicine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +555,35 @@
     "text": "He needs patience, I hear",
     "enumeration": "7"
    },
-   "solution": "MASSEUR"
+   "solution": "MASSEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He needs patience, I hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He needs patience, I hear",
+       "at": 0,
+       "note": "'I hear' invites you to take 'patience' by its sound: patients, the people this man works on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'I hear' turns 'patience' into 'patients', the people he treats.",
+     "definitionFit": "A man who rubs and kneads bodies for a living depends on having patients to treat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "patience"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +597,29 @@
     "text": "Memento for the royal debt-collector",
     "enumeration": "12"
    },
-   "solution": "REMEMBRANCER"
+   "solution": "REMEMBRANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Memento",
+      "at": 0,
+      "meaning": "in an old sense, a thing that serves as a reminder"
+     },
+     {
+      "text": "royal debt-collector",
+      "at": 16,
+      "meaning": "an officer of the English Exchequer whose job was to recover money owed to the Crown"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old word for a reminder or keepsake, and the title of the English official who collected debts due to the sovereign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Memento"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +633,53 @@
     "text": "Runaway space-shuttle with twin bearings",
     "enumeration": "7"
    },
-   "solution": "ESCAPEE"
+   "solution": "ESCAPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runaway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shuttle",
+         "at": 14,
+         "note": "to shuttle is to move to and fro, so letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "space",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "twin bearings",
+       "at": 27,
+       "gives": "EE",
+       "note": "bearings are compass points, and twin ones are the same point twice: E and E for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spacecraft with a pair of bearings has gone out of control.",
+     "walkthrough": "'shuttle' moves the letters of SPACE to give ESCAP, and the hyphen hides that it is a separate instruction.",
+     "definitionFit": "Someone who has broken out of prison is on the run, a fugitive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shuttle"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +693,47 @@
     "text": "It's best to pick one parent",
     "enumeration": "7"
    },
-   "solution": "OPTIMUM"
+   "solution": "OPTIMUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's best",
+      "at": 0,
+      "note": "this describes a thing: 'it is best', so it names the best possible"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pick",
+       "at": 13,
+       "gives": "OPT",
+       "note": "to opt is to pick or choose"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "parent",
+       "at": 22,
+       "gives": "MUM",
+       "note": "mum is British for mother, a parent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice that a child would do well to choose between mother and father.",
+     "definitionFit": "The most favourable point or condition is the one that cannot be bettered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +747,59 @@
     "text": "No end of a wicked man, back in Ireland",
     "enumeration": "5"
    },
-   "solution": "ENNIS"
+   "solution": "ENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ireland",
+      "at": 29,
+      "note": "this says where the place is to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 24,
+       "note": "back tells you to read something from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "No end of",
+         "at": 0,
+         "note": "no end means the last letter goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a wicked man",
+         "at": 10,
+         "gives": "SINNER",
+         "note": "a wicked man is a sinner"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Any number of villains seem to have returned to Ireland.",
+     "walkthrough": "'No end of' cuts SINNER to SINNE, and 'back' turns that round.",
+     "definitionFit": "It is the county town of Clare, in the west of the Irish Republic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +813,42 @@
     "text": "Change his remand to Jewish Council for a possible spell",
     "enumeration": "9"
    },
-   "solution": "SANHEDRIM"
+   "solution": "SANHEDRIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jewish Council for a possible spell",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to alter it, here by putting letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his remand",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a prisoner's custody switched so that a Jewish body may hold him for a while.",
+     "walkthrough": "'Change' rearranges HIS REMAND. 'A possible spell' hints at a possible spelling: the council's name more often ends in N.",
+     "definitionFit": "This was the supreme court of ancient Jerusalem; the version ending in M is a recognised variant, hence 'a possible spell'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +862,31 @@
     "text": "Confident but not cheeky ?",
     "enumeration": "9"
    },
-   "solution": "NERVELESS"
+   "solution": "NERVELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confident",
+      "at": 0,
+      "meaning": "free from nerves, so calm and sure of oneself"
+     },
+     {
+      "text": "not cheeky",
+      "at": 14,
+      "meaning": "cheek is impudence, also called nerve, so this is lacking any of it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Being without nerves makes you confident; being without nerve, the British 'cheek' or impudence, makes you not cheeky.",
+     "definitionFit": "Someone without nerves is calm and assured, while someone without nerve, or impudence, is not cheeky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cheeky"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +900,30 @@
     "text": "By French convention, time of year for lobster",
     "enumeration": "9"
    },
-   "solution": "THERMIDOR"
+   "solution": "THERMIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By French convention, time of year",
+      "at": 0,
+      "meaning": "the National Convention of revolutionary France brought in a new calendar; this was its hot month, July to August"
+     },
+     {
+      "text": "lobster",
+      "at": 39,
+      "meaning": "a dish of lobster in a creamy sauce, browned in its shell"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'convention' looks like custom, but it is the Convention, the assembly that governed revolutionary France and renamed the months.",
+     "definitionFit": "It is both a summer month in the French Revolutionary calendar and a rich way of serving lobster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "convention"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +937,53 @@
     "text": "Get aboard and' return me the tool '",
     "enumeration": "7"
    },
-   "solution": "EMPLANE"
+   "solution": "EMPLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get aboard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 16,
+         "note": "to return is to go back, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "tool",
+       "at": 30,
+       "gives": "PLANE",
+       "note": "a plane is a carpenter's smoothing tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is told to climb onto the ship and hand back a borrowed implement.",
+     "walkthrough": "'return' turns ME into EM. 'aboard' suggests a ship, but the craft is one that flies.",
+     "definitionFit": "It is the verb for boarding an aircraft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +1003,32 @@
      }
     ]
    },
-   "solution": "MARKOFF"
+   "solution": "MARKOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a distinction with lines",
+      "at": 0,
+      "meaning": "to separate an area from its surroundings by drawing a boundary"
+     },
+     {
+      "text": "cheaper in Germany",
+      "at": 30,
+      "meaning": "Germany's old currency is the key: a price there has been cut by one unit of it"
+     }
+    ],
+    "explanation": {
+     "surface": "A retailer sets apart the goods that cost less to buy in Germany.",
+     "walkthrough": "The mark was Germany's currency before the euro, so something cheaper there has a 'mark off' the price.",
+     "definitionFit": "Drawing lines demarcates one thing from another; in pre-euro Germany a price reduced by one unit of currency was cheaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1042,41 @@
     "text": "Instinct for fluid melody",
     "enumeration": "5"
    },
-   "solution": "FLAIR"
+   "solution": "FLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instinct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fluid",
+       "at": 13,
+       "gives": "FL",
+       "note": "FL is an abbreviation for fluid, as in fl oz"
+      },
+      {
+       "words": "melody",
+       "at": 19,
+       "gives": "AIR",
+       "note": "an air is a tune or melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician has a natural feeling for smoothly flowing tunes.",
+     "definitionFit": "A natural aptitude for something is an instinctive gift for doing it well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fluid"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +1090,42 @@
     "text": "First class — about top of the table",
     "enumeration": "7"
    },
-   "solution": "FORMICA"
+   "solution": "FORMICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top of the table",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First class",
+       "at": 0,
+       "gives": "FORMI",
+       "note": "a form is a British school class, so the first one is Form I, with a Roman numeral"
+      },
+      {
+       "words": "about",
+       "at": 14,
+       "gives": "CA",
+       "note": "CA is short for circa, meaning about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excellent team is hovering around the head of the league.",
+     "walkthrough": "'top of the table' looks like leading a sports league, but it is the surface of a piece of furniture.",
+     "definitionFit": "It is a brand of hard laminate used to surface kitchen tables and worktops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1139,42 @@
     "text": "The loan negotiated for Irish town",
     "enumeration": "7"
    },
-   "solution": "ATHLONE"
+   "solution": "ATHLONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish town",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "negotiated",
+       "at": 9,
+       "note": "to negotiate is to work out a new arrangement, here of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The loan",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money has been borrowed on behalf of a community in Ireland.",
+     "walkthrough": "'negotiated' rearranges THE LOAN.",
+     "definitionFit": "It is a town on the River Shannon, near the middle of Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "negotiated"
+    }
+   }
   },
   {
    "number": 21,
@@ -399,7 +1194,35 @@
      }
     ]
    },
-   "solution": "EXPARTE"
+   "solution": "EXPARTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In court on behalf of the Whigs, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In court on behalf of the Whigs, say",
+       "at": 0,
+       "note": "the Whigs are an example of a party, so this wants a lawyers' Latin term for acting on behalf of one side only"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Whigs were a British political party; in law a party is one side of a case.",
+     "definitionFit": "The Latin legal term describes an application made on behalf of one party only, with the other side absent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Whigs"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1236,31 @@
     "text": "Duck down for cover",
     "enumeration": "5"
    },
-   "solution": "EIDER"
+   "solution": "EIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duck",
+      "at": 0,
+      "meaning": "the bird: a large sea species of northern coasts"
+     },
+     {
+      "text": "down for cover",
+      "at": 5,
+      "meaning": "down is soft plumage, here the sort used to fill a quilt or bed cover"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Duck down for cover' looks like an order to hide; 'Duck' is the bird and 'down' its soft plumage.",
+     "definitionFit": "It is a northern sea bird, and also its soft breast plumage, used to stuff bed quilts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 23,
@@ -427,7 +1274,47 @@
     "text": "Make money with the Inclusion of baked clay",
     "enumeration": "7"
    },
-   "solution": "EARTHEN"
+   "solution": "EARTHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of baked clay",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Inclusion",
+       "at": 20,
+       "note": "inclusion means taking something inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make money",
+       "at": 0,
+       "gives": "EARN",
+       "note": "to earn is to make money"
+      },
+      {
+       "words": "the",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader turns a profit by adding fired pottery to the range.",
+     "definitionFit": "Pots described this way are made of clay hardened in a fire or kiln."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Inclusion"
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1328,35 @@
     "text": "Ingredients of fish-meal",
     "enumeration": "7"
    },
-   "solution": "SEAFOOD"
+   "solution": "SEAFOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ingredients of fish-meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ingredients of fish-meal",
+       "at": 0,
+       "note": "fish-meal is usually ground fish used as fertiliser or feed; take it instead as a meal of fish, and ask what goes into it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Fish-meal is ground dried fish used as animal feed; the clue means a meal of fish.",
+     "definitionFit": "A dinner of fish is made from edible things caught in salt water, such as cod, crab or prawns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fish-meal"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1370,47 @@
     "text": "Incident is captured in verse form",
     "enumeration": "7"
    },
-   "solution": "EPISODE"
+   "solution": "EPISODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured in",
+       "at": 12,
+       "note": "something captured in another thing is held inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "verse form",
+       "at": 24,
+       "gives": "EPODE",
+       "note": "an epode is a kind of lyric poem, used by Horace"
+      },
+      {
+       "words": "is",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet records an event in a poem.",
+     "definitionFit": "Either word can name a single event within a longer series or story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "captured"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,7 +1430,41 @@
      }
     ]
    },
-   "solution": "WELFARESTATE"
+   "solution": "WELFARESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "post war Britain",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transform",
+       "at": 17,
+       "note": "to transform is to change the form of something, here the order of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Free at last, we",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With peace won, the British people set about remaking their country.",
+     "walkthrough": "'transform' rearranges FREE AT LAST WE. The clue's picture fits too: Britain after 1945 set up its National Health Service and social insurance.",
+     "definitionFit": "After 1945 Britain became a country whose government provides health care, pensions and benefits for all."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   }
  ]
 }
