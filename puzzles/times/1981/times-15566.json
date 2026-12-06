@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "DEFECT",
    "1-down": "DESICCATE",
@@ -49,6 +49,9 @@
    "9-down": "IDOL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +62,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Failing to change countryside ?",
+    "text": "Failing to change country-side?",
     "enumeration": "6"
    },
-   "solution": "DEFECT"
+   "solution": "DEFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Failing",
+      "at": 0,
+      "meaning": "a noun here: a fault or shortcoming"
+     },
+     {
+      "text": "to change country-side",
+      "at": 8,
+      "meaning": "to abandon one's nation and go over to the other side"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A failing is a fault in something; and, as a verb, to leave your own nation for its rival is to switch sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "country-side"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,10 +99,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dry case cited in exchange of letters.",
+    "text": "Dry case cited in exchange of letters",
     "enumeration": "9"
    },
-   "solution": "DESICCATE"
+   "solution": "DESICCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in exchange of letters",
+       "at": 15,
+       "note": "letters that are exchanged swap places with one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "case cited",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull legal precedent is mentioned in some correspondence.",
+     "walkthrough": "'Dry' looks like an adjective but is a verb.",
+     "definitionFit": "As a verb, it means to remove all the moisture from something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +150,32 @@
     "text": "Wonderland Duchess's batrachian servant",
     "enumeration": "7"
    },
-   "solution": "FOOTMAN"
+   "solution": "FOOTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderland Duchess's batrachian servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wonderland Duchess's batrachian servant",
+       "at": 0,
+       "note": "batrachian means frog-like: recall the liveried frog at the Duchess's door in Alice in Wonderland, and name his job"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Lewis Carroll's story the Frog-Footman, in livery, receives an invitation at the Duchess's door."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -101,10 +186,49 @@
    },
    "length": 10,
    "clue": {
-    "text": "Mile-long Communist Party rally, has cogent effect",
+    "text": "Mile-long Communist Party rally has cogent effect",
     "enumeration": "10"
    },
-   "solution": "COMPELLING"
+   "solution": "COMPELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has cogent effect",
+      "at": 32,
+      "note": "a phrase describing something as forceful and convincing, loosely an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rally",
+       "at": 26,
+       "note": "to rally is to bring scattered troops together in a fresh order, so letters regroup"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mile-long",
+       "at": 0
+      },
+      {
+       "words": "Communist Party",
+       "at": 10,
+       "gives": "CP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge left-wing march proves persuasive.",
+     "definitionFit": "An argument with cogent effect is forcefully convincing and demands assent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rally"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,6 +241,35 @@
    "clue": {
     "text": "Poor conductor doesn't get fired",
     "enumeration": "8"
+   },
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor conductor doesn't get fired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poor conductor doesn't get fired",
+       "at": 0,
+       "note": "the conductor has no orchestra: think of a material that carries heat badly and will not catch light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad orchestra leader somehow hangs on to the job.",
+     "definitionFit": "This fibrous mineral carries heat badly and will not burn, so it was used for fireproofing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conductor"
+    }
    }
   },
   {
@@ -128,10 +281,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "The falls on castle walls-\" (Tennyson)",
+    "text": "\"The — falls on castle walls\" (Tennyson)",
     "enumeration": "9"
    },
-   "solution": "SPLENDOUR"
+   "solution": "SPLENDOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The — falls on castle walls\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The — falls on castle walls\" (Tennyson)",
+       "at": 0,
+       "note": "the dash is the missing word in the opening line of a lyric from Tennyson's poem The Princess, about evening light"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's lyric in The Princess opens with this word for glorious brightness, meaning the sunset light on the walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -144,6 +322,41 @@
    "clue": {
     "text": "Italian house in Worcester",
     "enumeration": "4"
+   },
+   "solution": "ESTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says the letters sit within the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worcester",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trattoria, perhaps, in an English cathedral city.",
+     "walkthrough": "The house is a noble family, not a building.",
+     "definitionFit": "The Este family was a princely dynasty that ruled Ferrara and Modena."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -155,10 +368,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "There's merit in changing stations'",
+    "text": "There's merit in changing stations",
     "enumeration": "7"
    },
-   "solution": "TERMINI"
+   "solution": "TERMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stations",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 17,
+       "note": "changing means altering, so letters take up a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "merit in",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is worth tuning to another radio channel.",
+     "walkthrough": "'in' looks like a link but is part of the anagram that 'changing' signals.",
+     "definitionFit": "It is the plural for the railway stops at the ends of lines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,8 +416,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hearing, for, example, list of points",
+    "text": "Hearing, for example, list of points",
     "enumeration": "5"
+   },
+   "solution": "SENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hearing, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "list of points",
+       "at": 22,
+       "gives": "SEN",
+       "note": "points are compass points: south, east and north come first in the list"
+      },
+      {
+       "words": "list of points",
+       "at": 22,
+       "gives": "SE",
+       "note": "the list of compass points ends with south and east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a tribunal, say, someone has an agenda of matters to raise.",
+     "walkthrough": "The hearing is not in court, and the points are south, east, north, south and east.",
+     "definitionFit": "Hearing is one of the five faculties by which we perceive the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hearing"
+    }
    }
   },
   {
@@ -185,7 +468,54 @@
     "text": "I would look up to worshipful figure",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worshipful figure",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I would",
+       "at": 0,
+       "gives": "ID",
+       "note": "I'd is short for I would"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 13,
+         "note": "in a down clue, up means the letters climb, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "look",
+         "at": 8,
+         "gives": "LO",
+         "note": "lo is an old word meaning look or behold"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would admire some revered person.",
+     "walkthrough": "'look up to' reads as one phrase meaning admire, but 'up' turns LO into OL.",
+     "definitionFit": "A statue or image that people worship as a god is one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,10 +526,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Attacked more chaos in call-up, system",
+    "text": "Attacked more chaos in call-up system",
     "enumeration": "7"
    },
-   "solution": "STORMED"
+   "solution": "STORMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "call-up system",
+       "at": 23,
+       "gives": "STD",
+       "note": "STD is subscriber trunk dialling, the old British system for phoning long distance without an operator"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chaos",
+         "at": 14,
+         "note": "chaos is utter disorder, so letters lose their proper arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "more",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics bring yet more confusion to the way conscripts are drafted.",
+     "walkthrough": "The call-up suggests military conscription but is a telephone call. 'chaos' scrambles MORE to ORME, which goes 'in' STD.",
+     "definitionFit": "Troops that stormed a fortress assaulted it suddenly and violently."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "call-up"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,10 +592,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Subsequent article in Treaty of Rome :",
+    "text": "Subsequent article in Treaty of Rome",
     "enumeration": "7"
    },
-   "solution": "LATERAN"
+   "solution": "LATERAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treaty of Rome",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Subsequent",
+       "at": 0,
+       "gives": "LATER",
+       "note": "subsequent means coming later"
+      },
+      {
+       "words": "article",
+       "at": 11,
+       "gives": "AN",
+       "note": "AN is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A further clause in the agreement that founded the European Economic Community.",
+     "walkthrough": "The 1957 Treaty of Rome founded the Common Market, but the one wanted is from 1929.",
+     "definitionFit": "The 1929 pact between Italy and the papacy, signed in Rome's Lateran Palace, set up Vatican City."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,10 +641,45 @@
    },
    "length": 10,
    "clue": {
-    "text": "George's son called butcher' a burden to the country",
+    "text": "George's son called butcher a burden to the country",
     "enumeration": "10"
    },
-   "solution": "CUMBERLAND"
+   "solution": "CUMBERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "George's son called butcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a burden",
+       "at": 28,
+       "gives": "CUMBER",
+       "note": "cumber is an old noun for a hindrance or load"
+      },
+      {
+       "words": "the country",
+       "at": 40,
+       "gives": "LAND",
+       "note": "a country is a land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "George's lad insults a meat-seller as a drain on the nation.",
+     "walkthrough": "'called' looks like an insult being hurled, but it introduces a nickname.",
+     "definitionFit": "The Duke of Cumberland, son of George II, was nicknamed 'Butcher' for his brutality after the Battle of Culloden in 1746."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,6 +692,28 @@
    "clue": {
     "text": "Fish-spear ?",
     "enumeration": "4"
+   },
+   "solution": "PIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a large, predatory freshwater swimmer"
+     },
+     {
+      "text": "spear",
+      "at": 5,
+      "meaning": "a long infantry weapon with a pointed head"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a fierce freshwater fish; the other is the long pointed weapon foot soldiers once carried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -251,7 +725,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "He's not qualified to ' mend china' .dog.",
+    "text": "He's not qualified to mend china dog",
     "enumeration": "4-6",
     "separators": [
      {
@@ -260,7 +734,42 @@
      }
     ]
    },
-   "solution": "BONESETTER"
+   "solution": "BONESETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's not qualified to mend",
+      "at": 0,
+      "note": "describes a person who mends without holding any qualification"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "china",
+       "at": 27,
+       "gives": "BONE",
+       "note": "bone is short for bone china, a fine porcelain made with bone ash"
+      },
+      {
+       "words": "dog",
+       "at": 33,
+       "gives": "SETTER",
+       "note": "a setter is a gun dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amateur should not be trusted with a broken ornament.",
+     "definitionFit": "Such a person treats fractures and dislocations without being a trained surgeon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "mend"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,10 +780,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cancel a retailer's 'initial circular",
+    "text": "Cancel a retailer's initial circular",
     "enumeration": "7"
    },
-   "solution": "ANNULAR"
+   "solution": "ANNULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "circular",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cancel",
+       "at": 0,
+       "gives": "ANNUL",
+       "note": "to annul is to cancel or declare void"
+      },
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initial",
+         "at": 20,
+         "note": "an initial is the letter a word begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "retailer's",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stop a shop from sending out its first advertising leaflet.",
+     "walkthrough": "The circular is an adjective, not a leaflet.",
+     "definitionFit": "It is an adjective meaning ring-shaped, as in an eclipse that leaves a ring of sun showing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circular"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +846,34 @@
     "text": "They make good furniture or buildings",
     "enumeration": "9"
    },
-   "solution": "RESTORERS"
+   "solution": "RESTORERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They make good furniture or buildings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They make good furniture or buildings",
+       "at": 0,
+       "note": "read 'make good' as a verb phrase meaning to put right, so these people are not building from new"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To make good is to repair, and these craftsmen bring old furniture or houses back to their former state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +887,29 @@
     "text": "Houseman a university type?",
     "enumeration": "7"
    },
-   "solution": "OXONIAN"
+   "solution": "OXONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Houseman",
+      "at": 0,
+      "meaning": "the House is the nickname of Christ Church, a college, so this is one of its members"
+     },
+     {
+      "text": "a university type",
+      "at": 9,
+      "meaning": "someone from one of Britain's two ancient universities"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A member of Christ Church, the Oxford college known as the House, or anyone from that university, takes this name from Oxonia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Houseman"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,10 +920,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "In toto, Rye is-ruined by bad publicity.",
+    "text": "In toto, Rye is ruined by bad publicity",
     "enumeration": "9"
    },
-   "solution": "NOTORIETY"
+   "solution": "NOTORIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad publicity",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruined",
+       "at": 16,
+       "note": "something ruined is wrecked, so letters fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In toto, Rye",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Sussex seaside town is utterly destroyed by hostile press coverage.",
+     "definitionFit": "It is fame of the wrong sort, being well known for something disreputable."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "toto"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +970,42 @@
     "text": "Grows out of extremes of prudishness",
     "enumeration": "7"
    },
-   "solution": "EXPANDS"
+   "solution": "EXPANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out of",
+       "at": 6,
+       "gives": "EX",
+       "note": "ex is Latin for out of"
+      },
+      {
+       "words": "extremes of prudishness",
+       "at": 13,
+       "gives": "PANDS",
+       "note": "the first and last letters of prudishness are P and S, with the 'and' spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone matures and leaves their priggish excesses behind.",
+     "walkthrough": "'Grows out of' reads as one phrase, but it must be split: the definition stops after 'Grows'.",
+     "definitionFit": "Something that grows gets bigger, taking up more room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,10 +1016,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Creator of republic backs no -military, party. .",
+    "text": "Creator of republic backs no military party",
     "enumeration": "7"
    },
-   "solution": "PLATOON"
+   "solution": "PLATOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "military party",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Creator of republic",
+       "at": 0,
+       "gives": "PLATO",
+       "note": "Plato wrote the Republic, his dialogue on the ideal state"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backs",
+         "at": 20,
+         "note": "to back is to go in reverse, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation's founder refuses to support any faction of generals.",
+     "walkthrough": "'republic' has lost its title capital, hiding a book. 'backs' turns NO into ON.",
+     "definitionFit": "It is a small body of soldiers, a subdivision of a company."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "republic"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1084,52 @@
      }
     ]
    },
-   "solution": "REELECT"
+   "solution": "REELECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send back to house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some film",
+       "at": 23,
+       "gives": "REEL",
+       "note": "a reel is a length of film on its spool"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "as ordered",
+         "at": 39,
+         "note": "ordered means put into an arrangement, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "etc",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is dispatched home to fetch film and other items as instructed.",
+     "walkthrough": "The house is a parliament, not a home. 'as ordered' turns ETC into ECT.",
+     "definitionFit": "Voters who return a sitting MP to the House of Commons are choosing that member again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 22,
@@ -375,10 +1140,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Finally, rude scramble becomes bore'.",
+    "text": "Finally, rude scramble becomes bore",
     "enumeration": "7"
    },
-   "solution": "ENDURED"
+   "solution": "ENDURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bore",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Finally",
+       "at": 0,
+       "gives": "END",
+       "note": "finally means in the end"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scramble",
+         "at": 14,
+         "note": "to scramble is to mix up, as with eggs"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rude",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the last resort an ill-mannered rush grows tedious.",
+     "walkthrough": "'bore' looks like a tedious thing but is the past tense of bear. 'scramble' turns RUDE into URED.",
+     "definitionFit": "Bore is the past tense of bear, meaning put up with or suffered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1202,28 @@
     "text": "Kind of bird-talk",
     "enumeration": "4"
    },
-   "solution": "CHAT"
+   "solution": "CHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of bird",
+      "at": 0,
+      "meaning": "a small songbird related to the thrushes, with stone- and whin- varieties"
+     },
+     {
+      "text": "talk",
+      "at": 13,
+      "meaning": "informal conversation"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stonechats and whinchats are small songbirds; a friendly conversation goes by the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1237,42 @@
     "text": "Resin supplied by firm friend",
     "enumeration": "5"
    },
-   "solution": "COPAL"
+   "solution": "COPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "firm",
+       "at": 18,
+       "gives": "CO",
+       "note": "Co is short for company, a business firm"
+      },
+      {
+       "words": "friend",
+       "at": 23,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal companion provides some sticky tree gum.",
+     "walkthrough": "'firm' looks like an adjective for the friend but is a business.",
+     "definitionFit": "It is a hard substance from tropical trees, used in making varnish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,7 +1283,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Highwayman restores Dora's letters'",
+    "text": "Highwayman restores Dora's letters",
     "enumeration": "4-6",
     "separators": [
      {
@@ -426,7 +1292,55 @@
      }
     ]
    },
-   "solution": "ROADMENDER"
+   "solution": "ROADMENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highwayman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters",
+         "at": 27,
+         "note": "letters says to treat a word as loose characters, which may be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dora's",
+         "at": 20,
+         "gives": "DORA",
+         "note": "the name Dora supplies its four letters"
+        }
+       ]
+      },
+      {
+       "words": "restores",
+       "at": 11,
+       "gives": "MENDER",
+       "note": "a mender is one who restores; the clue says what such a person does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mounted robber returns the stolen mail to Dora.",
+     "walkthrough": "The highwayman is no robber but a workman on the highway. 'letters' marks DORA as an anagram, ROAD, and whoever restores it is its MENDER.",
+     "definitionFit": "Someone who repairs highways is, read literally, a man of the highway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Highwayman"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1354,28 @@
     "text": "A bird to avoid",
     "enumeration": "4"
    },
-   "solution": "DUCK"
+   "solution": "DUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0,
+      "meaning": "a web-footed swimmer found on ponds"
+     },
+     {
+      "text": "to avoid",
+      "at": 7,
+      "meaning": "to dodge, as with a blow or an awkward question"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The bird is a quacking waterfowl; the verb means to dodge a blow or an issue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -451,10 +1386,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Making some brass?\" That's elementary!",
+    "text": "Making some brass? That's elementary!",
     "enumeration": "4"
    },
-   "solution": "ZINC"
+   "solution": "ZINC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making some brass? That's elementary!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Making some brass? That's elementary!",
+       "at": 0,
+       "note": "brass is slang for money, but here it is the alloy, and elementary means being a chemical element"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Earning money is child's play.",
+     "definitionFit": "Brass is an alloy of copper and this metal, which is a chemical element."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "elementary"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1431,43 @@
     "text": "Supply official newsagent, see?",
     "enumeration": "7"
    },
-   "solution": "PROVIDE"
+   "solution": "PROVIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "official newsagent",
+       "at": 7,
+       "gives": "PRO",
+       "note": "a PRO is a public relations officer, who gives out news for an organisation"
+      },
+      {
+       "words": "see",
+       "at": 27,
+       "gives": "VIDE",
+       "note": "vide is Latin for see, used in references"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stock the approved paper shop, all right?",
+     "walkthrough": "The newsagent keeps no shop: this agent hands news to the press.",
+     "definitionFit": "Both verbs mean to furnish someone with what they need."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "newsagent"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1481,49 @@
     "text": "Set bed beside the lake",
     "enumeration": "7"
    },
-   "solution": "COTERIE"
+   "solution": "COTERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beside",
+       "at": 8,
+       "note": "beside means next to, so one piece stands alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 4,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "words": "the lake",
+       "at": 15,
+       "gives": "ERIE",
+       "note": "Erie is one of North America's Great Lakes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arranges a place to sleep at the water's edge.",
+     "walkthrough": "'Set' looks like a verb but is a noun.",
+     "definitionFit": "A set of people is a clique, a small exclusive circle of friends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 29,
@@ -502,7 +1543,42 @@
      }
     ]
    },
-   "solution": "LONGCASE"
+   "solution": "LONGCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a clock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lengthy",
+       "at": 19,
+       "gives": "LONG",
+       "note": "lengthy means long"
+      },
+      {
+       "words": "trial",
+       "at": 27,
+       "gives": "CASE",
+       "note": "a trial is a case heard in court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timepiece of this kind must be tested for ages.",
+     "walkthrough": "The trial is in court, not a test of the mechanism.",
+     "definitionFit": "It describes a tall pendulum timepiece in a wooden body, also called a grandfather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 30,
@@ -516,7 +1592,29 @@
     "text": "Man may be good, but unlucky",
     "enumeration": "6"
    },
-   "solution": "FRIDAY"
+   "solution": "FRIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0,
+      "meaning": "Robinson Crusoe's island servant, who is called Man followed by his name"
+     },
+     {
+      "text": "may be good, but unlucky",
+      "at": 4,
+      "meaning": "a day that is called Good before Easter, yet brings bad luck when it falls on the 13th"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Man Friday served Robinson Crusoe; the day is Good just before Easter but ill-omened on the 13th."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
+   }
   }
  ]
 }
