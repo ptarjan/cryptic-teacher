@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-06",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "3-down": "MISTLETOE",
    "4-across": "COLOURED",
@@ -44,6 +44,9 @@
    "29-across": "EDWARD"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +59,42 @@
    "clue": {
     "text": "Note and article cannot be reduced",
     "enumeration": "6"
+   },
+   "solution": "MINIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cannot be reduced",
+      "at": 17,
+      "note": "the clue describes a property in a verb phrase, where the answer is the plural noun for things that have it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "MINIM",
+       "note": "a minim is a musical note, the British name for a half note"
+      },
+      {
+       "words": "article",
+       "at": 9,
+       "gives": "A",
+       "note": "the indefinite article is A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor complains that a memo and a newspaper piece will not go any shorter.",
+     "definitionFit": "These are the lowest possible values, so nothing can bring them down any further."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -67,8 +106,30 @@
    },
    "length": 8,
    "clue": {
-    "text": "Needed by MP. more than others",
+    "text": "Needed by MP more than others",
     "enumeration": "8"
+   },
+   "solution": "MAJORITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Needed by MP",
+      "at": 0,
+      "meaning": "the margin of votes a candidate must have to win a seat in Parliament"
+     },
+     {
+      "text": "more than others",
+      "at": 13,
+      "meaning": "the greater part of a group, over half of it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An MP is elected by a winning margin of votes, and the larger part of a group outnumbers the rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -88,6 +149,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NAMEDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange wedding",
+      "at": 0,
+      "meaning": "a couple who fix when they will marry are said to do this, usually with 'the' in the middle"
+     },
+     {
+      "text": "for George April 23rd",
+      "at": 16,
+      "meaning": "the feast of one's saint: St George's falls on this date"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first definition leans on the phrase 'name the day', here without its 'the'.",
+     "definitionFit": "Fixing a wedding is naming the day, and April 23rd is the feast of St George, celebrated by his namesakes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -102,7 +186,65 @@
     "text": "Write to Times, oddly, about the French excuse for kissing",
     "enumeration": "9"
    },
-   "solution": "MISTLETOE"
+   "solution": "MISTLETOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excuse for kissing",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about in the sense of around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Write",
+         "at": 0,
+         "note": "an instruction to set the letters down afresh, completed by a later word"
+        },
+        {
+         "text": "oddly",
+         "at": 16,
+         "note": "in a strange way, so the letters fall out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to Times",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 29,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader sends the newspaper a peculiar letter on how Parisians justify a peck on the cheek.",
+     "walkthrough": "'Write' and 'oddly' rearrange TO TIMES into MISTTOE, and 'about' wraps that round LE.",
+     "definitionFit": "By Christmas custom, anyone caught beneath a sprig of this plant may be kissed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Times"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,10 +255,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Painted, like counties seen from Brecon",
+    "text": "Painted, like counties seen from Bredon",
     "enumeration": "8"
    },
-   "solution": "COLOURED"
+   "solution": "COLOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painted",
+      "at": 0,
+      "meaning": "given a coat of red, blue or any other hue"
+     },
+     {
+      "text": "like counties seen from Bredon",
+      "at": 9,
+      "meaning": "Housman's poem 'Bredon Hill' has lovers lying on an English hilltop and gives the shires below them this adjective"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second definition quotes A. E. Housman's 'Bredon Hill', from A Shropshire Lad.",
+     "definitionFit": "To paint is to add pigment, and Housman's lovers on Bredon Hill 'see the coloured counties'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +291,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Tom's ancient-book",
+    "text": "Tom's ancient book",
     "enumeration": "3,11",
     "separators": [
      {
@@ -136,7 +300,42 @@
      }
     ]
    },
-   "solution": "OLDDEUTERONOMY"
+   "solution": "OLDDEUTERONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ancient",
+       "at": 6,
+       "gives": "OLD",
+       "note": "ancient means old"
+      },
+      {
+       "words": "book",
+       "at": 14,
+       "gives": "DEUTERONOMY",
+       "note": "Deuteronomy is the fifth book of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tom is a male cat: one of T. S. Eliot's Practical Cats, familiar from the musical Cats.",
+     "definitionFit": "The venerable male cat in T. S. Eliot's Old Possum's Book of Practical Cats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tom"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +349,34 @@
     "text": "Attack aimed at badgers",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON SET",
+     "parts": [
+      {
+       "words": "aimed at badgers",
+       "at": 7,
+       "note": "a badger's burrow is a sett, also spelt with one T, so a raid directed against it would be made upon that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is launching an assault on some burrowing animals.",
+     "definitionFit": "An assault, as in the violent beginning of a charge by the enemy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -161,10 +387,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Composer in part' of fortifications",
+    "text": "Composer in part of fortifications",
     "enumeration": "7"
    },
-   "solution": "RAVELIN"
+   "solution": "RAVELIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of fortifications",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Composer",
+       "at": 0,
+       "gives": "RAVEL",
+       "note": "Maurice Ravel was the French composer of Bolero"
+      },
+      {
+       "words": "in",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is sheltering in a section of the castle defences.",
+     "definitionFit": "A detached outwork with two faces meeting at a point, built in front of a main rampart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -175,10 +433,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sort of 'money not sent 'to the safe",
+    "text": "Sort of money not sent to the safe",
     "enumeration": "6"
    },
-   "solution": "DANGER"
+   "solution": "DANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of money not sent to the safe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of money not sent to the safe",
+       "at": 0,
+       "note": "'the safe' is not a strongbox but people out of harm's way; this word before 'money' gives the British term for extra pay for risky work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Extra pay for hazardous work is called danger money in Britain, and people in safe jobs do not receive it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "safe"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +491,29 @@
      }
     ]
    },
-   "solution": "LORDOFTHERINGS"
+   "solution": "LORDOFTHERINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mythical story",
+      "at": 0,
+      "meaning": "Tolkien's fantasy epic of Middle-earth, whose full title begins with 'The'"
+     },
+     {
+      "text": "boxing champion?",
+      "at": 18,
+      "meaning": "someone who rules every square, roped-off stage where bouts are fought"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Tolkien's epic bears this title, and a boxer who dominates would be master of every ring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,6 +532,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JAMESBOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exciting",
+       "at": 10,
+       "note": "to excite is to stir up, so the letters are agitated into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jobs, named",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careers agent who finds people thrilling work is identified.",
+     "definitionFit": "Ian Fleming's fictional spy works for the British secret service, licensed to kill."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "exciting"
+    }
    }
   },
   {
@@ -239,7 +580,32 @@
     "text": "…and finally numbered thus",
     "enumeration": "5"
    },
-   "solution": "SEVEN"
+   "solution": "SEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "…and finally numbered thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "…and finally numbered thus",
+       "at": 0,
+       "note": "the dots carry on from the previous clue: the agent there has a three-figure code number, and this asks for its last figure"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bond's code is 007, and its final digit is this number."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -252,6 +618,28 @@
    "clue": {
     "text": "Solved puzzles full of holes",
     "enumeration": "7"
+   },
+   "solution": "RIDDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solved puzzles",
+      "at": 0,
+      "meaning": "a past-tense verb: worked out brain-teasers"
+     },
+     {
+      "text": "full of holes",
+      "at": 15,
+      "meaning": "pierced all over, as with bullets"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To riddle can be to solve enigmas, and something riddled with bullets is perforated everywhere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,10 +651,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Is she French, .this girl?",
+    "text": "Is she French, this girl?",
     "enumeration": "7"
    },
-   "solution": "ESTELLE"
+   "solution": "ESTELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this girl",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "French",
+       "at": 7,
+       "note": "the language the neighbouring words have to be translated into"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "EST",
+       "note": "'is' translates to est"
+      },
+      {
+       "words": "she",
+       "at": 3,
+       "gives": "ELLE",
+       "note": "'she' translates to elle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about the nationality of a young woman.",
+     "definitionFit": "A woman's first name, of French origin and meaning star."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +709,48 @@
     "text": "Debater, by gad, best without any notes whatsoever in meeting",
     "enumeration": "5"
    },
-   "solution": "TRYST"
+   "solution": "TRYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meeting",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 22,
+       "note": "to be without something is to lack it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Debater, by gad, best",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "any notes whatsoever",
+       "at": 30,
+       "gives": "DEBAEBGADBE",
+       "note": "musical notes are lettered A to G, so every letter from A to G counts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admirer exclaims that a speaker shines at a gathering with no script to read from.",
+     "walkthrough": "'without' strikes out every A, B, D, E and G, the musical notes, from 'Debater, by gad, best'.",
+     "definitionFit": "A secret rendezvous, usually between lovers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +764,29 @@
     "text": "Realizing it's delightful",
     "enumeration": "8"
    },
-   "solution": "FETCHING"
+   "solution": "FETCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Realizing",
+      "at": 0,
+      "meaning": "bringing in as a price, as goods do at a sale"
+     },
+     {
+      "text": "delightful",
+      "at": 15,
+      "meaning": "charming or attractive to look at"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A vase fetching £50 realizes that sum, and a fetching hat is a charming one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Realizing"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,10 +797,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "London 'area could be quiet in 17",
+    "text": "London area could be quiet in 17",
     "enumeration": "9"
    },
-   "solution": "HAMPSTEAD"
+   "solution": "HAMPSTEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could be",
+         "at": 12,
+         "note": "a hint that the letters might be arranged some other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "17",
+         "at": 30,
+         "gives": "MASTHEAD",
+         "note": "the number sends you to the solution of 17 down"
+        }
+       ]
+      },
+      {
+       "words": "quiet",
+       "at": 21,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neighbourhood of the capital may be peaceful in a certain postal district.",
+     "walkthrough": "'could be' rearranges MASTHEAD, the answer at 17 down, into HAMSTEAD; 'in' then puts P inside it.",
+     "definitionFit": "A well-to-do district of north London, known for its heath."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +864,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Get top place at 'sea in wardroom, as the admiral",
+    "text": "Get top place at sea in wardroom, as the admiral",
     "enumeration": "4-4",
     "separators": [
      {
@@ -328,7 +873,40 @@
      }
     ]
    },
-   "solution": "MASTHEAD"
+   "solution": "MASTHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top place at sea",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "what is wanted lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wardroom, as the admiral",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer is urged to claim the best seat in the ship's mess, as its commander would.",
+     "definitionFit": "The highest point on a sailing ship, where a lookout might be posted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +920,54 @@
     "text": "Got back a number simultaneously",
     "enumeration": "8"
    },
-   "solution": "TOGETHER"
+   "solution": "TOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simultaneously",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "going back means reading in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Got",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a number",
+       "at": 9,
+       "gives": "ETHER",
+       "note": "'number' is read as numb-er, something that numbs: the old anaesthetic ether"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone retrieved several things all at the same moment.",
+     "walkthrough": "'back' turns GOT into TOG; 'number' is not a figure but something that numbs.",
+     "definitionFit": "People who speak at the same time all speak as one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,10 +978,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Transport — raising money to, be paid in very short time",
+    "text": "Transport — raising money to be paid in very short time",
     "enumeration": "7"
    },
-   "solution": "OMNIBUS"
+   "solution": "OMNIBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raising",
+       "at": 12,
+       "note": "lifting upwards, which in a down entry means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "money to be paid",
+         "at": 20,
+         "gives": "SUB",
+         "note": "a sub is a subscription, the fee a club member owes"
+        },
+        {
+         "words": "in",
+         "at": 37,
+         "note": "taken as written"
+        },
+        {
+         "words": "very short time",
+         "at": 40,
+         "gives": "MO",
+         "note": "a mo is a moment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A haulage firm is desperately gathering funds to settle an imminent bill.",
+     "walkthrough": "'raising' turns the whole run SUB IN MO upside down.",
+     "definitionFit": "A public road vehicle whose name is now usually shortened to its last three letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1046,40 @@
     "text": "Doctor has tea or coffee",
     "enumeration": "5"
    },
-   "solution": "MOCHA"
+   "solution": "MOCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coffee",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is short for medical officer"
+      },
+      {
+       "words": "tea",
+       "at": 11,
+       "gives": "CHA",
+       "note": "cha is British slang for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician takes a break with a hot drink.",
+     "definitionFit": "A fine variety of the bean, named after a port in Yemen."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1093,43 @@
     "text": "Doctor Cameron in Italy",
     "enumeration": "7"
    },
-   "solution": "CREMONA"
+   "solution": "CREMONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Italy",
+      "at": 15,
+      "note": "the clue gives only the place where the city is found"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Doctor",
+       "at": 0,
+       "note": "to doctor is to tamper with, so the letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cameron",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish physician, perhaps the one in Dr Finlay's Casebook, is on holiday abroad.",
+     "walkthrough": "Dr Cameron was a character in the British television drama Dr Finlay's Casebook.",
+     "definitionFit": "A city in Lombardy, home of the violin maker Stradivari."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,6 +1142,55 @@
    "clue": {
     "text": "Almost transfix a sort of antelope",
     "enumeration": "6"
+   },
+   "solution": "IMPALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sort of antelope",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "not quite all of it, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "transfix",
+         "at": 7,
+         "gives": "IMPALE",
+         "note": "to impale is to pierce through with something sharp"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter very nearly spears an animal on the plains.",
+     "walkthrough": "'Almost' trims IMPALE to IMPAL.",
+     "definitionFit": "A graceful, high-leaping grazer of the African savanna."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -411,7 +1205,29 @@
     "text": "Where some Germans live in Ireland",
     "enumeration": "7"
    },
-   "solution": "MUNSTER"
+   "solution": "MUNSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where some Germans live",
+      "at": 0,
+      "meaning": "a city in Westphalia, normally spelt with an umlaut"
+     },
+     {
+      "text": "in Ireland",
+      "at": 24,
+      "meaning": "the province in the south-west, holding Cork, Kerry and Limerick; the clue says only which country it is in"
+     }
+    ],
+    "spelling": "MÜNSTER",
+    "explanation": {
+     "definitionFit": "Münster is a Westphalian city, and the same letters name Ireland's south-western province."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1241,41 @@
     "text": "Tiny chap performing title role",
     "enumeration": "5"
    },
-   "solution": "TIMON"
+   "solution": "TIMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "title role",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tiny chap",
+       "at": 0,
+       "gives": "TIM",
+       "note": "Tiny Tim is the Cratchits' young son in Dickens's A Christmas Carol"
+      },
+      {
+       "words": "performing",
+       "at": 10,
+       "gives": "ON",
+       "note": "an actor who is on is on stage, giving a performance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very small actor has the lead in a play.",
+     "definitionFit": "The lead in Shakespeare's play about a generous Athenian who turns misanthrope."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Tiny"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1289,51 @@
     "text": "First part of new rise just coming into effect",
     "enumeration": "7"
    },
-   "solution": "NASCENT"
+   "solution": "NASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just coming into effect",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First part of",
+         "at": 0,
+         "note": "the opening portion is wanted, so only an initial letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "new",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "rise",
+       "at": 18,
+       "gives": "ASCENT",
+       "note": "an ascent is a rise or climb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening instalment of a pay increase is about to begin.",
+     "definitionFit": "Something only now being born is at the very start of its existence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1347,57 @@
     "text": "Record-holder's a light blue, university miler originally",
     "enumeration": "5"
    },
-   "solution": "ALBUM"
+   "solution": "ALBUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record-holder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "originally",
+       "at": 47,
+       "note": "at the origin, so only the opening letters are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "light",
+       "at": 18
+      },
+      {
+       "words": "blue",
+       "at": 24
+      },
+      {
+       "words": "university",
+       "at": 30
+      },
+      {
+       "words": "miler",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion runner began by racing for Cambridge, whose sportsmen are called light blues.",
+     "definitionFit": "A book or sleeve that keeps discs, or a book that keeps photographs and stamps as a record."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Record-holder"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1408,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Third vowel ' in a selfish sense?",
+    "text": "Third vowel in a selfish sense?",
     "enumeration": "6,3",
     "separators": [
      {
@@ -473,7 +1417,33 @@
      }
     ]
    },
-   "solution": "NUMBERONE"
+   "solution": "NUMBERONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Third vowel in a selfish sense?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Third vowel in a selfish sense?",
+       "at": 0,
+       "note": "the third vowel is I, which is also the pronoun for oneself; a selfish person has a pet phrase for that self"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The vowel I is the pronoun for me, and looking after me first is looking after this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vowel"
+    }
+   }
   },
   {
    "number": 28,
@@ -487,7 +1457,34 @@
     "text": "Person with burning convictions?",
     "enumeration": "8"
    },
-   "solution": "ARSONIST"
+   "solution": "ARSONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person with burning convictions?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Person with burning convictions?",
+       "at": 0,
+       "note": "the convictions are court verdicts rather than beliefs, and the burning is literal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A criminal found guilty of setting buildings on fire has convictions for burning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "convictions"
+    }
+   }
   },
   {
    "number": 29,
@@ -501,7 +1498,30 @@
     "text": "King Lear, perhaps",
     "enumeration": "6"
    },
-   "solution": "EDWARD"
+   "solution": "EDWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0,
+      "meaning": "a name borne by eight English monarchs since 1066"
+     },
+     {
+      "text": "Lear, perhaps",
+      "at": 5,
+      "meaning": "the first name of the Victorian nonsense poet who wrote 'The Owl and the Pussycat'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'King Lear' suggests Shakespeare, but the two words need splitting: this Lear is the nonsense poet.",
+     "definitionFit": "Eight English monarchs have had the name since the Conquest, and so did the limerick writer Mr Lear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lear"
+    }
+   }
   }
  ]
 }
