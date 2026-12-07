@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "WHATIT",
    "1-down": "WIDEOFTHEMARK",
@@ -50,6 +50,9 @@
    "28-across": "SLEEVE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -78,7 +81,34 @@
     "1-across",
     "4-across",
     "8-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A culinary result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A culinary result",
+       "at": 0,
+       "note": "an everyday phrase for the gist of a matter, taken literally as what is left in the pan when the cooking ends"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means the essential outcome, and boiling a pan of food away to its essence is a kitchen process."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "culinary"
+    }
+   }
   },
   {
    "number": 1,
@@ -106,7 +136,11 @@
      }
     ]
    },
-   "solution": "WIDEOFTHEMARK"
+   "solution": "WIDEOFTHEMARK",
+   "annotationWithheld": {
+    "why": "'For the Kew maid — what a miss !' is an anagram of FOR THE KEW MAID, but no word is free to signal it: 'a miss' (amiss) would be both the anagram indicator and the definition",
+    "clue": "For the Kew maid — what a miss !"
+   }
   },
   {
    "number": 2,
@@ -126,7 +160,41 @@
      }
     ]
    },
-   "solution": "ASWELL"
+   "solution": "ASWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Also",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 5,
+       "gives": "AS",
+       "note": "for and as can both mean because"
+      },
+      {
+       "words": "a water supply",
+       "at": 9,
+       "gives": "WELL",
+       "note": "a well is a shaft dug to reach water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is needed for providing water too.",
+     "definitionFit": "Both are ways of saying too, or in addition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 3,
@@ -140,7 +208,37 @@
     "text": "Turin 20 down (anag.)",
     "enumeration": "9"
    },
-   "solution": "INTRODUCE"
+   "solution": "INTRODUCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turin",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "20 down",
+       "at": 6,
+       "gives": "CODE",
+       "note": "the solution at 20 down is CODE"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -162,7 +260,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "ALLBOILS"
   },
   {
    "number": 5,
@@ -176,7 +275,34 @@
     "text": "It seemed a promising resort in 1925",
     "enumeration": "7"
    },
-   "solution": "LOCARNO"
+   "solution": "LOCARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seemed a promising resort in 1925",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seemed a promising resort in 1925",
+       "at": 0,
+       "note": "a Swiss lakeside town where the powers of Europe promised one another peace; a resort is also something turned to for help"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Locarno treaties, promises of peace in Europe, were negotiated at this Swiss holiday town in 1925."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "promising"
+    }
+   }
   },
   {
    "number": 6,
@@ -190,7 +316,47 @@
     "text": "They're rude almost as disapproving gods",
     "enumeration": "5"
    },
-   "solution": "BOORS"
+   "solution": "BOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're rude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost as",
+       "at": 13,
+       "note": "nearly the same as, so the word is one letter short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disapproving gods",
+       "at": 23,
+       "gives": "BOOERS",
+       "note": "the gods are the audience in a theatre's highest seats, and when displeased they are booers"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are nearly as ill-mannered as a group of displeased deities.",
+     "walkthrough": "'The gods' is British slang for a theatre's cheapest, highest seats and the people in them. 'Almost as' takes the E out of BOOERS.",
+     "definitionFit": "Ill-mannered, coarse people are known by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gods"
+    }
+   }
   },
   {
    "number": 7,
@@ -210,7 +376,32 @@
      }
     ]
    },
-   "solution": "INNSIGNS"
+   "solution": "INNSIGNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Altogether they constitute an open-air art exhibition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Altogether they constitute an open-air art exhibition",
+       "at": 0,
+       "note": "painted boards hung outside British pubs, seen as pictures on show in the street"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British pubs hang a painted picture of their name outdoors, so together they form a public gallery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -243,7 +434,34 @@
     "text": "Such narratives should not lack auditors",
     "enumeration": "8"
    },
-   "solution": "ACCOUNTS"
+   "solution": "ACCOUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such narratives should not lack auditors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such narratives should not lack auditors",
+       "at": 0,
+       "note": "an auditor is a listener, whom a story needs, but also an inspector of a firm's books"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An account is a story told to listeners, and a company's financial accounts must be checked by auditors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "auditors"
+    }
+   }
   },
   {
    "number": 10,
@@ -267,7 +485,34 @@
      }
     ]
    },
-   "solution": "SITDOWNSTRIKE"
+   "solution": "SITDOWNSTRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No work notwithstanding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No work notwithstanding",
+       "at": 0,
+       "note": "break the last word into three: labour has stopped, and not with people on their feet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Protesters stop work but stay in the workplace, so there is no work, and 'not with standing'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notwithstanding"
+    }
+   }
   },
   {
    "number": 11,
@@ -281,7 +526,33 @@
     "text": "Wrong way to treat 9",
     "enumeration": "4"
    },
-   "solution": "COOK"
+   "solution": "COOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong way to treat 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wrong way to treat 9",
+       "at": 0,
+       "note": "the solution at 9 is ACCOUNTS, and the wrong is a moral one: falsifying a firm's books"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Slang for falsifying financial records: a crooked bookkeeper does this to the books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Wrong"
+    }
+   }
   },
   {
    "number": 12,
@@ -301,7 +572,33 @@
      }
     ]
    },
-   "solution": "OILCOLOUR"
+   "solution": "OILCOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen as rainbow hues on the garage floor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seen as rainbow hues on the garage floor",
+       "at": 0,
+       "note": "a car's drips leave a shimmering film on a wet floor; an artist's paint has a name that fits it literally"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A painter's medium taken literally: the iridescent tints that a film of spilt engine lubricant shows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -315,7 +612,35 @@
     "text": "It is not worn 24, or is it ?",
     "enumeration": "5"
    },
-   "solution": "SHIRT"
+   "solution": "SHIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is not worn 24, or is it ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is not worn 24, or is it ?",
+       "at": 0,
+       "note": "split the answer at 24 into two words, a preposition and a garment: nobody puts this on beneath an underlayer, but a waistcoat goes over it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "24 is UNDERVEST, read as 'under vest'. In Britain a vest is underwear; to a tailor, or an American, it is a waistcoat, hence the second thought.",
+     "definitionFit": "A shirt goes over a British vest, which is underwear, yet beneath a vest in the waistcoat sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "24"
+    }
+   }
   },
   {
    "number": 14,
@@ -329,7 +654,29 @@
     "text": "Maybe a runner but produces no run",
     "enumeration": "4"
    },
-   "solution": "DUCK"
+   "solution": "DUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe a runner",
+      "at": 0,
+      "meaning": "the Indian runner is a farmyard bird that walks upright"
+     },
+     {
+      "text": "produces no run",
+      "at": 19,
+      "meaning": "in cricket, the name for a batter's score of nought"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Indian runner is a breed of duck, and a batter out for a duck in cricket has scored nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
+   }
   },
   {
    "number": 15,
@@ -343,7 +690,33 @@
     "text": "Writer of poems on Warwickshire trees",
     "enumeration": "7"
    },
-   "solution": "ORLANDO"
+   "solution": "ORLANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer of poems on Warwickshire trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Writer of poems on Warwickshire trees",
+       "at": 0,
+       "note": "'on' is literal: a Shakespearean lover hangs his verses on the trunks in the Forest of Arden, a name shared with a wood in Warwickshire"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In As You Like It, Orlando pins love poems to Rosalind on trees in the Forest of Arden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 16,
@@ -357,7 +730,33 @@
     "text": "City with a railway in its street",
     "enumeration": "9"
    },
-   "solution": "LIVERPOOL"
+   "solution": "LIVERPOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City with a railway in its street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City with a railway in its street",
+       "at": 0,
+       "note": "put the word Street after this English port and it names one of London's main railway stations"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Liverpool is an English city, and Liverpool Street is a big railway terminus in London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "street"
+    }
+   }
   },
   {
    "number": 17,
@@ -371,7 +770,32 @@
     "text": "Attached",
     "enumeration": "8"
    },
-   "solution": "APPENDED"
+   "solution": "APPENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attached",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Attached",
+       "at": 0,
+       "note": "a plain definition with no trick: joined on, as a note is at the end of a document"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something added on at the end, like a footnote or signature, is joined to the rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -385,7 +809,53 @@
     "text": "She makes me turn to journalism",
     "enumeration": "7"
    },
-   "solution": "EMPRESS"
+   "solution": "EMPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "note": "a bare pronoun, pointing to some female person, here a ruler"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 13,
+         "note": "to turn is to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 10,
+         "gives": "ME"
+        }
+       ]
+      },
+      {
+       "words": "journalism",
+       "at": 21,
+       "gives": "PRESS",
+       "note": "newspapers and reporters together are the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman drives the speaker to take up newspaper work.",
+     "definitionFit": "The pronoun says only that a woman is wanted, and a female emperor is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 19,
@@ -399,7 +869,33 @@
     "text": "Master of the practical mode of teaching",
     "enumeration": "7"
    },
-   "solution": "SQUEERS"
+   "solution": "SQUEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Master of the practical mode of teaching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Master of the practical mode of teaching",
+       "at": 0,
+       "note": "a schoolmaster in Dickens who has his pupils spell a word and then go and do the job it names"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The headmaster in Nicholas Nickleby boasts of 'the practical mode of teaching': spell 'winder', then go and clean it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Master"
+    }
+   }
   },
   {
    "number": 20,
@@ -413,7 +909,29 @@
     "text": "Man at bay",
     "enumeration": "4"
    },
-   "solution": "COVE"
+   "solution": "COVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0,
+      "meaning": "old British slang for a fellow or chap"
+     },
+     {
+      "text": "bay",
+      "at": 7,
+      "meaning": "a small sheltered inlet of the coast"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dated British slang for a chap, and also a small inlet of the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bay"
+    }
+   }
   },
   {
    "number": 20,
@@ -427,7 +945,32 @@
     "text": "You can't make this out as it is",
     "enumeration": "4"
    },
-   "solution": "CODE"
+   "solution": "CODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can't make this out as it is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can't make this out as it is",
+       "at": 0,
+       "note": "to make out is to understand: something unreadable until it has been converted by a key"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A secret message is meaningless as it stands and must be deciphered before it can be understood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -441,7 +984,63 @@
     "text": "His anger is strange about an egg",
     "enumeration": "6"
    },
-   "solution": "REGGIE"
+   "solution": "REGGIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His",
+      "at": 0,
+      "note": "a bare possessive, showing only that some male person is meant: his name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is strange",
+         "at": 10,
+         "note": "something strange is out of its normal order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anger",
+         "at": 4,
+         "gives": "IRE",
+         "note": "ire is a literary word for anger"
+        }
+       ]
+      },
+      {
+       "words": "an egg",
+       "at": 27,
+       "gives": "EGG",
+       "note": "egg is taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gets oddly furious over an egg.",
+     "walkthrough": "The definition is only a pronoun, telling you to look for a man's name; 'is strange' gives RIE, which 'about' wraps round the rest.",
+     "definitionFit": "The pronoun says only that a male is involved; this is the pet form of the man's name Reginald."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -455,7 +1054,46 @@
     "text": "Bennet. Heavens! he's disappeared",
     "enumeration": "5"
    },
-   "solution": "AVENS"
+   "solution": "AVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bennet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disappeared",
+       "at": 22,
+       "note": "to disappear is to vanish, so some letters drop out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heavens",
+       "at": 8
+      },
+      {
+       "words": "he's",
+       "at": 17,
+       "gives": "HE",
+       "note": "short for 'he has', so the pronoun he is what is meant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked to find that a man called Bennet has vanished.",
+     "definitionFit": "Herb bennet is another name for wood avens, a yellow-flowered hedgerow plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bennet"
+    }
+   }
   },
   {
    "number": 23,
@@ -469,7 +1107,40 @@
     "text": "Reaps with a pruning hook, perhaps",
     "enumeration": "5"
    },
-   "solution": "SPEAR"
+   "solution": "SPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pruning hook",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 27,
+       "note": "perhaps suggests another possibility, so the letters may go in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reaps",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone harvests a crop using a gardening blade.",
+     "definitionFit": "Isaiah's prophecy of peace says that nations shall beat these weapons into pruning hooks, so one may become the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reaps"
+    }
+   }
   },
   {
    "number": 24,
@@ -483,7 +1154,33 @@
     "text": "This one is without pockets",
     "enumeration": "9"
    },
-   "solution": "UNDERVEST"
+   "solution": "UNDERVEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This one is without pockets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This one is without pockets",
+       "at": 0,
+       "note": "a tailor's waistcoat has places to keep a watch, but a similarly named garment, worn next to the skin, has none"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tailor's vest is a waistcoat and has pockets; the kind worn as underwear has none."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pockets"
+    }
+   }
   },
   {
    "number": 25,
@@ -497,7 +1194,42 @@
     "text": "Dish with a Greek dee",
     "enumeration": "8"
    },
-   "solution": "KEDGEREE"
+   "solution": "KEDGEREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with a",
+       "at": 5,
+       "note": "a recipe is made with its ingredients, so these letters are to be mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek dee",
+       "at": 12,
+       "note": "these eight letters are the raw material, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some food is served alongside a letter from the Greek alphabet.",
+     "walkthrough": "The signal is slight, as in many old Times clues: 'with a' only lists the ingredients. A Greek dee suggests delta, but that leads nowhere.",
+     "definitionFit": "A British breakfast food of rice, smoked fish and hard-boiled eggs, derived from an Indian recipe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Greek"
+    }
+   }
   },
   {
    "number": 26,
@@ -511,7 +1243,33 @@
     "text": "He was suckled by a wolf",
     "enumeration": "6"
    },
-   "solution": "MOWGLI"
+   "solution": "MOWGLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was suckled by a wolf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was suckled by a wolf",
+       "at": 0,
+       "note": "Romulus and Remus come to mind first, but this is a boy from Kipling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Romulus, the legendary founder of Rome, is the first thought, but he has seven letters and his twin Remus five.",
+     "definitionFit": "The boy hero of Kipling's The Jungle Book is raised by a wolf mother alongside her cubs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -531,7 +1289,33 @@
      }
     ]
    },
-   "solution": "REDCROSS"
+   "solution": "REDCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St. George's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "St. George's",
+       "at": 0,
+       "note": "the possessive leaves out a noun: the emblem on the flag of England's patron saint"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The emblem of England's patron saint, on a white field, makes the English flag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "George's"
+    }
+   }
   },
   {
    "number": 28,
@@ -545,7 +1329,34 @@
     "text": "Elbow room is essential here",
     "enumeration": "6"
    },
-   "solution": "SLEEVE"
+   "solution": "SLEEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elbow room is essential here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elbow room is essential here",
+       "at": 0,
+       "note": "taken literally: a part of a garment with space for the joint of the arm"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The arm of a coat must leave space for the elbow to bend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Elbow"
+    }
+   }
   }
  ]
 }
