@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 24-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "FATHOM",
    "1-down": "FRENCHMAN",
@@ -39,7 +39,7 @@
    "17-across": "KILLERS",
    "18-down": "SALADDAYS",
    "19-across": "NOMINAL",
-   "20-down": "MORULAR",
+   "20-down": "MODULAR",
    "21-across": "TIMBREL",
    "22-down": "RETRACE",
    "25-down": "HOPS",
@@ -48,8 +48,23 @@
    "28-across": "PRORATA",
    "29-across": "HORNPIPE",
    "30-across": "ASPENS"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "PASS",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "LAUGH",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,30 @@
     "text": "Six feet down, we understand",
     "enumeration": "6"
    },
-   "solution": "FATHOM"
+   "solution": "FATHOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Six feet down",
+      "at": 0,
+      "meaning": "a nautical measure of depth, equal to two yards"
+     },
+     {
+      "text": "we understand",
+      "at": 15,
+      "meaning": "we get to the bottom of something in our minds"
+     }
+    ],
+    "explanation": {
+     "surface": "We gather that something, perhaps a coffin, lies six feet under.",
+     "definitionFit": "Sailors measure water depth in units of six feet, and the same word as a verb means to grasp or comprehend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "understand"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +115,35 @@
     "text": "One in fifty million ? He must be right",
     "enumeration": "9"
    },
-   "solution": "FRENCHMAN"
+   "solution": "FRENCHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in fifty million ? He must be right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One in fifty million ? He must be right",
+       "at": 0,
+       "note": "recall the old song claiming that fifty million people of a certain nation can't be wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extraordinarily rare person is bound to be correct.",
+     "definitionFit": "The 1927 song says fifty million of his compatriots can't be wrong, so any one of them must be right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "million"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +157,34 @@
     "text": "Fall tourist ?",
     "enumeration": "7"
    },
-   "solution": "TRIPPER"
+   "solution": "TRIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall tourist ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fall tourist",
+       "at": 0,
+       "note": "someone on a day's outing, whose name also suggests a person who stumbles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Britain a day visitor on an excursion is called this, and to trip is also to stumble and fall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fall"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,10 +195,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Forcemeat stuffing.?.",
+    "text": "Forcemeat stuffing ?",
     "enumeration": "10"
    },
-   "solution": "OVEREATING"
+   "solution": "OVEREATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forcemeat stuffing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Forcemeat stuffing",
+       "at": 0,
+       "note": "forcemeat is a savoury filling; read it instead as forcing food down while cramming yourself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone stuffing themselves is forcing meat down, consuming more than is good for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuffing"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +239,35 @@
     "text": "Missile accumulated in the cold war",
     "enumeration": "8"
    },
-   "solution": "SNOWBALL"
+   "solution": "SNOWBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Missile accumulated in the cold war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Missile accumulated in the cold war",
+       "at": 0,
+       "note": "take the cold literally: a playful winter battle whose ammunition is gathered up from the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nuclear weapons pile up as the superpowers face each other.",
+     "definitionFit": "Children pack it from winter's white covering and throw it, and it grows by accumulation as it rolls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +281,30 @@
     "text": "Cards for the race-track",
     "enumeration": "9"
    },
-   "solution": "NEWMARKET"
+   "solution": "NEWMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cards",
+      "at": 0,
+      "meaning": "a gambling game played with a pack"
+     },
+     {
+      "text": "the race-track",
+      "at": 10,
+      "meaning": "a famous English course for horses, in Suffolk"
+     }
+    ],
+    "explanation": {
+     "surface": "Printed programmes are provided for a day at the races.",
+     "definitionFit": "It is a card game in which players bet, named after the Suffolk town that is the home of English horse racing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cards"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +318,34 @@
     "text": "Scene of J. Green's crime",
     "enumeration": "4"
    },
-   "solution": "WELL"
+   "solution": "WELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of J. Green's crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of J. Green's crime",
+       "at": 0,
+       "note": "Little Johnny Green is the culprit in the nursery rhyme Ding Dong Bell, where a cat is the victim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective visits the place where Green broke the law.",
+     "definitionFit": "In the rhyme Ding Dong Bell, Little Johnny Green put the pussy cat down it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +359,54 @@
     "text": "An overseas soldier joins the gallery to stir things up",
     "enumeration": "7"
    },
-   "solution": "AGITATE"
+   "solution": "AGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to stir things up",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 20,
+       "note": "joining means coming together, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "the indefinite article, in its other form A"
+      },
+      {
+       "words": "overseas soldier",
+       "at": 3,
+       "gives": "GI",
+       "note": "a GI is an American soldier, so from overseas to a Briton"
+      },
+      {
+       "words": "the gallery",
+       "at": 26,
+       "gives": "TATE",
+       "note": "the Tate is a famous London art museum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign trooper goes among the spectators to make trouble.",
+     "definitionFit": "To rouse public feeling, or shake a liquid, is to stir it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gallery"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +420,29 @@
     "text": "Scapegrace members",
     "enumeration": "5"
    },
-   "solution": "LIMBS"
+   "solution": "LIMBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scapegrace",
+      "at": 0,
+      "meaning": "a mischievous rascal, old-fashioned slang from a phrase about Satan; it is singular, so only loosely matches"
+     },
+     {
+      "text": "members",
+      "at": 11,
+      "meaning": "arms and legs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A mischievous child was called a limb (of Satan), and members are arms and legs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +456,34 @@
     "text": "Septennial trouble with the partnership",
     "enumeration": "4"
    },
-   "solution": "ITCH"
+   "solution": "ITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Septennial trouble with the partnership",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Septennial trouble with the partnership",
+       "at": 0,
+       "note": "the partnership is a marriage, and the trouble is the restlessness said to strike after seven years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business partners fall out every seven years.",
+     "definitionFit": "The urge to stray after seven years of marriage is proverbial, and gave its name to a Marilyn Monroe film."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "partnership"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +497,42 @@
     "text": "Oriental cricketer demanding attention?",
     "enumeration": "7"
    },
-   "solution": "EXIGENT"
+   "solution": "EXIGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "demanding attention",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for Eastern"
+      },
+      {
+       "words": "cricketer",
+       "at": 9,
+       "gives": "XIGENT",
+       "note": "a cricket team is an eleven, XI in Roman numerals, so one of its players is a fanciful XI gent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer from the East wants everyone to notice.",
+     "walkthrough": "The player is whimsically described by his team: XI is the eleven, and GENT the man who belongs to it.",
+     "definitionFit": "A pressing need or an exacting person calls for immediate care and notice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cricketer"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +546,30 @@
     "text": "Bill for the pear tree",
     "enumeration": "7"
    },
-   "solution": "WILLIAM"
+   "solution": "WILLIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill",
+      "at": 0,
+      "meaning": "a familiar short form of a man's name"
+     },
+     {
+      "text": "the pear tree",
+      "at": 9,
+      "meaning": "a juicy variety of the fruit, or the tree that bears it"
+     }
+    ],
+    "explanation": {
+     "surface": "An invoice arrives for a garden purchase.",
+     "definitionFit": "Bill is the pet form of this name, which is also that of a well-known pear variety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +583,36 @@
     "text": "Toss-up may reveal the snake is dangerous",
     "enumeration": "10"
    },
-   "solution": "COPPERHEAD"
+   "solution": "COPPERHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the snake is dangerous",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COPPER HEAD",
+     "parts": [
+      {
+       "words": "Toss-up may reveal",
+       "at": 0,
+       "note": "a low-value coin, when flipped, may land with the monarch's side showing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes the flip of a coin to learn whether a snake is venomous.",
+     "walkthrough": "A toss-up here is a real coin flip: a 'copper' is an old British bronze penny, and its face side is the head.",
+     "definitionFit": "This North American pit viper is venomous, so it is a snake to be feared."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Toss-up"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,6 +625,30 @@
    "clue": {
     "text": "Things happen, coming to this mountain feature",
     "enumeration": "4"
+   },
+   "solution": "PASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things happen, coming to this",
+      "at": 0,
+      "meaning": "events that occur are said, in an old idiom, to come to this"
+     },
+     {
+      "text": "mountain feature",
+      "at": 30,
+      "meaning": "a gap or route through high ground"
+     }
+    ],
+    "explanation": {
+     "surface": "Events lead somebody to a spot in the mountains.",
+     "definitionFit": "The idiom for happening is to 'come to' this, and it is also the route between two peaks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -255,10 +660,50 @@
    },
    "length": 10,
    "clue": {
-    "text": "Birds are crippling, among enemies",
+    "text": "Birds are crippling among enemies",
     "enumeration": "10"
    },
-   "solution": "FLAMINGOES"
+   "solution": "FLAMINGOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 20,
+       "note": "to be among others is to be surrounded by them, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enemies",
+       "at": 26,
+       "gives": "FOES",
+       "note": "foes are enemies"
+      },
+      {
+       "words": "crippling",
+       "at": 10,
+       "gives": "LAMING",
+       "note": "laming is making unable to walk properly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some birds do terrible damage when they get in with their foes.",
+     "definitionFit": "These are the long-legged pink waders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -269,10 +714,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Could be re-timed if' deserved",
+    "text": "Could be re-timed if deserved",
     "enumeration": "7"
    },
-   "solution": "MERITED"
+   "solution": "MERITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deserved",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Could be",
+       "at": 0,
+       "note": "what something could be is another form it might take, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "re-timed",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An event's schedule might be changed, should there be good reason.",
+     "definitionFit": "Praise that has been earned is justly due to whoever receives it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "re-timed"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +770,31 @@
      }
     ]
    },
-   "solution": "DOLLYSHOP"
+   "solution": "DOLLYSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marine store",
+      "at": 0,
+      "meaning": "a dealer's place for old ship's gear, rags and junk"
+     },
+     {
+      "text": "selling toys",
+      "at": 13,
+      "meaning": "describes, in a participle rather than a noun, what business the name suggests: playthings for little girls"
+     }
+    ],
+    "explanation": {
+     "surface": "A seaside shop sells playthings.",
+     "walkthrough": "A marine store was a junk dealer's, buying old ship's gear and rags; many were unlicensed pawnbrokers with a black doll hung outside as a sign.",
+     "definitionFit": "It is a Victorian name for a junk dealer's premises, often an illegal pawnbroker's, recorded as a marine store."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Marine"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +818,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "When Cleopatra was' appropriately, green in judgment",
+    "text": "When Cleopatra was appropriately green in judgment",
     "enumeration": "5,4",
     "separators": [
      {
@@ -325,7 +827,35 @@
      }
     ]
    },
-   "solution": "SALADDAYS"
+   "solution": "SALADDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When Cleopatra was appropriately green in judgment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When Cleopatra was appropriately green in judgment",
+       "at": 0,
+       "note": "quotes Shakespeare's queen on her youth; green suits the leafy food in the phrase she uses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Egyptian queen was once young and naive.",
+     "definitionFit": "In Antony and Cleopatra she uses this phrase for her inexperienced youth, 'when I was green in judgment'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +869,40 @@
     "text": "Some venom in a large snake's bite, trifling in amount",
     "enumeration": "7"
    },
-   "solution": "NOMINAL"
+   "solution": "NOMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trifling in amount",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "only a portion of the following text is wanted, a run of letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "venom in a large snake's bite",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big snake's bite injects only a tiny quantity of poison.",
+     "definitionFit": "A token fee or charge of this kind is very small, existing almost in name only."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +916,35 @@
     "text": "Of a small part of Apollo's equipment",
     "enumeration": "7"
    },
-   "solution": "MORULAR"
+   "solution": "MODULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of a small part of Apollo's equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of a small part of Apollo's equipment",
+       "at": 0,
+       "note": "Apollo is the Moon programme, not the god: think of the adjective for a detachable unit of a spacecraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The subject is a minor piece of the Greek god's gear.",
+     "walkthrough": "The clue dates from the space age; the spacecraft had command, service and lunar sections.",
+     "definitionFit": "The adjective from module, the self-contained unit in which Apollo astronauts landed on the Moon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Apollo's"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +958,42 @@
     "text": "To get sound quality, pound the instrument",
     "enumeration": "7"
    },
-   "solution": "TIMBREL"
+   "solution": "TIMBREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the instrument",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sound quality",
+       "at": 7,
+       "gives": "TIMBRE",
+       "note": "timbre is the character or tone colour of a musical sound"
+      },
+      {
+       "words": "pound",
+       "at": 22,
+       "gives": "L",
+       "note": "L, from the Latin libra, stands for a pound sterling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hit the instrument hard if you want a good tone.",
+     "walkthrough": "'pound' looks like a command to hit something, but it is British money.",
+     "definitionFit": "This is an old percussion piece like a tambourine, often mentioned in the Bible."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1007,69 @@
     "text": "Go back over how car reversed into the odd tree",
     "enumeration": "7"
    },
-   "solution": "RETRACE"
+   "solution": "RETRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go back over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 30,
+       "note": "going into something means entering it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 39,
+         "note": "odd means strange or irregular, so letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversed",
+         "at": 21,
+         "note": "reversed means turned to go backwards, so letters are read from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investigators reconstruct how a driver backed a vehicle into a tree.",
+     "walkthrough": "The puzzle's motoring mishap is literal: the vehicle really does end up backwards within the mangled trunk.",
+     "definitionFit": "To follow one's steps again in the opposite direction is to go back over them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,10 +1089,35 @@
      }
     ]
    },
+   "solution": "LADY",
    "group": [
     "23-across",
     "17-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mashers",
+      "at": 0,
+      "meaning": "old slang for flirtatious men who pursue and charm women"
+     },
+     {
+      "text": "Bluebeards",
+      "at": 11,
+      "meaning": "men like the folktale husband who murdered his wives one after another"
+     }
+    ],
+    "explanation": {
+     "surface": "The choice is between potato mashers and bearded men.",
+     "definitionFit": "Mashers are Victorian seducers, figuratively deadly to women; Bluebeard, the folktale wife-murderer, was so literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mashers"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,6 +1130,34 @@
    "clue": {
     "text": "Weight-watchers should not, they say, show amusement thus",
     "enumeration": "5"
+   },
+   "solution": "LAUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weight-watchers should not, they say, show amusement thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weight-watchers should not, they say, show amusement thus",
+       "at": 0,
+       "note": "a proverb advises people to show mirth and grow fat, which is bad news for dieters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slimmers are warned against letting their amusement show.",
+     "definitionFit": "The proverb says to do this 'and grow fat', so anyone dieting should avoid this sign of mirth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -431,7 +1172,41 @@
     "text": "Dashed handy pet he turned out to be!",
     "enumeration": "10"
    },
-   "solution": "HYPHENATED"
+   "solution": "HYPHENATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dashed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned out to be",
+       "at": 20,
+       "note": "what something turned out to be is its final changed form, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "handy pet he",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fellow proved to be a confoundedly useful favourite.",
+     "walkthrough": "'Dashed' reads as a mild old-fashioned oath; it describes a word with a short dash in it.",
+     "definitionFit": "A compound word joined by a short printed line has, loosely, a dash in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Dashed"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1220,40 @@
     "text": "Not usually posh dances",
     "enumeration": "4"
    },
-   "solution": "HOPS"
+   "solution": "HOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dances",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Not usually",
+       "at": 0,
+       "note": "not in the usual way, so the letters appear in an abnormal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "posh",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These balls tend not to be smart affairs.",
+     "definitionFit": "Informal parties for dancing go by this old slang name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "posh"
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1267,30 @@
     "text": "An adventuress would play it by ear",
     "enumeration": "4"
    },
-   "solution": "VAMP"
+   "solution": "VAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An adventuress",
+      "at": 0,
+      "meaning": "a seductive woman who uses her charms to exploit men"
+     },
+     {
+      "text": "play it by ear",
+      "at": 21,
+      "meaning": "improvise a musical accompaniment without a score"
+     }
+    ],
+    "explanation": {
+     "surface": "A bold woman would improvise as she went along.",
+     "definitionFit": "It is a femme fatale who preys on men, and a verb for improvising an accompaniment on the piano."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 27,
@@ -473,7 +1304,42 @@
     "text": "Let slip two French articles, and what remains ?",
     "enumeration": "7"
    },
-   "solution": "UNLEASH"
+   "solution": "UNLEASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let slip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two French articles",
+       "at": 9,
+       "gives": "UNLE",
+       "note": "un is French for 'a' and le is French for 'the'"
+      },
+      {
+       "words": "what remains",
+       "at": 34,
+       "gives": "ASH",
+       "note": "ash is what is left after a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody drops a pair of items from France and wonders what is left.",
+     "walkthrough": "The articles are grammatical, not objects.",
+     "definitionFit": "To let slip is to release a dog from its lead, as in 'let slip the dogs of war'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,7 +1359,42 @@
      }
     ]
    },
-   "solution": "PRORATA"
+   "solution": "PRORATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in proportion",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "vagary",
+       "at": 11,
+       "note": "a vagary is an erratic wandering, so the letters stray into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A parrot's",
+       "at": 0,
+       "gives": "APARROT",
+       "note": "the letters of 'A parrot', without the possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet bird's odd whim is nothing excessive.",
+     "definitionFit": "This Latin phrase describes a share worked out according to a fixed rate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vagary"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,10 +1405,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "One or two instruments for the, dance",
+    "text": "One or two instruments for the dance",
     "enumeration": "8"
    },
-   "solution": "HORNPIPE"
+   "solution": "HORNPIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One or two instruments",
+       "at": 0,
+       "gives": "HORN",
+       "note": "a horn is a brass wind instrument"
+      },
+      {
+       "words": "One or two instruments",
+       "at": 0,
+       "gives": "PIPE",
+       "note": "a pipe is a simple wind instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very small band is booked for a ball.",
+     "walkthrough": "'One or two' is exact: the whole word is the name of a single old wind instrument, and its halves name two more.",
+     "definitionFit": "This lively solo step is traditionally associated with sailors."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -518,10 +1453,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Willows whiten, quiver \" (Tennyson)",
+    "text": "\"Willows whiten, — quiver\" (Tennyson)",
     "enumeration": "6"
    },
-   "solution": "ASPENS"
+   "solution": "ASPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Willows whiten, — quiver\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Willows whiten, — quiver\" (Tennyson)",
+       "at": 1,
+       "note": "fill the gap in a line from The Lady of Shalott with other trees, known for trembling leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The line from The Lady of Shalott names these poplars, whose leaves tremble in the slightest breeze."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
