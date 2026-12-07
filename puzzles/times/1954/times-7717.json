@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CHAINSTORES",
    "2-down": "ALLATONCE",
@@ -50,8 +50,18 @@
    "27-across": "ANTONIO",
    "28-across": "EXE",
    "29-across": "KISSINGGATE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "CLIPPER",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,35 @@
      }
     ]
    },
-   "solution": "CHAINSTORES"
+   "solution": "CHAINSTORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not shops in Fetter Lane or Bond Street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not shops in Fetter Lane or Bond Street",
+       "at": 0,
+       "note": "two real London streets are named, but Fetter and Bond are also things that shackle a prisoner; think of retail businesses with many branches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is ruling out two well-known London streets.",
+     "definitionFit": "Retailers with many branches have a name suggesting shackles, so a fetter or a bond hints at them, though not at those London addresses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fetter"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,6 +122,36 @@
    "clue": {
     "text": "Ship that secured the Golden Fleece ?",
     "enumeration": "7"
+   },
+   "solution": "CLIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship that secured the Golden Fleece ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ship that secured the Golden Fleece ?",
+       "at": 0,
+       "note": "not Jason's Argo: a fleece is got by shearing, so think of a fast sailing ship whose name suggests cutting wool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Argo, in which Jason sailed to win his prize.",
+     "walkthrough": "Jason's ship, the Argo, is the first thought but is too short.",
+     "definitionFit": "It is a fast sailing vessel, and also one who shears wool from sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "secured"
+    }
    }
   },
   {
@@ -108,7 +176,29 @@
      }
     ]
    },
-   "solution": "ALLATONCE"
+   "solution": "ALLATONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even the best footballer can't score three goals so",
+      "at": 0,
+      "meaning": "goals come one by one, never three simultaneously"
+     },
+     {
+      "text": "suddenly",
+      "at": 52,
+      "meaning": "without any warning"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Taken literally it means simultaneously, which no three goals can be; as an idiom it means without warning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -122,7 +212,34 @@
     "text": "One hard hit",
     "enumeration": "4"
    },
-   "solution": "NAIL"
+   "solution": "NAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One hard hit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One hard hit",
+       "at": 0,
+       "note": "read 'hit' as a participle: a thing that gets struck hard, usually on its head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A hammer strikes it hard, and it is proverbially hard itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hit"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,10 +250,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Why, boy, it rises-and falls",
+    "text": "Why, boy, it rises — and falls",
     "enumeration": "5"
    },
-   "solution": "TIDAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why, boy, it rises — and falls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rises",
+       "at": 13,
+       "note": "in a down clue, going up means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "boy",
+         "at": 5,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "it",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man explains to a youngster how something goes up and down.",
+     "walkthrough": "'rises' turns the run LADIT upwards; the whole clue then serves as the definition.",
+     "definitionFit": "The word describes water that rises and falls with the pull of the moon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +310,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Like our ends so far as we can deter-. mine them",
+    "text": "Like our ends so far as we can determine them",
     "enumeration": "5,4",
     "separators": [
      {
@@ -156,7 +319,34 @@
      }
     ]
    },
-   "solution": "ROUGHHEWN"
+   "solution": "ROUGHHEWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like our ends so far as we can determine them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like our ends so far as we can determine them",
+       "at": 0,
+       "note": "Hamlet says a divinity shapes our ends, however crudely we try to carve them ourselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher doubts how far we control our fate.",
+     "walkthrough": "The allusion is to Hamlet: 'There's a divinity that shapes our ends, Rough-hew them how we will.'",
+     "definitionFit": "Hamlet says we can only carve our destinies crudely, leaving a divinity to shape them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -176,7 +366,34 @@
      }
     ]
    },
-   "solution": "SPERMWHALE"
+   "solution": "SPERMWHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oily great brute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oily great brute",
+       "at": 0,
+       "note": "take 'oily' literally: a huge sea animal hunted for what its head holds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This huge sea mammal was hunted for the oil in its head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Oily"
+    }
+   }
   },
   {
    "number": 7,
@@ -190,7 +407,40 @@
     "text": "Used by the Japanese in robing",
     "enumeration": "3"
    },
-   "solution": "OBI"
+   "solution": "OBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used by the Japanese",
+      "at": 0,
+      "note": "the phrase stands for a thing that is used in Japan"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "what you want lies within the letters of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "robing",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something the Japanese need when they are getting dressed.",
+     "definitionFit": "It is the broad sash tied round a kimono."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -204,7 +454,35 @@
     "text": "They put the fielders to numerous shifts",
     "enumeration": "5"
    },
-   "solution": "OVERS"
+   "solution": "OVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They put the fielders to numerous shifts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They put the fielders to numerous shifts",
+       "at": 0,
+       "note": "shifts are changes of place: in cricket, fielders move each time six balls have been bowled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm workers are being made to work round the clock.",
+     "definitionFit": "In cricket each set of six balls is bowled from the opposite end, so the fielders must move."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shifts"
+    }
+   }
   },
   {
    "number": 8,
@@ -218,7 +496,34 @@
     "text": "Is \" musty \" ?",
     "enumeration": "7"
    },
-   "solution": "INSISTS"
+   "solution": "INSISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is \" musty \" ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is \" musty \" ?",
+       "at": 0,
+       "note": "not mouldy: an invented adjective for someone given to saying 'must'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who keeps saying 'you must' demands firmly, so is full of 'must'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "musty"
+    }
+   }
   },
   {
    "number": 9,
@@ -238,7 +543,35 @@
      }
     ]
    },
-   "solution": "ILLWIND"
+   "solution": "ILLWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No ozone in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No ozone in this",
+       "at": 0,
+       "note": "ozone is an old word for bracing seaside air that does you good; the proverb names moving air that does nobody any good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist reports on what a sample lacks.",
+     "definitionFit": "Ozone was thought of as healthy sea air, and the proverb says this kind of blowing air does nobody good."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ozone"
+    }
+   }
   },
   {
    "number": 10,
@@ -249,10 +582,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "And that one talent which is death 'to hide Lodged with me (Milton)",
+    "text": "\"And that one talent which is death to hide Lodged with me —\" (Milton)",
     "enumeration": "7"
    },
-   "solution": "USELESS"
+   "solution": "USELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And that one talent which is death to hide Lodged with me —\" (Milton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And that one talent which is death to hide Lodged with me —\" (Milton)",
+       "at": 1,
+       "note": "a line from Milton's sonnet on his blindness, with its next word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, common in old Times puzzles: the sonnet beginning 'When I consider how my light is spent'.",
+     "definitionFit": "Milton's sonnet on his blindness supplies this word next, lamenting a gift he cannot employ."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -266,7 +625,28 @@
     "text": "Frenchman's food goes to an Englishman's head",
     "enumeration": "4"
    },
-   "solution": "PATE"
+   "solution": "PATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frenchman's food",
+      "at": 0,
+      "meaning": "a French savoury paste, spread on toast"
+     },
+     {
+      "text": "an Englishman's head",
+      "at": 25,
+      "meaning": "an old English word for the crown of the skull"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "With its accents it is a French meat paste; without them it is an English word for the top of the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -280,7 +660,54 @@
     "text": "Pharmacists a half-century before",
     "enumeration": "10"
    },
-   "solution": "ALCHEMISTS"
+   "solution": "ALCHEMISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pharmacists a half-century before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 27,
+       "note": "in front of, so some pieces stand ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "words": "half-century",
+       "at": 14,
+       "gives": "L",
+       "note": "half of a hundred is fifty, L in Roman numerals"
+      },
+      {
+       "words": "Pharmacists",
+       "at": 0,
+       "gives": "CHEMISTS",
+       "note": "in Britain the people who dispense medicines are called chemists"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The people who dispensed medicines fifty years ago.",
+     "walkthrough": "The whole clue also points loosely to the definition: practitioners of an earlier time, before modern science.",
+     "definitionFit": "They mixed their potions in earlier times, as forerunners of the modern dispensers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -300,7 +727,35 @@
      }
     ]
    },
-   "solution": "OFFICEWORK"
+   "solution": "OFFICEWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most people who mean business do it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most people who mean business do it",
+       "at": 0,
+       "note": "to mean business is to be in earnest, but here it is commerce, done at a desk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Determined people all behave in a certain way.",
+     "definitionFit": "Desk jobs are what most people in commerce do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "business"
+    }
+   }
   },
   {
    "number": 14,
@@ -320,7 +775,35 @@
      }
     ]
    },
-   "solution": "RINGFENCE"
+   "solution": "RINGFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a land-owner's burglar alarm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a land-owner's burglar alarm",
+       "at": 0,
+       "note": "an alarm makes a bell sound, and a receiver of stolen goods has a slang name; together they name a barrier right round an estate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is denying that a device protects a country house.",
+     "definitionFit": "It is a barrier encircling an estate; its words suggest a bell and a dealer in stolen goods, but it sounds no warning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "alarm"
+    }
+   }
   },
   {
    "number": 15,
@@ -331,10 +814,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "French coins of, varying value",
+    "text": "French coins of varying value",
     "enumeration": "9"
    },
-   "solution": "NAPOLEONS"
+   "solution": "NAPOLEONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French coins of varying value",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French coins of varying value",
+       "at": 0,
+       "note": "gold pieces named after an emperor; more than one ruler bore his name, and they were not equally great"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector is sorting old money from France.",
+     "definitionFit": "These were gold twenty-franc pieces, and the emperors of that name differed in worth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -348,7 +857,34 @@
     "text": "Outcome of a good thrashing",
     "enumeration": "5"
    },
-   "solution": "HUSKS"
+   "solution": "HUSKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outcome of a good thrashing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outcome of a good thrashing",
+       "at": 0,
+       "note": "the beating is of harvested corn, to part the grain from its casing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Beating corn, spelt thrashing or threshing, separates the grain and leaves its dry outer cases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "thrashing"
+    }
+   }
   },
   {
    "number": 17,
@@ -362,7 +898,34 @@
     "text": "Peak district",
     "enumeration": "9"
    },
-   "solution": "SNOWDONIA"
+   "solution": "SNOWDONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peak district",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peak district",
+       "at": 0,
+       "note": "not the Peak District in Derbyshire, in England, but a region round the highest peak in Wales"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the mountainous region round the highest summit in Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peak"
+    }
+   }
   },
   {
    "number": 18,
@@ -376,7 +939,11 @@
     "text": "Tree resin, i.e., elm",
     "enumeration": "5"
    },
-   "solution": "ELEMI"
+   "solution": "ELEMI",
+   "annotationWithheld": {
+    "why": "Tree resin, i.e., elm: ELEMI is an anagram of IE + ELM with Tree resin as definition, but the clue as printed (checked on the scan) has no anagram indicator",
+    "clue": "Tree resin, i.e., elm"
+   }
   },
   {
    "number": 18,
@@ -390,7 +957,53 @@
     "text": "Ten unable to go straight even before drink",
     "enumeration": "7"
    },
-   "solution": "ENTWINE"
+   "solution": "ENTWINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "even before",
+       "at": 26,
+       "note": "ahead of, so one part comes in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unable to go straight",
+         "at": 4,
+         "note": "what cannot go straight is crooked, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ten",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "drink",
+       "at": 38,
+       "gives": "WINE",
+       "note": "wine is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people are staggering about and have not even started on the alcohol.",
+     "walkthrough": "There is no separate definition: the wordplay alone gives the answer. 'unable to go straight' suggests drunkenness but only bends the letters of one word, making ENT; 'even before' fixes the order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 19,
@@ -410,7 +1023,35 @@
      }
     ]
    },
-   "solution": "PENALCODE"
+   "solution": "PENALCODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the judge have to decipher it ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the judge have to decipher it ?",
+       "at": 0,
+       "note": "what can be deciphered is usually secret writing, but the word for it also names a body of laws about punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge is faced with a secret message.",
+     "definitionFit": "It is the body of laws on punishment that a judge applies, not a secret cipher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decipher"
+    }
+   }
   },
   {
    "number": 20,
@@ -424,7 +1065,41 @@
     "text": "Gazes on rough metal till it hurts?",
     "enumeration": "7"
    },
-   "solution": "EYESORE"
+   "solution": "EYESORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "till it hurts",
+      "at": 21,
+      "note": "the phrase suggests a thing that is painful to look at, continuing the gazing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gazes on",
+       "at": 0,
+       "gives": "EYES",
+       "note": "to eye something is to gaze on it"
+      },
+      {
+       "words": "rough metal",
+       "at": 9,
+       "gives": "ORE",
+       "note": "ore is metal in its raw, unrefined state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stares at a jagged piece of metal until it is painful.",
+     "definitionFit": "A hideous sight is said to be painful to look at."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -448,7 +1123,35 @@
      }
     ]
    },
-   "solution": "THENEWLOOK"
+   "solution": "THENEWLOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was the latest, you see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was the latest, you see",
+       "at": 0,
+       "note": "the latest means the most recent fashion, and 'you see' hints at using the eyes; a famous style of 1947"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains casually that a thing was the last to arrive.",
+     "definitionFit": "It was Christian Dior's 1947 fashion, the latest style, with a nod to 'see'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 22,
@@ -462,7 +1165,48 @@
     "text": "Nor is it in her to stage Hamlet",
     "enumeration": "5"
    },
-   "solution": "ELSIE"
+   "solution": "ELSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is it in",
+       "at": 4,
+       "note": "a word is said to lie inside the answer to make something longer, so you take it out again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to stage Hamlet",
+       "at": 17,
+       "gives": "ELSINORE",
+       "note": "Hamlet is set at Elsinore, the Danish castle"
+      },
+      {
+       "words": "Nor",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has no more talent for producing Shakespeare than for other things.",
+     "walkthrough": "The clue works backwards: 'is it in' says NOR placed in her name would make Elsinore, so take NOR from ELSINORE.",
+     "definitionFit": "It is a female name, so it can stand for 'her'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nor"
+    }
+   }
   },
   {
    "number": 23,
@@ -476,7 +1220,41 @@
     "text": "Look a pig, but no fuel",
     "enumeration": "5"
    },
-   "solution": "OKAPI"
+   "solution": "OKAPI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but no",
+       "at": 12,
+       "note": "lacking something, so certain letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look a pig",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "fuel",
+       "at": 19,
+       "gives": "LOG",
+       "note": "a log is burned as fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks dreadful and has run out of coal.",
+     "walkthrough": "'but no' takes L, O and G out of LOOKAPIG in order, not as one run. The clue has no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -490,7 +1268,39 @@
     "text": "Thin end of the wedge",
     "enumeration": "4"
    },
-   "solution": "EDGE"
+   "solution": "EDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thin end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "belonging to, so what you want is part of the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wedge",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small beginning that will lead to something worse.",
+     "definitionFit": "The sharp side of a blade is its thinnest extremity."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -504,7 +1314,34 @@
     "text": "Falstaff said he was a Windsor one",
     "enumeration": "4"
    },
-   "solution": "STAG"
+   "solution": "STAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falstaff said he was a Windsor one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Falstaff said he was a Windsor one",
+       "at": 0,
+       "note": "in The Merry Wives of Windsor Falstaff waits in the forest disguised with antlers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Falstaff claims to belong to the royal family.",
+     "walkthrough": "The allusion is to The Merry Wives of Windsor, Act 5, where Falstaff wears horns as Herne the Hunter.",
+     "definitionFit": "Wearing horns in the forest, Falstaff likens himself to a male deer, 'the fattest, I think, i' the forest'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -515,7 +1352,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "This sentence should end with a : full stop",
+    "text": "This sentence should end with a full stop",
     "enumeration": "3,2,2",
     "separators": [
      {
@@ -528,7 +1365,36 @@
      }
     ]
    },
-   "solution": "ITSNOGO"
+   "solution": "ITSNOGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sentence should end with a full stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This sentence should end with a full stop",
+       "at": 0,
+       "note": "take 'full stop' as a complete halt, and think of a short sentence that announces one"
+      }
+     ]
+    },
+    "spelling": "IT'S NO GO",
+    "explanation": {
+     "surface": "A teacher is correcting a pupil's punctuation.",
+     "definitionFit": "It is a short sentence declaring that progress is impossible, a complete halt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 27,
@@ -539,10 +1405,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Faithless ice-cream : man",
+    "text": "Faithless ice-cream man",
     "enumeration": "7"
    },
-   "solution": "ANTONIO"
+   "solution": "ANTONIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faithless ice-cream man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Faithless ice-cream man",
+       "at": 0,
+       "note": "a British music-hall song of 1908 has a girl deserted by her Italian sweetheart, who has an ice-cream cart"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The reference is to a song made famous by Florrie Forde, in which the sweetheart has gone away and left her 'on my own-ee-o'.",
+     "definitionFit": "The music-hall song 'Oh! Oh!' names the Italian lover who deserts a girl, along with his ice-cream cart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -556,7 +1448,32 @@
     "text": "River to cross",
     "enumeration": "3"
    },
-   "solution": "EXE"
+   "solution": "EXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River to cross",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "River to cross",
+       "at": 0,
+       "note": "a river in Devon, in south-west England, with a cross-shaped letter at its centre"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the Devon waterway that Exeter stands on, and the X in its name is a cross."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -576,7 +1493,34 @@
      }
     ]
    },
-   "solution": "KISSINGGATE"
+   "solution": "KISSINGGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should not debar entry to Lovers' Lane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should not debar entry to Lovers' Lane",
+       "at": 0,
+       "note": "a swinging barrier on a country footpath, whose name suits a courting couple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple hope nothing will block their romantic walk.",
+     "definitionFit": "It is a footpath barrier that lets walkers through one at a time, with a name apt for sweethearts."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
