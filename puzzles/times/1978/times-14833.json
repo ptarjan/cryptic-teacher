@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 3-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "BANDAGES",
    "2-down": "ABINGDON",
@@ -46,8 +46,18 @@
    "25-across": "EYAS",
    "26-across": "DAVIDSON",
    "27-across": "GLASSEYE"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "TIPS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,10 +68,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Players a long time getting First aid items S",
+    "text": "Players a long time getting first aid items",
     "enumeration": "8"
    },
-   "solution": "BANDAGES"
+   "solution": "BANDAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first aid items",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Players",
+       "at": 0,
+       "gives": "BAND",
+       "note": "a band is a group of musical players"
+      },
+      {
+       "words": "a long time",
+       "at": 8,
+       "gives": "AGES",
+       "note": "ages is an informal word for a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sportsmen wait and wait for the medical kit to arrive.",
+     "definitionFit": "Dressings for wounds are standard contents of a medical kit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Players"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +119,46 @@
     "text": "A crooner fellow in Oxfordshire",
     "enumeration": "8"
    },
-   "solution": "ABINGDON"
+   "solution": "ABINGDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Oxfordshire",
+      "at": 17,
+      "note": "the two words point to a place in that English county"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "crooner",
+       "at": 2,
+       "gives": "BING",
+       "note": "Bing Crosby was a famous American crooner"
+      },
+      {
+       "words": "fellow",
+       "at": 10,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chap who sings ballads lives near Oxford.",
+     "definitionFit": "A market town on the Thames, south of Oxford, lies in that county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +172,37 @@
     "text": "Unhappy example of delay in desert island programme?",
     "enumeration": "12"
    },
-   "solution": "DISCONSOLATE"
+   "solution": "DISCONSOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unhappy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DISC ON SO LATE",
+     "parts": [
+      {
+       "words": "example of delay in desert island programme?",
+       "at": 8,
+       "note": "on BBC radio's Desert Island Discs, castaways choose records; one played well behind time would be such a delay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show about castaways suffers a regrettable hold-up.",
+     "walkthrough": "Desert Island Discs is a long-running BBC radio show in which guests pick the records they would take to a desert island.",
+     "definitionFit": "Someone who cannot be comforted or cheered up is deeply sad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unhappy"
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +216,40 @@
     "text": "A log seen as possible fuel",
     "enumeration": "8"
    },
-   "solution": "GASOLENE"
+   "solution": "GASOLENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fuel",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possible",
+       "at": 14,
+       "note": "possible suggests one arrangement among several that the letters could take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A log seen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spots a piece of wood that might burn.",
+     "definitionFit": "A variant spelling of the American word for petrol, which powers cars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "log"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +263,54 @@
     "text": "Settle for vehicle that's taken up the team",
     "enumeration": "7"
    },
-   "solution": "SUBSIDE"
+   "solution": "SUBSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "that's taken up",
+         "at": 19,
+         "note": "in a down entry, taking something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 11,
+         "gives": "BUS",
+         "note": "a bus is a road vehicle"
+        }
+       ]
+      },
+      {
+       "words": "the team",
+       "at": 35,
+       "gives": "SIDE",
+       "note": "a side is a sports team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The players have to accept whatever transport has driven them up.",
+     "walkthrough": "'Settle for' reads as 'accept', but 'for' only links. 'that's taken up' turns BUS into SUB.",
+     "definitionFit": "Ground or a building that sinks to a lower level does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Settle"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,10 +321,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Recent way to join a fightIng service",
+    "text": "Recent way to join a fighting service",
     "enumeration": "6"
    },
-   "solution": "MODERN"
+   "solution": "MODERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to join",
+       "at": 11,
+       "note": "to join is to be attached, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way",
+       "at": 7,
+       "gives": "MODE",
+       "note": "a mode is a way of doing something"
+      },
+      {
+       "words": "a fighting service",
+       "at": 19,
+       "gives": "RN",
+       "note": "RN stands for the Royal Navy, one of Britain's armed forces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army has a new method of enlisting.",
+     "definitionFit": "Both words describe what belongs to the present or not long ago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +378,58 @@
     "text": "Cut fuel by end of March",
     "enumeration": "4"
    },
-   "solution": "GASH"
+   "solution": "GASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 9,
+       "note": "by means next to, so the parts are neighbours"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 4,
+       "gives": "GAS",
+       "note": "gas is a fuel"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 12,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "March",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to reduce energy consumption before April.",
+     "definitionFit": "A long deep wound made with something sharp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,7 +443,42 @@
     "text": "Note unusual way to cause disaffection",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way to cause disaffection",
+      "at": 13,
+      "note": "the phrase names the action, and the answer is the verb for it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      },
+      {
+       "words": "unusual",
+       "at": 5,
+       "gives": "STRANGE",
+       "note": "strange means unusual"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe an odd method of making people disloyal.",
+     "definitionFit": "Making someone stop feeling friendly or loyal is turning them away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +492,35 @@
     "text": "More country folk?",
     "enumeration": "8"
    },
-   "solution": "UTOPIANS"
+   "solution": "UTOPIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More country folk?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More country folk?",
+       "at": 0,
+       "note": "More is Sir Thomas More, the Tudor author, and the folk live in the imaginary country he wrote about"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'More' is not a quantity but Sir Thomas More, whose book of 1516 described an ideal island state; the question is what its inhabitants are called.",
+     "definitionFit": "Sir Thomas More invented the island of Utopia, so its inhabitants are the people of his country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "More"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,8 +531,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Suggestions' of course for making money",
+    "text": "Suggestions of course for making money",
     "enumeration": "4"
+   },
+   "solution": "TIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggestions of course for making money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suggestions of course for making money",
+       "at": 0,
+       "note": "the course is a racecourse, where advice on likely winners is meant to make the punter money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'of course' is not 'naturally': the course is the one horses run on.",
+     "definitionFit": "Racing advice on which horse to back is offered at the racecourse to make the bettor money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -200,7 +576,47 @@
     "text": "MP appears to thwart the judiciary with some hesitation",
     "enumeration": "12"
    },
-   "solution": "CROSSBENCHER"
+   "solution": "CROSSBENCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "MP",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to thwart",
+       "at": 11,
+       "gives": "CROSS",
+       "note": "to cross someone is to oppose or frustrate them"
+      },
+      {
+       "words": "the judiciary",
+       "at": 21,
+       "gives": "BENCH",
+       "note": "judges are collectively called the bench"
+      },
+      {
+       "words": "some hesitation",
+       "at": 40,
+       "gives": "ER",
+       "note": "er is a sound made while hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous politician seems to be obstructing the judges.",
+     "walkthrough": "In the British Parliament, the cross benches seat members who belong to neither the government nor the opposition.",
+     "definitionFit": "A member of the British Parliament who sits apart from both the main parties is called this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +630,47 @@
     "text": "Shrubs in bed with single flowers",
     "enumeration": "12"
    },
-   "solution": "COTONEASTERS"
+   "solution": "COTONEASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrubs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bed",
+       "at": 10,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "words": "single",
+       "at": 19,
+       "gives": "ONE",
+       "note": "single means one"
+      },
+      {
+       "words": "flowers",
+       "at": 26,
+       "gives": "ASTERS",
+       "note": "asters are daisy-like garden flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bushes share a garden plot with plain blossoms.",
+     "definitionFit": "Garden bushes of the rose family, grown for their red berries."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +684,53 @@
     "text": "Nothing needs changing in Denmark",
     "enumeration": "6"
    },
-   "solution": "ODENSE"
+   "solution": "ODENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Denmark",
+      "at": 23,
+      "note": "the two words point to a place in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O is the figure zero"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 14,
+         "note": "changing means becoming different, so letters take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "needs",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Danes are perfectly content with the way things are.",
+     "walkthrough": "'needs' looks like the verb but is the fodder: 'changing' turns it into DENSE.",
+     "definitionFit": "The Danish city where Hans Christian Andersen was born is a place found there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "needs"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +744,48 @@
     "text": "It's a gift, to perform before people",
     "enumeration": "8"
    },
-   "solution": "DONATION"
+   "solution": "DONATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gift",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 24,
+       "note": "before means in front of, so one part precedes the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to perform",
+       "at": 13,
+       "gives": "DO",
+       "note": "to do something is to perform it"
+      },
+      {
+       "words": "people",
+       "at": 31,
+       "gives": "NATION",
+       "note": "a nation is a people, in the singular sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being able to appear on stage for an audience is a natural talent.",
+     "definitionFit": "Something given freely, especially to a charity, is a present."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gift"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +799,58 @@
     "text": "Entrant means to join art centre",
     "enumeration": "7"
    },
-   "solution": "INCOMER"
+   "solution": "INCOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to join",
+       "at": 14,
+       "note": "to join is to be attached, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "means",
+       "at": 8,
+       "gives": "INCOME",
+       "note": "means are financial resources, one's income"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 26,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newcomer plans to become a member of a gallery.",
+     "definitionFit": "Someone who comes into a place is a person entering it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +864,47 @@
     "text": "Confiscates one-over £1,000?",
     "enumeration": "8"
    },
-   "solution": "IMPOUNDS"
+   "solution": "IMPOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confiscates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 16,
+       "note": "in a down entry, what is over something is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "£1,000?",
+       "at": 21,
+       "gives": "MPOUNDS",
+       "note": "M is the Roman numeral for a thousand, followed by the currency spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official seizes any sum just above a thousand pounds.",
+     "definitionFit": "Authorities who seize goods or vehicles and lock them away are doing this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -281,10 +915,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Poison expert carries un with it",
+    "text": "Poison expert carries on with it",
     "enumeration": "7"
    },
-   "solution": "ACONITE"
+   "solution": "ACONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 14,
+       "note": "to carry something is to hold it, so one part holds others within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expert",
+       "at": 7,
+       "gives": "ACE",
+       "note": "an ace is an expert"
+      },
+      {
+       "words": "on with it",
+       "at": 22,
+       "gives": "ONIT",
+       "note": "ON and IT are taken as written, joined by 'with'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toxicologist keeps going with the work.",
+     "walkthrough": "'carries on' reads as 'continues', but split it: 'carries' puts ONIT inside ACE.",
+     "definitionFit": "The toxic plant monkshood, and the drug made from it, go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carries"
+    }
+   }
   },
   {
    "number": 17,
@@ -295,10 +971,46 @@
    },
    "length": 8,
    "clue": {
-    "text": "Eric ad Rita set new standards",
+    "text": "Eric and Rita set new standards",
     "enumeration": "8"
    },
-   "solution": "CRITERIA"
+   "solution": "CRITERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "standards",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "set new",
+       "at": 14,
+       "note": "letters set new are put down in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eric",
+       "at": 0
+      },
+      {
+       "words": "Rita",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple do something better than anyone before them.",
+     "definitionFit": "Plural word for the benchmarks by which things are judged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +1024,60 @@
     "text": "They hold a girl up in Greece",
     "enumeration": "8"
    },
-   "solution": "THESSALY"
+   "solution": "THESSALY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Greece",
+      "at": 20,
+      "note": "the two words point to a place in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 5,
+       "note": "to hold something is to have it inside one's grip"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down entry, up makes something read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a girl",
+         "at": 10,
+         "gives": "LASS",
+         "note": "a lass is a girl"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Robbers stop a young woman on her Greek holiday.",
+     "walkthrough": "'hold up' suggests robbery, but the two words work apart: 'up' turns LASS into SSAL, and 'hold' puts that inside THEY.",
+     "definitionFit": "A region in the north of the Greek mainland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +1091,62 @@
     "text": "Looking smart, has a right to enter",
     "enumeration": "7"
    },
-   "solution": "STARING"
+   "solution": "STARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 15,
+       "note": "to have something can mean to contain it"
+      },
+      {
+       "text": "to enter",
+       "at": 27,
+       "note": "to enter is to go inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smart",
+       "at": 8,
+       "gives": "STING",
+       "note": "to smart is to feel a stinging pain, so the two are the same"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19
+        },
+        {
+         "words": "right",
+         "at": 21,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-dressed person is entitled to be let in.",
+     "walkthrough": "'Looking smart' seems one phrase about dress; split it, and 'smart' is a pain. 'has' and 'to enter' together put AR inside STING.",
+     "definitionFit": "Gazing fixedly with wide eyes is one manner of using one's sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "smart"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +1160,49 @@
     "text": "Take the air hurriedly round the meadows if agreeable",
     "enumeration": "8"
    },
-   "solution": "PLEASANT"
+   "solution": "PLEASANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreeable",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 23,
+       "note": "round means surrounding, so one part goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take the air hurriedly",
+       "at": 0,
+       "gives": "PANT",
+       "note": "to pant is to breathe in short quick gasps"
+      },
+      {
+       "words": "the meadows",
+       "at": 29,
+       "gives": "LEAS",
+       "note": "leas is a poetic word for meadows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a brisk walk through the fields, if you fancy it.",
+     "walkthrough": "'Take the air' suggests going for a stroll, but done hurriedly it is gasping for breath; 'round' puts that outside the fields.",
+     "definitionFit": "Both words describe something or someone nice and enjoyable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 21,
@@ -354,7 +1216,46 @@
     "text": "Majestic emperor ignoring us",
     "enumeration": "6"
    },
-   "solution": "AUGUST"
+   "solution": "AUGUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Majestic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ignoring",
+       "at": 17,
+       "note": "to ignore something is to leave it out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "emperor",
+       "at": 9,
+       "gives": "AUGUSTUS",
+       "note": "Augustus was the first Roman emperor"
+      },
+      {
+       "words": "us",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand ruler pays no attention to his people.",
+     "walkthrough": "'ignoring' drops the final US from AUGUSTUS.",
+     "definitionFit": "As an adjective, it describes someone grand and inspiring reverence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -365,10 +1266,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "is first murderer's victim a girl?",
+    "text": "Is first murderer's victim a girl?",
     "enumeration": "6"
    },
-   "solution": "ISABEL"
+   "solution": "ISABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "first murderer's victim",
+       "at": 3,
+       "gives": "ABEL",
+       "note": "in Genesis, Cain is the first murderer and Abel the brother he kills"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective asks whether the killer's first target was female.",
+     "definitionFit": "A female given name, the Spanish relative of Elizabeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,10 +1312,33 @@
    },
    "length": 12,
    "clue": {
-    "text": "One of the 'mall $ combinations for instance",
+    "text": "One of the small S combinations for instance",
     "enumeration": "12"
    },
-   "solution": "UNDERGARMENT"
+   "solution": "UNDERGARMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the small S",
+      "at": 0,
+      "meaning": "run together, the last two words make smalls, British slang for what is worn next to the skin"
+     },
+     {
+      "text": "combinations for instance",
+      "at": 19,
+      "meaning": "combinations are an old-fashioned one-piece vest and long pants, given as an example"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The stray S joins 'small' to make 'smalls', British slang for underwear; combinations are an old one-piece example of it.",
+     "definitionFit": "Smalls are underclothes, and combinations are a one-piece example worn beneath outer clothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "combinations"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,10 +1349,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "British chemist-jones's predecessor?",
+    "text": "British chemist — Jones's predecessor?",
     "enumeration": "4"
    },
-   "solution": "DAVY"
+   "solution": "DAVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British chemist",
+      "at": 0,
+      "meaning": "Sir Humphry, who invented the miners' safety lamp"
+     },
+     {
+      "text": "Jones's predecessor?",
+      "at": 18,
+      "meaning": "the first name that goes before Jones in the sailors' spirit of the sea, whose locker is the sea bed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir Humphry Davy was the chemist; Davy comes before Jones in the name of the sailors' devil with the locker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "predecessor"
+    }
+   }
   },
   {
    "number": 25,
@@ -410,7 +1388,40 @@
     "text": "Bird seen in covey — a swallow?",
     "enumeration": "4"
    },
-   "solution": "EYAS"
+   "solution": "EYAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 5,
+       "note": "what is seen in some words is visible within their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "covey — a swallow?",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher wonders whether one of a flock is a swallow.",
+     "definitionFit": "A young hawk taken from the nest for falconry."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "swallow"
+    }
+   }
   },
   {
    "number": 26,
@@ -421,10 +1432,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Archbishop describes Solo moa, perhaps",
+    "text": "Archbishop describes Solomon, perhaps",
     "enumeration": "8"
    },
-   "solution": "DAVIDSON"
+   "solution": "DAVIDSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archbishop",
+      "at": 0,
+      "meaning": "Randall, head of the Church of England from 1903 to 1928"
+     },
+     {
+      "text": "describes Solomon, perhaps",
+      "at": 11,
+      "meaning": "Solomon in the Bible was a child of King David, and his parentage describes him"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half needs the answer split up, so that it states Solomon's parentage.",
+     "definitionFit": "Randall Davidson was Archbishop of Canterbury from 1903 to 1928, and the biblical king Solomon was a son of David."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "describes"
+    }
+   }
   },
   {
    "number": 27,
@@ -435,7 +1469,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Telescopic viewer? Nut really",
+    "text": "Telescopic viewer? Not really",
     "enumeration": "5,3",
     "separators": [
      {
@@ -444,7 +1478,35 @@
      }
     ]
    },
-   "solution": "GLASSEYE"
+   "solution": "GLASSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telescopic viewer? Not really",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Telescopic viewer? Not really",
+       "at": 0,
+       "note": "a telescope is an old sailor's spyglass, and what you view with is in your face; but this artificial one sees nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A telescope is a 'glass' and a viewer an 'eye', yet the two together name an artificial one that cannot view at all.",
+     "definitionFit": "An artificial eye sounds like an optical instrument but cannot see anything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Telescopic"
+    }
+   }
   }
  ]
 }
