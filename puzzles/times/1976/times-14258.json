@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-27",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "VARLET",
    "3-down": "LIGHTSOME",
@@ -44,8 +44,23 @@
    "27-across": "ESTOVERS",
    "28-across": "GAGGED",
    "21-across": "GADFLY"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "REDOUBTS",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DIDO",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,10 +71,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Medieval page, adaptable, would, travel",
+    "text": "Medieval page, adaptable, would travel",
     "enumeration": "6"
    },
-   "solution": "VARLET"
+   "solution": "VARLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medieval page",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adaptable, would",
+       "at": 15,
+       "note": "something adaptable would readily change its form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "travel",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An easy-going young attendant of the Middle Ages fancies seeing the world.",
+     "definitionFit": "In the Middle Ages this was a knight's young attendant, long before it became an insult meaning rogue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "page"
+    }
+   }
   },
   {
    "number": 2,
@@ -70,7 +118,23 @@
    },
    "length": 5,
    "clue": {
-    "text": "Singular tie-up of the generation gap"
+    "text": "Singular tie-up of the generation gap",
+    "enumeration": "5-6",
+    "separators": [
+     {
+      "at": 5,
+      "mark": "-"
+     }
+    ]
+   },
+   "solution": "APRON",
+   "group": [
+    "2-down",
+    "20-down"
+   ],
+   "annotationWithheld": {
+    "why": "Clue as held: 'Singular tie-up of the generation gap'. The clue is sound (cryptic definition of APRON-STRING) and matches the scan, but apply_solution linked 2-down + 20-down and added the printed count (5-6), which check_clue_unchanged refuses as a changed clue; printedClue cannot file it because the words are the same. Annotate once the linked count is committed.",
+    "clue": "Singular tie-up of the generation gap"
    }
   },
   {
@@ -85,7 +149,40 @@
     "text": "Kindle a part to make all bright and cheerful",
     "enumeration": "9"
    },
-   "solution": "LIGHTSOME"
+   "solution": "LIGHTSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all bright and cheerful",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kindle",
+       "at": 0,
+       "gives": "LIGHT",
+       "note": "to kindle a fire is to light it"
+      },
+      {
+       "words": "a part",
+       "at": 7,
+       "gives": "SOME",
+       "note": "some of a thing is a part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Setting fire to just one section is enough to brighten the whole place up.",
+     "definitionFit": "This rather literary adjective describes a person or mood that is merry, or a place that is well lit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -99,7 +196,34 @@
     "text": "The Earth type is no great shakes",
     "enumeration": "6"
    },
-   "solution": "TREMOR"
+   "solution": "TREMOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Earth type is no great shakes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Earth type is no great shakes",
+       "at": 0,
+       "note": "'no great shakes' usually means unimpressive; taken literally it is a shaking that is only small, and 'Earth' can go before its name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An earth one is a minor quake, so literally not a great shaking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shakes"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +243,33 @@
      }
     ]
    },
-   "solution": "PORKPIES"
+   "solution": "PORKPIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edible hats!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edible hats!",
+       "at": 0,
+       "note": "one name does for a British savoury pastry and for a flat-topped hat shaped like it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are British meat pastries you can eat, and also a style of round, flat-crowned hat named after their shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +283,40 @@
     "text": "Pathetic shop run badly by the old man of Java",
     "enumeration": "15"
    },
-   "solution": "PITHECANTHROPUS"
+   "solution": "PITHECANTHROPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old man of Java",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 18,
+       "note": "badly means not in proper order, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pathetic shop run",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly Indonesian is making a hopeless mess of keeping a store.",
+     "definitionFit": "It is the former genus name of Java Man, the fossil early human found on that island in 1891."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +330,29 @@
     "text": "Has fresh uncertainty about field-works",
     "enumeration": "8"
    },
-   "solution": "REDOUBTS"
+   "solution": "REDOUBTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has fresh uncertainty about",
+      "at": 0,
+      "meaning": "feels unsure over something once again"
+     },
+     {
+      "text": "field-works",
+      "at": 28,
+      "meaning": "in military language these are temporary fortifications thrown up in the field"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Is unsure of something once again, from the prefix meaning anew; also temporary fortifications built by an army in the field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "field-works"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +366,34 @@
     "text": "Blue Boy flies before sailing",
     "enumeration": "5"
    },
-   "solution": "PETER"
+   "solution": "PETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blue Boy flies before sailing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blue Boy flies before sailing",
+       "at": 0,
+       "note": "a boy's name after 'Blue' names the flag a ship hoists when about to leave port; the surface recalls Gainsborough's painting 'The Blue Boy'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The boy's name follows 'Blue' in the name of the flag a ship flies when about to leave harbour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +407,70 @@
     "text": "Sees perhaps about international award publicity for these frolics",
     "enumeration": "9"
    },
-   "solution": "ESCAPADES"
+   "solution": "ESCAPADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these frolics",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 5,
+         "note": "perhaps suggests another possibility, so letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sees",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "international award",
+         "at": 19,
+         "gives": "CAP",
+         "note": "a cap is awarded to a sports player for representing their country"
+        },
+        {
+         "words": "publicity",
+         "at": 39,
+         "gives": "AD",
+         "note": "ad is short for advertisement, a piece of publicity"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arranges for high jinks to win a worldwide prize and get into the papers.",
+     "walkthrough": "'about' is a container here, round letters that 'perhaps' turns into ESES; a cap is what a sports player gets for playing for their country.",
+     "definitionFit": "Both are playful, high-spirited adventures that break the usual rules."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -186,10 +481,57 @@
    },
    "length": 10,
    "clue": {
-    "text": "Broken by boy following noisy \"college revellers",
+    "text": "Broken by boy following noisy college revellers",
     "enumeration": "10"
    },
-   "solution": "FRAGMENTED"
+   "solution": "FRAGMENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 14,
+       "note": "following means coming after, so one piece is placed behind what it follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noisy",
+       "at": 24,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, meaning loud"
+      },
+      {
+       "words": "college revellers",
+       "at": 30,
+       "gives": "RAGMEN",
+       "note": "a rag is a British students' week of stunts for charity, so those taking part could be rag men"
+      },
+      {
+       "words": "boy",
+       "at": 10,
+       "gives": "TED",
+       "note": "Ted is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been smashed by a lad chasing after rowdy students.",
+     "definitionFit": "Something in shattered pieces is described by either adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boy"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +545,29 @@
     "text": "Food for a main course",
     "enumeration": "4"
    },
-   "solution": "TACK"
+   "solution": "TACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food for a main",
+      "at": 0,
+      "meaning": "the main is the sea, so this is the hard biscuit that sailors ate"
+     },
+     {
+      "text": "course",
+      "at": 16,
+      "meaning": "the direction a sailing ship takes relative to the wind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hard biscuit eaten at sea, where 'main' means ocean; also the line a sailing vessel follows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +587,46 @@
      }
     ]
    },
-   "solution": "KNOTHOLE"
+   "solution": "KNOTHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it make some deal incomplete, say?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOTHOLE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 35,
+       "note": "say asks for something to be spoken, so it is taken by ear rather than by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "incomplete",
+       "at": 23,
+       "gives": "NOTWHOLE",
+       "note": "a thing that is incomplete is not whole"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a business agreement has been left unfinished.",
+     "walkthrough": "'Deal' looks like business but is timber, fir or pine planking. 'Say' asks for NOT WHOLE as it sounds.",
+     "definitionFit": "Deal is pine or fir timber, and a gap left where a branch's base falls out leaves the plank with a bit missing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +640,33 @@
     "text": "Herrick's verdict if Julia had used paler lipstick?",
     "enumeration": "6"
    },
-   "solution": "UNRIPE"
+   "solution": "UNRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herrick's verdict if Julia had used paler lipstick?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Herrick's verdict if Julia had used paler lipstick?",
+       "at": 0,
+       "note": "the poet Robert Herrick likened Julia's red lips to cherries ready for picking, so pale lips would be like fruit that is not"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Herrick's poem 'Cherry-Ripe' sets the fruit on Julia's smiling lips; a paler mouth would suggest cherries not yet ready."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,6 +679,32 @@
    "clue": {
     "text": "\"In such a night Stood — with a willow in her hand\" (Mer of Venice)",
     "enumeration": "4"
+   },
+   "solution": "DIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"In such a night Stood — with a willow in her hand\" (Mer of Venice)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"In such a night Stood — with a willow in her hand\" (Mer of Venice)",
+       "at": 0,
+       "note": "a quotation to complete: Lorenzo, in Act 5 of Shakespeare's play, names a woman abandoned by her lover"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lorenzo's speech names the queen of Carthage, waving to call Aeneas back to her shore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,6 +718,36 @@
    "clue": {
     "text": "Heathen worshippers or self-confessed procrastinators?",
     "enumeration": "9"
+   },
+   "solution": "IDOLATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heathen worshippers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I DO LATERS",
+     "parts": [
+      {
+       "words": "self-confessed procrastinators",
+       "at": 23,
+       "note": "people who put things off would say of any task that they will act at some future time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Are these people pagans at prayer, or just people who own up to putting things off?",
+     "walkthrough": "Split up, the answer says 'I do later', a procrastinator's own admission, with an S because there are several of them.",
+     "definitionFit": "People who pray to images of false gods were traditionally called heathens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -277,7 +762,42 @@
     "text": "Protest group, one to fight bloody invaders?",
     "enumeration": "8"
    },
-   "solution": "ANTIBODY"
+   "solution": "ANTIBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one to fight bloody invaders",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Protest",
+       "at": 0,
+       "gives": "ANTI",
+       "note": "anti describes being against something, as a protest is"
+      },
+      {
+       "words": "group",
+       "at": 8,
+       "gives": "BODY",
+       "note": "a body is an organised group of people, as in a governing body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An activist organisation is ready to take on savage occupying troops.",
+     "definitionFit": "It is a protein made by the immune system to attack germs that get into the bloodstream, so 'bloody' is literal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloody"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +811,29 @@
     "text": "Bird getting the blackberries?",
     "enumeration": "9"
    },
-   "solution": "BRAMBLING"
+   "solution": "BRAMBLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a finch that visits Britain in winter"
+     },
+     {
+      "text": "getting the blackberries",
+      "at": 5,
+      "meaning": "out picking the fruit of a prickly hedgerow bush"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a northern finch that winters in Britain; as a verb it is gathering the fruit of the prickly hedgerow bush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +847,29 @@
     "text": "Childhood chum, one of Lamb's old familiar faces",
     "enumeration": "8"
    },
-   "solution": "PLAYMATE"
+   "solution": "PLAYMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Childhood chum",
+      "at": 0,
+      "meaning": "a friend one has fun and games with when young"
+     },
+     {
+      "text": "one of Lamb's old familiar faces",
+      "at": 16,
+      "meaning": "Charles Lamb's poem 'The Old Familiar Faces' recalls the companions of 'my days of childhood' who are now gone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A young friend to have games with; Charles Lamb's poem 'The Old Familiar Faces' opens by remembering such companions, now gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lamb's"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +883,49 @@
     "text": "The French in secret provision for retirement",
     "enumeration": "8"
    },
-   "solution": "COVERLET"
+   "solution": "COVERLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "provision for retirement",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secret",
+       "at": 14,
+       "gives": "COVERT",
+       "note": "covert means secret, as in covert operations"
+      },
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France are quietly putting money aside for their old age.",
+     "definitionFit": "It is a bedspread, and to retire is to go to bed, so it is something provided for that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +939,33 @@
     "text": "This ran — unsuccessfully",
     "enumeration": "4"
    },
-   "solution": "ALSO"
+   "solution": "ALSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ran — unsuccessfully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This ran — unsuccessfully",
+       "at": 0,
+       "note": "'This' is a word which, put before 'ran', makes the term for a racehorse that was not placed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Put before 'ran', it makes the racing term for a horse that finished outside the first three, a loser."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "This"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +992,33 @@
     "text": "Pleasure-loving insect?",
     "enumeration": "6"
    },
-   "solution": "GADFLY"
+   "solution": "GADFLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasure-loving insect?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pleasure-loving insect?",
+       "at": 0,
+       "note": "the insect's name opens with a verb for roaming about in search of fun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To gad is to go about seeking amusement, so the name of this biting pest of cattle suggests one that enjoys itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1032,41 @@
     "text": "Oil of upturned leaf",
     "enumeration": "5"
    },
-   "solution": "FOLIO"
+   "solution": "FOLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leaf",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upturned",
+       "at": 7,
+       "note": "upturned means turned to point upwards, so in a down entry letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oil of",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An essence has been pressed from a piece of foliage lying the wrong way up.",
+     "definitionFit": "A leaf here is a sheet of paper in a book or manuscript, numbered on the front only."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaf"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1080,34 @@
     "text": "Unlikely reply by desert fighter to \"what's your poison?\"",
     "enumeration": "8"
    },
-   "solution": "RATSBANE"
+   "solution": "RATSBANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlikely reply by desert fighter to \"what's your poison?\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlikely reply by desert fighter to \"what's your poison?\"",
+       "at": 0,
+       "note": "'What's your poison?' offers a drink, but taken literally by a Desert Rat (a British soldier of the wartime North African campaign) it asks what would kill one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This old name for arsenic is a rodent killer, so a Desert Rat, a British soldier in wartime North Africa, would hardly order it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "poison"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1121,28 @@
     "text": "Sort of shark to take care of",
     "enumeration": "5"
    },
-   "solution": "NURSE"
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of shark",
+      "at": 0,
+      "meaning": "a sluggish, bottom-dwelling kind of the fish, found in warm seas"
+     },
+     {
+      "text": "to take care of",
+      "at": 14,
+      "meaning": "look after, as one does a patient"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names a slow, bottom-dwelling fish of warm seas; as a verb it means look after a patient."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1156,34 @@
     "text": "Scene of a stout rescue operation",
     "enumeration": "4"
    },
-   "solution": "WELL"
+   "solution": "WELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of a stout rescue operation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of a stout rescue operation",
+       "at": 0,
+       "note": "'stout' is a surname: in the nursery rhyme 'Ding, dong, bell', little Johnny Stout pulls the drowning cat out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the nursery rhyme 'Ding, dong, bell', Pussy is thrown down one and Johnny Stout pulls her out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stout"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1197,59 @@
     "text": "Current prisoners take in one of these sound devices",
     "enumeration": "10"
    },
-   "solution": "AMPLIFIERS"
+   "solution": "AMPLIFIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these sound devices",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Current",
+       "at": 0,
+       "gives": "AMP",
+       "note": "an amp is the unit in which electric current is measured"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "take in",
+         "at": 18,
+         "note": "to take in is to admit, so one piece holds another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prisoners",
+         "at": 8,
+         "gives": "LIFERS",
+         "note": "lifers are prisoners serving life sentences"
+        },
+        {
+         "words": "one",
+         "at": 26,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Today's jail inmates are smuggling in a bit of audio equipment.",
+     "definitionFit": "They are pieces of hi-fi equipment that make audio signals louder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1263,39 @@
     "text": "Serves to upset tenants' legal rights",
     "enumeration": "8"
    },
-   "solution": "ESTOVERS"
+   "solution": "ESTOVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tenants' legal rights",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 10,
+       "note": "to upset things is to knock them into disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Serves to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has the effect of disturbing what renters are entitled to by law.",
+     "definitionFit": "In English law these are necessities allowed to a leaseholder, such as wood taken from the estate for fuel or repairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -458,7 +1309,29 @@
     "text": "Made jokes when served with D-notice",
     "enumeration": "6"
    },
-   "solution": "GAGGED"
+   "solution": "GAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made jokes",
+      "at": 0,
+      "meaning": "told funny lines, as a comedian does"
+     },
+     {
+      "text": "served with D-notice",
+      "at": 16,
+      "meaning": "a D-notice is a British government request to editors not to publish something, so the press is silenced"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A comedian has cracked funny lines; the press has been silenced, as by a British government D-notice asking editors not to publish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
