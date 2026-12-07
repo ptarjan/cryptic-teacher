@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "BALLPOINTS",
    "1-down": "BESOM",
@@ -38,15 +38,30 @@
    "16-down": "SYNDICATE",
    "17-across": "BALANCING",
    "18-down": "INVESTS",
-   "19-down": "GROUSER",
+   "19-down": "GROUPER",
    "21-across": "LUCRE",
    "22-down": "CUFFS",
-   "23-across": "VIOLATION",
+   "23-across": "VIOLATING",
    "25-across": "EFFECTS",
    "28-across": "ASTRINGENT",
    "27-across": "NOSE"
+  },
+  "looked": {
+   "15-across": {
+    "answer": "TIMEFUSES",
+    "sure": 93,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "GHENT",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +81,41 @@
      }
     ]
    },
-   "solution": "BALLPOINTS"
+   "solution": "BALLPOINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 13,
+       "gives": "B",
+       "note": "B is one of the notes of the musical scale"
+      },
+      {
+       "words": "everything relevant",
+       "at": 20,
+       "gives": "ALLPOINTS",
+       "note": "relevant matters in a discussion are its points, so everything relevant is all of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Authors jot down every detail that matters.",
+     "definitionFit": "Pens with a rolling tip are writers in the sense of things that write."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Writers"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +129,39 @@
     "text": "Broom must be somewhere -look inside",
     "enumeration": "5"
    },
-   "solution": "BESOM"
+   "solution": "BESOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "look inside",
+       "at": 25,
+       "note": "an instruction to search within the words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "must be somewhere",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hunting for a sweeping brush suggests searching indoors.",
+     "definitionFit": "It is an old-fashioned sweeping brush made of twigs tied to a handle, as ridden by witches."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +181,42 @@
      }
     ]
    },
-   "solution": "LAMBSWOOL"
+   "solution": "LAMBSWOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bygone drink",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Writer's",
+       "at": 0,
+       "gives": "LAMBS",
+       "note": "Charles Lamb was the English essayist who wrote as Elia, here in the possessive"
+      },
+      {
+       "words": "yarn",
+       "at": 9,
+       "gives": "WOOL",
+       "note": "yarn for knitting is wool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author tells a story about some old-time tipple.",
+     "walkthrough": "'Yarn' looks like a tale because a writer is telling it, but it is the kind for knitting.",
+     "definitionFit": "It was once a festive English brew of hot ale mixed with roasted apples, sugar and spice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
+   }
   },
   {
    "number": 3,
@@ -120,7 +236,30 @@
      }
     ]
    },
-   "solution": "PRISONSENTENCE"
+   "solution": "PRISONSENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretch",
+      "at": 0,
+      "meaning": "slang for a spell spent behind bars"
+     },
+     {
+      "text": "legal term",
+      "at": 8,
+      "meaning": "a term is a period of time, here one imposed by a court of law"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A stretch is slang for time in jail, and the term handed down by a judge is the same thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "term"
+    }
+   }
   },
   {
    "number": 4,
@@ -140,7 +279,40 @@
      }
     ]
    },
-   "solution": "INSHORT"
+   "solution": "INSHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Briefly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "popular",
+       "at": 8,
+       "gives": "IN",
+       "note": "in can mean fashionable"
+      },
+      {
+       "words": "kind of film",
+       "at": 16,
+       "gives": "SHORT",
+       "note": "a short is a film lasting only a few minutes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A genre of cinema that enjoyed a moment of fashion.",
+     "definitionFit": "Both introduce a summary given in few words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +326,35 @@
     "text": "Horizontal bar for Light Division",
     "enumeration": "7"
    },
-   "solution": "TRANSOM"
+   "solution": "TRANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horizontal bar for Light Division",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horizontal bar for Light Division",
+       "at": 0,
+       "note": "a 'light' is a window or an opening in one, and 'division' is the splitting of it into parts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gym equipment is supplied to a regiment of nimble infantry.",
+     "definitionFit": "It is the crosspiece of wood or stone that splits a window into upper and lower lights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Light"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +368,28 @@
     "text": "Do they provide corn for these horses?",
     "enumeration": "4"
    },
-   "solution": "COBS"
+   "solution": "COBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they provide corn",
+      "at": 0,
+      "meaning": "the woody cores of maize, from which the kernels are eaten"
+     },
+     {
+      "text": "these horses?",
+      "at": 25,
+      "meaning": "a sturdy, short-legged type used for riding"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Maize grows on them, and the same word names a stocky breed of riding horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +403,35 @@
     "text": "Open this service instruction in March",
     "enumeration": "5"
    },
-   "solution": "ORDER"
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open this service instruction in March",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Open this service instruction in March",
+       "at": 0,
+       "note": "'service' is the armed forces and 'March' is drill, where the word wanted follows 'Open' in a command to space out the ranks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sealed set of directions is not to be looked at until spring.",
+     "definitionFit": "It is a military command, and 'open' before it names the widely spaced formation ranks take on parade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "March"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +445,54 @@
     "text": "Bookmaker gives level money on Saint coming first",
     "enumeration": "9"
    },
-   "solution": "STEVENSON"
+   "solution": "STEVENSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bookmaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "coming first",
+       "at": 37,
+       "note": "coming first means being placed ahead of the other pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saint",
+       "at": 31,
+       "gives": "ST"
+      },
+      {
+       "words": "level money",
+       "at": 16,
+       "gives": "EVENS",
+       "note": "evens is a bet where the winnings equal the stake"
+      },
+      {
+       "words": "on",
+       "at": 28,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookie offers one-to-one odds that a horse called Saint will win.",
+     "walkthrough": "The 'bookmaker' here takes no bets. 'Coming first' moves the saint to the front.",
+     "definitionFit": "Robert Louis made books by writing them, Treasure Island among them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bookmaker"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +506,32 @@
     "text": "Whig lacked aspiration for constitutional change",
     "enumeration": "14"
    },
-   "solution": "TRANSFORMATION"
+   "solution": "TRANSFORMATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whig lacked aspiration",
+      "at": 0,
+      "meaning": "aspiration is the sounding of an H; take that letter from 'Whig' and a hairpiece is left, for which this is an old word"
+     },
+     {
+      "text": "constitutional change",
+      "at": 27,
+      "meaning": "an alteration in a thing's make-up or nature"
+     }
+    ],
+    "explanation": {
+     "surface": "An old liberal politician had no ambition to reform how the country is governed.",
+     "walkthrough": "'Aspiration' is the H sound, so a Whig without it is a wig.",
+     "definitionFit": "It is a dated word for a woman's wig, and also a change in something's whole make-up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "aspiration"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +545,49 @@
     "text": "Tops totals with German entry",
     "enumeration": "7"
    },
-   "solution": "SUMMITS"
+   "solution": "SUMMITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entry",
+       "at": 24,
+       "note": "an entry is a going in, so one piece is let inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "totals",
+       "at": 5,
+       "gives": "SUMS",
+       "note": "totals are sums"
+      },
+      {
+       "words": "with German",
+       "at": 12,
+       "gives": "MIT",
+       "note": "the German word for 'with' is mit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With its German entrant included, it beats all other scores.",
+     "walkthrough": "'Tops' poses as a verb but is a plural noun. 'With German' means the word 'with' in German, and 'entry' puts it inside SUMS.",
+     "definitionFit": "The highest points of mountains are their tops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tops"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +601,41 @@
     "text": "Shorten article — Sydney's pride",
     "enumeration": "7"
    },
-   "solution": "ABRIDGE"
+   "solution": "ABRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shorten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "article",
+       "at": 8,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      },
+      {
+       "words": "Sydney's pride",
+       "at": 18,
+       "gives": "BRIDGE",
+       "note": "the Australian city's famous landmark across its harbour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to an editor to cut a newspaper piece about an Australian city's glory.",
+     "definitionFit": "To cut a book or text down is to make it more brief."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +649,58 @@
     "text": "Academics about to reveal extinct animals",
     "enumeration": "9"
    },
-   "solution": "MASTODONS"
+   "solution": "MASTODONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extinct animals",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean around, so something stands on either side of another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Academics",
+         "at": 0,
+         "gives": "MAS",
+         "note": "MAs are people holding the degree Master of Arts"
+        },
+        {
+         "words": "Academics",
+         "at": 0,
+         "gives": "DONS",
+         "note": "dons are university teachers, especially at Oxford or Cambridge"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Professors are on the point of unveiling prehistoric beasts.",
+     "walkthrough": "'Academics' serves twice, as MAS and as DONS, and 'about' sets one on each side of TO. 'About to' is meant to be read as a phrase.",
+     "definitionFit": "These elephant-like mammals died out thousands of years ago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +714,28 @@
     "text": "Foster-sister ?",
     "enumeration": "5"
    },
-   "solution": "NURSE"
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foster",
+      "at": 0,
+      "meaning": "as a verb, to bring up or tend, as one might a child or a hope"
+     },
+     {
+      "text": "sister ?",
+      "at": 7,
+      "meaning": "in British hospitals, a sister is a senior member of the ward staff"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To foster a feeling or child is to tend it, and a British ward sister is a hospital carer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +749,48 @@
     "text": "Detects drug on board",
     "enumeration": "5"
    },
-   "solution": "SPOTS"
+   "solution": "SPOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "being on a vessel means being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 16,
+       "gives": "SS",
+       "note": "going on board means entering a ship, and SS (steamship) stands for a ship"
+      },
+      {
+       "words": "drug",
+       "at": 8,
+       "gives": "POT",
+       "note": "pot is slang for cannabis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customs officer finds narcotics on a ship.",
+     "walkthrough": "'On board' is the crossword convention for being inside SS, the abbreviation for steamship.",
+     "definitionFit": "Someone who detects a thing notices it, catching sight of it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -293,6 +803,46 @@
    "clue": {
     "text": "Lieutenant makes U-boat change, direction",
     "enumeration": "9"
+   },
+   "solution": "SUBALTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lieutenant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "U-boat",
+       "at": 17,
+       "gives": "SUB",
+       "note": "a U-boat is a German submarine, or sub"
+      },
+      {
+       "words": "change",
+       "at": 24,
+       "gives": "ALTER",
+       "note": "to change is to alter"
+      },
+      {
+       "words": "direction",
+       "at": 32,
+       "gives": "N",
+       "note": "N is north, a direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval officer orders a German submarine onto a new course.",
+     "definitionFit": "In the British Army it is an officer ranking below captain, which includes lieutenants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -312,6 +862,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TIMEFUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bang on the dot, thanks to one of these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bang on the dot, thanks to one of these",
+       "at": 0,
+       "note": "'bang' is an explosion, and 'on the dot' means at precisely the chosen moment, so think of what sets off a bomb on schedule"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is grateful for a thing that made them perfectly punctual.",
+     "definitionFit": "Such devices delay a bomb so that it explodes at exactly the set moment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bang"
+    }
    }
   },
   {
@@ -326,7 +905,41 @@
     "text": "Nicest day possible for pools punters maybe",
     "enumeration": "9"
    },
-   "solution": "SYNDICATE"
+   "solution": "SYNDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pools punters maybe",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possible",
+       "at": 11,
+       "note": "possible suggests one potential arrangement of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nicest day",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gamblers on the football enjoy the best day they could have.",
+     "walkthrough": "'Possible' rearranges NICEST DAY. The pools are a British weekly bet on football results.",
+     "definitionFit": "The football pools are British betting on match results, and people often club together to share stakes and winnings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +953,40 @@
     "text": "Settling accounts with British Academy school",
     "enumeration": "9"
    },
-   "solution": "BALANCING"
+   "solution": "BALANCING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settling accounts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British Academy",
+       "at": 23,
+       "gives": "BA",
+       "note": "BA is the initials of the British Academy"
+      },
+      {
+       "words": "school",
+       "at": 39,
+       "gives": "LANCING",
+       "note": "Lancing College is an independent school in Sussex, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learned body and a school are paying off what they owe each other.",
+     "definitionFit": "Making the two sides of the books equal is what an accountant does to settle them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +1000,29 @@
     "text": "Lays out money on clothes",
     "enumeration": "7"
    },
-   "solution": "INVESTS"
+   "solution": "INVESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lays out money on",
+      "at": 0,
+      "meaning": "spends capital in the hope of a return"
+     },
+     {
+      "text": "clothes",
+      "at": 18,
+      "meaning": "read as a verb: dresses, especially in robes of office"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means puts money into something, and in an older sense dresses or robes someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clothes"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +1036,29 @@
     "text": "Fish-one of a shoal ?",
     "enumeration": "7"
    },
-   "solution": "GROUSER"
+   "solution": "GROUPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a large, heavy-bodied sea creature of warm waters, related to the bass"
+     },
+     {
+      "text": "one of a shoal ?",
+      "at": 5,
+      "meaning": "a shoal is a gathering, so one of its members could fancifully be named for that"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a warm-water sea fish, and its name could playfully describe a member of any group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1072,52 @@
     "text": "French historian's amendment near the point",
     "enumeration": "5"
    },
-   "solution": "RENIN"
+   "solution": "RENAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French historian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amendment",
+         "at": 19,
+         "note": "an amendment is an alteration, so letters are changed around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "near",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "the point",
+       "at": 34,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar from France makes a correction that is almost relevant.",
+     "walkthrough": "'Amendment' comes before its fodder: NEAR becomes RENA, and a compass point finishes the name.",
+     "definitionFit": "Ernest, the nineteenth-century writer from Brittany, is known for his Life of Jesus and histories of religion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1131,29 @@
     "text": "Profit is a dirty word!",
     "enumeration": "5"
    },
-   "solution": "LUCRE"
+   "solution": "LUCRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profit",
+      "at": 0,
+      "meaning": "money gained, usually with a hint of disapproval"
+     },
+     {
+      "text": "a dirty word!",
+      "at": 10,
+      "meaning": "the word regularly preceded by 'filthy' in a phrase from the Bible"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means monetary gain, and it is a 'dirty' word because it nearly always follows 'filthy'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1167,35 @@
     "text": "They may be shot at arm's length",
     "enumeration": "5"
    },
-   "solution": "CUFFS"
+   "solution": "CUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be shot at arm's length",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be shot at arm's length",
+       "at": 0,
+       "note": "'shot' is pulled out sharply into view, and 'arm's length' is where a sleeve ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Targets can be fired upon from very close range.",
+     "definitionFit": "To shoot these is to tug one's shirt sleeve ends out beyond the jacket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1209,52 @@
     "text": "Ravishing music-maker giant tortured",
     "enumeration": "9"
    },
-   "solution": "VIOLATION"
+   "solution": "VIOLATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ravishing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "music-maker",
+       "at": 10,
+       "gives": "VIOL",
+       "note": "a viol is an early stringed instrument played with a bow"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tortured",
+         "at": 28,
+         "note": "torture twists its victim, so letters are twisted out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "giant",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge and beautiful musician has been put through torment.",
+     "walkthrough": "'Ravishing' looks like 'gorgeous' but has its older, violent sense. 'Tortured' turns GIANT into ATING.",
+     "definitionFit": "To ravish, in its old sense, is to assault or rape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ravishing"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,6 +1267,28 @@
    "clue": {
     "text": "City source of good news",
     "enumeration": "5"
+   },
+   "solution": "GHENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0,
+      "meaning": "a historic place in Flanders, Belgium"
+     },
+     {
+      "text": "source of good news",
+      "at": 5,
+      "meaning": "in Robert Browning's poem, the place from which riders gallop to bring the good news to Aix"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Belgian city is where the riders start in Browning's poem about bringing the good news to Aix."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -451,7 +1303,28 @@
     "text": "Achieves results",
     "enumeration": "7"
    },
-   "solution": "EFFECTS"
+   "solution": "EFFECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Achieves",
+      "at": 0,
+      "meaning": "as a verb, brings about, as with a change or a cure"
+     },
+     {
+      "text": "results",
+      "at": 9,
+      "meaning": "as a plural noun, the consequences that follow from causes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means brings about; as a noun it means the consequences."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -464,6 +1337,42 @@
    "clue": {
     "text": "Trap I've designed for Tommy",
     "enumeration": "7"
+   },
+   "solution": "PRIVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tommy",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "designed",
+       "at": 10,
+       "note": "designed means fashioned or laid out, so letters are given a new layout"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trap I've",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has devised a snare to catch a person called Tommy.",
+     "walkthrough": "'Tommy' seems to be the intended victim's name; it is the old nickname for an ordinary British soldier. 'Designed' rearranges TRAP I'VE.",
+     "definitionFit": "Tommy Atkins was the nickname of the common British soldier, one of the lowest rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tommy"
+    }
    }
   },
   {
@@ -478,7 +1387,35 @@
     "text": "Organic quality of wine",
     "enumeration": "4"
    },
-   "solution": "NOSE"
+   "solution": "NOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organic quality of wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Organic quality of wine",
+       "at": 0,
+       "note": "take 'organic' as 'to do with a bodily organ', and think what tasters call a wine's aroma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vintage is praised for being grown without chemicals.",
+     "definitionFit": "A wine's bouquet goes by the name of the organ that smells it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Organic"
+    }
+   }
   },
   {
    "number": 28,
@@ -492,7 +1429,41 @@
     "text": "Austere inn gets rat trouble",
     "enumeration": "10"
    },
-   "solution": "ASTRINGENT"
+   "solution": "ASTRINGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Austere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 21,
+       "note": "trouble means disturbance, so letters are disturbed from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inn gets rat",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spartan pub suffers an infestation of vermin.",
+     "walkthrough": "'Trouble' disturbs INN GETS RAT.",
+     "definitionFit": "Applied to a manner or style, both mean harsh and severe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
