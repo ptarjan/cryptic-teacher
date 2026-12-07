@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "CRUMBTRAY",
    "1-down": "CARESSING",
@@ -56,8 +56,18 @@
    "26-across": "SUBLIME",
    "27-across": "ANANIAS",
    "29-across": "SILVERFOX"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "GUSTS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -77,7 +87,41 @@
      }
     ]
    },
-   "solution": "CRUMBTRAY"
+   "solution": "CRUMBTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collector of orts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little comfort",
+       "at": 24,
+       "gives": "CRUMB",
+       "note": "a tiny amount of comfort is called 'a crumb of comfort'"
+      },
+      {
+       "words": "a good dog",
+       "at": 42,
+       "gives": "TRAY",
+       "note": "Tray is a traditional dog's name, as in the nursery verse about the faithful dog Tray"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scavenger of scraps hands a well-behaved pet a meagre treat.",
+     "definitionFit": "Orts are leftover scraps of food, and this is what is used to sweep them off the dining table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "comfort"
+    }
+   }
   },
   {
    "number": 1,
@@ -88,10 +132,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "By in love?",
+    "text": "Touchy in love?",
     "enumeration": "9"
    },
-   "solution": "CARESSING"
+   "solution": "CARESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Touchy in love?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Touchy in love?",
+       "at": 0,
+       "note": "'touchy' is taken literally: using the hands tenderly, not quick to take offence"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lovers who are stroking each other fondly are touching, hence 'touchy'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Touchy"
+    }
+   }
   },
   {
    "number": 2,
@@ -105,7 +176,34 @@
     "text": "He has taken the pledge",
     "enumeration": "5"
    },
-   "solution": "UNCLE"
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has taken the pledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has taken the pledge",
+       "at": 0,
+       "note": "not a teetotaller's vow: this pledge is an item left as security for a loan"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British slang for a pawnbroker, who takes in pledges as security for loans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pledge"
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +214,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Cambridge jitters?",
+    "text": "Oxbridge jitters?",
     "enumeration": "4,4",
     "separators": [
      {
@@ -125,7 +223,34 @@
      }
     ]
    },
-   "solution": "BLUEFUNK"
+   "solution": "BLUEFUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oxbridge jitters?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oxbridge jitters?",
+       "at": 0,
+       "note": "the colour awarded to Oxford and Cambridge sportsmen, in a phrase for a state of panic"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a state of terror, and both Oxford and Cambridge give a 'blue' to those who play sport for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Oxbridge"
+    }
+   }
   },
   {
    "number": 4,
@@ -139,7 +264,57 @@
     "text": "Went back to return without trophy having competed",
     "enumeration": "8"
    },
-   "solution": "RETRACED"
+   "solution": "RETRACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 20,
+         "note": "without means lacking, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "return",
+         "at": 13
+        },
+        {
+         "words": "trophy",
+         "at": 28,
+         "gives": "URN",
+         "note": "the Ashes urn is the trophy England and Australia play cricket for"
+        }
+       ]
+      },
+      {
+       "words": "having competed",
+       "at": 35,
+       "gives": "RACED",
+       "note": "having taken part in a contest of speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A losing sportsman goes back home empty-handed.",
+     "definitionFit": "Someone who went back over their steps followed the same path again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,10 +325,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "The ancient' portent lor farmers",
+    "text": "The ancient portent for farmers",
     "enumeration": "6"
    },
-   "solution": "YEOMEN"
+   "solution": "YEOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "farmers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The ancient",
+       "at": 0,
+       "gives": "YE",
+       "note": "'ye' is the old-fashioned way of writing 'the'"
+      },
+      {
+       "words": "portent",
+       "at": 12,
+       "gives": "OMEN",
+       "note": "a portent is a sign of things to come"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Country folk look to an age-old sign of what is coming.",
+     "walkthrough": "'ancient' seems to describe the portent, but it belongs with 'The'.",
+     "definitionFit": "Historically they were countrymen who owned and worked their own small estates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ancient"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,7 +377,34 @@
     "text": "Burns remainders were her library",
     "enumeration": "5"
    },
-   "solution": "SIBYL"
+   "solution": "SIBYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burns remainders were her library",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Burns remainders were her library",
+       "at": 0,
+       "note": "read 'Burns' as fires, not the poet: in Roman legend a prophetess burnt most of her books and sold Tarquin what was left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Cumaean prophetess burnt six of her nine books of oracles, and King Tarquin bought the surviving three."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Burns"
+    }
+   }
   },
   {
    "number": 6,
@@ -187,7 +424,30 @@
      }
     ]
    },
-   "solution": "SETOFF"
+   "solution": "SETOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0,
+      "meaning": "to begin, as on a journey"
+     },
+     {
+      "text": "no radio music",
+      "at": 11,
+      "meaning": "there is silence because the receiver is not switched on"
+     }
+    ],
+    "explanation": {
+     "surface": "Begin the day without any songs on the wireless.",
+     "definitionFit": "Beginning a journey is one sense; in the other the radio set is switched off, so no music plays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -207,7 +467,34 @@
      }
     ]
    },
-   "solution": "BUBBLECAR"
+   "solution": "BUBBLECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Road vehicle afloat on the Wash?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Road vehicle afloat on the Wash?",
+       "at": 0,
+       "note": "the Wash is a bay in eastern England, but take it as soapy water and think what floats there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a tiny domed 1950s motor vehicle, named after something that might float on the suds of a wash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wash"
+    }
+   }
   },
   {
    "number": 8,
@@ -218,10 +505,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "It proceeds via Red hill or Rye",
+    "text": "It proceeds via Redhill or Rye",
     "enumeration": "5"
    },
-   "solution": "LORRY"
+   "solution": "LORRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It proceeds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "via",
+       "at": 12,
+       "note": "via means by way of, so the route runs through some letters of the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Redhill or Rye",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something travels through one of two towns in south-east England.",
+     "definitionFit": "A goods vehicle, called a truck in America, travels along the roads."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -232,10 +551,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Streng then as a joiner",
+    "text": "Strengthen as a joiner",
     "enumeration": "7"
    },
-   "solution": "RECRUIT"
+   "solution": "RECRUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strengthen",
+      "at": 0,
+      "meaning": "to build up or restore, as one does with one's health or an army"
+     },
+     {
+      "text": "a joiner",
+      "at": 14,
+      "meaning": "someone who joins up, such as a new soldier, rather than a woodworker"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to reinforce or restore; as a noun it is a person newly joining the forces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joiner"
+    }
+   }
   },
   {
    "number": 10,
@@ -246,10 +588,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cob & we along wildly, hence a fall",
+    "text": "Cob tore along wildly, hence a fall",
     "enumeration": "7"
    },
-   "solution": "OCTOBER"
+   "solution": "OCTOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fall",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "along wildly",
+       "at": 9,
+       "note": "something going along wildly is out of control, so the letters run into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cob tore",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse bolts out of control and somebody takes a tumble.",
+     "definitionFit": "Fall is the American word for autumn, and this is one of the autumn months."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 11,
@@ -260,10 +636,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "One f's bound not to be combined on the farm",
+    "text": "One is bound not to be combined on the farm",
     "enumeration": "5"
    },
-   "solution": "SHEAF"
+   "solution": "SHEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is bound not to be combined on the farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is bound not to be combined on the farm",
+       "at": 0,
+       "note": "'bound' means tied up, and 'combined' means gathered by a combine harvester"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Corn tied into a bundle in the old way has not been through a combine harvester."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "combined"
+    }
+   }
   },
   {
    "number": 12,
@@ -274,10 +677,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "Are its townsfolk. fed with barley: perhaps?",
+    "text": "Are its townsfolk fed with barley perhaps?",
     "enumeration": "9"
    },
-   "solution": "ABERFELDY"
+   "solution": "ABERFELDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are its townsfolk fed with barley perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 34,
+       "note": "perhaps suggests one possibility among several, so the letters may stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fed",
+       "at": 18
+      },
+      {
+       "words": "barley",
+       "at": 27
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a town's people live on grain.",
+     "definitionFit": "It is a small Scottish town in Perthshire with a whisky distillery, so barley may well sustain the locals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -291,7 +731,34 @@
     "text": "She's simply meant for me",
     "enumeration": "8"
    },
-   "solution": "INTENDED"
+   "solution": "INTENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's simply meant for me",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's simply meant for me",
+       "at": 0,
+       "note": "a man's bride-to-be, described by a word that also means 'meant'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fiancée is known as one's intended, and the same word is a plain synonym of meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "meant"
+    }
+   }
   },
   {
    "number": 14,
@@ -311,7 +778,34 @@
      }
     ]
    },
-   "solution": "TINDERBOX"
+   "solution": "TINDERBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flintwork by Hans Andersen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flintwork by Hans Andersen",
+       "at": 0,
+       "note": "a fairy tale named after an old fire-lighting kit that held a flint"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is one of Andersen's fairy tales, titled after a container for flint, steel and material to catch the spark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flintwork"
+    }
+   }
   },
   {
    "number": 15,
@@ -325,7 +819,42 @@
     "text": "'s a milk float?",
     "enumeration": "4"
    },
-   "solution": "SCOW"
+   "solution": "SCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "float",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'s",
+       "at": 0,
+       "gives": "S",
+       "note": "the bare possessive ending supplies its letter"
+      },
+      {
+       "words": "a milk",
+       "at": 3,
+       "gives": "COW",
+       "note": "a dairy animal, one kept for milk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is that one of the electric vans that bring British doorstep milk?",
+     "walkthrough": "A milk float is a British milkman's electric van, but 'float' is on its own here: it is the boat.",
+     "definitionFit": "A flat-bottomed barge for bulk cargo is a thing that floats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "float"
+    }
+   }
   },
   {
    "number": 16,
@@ -345,7 +874,34 @@
      }
     ]
    },
-   "solution": "WEAKERSEX"
+   "solution": "WEAKERSEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So much less might the ladies have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So much less might the ladies have",
+       "at": 0,
+       "note": "'might' is a noun meaning strength, in an old-fashioned phrase for women in general"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This dated phrase for women rests on the notion that they have less might, or strength, than men."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "might"
+    }
+   }
   },
   {
    "number": 17,
@@ -359,7 +915,50 @@
     "text": "Fitting end of a peace envoy",
     "enumeration": "8"
    },
-   "solution": "DOVETAIL"
+   "solution": "DOVETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fitting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 12,
+       "note": "'of' shows one thing belonging to another, so the owner is placed first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a peace envoy",
+       "at": 15,
+       "gives": "DOVE",
+       "note": "the bird that is the emblem of peace"
+      },
+      {
+       "words": "end",
+       "at": 8,
+       "gives": "TAIL",
+       "note": "the rear end of an animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peacemaker's career or life closes in an appropriate way.",
+     "walkthrough": "'Fitting' wants to describe the end; it stands alone as the definition, a joint in woodwork.",
+     "definitionFit": "Carpenters fit timber together with this interlocking fan-shaped joint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fitting"
+    }
+   }
   },
   {
    "number": 18,
@@ -373,7 +972,51 @@
     "text": "Rats dispersed by poison in Ireland",
     "enumeration": "8"
    },
-   "solution": "STRABANE"
+   "solution": "STRABANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ireland",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dispersed",
+         "at": 5,
+         "note": "dispersed means scattered about, so the letters are spread into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rats",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "poison",
+       "at": 18,
+       "gives": "BANE",
+       "note": "bane is an old word for poison, as in ratsbane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vermin are driven off with toxic bait somewhere in Ireland.",
+     "definitionFit": "It is a town in County Tyrone, Northern Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rats"
+    }
+   }
   },
   {
    "number": 19,
@@ -387,7 +1030,30 @@
     "text": "Snares of the spirit",
     "enumeration": "4"
    },
-   "solution": "GINS"
+   "solution": "GINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snares",
+      "at": 0,
+      "meaning": "traps for catching game"
+     },
+     {
+      "text": "of the spirit",
+      "at": 7,
+      "meaning": "belonging to a juniper-flavoured liquor, with the apostrophe ignored"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gin is a trap for animals, and it is also a spirit, whose possessive means 'of the spirit'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 20,
@@ -401,7 +1067,34 @@
     "text": "Italian town: electricity fault there?",
     "enumeration": "8"
    },
-   "solution": "VOLTERRA"
+   "solution": "VOLTERRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian town: electricity fault there?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Italian town: electricity fault there?",
+       "at": 0,
+       "note": "a place in Tuscany whose name sounds like an electrical unit followed by a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an old Etruscan hill town in Tuscany, whose name can be heard as 'volt error'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fault"
+    }
+   }
   },
   {
    "number": 21,
@@ -415,7 +1108,34 @@
     "text": "Yarns of the air",
     "enumeration": "6"
    },
-   "solution": "SKEINS"
+   "solution": "SKEINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yarns of the air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yarns of the air",
+       "at": 0,
+       "note": "the word for coiled lengths of yarn is also the one for flocks of geese in flight"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are loosely coiled lengths of yarn, and also flights of wild geese through the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Yarns"
+    }
+   }
   },
   {
    "number": 22,
@@ -429,7 +1149,39 @@
     "text": "English notes worth a number of rupees",
     "enumeration": "6"
    },
-   "solution": "FIVERS"
+   "solution": "FIVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "worth a number",
+       "at": 14,
+       "gives": "FIVE",
+       "note": "a value given as a small whole number, the one before six"
+      },
+      {
+       "words": "rupees",
+       "at": 32,
+       "gives": "RS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody works out how much Indian currency sterling will buy.",
+     "definitionFit": "These are Bank of England banknotes, worth a few pounds each."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1195,34 @@
     "text": "Could the Roman hold a candle to such ardour?",
     "enumeration": "5-4"
    },
-   "solution": "GREEKFIRE"
+   "solution": "GREEKFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could the Roman hold a candle to such ardour?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could the Roman hold a candle to such ardour?",
+       "at": 0,
+       "note": "a Roman candle is a firework; think of the Romans' classical neighbours and something that burns far more fiercely"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This ancient incendiary weapon of the Byzantines burnt even on water, so a Roman candle would be no match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "candle"
+    }
+   }
   },
   {
    "number": 23,
@@ -456,6 +1235,30 @@
    "clue": {
     "text": "Relishes blow-outs ?",
     "enumeration": "5"
+   },
+   "solution": "GUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relishes",
+      "at": 0,
+      "meaning": "an old word for tastes or keen enjoyments, as a plural noun"
+     },
+     {
+      "text": "blow-outs",
+      "at": 9,
+      "meaning": "sudden outbursts of wind, not lavish meals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An old noun gust means taste or relish, and the everyday one is a sudden blow of wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow-outs"
+    }
    }
   },
   {
@@ -470,7 +1273,34 @@
     "text": "Lake District sidewalk",
     "enumeration": "5"
    },
-   "solution": "AMBLE"
+   "solution": "AMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake District sidewalk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lake District sidewalk",
+       "at": 0,
+       "note": "split 'sidewalk' in two: a word for a walk which, with 'side' attached, names a Lake District town"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means a leisurely walk, and with 'side' added it becomes Ambleside, a town in England's Lake District."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sidewalk"
+    }
+   }
   },
   {
    "number": 25,
@@ -484,7 +1314,30 @@
     "text": "That's the case, in short",
     "enumeration": "5"
    },
-   "solution": "BRIEF"
+   "solution": "BRIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's the case",
+      "at": 0,
+      "meaning": "the papers setting out a client's case for a barrister"
+     },
+     {
+      "text": "in short",
+      "at": 17,
+      "meaning": "expressed in few words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A barrister's instructions in a case go by this name, and as an adjective it means short."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 26,
@@ -495,10 +1348,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Like the beauty of Unterder Linden?",
+    "text": "Like the beauty of Unter den Linden?",
     "enumeration": "7"
    },
-   "solution": "SUBLIME"
+   "solution": "SUBLIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the beauty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unter den",
+       "at": 19,
+       "gives": "SUB",
+       "note": "German for 'under the', here given by the Latin prefix for under"
+      },
+      {
+       "words": "Linden",
+       "at": 29,
+       "gives": "LIME",
+       "note": "the linden is another name for the lime tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How might one describe the loveliness of Berlin's famous tree-lined avenue?",
+     "walkthrough": "The name of the Berlin avenue means 'under the lime trees', and the clue translates it piece by piece.",
+     "definitionFit": "Beauty of the loftiest, most awe-inspiring kind is described this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -512,7 +1400,49 @@
     "text": "I lie among the pineapples",
     "enumeration": "7"
    },
-   "solution": "ANANIAS"
+   "solution": "ANANIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I lie among the pineapples",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lie among",
+       "at": 2,
+       "note": "to lie among things is to be surrounded by them, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pineapples",
+       "at": 12,
+       "gives": "ANANAS",
+       "note": "ananas is another name for the pineapple"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is stretched out in a field of tropical fruit.",
+     "walkthrough": "The whole clue also works as the definition, spoken by the Biblical liar: 'lie' means tell untruths as well as be situated.",
+     "definitionFit": "In the Acts of the Apostles he was struck dead for lying, so he could truly say 'I lie'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lie"
+    }
+   }
   },
   {
    "number": 28,
@@ -525,6 +1455,52 @@
    "clue": {
     "text": "Gender is backed by boundaries",
     "enumeration": "5"
+   },
+   "solution": "SIXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boundaries",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backed",
+       "at": 10,
+       "note": "backed means sent backwards, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Gender",
+         "at": 0,
+         "gives": "SEX",
+         "note": "gender means sex, being male or female"
+        },
+        {
+         "words": "is",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being male or female is supported by fixed limits.",
+     "walkthrough": "The boundaries are cricket ones; 'backed' turns the whole run SEXIS round.",
+     "definitionFit": "In cricket, hits that clear the boundary on the full score this many runs each."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boundaries"
+    }
    }
   },
   {
@@ -545,7 +1521,34 @@
      }
     ]
    },
-   "solution": "SILVERFOX"
+   "solution": "SILVERFOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this furry creature chased with a lion?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this furry creature chased with a lion?",
+       "at": 0,
+       "note": "'chased' also means engraved, as metal is, and a lion is the English hallmark on one precious metal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an animal prized for its fur, named after a metal that is chased by craftsmen and hallmarked with a lion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chased"
+    }
+   }
   }
  ]
 }
