@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DOES",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "WRIT",
+    "sure": 85,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LEGALTERM",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "HIGHHORSE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SEEDPEARL",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SHAMEFACED",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "HIND",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "PAISLEY",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "ALARMBELL",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "BAR",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ONTHEROOF",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "ETCH",
+    "sure": 95,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "SPEECHLESS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +102,30 @@
    "clue": {
     "text": "Performs like rabbits?",
     "enumeration": "4"
+   },
+   "solution": "DOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Performs",
+      "at": 0,
+      "meaning": "carries out an action"
+     },
+     {
+      "text": "like rabbits?",
+      "at": 9,
+      "meaning": "females of the species, the counterpart of bucks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is pronounced differently: the females of the rabbit, a word they share with deer.",
+     "definitionFit": "It is the verb for carries out, and also the plural noun for female rabbits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Performs"
+    }
    }
   },
   {
@@ -42,6 +139,47 @@
    "clue": {
     "text": "Bordering on a cough",
     "enumeration": "4"
+   },
+   "solution": "AHEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cough",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "on means attached to, so one part is joined to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A"
+      },
+      {
+       "words": "Bordering",
+       "at": 0,
+       "gives": "HEM",
+       "note": "a hem is the edging or border of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is very nearly coughing.",
+     "definitionFit": "It is the written form of the throat-clearing noise made to attract attention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bordering"
+    }
    }
   },
   {
@@ -55,6 +193,28 @@
    "clue": {
     "text": "A 7 for a summons",
     "enumeration": "4"
+   },
+   "solution": "WRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 7",
+      "at": 0,
+      "meaning": "a piece of the vocabulary of lawyers, as 7 down describes"
+     },
+     {
+      "text": "a summons",
+      "at": 8,
+      "meaning": "a formal court document ordering someone to appear or act"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a word from the law, and a document that orders a person to court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -68,6 +228,40 @@
    "clue": {
     "text": "Class for teaching marines to regroup",
     "enumeration": "7"
+   },
+   "solution": "SEMINAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Class for teaching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to regroup",
+       "at": 27,
+       "note": "to regroup is to form up again in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marines",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lesson instructs troops how to reassemble.",
+     "definitionFit": "It is a small university group that meets with a tutor for instruction and discussion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -92,10 +286,37 @@
      }
     ]
    },
+   "solution": "GODOWNHILL",
    "group": [
     "5-down",
     "28-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emulate skiers on the road to ruin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Emulate skiers on the road to ruin",
+       "at": 0,
+       "note": "the phrase describes a slope racer literally, and a person in rapid decline figuratively"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Skiers descend slopes at speed, and a person deteriorating quickly is said to do the same."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -108,6 +329,43 @@
    "clue": {
     "text": "Dam fine location north of the border",
     "enumeration": "10"
+   },
+   "solution": "MOTHERWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "location north of the border",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dam",
+       "at": 0,
+       "gives": "MOTHER",
+       "note": "a dam is a female parent, especially of a horse or other animal"
+      },
+      {
+       "words": "fine",
+       "at": 4,
+       "gives": "WELL",
+       "note": "fine and well both mean in good health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cursing, or admiring, a splendid place in Scotland.",
+     "walkthrough": "'Dam fine' sounds like an oath of approval, but the dam is an animal's parent. 'North of the border' is the usual British phrase for in Scotland.",
+     "definitionFit": "It is a town in Lanarkshire, Scotland, so it lies beyond England's northern frontier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dam"
+    }
    }
   },
   {
@@ -127,6 +385,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEGALTERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarter or petty sessions, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quarter or petty sessions, for instance",
+       "at": 0,
+       "note": "quarter sessions and petty sessions were English courts; think of what kind of expression each is"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Quarter and petty sessions were local English courts. The answer also suggests the periods when courts sit.",
+     "definitionFit": "Quarter sessions and petty sessions were old English courts, so each name belongs to the vocabulary of lawyers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -140,6 +425,42 @@
    "clue": {
     "text": "Ring bringing a surprise call to work",
     "enumeration": "4"
+   },
+   "solution": "HOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a surprise call",
+       "at": 14,
+       "gives": "HO",
+       "note": "'Ho!' is a shout of surprise or one to attract attention"
+      },
+      {
+       "words": "work",
+       "at": 33,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The telephone goes, unexpectedly summoning someone to their job.",
+     "walkthrough": "'Ring' and 'call' suggest a telephone, but the ring is a circular object.",
+     "definitionFit": "Both name a circular band, such as one that is bowled along or jumped through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -159,6 +480,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mount on which one feels eminently superior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mount on which one feels eminently superior",
+       "at": 0,
+       "note": "the mount is a figurative steed for the haughty, and 'eminently' suggests being far off the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person being haughty and self-righteous is said to be riding this tall steed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mount"
+    }
    }
   },
   {
@@ -179,10 +528,36 @@
      }
     ]
    },
+   "solution": "SOMETHING",
    "group": [
     "9-across",
     "11-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds nice, whatever it is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sounds nice, whatever it is",
+       "at": 0,
+       "note": "you are told only that the thing is pleasant, and its identity is left unnamed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The first word leaves the thing unidentified, as 'whatever it is' does, and the second matches 'nice'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -194,6 +569,54 @@
    "length": 3,
    "clue": {
     "text": "Outcome of a drop of wine in Gravesend"
+   },
+   "solution": "END",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outcome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a drop of",
+       "at": 11,
+       "note": "to drop is to let go, so something is left out"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "what is to be lost is found within what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gravesend",
+       "at": 29,
+       "note": "taken as written: the name of a town in Kent, England"
+      },
+      {
+       "words": "wine",
+       "at": 21,
+       "gives": "GRAVES",
+       "note": "Graves is a wine from the Bordeaux region"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something results from a little drinking in a Kent town.",
+     "walkthrough": "'A drop of' looks like a small quantity, but it tells you to drop GRAVES, the Bordeaux wine found 'in' the Kent town's name.",
+     "definitionFit": "Both mean the conclusion or final result of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drop"
+    }
    }
   },
   {
@@ -206,7 +629,8 @@
    "length": 4,
    "clue": {
     "text": "See 9"
-   }
+   },
+   "solution": "GOOD"
   },
   {
    "number": 12,
@@ -219,6 +643,39 @@
    "clue": {
     "text": "A quietened for Fraxinus",
     "enumeration": "3"
+   },
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fraxinus",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "quietened",
+       "at": 2,
+       "gives": "SH",
+       "note": "sh is the sound used to make someone quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been hushed for the sake of someone with a Latin name.",
+     "definitionFit": "Fraxinus is the botanical Latin name of this genus of trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -238,6 +695,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SEEDPEARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ungrammatically observed a small gem?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ungrammatically observed a small gem?",
+       "at": 0,
+       "note": "a tiny jewel whose first word could be a child's mistaken past tense of 'see'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first word is the past tense a child might make by adding -D to 'see', instead of 'saw'; the whole answer is the tiny jewel.",
+     "definitionFit": "This is a tiny jewel from an oyster, often used in clusters to decorate brooches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "observed"
+    }
    }
   },
   {
@@ -251,6 +737,35 @@
    "clue": {
     "text": "Featured in a very modest way",
     "enumeration": "10"
+   },
+   "solution": "SHAMEFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Featured in a very modest way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Featured in a very modest way",
+       "at": 0,
+       "note": "'featured' is taken as having features of a certain kind, here showing bashfulness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Featured' suggests appearing in a film, but here it means having facial features.",
+     "definitionFit": "It means bashful, and its second half describes having facial features of some kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Featured"
+    }
    }
   },
   {
@@ -270,6 +785,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EASYMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it without much difficulty",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 13,
+       "note": "to make is to form, so the letters form something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yeomen, say",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Countrymen such as yeomen get there with little trouble.",
+     "walkthrough": "'Say' looks like 'for example', but it is part of the anagram. 'It' is what is made, or earned, with little trouble.",
+     "definitionFit": "The 'it' that one makes is income, here earned with little effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -283,6 +834,41 @@
    "clue": {
     "text": "Hunters and killers involved in dear sport",
     "enumeration": "9"
+   },
+   "solution": "PREDATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunters and killers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 20,
+       "note": "involved can mean tangled or complicated, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dear sport",
+       "at": 32,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who shoot animals take part in an expensive pastime.",
+     "definitionFit": "These are animals that pursue and eat their prey."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -296,6 +882,29 @@
    "clue": {
     "text": "Rear an animal",
     "enumeration": "4"
+   },
+   "solution": "HIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rear",
+      "at": 0,
+      "meaning": "at the back, as with an animal's back legs"
+     },
+     {
+      "text": "an animal",
+      "at": 5,
+      "meaning": "a female red deer"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means at the back, as in legs; as a noun it is a female deer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rear"
+    }
    }
   },
   {
@@ -309,6 +918,31 @@
    "clue": {
     "text": "Pattern for a man of the cloth?",
     "enumeration": "7"
+   },
+   "solution": "PAISLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pattern",
+      "at": 0,
+      "meaning": "a swirling teardrop design printed on fabric, named after a Scottish town"
+     },
+     {
+      "text": "a man of the cloth?",
+      "at": 12,
+      "meaning": "a clergyman: here the Northern Irish minister and politician, the Reverend Ian"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clergyman is the Reverend Ian Paisley, a Northern Irish Protestant minister and politician; 'cloth' also suits the fabric.",
+     "definitionFit": "It is a swirling fabric design, and the surname of the Northern Irish minister Ian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cloth"
+    }
    }
   },
   {
@@ -322,6 +956,65 @@
    "clue": {
     "text": "Forbear to keep brother of note in check",
     "enumeration": "7"
+   },
+   "solution": "REFRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 8,
+       "note": "to keep is to hold, so one part holds others within it"
+      },
+      {
+       "text": "in",
+       "at": 32,
+       "note": "what comes before it is placed inside what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 35,
+       "gives": "REIN",
+       "note": "to rein is to check or hold back"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "brother",
+         "at": 16,
+         "gives": "FR",
+         "note": "Fr is short for frater, a brother in a religious order"
+        },
+        {
+         "words": "note",
+         "at": 27,
+         "gives": "A",
+         "note": "A is one of the notes of the musical scale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone decides against restraining a famous sibling.",
+     "walkthrough": "'Of note' suggests a famous brother, but the note is a musical one.",
+     "definitionFit": "To forbear is to hold back from doing something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -335,6 +1028,41 @@
    "clue": {
     "text": "Role permitted Chanticleer's mate",
     "enumeration": "7"
+   },
+   "solution": "PARTLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chanticleer's mate",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Role",
+       "at": 0,
+       "gives": "PART",
+       "note": "a part is an actor's role"
+      },
+      {
+       "words": "permitted",
+       "at": 5,
+       "gives": "LET",
+       "note": "let means allowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cockerel's partner is allowed a place in the play.",
+     "walkthrough": "Chanticleer is the proud cockerel of Chaucer's Nun's Priest's Tale, whose favourite hen is Pertelote; this is the later form of that name.",
+     "definitionFit": "In the old fables it is the name of the hen paired with the cock Chanticleer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -348,6 +1076,48 @@
    "clue": {
     "text": "Island where she has a male following",
     "enumeration": "4"
+   },
+   "solution": "HERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 28,
+       "note": "to follow is to come after, so one part comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she",
+       "at": 13,
+       "gives": "HER",
+       "note": "her is another pronoun for a female"
+      },
+      {
+       "words": "a male",
+       "at": 21,
+       "gives": "M",
+       "note": "M is the abbreviation for male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On some island, a woman is admired by a crowd of men.",
+     "definitionFit": "It is one of the smaller Channel Islands, near Guernsey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {
@@ -367,6 +1137,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALARMBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause of a timely uprising maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cause of a timely uprising maybe",
+       "at": 0,
+       "note": "the uprising is getting out of bed, and it happens at the set time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Uprising' suggests a rebellion, but it is a sleeper getting up in the morning.",
+     "definitionFit": "It rings to wake a sleeper, who then rises from bed at the right hour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uprising"
+    }
    }
   },
   {
@@ -380,6 +1179,30 @@
    "clue": {
     "text": "Rod's place for a drink",
     "enumeration": "3"
+   },
+   "solution": "BAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rod",
+      "at": 0,
+      "meaning": "a long straight piece of metal or wood"
+     },
+     {
+      "text": "place for a drink",
+      "at": 6,
+      "meaning": "a counter or room where alcohol is served"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone called Rod has a favourite pub.",
+     "definitionFit": "It is a length of metal, and also a counter or room where alcohol is served."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rod"
+    }
    }
   },
   {
@@ -393,6 +1216,46 @@
    "clue": {
     "text": "Repeatedly abbreviated by poets",
     "enumeration": "3"
+   },
+   "solution": "OFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeatedly abbreviated by poets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abbreviated by poets",
+       "at": 11,
+       "note": "to abbreviate is to cut short, and poets do so to make a line scan"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Repeatedly",
+       "at": 0,
+       "gives": "OFTEN",
+       "note": "often means many times"
+      },
+      {
+       "gives": "EN"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Verse writers keep on shortening something.",
+     "walkthrough": "'Abbreviated by poets' cuts the final EN from OFTEN, and the whole clue describes the result.",
+     "definitionFit": "It is the shortened verse form of a word meaning many times."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,6 +1269,47 @@
    "clue": {
     "text": "Conceited individual in the forefront",
     "enumeration": "4"
+   },
+   "solution": "VAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one part is placed inside what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the forefront",
+       "at": 24,
+       "gives": "VAN",
+       "note": "the van, short for vanguard, is the leading position"
+      },
+      {
+       "words": "individual",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one, a single person or thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big-headed person is at the front of things.",
+     "definitionFit": "Both describe someone with too high an opinion of themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -429,6 +1333,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEROOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fiddler's place in a musical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fiddler's place in a musical",
+       "at": 0,
+       "note": "think of the title of the stage show about Tevye the milkman, and where it puts the violinist"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The 1964 show about Tevye the milkman places its violinist up there in its title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -442,6 +1372,34 @@
    "clue": {
     "text": "Make an impression as a designer",
     "enumeration": "4"
+   },
+   "solution": "ETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make an impression as a designer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make an impression as a designer",
+       "at": 0,
+       "note": "the impression is a mark cut into a surface or printed from a plate, not an effect on people"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An artist does this by cutting a design into a metal plate with acid to print from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "impression"
+    }
    }
   },
   {
@@ -455,6 +1413,41 @@
    "clue": {
     "text": "Vessel that has Lola in a stew",
     "enumeration": "4"
+   },
+   "solution": "OLLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a stew",
+       "at": 21,
+       "note": "to be in a stew is to be agitated or in a muddle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lola",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cooking pot contains poor Lola, being boiled up for dinner.",
+     "definitionFit": "It is a Spanish earthenware cooking pot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stew"
+    }
    }
   },
   {
@@ -467,7 +1460,8 @@
    "length": 4,
    "clue": {
     "text": "See 5"
-   }
+   },
+   "solution": "FAST"
   },
   {
    "number": 29,
@@ -480,6 +1474,40 @@
    "clue": {
     "text": "Yell out for a portrait painter",
     "enumeration": "4"
+   },
+   "solution": "LELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "portrait painter",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out can mean not in the right place, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yell",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts for an artist to come.",
+     "definitionFit": "Sir Peter was the Dutch-born artist who painted the court of Charles II."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -493,6 +1521,28 @@
    "clue": {
     "text": "Dumb as actors in a mime show",
     "enumeration": "10"
+   },
+   "solution": "SPEECHLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dumb",
+      "at": 0,
+      "meaning": "unable to utter a word"
+     },
+     {
+      "text": "as actors in a mime show",
+      "at": 5,
+      "meaning": "performing with gestures alone and saying nothing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means without talking, which is the condition of the dumb and of performers in mime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
