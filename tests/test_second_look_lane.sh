@@ -61,14 +61,15 @@ python3() {
   esac
   return 0
 }
-# A lane job: records its kind and ids, holds its .run markers (one pid for the bag) a
-# moment, then ends as a look does (.done each) or, for a bag with an id starting
+# A lane job: records its kind and ids, holds its .run markers (one pid for the bag)
+# until wait_idle lets it go (a timed hold lost the race on a slow runner), then ends as a look does (.done each) or, for a bag with an id starting
 # "bad", as a failed call (the first puzzle's .fail holds 3, the others 3b).
 worker_lane_job() {
   local ids="$1" kind="$2" dir="$3" id first=1
   echo "JOB $kind:$ids" >>"$calls"
   for id in ${ids//,/ }; do echo "$BASHPID" >"$dir/$id.run"; done
-  sleep 0.3
+  echo started >>"$d/up"
+  while [ -e "$d/hold" ]; do sleep 0.05; done
   for id in ${ids//,/ }; do
     case "$ids" in
       *bad*) if [ "$first" = 1 ]; then echo 3 >"$dir/$id.fail"; first=0; else echo 3b >"$dir/$id.fail"; fi ;;
@@ -78,7 +79,16 @@ worker_lane_job() {
   done
 }
 jobs_started() { grep -c '^JOB' "$calls"; }
-wait_idle() { local i; for i in $(seq 1 50); do [ "$(look_live)" -eq 0 ] && return 0; sleep 0.1; done; return 1; }
+# At least $1 jobs have been launched so far and each has written its markers.
+wait_up() { local i; for i in $(seq 1 300); do [ "$(grep -c . "$d/up" 2>/dev/null)" -ge "$1" ] 2>/dev/null && return 0; sleep 0.1; done; return 1; }
+wait_idle() {
+  local i rc=1
+  rm -f "$d/hold"
+  for i in $(seq 1 300); do [ "$(look_live)" -eq 0 ] && { rc=0; break; }; sleep 0.1; done
+  : >"$d/hold"
+  return "$rc"
+}
+: >"$d/hold"
 
 echo "without the switch file nothing is asked or launched"
 PICKED=$'a b\nc d'
@@ -95,6 +105,7 @@ DRY_RUN=0
 echo "with the switch: flagged re-solves first, then bags, at most LOOK_WIDTH jobs at once"
 FLAGGED="r1" PICKED=$'a b\nc d e\nbad1 bad2'
 look_tick >/dev/null
+wait_up 2
 check "the first two jobs are the re-solve, then the first bag" \
   "$(grep '^JOB' "$calls" | tr '\n' ' ')" "JOB resolve:r1 JOB look:a,b "
 check "two in flight, not three: a bag of two puzzles counts once" "$(look_live)" 2
@@ -106,6 +117,9 @@ check "r1 left no .done (a re-solve commits its own), a and b each have one" \
 
 echo "the batch counts puzzles, not bags: two done looks are committed in one call"
 look_tick >/dev/null
+wait_up 3   # a bag whose pids are not yet written counts each puzzle, so the second bag may take another tick
+look_tick >/dev/null
+wait_up 4
 check "one commit naming the puzzles of the bag; the next two bags are launched" \
   "$(grep '^COMMIT' "$calls") $(jobs_started)" "COMMIT a b 4"
 check "the picker is asked for LOOK_WIDTH bags, skipping what is marked (the re-solve in flight)" \
