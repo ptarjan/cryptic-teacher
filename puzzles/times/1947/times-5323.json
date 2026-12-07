@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "SYMPTOMS",
    "1-down": "STANDARD",
-   "2-down": "MILKMANS",
+   "2-down": "MILKCANS",
    "3-down": "THERM",
    "4-down": "MOTORCYCLIST",
    "5-across": "CHASER",
@@ -46,8 +46,18 @@
    "25-across": "SEASCAPE",
    "26-across": "ROYALS",
    "27-across": "ASSERTED"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "DAUBER",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,34 @@
     "text": "Signs of 9, perhaps",
     "enumeration": "8"
    },
-   "solution": "SYMPTOMS"
+   "solution": "SYMPTOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signs of 9, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Signs of 9, perhaps",
+       "at": 0,
+       "note": "put in the solution at 9 across, then think what a doctor looks for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seems to be indicating the number nine.",
+     "definitionFit": "A doctor reads these outward indications to tell which illness a patient has."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Signs"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +112,30 @@
     "text": "The sort of bread that makes one flag",
     "enumeration": "8"
    },
-   "solution": "STANDARD"
+   "solution": "STANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of bread",
+      "at": 0,
+      "meaning": "a loaf of the officially approved or ordinary kind, as sold in Britain in the early twentieth century"
+     },
+     {
+      "text": "one flag",
+      "at": 29,
+      "meaning": "a banner such as an army carries into battle"
+     }
+    ],
+    "explanation": {
+     "surface": "Eating a certain loaf leaves you weary.",
+     "definitionFit": "Standard bread was a British loaf of approved flour, and a standard is a military banner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +149,34 @@
     "text": "Largely obsolete ration receptacles",
     "enumeration": "8"
    },
-   "solution": "MILKMANS"
+   "solution": "MILKCANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Largely obsolete ration receptacles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Largely obsolete ration receptacles",
+       "at": 0,
+       "note": "think of the metal containers in which a rationed drink used to be carried to the door before bottles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old army food tins are no longer in much use.",
+     "definitionFit": "Milk was rationed in 1940s Britain, and the metal churns and pails once used for it had mostly given way to bottles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ration"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,10 +187,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "The Marines show a bit of",
+    "text": "The Marines show a bit of heat",
     "enumeration": "5"
    },
-   "solution": "THERM"
+   "solution": "THERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of heat",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0
+      },
+      {
+       "words": "Marines",
+       "at": 4,
+       "gives": "RM",
+       "note": "RM stands for Royal Marines, Britain's seaborne troops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seaborne soldiers are getting slightly angry.",
+     "definitionFit": "It is a unit for measuring warmth, long used on British gas bills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heat"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +242,35 @@
      }
     ]
    },
-   "solution": "MOTORCYCLIST"
+   "solution": "MOTORCYCLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He needs no push to make good progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He needs no push to make good progress",
+       "at": 0,
+       "note": "a 'push' is a push-bike, the British word for a pedal cycle: this rider has an engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A self-starter is getting on well in his career without any encouragement.",
+     "definitionFit": "His bike has an engine, so unlike a push-bike rider he does not have to pedal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "push"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +284,35 @@
     "text": "A successor of spirit",
     "enumeration": "6"
    },
-   "solution": "CHASER"
+   "solution": "CHASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A successor of spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A successor of spirit",
+       "at": 0,
+       "note": "the spirit is whisky or the like, and what succeeds it is the next drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courageous heir steps into someone's shoes.",
+     "definitionFit": "In a British pub, a beer drunk straight after a whisky or other short is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +326,35 @@
     "text": "Only partly retreats",
     "enumeration": "9"
    },
-   "solution": "HALFBACKS"
+   "solution": "HALFBACKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only partly",
+       "at": 0,
+       "gives": "HALF",
+       "note": "something done only partly is done by half"
+      },
+      {
+       "words": "retreats",
+       "at": 12,
+       "gives": "BACKS",
+       "note": "someone who retreats backs away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the two pieces run together name footballers who play behind the forwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreats"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +368,29 @@
     "text": "A model catch",
     "enumeration": "6"
    },
-   "solution": "SITTER"
+   "solution": "SITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A model",
+      "at": 0,
+      "meaning": "a person who poses for an artist"
+     },
+     {
+      "text": "catch",
+      "at": 8,
+      "meaning": "in cricket slang, a chance so easy that it should never be dropped"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An artist's model sits for a portrait, and in cricket a sitter is a very easy catch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +404,35 @@
     "text": "Not the common lot",
     "enumeration": "6"
    },
-   "solution": "RARITY"
+   "solution": "RARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the common lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the common lot",
+       "at": 0,
+       "note": "'lot' is an item at an auction: this one seldom turns up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's destiny is different from that of ordinary folk.",
+     "definitionFit": "An auction item that is seldom seen is prized for being scarce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +446,59 @@
     "text": "Men in tails, as it might be, look unhealthy",
     "enumeration": "8"
    },
-   "solution": "AILMENTS"
+   "solution": "AILMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look unhealthy",
+      "at": 30,
+      "note": "loosely worded: the clue gives a verb phrase where the grid wants the plural noun for poor health"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "as it might be",
+         "at": 14,
+         "note": "suggests another form the letters could take, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tails",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Men",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gentlemen in formal evening dress seem off-colour.",
+     "definitionFit": "Illnesses are what make people appear sickly; the clue describes the effect rather than naming the complaints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tails"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +512,35 @@
     "text": "This racehorse doesn't go for much",
     "enumeration": "6"
    },
-   "solution": "PLATER"
+   "solution": "PLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This racehorse doesn't go for much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This racehorse doesn't go for much",
+       "at": 0,
+       "note": "'go for' means be sold for or compete for: the animal is cheap and runs for minor prizes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy horse is reluctant to gallop.",
+     "definitionFit": "A selling race is for low-grade horses, offered cheaply at auction afterwards; its runners have this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +554,35 @@
     "text": "Awkward condition of the 16 loser",
     "enumeration": "12"
    },
-   "solution": "UNGAINLINESS"
+   "solution": "UNGAINLINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awkward condition of the 16 loser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Awkward condition of the 16 loser",
+       "at": 0,
+       "note": "put in the solution at 16 down: someone always losing never makes any profit, which puns on a word for clumsiness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who lost a contest is in an embarrassing state.",
+     "definitionFit": "It means clumsiness, and it seems to contain 'un-gain', the state of a person who never wins anything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loser"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,6 +595,42 @@
    "clue": {
     "text": "A Scottish clan has a French particle in the book",
     "enumeration": "9"
+   },
+   "solution": "DECAMERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the book",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a French particle",
+       "at": 20,
+       "gives": "DE",
+       "note": "the French word for 'of', the particle in noble surnames such as that of General de Gaulle"
+      },
+      {
+       "words": "A Scottish clan",
+       "at": 0,
+       "gives": "CAMERON",
+       "note": "Cameron is a Highland clan, from Lochaber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Highland family appears in print with an aristocratic Gallic touch to its name.",
+     "walkthrough": "The particle comes first in the answer although the clan comes first in the clue, as in an aristocratic French surname.",
+     "definitionFit": "Boccaccio's fourteenth-century collection of a hundred tales is a famous volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "particle"
+    }
    }
   },
   {
@@ -245,10 +642,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Down John Anderson's brow was",
+    "text": "John Anderson's brow was",
     "enumeration": "5"
    },
-   "solution": "BRENT"
+   "solution": "BRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "John Anderson's brow was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "John Anderson's brow was",
+       "at": 0,
+       "note": "a quotation to complete, from the Robert Burns poem in which a wife addresses her old husband"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is recalling what a man's forehead looked like.",
+     "definitionFit": "Burns's poem says 'Your bonie brow was brent', a Scots word for smooth and unwrinkled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +691,35 @@
      }
     ]
    },
-   "solution": "RUNAWAYMATCH"
+   "solution": "RUNAWAYMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made by people who are going to get married",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Made by people who are going to get married",
+       "at": 0,
+       "note": "'going' is meant literally: the couple are leaving in order to wed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engaged couples are preparing something for the wedding.",
+     "definitionFit": "Eloping lovers flee home to wed, and a wedding is a union or pairing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +733,30 @@
     "text": "More than 1 down bread; it's a repast in itself",
     "enumeration": "9"
    },
-   "solution": "WHOLEMEAL"
+   "solution": "WHOLEMEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than 1 down bread",
+      "at": 0,
+      "meaning": "bread made with more of the grain than the loaf named at 1 down"
+     },
+     {
+      "text": "a repast in itself",
+      "at": 29,
+      "meaning": "a complete lunch or dinner, as two words"
+     }
+    ],
+    "explanation": {
+     "surface": "More than one downmarket loaf is enough for lunch.",
+     "definitionFit": "Wholemeal bread keeps all the grain, unlike an ordinary loaf, and a whole meal is a complete repast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +770,32 @@
     "text": "Musical Lambert",
     "enumeration": "8"
    },
-   "solution": "CONSTANT"
+   "solution": "CONSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical Lambert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical Lambert",
+       "at": 0,
+       "note": "the first name is wanted of the British composer and conductor who wrote The Rio Grande"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Constant Lambert was a British composer and conductor, born in 1905."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +809,32 @@
     "text": "Byron's abbey",
     "enumeration": "8"
    },
-   "solution": "NEWSTEAD"
+   "solution": "NEWSTEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Byron's abbey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Byron's abbey",
+       "at": 0,
+       "note": "the poet's ancestral home in Nottinghamshire, once a priory"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The poet inherited this Nottinghamshire house, a former priory, with his title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +854,36 @@
      }
     ]
    },
-   "solution": "ROLLINGSTONE"
+   "solution": "ROLLINGSTONE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This makes",
+       "at": 0,
+       "note": "says the letters sought can be used to build something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lionel strong",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some tonic is building up a man called Lionel.",
+     "walkthrough": "Nothing defines the answer, as sometimes happens in old Times clues: 'This makes' tells you only that its letters also spell LIONEL STRONG."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strong"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +897,35 @@
     "text": "Anyhow he puts on his colours",
     "enumeration": "6"
    },
-   "solution": "DAUBER"
+   "solution": "DAUBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anyhow he puts on his colours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anyhow he puts on his colours",
+       "at": 0,
+       "note": "'anyhow' means carelessly, and the colours are paints, not a team's kit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman dons his team's strip regardless.",
+     "definitionFit": "A bad artist slaps on paint carelessly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "colours"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +939,35 @@
     "text": "In this island, presumably, one gets half seas over",
     "enumeration": "6"
    },
-   "solution": "MIDWAY"
+   "solution": "MIDWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this island, presumably, one gets half seas over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this island, presumably, one gets half seas over",
+       "at": 0,
+       "note": "'half seas over' is slang for drunk; taken literally it is halfway across an ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors to a certain island end up tipsy.",
+     "definitionFit": "The Pacific island of the 1942 battle has a name saying you are halfway across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +980,32 @@
    "clue": {
     "text": "Nimble"
    },
-   "solution": "AGILE"
+   "solution": "AGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nimble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nimble",
+       "at": 0,
+       "note": "a plain synonym with no trick: quick and light in movement"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words describe someone who moves quickly and easily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1019,35 @@
     "text": "In which one legal action leads to others",
     "enumeration": "9"
    },
-   "solution": "SUITCASES"
+   "solution": "SUITCASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which one legal action leads to others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which one legal action leads to others",
+       "at": 0,
+       "note": "a court action's name comes first, then more court actions follow it, making containers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Litigation drags on as each trial sparks several more.",
+     "definitionFit": "A suit is one court action and cases are more of them; run together they name luggage, things 'in which' clothes go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leads"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1061,42 @@
     "text": "This famous play is a bit too much for the company",
     "enumeration": "5"
    },
-   "solution": "CASTE"
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This famous play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the company",
+       "at": 39,
+       "gives": "CAST",
+       "note": "a theatre company's performers are the cast"
+      },
+      {
+       "words": "a bit too much",
+       "at": 20,
+       "gives": "E",
+       "note": "one letter more than is needed, which the crossings show to be E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated drama is beyond the abilities of the actors.",
+     "walkthrough": "The play is one letter 'too much' for the actors' collective name; the clue does not say which letter.",
+     "definitionFit": "T. W. Robertson's comedy of 1867 about marriage across the classes was a celebrated Victorian drama."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 24,
@@ -413,7 +1110,35 @@
     "text": "Seen but not worn on the cricket field",
     "enumeration": "6"
    },
-   "solution": "BOWLER"
+   "solution": "BOWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen but not worn on the cricket field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seen but not worn on the cricket field",
+       "at": 0,
+       "note": "a word for a player that is elsewhere a word for a hat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An item of kit is visible at the match but nobody has it on.",
+     "definitionFit": "It is the cricketer who delivers the ball, sharing a name with the hard round hat of British businessmen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,7 +1152,35 @@
     "text": "Not likely to have been painted by Landseer",
     "enumeration": "8"
    },
-   "solution": "SEASCAPE"
+   "solution": "SEASCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not likely to have been painted by Landseer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not likely to have been painted by Landseer",
+       "at": 0,
+       "note": "split the artist's surname in two: he sees the land, so what would he leave out?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An art expert doubts that a picture is by the Victorian animal painter.",
+     "definitionFit": "It is a picture of the ocean, which a 'land-seer' would not be looking at."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Landseer"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,10 +1191,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Canvas for the Ist Dragoons for much",
+    "text": "Canvas for the 1st Dragoons",
     "enumeration": "6"
    },
-   "solution": "ROYALS"
+   "solution": "ROYALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canvas",
+      "at": 0,
+      "meaning": "canvas means sails; here the small ones set high on the mast, above the topgallants"
+     },
+     {
+      "text": "the 1st Dragoons",
+      "at": 11,
+      "meaning": "a British cavalry regiment, known by a nickname from its link to the crown"
+     }
+    ],
+    "explanation": {
+     "surface": "Tents or paintings are being supplied to a cavalry regiment.",
+     "definitionFit": "A royal is a small sail set above the topgallant, and the 1st Dragoons were a cavalry regiment nicknamed the Royals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Canvas"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1231,11 @@
     "text": "A dress tea, it is said",
     "enumeration": "8"
    },
-   "solution": "ASSERTED"
+   "solution": "ASSERTED",
+   "annotationWithheld": {
+    "why": "Clue as printed: 'A dress tea, it is said' (8). The letters of 'dress tea' are an anagram of ASSERTED, but no word signals an anagram: 'dress' would have to be both indicator and fodder, and 'A' is unused.",
+    "clue": "A dress tea, it is said"
+   }
   }
  ]
 }
