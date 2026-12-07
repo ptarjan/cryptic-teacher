@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 13-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "HUGGER",
    "1-down": "HIGHBROW",
@@ -50,8 +50,18 @@
    "29-across": "WEEPING",
    "30-across": "GENERALS",
    "31-across": "MUGGER"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "IOM",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -75,7 +85,35 @@
    "group": [
     "1-across",
     "31-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Were crocodile tears shed at this green, secret interment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Were crocodile tears shed at this green, secret interment",
+       "at": 0,
+       "note": "in Hamlet the King says of Polonius's burial 'we have done but greenly' to inter him secretly; the second half of the phrase is also an Indian crocodile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether the mourners at a private woodland burial were only pretending to grieve.",
+     "definitionFit": "The phrase means secrecy, and Shakespeare's Claudius uses it of the hasty burial of Polonius."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,10 +124,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "An intellectual! feature",
+    "text": "An intellectual feature",
     "enumeration": "8"
    },
-   "solution": "HIGHBROW"
+   "solution": "HIGHBROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An intellectual feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An intellectual feature",
+       "at": 0,
+       "note": "a feature here is part of the face, the forehead, which when tall was thought to show cleverness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word for an intellectual person comes from the lofty forehead said to mark great intelligence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 2,
@@ -109,7 +174,34 @@
      }
     ]
    },
-   "solution": "GOOVERBOARD"
+   "solution": "GOOVERBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Must the chairman walk the plank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Must the chairman walk the plank",
+       "at": 0,
+       "note": "a plank is a piece of timber and a chairman heads a company's directors; pirates' victims on a plank ended in the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pirate's victim on the plank drops off the ship's side, and a chairman is above a company's directors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "chairman"
+    }
+   }
   },
   {
    "number": 3,
@@ -120,10 +212,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"The moan of doves in immemorial 19\" (Tennyson)",
+    "text": "\"The moan of doves in immemorial ——\" (Tennyson)",
     "enumeration": "4"
    },
-   "solution": "ELMS"
+   "solution": "ELMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The moan of doves in immemorial ——\" (Tennyson)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The moan of doves in immemorial ——\" (Tennyson)",
+       "at": 1,
+       "note": "a line from the song 'Come down, O maid' in The Princess, with a blank for the trees the birds sit in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's doves moan in these tall, ancient trees."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -137,7 +254,35 @@
     "text": "Putting a circle of luminaries at the top of the bill",
     "enumeration": "8"
    },
-   "solution": "STARRING"
+   "solution": "STARRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the top of the bill",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STAR RING",
+     "parts": [
+      {
+       "words": "Putting a circle of luminaries",
+       "at": 0,
+       "note": "luminaries are heavenly lights as well as celebrities, and the words describe a circle made of those lights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre manager gives a group of celebrities top billing.",
+     "definitionFit": "The performer with top billing has the leading role, so is the one taking the main part."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "luminaries"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +296,34 @@
     "text": "Big gun project ?",
     "enumeration": "8"
    },
-   "solution": "TRUNNION"
+   "solution": "TRUNNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big gun project",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Big gun project",
+       "at": 0,
+       "note": "a big gun is a cannon, and project is to be thought of as something that sticks out from it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is one of the two pivots sticking out from a cannon's sides, on which the barrel tilts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "project"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +343,40 @@
      }
     ]
    },
-   "solution": "READYMONEY"
+   "solution": "READYMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cash in hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in hand",
+       "at": 5,
+       "gives": "READY",
+       "note": "something in hand is ready, available for use"
+      },
+      {
+       "words": "Cash",
+       "at": 0,
+       "gives": "MONEY",
+       "note": "cash is money in coins and notes"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "It is coins and notes available for immediate spending."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -194,6 +399,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where's Douglas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where's Douglas",
+       "at": 0,
+       "note": "Douglas is not a person but a town, capital of an island in the Irish Sea, wanted here as initials"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Douglas is the capital of the Isle of Man, abbreviated to its initials."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Douglas"
+    }
    }
   },
   {
@@ -208,7 +441,34 @@
     "text": "They're makers of flares",
     "enumeration": "6"
    },
-   "solution": "GODETS"
+   "solution": "GODETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're makers of flares",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're makers of flares",
+       "at": 0,
+       "note": "the flares are not signal lights but the widening of a skirt, made by triangular pieces of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These triangular inserts of cloth make a skirt spread out at the hem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flares"
+    }
+   }
   },
   {
    "number": 9,
@@ -222,7 +482,34 @@
     "text": "Of cross word mood ?",
     "enumeration": "5"
    },
-   "solution": "ANGRY"
+   "solution": "ANGRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of cross word mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of cross word mood",
+       "at": 0,
+       "note": "split the puzzle into two words: cross is bad-tempered, and the mood is that of cross words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cross words are spoken by someone in a temper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 10,
@@ -236,7 +523,36 @@
     "text": "Old husband would need a superlative effort to support the bridegroom !",
     "enumeration": "7"
    },
-   "solution": "GOODMAN"
+   "solution": "GOODMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old husband",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GOOD MAN",
+     "parts": [
+      {
+       "words": "would need a superlative effort to support the bridegroom",
+       "at": 12,
+       "note": "the bridegroom's supporter is the best man, so someone described by the plain adjective must rise to its superlative to do that job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly married fellow would struggle to act as attendant at a wedding.",
+     "definitionFit": "This is an archaic word for the male head of a household, a woman's spouse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "superlative"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +566,41 @@
     "text": "Maunder about like the Venus de Milo",
     "enumeration": "7"
    },
-   "solution": "UNARMED"
+   "solution": "UNARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like the Venus de Milo",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean here and there, all over the place, so letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maunder",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to wander aimlessly in the manner of a famous statue.",
+     "definitionFit": "The ancient Greek statue in the Louvre has lost both its upper limbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +614,43 @@
     "text": "A little boy did so ? Sounds like him!",
     "enumeration": "4"
    },
-   "solution": "BLEW"
+   "solution": "BLEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little boy did so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BLEW",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 22,
+       "note": "a word is to be taken by its sound rather than by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "him",
+       "at": 34,
+       "gives": "BLUE",
+       "note": "Little Boy Blue is the nursery-rhyme child told to 'come blow up your horn'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small lad is suspected of some misdeed that is just typical of him.",
+     "definitionFit": "In the nursery rhyme the little lad is asked to play his horn, and this is the past tense of that act."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
+   }
   },
   {
    "number": 13,
@@ -284,7 +670,42 @@
      }
     ]
    },
-   "solution": "GRANNYKNOT"
+   "solution": "GRANNYKNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old family tie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old family",
+       "at": 0,
+       "gives": "GRANNY",
+       "note": "an old member of the family is a granny"
+      },
+      {
+       "words": "tie",
+       "at": 11,
+       "gives": "KNOT",
+       "note": "a tie in string or rope is a knot"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "It is a kind of fastening, a botched reef, that takes its name from an elderly relative."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tie"
+    }
+   }
   },
   {
    "number": 14,
@@ -304,7 +725,34 @@
      }
     ]
    },
-   "solution": "NUNSVEILING"
+   "solution": "NUNSVEILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conventual stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conventual stuff",
+       "at": 0,
+       "note": "conventual means of a convent, and stuff is an old word for woven cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a thin woollen dress fabric named after the headwear of women in convents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 15,
@@ -318,7 +766,40 @@
     "text": "Basil tries to be a steadying influence",
     "enumeration": "10"
    },
-   "solution": "STABILISER"
+   "solution": "STABILISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a steadying influence",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be",
+       "at": 12,
+       "note": "to be means due to become something else, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Basil tries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Basil does his best to keep other people calm.",
+     "definitionFit": "A device that keeps a ship or a child's bicycle from tipping over holds it steady."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tries"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +813,33 @@
     "text": "In which astronauts 17 …",
     "enumeration": "6"
    },
-   "solution": "ORBITS"
+   "solution": "ORBITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which astronauts 17",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which astronauts 17",
+       "at": 0,
+       "note": "17 stands for the answer at that number; the words ask for the paths along which space travellers circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Space travellers are doing something to our planet.",
+     "definitionFit": "Spacecraft circling a planet follow these curved paths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -352,7 +859,11 @@
      }
     ]
    },
-   "solution": "GOROUND"
+   "solution": "GOROUND",
+   "annotationWithheld": {
+    "why": "'... Earth (there's nothing in it !)' is wordplay only: O in GROUND gives GO ROUND, and the clue has no defining word (the sense is completed only by 16 across's 'In which astronauts 17 ...'); a wordplayOnly clue is refused for this puzzle.",
+    "clue": "… Earth (there's nothing in it !)"
+   }
   },
   {
    "number": 18,
@@ -372,7 +883,42 @@
      }
     ]
    },
-   "solution": "DUMBBELL"
+   "solution": "DUMBBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "P.T. partner",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silent",
+       "at": 11,
+       "gives": "DUMB",
+       "note": "silent is dumb, unable to speak"
+      },
+      {
+       "words": "Swingy",
+       "at": 0,
+       "gives": "BELL",
+       "note": "a swingy thing is one that swings to and fro, as a bell does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's exercise companion moves well but never speaks.",
+     "definitionFit": "P.T. is physical training, and this hand-held weight is what one exercises with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "partner"
+    }
+   }
   },
   {
    "number": 19,
@@ -386,7 +932,36 @@
     "text": "Subject to risk? Calm down!",
     "enumeration": "8"
    },
-   "solution": "ENDANGER"
+   "solution": "ENDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject to risk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END ANGER",
+     "parts": [
+      {
+       "words": "Calm down",
+       "at": 17,
+       "note": "to calm down is to bring one's rage to a stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worried about being in peril is told to relax.",
+     "definitionFit": "Subject is a verb here: to expose to peril."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 20,
@@ -397,10 +972,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" The ship was cheered, the cleared \" (Coleridge)",
+    "text": "\" The ship was cheered, the —— cleared \" (Coleridge)",
     "enumeration": "7"
    },
-   "solution": "HARBOUR"
+   "solution": "HARBOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ship was cheered, the —— cleared \" (Coleridge)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The ship was cheered, the —— cleared \" (Coleridge)",
+       "at": 2,
+       "note": "a line from the start of The Rime of the Ancient Mariner, with a blank for the place the vessel leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coleridge's line has the vessel leaving port, and this word for a port fills the gap."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -414,7 +1014,54 @@
     "text": "The scientist about 56 acquires knowledge",
     "enumeration": "6"
    },
-   "solution": "KELVIN"
+   "solution": "KELVIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The scientist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one part surrounds another"
+      },
+      {
+       "text": "acquires",
+       "at": 23,
+       "note": "acquires means takes in, which supports putting one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "knowledge",
+       "at": 32,
+       "gives": "KEN",
+       "note": "knowledge is ken, as in 'beyond my ken'"
+      },
+      {
+       "words": "56",
+       "at": 20,
+       "gives": "LVI",
+       "note": "56 in Roman numerals is LVI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher in their mid-fifties is learning something.",
+     "walkthrough": "'about' looks like an approximate age, but it and 'acquires' put the Roman numeral inside KEN.",
+     "definitionFit": "Lord Kelvin was the physicist after whom the unit of absolute temperature is named."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -428,7 +1075,41 @@
     "text": "Way-out position of the old toff in general ?",
     "enumeration": "6"
    },
-   "solution": "OFFING"
+   "solution": "OFFING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way-out position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 17,
+       "note": "of means belonging to or part of, so the letters come from within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old toff in general",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Upper-class people of former days usually held eccentric views.",
+     "definitionFit": "It is the part of the sea far out from shore but still visible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Way-out"
+    }
+   }
   },
   {
    "number": 23,
@@ -442,7 +1123,42 @@
     "text": "Learning to get the bird with an angry frown",
     "enumeration": "5"
    },
-   "solution": "SCOWL"
+   "solution": "SCOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "angry frown",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Learning",
+       "at": 0,
+       "gives": "SC",
+       "note": "Sc is short for science, a branch of learning, as in BSc"
+      },
+      {
+       "words": "bird",
+       "at": 20,
+       "gives": "OWL",
+       "note": "the bird is an owl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds out, scowling, that they are to be booed.",
+     "walkthrough": "'get the bird' is British slang for being booed off stage, but the bird here is a real one.",
+     "definitionFit": "It is a bad-tempered look made by drawing down the brows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 24,
@@ -462,7 +1178,31 @@
      }
     ]
    },
-   "solution": "FIDDLEBACK"
+   "solution": "FIDDLEBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Design",
+      "at": 0,
+      "meaning": "a violin-shaped pattern used on chairs and priests' vestments"
+     },
+     {
+      "text": "what one violin duettist does to the other",
+      "at": 11,
+      "meaning": "one string player answers the other on the same instrument"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone seeks a pattern showing how two string players interact.",
+     "definitionFit": "It names a violin-shaped pattern, as used for chairs and for priests' chasubles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Design"
+    }
+   }
   },
   {
    "number": 25,
@@ -476,7 +1216,41 @@
     "text": "Musically, she's in the top division !",
     "enumeration": "4"
    },
-   "solution": "DIVA"
+   "solution": "DIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musically, she's in the top division",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "division",
+       "at": 28,
+       "gives": "DIV",
+       "note": "div is the short form of division, as in sports leagues"
+      },
+      {
+       "words": "top",
+       "at": 24,
+       "gives": "A",
+       "note": "the top grade or class is A"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman musician ranks among the very best.",
+     "definitionFit": "A great female opera singer belongs to the highest rank of musicians."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -490,7 +1264,34 @@
     "text": "The driver was furious!",
     "enumeration": "4"
    },
-   "solution": "JEHU"
+   "solution": "JEHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The driver was furious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The driver was furious",
+       "at": 0,
+       "note": "a biblical king of Israel was known by his chariot, since 'he driveth furiously' (2 Kings 9)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Bible's king of Israel was recognised from afar by his furious chariot driving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "furious"
+    }
+   }
   },
   {
    "number": 27,
@@ -504,7 +1305,42 @@
     "text": "There's no escaping the fact that I am out of date",
     "enumeration": "7"
    },
-   "solution": "IMPASSE"
+   "solution": "IMPASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no escaping the fact",
+      "at": 0,
+      "note": "the words describe a deadlock, a place with no way out, rather than naming it as a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 34,
+       "gives": "IM",
+       "note": "I am shortens to I'm"
+      },
+      {
+       "words": "out of date",
+       "at": 39,
+       "gives": "PASSE",
+       "note": "out of date is passé"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sadly admits to being old-fashioned.",
+     "definitionFit": "It is a deadlock or blind alley, a situation from which there is no way out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "escaping"
+    }
+   }
   },
   {
    "number": 28,
@@ -518,7 +1354,30 @@
     "text": "Writer, Chez Swan !",
     "enumeration": "3"
    },
-   "solution": "PEN"
+   "solution": "PEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0,
+      "meaning": "the writer is an instrument holding ink"
+     },
+     {
+      "text": "Chez Swan",
+      "at": 8,
+      "meaning": "chez is French for 'at the home of', and the female of the bird is found there"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An ink instrument does the writing, and the female swan has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Writer"
+    }
+   }
   },
   {
    "number": 29,
@@ -532,7 +1391,41 @@
     "text": "The tiny sound of a bullet — and what sorrow !",
     "enumeration": "7"
    },
-   "solution": "WEEPING"
+   "solution": "WEEPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what sorrow",
+      "at": 33,
+      "note": "the words name grief, which is shown by shedding tears"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tiny",
+       "at": 4,
+       "gives": "WEE",
+       "note": "tiny is wee, the Scots word for small"
+      },
+      {
+       "words": "sound of a bullet",
+       "at": 9,
+       "gives": "PING",
+       "note": "a bullet striking or flying past goes ping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One faint gunshot brings great grief.",
+     "definitionFit": "Shedding tears is the outward expression of grief."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -543,10 +1436,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\" I wish he would bite some other of my\" (George I)",
+    "text": "\" I wish he would bite some other of my ——\" (George II)",
     "enumeration": "8"
    },
-   "solution": "GENERALS"
+   "solution": "GENERALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I wish he would bite some other of my ——\" (George II)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I wish he would bite some other of my ——\" (George II)",
+       "at": 2,
+       "note": "the King's retort on being told that Wolfe, the army commander, was mad, with a blank for other men of Wolfe's rank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George II, told that Wolfe was mad, wished the madness on his other army commanders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 31,
