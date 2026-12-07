@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CARBON",
+    "sure": 92,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "GARGANTUANFEAST",
+    "sure": 93,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "CHANCEENCOUNTER",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "RUSSET",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LINESMEN",
+    "sure": 92,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "UNVARNISHEDTALE",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "LEI",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "INVALID",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "PHILANTHROPISTS",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "VAULTS",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "COKE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,29 @@
    "clue": {
     "text": "Elementary diamond of identical type?",
     "enumeration": "6"
+   },
+   "solution": "CARBON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elementary diamond",
+      "at": 0,
+      "meaning": "the chemical element that a diamond is made of"
+     },
+     {
+      "text": "of identical type?",
+      "at": 19,
+      "meaning": "describes the sort of copy that exactly repeats an original, as on an old typewriter"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Diamond is a pure crystal of this element, and the inked paper placed between typed sheets gives an exact duplicate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Elementary"
+    }
    }
   },
   {
@@ -42,6 +128,69 @@
    "clue": {
     "text": "Improve a tree damaged about the beginning of November",
     "enumeration": "8"
+   },
+   "solution": "RENOVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 15,
+         "note": "something damaged has lost its proper form, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tree",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the beginning of",
+         "at": 29,
+         "note": "the opening stretch of a word is wanted, here more than one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "November",
+         "at": 46,
+         "note": "the month, commonly shortened to its opening three letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener nurses a storm-battered tree back to health as winter comes on.",
+     "walkthrough": "'damaged' rearranges A TREE as REATE, which goes 'about' NOV, 'the beginning of' November: three letters, not the single one usually taken.",
+     "definitionFit": "To do up a tired house is to make it better, restoring it to good condition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -61,6 +210,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GARGANTUANFEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repast to satisfy a giant among eaters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Repast to satisfy a giant among eaters",
+       "at": 0,
+       "note": "think of Rabelais's giant with the monstrous appetite, and the meal he would need"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rabelais's Gargantua was a giant famed for his appetite, so a huge banquet takes its adjective from him."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -74,6 +249,52 @@
    "clue": {
     "text": "To exalt one so idle is wrong",
     "enumeration": "7"
+   },
+   "solution": "IDOLISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To exalt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is wrong",
+         "at": 21,
+         "note": "what is wrong needs putting right, so the letters are to be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so idle",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a mistake to heap praise on such a lazybones.",
+     "walkthrough": "'is wrong' looks like a moral verdict on the sentence, but it is the anagram signal for I with SO IDLE.",
+     "definitionFit": "Worshipping someone as a hero raises them far above everyone else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -85,7 +306,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Accident resulting an b engagement?",
+    "text": "Accident resulting in an engagement?",
     "enumeration": "6,9",
     "separators": [
      {
@@ -93,6 +314,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHANCEENCOUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accident resulting in an engagement?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accident resulting in an engagement?",
+       "at": 0,
+       "note": "take accident as luck rather than a crash, and engagement as two parties coming together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Two people who meet by luck have an unplanned engagement, whether a battle or the start of a romance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Accident"
+    }
    }
   },
   {
@@ -106,6 +354,28 @@
    "clue": {
     "text": "Apple colour",
     "enumeration": "6"
+   },
+   "solution": "RUSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apple",
+      "at": 0,
+      "meaning": "a variety of eating fruit with a rough brownish skin"
+     },
+     {
+      "text": "colour",
+      "at": 6,
+      "meaning": "a reddish-brown shade"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a rough-skinned eating variety of fruit and also a reddish-brown shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -119,6 +389,43 @@
    "clue": {
     "text": "Tool that sums up television commercials, one hears",
     "enumeration": "4"
+   },
+   "solution": "ADZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADZE",
+     "indicators": [
+      {
+       "text": "one hears",
+       "at": 42,
+       "note": "the sound is what matters here rather than the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sums up television commercials",
+       "at": 10,
+       "gives": "ADDS",
+       "note": "one who sums up adds, and commercials are ads: two words pronounced alike"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some gadget gives the gist of the adverts on the box.",
+     "walkthrough": "'one hears' serves both 'sums up' (ADDS) and 'television commercials' (ADS), which are pronounced alike.",
+     "definitionFit": "A carpenter's implement like an axe with its blade set crosswise, used for shaping timber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -132,6 +439,58 @@
    "clue": {
     "text": "He's a king in part of the animal world .",
     "enumeration": "4"
+   },
+   "solution": "HARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the animal world",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HE",
+       "note": "taken as written, the 's standing for has"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 5
+        },
+        {
+         "words": "king",
+         "at": 7,
+         "gives": "R",
+         "note": "R stands for rex, Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature, perhaps a lion, rules over his share of the beasts.",
+     "walkthrough": "Read 'He's a king in' as 'HE has A and R in it'. The lion, king of beasts, is the tempting wrong answer.",
+     "definitionFit": "It is a long-eared, fast-running creature, one small section of the animal kingdom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
    }
   },
   {
@@ -152,10 +511,37 @@
      }
     ]
    },
+   "solution": "AND",
    "group": [
     "9-across",
     "10-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and Harry's after him, one hears",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and Harry's after him, one hears",
+       "at": 2,
+       "note": "said aloud, the name sounds like harries, meaning chases and torments; 'him' is the animal at 8 across, and this completes a paperchase or a pub name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It completes the name of the paperchase game begun at 8 across, where the pack harries its quarry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Harry's"
+    }
+   }
   },
   {
    "number": 10,
@@ -167,7 +553,8 @@
    "length": 6,
    "clue": {
     "text": "See 9"
-   }
+   },
+   "solution": "HOUNDS"
   },
   {
    "number": 11,
@@ -180,6 +567,41 @@
    "clue": {
     "text": "Figure the Siberian river isn't short",
     "enumeration": "6"
+   },
+   "solution": "OBLONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Siberian river",
+       "at": 7,
+       "gives": "OB",
+       "note": "the Ob is a great river of western Siberia"
+      },
+      {
+       "words": "isn't short",
+       "at": 26,
+       "gives": "LONG",
+       "note": "what isn't short is long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geographer reckons that a Russian waterway goes on for miles.",
+     "definitionFit": "It is a geometrical shape, a rectangle with unequal sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -193,6 +615,33 @@
    "clue": {
     "text": "Poets out of touch in a fifteen-a-side game",
     "enumeration": "8"
+   },
+   "solution": "LINESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poets out of touch in a fifteen-a-side game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poets out of touch in a fifteen-a-side game",
+       "at": 0,
+       "note": "people who deal in verse could be named for what they write; the same name suits officials at a rugby union match, where touch is the area beyond the sidelines"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Poets are men who write lines, and in rugby union these officials run along the touchline signalling when the ball goes out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "touch"
+    }
    }
   },
   {
@@ -212,6 +661,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNVARNISHEDTALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Candid story",
+      "at": 0,
+      "meaning": "an account told plainly, with nothing dressed up"
+     },
+     {
+      "text": "not covered by the glossy magazines?",
+      "at": 13,
+      "meaning": "taken literally, a narrative that has been given no shiny coating"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Shakespeare's Othello offers a plain account under this name, and a narrative without gloss has literally not been lacquered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "glossy"
+    }
    }
   },
   {
@@ -225,6 +698,28 @@
    "clue": {
     "text": "Foreign money for a wreath",
     "enumeration": "3"
+   },
+   "solution": "LEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign money",
+      "at": 0,
+      "meaning": "the plural of Romania's currency unit"
+     },
+     {
+      "text": "a wreath",
+      "at": 18,
+      "meaning": "a Hawaiian garland of flowers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Romanians spend one leu or several of these, and Hawaiians hang the flower garland round visitors' necks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -238,6 +733,51 @@
    "clue": {
     "text": "Nothing but a guess in effervescent form",
     "enumeration": "7"
+   },
+   "solution": "GASEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "effervescent",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "begins the phrase saying the letters appear in some other shape"
+      },
+      {
+       "text": "form",
+       "at": 36,
+       "note": "to form is to shape, so the letters are shaped afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written O"
+      },
+      {
+       "words": "a guess",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is mere speculation, delivered in a bubbly style.",
+     "walkthrough": "'in ... form' wraps round the definition and signals the anagram of O with A GUESS; 'but' just joins the two.",
+     "definitionFit": "A fizzy drink is full of bubbles of carbon dioxide, so it can be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -251,6 +791,40 @@
    "clue": {
     "text": "Has represented one of the Fraxinus group",
     "enumeration": "3"
+   },
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the Fraxinus group",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "represented",
+       "at": 4,
+       "note": "re-presented means presented again, so the letters are shown in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agent has acted for a member of some outfit called Fraxinus.",
+     "definitionFit": "Fraxinus is the botanical genus of this common European tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "represented"
+    }
    }
   },
   {
@@ -264,6 +838,28 @@
    "clue": {
     "text": "His suffering has no legal force",
     "enumeration": "7"
+   },
+   "solution": "INVALID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His suffering",
+      "at": 0,
+      "meaning": "points to the one who suffers, a person in chronic ill health"
+     },
+     {
+      "text": "has no legal force",
+      "at": 14,
+      "meaning": "is null and void, stressed on the second syllable"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A chronically sick person is the sufferer; stressed differently, the word describes a contract that is void."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -287,6 +883,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABITMUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excessively so",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finds",
+       "at": 7,
+       "note": "coming upon something brings the parts next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      },
+      {
+       "words": "it",
+       "at": 13
+      },
+      {
+       "words": "aplenty",
+       "at": 16,
+       "gives": "MUCH",
+       "note": "aplenty means in great quantity, or much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mariner comes across far more of something than anyone could need.",
+     "definitionFit": "It is an idiom for going rather too far, beyond what is reasonable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -300,6 +941,48 @@
    "clue": {
     "text": "Restrain little Charles on reaching double figures",
     "enumeration": "7"
+   },
+   "solution": "CHASTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restrain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on reaching",
+       "at": 24,
+       "note": "arriving at something brings one part up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little Charles",
+       "at": 9,
+       "gives": "CHAS",
+       "note": "Chas is a short form of Charles"
+      },
+      {
+       "words": "double figures",
+       "at": 36,
+       "gives": "TEN",
+       "note": "ten is the first number with two digits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy turning ten is getting unruly and must be held in check.",
+     "definitionFit": "Both can mean to subdue or curb someone, as failure may do to a proud person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -313,6 +996,32 @@
    "clue": {
     "text": "Men kind to mankind",
     "enumeration": "15"
+   },
+   "solution": "PHILANTHROPISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men kind to mankind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Men kind to mankind",
+       "at": 0,
+       "note": "a straight description with a play on 'men kind' and 'mankind': people who love and help humanity"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greek roots mean lovers of humanity, people who give generously to help others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -333,10 +1042,37 @@
      }
     ]
    },
+   "solution": "LITTLE",
    "group": [
     "21-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ta!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ta!",
+       "at": 0,
+       "note": "a very short, informal British way of showing gratitude, so small in size"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ta is British slang for expressing gratitude, and at two letters it is a tiny amount of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -348,7 +1084,8 @@
    "length": 6,
    "clue": {
     "text": "See 21"
-   }
+   },
+   "solution": "THANKS"
   },
   {
    "number": 23,
@@ -361,6 +1098,42 @@
    "clue": {
     "text": "Only a lock giving support",
     "enumeration": "8"
+   },
+   "solution": "BUTTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "BUT",
+       "note": "but can mean only, as in 'he is but a child'"
+      },
+      {
+       "words": "a lock",
+       "at": 5,
+       "gives": "TRESS",
+       "note": "a lock of hair is a tress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single bolt is all that keeps the door from giving way.",
+     "walkthrough": "'lock' suggests a door fastening, but it is hair.",
+     "definitionFit": "It is a structure built against a wall to prop it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -374,6 +1147,47 @@
    "clue": {
     "text": "Tree we find around Pennsylvania",
     "enumeration": "4"
+   },
+   "solution": "UPAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "find around",
+       "at": 8,
+       "note": "what is found around something encloses it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we",
+       "at": 5,
+       "gives": "US",
+       "note": "we as the object of a sentence is us"
+      },
+      {
+       "words": "Pennsylvania",
+       "at": 20,
+       "gives": "PA",
+       "note": "PA is the postal abbreviation for the US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walkers spot a species growing all over an American state.",
+     "definitionFit": "It is a Javanese species whose poisonous sap was used on arrow tips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -387,6 +1201,40 @@
    "clue": {
     "text": "Two ways to signify the lion Hercules strangled",
     "enumeration": "6"
+   },
+   "solution": "NEMEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lion Hercules strangled",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two ways",
+       "at": 0,
+       "gives": "NE",
+       "note": "ways are compass directions here, north and east"
+      },
+      {
+       "words": "to signify",
+       "at": 9,
+       "gives": "MEAN",
+       "note": "to signify is to mean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are two methods of depicting the beast killed by the Greek hero.",
+     "definitionFit": "Killing the beast that terrorised Nemea was the first of the hero's twelve labours, and this names it by its home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,6 +1248,29 @@
    "clue": {
     "text": "Underground springs",
     "enumeration": "6"
+   },
+   "solution": "VAULTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underground",
+      "at": 0,
+      "meaning": "points to chambers below ground level, such as cellars or burial places"
+     },
+     {
+      "text": "springs",
+      "at": 12,
+      "meaning": "leaps, especially with the help of a pole"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cellars or burial chambers lie below ground, and a gymnast who leaps over a horse does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "springs"
+    }
    }
   },
   {
@@ -413,6 +1284,44 @@
    "clue": {
     "text": "English currency from the East",
     "enumeration": "3"
+   },
+   "solution": "EXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English currency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "from the East",
+       "at": 17,
+       "note": "reading from right to left makes no difference to this word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English currency",
+       "at": 0,
+       "gives": "EXE",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sterling has turned up from somewhere in Asia.",
+     "walkthrough": "'currency' suggests money, but here it is something with a current. 'from the East' says the river's name reads the same from the right.",
+     "definitionFit": "It is a river in south-west England, flowing through Exeter, so currency is meant as something with a current."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "currency"
+    }
    }
   },
   {
@@ -426,6 +1335,28 @@
    "clue": {
     "text": "Popular drink that burns",
     "enumeration": "4"
+   },
+   "solution": "COKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Popular drink",
+      "at": 0,
+      "meaning": "a nickname for a famous brand of fizzy cola"
+     },
+     {
+      "text": "that burns",
+      "at": 14,
+      "meaning": "a solid fuel made by baking coal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the familiar name of a cola brand and also a smokeless fuel made from coal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
