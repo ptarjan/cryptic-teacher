@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "VANTAGEPOINT",
    "2-down": "NADIR",
@@ -47,8 +47,28 @@
    "24-down": "PINUP",
    "25-down": "SWAN",
    "27-across": "NEWGUINEA"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "VERGERS",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "CHEST",
+    "sure": 93,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "CHOSENPEOPLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +88,35 @@
      }
     ]
    },
-   "solution": "VANTAGEPOINT"
+   "solution": "VANTAGEPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deuced good position to win",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deuced good position to win",
+       "at": 0,
+       "note": "deuce is the 40-40 score in tennis, and the player who wins the next rally is one stroke from taking the game"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Deuced' looks like an old-fashioned 'damned', but it means 'having reached deuce' in tennis. 'Vantage' is an old form of 'advantage', the score that follows.",
+     "definitionFit": "In tennis, the rally won after deuce gives the advantage; generally, it is any favourable place to stand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Deuced"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +130,35 @@
     "text": "Exponents of ecclesiastical brinkmanship?",
     "enumeration": "7"
    },
-   "solution": "VERGERS"
+   "solution": "VERGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exponents of ecclesiastical brinkmanship?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exponents of ecclesiastical brinkmanship?",
+       "at": 0,
+       "note": "a brink is an edge, and another word for an edge begins the name of these church officials"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Brinkmanship is risky politics, but a brink is also a verge, which suggests these church officers.",
+     "definitionFit": "They are church caretakers and attendants, whose name plays on being on the brink, or verge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brinkmanship"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,10 +169,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Drain out to the very bottom-ton",
+    "text": "Drain out to the very bottom",
     "enumeration": "5"
    },
-   "solution": "NADIR"
+   "solution": "NADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the very bottom",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 6,
+       "note": "out can mean dislocated or wrong, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drain",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Empty something until the last drop is gone.",
+     "walkthrough": "'Drain out' reads as one instruction, but 'out' is the anagram signal acting on DRAIN.",
+     "definitionFit": "It is the lowest point anything can reach, the opposite of the zenith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +220,29 @@
     "text": "Steals paintings",
     "enumeration": "9"
    },
-   "solution": "ABSTRACTS"
+   "solution": "ABSTRACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steals",
+      "at": 0,
+      "meaning": "a formal verb for taking things away, often dishonestly"
+     },
+     {
+      "text": "paintings",
+      "at": 7,
+      "meaning": "works of art that do not try to show recognisable objects"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to remove or pilfer; as a noun, non-representational pictures such as Mondrian's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Steals"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +256,37 @@
     "text": "Hence! No confident dismissal",
     "enumeration": "4"
    },
-   "solution": "ERGO"
+   "solution": "ERGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ER GO",
+     "parts": [
+      {
+       "words": "No confident dismissal",
+       "at": 7,
+       "note": "how someone unsure might send a person away: a hesitant noise, then the command to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to be off, in an order given without much conviction.",
+     "walkthrough": "'Hence!' looks like an old command to leave, but here it means 'therefore'. The dismissal is a hesitant ER followed by GO.",
+     "definitionFit": "The Latin for 'therefore' is used in English to introduce a conclusion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hence"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +300,45 @@
     "text": "It's out of date to bet with loose change",
     "enumeration": "8"
    },
-   "solution": "OBSOLETE"
+   "solution": "OBSOLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of date",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 35,
+       "note": "to change something is to alter it, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bet",
+       "at": 20
+      },
+      {
+       "words": "loose",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gambling with the odd coins in your pocket is old-fashioned.",
+     "walkthrough": "'loose change' looks like coins, but 'change' is the anagram signal, and BET and LOOSE are what it rearranges.",
+     "definitionFit": "Something no longer in use or superseded has passed its time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +352,36 @@
     "text": "Language offers a choice of directions",
     "enumeration": "5"
    },
-   "solution": "NORSE"
+   "solution": "NORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "N OR SE",
+     "parts": [
+      {
+       "words": "offers a choice of directions",
+       "at": 9,
+       "note": "two compass bearings, abbreviated, with the word that marks an alternative between them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Speech gives you a say in which way to go.",
+     "walkthrough": "The choice is between north and south-east: N OR SE.",
+     "definitionFit": "It is the tongue of the medieval Scandinavians, in which the sagas were written."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "directions"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +401,41 @@
      }
     ]
    },
-   "solution": "LAYWASTE"
+   "solution": "LAYWASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take devastating action on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "inexpert",
+       "at": 27,
+       "gives": "LAY",
+       "note": "lay means not professional or expert, as in a lay person"
+      },
+      {
+       "words": "extravagance",
+       "at": 36,
+       "gives": "WASTE",
+       "note": "extravagance is needless spending, or waste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cracks down hard on amateurs' overspending.",
+     "definitionFit": "To devastate a place is to leave it in ruins, as an invading army does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inexpert"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +449,35 @@
     "text": "Stopper? Quite the reverse, of course",
     "enumeration": "6"
    },
-   "solution": "STAYER"
+   "solution": "STAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopper? Quite the reverse, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stopper? Quite the reverse, of course",
+       "at": 0,
+       "note": "one who stops somewhere remains there, yet on a racecourse the same word is for a horse that keeps going"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Quite the reverse' is no turnaround signal, and 'of course' means on a racecourse: the runner with stamina stays the course.",
+     "definitionFit": "A horse or runner with stamina keeps going for the whole course, though to stay can also be to stop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,10 +488,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Makes new drawing of ships' Bags, omitting centre of one",
+    "text": "Makes new drawing of ships' flags, omitting centre of one",
     "enumeration": "9"
    },
-   "solution": "REDESIGNS"
+   "solution": "REDESIGNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes new drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "omitting",
+       "at": 35,
+       "note": "omitting is leaving something out, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ships' flags",
+       "at": 21,
+       "gives": "REDENSIGNS",
+       "note": "red ensigns are the flags flown by British merchant ships"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 44,
+         "note": "the centre is the middle, so only the middle letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 54
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist redraws a fleet's flags but leaves out the middle of one of them.",
+     "walkthrough": "'omitting' takes N, the 'centre of' ONE, out of RED ENSIGNS, the flags of British merchant ships.",
+     "definitionFit": "To plan or sketch something afresh is to give it a new look on paper."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +557,41 @@
     "text": "Corps has measure of counter-attack",
     "enumeration": "5"
    },
-   "solution": "REACT"
+   "solution": "REACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counter-attack",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Corps",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "measure",
+       "at": 10,
+       "gives": "ACT",
+       "note": "a measure passed by Parliament is an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army unit has some ability to strike back.",
+     "definitionFit": "Striking back is responding to what an enemy has done."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +605,34 @@
     "text": "Comic mistakes at Ephesus",
     "enumeration": "6"
    },
-   "solution": "ERRORS"
+   "solution": "ERRORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comic mistakes at Ephesus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comic mistakes at Ephesus",
+       "at": 0,
+       "note": "one of Shakespeare's comedies, about two pairs of twins, is set in the city of Ephesus, and its title ends with the word wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Comedy of Errors is Shakespeare's farce of mistaken identity, set in Ephesus.",
+     "definitionFit": "Shakespeare's farce about mixed-up twins takes place in that ancient city, and its title calls these blunders a comedy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Comic"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +646,42 @@
     "text": "Marble avenue ? No, just a passage",
     "enumeration": "8"
    },
-   "solution": "ALLEYWAY"
+   "solution": "ALLEYWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No, just a passage",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Marble",
+       "at": 0,
+       "gives": "ALLEY",
+       "note": "an alley is a large playing marble"
+      },
+      {
+       "words": "avenue",
+       "at": 7,
+       "gives": "WAY",
+       "note": "an avenue is a road or way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks if this is a grand marble-lined street and learns it is only a narrow cut-through.",
+     "walkthrough": "'Marble' looks like building stone, but it is the glass ball children play with.",
+     "definitionFit": "A narrow lane between buildings is a humble thoroughfare, not a grand avenue."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Marble"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +695,35 @@
     "text": "Comes a purler dropping one?",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes a purler dropping one?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comes a purler dropping one?",
+       "at": 0,
+       "note": "to come a purler is British slang for falling headlong, but a purler could also be a knitter, who may let one loop slip"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Comes a purler' is British slang for taking a heavy fall; here the purler is a knitter, since purl is a basic knitting move.",
+     "definitionFit": "A knitter working in purl comes to grief when a loop of wool slips off the needle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "purler"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +737,29 @@
     "text": "Meant as member of future partnership",
     "enumeration": "8"
    },
-   "solution": "INTENDED"
+   "solution": "INTENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meant",
+      "at": 0,
+      "meaning": "had as a purpose or plan"
+     },
+     {
+      "text": "member of future partnership",
+      "at": 9,
+      "meaning": "the partnership is a marriage, so this is a fiancé or fiancée"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To have meant something is to have planned it, and a person's betrothed is the one they plan to marry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "partnership"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +773,41 @@
     "text": "It distributes scent to Marie's new recipe",
     "enumeration": "8"
    },
-   "solution": "ATOMISER"
+   "solution": "ATOMISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It distributes scent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new recipe",
+       "at": 32,
+       "note": "a new recipe mixes the same ingredients in a different way, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to Marie's",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something spreads an aroma towards the dish that Marie has just invented.",
+     "walkthrough": "'new recipe' is the anagram signal, remixing TO MARIE'S.",
+     "definitionFit": "A perfume bottle's spray device breaks the liquid into a fine mist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recipe"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,10 +818,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "He takes mother to Sand, hurst to meet Humphrey",
+    "text": "He takes mother to Sandhurst to meet Humphrey",
     "enumeration": "9"
    },
-   "solution": "MARMADUKE"
+   "solution": "MARMADUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother",
+       "at": 9,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "Sandhurst",
+       "at": 19,
+       "gives": "RMA",
+       "note": "the Royal Military Academy, or RMA, trains British Army officers at Sandhurst"
+      },
+      {
+       "words": "Humphrey",
+       "at": 37,
+       "gives": "DUKE",
+       "note": "Duke Humphrey of Gloucester is remembered in 'to dine with Duke Humphrey', meaning to go without dinner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A son brings his mum to the army officers' college to be introduced to a friend.",
+     "walkthrough": "'He' is the whole definition, a man's name. Sandhurst is Britain's army officer college.",
+     "definitionFit": "A man's first name, rare today, answers to the bare pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Humphrey"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +876,49 @@
     "text": "Talks at length. Desmond, about not much",
     "enumeration": "8"
    },
-   "solution": "DESCANTS"
+   "solution": "DESCANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talks at length",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Desmond",
+       "at": 17,
+       "gives": "DES",
+       "note": "Des is the short form of the name Desmond"
+      },
+      {
+       "words": "not much",
+       "at": 32,
+       "gives": "SCANT",
+       "note": "scant means barely any"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Desmond goes on and on without really saying anything.",
+     "walkthrough": "'about' reads as the topic of the talk, but it means 'around'.",
+     "definitionFit": "To speak at tedious length on a theme is to discourse on it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +932,37 @@
     "text": "This certified cricket-fan editor's truancy?",
     "enumeration": "8"
    },
-   "solution": "ATTESTED"
+   "solution": "ATTESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certified",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AT TEST ED",
+     "parts": [
+      {
+       "words": "cricket-fan editor's truancy",
+       "at": 15,
+       "note": "a journalist who skips work to watch an international cricket match, described as a short note saying where the person is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is proof that the cricket-mad boss of a newspaper skipped work.",
+     "walkthrough": "A Test is an international cricket match, so a truant cricket-loving editor is AT TEST, followed by ED, short for editor.",
+     "definitionFit": "A document that has been formally witnessed is officially confirmed as true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "certified"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +976,43 @@
     "text": "Honour held by Albert in France",
     "enumeration": "6"
    },
-   "solution": "ALSACE"
+   "solution": "ALSACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in France",
+      "at": 22,
+      "note": "a loose definition: the thing wanted is a region in France"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "held by Albert",
+       "at": 7,
+       "gives": "ALS",
+       "note": "Al is short for Albert, and what is held by Al is Al's"
+      },
+      {
+       "words": "Honour",
+       "at": 0,
+       "gives": "ACE",
+       "note": "an ace is an honour, one of the top cards in bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Albert has been given a French award.",
+     "walkthrough": "'Honour' looks like a medal, but it is a high card in bridge. If Al holds it, it is Al's.",
+     "definitionFit": "The region around Strasbourg, by the German border, lies in that country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Honour"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1026,34 @@
     "text": "Dismissal after marching",
     "enumeration": "6"
    },
-   "solution": "ORDERS"
+   "solution": "ORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismissal after marching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dismissal after marching",
+       "at": 0,
+       "note": "put the word 'marching' in front of the word wanted and the phrase means the sack"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests soldiers released after a parade, but 'after marching' means following that word in a phrase: marching orders.",
+     "definitionFit": "Being sacked or sent off is, in the phrase, being given your marching ones."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1067,37 @@
     "text": "Joseph, top expert on Water Board?",
     "enumeration": "7"
    },
-   "solution": "SURFACE"
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joseph",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SURF ACE",
+     "parts": [
+      {
+       "words": "top expert on Water Board",
+       "at": 8,
+       "note": "not a utility company: the board is ridden on the waves, and the expert is a champion at it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Joseph is the leading specialist at the company that supplies the taps.",
+     "walkthrough": "A Water Board was a British public utility, but here it is a surfboard. Joseph is the hypocrite in Sheridan's play The School for Scandal.",
+     "definitionFit": "Joseph is the first name of the two-faced brother in Sheridan's comedy The School for Scandal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Board"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,10 +1108,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Early snack in Kentish' Town",
+    "text": "Early snack in Kentish Town",
     "enumeration": "8"
    },
-   "solution": "SANDWICH"
+   "solution": "SANDWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early snack",
+      "at": 0,
+      "meaning": "read 'Early' as 'like an earl': a bite named after a nobleman said to have eaten it at the gaming table"
+     },
+     {
+      "text": "Kentish Town",
+      "at": 15,
+      "meaning": "not the London district but a town in Kent, the county in south-east England"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Kentish Town is a London district, but here it is simply a town in Kent. 'Early' means connected with an earl.",
+     "definitionFit": "The fourth Earl gave his name to the bread-and-filling snack, and his title came from the port in Kent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Early"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1149,29 @@
     "text": "Hunter's look-out",
     "enumeration": "5"
    },
-   "solution": "WATCH"
+   "solution": "WATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunter",
+      "at": 0,
+      "meaning": "a pocket timepiece with a hinged metal cover protecting the glass"
+     },
+     {
+      "text": "look-out",
+      "at": 9,
+      "meaning": "a period or act of keeping guard"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A hunter is a pocket timepiece with a lidded case, and a look-out is a guard kept for danger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hunter"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1185,31 @@
     "text": "Remember writer named McNeile?",
     "enumeration": "6"
    },
-   "solution": "SAPPER"
+   "solution": "SAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remember",
+      "at": 0,
+      "meaning": "split it as RE member: a soldier of the Royal Engineers, whose abbreviation is RE"
+     },
+     {
+      "text": "writer named McNeile",
+      "at": 9,
+      "meaning": "H. C. McNeile, who wrote the Bulldog Drummond thrillers under a military pen name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Remember' hides its sense in a split: RE member, one of the Royal Engineers of the British Army.",
+     "definitionFit": "It is the nickname of a Royal Engineers soldier, and the pseudonym of Bulldog Drummond's creator."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Remember"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1229,35 @@
      }
     ]
    },
-   "solution": "PINUP"
+   "solution": "PINUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wall-eyed beauty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wall-eyed beauty",
+       "at": 0,
+       "note": "wall-eyed normally describes a squint, but here the beauty is eyed on a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wall-eyed' usually means having a squint; here it means looked at on a wall.",
+     "definitionFit": "A glamorous picture fixed to a wall is there to be eyed by admirers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wall-eyed"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1271,35 @@
     "text": "Nearly extinct song-bird?",
     "enumeration": "4"
    },
-   "solution": "SWAN"
+   "solution": "SWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nearly extinct song-bird?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nearly extinct song-bird?",
+       "at": 0,
+       "note": "not a rare species but one creature close to death, when legend says it finally sings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Nearly extinct' suggests an endangered species, but this single bird is about to die: the legend behind the phrase 'swan song'.",
+     "definitionFit": "According to legend this silent white waterfowl sings only when it is about to die."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extinct"
+    }
+   }
   },
   {
    "number": 26,
@@ -457,6 +1312,31 @@
    "clue": {
     "text": "A number of drawers? Hope It's the bottom one",
     "enumeration": "5"
+   },
+   "solution": "CHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number of drawers",
+      "at": 0,
+      "meaning": "a piece of bedroom furniture made up of several sliding compartments"
+     },
+     {
+      "text": "Hope It's the bottom one",
+      "at": 21,
+      "meaning": "with 'hope' in front it is the American name for what the British call a bottom drawer, where a bride-to-be stores linen"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A British 'bottom drawer' is the household linen a woman saves for marriage; with 'Hope' in front, the answer makes the American term.",
+     "definitionFit": "Drawers come in a set of this name, and a hope one is the American version of a British bride's bottom drawer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hope"
+    }
    }
   },
   {
@@ -477,7 +1357,36 @@
      }
     ]
    },
-   "solution": "NEWGUINEA"
+   "solution": "NEWGUINEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific Island",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "NEW + GUINEA",
+     "parts": [
+      {
+       "words": "Ague in",
+       "at": 0,
+       "note": "these six letters are themselves the result of an anagram: find the word they rearrange to, and put an anagram signal before it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fever has broken out on a tropical island.",
+     "walkthrough": "A clue in reverse: NEW, as an anagram signal, acting on GUINEA would give 'Ague in'.",
+     "definitionFit": "It is the huge landmass north of Australia, shared by Indonesia and Papua."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,6 +1405,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHOSENPEOPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Israelites in Korea ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Israelites in Korea ?",
+       "at": 0,
+       "note": "the biblical title of the Israelites, whose first word is also an old name for Korea, used under Japanese rule"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Chosen was the name for Korea under Japanese rule, so the biblical title could equally describe Koreans.",
+     "definitionFit": "The Bible says God picked the Israelites out, and Korea was formerly called Chosen, so its inhabitants qualify too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Korea"
+    }
    }
   }
  ]
