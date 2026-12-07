@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,28 @@
     "text": "Miniature drawn by an artist",
     "enumeration": "5"
    },
-   "solution": "MODEL"
+   "solution": "MODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miniature",
+      "at": 0,
+      "meaning": "a small-scale copy, such as a toy train or an architect's mock-up"
+     },
+     {
+      "text": "drawn by an artist",
+      "at": 10,
+      "meaning": "a person who poses in the studio is drawn by the artist"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A scaled-down replica is one sense; the sitter who poses in a studio is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +68,70 @@
     "text": "Meal ordered before wild storm could upset the whole ship",
     "enumeration": "9"
    },
-   "solution": "MAELSTROM"
+   "solution": "MAELSTROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could upset the whole ship",
+      "at": 31,
+      "note": "a description of what the thing might do: read it as 'it could upset the whole ship'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 13,
+       "note": "before tells you that one part comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 5,
+         "note": "to be ordered is to be arranged, so letters are put into a new sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Meal",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 20,
+         "note": "wild means out of control, so letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "storm",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dinner is served on board just before foul weather makes everyone aboard seasick.",
+     "walkthrough": "Two separate anagrams stand side by side: 'ordered' turns MEAL into MAEL and 'wild' turns STORM into STROM.",
+     "definitionFit": "A huge whirlpool is powerful enough to capsize a vessel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +145,60 @@
     "text": "Indeed name a hundred, already named!",
     "enumeration": "9"
    },
-   "solution": "DENOUNCED"
+   "solution": "DENOUNCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "already named",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "split off the front of its word, this says that something goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 2,
+       "gives": "DEED",
+       "note": "taken as written, once its word is split in two"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "name",
+         "at": 7,
+         "gives": "NOUN",
+         "note": "a noun is a naming word"
+        },
+        {
+         "words": "a hundred",
+         "at": 12,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is challenged to list a hundred people, who turn out to have been listed before.",
+     "walkthrough": "'Indeed' must be split into 'in deed', so NOUN and C go inside DEED.",
+     "definitionFit": "Someone informed against has been publicly identified as a wrongdoer, hence named in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indeed"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +212,28 @@
     "text": "What the perjurer did for a song",
     "enumeration": "4"
    },
-   "solution": "LIED"
+   "solution": "LIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the perjurer did",
+      "at": 0,
+      "meaning": "a perjurer told untruths under oath"
+     },
+     {
+      "text": "a song",
+      "at": 26,
+      "meaning": "a German art song, of the kind Schubert wrote"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A perjurer told untruths in court; the German word for an art song is spelt the same way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +247,28 @@
     "text": "To be your own is to boast being one of the band",
     "enumeration": "9"
    },
-   "solution": "TRUMPETER"
+   "solution": "TRUMPETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be your own is to boast",
+      "at": 0,
+      "meaning": "a saying: someone who blows their own brass instrument is bragging"
+     },
+     {
+      "text": "one of the band",
+      "at": 33,
+      "meaning": "a musician in the brass section"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who is their own one of these brags, from blowing your own brass instrument; literally it is a brass player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +282,41 @@
     "text": "In an ideal sense, a purely academic colleague",
     "enumeration": "13"
    },
-   "solution": "THEORETICALLY"
+   "solution": "THEORETICALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In an ideal sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a purely academic",
+       "at": 19,
+       "gives": "THEORETIC",
+       "note": "purely academic means theoretic, not practical"
+      },
+      {
+       "words": "colleague",
+       "at": 37,
+       "gives": "ALLY",
+       "note": "a colleague is an ally, someone on your side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at work is described as, ideally speaking, a pure scholar.",
+     "definitionFit": "Both describe how things would be on paper, rather than in practice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "academic"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +330,40 @@
     "text": "Poke with a soft-pole",
     "enumeration": "4"
    },
-   "solution": "PROD"
+   "solution": "PROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 12,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "pole",
+       "at": 17,
+       "gives": "ROD",
+       "note": "a pole is a rod, a long straight stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is jabbed with a stick that will not hurt much.",
+     "definitionFit": "Each means to jab with a finger or stick."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +377,55 @@
     "text": "Instant tea, one hears, with Indian meal",
     "enumeration": "5"
    },
-   "solution": "TRICE"
+   "solution": "TRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "T",
+       "indicators": [
+        {
+         "text": "one hears",
+         "at": 13,
+         "note": "what one hears is taken by its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 8,
+         "gives": "TEA",
+         "note": "the drink, whose name is said just like a letter of the alphabet"
+        }
+       ]
+      },
+      {
+       "words": "Indian meal",
+       "at": 29,
+       "gives": "RICE",
+       "note": "rice is a staple of Indian meals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick cuppa is reportedly being served alongside a curry.",
+     "walkthrough": "\"Instant\" wants to describe the tea, but it is the definition, as a noun; 'one hears' reduces TEA to the letter T.",
+     "definitionFit": "Both nouns mean a brief moment, as in 'in a...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Instant"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +439,28 @@
     "text": "Get together for a lengthy court tussle",
     "enumeration": "5"
    },
-   "solution": "RALLY"
+   "solution": "RALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get together",
+      "at": 0,
+      "meaning": "to assemble in support of a cause, as troops or supporters do"
+     },
+     {
+      "text": "a lengthy court tussle",
+      "at": 17,
+      "meaning": "a long exchange of shots on a tennis court"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Supporters who assemble do this; in tennis it is a long exchange of shots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +474,41 @@
     "text": "Ne'er. I! (When it randomises)",
     "enumeration": "5"
    },
-   "solution": "ERNIE"
+   "solution": "ERNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ne'er. I! (When it randomises)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "When it randomises",
+       "at": 11,
+       "note": "to randomise is to put things in no set order, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ne'er. I",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A gloomy saver complains of never being picked when the draw is made.",
+     "walkthrough": "The whole clue is both wordplay and definition: the machine that draws Premium Bond prize numbers, a British government savings lottery, never picks the speaker.",
+     "definitionFit": "Britain's Premium Bond machine picks winning numbers at random, and the unlucky saver moans that it never chooses them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +522,35 @@
     "text": "Leader of the press gang",
     "enumeration": "9"
    },
-   "solution": "EDITORIAL"
+   "solution": "EDITORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leader of the press gang",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leader of the press gang",
+       "at": 0,
+       "note": "the press gang is really newspaper people, and a leader is a paper's main opinion article"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests the gangs that once forced men into the Royal Navy; 'press' is really newspapers.",
+     "definitionFit": "British newspapers call the article giving their own opinion a leader, and journalists are the press."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leader"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +564,40 @@
     "text": "Bury a citizen of cosmopolitan outlook",
     "enumeration": "13"
    },
-   "solution": "INTERNATIONAL"
+   "solution": "INTERNATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of cosmopolitan outlook",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 0,
+       "gives": "INTER",
+       "note": "to bury a body is to inter it"
+      },
+      {
+       "words": "a citizen",
+       "at": 5,
+       "gives": "NATIONAL",
+       "note": "a national is a citizen of a particular country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worldly, well-travelled person is being laid to rest.",
+     "definitionFit": "Someone cosmopolitan looks beyond their own country's borders to the whole world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +611,28 @@
     "text": "Very slow moving bullet",
     "enumeration": "4"
    },
-   "solution": "SLUG"
+   "solution": "SLUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very slow moving",
+      "at": 0,
+      "meaning": "describes a slimy garden pest, a byword for creeping along"
+     },
+     {
+      "text": "bullet",
+      "at": 17,
+      "meaning": "a lump of metal fired from a gun"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The garden pest creeps along very slowly; the same word is used for a piece of shot fired from a gun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +646,28 @@
     "text": ".Caesar's last word to the, beast",
     "enumeration": "5"
    },
-   "solution": "BRUTE"
+   "solution": "BRUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caesar's last word",
+      "at": 1,
+      "meaning": "in Shakespeare, the dying Caesar's 'Et tu' is followed by his killer's name"
+     },
+     {
+      "text": "beast",
+      "at": 28,
+      "meaning": "a savage animal or person"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Shakespeare's Caesar reproaches his friend by name as he is stabbed; the same letters spell a savage creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +681,28 @@
     "text": "Exceptionally bright light at the front",
     "enumeration": "4"
    },
-   "solution": "VERY"
+   "solution": "VERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exceptionally",
+      "at": 0,
+      "meaning": "an adverb meaning extremely, to a high degree"
+     },
+     {
+      "text": "bright light at the front",
+      "at": 14,
+      "meaning": "a flare fired from a pistol on the battlefield, named after its inventor"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The adverb means extremely; the same word names the flare signal used by troops at the war front."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +716,28 @@
     "text": "Absolutely first-rate beef",
     "enumeration": "5"
    },
-   "solution": "BULLY"
+   "solution": "BULLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absolutely first-rate",
+      "at": 0,
+      "meaning": "old slang for excellent, as in the cry '... for you!'"
+     },
+     {
+      "text": "beef",
+      "at": 22,
+      "meaning": "the tinned corned meat issued to British soldiers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is dated slang for excellent, and also the tinned corned meat of army rations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +751,39 @@
     "text": "Search the heart of, unique state",
     "enumeration": "5"
    },
-   "solution": "QUEST"
+   "solution": "QUEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "the heart of",
+       "at": 7,
+       "note": "the heart is the innermost part, so look in the middle of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unique state",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investigators are told to comb the centre of a country like no other.",
+     "definitionFit": "Each is a hunt for something, like the knights' for the Grail."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +803,43 @@
      }
     ]
    },
-   "solution": "COUNTERJUMPER"
+   "solution": "COUNTERJUMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has a job selling",
+      "at": 20,
+      "note": "a description of a person: read it as 'one who has a job selling'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Parry",
+       "at": 0,
+       "gives": "COUNTER",
+       "note": "to parry a blow is to counter it"
+      },
+      {
+       "words": "the hurdler",
+       "at": 7,
+       "gives": "JUMPER",
+       "note": "a hurdler is a jumper, leaping over barriers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete named Parry earns a living as a salesperson.",
+     "walkthrough": "\"Parry\" passes for the athlete's surname, but it is a verb.",
+     "definitionFit": "It is an old, scornful nickname for a shop assistant, who works by selling goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Parry"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +859,28 @@
      }
     ]
    },
-   "solution": "PASSEDOUT"
+   "solution": "PASSEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Completed the course",
+      "at": 0,
+      "meaning": "graduated from military or police training"
+     },
+     {
+      "text": "fainted",
+      "at": 26,
+      "meaning": "lost consciousness"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cadets who graduate from training have done this; so has anyone who lost consciousness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +900,43 @@
      }
     ]
    },
-   "solution": "RUMRUNNER"
+   "solution": "RUMRUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who, with spirit, evades the fleet",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Odd",
+       "at": 0,
+       "gives": "RUM",
+       "note": "rum is dated British slang for strange"
+      },
+      {
+       "words": "fleet man",
+       "at": 4,
+       "gives": "RUNNER",
+       "note": "fleet means fast on the feet, so a fleet man is a runner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange naval man bravely dodges his own navy.",
+     "walkthrough": "The first 'fleet' means swift and the second means ships; 'spirit' is liquor, not courage.",
+     "definitionFit": "A smuggler of liquor carries spirit past the patrol ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +956,28 @@
      }
     ]
    },
-   "solution": "MIDDLECLASSES"
+   "solution": "MIDDLECLASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Third and fourth form",
+      "at": 0,
+      "meaning": "in a British school, year groups were called forms, and these fall halfway up"
+     },
+     {
+      "text": "the professional group",
+      "at": 22,
+      "meaning": "the part of society made up of doctors, lawyers and the like"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Third and fourth forms are halfway up a British school; doctors and lawyers belong to this part of society."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +991,38 @@
     "text": "A famous orchestra in addition to others",
     "enumeration": "4"
    },
-   "solution": "ALSO"
+   "solution": "ALSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in addition to others",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "famous orchestra",
+       "at": 2,
+       "gives": "LSO",
+       "note": "LSO is the London Symphony Orchestra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One well-known group of musicians joins several others.",
+     "definitionFit": "Both mean as well, or besides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -359,10 +1033,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "ADC disposed ta accommodate ambassador in pain",
+    "text": "ADC disposed to accommodate ambassador in pain",
     "enumeration": "5"
    },
-   "solution": "ACHED"
+   "solution": "ACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in pain",
+      "at": 39,
+      "note": "read it as a past-tense description: was in pain"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accommodate",
+       "at": 13,
+       "note": "to accommodate is to give room to, so something is taken inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposed",
+         "at": 4,
+         "note": "disposed can mean arranged, so letters are set in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ADC",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "ambassador",
+       "at": 28,
+       "gives": "HE",
+       "note": "an ambassador is styled HE, His or Her Excellency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A general's aide is willing to put up a suffering diplomat.",
+     "walkthrough": "'disposed' rearranges ADC as ACD, and 'to accommodate' puts HE inside. An ADC is an aide-de-camp, a general's assistant.",
+     "definitionFit": "Someone who was hurting all over was suffering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,7 +1103,41 @@
     "text": "Quite some stew resulting from disruption of mails",
     "enumeration": "5"
    },
-   "solution": "SALMI"
+   "solution": "SALMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite some stew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disruption of",
+       "at": 31,
+       "note": "disruption is the breaking up of normal order, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mails",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble with the post has left people in a state of agitation.",
+     "walkthrough": "The stew looks like worry over late letters, but it is a dish.",
+     "definitionFit": "It is a rich ragout of partly roasted game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stew"
+    }
+   }
   },
   {
    "number": 22,
@@ -390,7 +1151,28 @@
     "text": "Clear flat area of land",
     "enumeration": "5"
    },
-   "solution": "PLAIN"
+   "solution": "PLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear",
+      "at": 0,
+      "meaning": "obvious, easily seen or understood"
+     },
+     {
+      "text": "flat area of land",
+      "at": 6,
+      "meaning": "a broad level expanse, like Salisbury's or the Serengeti's"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The adjective means obvious; the noun is a level expanse of country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1186,34 @@
     "text": "Fare list",
     "enumeration": "4"
    },
-   "solution": "MENU"
+   "solution": "MENU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fare list",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fare list",
+       "at": 0,
+       "note": "fare is food here, not the price of a bus or taxi ride"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fare can mean food, and a restaurant's card sets out the dishes on offer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fare"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1227,41 @@
     "text": "Points-to silver as being the burglar's haul",
     "enumeration": "4"
    },
-   "solution": "SWAG"
+   "solution": "SWAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the burglar's haul",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Points",
+       "at": 0,
+       "gives": "SW",
+       "note": "S and W are two points of the compass, south and west"
+      },
+      {
+       "words": "silver",
+       "at": 10,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective identifies the stolen silverware as what the thief made off with.",
+     "definitionFit": "It is slang for stolen goods, the word on a cartoon thief's sack."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Points"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,7 +1275,47 @@
     "text": "Wound means military medal when about medically fit for service",
     "enumeration": "4"
    },
-   "solution": "MAIM"
+   "solution": "MAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when about",
+       "at": 27,
+       "note": "about can mean around, so one part surrounds the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "military medal",
+       "at": 12,
+       "gives": "MM",
+       "note": "MM is the Military Medal, a British army decoration"
+      },
+      {
+       "words": "medically fit for service",
+       "at": 38,
+       "gives": "AI",
+       "note": "A1 is the top grade of fitness for military service, its figure looking like an I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured soldier will be decorated once passed healthy by the doctors.",
+     "definitionFit": "Both verbs mean to injure someone seriously."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1339,45 @@
      }
     ]
    },
-   "solution": "HALFWAYIN"
+   "solution": "HALFWAYIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rest is out",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HALFWAYIN",
+     "indicators": [
+      {
+       "text": "Sounds, like",
+       "at": 0,
+       "note": "what something sounds like matters here, and not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "where coach, travellers rested",
+       "at": 14,
+       "gives": "HALFWAYINN",
+       "note": "stagecoach passengers broke their journey at a ..."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be an old roadside stop, yet nobody can get any sleep there.",
+     "walkthrough": "The stopping place has a second N, which 'Sounds, like' lets you drop. \"rest\" means the remainder, not repose.",
+     "definitionFit": "If one part of something has entered and the remaining part is still outside, it is at the midpoint of entering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1391,34 @@
     "text": "Large tree seed which it is painful to step on",
     "enumeration": "5"
    },
-   "solution": "ACORN"
+   "solution": "ACORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large tree seed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A CORN",
+     "parts": [
+      {
+       "words": "which it is painful to step on",
+       "at": 16,
+       "note": "a hard sore lump on the foot hurts when trodden on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Treading barefoot on a big nut from a tree hurts.",
+     "definitionFit": "The oak is a large tree and this nut is its seed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -490,7 +1438,32 @@
      }
     ]
    },
-   "solution": "DOINGWELL"
+   "solution": "DOINGWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfortably off to, a good start apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comfortably off to, a good start apparently",
+       "at": 0,
+       "note": "comfortably off suggests wealth, and off to a good start suggests early success: 'off' belongs to both"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone prospering financially is comfortably off, and someone succeeding so far is off to a good start."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1477,40 @@
     "text": "Gauge presented to the queen?",
     "enumeration": "5"
    },
-   "solution": "METER"
+   "solution": "METER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gauge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "presented to",
+       "at": 6,
+       "gives": "MET",
+       "note": "someone presented to a person has met them"
+      },
+      {
+       "words": "the queen",
+       "at": 19,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, Queen Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Her Majesty is given a measuring instrument as a gift.",
+     "definitionFit": "Both are instruments that measure and show a reading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
