@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 14-down, 26-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "PITCH",
    "1-down": "PACKDRILL",
@@ -48,8 +48,18 @@
    "25-across": "CHELA",
    "27-across": "SIMPLETON",
    "28-across": "SORTS"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "OVEREATEN",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,10 +70,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "So black an' area for overtaking?",
+    "text": "So black an area for overtaking?",
     "enumeration": "5"
    },
-   "solution": "PITCH"
+   "solution": "PITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So black",
+      "at": 0,
+      "meaning": "the first word in a stock compound for the deepest darkness"
+     },
+     {
+      "text": "an area for overtaking",
+      "at": 9,
+      "meaning": "in cricket, overs are sets of six balls, so this is the strip where overs are taken"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The night can be as dark as tar, and a cricket ground has a strip on which overs are bowled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overtaking"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +116,41 @@
      }
     ]
    },
-   "solution": "PACKDRILL"
+   "solution": "PACKDRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the punishment in force",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rugby forwards",
+       "at": 0,
+       "gives": "PACK",
+       "note": "in rugby, the forwards as a group are called the pack"
+      },
+      {
+       "words": "bore",
+       "at": 15,
+       "gives": "DRILL",
+       "note": "to bore a hole is to drill it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rugby players put up with a penalty currently being applied.",
+     "definitionFit": "Soldiers, members of an armed force, were punished by marching in full kit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +164,28 @@
     "text": "Kipling's East-West humorist",
     "enumeration": "5"
    },
-   "solution": "TWAIN"
+   "solution": "TWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling's East-West",
+      "at": 0,
+      "meaning": "in Kipling's ballad, East and West are the pair that shall never meet"
+     },
+     {
+      "text": "humorist",
+      "at": 20,
+      "meaning": "the American comic writer Mark, creator of Huckleberry Finn"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Kipling used this old word for two of East and West, and it is the pen-name of Samuel Clemens, the comic writer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -108,10 +196,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ambassador failed as missionary'?",
+    "text": "Ambassador failed as missionary?",
     "enumeration": "9"
    },
-   "solution": "HENDERSON"
+   "solution": "HENDERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ambassador failed as missionary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ambassador failed as missionary",
+       "at": 0,
+       "note": "a missionary here is a man on a mission: Britain's last envoy to Hitler's Berlin titled his memoir Failure of a Mission"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Nevile, British ambassador in Berlin from 1937 to 1939, wrote the memoir Failure of a Mission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "missionary"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +240,51 @@
     "text": "Mark needs bits of shade to get fish",
     "enumeration": "9"
    },
-   "solution": "BULLHEADS"
+   "solution": "BULLHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "BULL",
+       "note": "the centre of a target, the mark aimed at, is the bull"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bits of",
+         "at": 11,
+         "note": "something in bits has been broken up, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shade",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler called Mark needs a little shade before anything will bite.",
+     "definitionFit": "These are small, broad-headed freshwater creatures, also called miller's thumbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 4,
@@ -136,10 +295,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "Slow rail trip 'in the bush",
+    "text": "Slow rail trip in the bush",
     "enumeration": "7"
    },
-   "solution": "BRAMBLE"
+   "solution": "BRAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bush",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BR AMBLE",
+     "parts": [
+      {
+       "words": "Slow rail trip",
+       "at": 0,
+       "note": "British Rail, the old state railway, is shortened to two letters, and a slow trip is a stroll"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train crawls through the Australian outback.",
+     "walkthrough": "BR is British Rail, the former national railway, and its slow trip is an AMBLE.",
+     "definitionFit": "It is a prickly shrub that bears blackberries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bush"
+    }
+   }
   },
   {
    "number": 5,
@@ -153,7 +341,29 @@
     "text": "Incendiary vessel ?",
     "enumeration": "7"
    },
-   "solution": "LIGHTER"
+   "solution": "LIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incendiary",
+      "at": 0,
+      "meaning": "something that sets fire to things, such as a smoker's gadget"
+     },
+     {
+      "text": "vessel",
+      "at": 11,
+      "meaning": "a flat-bottomed barge for unloading ships"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A device that starts a flame and a barge that carries cargo to and from ships share this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,7 +377,34 @@
     "text": "Made hurriedly",
     "enumeration": "5"
    },
-   "solution": "HASTE"
+   "solution": "HASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made hurriedly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Made hurriedly",
+       "at": 0,
+       "note": "think what a person in a hurry is told to make, rather than how some object was put together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To make this is to hurry, so it is the thing one makes when rushing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Made"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +418,68 @@
     "text": "Distributes coal mixed in pieces of slate",
     "enumeration": "9"
    },
-   "solution": "ALLOCATES"
+   "solution": "ALLOCATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distributes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pieces of",
+         "at": 26,
+         "note": "something in pieces is broken up, so the letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slate",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 17,
+         "note": "mixed means stirred up, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coal",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merchant delivers fuel that is full of bits of stone.",
+     "walkthrough": "'in' puts LOCA (COAL 'mixed') inside ALTES (SLATE in 'pieces').",
+     "definitionFit": "Both mean shares out or assigns to different people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +493,48 @@
     "text": "A point on ring craft ?",
     "enumeration": "5"
    },
-   "solution": "SLOOP"
+   "solution": "SLOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craft",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down answer, on means sitting above, so one part comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      },
+      {
+       "words": "ring",
+       "at": 11,
+       "gives": "LOOP",
+       "note": "a loop is a ring-shaped curve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comment is offered about a boxer's skill.",
+     "definitionFit": "It is a sailing boat with one mast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +554,42 @@
      }
     ]
    },
-   "solution": "CHAINGANG"
+   "solution": "CHAINGANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the mountains",
+       "at": 13,
+       "gives": "CHAIN",
+       "note": "a range of mountains is a chain"
+      },
+      {
+       "words": "go for Scotsmen",
+       "at": 27,
+       "gives": "GANG",
+       "note": "gang is the Scots word for go, as in Burns's plans that 'gang aft agley'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Highland bandits are attacking the local men.",
+     "walkthrough": "'go for' looks like an attack; it is only how a Scot says 'go'.",
+     "definitionFit": "Convicts shackled together for outdoor labour are a group of lawbreakers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +603,47 @@
     "text": "Volley makes little girl five-love",
     "enumeration": "5"
    },
-   "solution": "SALVO"
+   "solution": "SALVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Volley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little girl",
+       "at": 13,
+       "gives": "SAL",
+       "note": "Sal is a short form of the girl's name Sally"
+      },
+      {
+       "words": "five",
+       "at": 25,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "love",
+       "at": 30,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, shown as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good tennis shot puts a young girl five games up.",
+     "definitionFit": "A simultaneous burst of gunfire goes by either name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Volley"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +657,28 @@
     "text": "Stupid compact?",
     "enumeration": "5"
    },
-   "solution": "DENSE"
+   "solution": "DENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid",
+      "at": 0,
+      "meaning": "slow to understand, thick"
+     },
+     {
+      "text": "compact",
+      "at": 7,
+      "meaning": "closely packed together, with little space between the parts"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A thick-headed person and a tightly packed substance share this description."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +692,50 @@
     "text": "Field's bloomer, getting things on board",
     "enumeration": "9"
    },
-   "solution": "BUTTERCUP"
+   "solution": "BUTTERCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field's bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 17,
+       "note": "acquiring something means the next part is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "things on board",
+       "at": 25,
+       "gives": "BUTTER",
+       "note": "board is a dining table, and butter is found on it"
+      },
+      {
+       "words": "things on board",
+       "at": 25,
+       "gives": "CUP",
+       "note": "a cup is another thing set on the dining table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Field makes a blunder while loading a ship.",
+     "walkthrough": "The board is the table laid for a meal, and the one phrase supplies two things found there.",
+     "definitionFit": "It is a yellow wild flower of meadows, so it blooms in a field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,6 +748,71 @@
    "clue": {
     "text": "Semi-riot about mine reversal causes deadlock",
     "enumeration": "7"
+   },
+   "solution": "IMPASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deadlock",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "riot",
+         "at": 5,
+         "note": "a riot is wild disorder, so letters are thrown into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Semi",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversal",
+         "at": 21,
+         "note": "a reversal is a turning back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mine",
+         "at": 16,
+         "gives": "SAP",
+         "note": "a sap is a tunnel dug under enemy lines, a kind of mine"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble over a setback at the colliery brings talks to a standstill.",
+     "walkthrough": "'about' puts PAS (SAP turned by 'reversal') inside IMSE, the anagram of SEMI signalled by 'riot'.",
+     "definitionFit": "Both are situations where no progress can be made."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -281,7 +824,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Futile fancy of expect ant youth — dear me, that's odd",
+    "text": "Futile fancy of expectant youth — dear me, that's odd!",
     "enumeration": "4-5",
     "separators": [
      {
@@ -290,7 +833,53 @@
      }
     ]
    },
-   "solution": "PIPEDREAM"
+   "solution": "PIPEDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Futile fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "expectant youth",
+       "at": 16,
+       "gives": "PIP",
+       "note": "Pip is the young hero of Dickens's Great Expectations"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that's odd",
+         "at": 43,
+         "note": "odd means strange or irregular, so the letters are in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dear me",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeful young person's idle notion strikes someone as peculiar.",
+     "walkthrough": "'that's odd' rearranges DEAR ME into EDREAM.",
+     "definitionFit": "It is a hope that cannot come true, named after the visions of opium smokers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "expectant"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +893,43 @@
     "text": "Allowances made concerning Jane's miss at Highbury",
     "enumeration": "7"
    },
-   "solution": "REBATES"
+   "solution": "REBATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allowances made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 16,
+       "gives": "RE",
+       "note": "re means about, as at the head of a business letter"
+      },
+      {
+       "words": "Jane's miss at Highbury",
+       "at": 27,
+       "gives": "BATES",
+       "note": "Miss Bates is the talkative spinster of Highbury, the village in Jane Austen's Emma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jane is forgiven for missing a goal at Arsenal's football ground.",
+     "walkthrough": "Highbury suggests the London ground where Arsenal played football; here it is Jane Austen's village in Emma.",
+     "definitionFit": "They are discounts or refunds, sums allowed off what is owed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "miss"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +943,36 @@
     "text": "Unlimited advice for the excessively jumpy",
     "enumeration": "9"
    },
-   "solution": "BOUNDLESS"
+   "solution": "BOUNDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlimited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BOUND LESS",
+     "parts": [
+      {
+       "words": "advice for the excessively jumpy",
+       "at": 10,
+       "note": "someone who leaps about too much might be told to do so not as often"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no end of counsel for nervous people.",
+     "definitionFit": "Something without any edges or borders goes on for ever."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jumpy"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +986,67 @@
     "text": "Jack takes fish on board for the birds.",
     "enumeration": "9"
    },
-   "solution": "STARLINGS"
+   "solution": "STARLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the birds",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on is used as in travelling on a ship, so what is carried goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 19,
+       "gives": "SS",
+       "note": "to be on board is to be in a ship, and SS is the abbreviation for steamship"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "takes",
+         "at": 5,
+         "note": "to take something is to have it alongside, so one part follows the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jack",
+         "at": 0,
+         "gives": "TAR",
+         "note": "a Jack is a sailor, and so is a tar"
+        },
+        {
+         "words": "fish",
+         "at": 11,
+         "gives": "LING",
+         "note": "a ling is a sea fish related to cod"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor carries scraps onto his ship to feed the gulls.",
+     "walkthrough": "'on' sets TAR, which 'takes' LING, within SS, the ship.",
+     "definitionFit": "They are a common dark, glossy species that gathers in huge flocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,10 +1057,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Battle of the Plate?. No, another sort'",
+    "text": "Battle of the Plate? No, another sort",
     "enumeration": "7"
    },
-   "solution": "LEPANTO"
+   "solution": "LEPANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "another sort",
+       "at": 25,
+       "note": "to sort again is to arrange differently, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plate",
+       "at": 14
+      },
+      {
+       "words": "No",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether the fight meant is the River Plate, and is told it is not.",
+     "walkthrough": "The Battle of the River Plate (1939) is a decoy.",
+     "definitionFit": "This was a sea fight of 1571 in which a Christian fleet defeated the Ottoman Turks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,6 +1112,35 @@
     "text": "Letters leaving the distant station?",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "OUTPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distant station",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT POST",
+     "parts": [
+      {
+       "words": "Letters leaving",
+       "at": 0,
+       "note": "letters are the mail, and mail that leaves is on its way away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mail is being sent off from a remote railway stop.",
+     "definitionFit": "It is a military or trading base far from the main one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "station"
+    }
    }
   },
   {
@@ -374,7 +1155,42 @@
     "text": "The old country is the quiet one",
     "enumeration": "7"
    },
-   "solution": "PRUSSIA"
+   "solution": "PRUSSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 23,
+       "gives": "P",
+       "note": "p, for piano, is the musical direction to play quietly"
+      },
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "RUSSIA",
+       "note": "one stands for a country here, and Russia is the one needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exile's homeland is a peaceful place.",
+     "walkthrough": "'one' repeats 'country': the solver has to find which country follows the quiet letter.",
+     "definitionFit": "It was the German state, centred on Berlin, that no longer exists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1204,48 @@
     "text": "River by back entrance",
     "enumeration": "7"
    },
-   "solution": "POSTERN"
+   "solution": "POSTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 6,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "PO",
+       "note": "the Po is a river in northern Italy"
+      },
+      {
+       "words": "back",
+       "at": 9,
+       "gives": "STERN",
+       "note": "the stern is the back of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stream runs past the rear door of a house.",
+     "definitionFit": "It is a small back door or gate, especially in a castle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 21,
@@ -399,10 +1256,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Writes′ about accountant and shows the result",
+    "text": "Writes about accountant and shows the result",
     "enumeration": "9"
    },
-   "solution": "INDICATES"
+   "solution": "INDICATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shows the result",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writes",
+       "at": 0,
+       "gives": "INDITES",
+       "note": "to indite is an old word for to write or compose"
+      },
+      {
+       "words": "accountant",
+       "at": 13,
+       "gives": "CA",
+       "note": "CA stands for chartered accountant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone publishes an article on a book-keeper.",
+     "definitionFit": "A meter or a scoreboard that does this points out or displays a reading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -416,7 +1314,57 @@
     "text": "Is carrying the can perhaps for old rulers",
     "enumeration": "5"
    },
-   "solution": "INCAS"
+   "solution": "INCAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old rulers",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 3,
+       "note": "carrying means holding, so one part has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 20,
+         "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes the blame on behalf of former kings.",
+     "walkthrough": "'carrying' puts NCA (CAN rearranged by 'perhaps') inside IS.",
+     "definitionFit": "They governed an empire in Peru before the Spanish conquest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 22,
@@ -430,7 +1378,35 @@
     "text": "Go slow ? Not on the water",
     "enumeration": "5"
    },
-   "solution": "CRAWL"
+   "solution": "CRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go slow ? Not on the water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go slow ? Not on the water",
+       "at": 0,
+       "note": "on land it means to move very slowly, but swimmers know it as the fastest stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Go slow' suggests an industrial protest; here it is simply moving at a low speed.",
+     "definitionFit": "Traffic doing this barely moves, yet in a pool it is the quickest way to swim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slow"
+    }
+   }
   },
   {
    "number": 23,
@@ -444,7 +1420,54 @@
     "text": "Many a peer turned funny",
     "enumeration": "5"
    },
-   "solution": "DROLL"
+   "solution": "DROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "funny",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 12,
+       "note": "turned means made to face the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Many",
+         "at": 0,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty, a large number"
+        },
+        {
+         "words": "a peer",
+         "at": 5,
+         "gives": "LORD",
+         "note": "a lord is a member of the British nobility, a peer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of noblemen became rather odd.",
+     "walkthrough": "'turned' reverses the whole of L plus LORD.",
+     "definitionFit": "Both describe something amusing in an odd or dry way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 24,
@@ -458,7 +1481,34 @@
     "text": "One such swimmer named in that Ark assembly",
     "enumeration": "5"
    },
-   "solution": "OTTER"
+   "solution": "OTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One such swimmer named in that Ark assembly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One such swimmer named in that Ark assembly",
+       "at": 0,
+       "note": "the letters of 'that Ark assembly' contain Tarka, the animal hero of Henry Williamson's novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name TARKA runs through 'thaT ARK Assembly'; the answer is the kind of animal Tarka is.",
+     "definitionFit": "Tarka, the river animal of Henry Williamson's 1927 novel, is one of this species."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "assembly"
+    }
+   }
   },
   {
    "number": 25,
@@ -472,7 +1522,39 @@
     "text": "Some, much-elated young Buddhist?",
     "enumeration": "5"
    },
-   "solution": "CHELA"
+   "solution": "CHELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "young Buddhist",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so just a run of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "much-elated",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few joyful youths have taken up an Eastern religion.",
+     "definitionFit": "It is the name for a novice or disciple of a religious teacher, like the hero of Kipling's Kim to his lama."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -483,10 +1565,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Having: lowered excess fare",
+    "text": "Having lowered excess fare",
     "enumeration": "9"
    },
-   "solution": "OVEREATEN"
+   "solution": "OVEREATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having lowered excess fare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having lowered excess fare",
+       "at": 0,
+       "note": "fare is food rather than a ticket price, and to lower it is to swallow it down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is a railway cutting a surcharge; 'lowered' is sent down the throat.",
+     "definitionFit": "Someone who has done this has put away too much food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
+   }
   },
   {
    "number": 27,
@@ -497,10 +1607,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "Poor Pirn's revealed the secret, the, fool",
+    "text": "Poor Pim's revealed the secret, the fool",
     "enumeration": "9"
    },
-   "solution": "SIMPLETON"
+   "solution": "SIMPLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fool",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "poor means in bad shape, so the letters need putting into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pim's",
+         "at": 5,
+         "gives": "PIMS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "revealed the secret",
+       "at": 11,
+       "gives": "LETON",
+       "note": "to let on is to give a secret away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unlucky Pim has foolishly told everyone what should have stayed private.",
+     "walkthrough": "'Poor' rearranges PIMS to give SIMP.",
+     "definitionFit": "Both are names for a silly or gullible person."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 28,
@@ -514,7 +1671,35 @@
     "text": "No one's well out of these ?",
     "enumeration": "5"
    },
-   "solution": "SORTS"
+   "solution": "SORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No one's well out of these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No one's well out of these",
+       "at": 0,
+       "note": "to be out of them is a set phrase for feeling slightly ill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Well out of' sounds like a lucky escape; here 'well' means healthy.",
+     "definitionFit": "The idiom 'out of' them means unwell, so nobody in that state is healthy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   }
  ]
 }
