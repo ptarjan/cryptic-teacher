@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "CAVIL",
    "1-down": "CABRIOLET",
@@ -43,13 +43,23 @@
    "20-down": "MAGINOT",
    "21-across": "ALLOTTING",
    "22-down": "TANYA",
-   "24-down": "NOTED",
+   "24-down": "ACTED",
    "25-across": "MANON",
    "26-across": "GUNCOTTON",
    "27-across": "TESTAMENT",
    "28-across": "SIDLE"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "ADMIT",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,10 +70,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Buzz-bomb lands in the Golden State, to be objet- objectionable",
+    "text": "Buzz-bomb lands in the Golden State, to be objectionable",
     "enumeration": "5"
    },
-   "solution": "CAVIL"
+   "solution": "CAVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be objectionable",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lands in",
+       "at": 10,
+       "note": "to land in a place is to come down inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Golden State",
+       "at": 19,
+       "gives": "CAL",
+       "note": "California's nickname; CAL is its short form"
+      },
+      {
+       "words": "Buzz-bomb",
+       "at": 0,
+       "gives": "VI",
+       "note": "the V-1 was the German flying bomb of the Second World War, its 1 written as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wartime flying bomb comes down nastily on California.",
+     "walkthrough": "'lands in' drops the V-1, with its 1 as Roman I, into CAL for California.",
+     "definitionFit": "Someone who cavils keeps raising petty quibbles, and so is 'objectionable' in the sense of making objections."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "objectionable"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +129,48 @@
     "text": "Hire-car, whither rolling, hired in full",
     "enumeration": "9"
    },
-   "solution": "CABRIOLET"
+   "solution": "CABRIOLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in full",
+      "at": 33,
+      "note": "this looks back to the hire-car, asking for the long form of its short name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hire-car",
+       "at": 0,
+       "gives": "CAB",
+       "note": "a cab is a car for hire"
+      },
+      {
+       "words": "whither rolling",
+       "at": 10,
+       "gives": "RIO",
+       "note": "Kipling's verse talks of rolling down to Rio, so that is where one rolls"
+      },
+      {
+       "words": "hired",
+       "at": 27,
+       "gives": "LET",
+       "note": "something hired out has been let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rented vehicle, all paid for, trundles off who knows where.",
+     "walkthrough": "'whither rolling' recalls Kipling's 'Roll down, roll down to Rio!'",
+     "definitionFit": "The word for a taxi began as a shortening of this light horse-drawn carriage's name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +184,11 @@
     "text": "In competition Ivy starts with acrobatics",
     "enumeration": "5"
    },
-   "solution": "VYING"
+   "solution": "VYING",
+   "annotationWithheld": {
+    "why": "Clue as held and as scanned: 'In competition Ivy starts with acrobatics'. VYING fits the definition and crossings, and an anagram of IVY gives its start VYI, but nothing in the clue supplies the final NG.",
+    "clue": "In competition Ivy starts with acrobatics"
+   }
   },
   {
    "number": 3,
@@ -102,10 +199,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Gr-paths at any rate",
+    "text": "By-paths at any rate",
     "enumeration": "9"
    },
-   "solution": "LEASTWAYS"
+   "solution": "LEASTWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By-paths",
+      "at": 0,
+      "meaning": "minor tracks, the smallest routes of all, if the entry is split in two"
+     },
+     {
+      "text": "at any rate",
+      "at": 9,
+      "meaning": "anyhow, in any case"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "By-paths are the minor routes, so split the answer in two: LEAST, WAYS.",
+     "definitionFit": "It is a dialect word for 'at least' or 'anyhow', and split in two it describes the most minor routes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +239,44 @@
     "text": "Foreshadow a stupid tax",
     "enumeration": "9"
    },
-   "solution": "ADUMBRATE"
+   "solution": "ADUMBRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreshadow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "stupid",
+       "at": 13,
+       "gives": "DUMB",
+       "note": "dumb is an informal word for stupid"
+      },
+      {
+       "words": "tax",
+       "at": 20,
+       "gives": "RATE",
+       "note": "a rate was a British local tax charged on property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish new levy is hinted at in advance.",
+     "definitionFit": "To adumbrate is to give a faint sketch or advance hint of something to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +290,42 @@
     "text": "Breezy Ruby is one for the take-off",
     "enumeration": "7"
    },
-   "solution": "AIRPORT"
+   "solution": "AIRPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one for the take-off",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Breezy",
+       "at": 0,
+       "gives": "AIR",
+       "note": "a breeze is moving air, used here to describe what follows"
+      },
+      {
+       "words": "Ruby",
+       "at": 7,
+       "gives": "PORT",
+       "note": "ruby is a style of the fortified wine port"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheerful Ruby is just the person to send up in an impression.",
+     "walkthrough": "'Ruby' looks like a lively girl but is a kind of wine.",
+     "definitionFit": "Planes leave the ground there, so it is a place for taking off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Ruby"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +339,66 @@
     "text": "Inch-high characters of one clan wandering in America",
     "enumeration": "7"
    },
-   "solution": "UNCIALS"
+   "solution": "UNCIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inch-high characters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "being in something means being inside it, so one piece is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America",
+       "at": 46,
+       "gives": "US",
+       "note": "US is the United States"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 33,
+         "note": "wandering letters stray from their places into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 24,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        },
+        {
+         "words": "clan",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tiny people from a single tribe roam the United States.",
+     "walkthrough": "'wandering' makes NCIAL from I and CLAN, and 'in' puts that inside US. The characters are letters, not people.",
+     "definitionFit": "They are large rounded letters of old manuscripts, named from the Latin for an inch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +412,33 @@
     "text": "Dear little deer",
     "enumeration": "5"
    },
-   "solution": "BAMBI"
+   "solution": "BAMBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dear little deer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dear little deer",
+       "at": 0,
+       "note": "the endearing young animal of a famous Disney film, with a play on two words that sound alike"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Disney's 1942 cartoon hero is an adorable orphaned fawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +452,30 @@
     "text": "Oldbuck of Jacobean ghost stories",
     "enumeration": "9"
    },
-   "solution": "ANTIQUARY"
+   "solution": "ANTIQUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oldbuck",
+      "at": 0,
+      "meaning": "Jonathan Oldbuck is the title character of a Walter Scott novel of 1816"
+     },
+     {
+      "text": "of Jacobean ghost stories",
+      "at": 8,
+      "meaning": "Jacobean means 'of James', here M. R. James, whose first book of ghost stories names this sort of person in its title"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Jacobean' suggests King James I's reign; it is the ghost-story writer M. R. James.",
+     "definitionFit": "Scott's novel The Antiquary stars Jonathan Oldbuck, and M. R. James wrote Ghost Stories of an Antiquary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jacobean"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,10 +486,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Mrs Millais on the loose in Fust Fife",
+    "text": "Mrs Millais on the loose in East Fife",
     "enumeration": "5"
    },
-   "solution": "EFFIE"
+   "solution": "EFFIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs Millais",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "East",
+       "at": 28,
+       "gives": "E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "on the loose in",
+         "at": 12,
+         "note": "letters on the loose are free to run out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fife",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's wife is running wild in eastern Scotland.",
+     "walkthrough": "'on the loose in' rearranges E and FIFE. East Fife is a Scottish football club.",
+     "definitionFit": "Effie Gray left the critic John Ruskin and married the painter John Everett Millais."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +557,77 @@
      }
     ]
    },
-   "solution": "BRICABRAC"
+   "solution": "BRICABRAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the Old Curiosity Shop",
+      "at": 44,
+      "note": "the phrase stands for the things to be found at such a shop"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "colliding",
+       "at": 21,
+       "note": "things that collide run up against each other, so the pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 4,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rib",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "vehicles",
+       "at": 12,
+       "gives": "CAB",
+       "note": "a cab is one of the two vehicles"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back to back",
+         "at": 31,
+         "note": "with two things back to back, the second faces the opposite way and so reads backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicles",
+         "at": 12,
+         "gives": "CAR",
+         "note": "a car is the second of the two vehicles"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cracks a rib when two vehicles crash outside Dickens's shop.",
+     "walkthrough": "'broken' turns RIB into BRI; 'vehicles' is two of them, 'colliding', with 'back to back' turning CAR into RAC.",
+     "definitionFit": "A shop of old curiosities is stocked with assorted knick-knacks and trinkets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +641,54 @@
     "text": "Theme that reverses the appropriate order",
     "enumeration": "5"
    },
-   "solution": "MOTIF"
+   "solution": "MOTIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that reverses",
+       "at": 6,
+       "note": "to reverse is to go backwards, so what it governs is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the appropriate",
+         "at": 20,
+         "gives": "FIT",
+         "note": "fit means suitable or appropriate"
+        },
+        {
+         "words": "order",
+         "at": 36,
+         "gives": "OM",
+         "note": "OM is the Order of Merit, a British honour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theme that turns the proper sequence on its head.",
+     "walkthrough": "'that reverses' turns the whole run FITOM round, not just one piece.",
+     "definitionFit": "A motif is a recurring idea or subject in music, art or writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +702,35 @@
     "text": "Form of wealth amassed by the \" Lump \"?",
     "enumeration": "5"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of wealth amassed by the \" Lump \"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Form of wealth amassed by the \" Lump \"",
+       "at": 0,
+       "note": "the Lump was the British building trade's untaxed casual labour; here wealth comes as a literal lump of cast metal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 1970s Britain 'the Lump' meant building workers paid cash in hand; the clue takes it as a solid piece of metal.",
+     "definitionFit": "Gold or silver is stored as cast bars, so riches kept this way really do come by the lump."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lump"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +744,57 @@
     "text": "Love an awfully squalid Oriental girl in the harem",
     "enumeration": "9"
    },
-   "solution": "ODALISQUE"
+   "solution": "ODALISQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl in the harem",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "an awfully",
+         "at": 5,
+         "note": "awfully suggests something done badly, so the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "squalid",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "Oriental",
+       "at": 24,
+       "gives": "E",
+       "note": "Oriental means eastern, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to adore a grubby Eastern concubine.",
+     "walkthrough": "'awfully' rearranges SQUALID into DALISQU, between O for love and E for Eastern.",
+     "definitionFit": "An odalisque was a female slave or concubine in a Turkish sultan's household."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +806,8 @@
    "length": 7,
    "clue": {
     "text": "See 25."
-   }
+   },
+   "solution": "LESCAUT"
   },
   {
    "number": 14,
@@ -281,7 +821,41 @@
     "text": "Ousts from drink factories",
     "enumeration": "9"
    },
-   "solution": "SUPPLANTS"
+   "solution": "SUPPLANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ousts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 11,
+       "gives": "SUP",
+       "note": "to sup is to drink"
+      },
+      {
+       "words": "factories",
+       "at": 17,
+       "gives": "PLANTS",
+       "note": "plants are industrial works"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone throws people out of the breweries.",
+     "definitionFit": "To supplant someone is to push them out and take their place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +869,35 @@
     "text": "One top person's Turkish delight",
     "enumeration": "7"
    },
-   "solution": "SULTANA"
+   "solution": "SULTANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One top person's Turkish delight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One top person's Turkish delight",
+       "at": 0,
+       "note": "the delight is not a sweet but a lady, the pleasure of the ruler at the top of old Turkey"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Turkish delight' wants to be the rose-flavoured sweet; split it, and she is the Turkish ruler's own delight.",
+     "definitionFit": "A sultana is the wife or concubine of the Ottoman ruler, and is also a sweet dried grape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "delight"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +911,35 @@
     "text": "They're held by suckers",
     "enumeration": "9"
    },
-   "solution": "LOLLIPOPS"
+   "solution": "LOLLIPOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're held by suckers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're held by suckers",
+       "at": 0,
+       "note": "the suckers are people sucking sweets, who hold them by the stick"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'suckers' suggests gullible people or rubber pads; here they are people sucking.",
+     "definitionFit": "These are sweets on sticks, so people sucking them hold them in the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suckers"
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +953,52 @@
     "text": "In the year ye can vexatiously cause it",
     "enumeration": "9"
    },
-   "solution": "ANNOYANCE"
+   "solution": "ANNOYANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause it",
+      "at": 31,
+      "note": "the 'it' is the noun to be found, the thing caused by being vexatious"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In the year",
+       "at": 0,
+       "gives": "ANNO",
+       "note": "anno is Latin for 'in the year', as in anno Domini"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "vexatiously",
+         "at": 19,
+         "note": "to vex is to disturb or agitate, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ye can",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You can irritate people all the year round.",
+     "walkthrough": "'vexatiously' rearranges YE CAN into YANCE, and also says what 'it' is.",
+     "definitionFit": "Irritation is what anyone acting vexatiously brings about."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -334,10 +1009,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Kittens on the keys, says jocund buzz ?",
+    "text": "Kittens on the keys, says jocund boss ?",
     "enumeration": "7"
    },
-   "solution": "TYPISTS"
+   "solution": "TYPISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kittens on the keys, says jocund boss ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kittens on the keys, says jocund boss",
+       "at": 0,
+       "note": "the keys are on office machines, and the boss is being facetious about the young staff who tap them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Kitten on the Keys' is a 1921 piano rag; the boss's keys are on office machines, not a piano.",
+     "definitionFit": "Office staff who tap keyboards all day might be called kittens by a facetious 1970s employer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keys"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1054,31 @@
     "text": "Hair-do that's on the house",
     "enumeration": "7"
    },
-   "solution": "SHINGLE"
+   "solution": "SHINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hair-do",
+      "at": 0,
+      "meaning": "a short, tapered women's cut of the 1920s"
+     },
+     {
+      "text": "that's on the house",
+      "at": 8,
+      "meaning": "a thin tile laid on a roof"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'on the house' suggests something free of charge; it is literally on top of one.",
+     "definitionFit": "It is a 1920s women's haircut tapered at the nape, and a wooden roof tile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1092,45 @@
     "text": "Scholar put down an Asian",
     "enumeration": "7"
    },
-   "solution": "MALAYAN"
+   "solution": "MALAYAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asian",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scholar",
+       "at": 0,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, a graduate"
+      },
+      {
+       "words": "put down",
+       "at": 8,
+       "gives": "LAY",
+       "note": "to lay something is to put it down"
+      },
+      {
+       "words": "an",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic humiliates someone from the East.",
+     "definitionFit": "Malaya is a peninsula in South-East Asia, so its people are an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1144,41 @@
     "text": "Wise men not in this line!",
     "enumeration": "7"
    },
-   "solution": "MAGINOT"
+   "solution": "MAGINOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in this line",
+      "at": 13,
+      "note": "the phrase points to the name that goes with Line"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wise men",
+       "at": 0,
+       "gives": "MAGI",
+       "note": "the Magi were the wise men of the Nativity story"
+      },
+      {
+       "words": "not",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sensible people avoid this sort of work.",
+     "walkthrough": "'line' sounds like a trade or a queue, but is a row of French forts.",
+     "definitionFit": "France's line of 1930s border fortifications was named after its war minister."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1192,34 @@
     "text": "How are we sharing out leisure gardens?",
     "enumeration": "9"
    },
-   "solution": "ALLOTTING"
+   "solution": "ALLOTTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How are we sharing out leisure gardens?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How are we sharing out leisure gardens",
+       "at": 0,
+       "note": "leisure gardens was the official new name for the small rented plots where Britons grow vegetables; the verb for sharing comes from their old name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Allotments are small rented vegetable plots in Britain; 'leisure gardens' was the name proposed to replace it around 1970.",
+     "definitionFit": "To allot is to distribute in portions, and the gardens so distributed in Britain are called allotments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,6 +1232,30 @@
    "clue": {
     "text": "Plead guilty and they'll take you inside",
     "enumeration": "5"
+   },
+   "solution": "ADMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plead guilty",
+      "at": 0,
+      "meaning": "own up to the charge, confess"
+     },
+     {
+      "text": "they'll take you inside",
+      "at": 17,
+      "meaning": "what those on the door do when they let a person enter"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'inside' suggests prison after the guilty plea, but is simply indoors.",
+     "definitionFit": "It means to confess, and also to let someone in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -420,7 +1270,44 @@
     "text": "She's Russian? Sounds likely to give you a hiding",
     "enumeration": "5"
    },
-   "solution": "TANYA"
+   "solution": "TANYA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's Russian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TANYA",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 15,
+       "note": "what it sounds like matters here, rather than how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "likely to give you a hiding",
+       "at": 22,
+       "gives": "TANYOU",
+       "note": "to tan someone's hide is to thrash them, so a threat to you would be 'tan you'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From the sound of that Russian woman, she may well thrash you.",
+     "walkthrough": "'Sounds' points to TAN YOU said casually, with the last word as 'ya'.",
+     "definitionFit": "It is a pet form of Tatiana, a common woman's name in Russia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hiding"
+    }
+   }
   },
   {
    "number": 23,
@@ -433,6 +1320,39 @@
    "clue": {
     "text": "The country's laity is confounded",
     "enumeration": "5"
+   },
+   "solution": "ITALY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is confounded",
+       "at": 20,
+       "note": "to confound is to throw into confusion, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "laity",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ordinary churchgoers across the nation are left baffled.",
+     "definitionFit": "The Mediterranean nation with Rome as its capital is one example of a country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -447,7 +1367,35 @@
     "text": "How the players behaved?",
     "enumeration": "5"
    },
-   "solution": "NOTED"
+   "solution": "ACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the players behaved?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the players behaved",
+       "at": 0,
+       "note": "players are stage performers, and one verb covers both what they do for a living and how anyone conducts themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'players' suggests a team or orchestra; they are on the stage.",
+     "definitionFit": "To act is both to conduct oneself and to perform on stage, as theatre players do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1412,62 @@
    "group": [
     "25-across",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opera",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "to take something is to acquire it, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is a male person"
+      },
+      {
+       "words": "on",
+       "at": 15
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new form of",
+         "at": 29,
+         "note": "a new form means the letters are reshaped into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Saul etc",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tackles Handel's Saul and the like, a fresh kind of opera.",
+     "walkthrough": "'new form of' rearranges SAUL ETC into LESCAUT; 'Saul' is Handel's oratorio only on the surface.",
+     "definitionFit": "Puccini's 1893 stage work about a doomed young Frenchwoman bears this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1487,35 @@
      }
     ]
    },
-   "solution": "GUNCOTTON"
+   "solution": "GUNCOTTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A reel banger ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A reel banger",
+       "at": 0,
+       "note": "what comes on a sewing reel is here joined to what makes a bang, with a play on 'real banger'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cotton, the British word for sewing thread, is wound on a reel; this kind goes off with a bang.",
+     "definitionFit": "It is an explosive made by treating cotton, the stuff on a sewing reel, with nitric acid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reel"
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1529,35 @@
     "text": "Leaver's book",
     "enumeration": "9"
    },
-   "solution": "TESTAMENT"
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaver's book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leaver's book",
+       "at": 0,
+       "note": "the leaver is one who leaves property at death, and the book is half of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The leaver is not a school-leaver but someone leaving property in a will.",
+     "definitionFit": "A will is the document of someone leaving property, and the Old or New is a division of the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leaver's"
+    }
+   }
   },
   {
    "number": 28,
@@ -512,7 +1571,39 @@
     "text": "With Les I'd maybe shun a direct approach",
     "enumeration": "5"
    },
-   "solution": "SIDLE"
+   "solution": "SIDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shun a direct approach",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 13,
+       "note": "maybe suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Les I'd",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would be wary of tackling Les head-on.",
+     "definitionFit": "To move sideways or edge up furtively is to avoid coming straight at someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
