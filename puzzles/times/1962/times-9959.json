@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "KINGPOST",
+   "2-down": "NAIRNE",
+   "3-down": "PATIALA",
+   "4-down": "STOCKBROKERS",
+   "5-across": "SPLASH",
+   "6-down": "PLAUDIT",
+   "7-down": "ABERDARE",
+   "8-down": "HALLMARK",
+   "9-across": "FRICTION",
+   "11-down": "COVEREDWAGON",
+   "12-across": "RANSACK",
+   "13-across": "OLDADAM",
+   "14-across": "HAIRRESTORER",
+   "15-down": "SWORDARM",
+   "16-down": "SCAMPERS",
+   "17-across": "WICKETKEEPER",
+   "18-down": "ECLOGUE",
+   "19-down": "ENLISTS",
+   "20-down": "ACCOST",
+   "21-down": "STANCE",
+   "22-across": "RAMBLER",
+   "23-across": "WILDCAT",
+   "24-across": "AVENGE",
+   "25-across": "EGGSPOON",
+   "26-across": "MISSEL",
+   "27-across": "ANISETTE"
+  },
+  "reopened": {
+   "10-across": "CABELL"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "RAMEAL",
+    "sure": 66,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +74,28 @@
     "text": "O.H.M.S. by beam?",
     "enumeration": "8"
    },
-   "solution": "KINGPOST"
+   "solution": "KINGPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O.H.M.S.",
+      "at": 0,
+      "meaning": "the initials stand for On His Majesty's Service, printed on official British mail, so this is royal correspondence"
+     },
+     {
+      "text": "beam",
+      "at": 12,
+      "meaning": "an upright roof timber rising from the tie-beam to the ridge"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Mail marked On His Majesty's Service is the monarch's letters, and the same word names an upright timber in a roof truss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +108,72 @@
    "clue": {
     "text": "They raise oak, nothing less, with conifers",
     "enumeration": "6"
+   },
+   "solution": "KAFIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raise",
+         "at": 5,
+         "note": "in a down clue, to raise letters is to write them upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "less",
+           "at": 24,
+           "note": "less means minus, so something is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "oak",
+           "at": 11,
+           "gives": "OAK",
+           "note": "taken as written"
+          },
+          {
+           "words": "nothing",
+           "at": 16,
+           "gives": "O",
+           "note": "nothing is zero, written as O"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "conifers",
+       "at": 35,
+       "gives": "FIRS",
+       "note": "firs are cone-bearing evergreen trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foresters grow only oaks among their evergreen trees.",
+     "walkthrough": "'less' takes O from OAK and 'raise' turns the remaining AK into KA. The definition is only a pronoun, standing for a people.",
+     "definitionFit": "A bare pronoun standing for a people: the Kafirs live in the Hindu Kush mountains of Afghanistan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raise"
+    }
    }
   },
   {
@@ -57,7 +188,57 @@
     "text": "Rain-storm in the north-east, Lady",
     "enumeration": "6"
    },
-   "solution": "NAIRNE"
+   "solution": "NAIRNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "north-east",
+       "at": 18,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "storm",
+         "at": 5,
+         "note": "a storm throws things about, so letters are tossed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rain",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather warning about downpours is addressed to a woman.",
+     "definitionFit": "Lady Nairne was the Scottish songwriter who wrote 'Charlie is my Darling'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +252,44 @@
     "text": "An Irishman and I in the manner of an Indian state",
     "enumeration": "7"
    },
-   "solution": "PATIALA"
+   "solution": "PATIALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Indian state",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An Irishman",
+       "at": 0,
+       "gives": "PAT",
+       "note": "Pat, short for Patrick, is the stock name for an Irishman"
+      },
+      {
+       "words": "I",
+       "at": 16
+      },
+      {
+       "words": "in the manner of",
+       "at": 18,
+       "gives": "ALA",
+       "note": "a la is French for in the style of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends behave like a government in India.",
+     "definitionFit": "It was a princely state in the Punjab, ruled by a maharajah."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +303,35 @@
     "text": "They should further their clients' interest",
     "enumeration": "12"
    },
-   "solution": "STOCKBROKERS"
+   "solution": "STOCKBROKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They should further their clients' interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They should further their clients' interest",
+       "at": 0,
+       "note": "interest is meant financially: these agents buy and sell investments for a return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Professionals ought to look after the people who hire them.",
+     "definitionFit": "They buy and sell shares for investors, whose financial interest they are paid to increase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +345,28 @@
     "text": "It's showy and. slightly weakening to a tot",
     "enumeration": "6"
    },
-   "solution": "SPLASH"
+   "solution": "SPLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's showy",
+      "at": 0,
+      "meaning": "a conspicuous or ostentatious display, as when someone makes a great impression"
+     },
+     {
+      "text": "slightly weakening to a tot",
+      "at": 16,
+      "meaning": "the small dash of soda or water that dilutes a measure of spirits"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An ostentatious display makes one, and so does the dash of soda added to a small whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +380,47 @@
     "text": "An archbishop sits in the back of the theatre and gives a hand",
     "enumeration": "7"
    },
-   "solution": "PLAUDIT"
+   "solution": "PLAUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hand",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "sits in",
+       "at": 14,
+       "note": "something that sits in another thing is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the back of the theatre",
+       "at": 22,
+       "gives": "PIT",
+       "note": "the pit was the cheap seating at the rear of the theatre's ground floor, behind the stalls"
+      },
+      {
+       "words": "An archbishop",
+       "at": 0,
+       "gives": "LAUD",
+       "note": "William Laud was Archbishop of Canterbury under Charles I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior clergyman in the cheap seats applauds the play.",
+     "definitionFit": "To give someone a hand is to applaud, so a hand is a round of applause."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +434,58 @@
     "text": "Top a Highland pine-not afraid to in Wales",
     "enumeration": "8"
    },
-   "solution": "ABERDARE"
+   "solution": "ABERDARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Wales",
+      "at": 34,
+      "note": "the definition says only where the place is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Top",
+         "at": 0,
+         "note": "to top something is to cut off its head, so the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a Highland pine",
+         "at": 4,
+         "gives": "CABER",
+         "note": "a caber is the pine trunk tossed at Highland Games in Scotland"
+        },
+        {
+         "gives": "C"
+        }
+       ]
+      },
+      {
+       "words": "not afraid to",
+       "at": 20,
+       "gives": "DARE",
+       "note": "if you dare do something, you are not afraid to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lop a Scottish tree, something the Welsh would boldly do.",
+     "walkthrough": "'Top' is a verb, so CABER loses its C to leave ABER.",
+     "definitionFit": "It is a town in the Cynon Valley in South Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Top"
+    }
+   }
   },
   {
    "number": 8,
@@ -141,7 +499,40 @@
     "text": "Could be a surname and Christian name engraved on silver",
     "enumeration": "8"
    },
-   "solution": "HALLMARK"
+   "solution": "HALLMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "engraved on silver",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Could be a surname",
+       "at": 0,
+       "gives": "HALL",
+       "note": "Hall is a common English family name"
+      },
+      {
+       "words": "Christian name",
+       "at": 23,
+       "gives": "MARK",
+       "note": "Mark is a man's first name, as of the Gospel writer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's full name is inscribed on a piece of tableware.",
+     "definitionFit": "It is the official stamp on British silver or gold that guarantees its purity."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -155,7 +546,35 @@
     "text": "Even oil can produce it internationally",
     "enumeration": "8"
    },
-   "solution": "FRICTION"
+   "solution": "FRICTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even oil can produce it internationally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even oil can produce it internationally",
+       "at": 0,
+       "note": "a lubricant normally prevents rubbing, yet rivalry over petroleum causes trouble between countries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The oil trade turns out goods that sell around the world.",
+     "definitionFit": "Oil reduces rubbing between surfaces, but quarrels over petroleum set nations at odds, which is the figurative sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "oil"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +607,35 @@
      }
     ]
    },
-   "solution": "COVEREDWAGON"
+   "solution": "COVEREDWAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was drawn tilted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was drawn tilted",
+       "at": 0,
+       "note": "drawn means pulled by animals, and a tilt is a canvas awning over a cart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's sketch came out at a slant.",
+     "definitionFit": "Horses or oxen drew the pioneers' vehicle, and its canvas top is called a tilt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tilted"
+    }
+   }
   },
   {
    "number": 12,
@@ -202,7 +649,40 @@
     "text": "Smuggled wine — search",
     "enumeration": "7"
    },
-   "solution": "RANSACK"
+   "solution": "RANSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "search",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Smuggled",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to run goods is to smuggle them, so the past tense is ran"
+      },
+      {
+       "words": "wine",
+       "at": 9,
+       "gives": "SACK",
+       "note": "sack is an old name for a dry white wine from Spain, Falstaff's favourite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customs officers hunt for contraband bottles.",
+     "definitionFit": "To go through a place thoroughly, turning everything over, is to hunt through it in this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -222,7 +702,33 @@
      }
     ]
    },
-   "solution": "OLDADAM"
+   "solution": "OLDADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Eden and Arden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In Eden and Arden",
+       "at": 0,
+       "note": "the first man lived in one place, and an aged servant of the same name goes to the other, the forest in Shakespeare's As You Like It"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tour of two idyllic pastoral places.",
+     "definitionFit": "Adam was the first man in Eden, and Orlando's aged servant Adam follows his master to the forest in As You Like It."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +748,35 @@
      }
     ]
    },
-   "solution": "HAIRRESTORER"
+   "solution": "HAIRRESTORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even if successful it would lead to another parting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even if successful it would lead to another parting",
+       "at": 0,
+       "note": "the parting is the line made by a comb, which a bald person would need again after effective treatment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reconciliation that works still ends with the couple separating again.",
+     "definitionFit": "A lotion that cures baldness gives its user something to comb, and so a new parting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parting"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +796,35 @@
      }
     ]
    },
-   "solution": "SWORDARM"
+   "solution": "SWORDARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could employ the strike weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could employ the strike weapon",
+       "at": 0,
+       "note": "not industrial action: the striking is a blow with a blade, and what wields it is a limb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade union might call its members out.",
+     "definitionFit": "The limb a fencer or soldier fights with is what wields the blade and strikes the blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +838,35 @@
     "text": "Runs, with caravanners as trailers?",
     "enumeration": "8"
    },
-   "solution": "SCAMPERS"
+   "solution": "SCAMPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runs, with caravanners as trailers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Runs, with caravanners as trailers?",
+       "at": 0,
+       "note": "a verb for running about, and all its letters but the first name holidaymakers on a site, who therefore trail along behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drives along towing a line of caravans.",
+     "definitionFit": "To run with quick light steps is to do this, and the word's tail names people on a caravan holiday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trailers"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +886,35 @@
      }
     ]
    },
-   "solution": "WICKETKEEPER"
+   "solution": "WICKETKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a case of bye-bye if he doesn't keep awake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a case of bye-bye if he doesn't keep awake",
+       "at": 0,
+       "note": "a bye in cricket is a run scored when the ball passes the batsman and the fielder behind him fails to stop it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drowsy man nods off and goes to bye-byes.",
+     "definitionFit": "In cricket he stands behind the stumps, and byes are the runs conceded when he lets the ball past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bye-bye"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +928,35 @@
     "text": "Read this to become versed in rural life",
     "enumeration": "7"
    },
-   "solution": "ECLOGUE"
+   "solution": "ECLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Read this to become versed in rural life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Read this to become versed in rural life",
+       "at": 0,
+       "note": "versed is a pun on poetry: the reading matter is a pastoral poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handbook teaches newcomers about the countryside.",
+     "definitionFit": "A short pastoral poem, such as Virgil's, presents country life in verse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "versed"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +970,35 @@
     "text": "Adopts the regular life ?",
     "enumeration": "7"
    },
-   "solution": "ENLISTS"
+   "solution": "ENLISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adopts the regular life ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adopts the regular life",
+       "at": 0,
+       "note": "a regular is a full-time professional soldier, so the new life is an army one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone settles into steady and orderly habits.",
+     "definitionFit": "Regulars are professional soldiers, so someone taking up their life joins the army."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "regular"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1013,43 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ACCOST"
+   "solution": "ACCOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a how d'ye do!",
+      "at": 18,
+      "note": "how d'ye do is a greeting, and the answer, usually a verb, is also an old noun for one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "account",
+       "at": 8,
+       "gives": "AC",
+       "note": "AC is the usual abbreviation for account in banking"
+      },
+      {
+       "words": "Expense",
+       "at": 0,
+       "gives": "COST",
+       "note": "an expense is a cost, money laid out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is appalled at the mess made of a claim for expenses.",
+     "definitionFit": "'How d'ye do' is a greeting, and to approach and greet someone is this; the noun is an old one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "how"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,7 +1063,39 @@
     "text": "Can set in position",
     "enumeration": "6"
    },
-   "solution": "STANCE"
+   "solution": "STANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "position",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in suggests being put into a new form, a loose sign that letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can set",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tin has been placed where it belongs.",
+     "definitionFit": "The way a person stands, or the attitude taken on an issue, is their posture or viewpoint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -367,7 +1109,28 @@
     "text": "Rose and he went far",
     "enumeration": "7"
    },
-   "solution": "RAMBLER"
+   "solution": "RAMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rose",
+      "at": 0,
+      "meaning": "a kind of climbing garden rose"
+     },
+     {
+      "text": "he went far",
+      "at": 9,
+      "meaning": "a walker who roams a long way over the countryside"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a climbing variety of rose, and also a keen walker who covers long distances."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -381,7 +1144,30 @@
     "text": "Reckless rather than pettish",
     "enumeration": "7"
    },
-   "solution": "WILDCAT"
+   "solution": "WILDCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckless",
+      "at": 0,
+      "meaning": "rash or unsound, as of a risky business venture"
+     },
+     {
+      "text": "rather than pettish",
+      "at": 9,
+      "meaning": "an untamed animal as opposed to the domestic pet"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rash business scheme is described this way, and the untamed animal is the opposite of a household pet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pettish"
+    }
+   }
   },
   {
    "number": 24,
@@ -395,7 +1181,47 @@
     "text": "Not too venerable in years to requite",
     "enumeration": "6"
    },
-   "solution": "AVENGE"
+   "solution": "AVENGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "requite",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "years",
+       "at": 21,
+       "gives": "AGE",
+       "note": "a person's years are their age"
+      },
+      {
+       "words": "Not too venerable",
+       "at": 0,
+       "gives": "VEN",
+       "note": "Ven is the shortened form of Venerable, an archdeacon's title, so it is less than the full word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is still young enough to pay back a wrong.",
+     "definitionFit": "To pay back a wrong, taking revenge for it, is what both verbs mean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -415,7 +1241,43 @@
      }
     ]
    },
-   "solution": "EGGSPOON"
+   "solution": "EGGSPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Humpty Dumpty's love life ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Humpty Dumpty's",
+       "at": 0,
+       "gives": "EGG",
+       "note": "the nursery-rhyme figure who fell off a wall is an egg"
+      },
+      {
+       "words": "love life",
+       "at": 16,
+       "gives": "SPOON",
+       "note": "to spoon is old slang for kissing and cuddling"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Gossip about the romances of a nursery-rhyme character.",
+     "definitionFit": "Humpty is the nursery-rhyme egg and to spoon is to kiss and cuddle, so the breakfast utensil reads as his courtship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 26,
@@ -429,7 +1291,35 @@
     "text": "Perhaps Edith Lavinia Thrush, spinster",
     "enumeration": "6"
    },
-   "solution": "MISSEL"
+   "solution": "MISSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps Edith Lavinia Thrush, spinster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps Edith Lavinia Thrush, spinster",
+       "at": 0,
+       "note": "put an unmarried woman's title and her two initials before her surname, and a kind of bird is named"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried woman's name as it might appear in a legal document.",
+     "definitionFit": "With her title and initials, she becomes the mistle thrush, whose name is also spelt this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Thrush"
+    }
+   }
   },
   {
    "number": 27,
@@ -443,7 +1333,58 @@
     "text": "Drink before about one lot of games",
     "enumeration": "8"
    },
-   "solution": "ANISETTE"
+   "solution": "ANISETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 6,
+       "gives": "ANTE",
+       "note": "ante is Latin for before, used as a prefix"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "lot of games",
+         "at": 23,
+         "gives": "SET",
+         "note": "a set in tennis is made up of several games"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have some refreshment ahead of a session of tennis.",
+     "definitionFit": "It is a liqueur flavoured with aniseed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
