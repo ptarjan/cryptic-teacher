@@ -16,8 +16,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "MOORED",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CHINA",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SCORCHER",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "WAYOUT",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +58,54 @@
    "clue": {
     "text": "Retired European politician, penniless in Welsh town",
     "enumeration": "8"
+   },
+   "solution": "PEMBROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh town",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Retired",
+         "at": 0,
+         "note": "retired can mean withdrawn or gone back, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "European politician",
+         "at": 8,
+         "gives": "MEP",
+         "note": "an MEP is a Member of the European Parliament"
+        }
+       ]
+      },
+      {
+       "words": "penniless",
+       "at": 29,
+       "gives": "BROKE",
+       "note": "penniless means broke, having no money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former politician has fallen on hard times in Wales.",
+     "walkthrough": "'Retired' seems to describe a politician out of office, but it turns MEP into PEM.",
+     "definitionFit": "A historic castle town in the south-west of Wales, birthplace of Henry VII."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Retired"
+    }
    }
   },
   {
@@ -43,6 +119,41 @@
    "clue": {
     "text": "Aperitif must be part of repast, I submit",
     "enumeration": "6"
+   },
+   "solution": "PASTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aperitif",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "must be part of",
+       "at": 9,
+       "note": "being part of something means forming a section of it, so a run of letters is taken from the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "repast, I submit",
+       "at": 25,
+       "gives": "PASTIS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that a meal should include a drink beforehand.",
+     "walkthrough": "'Must be' belongs with 'part of' as the indicator, because the definition is just the noun 'Aperitif'.",
+     "definitionFit": "An aniseed-flavoured French spirit, such as Ricard, drunk before a meal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +167,31 @@
    "clue": {
     "text": "Partner of Cook P., unable to put to sea?",
     "enumeration": "6"
+   },
+   "solution": "MOORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partner of Cook P.",
+      "at": 0,
+      "meaning": "Peter Cook's comedy partner was Dudley, listed likewise with the surname first and then the initial"
+     },
+     {
+      "text": "unable to put to sea?",
+      "at": 20,
+      "meaning": "a boat tied up at a quay cannot sail"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Peter Cook and Dudley Moore were a British comedy duo. 'Cook P.' gives surname then initial, so the partner is 'Moore D.'; Captain Cook the sailor is a distraction.",
+     "definitionFit": "Peter Cook's fellow comedian, listed surname first, is Moore D.; a vessel secured by ropes cannot sail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cook"
+    }
    }
   },
   {
@@ -69,6 +205,46 @@
    "clue": {
     "text": "Trustworthy person selling posh item of furniture",
     "enumeration": "9"
+   },
+   "solution": "REPUTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trustworthy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "person selling",
+       "at": 12,
+       "gives": "REP",
+       "note": "a rep is a sales representative"
+      },
+      {
+       "words": "posh",
+       "at": 27,
+       "gives": "U",
+       "note": "U means upper-class, in the British U and non-U labels for social manners"
+      },
+      {
+       "words": "item of furniture",
+       "at": 32,
+       "gives": "TABLE",
+       "note": "a table is an item of furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest dealer is offering a smart sofa or sideboard.",
+     "definitionFit": "A firm with a good name is one that customers can rely on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -82,6 +258,43 @@
    "clue": {
     "text": "Sounds like vulgar fabric is used for small room of house",
     "enumeration": "11"
+   },
+   "solution": "KITCHENETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small room of house",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KITCHENETTE",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like says something is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vulgar fabric",
+       "at": 12,
+       "gives": "KITSCHNET",
+       "note": "kitsch means vulgar or tasteless, and net is an open-meshed fabric"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tasteless material has apparently been chosen to decorate a little room.",
+     "walkthrough": "'Sounds like' has the two words KITSCH and NET run together by ear; the likeness is approximate.",
+     "definitionFit": "A little cooking area, especially in a flat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -95,6 +308,40 @@
    "clue": {
     "text": "Son's nurse, a terrifying sort",
     "enumeration": "6"
+   },
+   "solution": "SCARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a terrifying sort",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Son's",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the genealogical abbreviation for son"
+      },
+      {
+       "words": "nurse",
+       "at": 6,
+       "gives": "CARER",
+       "note": "a nurse is a carer, one who looks after the sick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is looked after by a fearsome nurse.",
+     "definitionFit": "Someone who frightens other people is terrifying by nature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -108,6 +355,29 @@
    "clue": {
     "text": "Friend from distant country",
     "enumeration": "5"
+   },
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friend",
+      "at": 0,
+      "meaning": "a mate, in Cockney rhyming slang: the word for a plate, which rhymes with mate"
+     },
+     {
+      "text": "distant country",
+      "at": 12,
+      "meaning": "a nation in the Far East, a long way from Britain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Cockney rhyming slang replaces 'mate' with 'china plate', and then drops the plate.",
+     "definitionFit": "Cockneys call a mate their china, from china plate; the Asian nation is far from Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -121,6 +391,44 @@
    "clue": {
     "text": "Lively dance, first to be cut from Broadway musical",
     "enumeration": "8"
+   },
+   "solution": "RIGADOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "first to be cut from",
+       "at": 14,
+       "note": "the first being cut means the opening letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Broadway musical",
+       "at": 35,
+       "gives": "BRIGADOON",
+       "note": "Brigadoon is the 1947 Lerner and Loewe musical about a magical Scottish village"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An energetic number is the first thing dropped from a New York show.",
+     "definitionFit": "A jaunty old Provençal step for couples, with a hop in it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -140,6 +448,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "International movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "communist",
+       "at": 31,
+       "gives": "RED",
+       "note": "a red is a communist, from the colour of the flag"
+      },
+      {
+       "words": "vote",
+       "at": 41,
+       "gives": "CROSS",
+       "note": "a cross is the mark a British voter puts on the ballot paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worldwide campaign wins the support of the far left.",
+     "definitionFit": "A humanitarian organisation, founded in Geneva, that gives aid across the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,6 +501,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOTPUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "athletic events",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means surrounding, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cries",
+       "at": 0,
+       "gives": "SHOUTS",
+       "note": "cries means shouts, as a verb or a noun"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 12,
+         "note": "turning means changing direction, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "point",
+         "at": 20,
+         "gives": "PT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spectators yell as a race reaches its decisive moment.",
+     "walkthrough": "'Turning point' looks like one phrase but splits: 'turning' makes PT into TP, and 'about' puts SHOUTS round it.",
+     "definitionFit": "Field competitions in which a heavy metal ball is thrown as far as possible."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -172,6 +568,61 @@
    "clue": {
     "text": "Able to fly back, for example, in gale?",
     "enumeration": "6"
+   },
+   "solution": "WINGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Able to fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gale",
+       "at": 34,
+       "gives": "WIND",
+       "note": "a gale is a strong wind"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "back means in the opposite direction, so something is read in reverse order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 18,
+         "gives": "EG",
+         "note": "EG is short for exempli gratia, Latin for for example"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller wonders whether a return flight is possible in stormy weather.",
+     "walkthrough": "'Fly back' must be split: 'back' turns EG into GE, and 'in' places that inside WIND.",
+     "definitionFit": "A creature with feathered or membranous limbs can take to the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -185,6 +636,60 @@
    "clue": {
     "text": "Unskilled writer disoriented, overwhelmed by modern technology",
     "enumeration": "5"
+   },
+   "solution": "INEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unskilled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "overwhelmed by",
+       "at": 30,
+       "note": "overwhelmed means engulfed, so one piece is swallowed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "modern technology",
+       "at": 45,
+       "gives": "IT",
+       "note": "IT is information technology, the world of computers"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disoriented",
+         "at": 17,
+         "note": "disoriented means having lost its bearings, so letters come out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 10,
+         "gives": "PEN",
+         "note": "a pen is a thing that writes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist with no training is baffled by computers.",
+     "walkthrough": "'Disoriented' makes PEN into NEP, and 'overwhelmed by' has IT swallow it.",
+     "definitionFit": "A clumsy or incompetent worker lacks the necessary ability."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -198,6 +703,43 @@
    "clue": {
     "text": "Dutchman confused Harold with Len",
     "enumeration": "9"
+   },
+   "solution": "HOLLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dutchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 9,
+       "note": "confused means muddled, so letters are mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Harold",
+       "at": 18
+      },
+      {
+       "words": "Len",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Amsterdam could not tell two Englishmen apart.",
+     "definitionFit": "A native of the Netherlands, named after its best-known provinces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -221,6 +763,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIFEONEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "TV documentary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 15,
+       "note": "broadcast originally meant scattered, like seed, so letters are strewn into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the real info",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television programme revealed the true facts.",
+     "walkthrough": "'Broadcast' seems to be about transmission, but it is the anagram signal.",
+     "definitionFit": "David Attenborough's 1979 BBC natural history series about evolution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -234,6 +811,59 @@
    "clue": {
     "text": "Some supporters complain about new players",
     "enumeration": "11"
+   },
+   "solution": "BENEFACTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some supporters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 25,
+         "note": "about means surrounding, so one piece goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "complain",
+         "at": 16,
+         "gives": "BEEF",
+         "note": "to beef is slang for to complain"
+        },
+        {
+         "words": "new",
+         "at": 31,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "players",
+       "at": 35,
+       "gives": "ACTORS",
+       "note": "players are actors, people who perform plays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few football fans grumble about the club's latest signings.",
+     "walkthrough": "'Supporters' and 'players' suggest football, but these supporters give money and the players are on stage. 'About' puts BEEF round N.",
+     "definitionFit": "People who give money to a cause are one kind of backer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -247,6 +877,59 @@
    "clue": {
     "text": "Reprimand one blocking actors' exit",
     "enumeration": "9"
+   },
+   "solution": "CASTIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reprimand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "blocking",
+       "at": 14,
+       "note": "blocking means obstructing the middle, so one piece sits within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "actors'",
+         "at": 23,
+         "gives": "CAST",
+         "note": "the actors in a play are its cast"
+        },
+        {
+         "words": "exit",
+         "at": 31,
+         "gives": "GATE",
+         "note": "a gate can be an exit, a way out"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone standing in the way of departing performers deserves a telling-off.",
+     "walkthrough": "'Blocking' puts I in the gap between CAST and GATE.",
+     "definitionFit": "Both verbs mean to tell somebody off severely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -260,6 +943,29 @@
    "clue": {
     "text": "Something remarkable, such as a blowtorch?",
     "enumeration": "8"
+   },
+   "solution": "SCORCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something remarkable",
+      "at": 0,
+      "meaning": "informally, an outstanding thing, such as a brilliant goal in football"
+     },
+     {
+      "text": "such as a blowtorch?",
+      "at": 22,
+      "meaning": "a tool whose flame burns the surface it touches"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A stunning goal or shot is called this informally; a blowtorch literally singes things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -273,6 +979,43 @@
    "clue": {
     "text": "Reportedly, woman outwitted a dangerous snake",
     "enumeration": "8"
+   },
+   "solution": "ANACONDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dangerous snake",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANACONDA",
+     "indicators": [
+      {
+       "text": "Reportedly",
+       "at": 0,
+       "note": "reportedly means as told by people, so something is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman outwitted a",
+       "at": 12,
+       "gives": "ANNACONNEDA",
+       "note": "the woman is Anna, outwitted is conned, and then a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News comes of a woman who got the better of a deadly reptile.",
+     "walkthrough": "'Reportedly' has ANNA, CONNED and A said in a row; the clue's 'a' is part of the sound.",
+     "definitionFit": "A huge South American constrictor that crushes its prey."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -286,6 +1029,11 @@
    "clue": {
     "text": "put in debtor's notes",
     "enumeration": "11"
+   },
+   "solution": "CONTENTIOUS",
+   "annotationWithheld": {
+    "why": "Clue held as \"put in debtor's notes\" is cut short at the start: CONTENT + IOUS (debtor's notes) is plain, but the definition of CONTENTIOUS and probably a word before 'put in' are missing.",
+    "clue": "put in debtor's notes"
    }
   },
   {
@@ -305,6 +1053,28 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WAYOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amazing",
+      "at": 0,
+      "meaning": "hippy slang for wonderfully unusual or excellent"
+     },
+     {
+      "text": "route away from town",
+      "at": 8,
+      "meaning": "a road that a driver leaving would take"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hippies used it for anything astonishing or unconventional; literally it is a road for leaving by."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -318,6 +1088,49 @@
    "clue": {
     "text": "Divulge information about unknown part of East London",
     "enumeration": "6"
+   },
+   "solution": "LEYTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of East London",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about means surrounding, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Divulge information",
+       "at": 0,
+       "gives": "LETON",
+       "note": "to let on is to reveal a secret"
+      },
+      {
+       "words": "unknown",
+       "at": 26,
+       "gives": "Y",
+       "note": "Y is an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reveals facts about an obscure corner of the capital.",
+     "walkthrough": "'About' looks like 'concerning', but it wraps LET ON round Y.",
+     "definitionFit": "A district near Stratford, home of the football club known as Orient."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -331,6 +1144,41 @@
    "clue": {
     "text": "Having split up once, never get back together",
     "enumeration": "9"
+   },
+   "solution": "RECONVENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get back together",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Having split up",
+       "at": 0,
+       "note": "having split up means broken apart, so letters are separated and put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once, never",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once a couple have parted, they should not try again.",
+     "walkthrough": "'Never get back together' reads as advice, but 'never' belongs with 'once' as letters to rearrange.",
+     "definitionFit": "When a meeting or committee assembles again after a break."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "never"
+    }
    }
   },
   {
@@ -344,6 +1192,39 @@
    "clue": {
     "text": "One is somehow creating a din",
     "enumeration": "5"
+   },
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a din",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 7,
+       "note": "somehow means in one way or another, so letters can fall in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is managing to make a racket.",
+     "definitionFit": "A loud, unpleasant sound or racket."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -357,6 +1238,38 @@
    "clue": {
     "text": "I measure cross",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cross",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "measure",
+       "at": 2,
+       "gives": "RATE",
+       "note": "to rate something is to measure or assess it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe somebody who is angry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -376,6 +1289,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HANGIN",
+   "annotationWithheld": {
+    "why": "Clue held as \"Persist, administering capital punishment\": the second half gives HANGING, and nothing in the clue removes its final G to leave HANG IN, so a word (such as an 'endlessly') appears to be missing.",
+    "clue": "Persist, administering capital punishment"
    }
   },
   {
@@ -395,6 +1313,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BREAKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "holiday",
+       "at": 15,
+       "gives": "BREAK",
+       "note": "a break is a holiday, time away from work"
+      },
+      {
+       "words": "abroad",
+       "at": 23,
+       "gives": "OUT",
+       "note": "abroad can mean out, away from home or in the open"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boards a plane for a vacation overseas.",
+     "walkthrough": "The surface suggests an aeroplane, but this flight is an escape.",
+     "definitionFit": "Prisoners who escape from jail flee, the other sense of flight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -408,6 +1362,39 @@
    "clue": {
     "text": "Somewhat pro-American type without fixed position",
     "enumeration": "6"
+   },
+   "solution": "ROAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type without fixed position",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Somewhat",
+       "at": 0,
+       "note": "somewhat means to some extent, so only part of the text is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pro-American",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political waverer leans a little towards the United States.",
+     "definitionFit": "A wanderer is a person who never settles in one place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -421,6 +1408,39 @@
    "clue": {
     "text": "Hear tent in a storm is put at risk",
     "enumeration": "8"
+   },
+   "solution": "THREATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put at risk",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a storm",
+       "at": 10,
+       "note": "in a storm means tossed about, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hear tent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers learn that wild weather has endangered their shelter.",
+     "definitionFit": "To endanger: a species whose survival is menaced by hunting, say."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
