@@ -80,5 +80,49 @@ held = {"preamble": "Held by hand.", "entries": []}
 cp.apply(held, cols, readers, WIN)
 check("held preamble stands", held["preamble"] == "Held by hand.", held)
 
+# 6. a note printed over both clue columns, the ACROSS heading centred in the left one (FT No 7,062, 13 October 1989, Gale
+#    HS2305803612: "The ten starred clues have no definitions but their solutions are all of a kind."; the clues print the star
+#    before the number). An advertisement's figures stand at the window's left edge, the second column's first clue beside the heading.
+AD = [(2430, 3722, 2449, 3746, "15"), (2430, 3788, 2449, 3814, "15"), (2380, 3965, 2463, 3992, "h Merchant")]
+E7 = [(2507, 3713, 3239, 3742, "The ten starred clues have no definitions but their solutions are"),
+      (2510, 3740, 2659, 3763, "all of a kind."),
+      (2919, 3769, 3231, 3802, "4 Satisfied with bearing"),
+      (2535, 3794, 2860, 3826, "*1 Swallowing some meat raw"),
+      (2941, 3795, 3167, 3825, "inserted in fitting (4)"),
+      (2570, 3821, 2858, 3846, "after midnight, are bad"),
+      (2906, 3819, 3228, 3849, "*5 Free boy comes round daily"),
+      (2536, 3867, 2859, 3894, "10 Scene in assembly causes"),
+      (2524, 3912, 2859, 3941, "*11 Permit to enter French")] + AD
+H7 = (3775, 3798, 2638, 2729, "ACROSS")
+C7 = [(2507, 3713, 3239, 3742, "The ten starred clues have no definitions but their solutions are"),
+      (2510, 3740, 2659, 3763, "all ofa kind.")] + E7[2:]
+# Tesseract: one box per word, tight to the letters (the heading stands 15 px under the note's last line)
+T7 = []
+for (x0, y0, x1, y1, t) in E7[:2]:
+    ws = t.split()
+    step = (x1 - x0) / len(ws)
+    T7 += [(int(x0 + i * step), y0 + 3, int(x0 + (i + 1) * step - 8), y1 - 1, w) for i, w in enumerate(ws)]
+T7 += [(2639, 3778, 2727, 3795, "ACROSS"), (2948, 3777, 3046, 3796, "Satisfied"), (2539, 3800, 2559, 3818, "*1"),
+       (2571, 3800, 2690, 3822, "Swallowing"), (2536, 3868, 2556, 3886, "10"), (2570, 3868, 2650, 3890, "Scene"),
+       (2524, 3912, 2548, 3930, "*11"), (2560, 3912, 2650, 3935, "Permit")] + AD
+WIN7 = [(2380, 3260, 3260, 2965)]
+over = {"en5": (E7, [[H7]]), "ch": (C7, [[H7]]), "times": (T7, [[H7]])}
+want = "The ten starred clues have no definitions but their solutions are all of a kind."
+check("note over both columns, heading centred", cp.preamble(over, WIN7) == want, cp.preamble(over, WIN7))
+check("clue block's left edge ignores the advertisement's figures", cp.clue_left(E7, H7, 27) == 2524, cp.clue_left(E7, H7, 27))
+# the same page without the note, and with the note shifted off the clues' left edge: nothing filed
+no_note = {k: ([w for w in v[0] if w[1] >= 3769], v[1]) for k, v in over.items()}
+check("no note, none filed", cp.preamble(no_note, WIN7) is None, cp.preamble(no_note, WIN7))
+shifted = {k: ([(w[0] + 300, *w[1:]) if w[1] < 3769 else w for w in v[0]], v[1]) for k, v in over.items()}
+check("a line not flush with the clues is no note", cp.preamble(shifted, WIN7) is None, cp.preamble(shifted, WIN7))
+beside_col = {k: (v[0] + [(2919, 3716, 3200, 3742, "18 Othello, the attraction")], v[1]) for k, v in over.items()}
+check("a clue column level with the lines: no note", cp.preamble(beside_col, WIN7) is None, cp.preamble(beside_col, WIN7))
+
+# 7. the star before the number ("*1 Swallowing") goes back too, where two readers read it
+col7 = [[H7, (3794, 3826, 2535, 2860, "*1 Swallowing some meat raw"), (3912, 3941, 2524, 2859, "*11 Permit to enter French"),
+         (3867, 3894, 2536, 2859, "10 Scene in assembly causes")]]
+check("star before the number", cp.starred({"en5": col7, "ch": col7}) == {(1, "across"), (11, "across")}, cp.starred({"en5": col7, "ch": col7}))
+check("one reader's star is no vote", cp.starred({"en5": col7}) == set(), cp.starred({"en5": col7}))
+
 print("FAILED" if fails else "all passed")
 sys.exit(1 if fails else 0)

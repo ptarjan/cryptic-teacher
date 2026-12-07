@@ -11,8 +11,13 @@ clue (it opens on a number or ends on a count). A neighbouring article or advert
 edge and its size. The text stands only where two readers of different engines agree on it word for word
 (gale_preamble.vote, the Listener's rule) and it passes the Listener's misread guards.
 
+FULL_WIDTH (the same rule, a note printed over both clue columns): a note two lines wide under the grid, flush with the clue block's
+left edge (the ACROSS heading may stand centred over its column, not flush) and ending inside the window, is taken by full_width where
+it has more lines than the heading column's stack; the block's left edge is the leftmost clue opening under the heading, so an
+advertisement's figures beside the column do not move it. The same size, gap, title, notice, address and clue guards apply.
+
 STAR_LEAD (the same pages): a clue's opening "12 * Text" is a printed asterisk (the preamble explains it); the filer's
-text cleaning cut every one. The asterisk goes back on a clue (as its first character, "*Text", as the page's clues
+text cleaning cut every one. A star printed before the number ("*11 Permit", FT 1989: STAR_BEFORE) counts the same. The asterisk goes back on a clue (as its first character, "*Text", as the page's clues
 are filed by hand) where at least STAR_READERS readers read it between the clue's number and its words.
 
 The functions are pure (words in, text out); file_archive_org_puzzles.preamble_read calls them on the readers the clue
@@ -29,6 +34,14 @@ import quotes
 #: under the line above it, its left edge within PRE_LEFT of that height of the heading's, its height within
 #: PRE_SIZE of the clue lines' median.
 PRE_GAP, PRE_LEFT, PRE_SIZE = 0.6, 0.8, (0.75, 1.35)
+#: A note over both columns (full_width) may stand a whole line over the heading or the line above it: a word-level reader's
+#: boxes are tight to the letters, so the space a heading sets round itself is wider in them than in a line reader's.
+WIDE_GAP = 1.0
+#: ... and its left edge within WIDE_LEFT of that height of the clue block's (a starred clue's star, or a note set in larger print,
+#: hangs a little way out).
+WIDE_LEFT = 1.5
+#: The clue openings that make a block's left edge (clue_left).
+CLUE_ROWS = 3
 #: The lines of a prize notice's or an entry form's: a postal address, "send", an envelope, a postcode.
 ADDRESS = re.compile(r"\b(?:send|post(?:ed)?|address|envelope|competition|prize|winners?|Editor|Bridge|London|"
                      r"Southwark|solutions?\s+(?:to|must|should))\b|\b[A-Z]{1,2}\d{1,2}\s?\d[A-Z]{2}\b", re.IGNORECASE)
@@ -36,6 +49,12 @@ ADDRESS = re.compile(r"\b(?:send|post(?:ed)?|address|envelope|competition|prize|
 CLUE_LINE = re.compile(r"^\W{0,2}\d{1,2}\b|\(\s*\d[\d,\-\s]*\)?\W*$")
 #: A clue's opening number, a star, and its words ("12 * Text", "12*Text").
 STAR_LEAD = re.compile(r"^\W{0,2}(\d{1,2})\s?[*∗✱]\s?(?=\S)")
+#: A clue's printed star before its number ("*1 Swallowing", "*11 Permit": the FT of 1989 stars them so).
+STAR_BEFORE = re.compile(r"^[*∗✱]\s?(\d{1,2})(?=\D)")
+#: A clue's opening: its number, then letters ("1 Glorify", "*11 Permit", "1Glorify").
+CLUE_OPEN = re.compile(r"^\W{0,2}\d{1,2}(?=\D)\W{0,2}\s*[A-Za-z]{2}")
+#: A clue number standing alone in a word box.
+NUMBER_BOX = re.compile(r"^\W{0,2}\d{1,2}\W{0,2}$")
 STAR_READERS = 2
 
 
@@ -61,10 +80,73 @@ def column_limit(words, left, right):
     return min(starts) - 5 if starts else right
 
 
+def openers(boxes, med):
+    """The boxes of `boxes` that open a clue: "1 Glorify" in one box, or a lone number with a box carrying letters within a
+    line's height to its right and level with it (an advertisement's figure beside the column has none)."""
+    out = []
+    for w in boxes:
+        text = w[4].strip()
+        if w[3] <= w[1]:
+            continue
+        if CLUE_OPEN.match(text) or (NUMBER_BOX.match(text) and any(
+                v is not w and 0 <= v[0] - w[2] <= med and abs((v[1] + v[3]) / 2 - (w[1] + w[3]) / 2) <= 0.5 * med
+                and re.search(r"[A-Za-z]{2}", v[4]) for v in boxes)):
+            out.append(w)
+    return out
+
+
+def clue_left(boxes, heading, med):
+    """The x the clue block's left edge stands at: the leftmost x, left of the heading's centre, at which at least CLUE_ROWS
+    clue openings under the heading start within a line's height of it, or None. A lone figure at the window's edge has no
+    such company."""
+    centre = (heading[2] + heading[3]) / 2
+    xs = sorted(w[0] for w in openers([w for w in boxes if (w[1] + w[3]) / 2 > heading[1] and w[0] <= centre], med))
+    return next((x for x in xs if sum(1 for y in xs if x <= y <= x + med) >= CLUE_ROWS), None)
+
+
+def beside(boxes, left, row, med):
+    """Whether a clue column right of the block's left edge has a clue opening level with `row` ((x0, y0, x1, y1, text)):
+    the line is then one of a column's own, not a note over the columns. A column is three or more openings at one left edge."""
+    cols = [w for w in openers(boxes, med) if w[0] > left + 3 * med]
+    return any(row[1] <= (w[1] + w[3]) / 2 <= row[3] and sum(1 for v in cols if v is not w and abs(v[0] - w[0]) <= med) >= 2
+               for w in cols)
+
+
+def full_width(boxes, heading, window, med):
+    """[(y0, text)] the lines of a note printed over the whole clue block (both columns), top down, as stack_over takes
+    them: the lines standing directly over the heading, flush with the clue block's left edge (the heading may stand
+    centred, not flush) and ending inside the window, with no clue column's opening level with them; the same size, gap and
+    line guards."""
+    left = clue_left(boxes, heading, med)
+    if left is None:
+        return []
+    top = heading[0]
+    wx1 = window[1]
+    rows = rows_of([w for w in boxes if left - WIDE_LEFT * med <= w[0] < wx1 and w[3] > w[1]])
+    over = sorted((w for w in rows if w[2] <= wx1 + 10 and w[3] <= top + 0.3 * med), key=lambda w: -w[3])
+    out = []
+    for w in over:
+        gap = top - w[3]
+        if gap < -0.5 * med:
+            continue
+        text = w[4].strip()
+        if (gap > WIDE_GAP * med or abs(w[0] - left) > WIDE_LEFT * med
+                or not PRE_SIZE[0] * med <= w[3] - w[1] <= PRE_SIZE[1] * med
+                or gp.TITLE.search(text) or gp.NOTICE_START.search(text) or gp.FORM.match(text)
+                or ADDRESS.search(text) or CLUE_LINE.search(text) or not re.search(r"[A-Za-z]{2}", text)
+                or beside(boxes, left, w, med)):
+            break
+        out.insert(0, (w[1], text))
+        top = w[1]
+    return out
+
+
 def stack_over(words, heading, window):
     """[(y0, text)] the preamble's lines of one reader, top down (possibly none): `words` its (x0, y0, x1, y1, text) boxes,
-    `heading` the (y0, y1, x0, x1, text) line of the ACROSS heading, `window` the (x0, x1) of the column it heads."""
+    `heading` the (y0, y1, x0, x1, text) line of the ACROSS heading, `window` the (x0, x1) of the column it heads. A note
+    printed over both columns (full_width) stands where it has more lines than the heading column's stack."""
     wx0, wx1 = window
+    boxes = words
     wx1 = column_limit(words, heading[2], wx1)
     top = heading[0]
     words = rows_of([w for w in words if wx0 - 5 <= w[0] < wx1 and w[3] > w[1]])
@@ -87,12 +169,16 @@ def stack_over(words, heading, window):
             break
         out.insert(0, (w[1], text))
         top = w[1]
-    return out
+    wide = full_width(boxes, heading, window, med)
+    return wide if len(wide) > len(out) else out
 
 
 #: An instruction is a sentence: at least PRE_WORDS words, over half of them lower-case words ("SP FOR 18A", a clue's hint
 #: set in capitals, is none).
 PRE_WORDS = 5
+#: The Times's standing note under its 1930s heading ("NOTE.-Figures in parentheses denote the number of letters in the words
+#: required.") explains the counts and is no setter's instruction.
+COUNTS_NOTE = re.compile(r"^\W*NOTE\W+(?:The\s+)?figures\s+in\s+parentheses\b", re.IGNORECASE)
 
 
 def sentence(text):
@@ -118,7 +204,7 @@ def preamble(readers, grid_windows):
     if not got or len(got) * 2 <= len(texts):
         return None
     text = gp.vote([t for t, _ in got], [f for _, f in got])
-    if not text or not sentence(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
+    if not text or not sentence(text) or COUNTS_NOTE.match(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
             or gp.CAPITAL_INSIDE.search(text) or gp.COMMA_CAPITAL.search(text) or gp.HANGING.search(text) \
             or gp.AMBIGUOUS.search(text):
         return None
@@ -139,7 +225,7 @@ def starred(cols_by_reader):
                 if head:
                     way = head.lower()
                     continue
-                m = STAR_LEAD.match(ln[4])
+                m = STAR_LEAD.match(ln[4]) or STAR_BEFORE.match(ln[4])
                 if m and way:
                     mine.add((int(m.group(1)), way))
         for k in mine:
@@ -177,7 +263,9 @@ def cached(rapid_dir, key):
         except (OSError, ValueError):
             continue
         words = [tuple(w) for w in held.get("words") or ()]
-        head = next((w for w in words if w[4].strip().upper() == "ACROSS"), None)
+        # The heading is set in capitals: a word-level reader's "Across" opening a note is not it.
+        heads = [w for w in words if w[4].strip().upper() == "ACROSS"]
+        head = next((w for w in heads if w[4].strip().isupper()), None) or next(iter(heads), None)
         if head and held.get("box"):
             readers[tag.split("-")[0]] = (words, [[(head[1], head[3], head[0], head[2], head[4])]])
             box = held["box"]
@@ -189,3 +277,25 @@ def cached(rapid_dir, key):
     if len(readers) < 2:
         return None
     return preamble(readers, [(box[0], box[2], box[2], box[1])])
+
+
+def cached_stars(rapid_dir, key):
+    """{clue numbers} the two RapidOCR readings of page `key`'s cached clue window both read with a printed star before them
+    ("*11 Permit", STAR_BEFORE) or after them ("12 * Text", STAR_LEAD): the clues a reread lays a star on. Empty with fewer
+    than two readers or none agreeing."""
+    import json
+    import os
+    seen = []
+    for tag in ("en5", "ch"):
+        try:
+            held = json.load(open(os.path.join(rapid_dir, f"{key}.{tag}.json")))
+        except (OSError, ValueError):
+            return set()
+        nums = set()
+        for w in held.get("words") or ():
+            text = str(w[4]).strip()
+            m = STAR_BEFORE.match(text) or STAR_LEAD.match(text)
+            if m and CLUE_OPEN.match(text.lstrip("*∗✱ ")):
+                nums.add(int(m.group(1)))
+        seen.append(nums)
+    return seen[0] & seen[1]
