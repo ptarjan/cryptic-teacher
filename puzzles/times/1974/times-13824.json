@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "TINKER",
    "1-down": "TOMPEARSE",
@@ -49,8 +49,28 @@
    "28-across": "CAPSTAN",
    "29-across": "GOLCONDA",
    "30-across": "WEARER"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "GREY",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "GOING",
+    "sure": 92,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "DIDO",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +84,36 @@
     "text": "The first Stone Man",
     "enumeration": "6"
    },
-   "solution": "TINKER"
+   "solution": "TINKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first Stone Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first Stone Man",
+       "at": 0,
+       "note": "the stones are fruit stones on the edge of a plate, counted off against a rhyme of men's trades, and this is the trade that starts it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prehistoric person, the earliest of the Stone Age.",
+     "walkthrough": "British children count cherry stones to a fortune-telling rhyme listing the men they might be or marry; its opening words also name a John le Carré spy novel.",
+     "definitionFit": "The cherry-stone counting rhyme opens with this mender of pots, before the tailor, soldier and sailor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,7 +133,36 @@
      }
     ]
    },
-   "solution": "TOMPEARSE"
+   "solution": "TOMPEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fair journey was too much for his mare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fair journey was too much for his mare",
+       "at": 0,
+       "note": "the fair is Widecombe Fair in the Devon folk song, and the mare was lent for the trip there and died"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's horse is worn out by a reasonably long ride.",
+     "walkthrough": "'Fair' looks like 'reasonable', but it is the event at Widecombe, in a folk song where a borrowed mare carries Uncle Tom Cobley and all, and dies.",
+     "definitionFit": "In the song 'Widecombe Fair' he is the owner asked to lend his grey mare, which never recovers from the trip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +176,40 @@
     "text": "It's the turn of uncle to bat",
     "enumeration": "7"
    },
-   "solution": "NOCTULE"
+   "solution": "NOCTULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bat",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's the turn of",
+       "at": 0,
+       "note": "a turn is a twist or change, so the letters that follow are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uncle to",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a family cricket match, uncle is next to go in.",
+     "definitionFit": "A large brown species of flying mammal found in Britain and Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bat"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +223,33 @@
     "text": "But not so simple for the detective's assistant",
     "enumeration": "10"
    },
-   "solution": "ELEMENTARY"
+   "solution": "ELEMENTARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But not so simple for the detective's assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But not so simple for the detective's assistant",
+       "at": 0,
+       "note": "the detective is Sherlock Holmes, dismissing a deduction as easy while his friend Watson is baffled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleuth's helper finds the case harder than it looks.",
+     "definitionFit": "Holmes's catchphrase to 'my dear Watson' calls the solution basic, though Watson never finds it so."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +260,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Delivery of cricketer un-unwilling to stop for tea?",
+    "text": "Delivery of cricketer unwilling to stop for tea?",
     "enumeration": "3-5",
     "separators": [
      {
@@ -132,7 +269,31 @@
      }
     ]
    },
-   "solution": "OFFBREAK"
+   "solution": "OFFBREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delivery of cricketer",
+      "at": 0,
+      "meaning": "in cricket, a spin bowler's ball that turns in towards a right-handed batsman"
+     },
+     {
+      "text": "unwilling to stop for tea?",
+      "at": 22,
+      "meaning": "having gone cool on the idea of a pause from work"
+     }
+    ],
+    "explanation": {
+     "surface": "A keen bowler carries on through the tea interval.",
+     "definitionFit": "Cricket's spinning ball from the off side; and someone who has gone off something no longer wants it, here a tea break."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unwilling"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +307,35 @@
     "text": "Ropy sort of railway?",
     "enumeration": "9"
    },
-   "solution": "FUNICULAR"
+   "solution": "FUNICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ropy sort of railway?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ropy sort of railway?",
+       "at": 0,
+       "note": "ropy usually means poor in quality; here it is literal, a line whose cars are hauled by rope or cable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train line of poor quality.",
+     "definitionFit": "A mountain line worked by cable, its name coming from the Latin for a thin cord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ropy"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +349,34 @@
     "text": "Crazy ideas in millinery",
     "enumeration": "4"
    },
-   "solution": "BEES"
+   "solution": "BEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy ideas in millinery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crazy ideas in millinery",
+       "at": 0,
+       "note": "millinery is hats, and an obsession is proverbially an insect inside a bonnet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hat designers have some wild notions.",
+     "definitionFit": "People with obsessions are said to have these buzzing insects in their bonnets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +390,46 @@
     "text": "Insist on the smaller printing unit for the church",
     "enumeration": "7"
    },
-   "solution": "ENFORCE"
+   "solution": "ENFORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insist on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the smaller printing unit",
+       "at": 10,
+       "gives": "EN",
+       "note": "of the two printers' widths, en and em, the en is half the size"
+      },
+      {
+       "words": "for",
+       "at": 36,
+       "gives": "FOR",
+       "note": "taken as written"
+      },
+      {
+       "words": "the church",
+       "at": 40,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parish is urged to buy the more modest press.",
+     "definitionFit": "To make sure a rule is obeyed is to demand it, and not to let it slide."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +443,36 @@
     "text": "Man's man missing from the Music Hall",
     "enumeration": "5"
    },
-   "solution": "KELLY"
+   "solution": "KELLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's man missing from the Music Hall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man's man missing from the Music Hall",
+       "at": 0,
+       "note": "Man is the Isle of Man, and the missing fellow is sought in a famous old music-hall song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A macho type has failed to turn up at the theatre.",
+     "walkthrough": "Man is an island in the Irish Sea; Florrie Forde's Edwardian variety song asks whether anybody here has seen a lost sweetheart from there.",
+     "definitionFit": "The song 'Has Anybody Here Seen Kelly?' hunts for a sweetheart from the Isle of Man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man's"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +486,39 @@
     "text": "Bird many spoiled",
     "enumeration": "4"
    },
-   "solution": "MYNA"
+   "solution": "MYNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spoiled",
+       "at": 10,
+       "note": "something spoiled is damaged or messed up, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet bird that a lot of people have pampered.",
+     "definitionFit": "An Asian starling, known for mimicking speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -213,10 +529,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Hence, horrible shadow! Unreal hence \" (Macbeth)",
+    "text": "\"Hence, horrible shadow! Unreal ——, hence!\" (Macbeth)",
     "enumeration": "7"
    },
-   "solution": "MOCKERY"
+   "solution": "MOCKERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Hence, horrible shadow! Unreal ——, hence!\" (Macbeth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Hence, horrible shadow! Unreal ——, hence!\" (Macbeth)",
+       "at": 0,
+       "note": "Macbeth orders Banquo's ghost out of the banquet, and the blank is what he calls it: a false imitation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Macbeth shouts at a ghost to be gone.",
+     "definitionFit": "Macbeth calls Banquo's ghost this in Act 3 Scene 4, meaning an empty imitation of the real person."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +572,39 @@
     "text": "Money from the fund Lee mishandled",
     "enumeration": "7"
    },
-   "solution": "NEEDFUL"
+   "solution": "NEEDFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mishandled",
+       "at": 24,
+       "note": "things badly handled end up in a muddle, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fund Lee",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash has gone astray from a fund that Lee managed badly.",
+     "definitionFit": "'The needful' is an informal British name for cash, the thing required."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -241,10 +615,36 @@
    },
    "length": 10,
    "clue": {
-    "text": "Intoxicating quality of Glad, stone's verbosity (Disraeli)",
+    "text": "Intoxicating quality of Gladstone's verbosity (Disraeli)",
     "enumeration": "10"
    },
-   "solution": "EXUBERANCE"
+   "solution": "EXUBERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intoxicating quality of Gladstone's verbosity (Disraeli)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Intoxicating quality of Gladstone's verbosity (Disraeli)",
+       "at": 0,
+       "note": "Disraeli mocked his rival prime minister as drunk on the overflowing abundance of his own words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Disraeli remarks on how heady Gladstone's long speeches are.",
+     "definitionFit": "Disraeli called Gladstone 'inebriated with the exuberance of his own verbosity', its overflowing abundance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -257,6 +657,29 @@
    "clue": {
     "text": "Lady Jane describes 1 Dn's mount",
     "enumeration": "4"
+   },
+   "solution": "GREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady Jane",
+      "at": 0,
+      "meaning": "the surname of the Tudor noblewoman who was queen of England for nine days in 1553"
+     },
+     {
+      "text": "describes 1 Dn's mount",
+      "at": 10,
+      "meaning": "the colour of the mare in the folk song the other clue refers to"
+     }
+    ],
+    "explanation": {
+     "surface": "A noblewoman talks about someone's horse.",
+     "definitionFit": "Lady Jane Grey was the nine-day queen; in 'Widecombe Fair' the borrowed mare is that colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -277,7 +700,34 @@
      }
     ]
    },
-   "solution": "CUSTARDPIE"
+   "solution": "CUSTARDPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comedy's face-mask",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comedy's face-mask",
+       "at": 0,
+       "note": "not the Greek theatre's grinning mask, but what slapstick comedians get thrown over their faces"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Slapstick performers have this messy pudding thrown at them, covering their features."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "face-mask"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +747,39 @@
      }
     ]
    },
-   "solution": "REENTER"
+   "solution": "REENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 8,
+       "note": "into points inside, so look within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the green terraces",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns to a set of grassy garden levels.",
+     "definitionFit": "To come in again after leaving is to return to a place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +793,31 @@
     "text": "Describing battery at the second assault ?",
     "enumeration": "9"
    },
-   "solution": "RECHARGED"
+   "solution": "RECHARGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing battery",
+      "at": 0,
+      "meaning": "said of a cell that has been filled with power again"
+     },
+     {
+      "text": "at the second assault ?",
+      "at": 19,
+      "meaning": "what attackers did when they rushed at the enemy once more"
+     }
+    ],
+    "explanation": {
+     "surface": "A witness gives an account of a repeated violent attack.",
+     "definitionFit": "A flat battery is restored this way; troops who attacked twice also charged again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "battery"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +831,31 @@
     "text": "Hardy companion's honours",
     "enumeration": "7"
    },
-   "solution": "LAURELS"
+   "solution": "LAURELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy companion's",
+      "at": 0,
+      "meaning": "belonging to Stan, the thin half of the film comedy duo with Oliver Hardy"
+     },
+     {
+      "text": "honours",
+      "at": 18,
+      "meaning": "wreaths of leaves given to victors, hence praise or awards"
+     }
+    ],
+    "explanation": {
+     "surface": "A tough comrade's medals.",
+     "definitionFit": "Stan Laurel was Oliver Hardy's partner, so his things are Laurel's; victors' wreaths stand for honours won."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hardy"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +869,29 @@
     "text": "6's product for instance used as a bribe",
     "enumeration": "9"
    },
-   "solution": "SWEETENER"
+   "solution": "SWEETENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "6's product for instance",
+      "at": 0,
+      "meaning": "honey is one example of something added to take away bitterness"
+     },
+     {
+      "text": "used as a bribe",
+      "at": 25,
+      "meaning": "slang for an inducement slipped to someone to win them over"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody's goods are handed over as a backhander.",
+     "definitionFit": "Honey makes food less bitter; a bribe likewise makes a deal more agreeable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -350,10 +902,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "For a price I'm maltreated by a qu'ck",
+    "text": "For a price I'm maltreated by a quack",
     "enumeration": "7"
    },
-   "solution": "EMPIRIC"
+   "solution": "EMPIRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a quack",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maltreated by",
+       "at": 16,
+       "note": "to be maltreated is to be roughly handled, so the letters are knocked about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "price I'm",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient pays a bogus doctor and gets bad treatment.",
+     "definitionFit": "An old word for a doctor with no training beyond experience, and so for a charlatan."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +951,49 @@
     "text": "Milk one pound ? You'll get the bird !",
     "enumeration": "7"
    },
-   "solution": "PINTAIL"
+   "solution": "PINTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Milk",
+       "at": 0,
+       "gives": "PINTA",
+       "note": "a pinta is British slang for a pint of milk, from the advert 'Drinka pinta milka day'"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "pound",
+       "at": 9,
+       "gives": "L",
+       "note": "L stands for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charging a whole pound for milk will get you booed.",
+     "walkthrough": "To 'get the bird' is British slang for being jeered off stage, but here it is a real bird.",
+     "definitionFit": "A kind of duck with long, pointed rear feathers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1007,57 @@
     "text": "Put the card game right back and go over it again",
     "enumeration": "7"
    },
-   "solution": "RETRACE"
+   "solution": "RETRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go over it again",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put tells you to set something in position, here facing the other way"
+      },
+      {
+       "text": "back",
+       "at": 24,
+       "note": "to go back is to run from the end to the start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the card game",
+         "at": 4,
+         "gives": "ECARTE",
+         "note": "écarté is an old French card game for two"
+        },
+        {
+         "words": "right",
+         "at": 18,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tidies a card game away, then goes through it once more.",
+     "definitionFit": "To follow your steps a second time is to cover the same ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1071,39 @@
     "text": "A judge of well-cooked rarebit",
     "enumeration": "7"
    },
-   "solution": "ARBITER"
+   "solution": "ARBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "well-cooked",
+       "at": 11,
+       "note": "cooking transforms its ingredients, so these letters are thoroughly mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rarebit",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert on properly made cheese on toast.",
+     "definitionFit": "Someone with the power to settle a dispute, like a referee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1117,49 @@
     "text": "Grand — before one gets knocked down",
     "enumeration": "4"
    },
-   "solution": "GONE"
+   "solution": "GONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knocked down",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 8,
+       "note": "before means ahead of, so one piece stands in front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grand",
+       "at": 0,
+       "gives": "G",
+       "note": "G is the abbreviation for a grand, a thousand pounds"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "ONE",
+       "note": "the number written as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person feels splendid until somebody floors them.",
+     "definitionFit": "An auctioneer's last word when a lot is sold at the fall of the hammer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knocked"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1173,29 @@
     "text": "In working order-not yet 23 Ac",
     "enumeration": "5"
    },
-   "solution": "GOING"
+   "solution": "GOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In working order",
+      "at": 0,
+      "meaning": "running properly, as a clock or an engine does"
+     },
+     {
+      "text": "not yet 23 Ac",
+      "at": 17,
+      "meaning": "what the auctioneer says twice before a lot is finally sold"
+     }
+    ],
+    "explanation": {
+     "surface": "A machine still runs and has not broken down yet.",
+     "definitionFit": "A working clock is running; an auctioneer says this twice before 'gone'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1215,34 @@
      }
     ]
    },
-   "solution": "VAMPIREBAT"
+   "solution": "VAMPIREBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloodthirsty hanger-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bloodthirsty hanger-on",
+       "at": 0,
+       "note": "both words are literal: it drinks blood, and it hangs upside down from its perch"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This South American flying mammal feeds on blood and roosts by hanging upside down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hanger-on"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1256,30 @@
     "text": "Take steps, by your leave",
     "enumeration": "4"
    },
-   "solution": "PACE"
+   "solution": "PACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take steps",
+      "at": 0,
+      "meaning": "to walk, especially up and down"
+     },
+     {
+      "text": "by your leave",
+      "at": 12,
+      "meaning": "a Latin word used in English to mean with due respect to someone who disagrees"
+     }
+    ],
+    "explanation": {
+     "surface": "Go ahead and act, with your permission.",
+     "definitionFit": "To walk up and down; and, said as two syllables, the Latin for 'with the permission of'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 26,
@@ -471,6 +1293,35 @@
     "text": "But she wasn't an inactive queen",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "DIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But she wasn't an inactive queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But she wasn't an inactive queen",
+       "at": 0,
+       "note": "split her name after three letters and it seems to claim she achieved nil, yet she founded Carthage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is defended against a charge of idleness.",
+     "definitionFit": "The queen who founded Carthage; her name looks like 'did' and a zero, as if she had done nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inactive"
+    }
    }
   },
   {
@@ -485,7 +1336,36 @@
     "text": "Typifying my admission of senescence",
     "enumeration": "7"
    },
-   "solution": "IMAGING"
+   "solution": "IMAGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Typifying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM AGING",
+     "parts": [
+      {
+       "words": "my admission of senescence",
+       "at": 10,
+       "note": "a speaker owning up, in the first person, to getting old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sums up the way I confess to growing old.",
+     "definitionFit": "To image a thing is to represent or symbolise it, so to be a type of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "admission"
+    }
+   }
   },
   {
    "number": 28,
@@ -499,7 +1379,35 @@
     "text": "It gets wind of a cable overseas",
     "enumeration": "7"
    },
-   "solution": "CAPSTAN"
+   "solution": "CAPSTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gets wind of a cable overseas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gets wind of a cable overseas",
+       "at": 0,
+       "note": "wind is the verb, to coil, and the cable is a ship's rope or anchor chain out at sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spy agency learns of a telegram sent abroad.",
+     "definitionFit": "The revolving drum on a ship's deck round which heavy rope is wound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 29,
@@ -513,7 +1421,59 @@
     "text": "Study in gold a source of wealth",
     "enumeration": "8"
    },
-   "solution": "GOLCONDA"
+   "solution": "GOLCONDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of wealth",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gold",
+         "at": 9,
+         "gives": "GOLD",
+         "note": "the metal's name is used as written"
+        },
+        {
+         "words": "Study",
+         "at": 0,
+         "gives": "CON",
+         "note": "to con is an old word meaning to learn or pore over"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painting all in gold could make you rich.",
+     "definitionFit": "A ruined Indian city famed for diamonds, whose name came to mean a rich mine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
+   }
   },
   {
    "number": 30,
@@ -527,7 +1487,35 @@
     "text": "For whom the first part of 28 is fitting",
     "enumeration": "6"
    },
-   "solution": "WEARER"
+   "solution": "WEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For whom the first part of 28 is fitting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For whom the first part of 28 is fitting",
+       "at": 0,
+       "note": "the opening three letters of the other entry are headgear, and the proverb says what to do if it fits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening of another answer suits a certain person.",
+     "definitionFit": "28 begins with CAP, and 'if the cap fits, wear it' says who it belongs to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fitting"
+    }
+   }
   }
  ]
 }
