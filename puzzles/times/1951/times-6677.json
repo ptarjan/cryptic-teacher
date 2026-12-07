@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 11-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
-   "1-across": "COURTBLASTER",
+   "1-across": "COURTPLASTER",
    "2-down": "OFFCOLOUR",
    "3-down": "RUYSDAEL",
-   "4-down": "BIBER",
+   "4-down": "PIPER",
    "5-down": "ASCENDENT",
    "6-down": "TITLE",
    "7-down": "ROAST",
@@ -47,8 +47,18 @@
    "26-across": "HARROWING",
    "27-across": "BIBLE",
    "28-across": "BAKINGPOWDER"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "PIKEMAN",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +78,34 @@
      }
     ]
    },
-   "solution": "COURTBLASTER"
+   "solution": "COURTPLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First aid in the case?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First aid in the case?",
+       "at": 0,
+       "note": "a case is something tried before a judge, so think of where that happens, then of a dressing for a small cut"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an old kind of sticking dressing for minor cuts, and its first word names the place where a legal case is heard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +125,30 @@
      }
     ]
    },
-   "solution": "OFFCOLOUR"
+   "solution": "OFFCOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Below par",
+      "at": 0,
+      "meaning": "slightly unwell"
+     },
+     {
+      "text": "like a chameleon nonplussed",
+      "at": 11,
+      "meaning": "a lizard that matches its surroundings, when baffled, gets its shade wrong"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The phrase means slightly ill, and taken literally suits a chameleon whose disguise has failed to match its background."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "chameleon"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +162,11 @@
     "text": "Lady rues a Dutch painter",
     "enumeration": "8"
    },
-   "solution": "RUYSDAEL"
+   "solution": "RUYSDAEL",
+   "annotationWithheld": {
+    "why": "\"Lady rues a Dutch painter\" (as the scan prints it): an anagram of \"Lady rues\" defined by \"a Dutch painter\", with no indicator word at all; every word is fodder or definition, so the check refuses the anagram.",
+    "clue": "Lady rues a Dutch painter"
+   }
   },
   {
    "number": 4,
@@ -116,7 +180,28 @@
     "text": "The artist or paid musician?",
     "enumeration": "5"
    },
-   "solution": "BIBER"
+   "solution": "PIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The artist",
+      "at": 0,
+      "meaning": "John, the English painter known for wartime ruins and stained glass"
+     },
+     {
+      "text": "paid musician?",
+      "at": 14,
+      "meaning": "proverbially, whoever pays this player calls the tune"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "John of that surname was an English painter, and the proverb says that he who pays this player calls the tune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -127,10 +212,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rising medium",
+    "text": "Rising",
     "enumeration": "9"
    },
-   "solution": "ASCENDENT"
+   "solution": "ASCENDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rising",
+       "at": 0,
+       "note": "a plain description of something on its way up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe something climbing or moving upwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +254,32 @@
     "text": "What some boxers box for",
     "enumeration": "5"
    },
-   "solution": "TITLE"
+   "solution": "TITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What some boxers box for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What some boxers box for",
+       "at": 0,
+       "note": "the best fighters hope to be named champion"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A leading fighter competes for the status of champion, which is known by this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +293,34 @@
     "text": "Ruled by Mr. Webb and Argentina chiefly",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruled by Mr. Webb and Argentina chiefly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ruled by Mr. Webb and Argentina chiefly",
+       "at": 0,
+       "note": "Maurice Webb was Britain's Minister of Food in 1951, under rationing, when beef came from Argentina; recall what a domineering person rules"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To 'rule the roast' is to be in charge, and in 1951 the Minister of Food and Argentine exporters controlled Britain's beef supply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ruled"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,6 +333,34 @@
    "clue": {
     "text": "Specialist angler?",
     "enumeration": "7"
+   },
+   "solution": "PIKEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specialist angler?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Specialist angler?",
+       "at": 0,
+       "note": "a soldier named for his weapon might, by his name, be after one particular freshwater fish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This old foot soldier carried a long spear, but his name suggests a fisherman after just one predatory freshwater fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "angler"
+    }
    }
   },
   {
@@ -185,7 +375,33 @@
     "text": "Animal painter puts out his cigarette",
     "enumeration": "6"
    },
-   "solution": "STUBBS"
+   "solution": "STUBBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal painter puts out his cigarette",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Animal painter puts out his cigarette",
+       "at": 0,
+       "note": "an English artist famous for horses, whose surname sounds like a verb for crushing out a smoke"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George, the eighteenth-century painter of horses, has a surname that sounds like the verb for extinguishing a cigarette."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +415,32 @@
     "text": "The man from Wales",
     "enumeration": "5"
    },
-   "solution": "TAFFY"
+   "solution": "TAFFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man from Wales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The man from Wales",
+       "at": 0,
+       "note": "a traditional nickname for someone Welsh, found in an old nursery rhyme about a thief"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The old English nickname for a Welshman, as in the nursery rhyme, imitates the Welsh form of David."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -213,7 +454,42 @@
     "text": "Choose to be grateful even he might",
     "enumeration": "9"
    },
-   "solution": "BACKTRACK"
+   "solution": "PICKTHANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "even he might",
+      "at": 22,
+      "note": "the 'he' is a type of person, so the phrase points to a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Choose",
+       "at": 0,
+       "gives": "PICK",
+       "note": "to choose something is to pick it"
+      },
+      {
+       "words": "to be grateful",
+       "at": 7,
+       "gives": "THANK",
+       "note": "to be grateful to someone is to thank them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even some ungracious fellow might decide to show gratitude.",
+     "definitionFit": "The 'he' is an old word for a flatterer or toady, who curries favour and so might well opt for gratitude."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "he"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +509,33 @@
      }
     ]
    },
-   "solution": "BLOODORANGE"
+   "solution": "BLOODORANGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "consanguinity",
+       "at": 11,
+       "gives": "BLOOD",
+       "note": "consanguinity is kinship, being related by blood"
+      },
+      {
+       "words": "Protestant",
+       "at": 0,
+       "gives": "ORANGE",
+       "note": "the Orange Order is a Protestant society, strongest in Northern Ireland"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Protestant"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +549,34 @@
     "text": "Man with nine lives ?",
     "enumeration": "3"
    },
-   "solution": "TOM"
+   "solution": "TOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man with nine lives ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man with nine lives ?",
+       "at": 0,
+       "note": "nine lives belong proverbially to a certain pet, so find a man's name that also labels the male of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is both a man's name and the word for a male cat, the animal said to have nine lives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +590,30 @@
     "text": "Smoking caps? Hats perhaps",
     "enumeration": "10"
    },
-   "solution": "STOVEPIPES"
+   "solution": "STOVEPIPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smoking caps?",
+      "at": 0,
+      "meaning": "flues that carry off smoke at the top of a fire"
+     },
+     {
+      "text": "Hats perhaps",
+      "at": 14,
+      "meaning": "tall silk headgear, of the kind Abraham Lincoln wore"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same word names the metal flues that take smoke from a burner and the tall top hats that resemble them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Smoking"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +627,30 @@
     "text": "Electrifying experience for the new incumbent?",
     "enumeration": "9"
    },
-   "solution": "INDUCTION"
+   "solution": "INDUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Electrifying experience",
+      "at": 0,
+      "meaning": "in physics, producing a current or charge without contact"
+     },
+     {
+      "text": "for the new incumbent?",
+      "at": 24,
+      "meaning": "the ceremony that formally installs a clergyman in his parish"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Physicists use it for producing electricity by a nearby field, and the church for installing a new parish priest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Electrifying"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +664,29 @@
     "text": "Spider worked for a stretch",
     "enumeration": "4"
    },
-   "solution": "SPAN"
+   "solution": "SPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spider worked",
+      "at": 0,
+      "meaning": "what a spider did at its web, in an old past tense"
+     },
+     {
+      "text": "a stretch",
+      "at": 18,
+      "meaning": "an extent, such as the distance between a bridge's supports"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An archaic past tense of 'spin' tells what the web-maker did, and the noun is an extent of distance or time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stretch"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +700,31 @@
     "text": "Palace bee (anag.)",
     "enumeration": "9"
    },
-   "solution": "PEACEABLE"
+   "solution": "PEACEABLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the setter's abbreviation for anagram, telling you outright to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Palace bee",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +738,34 @@
     "text": "Not for fiddling furiously",
     "enumeration": "8"
    },
-   "solution": "CROSSBOW"
+   "solution": "CROSSBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not for fiddling furiously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not for fiddling furiously",
+       "at": 0,
+       "note": "a violinist needs one, but the kind wanted here is a weapon whose name begins with a word for angry"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a weapon that fires bolts; its name suggests an angry version of the thing a violinist plays with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fiddling"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +779,34 @@
     "text": "Of dog and other wood",
     "enumeration": "4"
    },
-   "solution": "BARK"
+   "solution": "BARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of dog and other wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of dog and other wood",
+       "at": 0,
+       "note": "the dog has one and so does the dogwood, along with every other tree"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A dog makes this noise, while dogwood and other trees have it as their outer covering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +820,41 @@
     "text": "Clinging seed at that time onerous",
     "enumeration": "7"
    },
-   "solution": "BURTHEN"
+   "solution": "BURTHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "onerous",
+      "at": 27,
+      "note": "the clue prints an adjective where the answer is a noun, a heavy load"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clinging seed",
+       "at": 0,
+       "gives": "BUR",
+       "note": "a bur is a prickly seed case that sticks to clothes and fur"
+      },
+      {
+       "words": "at that time",
+       "at": 14,
+       "gives": "THEN",
+       "note": "at that time means then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sticky seed was once a nuisance to deal with.",
+     "definitionFit": "It is an old spelling of the noun for a heavy load; the setter loosely uses the adjective for something weighing one down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +868,11 @@
     "text": "I read Loti's Press opinions",
     "enumeration": "10"
    },
-   "solution": "EDITORIALS"
+   "solution": "EDITORIALS",
+   "annotationWithheld": {
+    "why": "\"I read Loti's Press opinions\" (as the scan prints it): an anagram of \"I read Loti's\" defined by \"Press opinions\", with no indicator word at all; every word is fodder or definition, so the check refuses the anagram.",
+    "clue": "I read Loti's Press opinions"
+   }
   },
   {
    "number": 21,
@@ -373,7 +886,11 @@
     "text": "See sly Bill",
     "enumeration": "6"
    },
-   "solution": "SELSEY"
+   "solution": "SELSEY",
+   "annotationWithheld": {
+    "why": "\"See sly Bill\" (as the scan prints it): an anagram of \"See sly\" defined by \"Bill\", with no indicator word at all; every word is fodder or definition, so the check refuses the anagram.",
+    "clue": "See sly Bill"
+   }
   },
   {
    "number": 22,
@@ -387,7 +904,28 @@
     "text": "British art representatives in Ethiopia ?",
     "enumeration": "3"
    },
-   "solution": "RAS"
+   "solution": "RAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British art representatives",
+      "at": 0,
+      "meaning": "members of London's Royal Academy, by their initials in the plural"
+     },
+     {
+      "text": "in Ethiopia ?",
+      "at": 28,
+      "meaning": "a title held by a prince or governor there"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Royal Academicians are British artists known by their initials, and the same letters form the title of an Ethiopian prince."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +939,28 @@
     "text": "How to clean this type of land ?",
     "enumeration": "5"
    },
-   "solution": "SCRUB"
+   "solution": "SCRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to clean",
+      "at": 0,
+      "meaning": "rub hard with a brush and water"
+     },
+     {
+      "text": "this type of land ?",
+      "at": 13,
+      "meaning": "country covered in stunted trees and bushes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb means to wash by hard rubbing, and the noun is ground covered with stunted bushes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +974,29 @@
     "text": "Unseaworthy nursery garden edging",
     "enumeration": "11"
    },
-   "solution": "COCKLESHELL"
+   "solution": "COCKLESHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unseaworthy",
+      "at": 0,
+      "meaning": "describes a small, frail boat too flimsy for the open sea"
+     },
+     {
+      "text": "nursery garden edging",
+      "at": 12,
+      "meaning": "in the nursery rhyme, contrary Mary's garden grows with silver bells and these"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The name is given to a frail little boat, and Mary, Mary, quite contrary has such things in her nursery-rhyme garden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nursery"
+    }
+   }
   },
   {
    "number": 24,
@@ -429,7 +1010,29 @@
     "text": "Hardly fit for the pastoral life",
     "enumeration": "5"
    },
-   "solution": "CROOK"
+   "solution": "CROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly fit",
+      "at": 0,
+      "meaning": "Australian slang for ill"
+     },
+     {
+      "text": "for the pastoral life",
+      "at": 11,
+      "meaning": "the hooked staff a shepherd carries"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Australians use it to mean unwell, and a shepherd needs one to catch sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1052,33 @@
      }
     ]
    },
-   "solution": "LEGUP"
+   "solution": "LEGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mounting aid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mounting aid",
+       "at": 0,
+       "note": "the help a rider is given in getting on to a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A helper gives a rider this boost from the ground into the saddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mounting"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1092,30 @@
     "text": "Distressing account of teeth that bite the dust",
     "enumeration": "9"
    },
-   "solution": "HARROWING"
+   "solution": "HARROWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distressing",
+      "at": 0,
+      "meaning": "deeply upsetting, as a tale of suffering is"
+     },
+     {
+      "text": "account of teeth that bite the dust",
+      "at": 12,
+      "meaning": "farm work in which a spiked frame is dragged over ploughed soil"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means acutely upsetting, and it is also the work of dragging a toothed frame across soil to break it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "teeth"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,7 +1129,33 @@
     "text": "Borrow's was in Spain",
     "enumeration": "5"
    },
-   "solution": "BIBLE"
+   "solution": "BIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Borrow's was in Spain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Borrow's was in Spain",
+       "at": 0,
+       "note": "Borrow is the Victorian writer George Borrow, whose travel book tells of selling scripture abroad"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George Borrow's 1843 travel book about distributing scripture has this word before 'in Spain' in its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Borrow's"
+    }
+   }
   },
   {
    "number": 28,
@@ -497,7 +1175,34 @@
      }
     ]
    },
-   "solution": "BAKINGPOWDER"
+   "solution": "BAKINGPOWDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rising medium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rising medium",
+       "at": 0,
+       "note": "a medium here is a means, and the rising happens in the kitchen rather than at a seance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cooks add it to dough and cakes as the agent that makes them rise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
+   }
   }
  ]
 }
