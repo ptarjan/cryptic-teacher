@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 3-down",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "4-down": "CALLUP",
    "6-down": "AROMA",
@@ -45,8 +45,28 @@
    "27-across": "CRUSADO",
    "28-across": "DREAMS",
    "29-across": "ASSESSED"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "MEADOWSWEET",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "LUNCHHOUR",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SOP",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,8 +77,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Looks pretty abroad in 'a rain-coat, very shiny !",
+    "text": "Looks pretty abroad in a rain-coat, very shiny !",
     "enumeration": "8"
+   },
+   "solution": "MAJOLICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very shiny",
+      "at": 36,
+      "note": "a loose description of a thing by its glossy surface rather than a name for it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in puts one piece inside another, as a body goes inside a garment"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rain-coat",
+         "at": 25,
+         "gives": "MAC",
+         "note": "a mac is the British short form of mackintosh, a waterproof coat"
+        },
+        {
+         "words": "Looks pretty abroad",
+         "at": 0,
+         "gives": "JOLI",
+         "note": "abroad sends you to France, where 'joli' is the word for pretty"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cuts a glamorous figure overseas in gleaming wet-weather gear.",
+     "walkthrough": "'in' puts the French JOLI inside MAC, and the A that the clue prints before the coat is placed at the end.",
+     "definitionFit": "Majolica is tin-glazed Italian pottery, known for its bright, glossy finish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -78,6 +151,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "MEADOWSWEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorative pudding for the riverside picnic?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decorative pudding for the riverside picnic?",
+       "at": 0,
+       "note": "a pretty wild flower of damp ground, whose name sounds like grassland followed by the British word for pudding"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Meadowsweet is a wild flower of riverbanks, and 'sweet' is British for dessert, eaten here in a meadow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pudding"
+    }
    }
   },
   {
@@ -91,6 +192,44 @@
    "clue": {
     "text": "The grandson of Boaz and Ruth sounds rather girlish!",
     "enumeration": "5"
+   },
+   "solution": "JESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The grandson of Boaz and Ruth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "JESSE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 30,
+       "note": "sounds means a word is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rather girlish",
+       "at": 37,
+       "gives": "JESSIE",
+       "note": "jessie is British slang for an effeminate man, and is also a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biblical boy has a high-pitched voice.",
+     "definitionFit": "In the Bible Ruth and Boaz had Obed, whose son was the father of King David."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -111,7 +250,32 @@
      }
     ]
    },
-   "solution": "LUNCHHOUR"
+   "solution": "LUNCHHOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voucher-time in the City ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Voucher-time in the City ?",
+       "at": 0,
+       "note": "British firms gave office staff luncheon vouchers to spend on a midday meal; the City is London's financial district"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "City office workers spent their luncheon vouchers in the midday break."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +286,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "A bit drafty for the \" necromancers at work ?",
+    "text": "A bit drafty for the necromancers at work?",
     "enumeration": "4-2",
     "separators": [
      {
@@ -131,7 +295,35 @@
      }
     ]
    },
-   "solution": "CALLUP"
+   "solution": "CALLUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit drafty for the necromancers at work?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit drafty for the necromancers at work?",
+       "at": 0,
+       "note": "drafty points to the draft, or conscription; necromancers do the same to the spirits of the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wizards complain of a chilly workplace.",
+     "definitionFit": "The call-up is the military draft, and necromancers call up the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drafty"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,8 +334,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Everything's in step : for this deity",
+    "text": "Everything's in step for this deity",
     "enumeration": "6"
+   },
+   "solution": "PALLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this deity",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step",
+       "at": 16,
+       "gives": "PAS",
+       "note": "pas is a dance step, borrowed from French"
+      },
+      {
+       "words": "Everything's",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everything is all, and the 's is short for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole world marches in time to honour a god.",
+     "definitionFit": "Pallas is a title of Athena, the Greek goddess of wisdom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "step"
+    }
    }
   },
   {
@@ -155,10 +389,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Whither is' the perfume to be 'dispatched ?",
+    "text": "Whither is the perfume to be dispatched?",
     "enumeration": "5"
    },
-   "solution": "AROMA"
+   "solution": "AROMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whither is the perfume to be dispatched?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whither is the perfume to be dispatched?",
+       "at": 0,
+       "note": "a word for a scent that, split in two, would be an Italian's way of addressing a parcel to the capital"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shipping clerk asks for the address on a parcel of scent.",
+     "definitionFit": "Aroma is a scent, and 'a Roma' is Italian for 'to Rome', a destination."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Whither"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +434,33 @@
     "text": "He's not necessarily a lord !",
     "enumeration": "9"
    },
-   "solution": "LANDOWNER"
+   "solution": "LANDOWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's not necessarily a lord !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's not necessarily a lord !",
+       "at": 0,
+       "note": "someone with an estate need have no title; nor need such a person let it out to tenants"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anyone may possess an estate without being a peer or letting it as a landlord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lord"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,6 +473,33 @@
    "clue": {
     "text": "Would — be concessionaire's offering",
     "enumeration": "3"
+   },
+   "solution": "SOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would — be concessionaire's offering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would — be concessionaire's offering",
+       "at": 0,
+       "note": "a concessionaire here is someone who wants to make a concession: what they offer is something small to keep others quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sop is a small concession given to pacify someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concessionaire's"
+    }
    }
   },
   {
@@ -199,7 +514,34 @@
     "text": "Footballers who should have plenty of shots?",
     "enumeration": "7"
    },
-   "solution": "ARSENAL"
+   "solution": "ARSENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballers who should have plenty of shots?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Footballers who should have plenty of shots?",
+       "at": 0,
+       "note": "the team's name is also the word for a store of weapons and ammunition, so shots are rounds as well as kicks at goal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arsenal is a London football club, and an arsenal is a store stocked with ammunition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shots"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +552,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Or. hear the -people's feet Still going past me in the 'street \"(Stevenson) .",
+    "text": "\"Or hear the —— people's feet Still going past me in the street\" (Stevenson)",
     "enumeration": "5-2",
     "separators": [
      {
@@ -219,7 +561,32 @@
      }
     ]
    },
-   "solution": "GROWNUP"
+   "solution": "GROWNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Or hear the —— people's feet Still going past me in the street\" (Stevenson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Or hear the —— people's feet Still going past me in the street\" (Stevenson)",
+       "at": 0,
+       "note": "a quotation with a gap: in Bed in Summer, a child sent to bed in daylight listens to adults passing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stevenson's poem Bed in Summer has exactly this phrase for the adults still out walking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -233,7 +600,33 @@
     "text": "Yachtswoman ?",
     "enumeration": "6"
    },
-   "solution": "GRETEL"
+   "solution": "GRETEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yachtswoman ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yachtswoman ?",
+       "at": 0,
+       "note": "a yacht with a woman's name: the Australian challenger for the America's Cup in 1962"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gretel was the Australian yacht that raced for the America's Cup in 1962, named after a woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +637,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old -.: fashioned 'hospitality that calls for half-a crown nowadays!",
+    "text": "Old-fashioned hospitality that calls for half-a-crown nowadays!",
     "enumeration": "4-5",
     "separators": [
      {
@@ -253,7 +646,34 @@
      }
     ]
    },
-   "solution": "OPENHOUSE"
+   "solution": "OPENHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned hospitality that calls for half-a-crown nowadays!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old-fashioned hospitality that calls for half-a-crown nowadays!",
+       "at": 0,
+       "note": "owners of stately homes once welcomed all comers free; by the 1960s they charged visitors, and half-a-crown was a British coin worth an eighth of a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumble that a warm welcome now comes with a charge.",
+     "definitionFit": "To keep open house is to welcome everyone; a stately home open to the public charges admission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -267,7 +687,41 @@
     "text": "Morning's for us, love",
     "enumeration": "5"
    },
-   "solution": "AMOUR"
+   "solution": "AMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "love",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Morning's",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m. stands for the morning, and the 's is short for 'is'"
+      },
+      {
+       "words": "for us",
+       "at": 10,
+       "gives": "OUR",
+       "note": "something that is for us is our own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tender remark to a sweetheart that the early hours belong to the couple.",
+     "definitionFit": "Amour is a love affair, the French word adopted into English."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 13,
@@ -287,7 +741,42 @@
      }
     ]
    },
-   "solution": "ROSEDIAMOND"
+   "solution": "ROSEDIAMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in precious fashion",
+      "at": 15,
+      "note": "a phrase for a thing made of precious stuff, shaped in a particular style"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Got up",
+       "at": 0,
+       "gives": "ROSE",
+       "note": "to have got up is to have risen to one's feet"
+      },
+      {
+       "words": "type",
+       "at": 10,
+       "gives": "DIAMOND",
+       "note": "diamond is the old printers' name for a very small size of type"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone affected dressed up to sit at the typewriter.",
+     "definitionFit": "A rose diamond is a precious stone fashioned in a particular cut, with a faceted dome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 14,
@@ -301,7 +790,42 @@
     "text": "4 a whole Scotsman",
     "enumeration": "6"
    },
-   "solution": "SUMMON"
+   "solution": "SUMMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "4",
+      "at": 0,
+      "note": "the number sends you to the answer at 4 down, read as a verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a whole",
+       "at": 2,
+       "gives": "SUM",
+       "note": "a sum is the total, everything together"
+      },
+      {
+       "words": "Scotsman",
+       "at": 10,
+       "gives": "MON",
+       "note": "mon is the Scots way of saying man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four of something for one complete Scot.",
+     "definitionFit": "Four down is CALL UP, and to call someone up is to order them to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "4"
+    }
+   }
   },
   {
    "number": 15,
@@ -315,7 +839,32 @@
     "text": "Musical clock?",
     "enumeration": "9"
    },
-   "solution": "METRONOME"
+   "solution": "METRONOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical clock?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical clock?",
+       "at": 0,
+       "note": "it ticks like a clock and keeps time, but the time it keeps is the beat for a player"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the ticking device that marks the tempo for musicians."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 16,
@@ -326,10 +875,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "And what he does in-reply?",
+    "text": "And what he does in reply?",
     "enumeration": "8"
    },
-   "solution": "RESPONDS"
+   "solution": "RESPONDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And what he does in reply?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And what he does in reply?",
+       "at": 0,
+       "note": "the clue runs on from 14 across: he is the Scotsman there, and this is how he reacts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who is sent for answers the call, and answering is replying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +914,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "By \"inference, the city home of Keats ?",
+    "text": "By inference, the city home of Keats?",
     "enumeration": "4-5",
     "separators": [
      {
@@ -349,7 +923,34 @@
      }
     ]
    },
-   "solution": "PENTHOUSE"
+   "solution": "PENTHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By inference, the city home of Keats?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By inference, the city home of Keats?",
+       "at": 0,
+       "note": "a Keats sonnet begins 'To one who has been long in city', followed by an old word for shut in: infer where such a person lived"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats wrote 'To one who has been long in city pent', so that person's house is a rooftop city flat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inference"
+    }
+   }
   },
   {
    "number": 18,
@@ -363,7 +964,42 @@
     "text": "Being one plate up",
     "enumeration": "6"
    },
-   "solution": "ANIMAL"
+   "solution": "ANIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 16,
+       "note": "in a down entry, up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one plate",
+       "at": 6,
+       "gives": "LAMINA",
+       "note": "a lamina is a thin plate or layer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is ahead by a single dish.",
+     "definitionFit": "Any living creature is a being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Being"
+    }
+   }
   },
   {
    "number": 19,
@@ -377,7 +1013,33 @@
     "text": "Put in the best seats",
     "enumeration": "8"
    },
-   "solution": "ENTHRONE"
+   "solution": "ENTHRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in the best seats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in the best seats",
+       "at": 0,
+       "note": "not a theatre usher's job: the grandest seat of all is the one a monarch is given"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The best seat is the royal one, and placing a monarch on it is this ceremony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "seats"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,10 +1050,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Caught bythe drummer ?",
+    "text": "Caught by the drummer?",
     "enumeration": "6"
    },
-   "solution": "SNARED"
+   "solution": "SNARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caught by the drummer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Caught by the drummer?",
+       "at": 0,
+       "note": "a word for trapped that brings to mind one of the drums in a kit, the one with rattling wires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A percussionist nabs somebody.",
+     "definitionFit": "Snared means trapped, and the snare is a drum with wires across its lower skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drummer"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,10 +1092,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Refreshers at the bar.",
+    "text": "Refreshers at the bar?",
     "enumeration": "6"
    },
-   "solution": "SNACKS"
+   "solution": "SNACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refreshers at the bar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Refreshers at the bar?",
+       "at": 0,
+       "note": "a refresher is an extra fee for a barrister, but this bar serves light food"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Light bites refresh customers at a bar where food is served."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,6 +1135,65 @@
    "clue": {
     "text": "Our ruffled appearance in teetotal surroundings is decidedly fishy",
     "enumeration": "5"
+   },
+   "solution": "TROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decidedly fishy",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in sets one piece between the parts of another"
+      },
+      {
+       "text": "surroundings",
+       "at": 35,
+       "note": "surroundings are what lies on either side, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "teetotal",
+       "at": 26,
+       "gives": "TT",
+       "note": "TT is the abbreviation for teetotal, never drinking alcohol"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruffled appearance",
+         "at": 4,
+         "note": "something ruffled is put into disorder, so its letters appear in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Our",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Turning up dishevelled among people who never drink looks suspicious.",
+     "walkthrough": "'ruffled appearance' turns OUR into ROU, which goes in TT's 'surroundings'.",
+     "definitionFit": "A trout is literally a fish, so 'fishy' is meant as fish-like, not as suspicious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
    }
   },
   {
@@ -429,10 +1205,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "Up. the' pole, but can add' up to thousand!",
+    "text": "Up the pole, but can add up to a thousand!",
     "enumeration": "5"
    },
-   "solution": "TOTEM"
+   "solution": "TOTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up the pole",
+      "at": 0,
+      "note": "normally an idiom for crazy; here, what you see carved on a pole"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "can add up",
+       "at": 17,
+       "gives": "TOTE",
+       "note": "to tote up is to add, and the tote is the racecourse machine that totals bets"
+      },
+      {
+       "words": "a thousand",
+       "at": 31,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A madman can still count impressively high.",
+     "definitionFit": "A totem is a tribal emblem carved up a totem pole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1258,48 @@
     "text": "Where to get a \"U\" chairman",
     "enumeration": "9"
    },
-   "solution": "MANCHURIA"
+   "solution": "MANCHURIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "asks for a place, so the place itself is what is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get a",
+       "at": 6,
+       "note": "to get one thing out of another you rework what you are given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "\"U\"",
+       "at": 15,
+       "gives": "U",
+       "note": "taken as written"
+      },
+      {
+       "words": "chairman",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide to finding an upper-class person to run the meeting.",
+     "walkthrough": "'U' is 1950s slang for upper-class, but here it is just a letter. 'to get a' is a light signal to rearrange U and CHAIRMAN.",
+     "definitionFit": "Manchuria is a region of north-east China, so it answers the question of place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chairman"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1313,48 @@
     "text": "Plenty of sheets in this mare's-nest",
     "enumeration": "5"
    },
-   "solution": "REAMS"
+   "solution": "REAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plenty of sheets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in this",
+       "at": 17,
+       "note": "points to the words that hold the needed letters"
+      },
+      {
+       "text": "nest",
+       "at": 32,
+       "note": "a mare's-nest is a muddle, so the letters beside it are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mare's",
+       "at": 25,
+       "gives": "MARES",
+       "note": "taken as written, with the s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great heap of bedding lies in a horse's untidy home.",
+     "walkthrough": "A mare's-nest is a confused mess: 'in this' and 'nest' tell you to muddle MARES.",
+     "definitionFit": "A ream is about 500 sheets of paper, so several make plenty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sheets"
+    }
+   }
   },
   {
    "number": 26,
@@ -471,10 +1365,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hardly enough for..' a battle-dress, however",
+    "text": "Hardly enough for a battle-dress, however",
     "enumeration": "7"
    },
-   "solution": "FRONTAL"
+   "solution": "FRONTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly enough for a battle-dress, however",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly enough for a battle-dress, however",
+       "at": 0,
+       "note": "the word describes a head-on attack in battle, but as a garment it is only a band worn on the forehead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier's uniform runs short of cloth.",
+     "definitionFit": "A frontal assault belongs in battle, yet a frontal is merely a forehead band, scant clothing for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "battle-dress"
+    }
+   }
   },
   {
    "number": 26,
@@ -485,10 +1406,37 @@
    },
    "length": 3,
    "clue": {
-    "text": "It's just crazy'!",
+    "text": "It's just crazy!",
     "enumeration": "3"
    },
-   "solution": "FAD"
+   "solution": "FAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's just crazy!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's just crazy!",
+       "at": 0,
+       "note": "crazy is to be read as 'like a craze', a passing fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A craze is a short-lived fashion, so the thing is craze-like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crazy"
+    }
+   }
   },
   {
    "number": 27,
@@ -502,7 +1450,49 @@
     "text": "Cash for almost the entire expedition",
     "enumeration": "7"
    },
-   "solution": "CRUSADO"
+   "solution": "CRUSADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "almost the entire",
+       "at": 9,
+       "note": "almost means not quite all of it is right, so a single letter differs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expedition",
+       "at": 27,
+       "gives": "CRUSADE",
+       "note": "a crusade was a military expedition to the Holy Land"
+      },
+      {
+       "gives": "E"
+      },
+      {
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Funds to cover most of the cost of a journey.",
+     "walkthrough": "'almost the entire' keeps all of CRUSADE but its last letter; the clue leaves you to find the coin's final O in place of E.",
+     "definitionFit": "A crusado was an old Portuguese coin, stamped with a cross."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cash"
+    }
+   }
   },
   {
    "number": 28,
@@ -513,10 +1503,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Days that are over, — that are done\" (Swinburne)",
+    "text": "\"Days that are over, —— that are done\" (Swinburne)",
     "enumeration": "6"
    },
-   "solution": "DREAMS"
+   "solution": "DREAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Days that are over, —— that are done\" (Swinburne)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Days that are over, —— that are done\" (Swinburne)",
+       "at": 0,
+       "note": "a quotation with a gap from the poet's lament for lost time: the word matches 'days' as something that has ended"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Swinburne's line pairs past days with the hopes or sleeping visions that ended with them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -527,10 +1542,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Rated Stevenson's travelling — companion at Edinburgh ?",
+    "text": "Rated Stevenson's travelling-companion at Edinburgh?",
     "enumeration": "8"
    },
-   "solution": "ASSESSED"
+   "solution": "ASSESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 39,
+       "note": "at sets one thing next to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stevenson's travelling-companion",
+       "at": 6,
+       "gives": "ASSESS",
+       "note": "his Travels with a Donkey starred Modestine, a female: an ass with the feminine ending -ess"
+      },
+      {
+       "words": "Edinburgh",
+       "at": 42,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic in the Scottish capital gives marks to the author's fellow tourist.",
+     "walkthrough": "Robert Louis Stevenson wrote Travels with a Donkey in the Cévennes; 'at' simply sets the pieces side by side.",
+     "definitionFit": "To rate something is to judge its value."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "companion"
+    }
+   }
   }
  ]
 }
