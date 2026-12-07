@@ -15,9 +15,65 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "1-across": "FORTHRIGHT",
+   "2-down": "REVERSION",
+   "3-down": "HIGHWAYROBBERY",
+   "4-down": "INSTANT",
+   "5-down": "HARWELL",
+   "6-across": "ARGO",
+   "7-down": "REMUS",
+   "8-down": "OWNERSHIP",
+   "9-down": "DAYLIGHTSAVING",
+   "10-across": "RAVAGES",
+   "11-across": "ROADMAN",
+   "12-across": "SCREWTAPE",
+   "13-across": "LOSER",
+   "15-across": "TELEGRAPH",
+   "16-down": "ARAUCARIA",
+   "20-across": "TRAMP",
+   "22-down": "ORSON",
+   "23-across": "AFFIANCED",
+   "24-down": "DAMON",
+   "25-across": "ALSORAN",
+   "26-across": "EPIGRAM",
+   "28-across": "CROSSGRAIN"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "FARES",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "PLINY",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "PICKABACK",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "DUFFERS",
+    "sure": 88,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "KENT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +87,63 @@
     "text": "Outspoken in support of the detailed claim",
     "enumeration": "10"
    },
-   "solution": "FORTHRIGHT"
+   "solution": "FORTHRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outspoken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in support of",
+       "at": 10,
+       "gives": "FOR",
+       "note": "to be in support of something is to be for it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 28,
+         "note": "read as de-tailed: having had its tail, the last letter, cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 24,
+         "gives": "THE",
+         "note": "taken as written before its trimming"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "claim",
+       "at": 37,
+       "gives": "RIGHT",
+       "note": "a claim to something is a right to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody speaks up loudly for a fully worked-out demand.",
+     "walkthrough": "'detailed' looks like a description of the claim, but it is de-tailed and acts on 'the', leaving TH.",
+     "definitionFit": "Both describe someone who states opinions frankly, without softening them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
+   }
   },
   {
    "number": 1,
@@ -42,8 +154,31 @@
    },
    "length": 5,
    "clue": {
-    "text": ".Gets on with passengers",
+    "text": "Gets on with passengers",
     "enumeration": "5"
+   },
+   "solution": "FARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets on",
+      "at": 0,
+      "meaning": "manages or progresses, well or badly"
+     },
+     {
+      "text": "passengers",
+      "at": 13,
+      "meaning": "what taxi drivers call the people they carry"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who fares well gets on well, and a taxi's paying customers are its fares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gets"
+    }
    }
   },
   {
@@ -58,7 +193,60 @@
     "text": "Come-back for clergyman who gets no rise otherwise",
     "enumeration": "9"
    },
-   "solution": "REVERSION"
+   "solution": "REVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come-back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who gets",
+       "at": 24,
+       "note": "the first piece acquires what follows, joined on after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clergyman",
+       "at": 14,
+       "gives": "REV",
+       "note": "Rev is short for Reverend, a clergyman's title"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "otherwise",
+         "at": 41,
+         "note": "otherwise means in another way, so letters are arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no rise",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vicar denied any other pay increase returns to the job.",
+     "walkthrough": "'otherwise' rearranges NO RISE into ERSION, and 'who gets' hands it to the clergyman.",
+     "definitionFit": "A return to an earlier state or owner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "otherwise"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +257,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "It Includes a standing deli delivery order",
+    "text": "It includes a standing delivery order",
     "enumeration": "7,7",
     "separators": [
      {
@@ -78,7 +266,34 @@
      }
     ]
    },
-   "solution": "HIGHWAYROBBERY"
+   "solution": "HIGHWAYROBBERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It includes a standing delivery order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It includes a standing delivery order",
+       "at": 0,
+       "note": "not a regular milk order but the mounted thief's command to stand and deliver"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dick Turpin and his kind ordered travellers to 'Stand and deliver!' their valuables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +307,28 @@
     "text": "Coffee of the month ?",
     "enumeration": "7"
    },
-   "solution": "INSTANT"
+   "solution": "INSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coffee",
+      "at": 0,
+      "meaning": "the kind made from powder by just adding hot water"
+     },
+     {
+      "text": "of the month",
+      "at": 7,
+      "meaning": "in old business letters, 'your letter of the 5th inst.' means the current month"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is coffee made from powder, and in formal letters, often cut to 'inst.', means of the current month."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +342,59 @@
     "text": "Where atomic research revolutionized war in the underworld?",
     "enumeration": "7"
    },
-   "solution": "HARWELL"
+   "solution": "HARWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where atomic research",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the underworld",
+       "at": 44,
+       "gives": "HELL",
+       "note": "hell is the underworld of the damned"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolutionized",
+         "at": 22,
+         "note": "something revolutionized is radically changed, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "war",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nuclear science has transformed fighting between gangs, or in Hades.",
+     "definitionFit": "Britain's Atomic Energy Research Establishment was set up at this Oxfordshire village in 1946."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,10 +405,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "Old ship in. poem about' a quinquereme of Nineveh",
+    "text": "Old ship in poem about a quinquireme of Nineveh",
     "enumeration": "4"
    },
-   "solution": "ARGO"
+   "solution": "ARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "the vessel lies within a longer word, so the outer letters on both sides are left behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poem about a quinquireme of Nineveh",
+       "at": 12,
+       "gives": "CARGOES",
+       "note": "John Masefield's Cargoes opens with the line 'Quinquireme of Nineveh from distant Ophir'"
+      },
+      {
+       "gives": "C"
+      },
+      {
+       "gives": "ES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verse describes an ancient oared vessel sailing from Nineveh.",
+     "walkthrough": "Masefield's poem, once learnt in every British school, is CARGOES; 'in' says to look inside it, dropping C and ES.",
+     "definitionFit": "Jason and his crew sailed this vessel in Greek legend to fetch the Golden Fleece."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +463,33 @@
     "text": "J. C. Harris's uncle",
     "enumeration": "5"
    },
-   "solution": "REMUS"
+   "solution": "REMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "J. C. Harris's uncle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "J. C. Harris's uncle",
+       "at": 0,
+       "note": "not a relative but the storyteller created by Joel Chandler Harris, who tells of Brer Rabbit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Joel Chandler Harris wrote the Brer Rabbit tales as told by an 'Uncle' of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uncle"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +503,46 @@
     "text": "Ten points of the law won ? Perish confusion!",
     "enumeration": "9"
    },
-   "solution": "OWNERSHIP"
+   "solution": "OWNERSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ten points of the law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 35,
+       "note": "confusion is disorder, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "won",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "Perish",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legal victory on every count leaves no room for doubt.",
+     "walkthrough": "The proverb says possession is nine points of the law, so full legal title makes ten; 'confusion' jumbles WON PERISH.",
+     "definitionFit": "If possession is nine points of the law, having legal title is the full ten."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +562,34 @@
      }
     ]
    },
-   "solution": "DAYLIGHTSAVING"
+   "solution": "DAYLIGHTSAVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrangement for us to see High Noon at one ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arrangement for us to see High Noon at one ?",
+       "at": 0,
+       "note": "no film showing: when the clocks go forward an hour, the sun is highest at one o'clock"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Putting the clocks forward in summer makes the sun reach its height at one instead of twelve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Noon"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +603,48 @@
     "text": "Destruction caused by storms round Virginia",
     "enumeration": "7"
    },
-   "solution": "PAVAGES"
+   "solution": "RAVAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 29,
+       "note": "what is round something surrounds it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "storms",
+       "at": 22,
+       "gives": "RAGES",
+       "note": "as a verb, storms means rages"
+      },
+      {
+       "words": "Virginia",
+       "at": 35,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad weather has wrecked parts of an American state.",
+     "definitionFit": "The damage left behind by war, weather or time is spoken of in the plural this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "storms"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +655,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "J. L. McAdam — or Chesterton's ton's rolling English drunkard?",
+    "text": "J. L. McAdam — or Chesterton's rolling English drunkard?",
     "enumeration": "4-3",
     "separators": [
      {
@@ -202,7 +664,28 @@
      }
     ]
    },
-   "solution": "ROADMAN"
+   "solution": "ROADMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "J. L. McAdam",
+      "at": 0,
+      "meaning": "John Loudon McAdam was the Scottish engineer who gave his name to macadam surfacing"
+     },
+     {
+      "text": "Chesterton's rolling English drunkard",
+      "at": 18,
+      "meaning": "in G. K. Chesterton's poem 'the rolling English drunkard' made the winding highways of England"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "McAdam built highways for a living, and Chesterton's poem credits its drunkard with making the rolling English ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +699,41 @@
     "text": "Salary a record for a literary devil",
     "enumeration": "9"
    },
-   "solution": "SCREWTAPE"
+   "solution": "SCREWTAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a literary devil",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salary",
+       "at": 0,
+       "gives": "SCREW",
+       "note": "screw is old British slang for wages"
+      },
+      {
+       "words": "a record",
+       "at": 7,
+       "gives": "TAPE",
+       "note": "a tape is a recording of sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fiendish writer is paid by being given an LP.",
+     "definitionFit": "C. S. Lewis's The Screwtape Letters are written by a senior demon of that name to his nephew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +747,28 @@
     "text": "One such as little Bo-Peep who comes off worst",
     "enumeration": "5"
    },
-   "solution": "LOSER"
+   "solution": "LOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One such as little Bo-Peep",
+      "at": 0,
+      "meaning": "the nursery-rhyme shepherdess mislaid her sheep and couldn't find them"
+     },
+     {
+      "text": "who comes off worst",
+      "at": 27,
+      "meaning": "the person beaten in a contest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Bo-Peep lost her sheep, and whoever comes off worst in a contest has lost it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 14,
@@ -243,6 +781,32 @@
    "clue": {
     "text": "Rome's natural historian perished with Pompeii",
     "enumeration": "5"
+   },
+   "solution": "PLINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rome's natural historian perished with Pompeii",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rome's natural historian perished with Pompeii",
+       "at": 0,
+       "note": "the Elder of two Roman writers wrote a Natural History and died in the eruption of Vesuvius in AD 79"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Elder wrote the encyclopedic Natural History and was killed when Vesuvius buried the town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -256,6 +820,30 @@
    "clue": {
     "text": "Job for football selectors ? So one's taken for a ride",
     "enumeration": "9"
+   },
+   "solution": "PICKABACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Job for football selectors ?",
+      "at": 0,
+      "meaning": "read as three words, it is choosing a defender for the team"
+     },
+     {
+      "text": "So one's taken for a ride",
+      "at": 29,
+      "meaning": "so means in this manner: carried on somebody's shoulders"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Selectors may have to pick a back, and a child carried on someone's shoulders rides this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ride"
+    }
    }
   },
   {
@@ -270,7 +858,53 @@
     "text": "Send message \" Gelert in a bad way-Herbert \"",
     "enumeration": "9"
    },
-   "solution": "TELEGRAPH"
+   "solution": "TELEGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send message",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a bad way",
+         "at": 22,
+         "note": "being in a bad way is being in disorder, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gelert",
+         "at": 15,
+         "note": "taken as written; Gelert was a faithful hound of Welsh legend"
+        }
+       ]
+      },
+      {
+       "words": "Herbert",
+       "at": 35,
+       "gives": "APH",
+       "note": "A. P. Herbert, the British humorist and MP, signed himself with his three initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An urgent wire tells Herbert that the dog Gelert is very ill.",
+     "walkthrough": "'in a bad way' turns GELERT into TELEGR. The writer A. P. Herbert was known by his initials in Punch magazine.",
+     "definitionFit": "As a verb, it is to communicate by wire."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Herbert"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,10 +915,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "The. Monkeypuzzle song including Gold Car",
+    "text": "The Monkeypuzzle Song — including Gold Car",
     "enumeration": "9"
    },
-   "solution": "ARAUCARIA"
+   "solution": "ARAUCARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Monkeypuzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 24,
+       "note": "to include something is to hold it within, so one piece contains the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Song",
+       "at": 17,
+       "gives": "ARIA",
+       "note": "an aria is a song in an opera"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Gold",
+         "at": 34,
+         "gives": "AU",
+         "note": "Au is the chemical symbol for gold"
+        },
+        {
+         "words": "Car",
+         "at": 39,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelty number called The Monkeypuzzle Song mentions a golden motor.",
+     "definitionFit": "This is the botanical name of the genus to which the Chilean monkey-puzzle tree belongs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Monkeypuzzle"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,6 +982,48 @@
    "clue": {
     "text": "Swindle, with wrong boy getting twisted",
     "enumeration": "9"
+   },
+   "solution": "CONTORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "twisted",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Swindle",
+       "at": 0,
+       "gives": "CON",
+       "note": "a con is a confidence trick"
+      },
+      {
+       "words": "wrong",
+       "at": 14,
+       "gives": "TORT",
+       "note": "a tort is a civil wrong in law"
+      },
+      {
+       "words": "boy",
+       "at": 20,
+       "gives": "ED",
+       "note": "Ed is a boy's name, short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fraud involving the wrong lad becomes warped.",
+     "walkthrough": "'twisted' looks like an anagram signal, but it is the definition.",
+     "definitionFit": "Something bent out of its normal shape, as a face is by pain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "twisted"
+    }
    }
   },
   {
@@ -310,6 +1037,60 @@
    "clue": {
     "text": "Artist in interchange with athletic coach",
     "enumeration": "7"
+   },
+   "solution": "TRAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "athletic coach",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 15,
+         "note": "a change is an alteration, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inter",
+         "at": 10,
+         "note": "the first part of 'interchange', taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter swaps places with a sports instructor.",
+     "walkthrough": "Split 'interchange' into inter and change: 'change' turns INTER into TINER, and 'in' puts the artist inside.",
+     "definitionFit": "Someone who prepares athletes for competition."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "interchange"
+    }
    }
   },
   {
@@ -323,6 +1104,33 @@
    "clue": {
     "text": "Foolish pudding-heads !",
     "enumeration": "7"
+   },
+   "solution": "DUFFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolish pudding-heads !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foolish pudding-heads !",
+       "at": 0,
+       "note": "stupid people, with a nod to duff, the boiled pudding of plum duff"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Incompetent or stupid people, and the word opens with duff, a boiled suet pudding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -337,7 +1145,11 @@
     "text": "Vagrant Marxist leader ensnared",
     "enumeration": "5"
    },
-   "solution": "TRAMP"
+   "solution": "TRAMP",
+   "annotationWithheld": {
+    "why": "Vagrant Marxist leader ensnared: the M of Marxist goes in TRAP, but 'ensnared' alone would have to be both the container indicator and the word giving TRAP.",
+    "clue": "Vagrant Marxist leader ensnared"
+   }
   },
   {
    "number": 21,
@@ -356,6 +1168,67 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ABOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mushroom-producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 38,
+       "note": "about means around, so the rest goes on either side of one piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "goes to",
+         "at": 23,
+         "note": "one piece travels up to the next and stands beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jack",
+         "at": 18,
+         "gives": "AB",
+         "note": "a Jack is a sailor, AB for able-bodied seaman"
+        },
+        {
+         "words": "doctor",
+         "at": 31,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a British doctor's degree"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 44,
+       "gives": "O",
+       "note": "the figure zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fungus grower called Jack visits the surgery without any real complaint.",
+     "walkthrough": "'goes to' sets the sailor beside the doctor, and 'about' wraps the pair round the zero. The mushroom is a cloud.",
+     "definitionFit": "Its explosion throws up a huge mushroom-shaped cloud."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Mushroom-producer"
+    }
    }
   },
   {
@@ -370,7 +1243,40 @@
     "text": "Brother born on Valentine's Day, or another relation?",
     "enumeration": "5"
    },
-   "solution": "ARSON"
+   "solution": "ORSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brother born on Valentine's Day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 33
+      },
+      {
+       "words": "another relation",
+       "at": 36,
+       "gives": "SON",
+       "note": "a son is a relative, other than a brother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's sibling, or some other family member, has a birthday on February 14th.",
+     "walkthrough": "Valentine is not the saint but a hero of medieval romance, and his day is the day he and his twin were born.",
+     "definitionFit": "In the French romance, Valentine and Orson are twin brothers, so they share a birthday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Valentine's"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1290,34 @@
     "text": "What a plight such couples are in!",
     "enumeration": "9"
    },
-   "solution": "AFFIANCED"
+   "solution": "AFFIANCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a plight such couples are in!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a plight such couples are in!",
+       "at": 0,
+       "note": "plight is not a predicament but a pledge, as in plighting one's troth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An engaged pair have plighted their troth, promising to marry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plight"
+    }
+   }
   },
   {
    "number": 24,
@@ -395,10 +1328,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "The Return of the Wand, ever, a bosom friend",
+    "text": "The Return of the Wanderer, a bosom friend",
     "enumeration": "5"
    },
-   "solution": "DAMON"
+   "solution": "DAMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bosom friend",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "The Return of",
+       "at": 0,
+       "note": "a return is a journey back, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Wanderer",
+       "at": 14,
+       "gives": "NOMAD",
+       "note": "a nomad is a wanderer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A close companion comes home from his travels.",
+     "definitionFit": "In Greek legend Damon and Pythias were such devoted friends that one stood hostage for the other's life."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1386,57 @@
      }
     ]
    },
-   "solution": "ALSORAN"
+   "solution": "ALSORAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets no place",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hearted",
+       "at": 14,
+       "note": "the heart is the centre, so letters are placed in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "ALAN",
+       "note": "Alan is a boy's name"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "so",
+         "at": 5
+        },
+        {
+         "words": "right",
+         "at": 8,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thoroughly decent lad fails to get on in life.",
+     "walkthrough": "'hearted' puts SO and R at the centre of ALAN. The place is one in a race: first, second or third.",
+     "definitionFit": "A racehorse finishing outside the first three is listed as one that merely took part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,7 +1450,34 @@
     "text": "Martial lines",
     "enumeration": "7"
    },
-   "solution": "EPIGRAM"
+   "solution": "EPIGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Martial lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Martial lines",
+       "at": 0,
+       "note": "Martial is not warlike here but the Roman poet, famous for short witty verses"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Latin poet Martial wrote twelve books of these short, pointed poems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Martial"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,6 +1490,28 @@
    "clue": {
     "text": "Part of England Scott knew .",
     "enumeration": "4"
+   },
+   "solution": "KENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of England",
+      "at": 0,
+      "meaning": "a county in the south-east corner of the country"
+     },
+     {
+      "text": "Scott knew",
+      "at": 16,
+      "meaning": "the Scots verb ken means know, and Sir Walter Scott would use its past tense"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a county in south-east England, and also the Scots past tense of 'ken', to know."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -456,7 +1523,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "It. goes the wrong way through the wood",
+    "text": "It goes the wrong way through the wood",
     "enumeration": "5-5",
     "separators": [
      {
@@ -465,7 +1532,34 @@
      }
     ]
    },
-   "solution": "EROSSGRAIN"
+   "solution": "CROSSGRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes the wrong way through the wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes the wrong way through the wood",
+       "at": 0,
+       "note": "wood is timber rather than a forest, and the thing running through it lies athwart its fibres"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Timber fibres running athwart the usual direction make the wood awkward to work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wood"
+    }
+   }
   }
  ]
 }
