@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Not so rusty machine assembler",
     "enumeration": "6"
    },
-   "solution": "FITTER"
+   "solution": "FITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so rusty",
+      "at": 0,
+      "meaning": "rusty here means out of condition, so this is someone in better shape"
+     },
+     {
+      "text": "machine assembler",
+      "at": 13,
+      "meaning": "a worker who puts machinery together"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone less rusty is in better physical shape; the same word is the trade name for a mechanic who assembles machinery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rusty"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +70,59 @@
     "text": "Clowning around middle of lecture is trivial",
     "enumeration": "8"
    },
-   "solution": "FOOTLING"
+   "solution": "FOOTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trivial",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 9,
+       "note": "around means surrounding, so one part wraps about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clowning",
+       "at": 0,
+       "gives": "FOOLING",
+       "note": "clowning is fooling, acting the fool"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 16,
+         "note": "only the central letter is wanted from what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lecture",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student playing the fool halfway through a talk is no great matter.",
+     "walkthrough": "'Clowning around' reads as one phrase, but 'around' is the container signal, wrapping FOOLING about T, the 'middle of' lecture.",
+     "definitionFit": "A footling complaint is a petty one, of no importance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +142,34 @@
      }
     ]
    },
-   "solution": "TREETRUNK"
+   "solution": "TREETRUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Branch supporter with strong roots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Branch supporter with strong roots",
+       "at": 0,
+       "note": "not a loyal member of a local party, but the thing in a wood that literally holds up boughs and is anchored in the soil"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The trunk is the woody column that bears the boughs and is anchored in the soil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Branch"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +183,46 @@
     "text": "Comfort guy losing head",
     "enumeration": "4"
    },
-   "solution": "EASE"
+   "solution": "EASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing head",
+       "at": 12,
+       "note": "the head is the first letter, and it is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guy",
+       "at": 8,
+       "gives": "TEASE",
+       "note": "to guy someone is to tease or make fun of them"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is consoling a man in a panic.",
+     "walkthrough": "'guy' looks like a man, but here it is a verb meaning to make fun of; 'losing head' takes the T from TEASE.",
+     "definitionFit": "As nouns both mean freedom from pain or effort: a life of comfort is a relaxed one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "guy"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +236,57 @@
     "text": "Teacher of English or about money",
     "enumeration": "8"
    },
-   "solution": "EDUCATOR"
+   "solution": "EDUCATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about means on either side of, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 11,
+         "gives": "E"
+        },
+        {
+         "words": "or",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "money",
+       "at": 28,
+       "gives": "DUCAT",
+       "note": "a ducat is an old European gold coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes lessons either in English or in finance.",
+     "walkthrough": "'about' puts E and OR on either side of DUCAT, a gold coin once used in Venice and elsewhere.",
+     "definitionFit": "Anyone who gives instruction, as in a school, is called this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +300,49 @@
     "text": "The judge's address in the action is misguided",
     "enumeration": "7"
    },
-   "solution": "DELUDED"
+   "solution": "DELUDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "misguided",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the action",
+       "at": 23,
+       "gives": "DEED",
+       "note": "an action is a deed, a thing done"
+      },
+      {
+       "words": "The judge's address",
+       "at": 0,
+       "gives": "LUD",
+       "note": "lud, as in 'm'lud', is how a British barrister traditionally addresses a judge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What the judge says to the court in a lawsuit is mistaken.",
+     "walkthrough": "The judge's address is not a speech but what the judge is called in court: 'm'lud', short for 'my lord'. It goes 'in' DEED.",
+     "definitionFit": "Someone misguided holds a false belief, having been misled or self-deceived."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +362,34 @@
      }
     ]
    },
-   "solution": "CUSTOMMADE"
+   "solution": "CUSTOMMADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit to wear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fit to wear",
+       "at": 0,
+       "note": "not merely decent enough to put on: take 'fit' as tailoring, of clothes cut to one buyer's measurements"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such clothes are tailored to the buyer's measurements, so they are made to fit the wearer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fit"
+    }
+   }
   },
   {
    "number": 7,
@@ -138,10 +400,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "March 25'",
+    "text": "March 25",
     "enumeration": "5"
    },
-   "solution": "TRAMP"
+   "solution": "TRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "March",
+      "at": 0,
+      "meaning": "a verb here, to walk with a heavy, firm step, rather than the month"
+     },
+     {
+      "text": "25",
+      "at": 6,
+      "meaning": "a pointer to the answer at 25 across, a long hard walk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To march is to walk with firm heavy steps, and the answer at 25 across is likewise a long hard walk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "March"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +439,42 @@
     "text": "Rotter breaks glass vessel",
     "enumeration": "6"
    },
-   "solution": "RETORT"
+   "solution": "RETORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glass vessel",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaks",
+       "at": 7,
+       "note": "something that breaks falls to bits, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rotter",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cad smashes a glass.",
+     "walkthrough": "'breaks' seems to be what the cad does to the glass, but it is the anagram signal, rearranging ROTTER.",
+     "definitionFit": "In a laboratory it is a glass container with a long bent neck, used for distilling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +488,40 @@
     "text": "Put something down badly and lose:",
     "enumeration": "6"
    },
-   "solution": "MISLAY"
+   "solution": "MISLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lose",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "badly",
+       "at": 19,
+       "gives": "MIS",
+       "note": "mis- is the prefix meaning badly or wrongly"
+      },
+      {
+       "words": "Put something down",
+       "at": 0,
+       "gives": "LAY",
+       "note": "to lay something is to set it down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless person sets something down and can't find it.",
+     "definitionFit": "To put a thing where you cannot find it again is to lose it for a while."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +535,40 @@
     "text": "Persons displaced ended with a fall",
     "enumeration": "9"
    },
-   "solution": "OVERSPILL"
+   "solution": "OVERSPILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persons displaced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ended",
+       "at": 18,
+       "gives": "OVER",
+       "note": "something ended is over, finished"
+      },
+      {
+       "words": "a fall",
+       "at": 29,
+       "gives": "SPILL",
+       "note": "a spill is a tumble, as from a horse or bike"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refugees come to grief by tumbling.",
+     "definitionFit": "In Britain it names the surplus city population rehoused in new towns elsewhere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +582,39 @@
     "text": "There's hardly any society slang",
     "enumeration": "5"
    },
-   "solution": "SCANT"
+   "solution": "SCANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hardly any",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "society",
+       "at": 19,
+       "gives": "S"
+      },
+      {
+       "words": "slang",
+       "at": 27,
+       "gives": "CANT",
+       "note": "cant is the jargon or slang of a particular group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The upper classes barely have a slang of their own.",
+     "definitionFit": "To pay something little or barely sufficient attention is to pay it hardly any."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +628,41 @@
     "text": "Piece of wood partly useful at home",
     "enumeration": "4"
    },
-   "solution": "LATH"
+   "solution": "LATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "partly",
+       "at": 14,
+       "note": "partly says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "useful at home",
+       "at": 21,
+       "gives": "LATH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bit of timber comes in fairly handy around the house.",
+     "definitionFit": "It is a thin flat strip of timber, used to support plaster or tiles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +676,60 @@
     "text": "PC includes special hold for a lout",
     "enumeration": "10"
    },
-   "solution": "CLODHOPPER"
+   "solution": "CLODHOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lout",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 3,
+       "note": "to include is to contain, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "PC",
+       "at": 0,
+       "gives": "COPPER",
+       "note": "a PC is a police constable, or copper"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "special",
+         "at": 12,
+         "note": "special means out of the ordinary, so letters are arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hold",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A constable's repertoire has a particular grip for dealing with a thug.",
+     "walkthrough": "PC suggests a computer or the bare letters, but it is a British police constable, and the everyday slang word for one is needed. 'includes' is the container; 'special' makes LODH.",
+     "definitionFit": "Both are words for a clumsy, coarse person, originally a ploughman plodding over lumps of earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "special"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,7 +749,42 @@
      }
     ]
    },
-   "solution": "SHELLSHOCK"
+   "solution": "SHELLSHOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mental disturbance",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shucks",
+       "at": 0,
+       "gives": "SHELLS",
+       "note": "to shuck oysters or peas is to shell them"
+      },
+      {
+       "words": "Wine",
+       "at": 8,
+       "gives": "HOCK",
+       "note": "hock is a British name for German white wine from the Rhine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golly, drinking can upset the mind.",
+     "walkthrough": "'Shucks!' looks like an exclamation, but it is a verb: takes out of the pod or the oyster. Hock is a German white wine.",
+     "definitionFit": "It was the First World War name for the psychological trauma soldiers suffered under bombardment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shucks"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +798,58 @@
     "text": "Bad hat — guy in short born bad",
     "enumeration": "7"
    },
-   "solution": "NAUGHTY"
+   "solution": "NAUGHTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in short born",
+       "at": 14,
+       "gives": "N",
+       "note": "n is an abbreviation for born, from the Latin natus"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Bad",
+         "at": 0,
+         "note": "bad can mean gone wrong, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 4,
+         "note": "taken as written"
+        },
+        {
+         "words": "guy",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel was, in brief, wicked from birth.",
+     "walkthrough": "A 'bad hat' is old British slang for a rogue, which hides that the first 'Bad' is the anagram signal, turning HAT and GUY into AUGHTY.",
+     "definitionFit": "A badly behaved child is described with this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hat"
+    }
+   }
   },
   {
    "number": 16,
@@ -273,7 +863,49 @@
     "text": "Put down certain test in a letter",
     "enumeration": "6"
    },
-   "solution": "DEMOTE"
+   "solution": "DEMOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a letter",
+       "at": 25,
+       "gives": "DEE",
+       "note": "dee is the spelt-out name of the letter D"
+      },
+      {
+       "words": "certain test",
+       "at": 9,
+       "gives": "MOT",
+       "note": "the MOT is Britain's yearly roadworthiness test for older cars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes about a particular exam in their correspondence.",
+     "walkthrough": "'a letter' is not mail but a letter of the alphabet with its name spelt out, and the MOT (a British car inspection) goes 'in' it.",
+     "definitionFit": "To reduce someone to a lower rank is to put them down the ladder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +919,46 @@
     "text": "Permitted variations changing once later",
     "enumeration": "9"
    },
-   "solution": "TOLERANCE"
+   "solution": "TOLERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permitted variations",
+      "at": 0,
+      "note": "plural in the clue, but the engineering term covers the whole allowed range"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 21,
+       "note": "changing means altering, so letters take on a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once",
+       "at": 30,
+       "note": "taken as written"
+      },
+      {
+       "words": "later",
+       "at": 35,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The differences that are allowed keep being revised, first at one time and then afterwards.",
+     "definitionFit": "In engineering it is the allowed range of deviation from a specified measurement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -307,7 +978,49 @@
      }
     ]
    },
-   "solution": "HAWKEYED"
+   "solution": "HAWKEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vigilant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after tells you one part follows another in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 13,
+       "gives": "HAWK",
+       "note": "a hawk is a bird of prey"
+      },
+      {
+       "words": "Looked",
+       "at": 0,
+       "gives": "EYED",
+       "note": "to eye something is to look at it, so here it is the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody cared for a bird by staying watchful.",
+     "walkthrough": "'Looked after' reads as 'cared for', but the two words part company: 'after' only tells you which piece comes second.",
+     "definitionFit": "Such a person has very sharp sight and misses nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +1034,34 @@
     "text": "Way-out station",
     "enumeration": "6"
    },
-   "solution": "SKYLAB"
+   "solution": "SKYLAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way-out station",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Way-out station",
+       "at": 0,
+       "note": "not an eccentric railway stop or an exit: this station was literally a long way out, in orbit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It was NASA's first space station, orbiting the Earth in the 1970s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Way-out"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1075,34 @@
     "text": "Such viewers can avoid the need for change",
     "enumeration": "7"
    },
-   "solution": "BIFOCAL"
+   "solution": "BIFOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such viewers can avoid the need for change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such viewers can avoid the need for change",
+       "at": 0,
+       "note": "the viewers are not people watching television but things you look through, which save swapping one pair for another"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Spectacles of this kind have lenses for both near and distant sight, so there is no swapping of pairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "viewers"
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1116,34 @@
     "text": "Sound character",
     "enumeration": "7"
    },
-   "solution": "CEDILLA"
+   "solution": "CEDILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound character",
+       "at": 0,
+       "note": "not a reliable person: a character is a written mark, and this one tells you how to sound a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the mark under a c, as in façade, showing that it is pronounced like s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1157,28 @@
     "text": "Servile people providing feeling of revulsion",
     "enumeration": "6"
    },
-   "solution": "CREEPS"
+   "solution": "CREEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servile people",
+      "at": 0,
+      "meaning": "toadies, those who fawn on their superiors"
+     },
+     {
+      "text": "feeling of revulsion",
+      "at": 25,
+      "meaning": "what something eerie or repellent gives you, as if your skin were crawling"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Toadies who fawn on others are called this, and 'the' before it names a shudder of disgust."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1192,45 @@
     "text": "A number' of detectives in charge need to be sharp",
     "enumeration": "6"
    },
-   "solution": "ACIDIC"
+   "solution": "ACIDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharp",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "number' of detectives",
+       "at": 2,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the detective branch of a British police force"
+      },
+      {
+       "words": "in charge",
+       "at": 24,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several senior police investigators have to be quick-witted.",
+     "walkthrough": "'A number of' splits up: A is taken as it stands, and the CID is the plain-clothes detective branch of a British police force.",
+     "definitionFit": "Both describe a sour taste, such as that of lemon juice or vinegar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1244,34 @@
     "text": "How pupils are graded in, school?",
     "enumeration": "10"
    },
-   "solution": "CLASSIFIED"
+   "solution": "CLASSIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How pupils are graded in, school?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How pupils are graded in, school",
+       "at": 0,
+       "note": "not about marks: think of the groups children are sorted into at school, and of a word for sorting that begins with such a group"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pupils sorted into forms or year groups have been, punningly, put into classes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "graded"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1285,29 @@
     "text": "Crook's point of view",
     "enumeration": "5"
    },
-   "solution": "ANGLE"
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crook",
+      "at": 0,
+      "meaning": "a bend, like that of an elbow or a shepherd's staff, rather than a criminal"
+     },
+     {
+      "text": "point of view",
+      "at": 8,
+      "meaning": "the position or slant from which someone sees a matter"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A crook is a bend, where two lines meet; a point of view is a slant on a subject."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Crook"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,10 +1318,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Some outr kind of safari",
+    "text": "Some outré kind of safari",
     "enumeration": "4"
    },
-   "solution": "TREK"
+   "solution": "TREK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "safari",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means a part of, so only a run of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outré kind",
+       "at": 5,
+       "note": "the letters run across the gap between two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a rather bizarre sort of wildlife expedition.",
+     "definitionFit": "Both are long journeys overland, often through wild country; the two words come from African languages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1368,40 @@
     "text": "Vehicle parking quibble",
     "enumeration": "4"
    },
-   "solution": "CARP"
+   "solution": "CARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quibble",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vehicle",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a car is a common vehicle"
+      },
+      {
+       "words": "parking",
+       "at": 8,
+       "gives": "P",
+       "note": "P is the road-sign abbreviation for parking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers are squabbling over where to leave a car.",
+     "definitionFit": "To find fault over petty points is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -447,7 +1415,42 @@
     "text": "Tail to disappear out of sight",
     "enumeration": "5"
    },
-   "solution": "DOGGO"
+   "solution": "DOGGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of sight",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tail",
+       "at": 0,
+       "gives": "DOG",
+       "note": "to tail someone is to dog them, following closely"
+      },
+      {
+       "words": "to disappear",
+       "at": 5,
+       "gives": "GO",
+       "note": "to disappear is to go, as in 'the pain will go'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's rear end is about to vanish from view.",
+     "walkthrough": "'Tail' is not part of an animal but a verb, to follow someone as a detective does.",
+     "definitionFit": "To lie this way is to stay hidden and motionless; the British expression is hardly used without 'lie'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tail"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1464,34 @@
     "text": "Exhibited by play leader?",
     "enumeration": "9"
    },
-   "solution": "CAPTAINCY"
+   "solution": "CAPTAINCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exhibited by play leader?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exhibited by play leader",
+       "at": 0,
+       "note": "not someone running a playgroup or starring in a theatre: the play is sport, and the leader of the team shows this quality"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the skill shown by the person leading a team on the field of play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 29,
@@ -475,7 +1505,34 @@
     "text": "In a manner that shows lip, though",
     "enumeration": "8"
    },
-   "solution": "CHEEKILY"
+   "solution": "CHEEKILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a manner that shows lip, though",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a manner that shows lip, though",
+       "at": 0,
+       "note": "lip here means insolence; 'though' hints that the word itself seems to name a different part of the face"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lip is slang for impudence, so this is how an insolent person speaks, though it names the face's side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lip"
+    }
+   }
   },
   {
    "number": 30,
@@ -489,7 +1546,29 @@
     "text": "Swell feast",
     "enumeration": "6"
    },
-   "solution": "SPREAD"
+   "solution": "SPREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swell",
+      "at": 0,
+      "meaning": "a verb here, to expand or grow outwards"
+     },
+     {
+      "text": "feast",
+      "at": 6,
+      "meaning": "a lavish meal laid out on a table"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To swell is to expand over a wider area, and a lavish meal laid out is informally called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swell"
+    }
+   }
   }
  ]
 }
