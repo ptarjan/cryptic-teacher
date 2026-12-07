@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "COCKLE",
+   "1-down": "CHARADE",
+   "2-down": "CARTHORSE",
+   "3-down": "LYCHEE",
+   "5-down": "RARE",
+   "6-down": "ULTERIOR",
+   "7-down": "EPHOD",
+   "8-down": "SUNSTAR",
+   "9-across": "AFRICA",
+   "10-across": "GRETCHEN",
+   "11-down": "MELANGE",
+   "12-across": "ATHLETES",
+   "13-across": "CREDIT",
+   "14-down": "PLIABLE",
+   "15-across": "ECRU",
+   "16-across": "HALLPORTER",
+   "17-down": "TOMSAWYER",
+   "18-down": "SLIPSHOD",
+   "19-across": "THEOLOGIAN",
+   "19-down": "TELFORD",
+   "20-across": "EMMA",
+   "21-down": "APHONIA",
+   "22-down": "SPLASH",
+   "23-across": "LETUPS",
+   "24-down": "THETA",
+   "25-across": "SLAPDASH",
+   "26-down": "PUMA",
+   "27-across": "OVERHAUL",
+   "28-across": "BANYAN",
+   "29-across": "DEARDEAR",
+   "30-across": "SHERPA"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "TROUSERS",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,34 @@
     "text": "Shell flower for a hat",
     "enumeration": "6"
    },
-   "solution": "COCKLE"
+   "solution": "COCKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell",
+      "at": 0,
+      "meaning": "the ribbed case of a small edible sea mollusc"
+     },
+     {
+      "text": "flower",
+      "at": 6,
+      "meaning": "a purple-flowered weed of cornfields, its name usually given with 'corn' in front"
+     },
+     {
+      "text": "for a hat",
+      "at": 13,
+      "meaning": "pilgrims wore a scallop badge in their headgear; Ophelia sings of one in Hamlet"
+     }
+    ],
+    "explanation": {
+     "surface": "A milliner trims a hat with a flower made from a shell.",
+     "definitionFit": "A mollusc's case, a cornfield weed and the badge on a pilgrim's headgear in Ophelia's song all share this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +117,34 @@
     "text": "A case of suiting the action to the word",
     "enumeration": "7"
    },
-   "solution": "CHARADE"
+   "solution": "CHARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case of suiting the action to the word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case of suiting the action to the word",
+       "at": 0,
+       "note": "Hamlet's advice to the actors, taken as a party game in which a word is mimed for others to guess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does exactly what Hamlet told the players to do.",
+     "definitionFit": "In the party game a player acts out a word or its syllables for others to guess."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,10 +155,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "He could provide a short: race",
+    "text": "He could provide a short race",
     "enumeration": "9"
    },
-   "solution": "CARTHORSE"
+   "solution": "CARTHORSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "He could provide a",
+       "at": 0,
+       "note": "the one wanted could supply these letters if his own were put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "short race",
+       "at": 19,
+       "note": "the nine letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some man is able to put on a sprint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +200,42 @@
     "text": "A portion of crumbly cheese for dessert",
     "enumeration": "6"
    },
-   "solution": "LYCHEE"
+   "solution": "LYCHEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for dessert",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A portion of",
+       "at": 0,
+       "note": "A portion of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crumbly cheese",
+       "at": 13,
+       "gives": "LYCHEE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner ends the meal with a piece of cheese.",
+     "definitionFit": "The sweet, white-fleshed Chinese fruit is served at the end of a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheese"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,6 +248,35 @@
    "clue": {
     "text": "They often turn up finally",
     "enumeration": "8"
+   },
+   "solution": "TROUSERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They often turn up finally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They often turn up finally",
+       "at": 0,
+       "note": "turn-ups are the British name for cuffs folded back at the bottom of a leg, the final part of the garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some latecomers usually arrive in the end.",
+     "definitionFit": "The garment's legs often end in turn-ups, which Americans call cuffs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -99,7 +291,33 @@
     "text": "\" What is so — as a day in June?\" (Lowell)",
     "enumeration": "4"
    },
-   "solution": "PARE"
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" What is so — as a day in June?\" (Lowell)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" What is so — as a day in June?\" (Lowell)",
+       "at": 0,
+       "note": "fill the gap in a famous line from James Russell Lowell's poem 'The Vision of Sir Launfal'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet wonders what could match a summer's day.",
+     "definitionFit": "Lowell's line in 'The Vision of Sir Launfal' asks what is as uncommonly fine as an early summer day."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +331,33 @@
     "text": "Such a motive is not manifest",
     "enumeration": "8"
    },
-   "solution": "ULTERIOR"
+   "solution": "ULTERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a motive is not manifest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a motive is not manifest",
+       "at": 0,
+       "note": "the adjective that goes with 'motive' when the true reason is kept back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can see why a person acted as they did.",
+     "definitionFit": "The stock adjective for a motive that is concealed behind the admitted one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +371,34 @@
     "text": "Hoped to be got out of it",
     "enumeration": "5"
    },
-   "solution": "EPHOD"
+   "solution": "EPHOD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be got out of it",
+       "at": 6,
+       "note": "the printed word can be extracted from the one wanted by changing the order of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hoped",
+       "at": 0,
+       "note": "the five letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wished to be rescued from an awkward situation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -141,7 +412,29 @@
     "text": "Racehorse from the sea-shore",
     "enumeration": "7"
    },
-   "solution": "SUNSTAR"
+   "solution": "SUNSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racehorse",
+      "at": 0,
+      "meaning": "the name of the colt that won the Derby, England's greatest flat race, in 1911"
+     },
+     {
+      "text": "from the sea-shore",
+      "at": 10,
+      "meaning": "a many-armed kind of starfish"
+     }
+    ],
+    "explanation": {
+     "surface": "A thoroughbred is brought in from the beach.",
+     "definitionFit": "The 1911 Derby winner shares its name with a many-armed starfish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -152,10 +445,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Foot-foot-foot-foot-sloggin' over \" (Kipling)",
+    "text": "\" Foot-foot-foot-foot-sloggin' over ——\" (Kipling)",
     "enumeration": "6"
    },
-   "solution": "AFRICA"
+   "solution": "AFRICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Foot-foot-foot-foot-sloggin' over ——\" (Kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Foot-foot-foot-foot-sloggin' over ——\" (Kipling)",
+       "at": 0,
+       "note": "fill the gap in Kipling's poem 'Boots', about infantry on the march in the Boer War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary soldier trudges on in a Kipling poem.",
+     "definitionFit": "Kipling's poem 'Boots' has British infantry marching across the continent where the Boer War was fought."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -169,7 +488,32 @@
     "text": "Margaret in Germany",
     "enumeration": "8"
    },
-   "solution": "GRETCHEN"
+   "solution": "GRETCHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Margaret in Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Margaret in Germany",
+       "at": 0,
+       "note": "the German pet form of the name, borne by Faust's beloved in Goethe's play"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the German pet form of the name, as with Faust's beloved in Goethe's play."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -180,10 +524,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Scholar interrupts journalist in, producing a medley",
+    "text": "Scholar interrupts journalist in producing a medley",
     "enumeration": "7"
    },
-   "solution": "MELANGE"
+   "solution": "MELANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a medley",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupts",
+       "at": 8,
+       "note": "to interrupt is to break in, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "journalist",
+       "at": 19,
+       "gives": "MEE",
+       "note": "Arthur Mee was the British journalist who edited The Children's Encyclopaedia"
+      },
+      {
+       "words": "Scholar",
+       "at": 0,
+       "gives": "LANG",
+       "note": "Andrew Lang was the Scottish scholar who collected fairy tales and translated Homer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic disturbs a reporter who is putting together a miscellany.",
+     "walkthrough": "Both men are real people, household names to 1950s readers; the clue's surface gives no hint that names are wanted.",
+     "definitionFit": "Borrowed from French, the word means a varied mixture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scholar"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,10 +580,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "The' stale group seem to have gone into training",
+    "text": "The stale group seem to have gone into training",
     "enumeration": "8"
    },
-   "solution": "ATHLETES"
+   "solution": "ATHLETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stale group seem to have gone into training",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "group seem to have gone into training",
+       "at": 10,
+       "note": "training knocks a group into a new shape, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The stale",
+       "at": 0,
+       "note": "the letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some out-of-condition people appear to have taken up exercise.",
+     "definitionFit": "People who go into training for sport, having been stale, would be this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stale"
+    }
+   }
   },
   {
    "number": 13,
@@ -211,7 +632,34 @@
     "text": "Antony said his stood on slippery ground",
     "enumeration": "6"
    },
-   "solution": "CREDIT"
+   "solution": "CREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antony said his stood on slippery ground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Antony said his stood on slippery ground",
+       "at": 0,
+       "note": "recall what Mark Antony tells the assassins in Julius Caesar, just after the murder: the missing word is his reputation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Antony admits that his footing is unsafe.",
+     "definitionFit": "In Julius Caesar Antony says his reputation, or trustworthiness, 'now stands on such slippery ground'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 14,
@@ -222,10 +670,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "He turned back at the Slough of Des-. pond",
+    "text": "He turned back at the Slough of Despond",
     "enumeration": "7"
    },
-   "solution": "PLIABLE"
+   "solution": "PLIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He turned back at the Slough of Despond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He turned back at the Slough of Despond",
+       "at": 0,
+       "note": "recall the neighbour in Bunyan's The Pilgrim's Progress who set out with Christian but gave up at the bog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller gives up at a dismal swamp.",
+     "definitionFit": "In The Pilgrim's Progress this easily swayed neighbour leaves Christian after falling into the bog."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -239,7 +713,41 @@
     "text": "Beige cloth would provide a cure",
     "enumeration": "4"
    },
-   "solution": "ECRU"
+   "solution": "ECRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beige cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "would provide a",
+       "at": 12,
+       "note": "what is asked for would supply these letters if they were put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cure",
+       "at": 28,
+       "note": "the letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of pale fabric has healing powers.",
+     "definitionFit": "The French for 'unbleached' names both a pale fawn colour and unbleached linen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cure"
+    }
+   }
   },
   {
    "number": 16,
@@ -259,7 +767,35 @@
      }
     ]
    },
-   "solution": "HALLPORTER"
+   "solution": "HALLPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first man the visitor meets and the last to take a tip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first man the visitor meets and the last to take a tip",
+       "at": 0,
+       "note": "think of the hotel employee by the entrance, who greets guests as they arrive and is given a coin as they leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller meets a man who is very unwilling to accept advice.",
+     "definitionFit": "The hotel employee at the entrance greets arriving guests and collects the final gratuity as they leave."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tip"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +815,37 @@
      }
     ]
    },
-   "solution": "TOMSAWYER"
+   "solution": "TOMSAWYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TOM SAW YER",
+     "parts": [
+      {
+       "words": "as someone might have remarked to Godiva",
+       "at": 11,
+       "note": "a Coventry gossip tells Lady Godiva, who rode naked through the town, that the peeping tailor spied her, with 'you' said in a slangy way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An onlooker tells the naked rider that this is something new.",
+     "walkthrough": "Peeping Tom was the one townsman who looked at Lady Godiva; 'yer' is slang for 'you'.",
+     "definitionFit": "Mark Twain's book about a Missouri boy is a novel, the noun rather than the adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 18,
@@ -290,10 +856,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Fielding near the wicket with' boots on",
+    "text": "Fielding near the wicket with boots on",
     "enumeration": "8"
    },
-   "solution": "SLIPSHOD"
+   "solution": "SLIPSHOD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fielding near the wicket",
+       "at": 0,
+       "gives": "SLIP",
+       "note": "slip is the cricket position close behind the batsman, beside the wicket-keeper"
+      },
+      {
+       "words": "with boots on",
+       "at": 25,
+       "gives": "SHOD",
+       "note": "someone with footwear on is shod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer in boots stands close to the stumps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -304,10 +897,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Go'. in a hotel (anag.)",
+    "text": "Go in a hotel (anag.)",
     "enumeration": "10"
    },
-   "solution": "THEOLOGIAN"
+   "solution": "THEOLOGIAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the old Times label saying outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go in a hotel",
+       "at": 0,
+       "note": "the ten letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hotel"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +939,44 @@
     "text": "Singular example of 23 at the crossing",
     "enumeration": "7"
    },
-   "solution": "TELFORD"
+   "solution": "TELFORD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 23,
+       "note": "'at' sets one part right beside the other, in the order given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Singular example of 23",
+       "at": 0,
+       "gives": "TEL",
+       "note": "make 23 across singular and read it as an instruction: LET goes up, which turns it round"
+      },
+      {
+       "words": "the crossing",
+       "at": 26,
+       "gives": "FORD",
+       "note": "a ford is a place to cross a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something unusual has been seen at a crossroads.",
+     "walkthrough": "The singular of 23 across is LET UP; taken literally that is LET going up, which gives TEL."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Singular"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +990,32 @@
     "text": "Miss Woodhouse",
     "enumeration": "4"
    },
-   "solution": "EMMA"
+   "solution": "EMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Woodhouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Woodhouse",
+       "at": 0,
+       "note": "the matchmaking heroine of a Jane Austen novel, wanted here by her first name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jane Austen's matchmaking heroine, 'handsome, clever, and rich', has this first name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1029,34 @@
     "text": "Inability to speak on the telephone ?",
     "enumeration": "7"
    },
-   "solution": "APHONIA"
+   "solution": "APHONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inability to speak on the telephone ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inability to speak on the telephone ?",
+       "at": 0,
+       "note": "the medical term for loss of voice, whose middle looks like the instrument one talks into"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller is tongue-tied when the line connects.",
+     "definitionFit": "It is the medical name for loss of voice, from the Greek root also found in 'phone'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1070,34 @@
     "text": "A wet impression",
     "enumeration": "6"
    },
-   "solution": "SPLASH"
+   "solution": "SPLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wet impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wet impression",
+       "at": 0,
+       "note": "a striking effect, such as a showy newcomer makes, taken as if it were made in water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To make one is to create a striking effect, and literally it is water thrown about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wet"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1117,30 @@
      }
     ]
    },
-   "solution": "LETUPS"
+   "solution": "LETUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respite",
+      "at": 0,
+      "meaning": "spells of relief, when pressure slackens; the clue's singular covers a plural"
+     },
+     {
+      "text": "like theatre seats",
+      "at": 8,
+      "meaning": "theatres have tip-up seats, which rise by themselves when the sitter releases them"
+     }
+    ],
+    "explanation": {
+     "surface": "A break as comfortable as a seat in the stalls.",
+     "walkthrough": "Theatre seats are commonly tip-ups, hinged to fold upright; the clue plays on that word.",
+     "definitionFit": "Pauses that ease the strain give respite, and tip-up theatre seats rise when they are released."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1154,40 @@
     "text": "Letter conveying the thanks",
     "enumeration": "5"
    },
-   "solution": "THETA"
+   "solution": "THETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 17,
+       "gives": "THE"
+      },
+      {
+       "words": "thanks",
+       "at": 21,
+       "gives": "TA",
+       "note": "ta is informal British for thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody posts a note of gratitude.",
+     "definitionFit": "It is the eighth character of the Greek alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Letter"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,7 +1201,42 @@
     "text": "Cuff followed by a mild expletive",
     "enumeration": "8"
    },
-   "solution": "SLAPDASH"
+   "solution": "SLAPDASH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 5,
+       "note": "one part comes directly after the other, in the order given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cuff",
+       "at": 0,
+       "gives": "SLAP",
+       "note": "to cuff is to slap with the open hand"
+      },
+      {
+       "words": "a mild expletive",
+       "at": 17,
+       "gives": "DASH",
+       "note": "'Dash!' is a polite British substitute for 'Damn!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hit, and a gentle oath comes next."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cuff"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,7 +1250,59 @@
     "text": "Beast looking up next morning.",
     "enumeration": "4"
    },
-   "solution": "PUMA"
+   "solution": "PUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looking",
+       "at": 6,
+       "note": "the pieces are looked at in the upward direction, so each is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "next",
+         "at": 17,
+         "note": "one piece stands directly beside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 14,
+         "gives": "UP"
+        },
+        {
+         "words": "morning",
+         "at": 22,
+         "gives": "AM",
+         "note": "a.m. is the abbreviation for morning hours"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal seems better the following day.",
+     "definitionFit": "It is a big American cat, also called the cougar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "morning"
+    }
+   }
   },
   {
    "number": 27,
@@ -436,10 +1313,40 @@
    },
    "length": 8,
    "clue": {
-    "text": "Refurbish the station of 16 ?'",
+    "text": "Refurbish — the station of 16 ?",
     "enumeration": "8"
    },
-   "solution": "OVERHAUL"
+   "solution": "OVERHAUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refurbish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER HAUL",
+     "parts": [
+      {
+       "words": "the station of 16 ?",
+       "at": 12,
+       "note": "the man at 16 across looks after luggage, so his post, or station, is in charge of what is to be dragged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway station is to be done up.",
+     "walkthrough": "'Station' is the man's position rather than a railway stop: he is placed over the load to be hauled.",
+     "definitionFit": "To examine something thoroughly and repair it is to renovate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "station"
+    }
+   }
   },
   {
    "number": 28,
@@ -450,10 +1357,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Any interruption of ' prohibition is a tree",
+    "text": "Any interruption of prohibition is a tree",
     "enumeration": "6"
    },
-   "solution": "BANYAN"
+   "solution": "BANYAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tree",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interruption of",
+       "at": 4,
+       "note": "an interruption breaks into something, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prohibition",
+       "at": 20,
+       "gives": "BAN",
+       "note": "a prohibition is a ban"
+      },
+      {
+       "words": "Any",
+       "at": 0,
+       "gives": "ANY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lifting a ban for a while somehow produces a tree.",
+     "definitionFit": "It is an Indian fig whose branches drop roots that become new trunks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prohibition"
+    }
+   }
   },
   {
    "number": 29,
@@ -473,7 +1420,34 @@
      }
     ]
    },
-   "solution": "DEARDEAR"
+   "solution": "DEARDEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mournful comment on high prices",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mournful comment on high prices",
+       "at": 0,
+       "note": "a sigh of dismay that repeats a word which also means expensive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper laments what everything costs.",
+     "definitionFit": "The phrase is a sigh of regret, and its repeated word also means expensive."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -487,7 +1461,41 @@
     "text": "Revised phrase from the Himalayas",
     "enumeration": "6"
    },
-   "solution": "SHERPA"
+   "solution": "SHERPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the Himalayas",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Revised",
+       "at": 0,
+       "note": "something revised has been changed about, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "phrase",
+       "at": 8,
+       "note": "the letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expression brought back from the mountains has been reworded.",
+     "definitionFit": "The people famed as Everest guides and porters live on the mountain borders of Nepal and Tibet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "phrase"
+    }
+   }
   }
  ]
 }
