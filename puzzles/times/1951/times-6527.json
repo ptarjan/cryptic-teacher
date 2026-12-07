@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 2-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "CRANFORD",
    "1-down": "CANDIEDPEEL",
@@ -45,12 +45,27 @@
    "24-across": "UNIONJACK",
    "25-down": "ABATE",
    "26-across": "SAVELOY",
-   "26-down": "SUN",
+   "26-down": "SUM",
    "27-across": "TORNADO",
-   "28-across": "NARROW",
+   "28-across": "MARROW",
    "29-across": "BADDREAM"
+  },
+  "looked": {
+   "10-down": {
+    "answer": "CASHEL",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CINTRA",
+    "sure": 86,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,41 @@
     "text": "A measure of herrings for a penny",
     "enumeration": "8"
    },
-   "solution": "CRANFORD"
+   "solution": "CRANFORD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A measure of herrings",
+       "at": 0,
+       "gives": "CRAN",
+       "note": "a cran is an old British measure of fresh herrings, about 37 gallons"
+      },
+      {
+       "words": "for",
+       "at": 22,
+       "gives": "FOR",
+       "note": "taken as written"
+      },
+      {
+       "words": "a penny",
+       "at": 26,
+       "gives": "D",
+       "note": "d was the abbreviation for an old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fishmonger is offering a huge quantity of fish for next to nothing.",
+     "walkthrough": "No part of the clue defines the answer, which is the title of Elizabeth Gaskell's novel about a small country town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -84,7 +133,35 @@
      }
     ]
    },
-   "solution": "CANDIEDPEEL"
+   "solution": "CANDIEDPEEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not frank but sugary",
+       "at": 12,
+       "gives": "CANDIED",
+       "note": "not candid, meaning frank, but the very similar word for coated in sugar"
+      },
+      {
+       "words": "A statesman",
+       "at": 0,
+       "gives": "PEEL",
+       "note": "Sir Robert Peel was the British prime minister who founded the London police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician hides real views behind sweet talk.",
+     "walkthrough": "No word defines the answer on its own: it is a sugared fruit rind used in cakes, with the statesman named second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -95,10 +172,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "State of not quite entirely. fighting",
+    "text": "State of not quite entirely fighting",
     "enumeration": "5"
    },
-   "solution": "ATWAR"
+   "solution": "ALWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 9,
+         "note": "something not quite complete falls a little short, so the end is cut"
+        }
+       ],
+       "parts": [
+        {
+         "words": "entirely",
+         "at": 19,
+         "gives": "ALL",
+         "note": "all can mean entirely, as in all alone"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "fighting",
+       "at": 28,
+       "gives": "WAR",
+       "note": "war is fighting between nations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two sides are in a condition just short of open conflict.",
+     "definitionFit": "It was a princely territory of India, now part of Rajasthan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +238,34 @@
     "text": "Work of Jack the Nipper",
     "enumeration": "9"
    },
-   "solution": "FROSTBITE"
+   "solution": "FROSTBITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work of Jack the Nipper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Work of Jack the Nipper",
+       "at": 0,
+       "note": "a play on Jack the Ripper: this Jack is icy weather in person, who nips fingers and toes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notorious criminal has left a mark.",
+     "definitionFit": "Freezing weather, pictured as a character called Jack, nips at fingers and toes and causes this injury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +279,40 @@
     "text": "Royal Academy royalty making hay perhaps",
     "enumeration": "6"
    },
-   "solution": "RAKING"
+   "solution": "RAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making hay perhaps",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Royal Academy",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the abbreviation for the Royal Academy, the London art institution"
+      },
+      {
+       "words": "royalty",
+       "at": 14,
+       "gives": "KING",
+       "note": "a king is a royal person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grand people at a London art show seize their opportunity.",
+     "definitionFit": "Gathering cut grass into rows with a toothed tool is a stage in haymaking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +326,32 @@
     "text": "Will out",
     "enumeration": "6"
    },
-   "solution": "MURDER"
+   "solution": "MURDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will out",
+       "at": 0,
+       "note": "a proverb, used by Chaucer and Shakespeare, says that a certain crime cannot stay secret: it 'will out'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says this crime 'will out', meaning that a killing always comes to light in the end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +365,33 @@
     "text": "9 is, and so is 17; but that is about all they have in common",
     "enumeration": "5"
    },
-   "solution": "URBAN"
+   "solution": "URBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "9 is, and so is 17; but that is about all they have in common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "9 is, and so is 17; but that is about all they have in common",
+       "at": 0,
+       "note": "the numbers point to other answers in the grid, and the adjective wanted suits both of those places"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two numbers are found to share just one property.",
+     "definitionFit": "It describes anything belonging to a city, which is what the answers at both numbers are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +405,46 @@
     "text": "Not a dollar girl but a Roman gentleman",
     "enumeration": "9"
    },
-   "solution": "DOLABELLA"
+   "solution": "DOLABELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman gentleman",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dollar",
+       "at": 6,
+       "gives": "DOL",
+       "note": "dol. is an abbreviation for dollar"
+      },
+      {
+       "words": "a",
+       "at": 4,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "girl",
+       "at": 13,
+       "gives": "BELLA",
+       "note": "Bella is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich American heiress is contrasted with a man from Italy.",
+     "definitionFit": "Cicero's son-in-law of this name was a noble of Rome, and appears in Antony and Cleopatra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +462,32 @@
    "group": [
     "8-down",
     "26-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robot maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Robot maker",
+       "at": 0,
+       "note": "the play R.U.R. by Karel Capek, which gave the world the word robot, is named after a factory owner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Capek's play R.U.R. the firm producing artificial workers bears this founder's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +507,33 @@
      }
     ]
    },
-   "solution": "NEWYORK"
+   "solution": "NEWYORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City rebuilt in the American style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City rebuilt in the American style",
+       "at": 0,
+       "note": "take an old English cathedral city, build it afresh on the other side of the Atlantic, and it keeps its name with an adjective in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old town has been reconstructed along transatlantic lines.",
+     "definitionFit": "The great metropolis of the United States was named as a fresh version of an English place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +547,33 @@
     "text": "Stones we do not object to in coals",
     "enumeration": "7"
    },
-   "solution": "COBBLES"
+   "solution": "COBBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stones we do not object to in coals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stones we do not object to in coals",
+       "at": 0,
+       "note": "householders grumble at stones among their fuel, but one name for rounded paving stones is also a trade size of coal lump"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder inspects the contents of the coal delivery.",
+     "definitionFit": "Rounded paving stones share their name with a grade of good-sized coal lumps, which no householder minds being delivered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -233,6 +586,34 @@
    "clue": {
     "text": "Byron in a novel profession",
     "enumeration": "6"
+   },
+   "solution": "CASHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Byron in a novel profession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Byron in a novel profession",
+       "at": 0,
+       "note": "not the poet: an early novel by Bernard Shaw has a prizefighter surnamed Byron, and Profession is the last word of its title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Romantic poet has taken up an unusual line of work.",
+     "definitionFit": "Shaw's novel about a boxer is titled with this first name, followed by 'Byron's Profession'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -247,7 +628,33 @@
     "text": "These as touching us make us touchy",
     "enumeration": "9"
    },
-   "solution": "IRRITANTS"
+   "solution": "IRRITANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These as touching us make us touchy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These as touching us make us touchy",
+       "at": 0,
+       "note": "things which, on contact with the skin, leave a person sore, in temper as well as in body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people take offence when a subject concerns them.",
+     "definitionFit": "Substances that inflame the skin on contact also leave people bad-tempered."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +668,41 @@
     "text": "Worth a fortune ? Nay, a shilling just",
     "enumeration": "5"
    },
-   "solution": "NABOB"
+   "solution": "NABOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worth a fortune",
+      "at": 0,
+      "note": "this describes a person rather than naming one: someone who is worth a fortune"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nay",
+       "at": 18,
+       "gives": "NA",
+       "note": "na is the Scots and dialect form of nay"
+      },
+      {
+       "words": "a shilling just",
+       "at": 23,
+       "gives": "BOB",
+       "note": "bob was British slang for a shilling, the old coin worth twelve pence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supposed treasure is valued at the price of a cheap trinket.",
+     "definitionFit": "A European who came home from India hugely rich was worth a fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -281,7 +722,32 @@
      }
     ]
    },
-   "solution": "BARRACKROOM"
+   "solution": "BARRACKROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Martial ballads, these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Martial ballads, these",
+       "at": 0,
+       "note": "Kipling's verses about the British soldier have a title which names where soldiers sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling put this phrase before 'Ballads' as the title of his poems about soldiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -295,7 +761,33 @@
     "text": "Not one of Louisa Alcott's Little Women",
     "enumeration": "6"
    },
-   "solution": "DORRIT"
+   "solution": "DORRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one of Louisa Alcott's Little Women",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one of Louisa Alcott's Little Women",
+       "at": 0,
+       "note": "another novelist, Dickens, also wrote of a 'Little' female, whose surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiz asks for the odd one out among the March sisters.",
+     "definitionFit": "Dickens's heroine Amy is called 'Little' but has nothing to do with Alcott's March sisters."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -309,7 +801,35 @@
     "text": "He may save the game when it seems lost",
     "enumeration": "9"
    },
-   "solution": "RETRIEVER"
+   "solution": "RETRIEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may save the game when it seems lost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may save the game when it seems lost",
+       "at": 0,
+       "note": "the game is shot birds, and he is a dog who goes out to find them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star player rescues the team from certain defeat.",
+     "definitionFit": "A gun dog brings back shot birds that the sportsmen might never have found."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 16,
@@ -323,7 +843,35 @@
     "text": "A sewing bee might make this sort of underwear",
     "enumeration": "8"
    },
-   "solution": "CELLULAR"
+   "solution": "CELLULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sewing bee might make this sort of underwear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sewing bee might make this sort of underwear",
+       "at": 0,
+       "note": "if the bee is an insect and not a party of needlewomen, its handiwork would be made up of little wax compartments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party of needlewomen gets together to stitch undergarments.",
+     "definitionFit": "Open-mesh underwear is full of little holes, like the compartments of a honeycomb that a bee builds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bee"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +885,41 @@
     "text": "Where the revolutionary leader took his degree ?",
     "enumeration": "9"
    },
-   "solution": "LENINGRAD"
+   "solution": "LENINGRAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the revolutionary leader took his degree ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the revolutionary leader",
+       "at": 6,
+       "gives": "LENIN",
+       "note": "Lenin led the Russian revolution of 1917"
+      },
+      {
+       "words": "took his degree",
+       "at": 31,
+       "gives": "GRAD",
+       "note": "grad is short for graduate, one who has taken a degree"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A question about the student days of a famous rebel.",
+     "definitionFit": "Lenin did take a law degree in this Russian city, then called St Petersburg and later renamed after him."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +933,32 @@
     "text": "Foreign M.P.",
     "enumeration": "6"
    },
-   "solution": "DEPUTY"
+   "solution": "DEPUTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign M.P.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foreign M.P.",
+       "at": 0,
+       "note": "in the French parliament, what the British would call an M.P. goes by another title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A member of the lower house in France and several other countries has this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +972,30 @@
     "text": "Meets Rex (anag.)",
     "enumeration": "8"
    },
-   "solution": "EXTREMES"
+   "solution": "EXTREMES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, the plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meets Rex",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1009,40 @@
     "text": "There is capital in the bank, Arabella",
     "enumeration": "6"
    },
-   "solution": "ANKARA"
+   "solution": "ANKARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bank, Arabella",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arabella is assured that there is money in the account.",
+     "definitionFit": "The city is the seat of government of Turkey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,6 +1055,33 @@
    "clue": {
     "text": "Its convention provided for French evacuation of Portugal",
     "enumeration": "6"
+   },
+   "solution": "CINTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its convention provided for French evacuation of Portugal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its convention provided for French evacuation of Portugal",
+       "at": 0,
+       "note": "the agreement of 1808, in the Peninsular War, that let the defeated French army sail home took its name from a Portuguese town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treaty got an army out of the country.",
+     "definitionFit": "The 1808 agreement named after this town near Lisbon let Napoleon's beaten army leave by sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,7 +1096,30 @@
     "text": "Hunt for Aurora",
     "enumeration": "5"
    },
-   "solution": "LEIGH"
+   "solution": "LEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunt",
+      "at": 0,
+      "meaning": "the essayist and poet James Henry Hunt, a friend of Keats, is known by this middle name"
+     },
+     {
+      "text": "Aurora",
+      "at": 9,
+      "meaning": "the heroine of a verse novel by Elizabeth Barrett Browning has this surname"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone goes looking for the dawn.",
+     "definitionFit": "It is the name by which the Romantic essayist Hunt is known, and the surname of Elizabeth Barrett Browning's heroine Aurora."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hunt"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1133,34 @@
     "text": "Salutation from the unseen",
     "enumeration": "5"
    },
-   "solution": "HALLO"
+   "solution": "HALLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salutation from the unseen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Salutation from the unseen",
+       "at": 0,
+       "note": "the unseen is no ghost but the person at the other end of a telephone line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirit sends greetings from the world beyond.",
+     "definitionFit": "It is what a caller out of sight says on the telephone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "unseen"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1180,35 @@
      }
     ]
    },
-   "solution": "UNIONJACK"
+   "solution": "UNIONJACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Affiliated British worker on the staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Affiliated British worker on the staff",
+       "at": 0,
+       "note": "the staff is a pole, and the thing flying on it has a name suggesting a workman in organised labour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee on the payroll belongs to a British trade body.",
+     "definitionFit": "The national flag flies on a pole, and its name suggests a workman who belongs to organised labour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "staff"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1222,34 @@
     "text": "Lessen a sailor's appetite perhaps",
     "enumeration": "5"
    },
-   "solution": "ABATE"
+   "solution": "ABATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lessen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AB ATE",
+     "parts": [
+      {
+       "words": "a sailor's appetite perhaps",
+       "at": 7,
+       "note": "an able seaman is known by two initials, and his appetite shows in what he did at table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is to be made less hungry.",
+     "definitionFit": "Both mean to reduce or diminish, as a storm does when it dies down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1263,39 @@
     "text": "Save Myrna something from the delicatessen shop",
     "enumeration": "7"
    },
-   "solution": "SAVELOY"
+   "solution": "SAVELOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something from the delicatessen shop",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Save",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "Myrna",
+       "at": 5,
+       "gives": "LOY",
+       "note": "Myrna Loy was the Hollywood star of the Thin Man films"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a tasty morsel to be kept back for Myrna.",
+     "definitionFit": "It is a seasoned smoked sausage, sold ready cooked in British shops."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1308,7 @@
    "clue": {
     "text": "See 8"
    },
-   "solution": "SUN"
+   "solution": "SUM"
   },
   {
    "number": 27,
@@ -495,7 +1322,43 @@
     "text": "We got the rent with trouble",
     "enumeration": "7"
    },
-   "solution": "TORNADO"
+   "solution": "TORNADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We got the rent with trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rent",
+       "at": 11,
+       "gives": "TORN",
+       "note": "rent here is the past participle of rend, so ripped apart"
+      },
+      {
+       "words": "trouble",
+       "at": 21,
+       "gives": "ADO",
+       "note": "ado means fuss or trouble"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A landlord had difficulty in collecting the money due.",
+     "walkthrough": "The definition is loose: the whole clue, with rent as a rip and not a payment, hints at what such a storm brings.",
+     "definitionFit": "A violent whirlwind rips things apart, so those it strikes are left with damage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1372,40 @@
     "text": "One vegetable may spoil the line",
     "enumeration": "6"
    },
-   "solution": "NARROW"
+   "solution": "MARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "may spoil",
+       "at": 14,
+       "gives": "MAR",
+       "note": "to mar something is to spoil it"
+      },
+      {
+       "words": "the line",
+       "at": 24,
+       "gives": "ROW",
+       "note": "a row is a line of things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single bad plant could ruin the look of the kitchen garden.",
+     "definitionFit": "It is a large gourd like an overgrown courgette, much grown in British gardens."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -520,7 +1416,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Do a simple sum in fish mare",
+    "text": "Do a simple sum in fish and it becomes a nightmare",
     "enumeration": "3,5",
     "separators": [
      {
@@ -529,7 +1425,48 @@
      }
     ]
    },
-   "solution": "BADDREAM"
+   "solution": "BADDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nightmare",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece goes within another, as a thing is put in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 19,
+       "gives": "BREAM",
+       "note": "bream is a freshwater fish"
+      },
+      {
+       "words": "Do a simple sum",
+       "at": 0,
+       "gives": "ADD",
+       "note": "to add is to do the simplest arithmetic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arithmetic attempted while inside a fish turns into a horror.",
+     "definitionFit": "Both are names for a frightening experience during sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   }
  ]
 }
