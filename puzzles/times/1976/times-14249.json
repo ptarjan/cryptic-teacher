@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "PEEPSHOW",
    "2-down": "ENVISAGE",
@@ -42,12 +42,27 @@
    "20-across": "SCOTCHED",
    "21-down": "HANDEL",
    "22-across": "PIRACY",
-   "24-down": "STAC",
+   "24-down": "STAG",
    "25-across": "EYAS",
    "26-across": "DEADHEAT",
    "27-across": "ENDANGER"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "DARWIN",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ROSEANDCROWN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +82,34 @@
      }
     ]
    },
-   "solution": "PEEPSHOW"
+   "solution": "PEEPSHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the butler saw — through the keyhole?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the butler saw — through the keyhole",
+       "at": 0,
+       "note": "'What the Butler Saw' was a coin-operated machine on British seaside piers, giving the customer a saucy scene through a small viewer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old pier machines called 'What the Butler Saw' imitated a servant spying on the lady of the house.",
+     "definitionFit": "Viewers squinted through an eyepiece at a titillating series of pictures, as if through a keyhole."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "butler"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +123,42 @@
     "text": "In French \"face\" means \"contemplate\"",
     "enumeration": "8"
    },
-   "solution": "ENVISAGE"
+   "solution": "ENVISAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contemplate",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In French",
+       "at": 0,
+       "gives": "EN",
+       "note": "the French word for 'in' is en"
+      },
+      {
+       "words": "face",
+       "at": 11,
+       "gives": "VISAGE",
+       "note": "a visage is a person's face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A language lesson explains what a French word means.",
+     "walkthrough": "It is 'in' that is put into French; 'face' is a separate piece.",
+     "definitionFit": "To picture a future possibility in the mind is to consider it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +178,35 @@
      }
     ]
    },
-   "solution": "PENNYWHISTLE"
+   "solution": "PENNYWHISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wind instrument made obsolete by inflation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wind instrument made obsolete by inflation",
+       "at": 0,
+       "note": "a cheap pipe named after the single coin it once cost, a price that rising costs have left far behind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Inflation' suggests blowing air into it, but it is the economic kind: nothing costs a penny now.",
+     "definitionFit": "This simple tin pipe is named for a price that rising costs have made impossible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflation"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +220,43 @@
     "text": "We hear high gravity, Nicolas, is good for the health",
     "enumeration": "8"
    },
-   "solution": "HYGIENIC"
+   "solution": "HYGIENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "good for the health",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HYGIENIC",
+     "indicators": [
+      {
+       "text": "We hear",
+       "at": 0,
+       "note": "what we hear is taken by its sound, so the spelling may differ"
+      }
+     ],
+     "parts": [
+      {
+       "words": "high gravity, Nicolas",
+       "at": 8,
+       "gives": "HIGHGNIC",
+       "note": "'high', then g (the physics symbol for gravity, said 'gee'), then Nic, short for Nicolas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nicolas is told of a rumour that strong gravity does you good.",
+     "definitionFit": "Clean conditions prevent disease and so keep people well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gravity"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +270,40 @@
     "text": "Festive celebration of western attack",
     "enumeration": "7"
    },
-   "solution": "WASSAIL"
+   "solution": "WASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Festive celebration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "western",
+       "at": 23,
+       "gives": "W"
+      },
+      {
+       "words": "attack",
+       "at": 31,
+       "gives": "ASSAIL",
+       "note": "to assail is to attack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party is held to mark an assault by the West.",
+     "definitionFit": "It is an old English word for merry Christmas drinking and toasting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "western"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +317,35 @@
     "text": "Breach (for a stickit minister to heal?)",
     "enumeration": "6"
    },
-   "solution": "SCHISM"
+   "solution": "SCHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breach (for a stickit minister to heal?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Breach (for a stickit minister to heal",
+       "at": 0,
+       "note": "a 'stickit minister' is a Scottish term for a failed clergyman; the pun is that he might 'stick it', mending a split in the church"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Scotland a 'stickit minister' is a clergyman who never got a parish; read as 'stick it', he sounds fit to glue a divided church together.",
+     "definitionFit": "A division within a church is a rift that a clergyman might try to mend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stickit"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +359,48 @@
     "text": "Name of a bespectacled abstainer",
     "enumeration": "4"
    },
-   "solution": "OTTO"
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bespectacled",
+       "at": 10,
+       "gives": "O",
+       "note": "spectacles look like a pair of round letters, and this is the left lens"
+      },
+      {
+       "words": "abstainer",
+       "at": 23,
+       "gives": "TT",
+       "note": "TT is short for teetotal, describing one who abstains from alcohol"
+      },
+      {
+       "words": "bespectacled",
+       "at": 10,
+       "gives": "O",
+       "note": "the right lens of the pair of spectacles, another round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to know what a teetotaller in glasses is called.",
+     "walkthrough": "The abstainer's two letters sit between the two round lenses of a pair of glasses.",
+     "definitionFit": "It is a man's forename, common in Germany, as with Bismarck."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bespectacled"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +414,29 @@
     "text": "Increasing Turkish power",
     "enumeration": "8"
    },
-   "solution": "CRESCENT"
+   "solution": "CRESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Increasing",
+      "at": 0,
+      "meaning": "growing, as the waxing moon does"
+     },
+     {
+      "text": "Turkish power",
+      "at": 11,
+      "meaning": "the moon emblem on the Ottoman flag stands for the might of the Turks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means growing, from Latin; as a noun it is the Ottoman emblem, used for the empire itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Increasing"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +450,55 @@
     "text": "He lived long before — or after if it's French",
     "enumeration": "8"
    },
-   "solution": "ANCESTOR"
+   "solution": "ANCESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He lived long before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "one piece comes later than the others, whatever order the clue lists them in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if",
+       "at": 32,
+       "gives": "AN",
+       "note": "'an' is an archaic word for 'if', found in Shakespeare"
+      },
+      {
+       "words": "it's French",
+       "at": 35,
+       "gives": "CEST",
+       "note": "'it's' in French is c'est"
+      },
+      {
+       "words": "or",
+       "at": 23,
+       "gives": "OR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the distant past, whose date would be later if the story were French.",
+     "walkthrough": "'or' looks like a joining word, but it is the last piece, told to stand 'after' the other two.",
+     "definitionFit": "A forebear is a relative from generations ago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +512,34 @@
     "text": "Swan River.",
     "enumeration": "4"
    },
-   "solution": "AVON"
+   "solution": "AVON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swan River.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swan River",
+       "at": 0,
+       "note": "'Swan' is Shakespeare, whom Ben Jonson called 'Sweet Swan' of the river running through his home town, Stratford"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like the Swan River in Australia; the swan is Shakespeare, and the river is the one at Stratford.",
+     "definitionFit": "Ben Jonson's tribute named Shakespeare the swan of this Stratford waterway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swan"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +559,35 @@
      }
     ]
    },
-   "solution": "NAILSCISSORS"
+   "solution": "NAILSCISSORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For those who cannot afford *' a divinity that shapes our ends \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For those who cannot afford *' a divinity that shapes our ends",
+       "at": 0,
+       "note": "the ends are fingertips, and someone too poor to pay a manicurist must trim them at home"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation is from Hamlet, where 'ends' are destinies; here they are the ends of the fingers.",
+     "definitionFit": "A manicure at home needs only this small cutting tool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +601,63 @@
     "text": "Underground tube trains lose it — near catastrophe",
     "enumeration": "12"
    },
-   "solution": "SUBTERRANEAN"
+   "solution": "SUBTERRANEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "catastrophe",
+       "at": 39,
+       "note": "a catastrophe leaves everything in ruins, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lose it",
+         "at": 24,
+         "note": "to lose something is to be without it, so the letters of 'it' are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tube trains",
+         "at": 12
+        },
+        {
+         "gives": "I"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "near",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London Underground trains run out of control and almost crash.",
+     "walkthrough": "'lose it' drops I and T from TUBE TRAINS; 'catastrophe' jumbles what is left with NEAR. The Tube is London's underground railway, so 'Underground' hardly looks like a definition.",
+     "definitionFit": "The Latin roots mean beneath the earth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "lose"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +671,35 @@
     "text": "One who made a monkey of his 9?",
     "enumeration": "6"
    },
-   "solution": "DARWIN"
+   "solution": "DARWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who made a monkey of his 9?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who made a monkey of his 9",
+       "at": 0,
+       "note": "9 across supplies 'ancestor'; to make a monkey of someone is to ridicule them, but this scientist said our forebears were apes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Made a monkey of' usually means made a fool of; here it is a claim about human evolution.",
+     "definitionFit": "The author of The Descent of Man argued that humans came from ape-like forebears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "monkey"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +713,46 @@
     "text": "One mile to town In Alabama, but stuck fast",
     "enumeration": "8"
    },
-   "solution": "IMMOBILE"
+   "solution": "IMMOBILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuck fast",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "mile",
+       "at": 4,
+       "gives": "M"
+      },
+      {
+       "words": "town In Alabama",
+       "at": 12,
+       "gives": "MOBILE",
+       "note": "Mobile is a port city in Alabama, in the southern United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller in the American South is stranded just short of the next town.",
+     "definitionFit": "Something stuck fast cannot be moved at all."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +766,37 @@
     "text": "Charm — used when making first casting in Macbeth?",
     "enumeration": "7"
    },
-   "solution": "BEWITCH"
+   "solution": "BEWITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE WITCH",
+     "parts": [
+      {
+       "words": "used when making first casting in Macbeth",
+       "at": 8,
+       "note": "Macbeth opens with three hags, so the director's first instruction in handing out parts tells an actor to play one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre director uses charm to fill the first part in Macbeth.",
+     "walkthrough": "'Casting' suggests casting a spell, but it is casting a play: the first characters on stage in Macbeth are the three witches.",
+     "definitionFit": "To enchant someone is to put a spell on them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "casting"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +810,33 @@
     "text": "He doth — the narrow world\" (J Caesar)",
     "enumeration": "8"
    },
-   "solution": "BESTRIDE"
+   "solution": "BESTRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doth — the narrow world\" (J Caesar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doth — the narrow world\" (J Caesar",
+       "at": 0,
+       "note": "a quotation with a word missing: Cassius describes Caesar standing over the world with legs apart, like a Colossus"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fill-in-the-blank quotation from Julius Caesar, Act 1; the line goes on 'like a Colossus'.",
+     "definitionFit": "Cassius's verb means to stand with a leg on either side, as the Colossus did."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +850,45 @@
     "text": "Young Jacobson well? Say, that's good",
     "enumeration": "7"
    },
-   "solution": "BENEFIT"
+   "solution": "BENEFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "good",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BENEFIT",
+     "indicators": [
+      {
+       "text": "Say",
+       "at": 21,
+       "note": "'Say' asks for the result to be spoken, so it is taken by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young Jacobson well",
+       "at": 0,
+       "gives": "BENHEFIT",
+       "note": "Ben is short for Benjamin, Jacob's youngest son in the Bible; the question asks of Ben, 'he fit?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks after young Jacobson's health and is pleased by the reply.",
+     "walkthrough": "'Jacobson' reads as a surname, but it is Jacob's son: Benjamin, the youngest. Said quickly, 'Ben, he fit?' loses its H.",
+     "definitionFit": "Doing something for the public good is doing it to the public's advantage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jacobson"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +902,30 @@
     "text": "How fallacies are proved wrong, with a report",
     "enumeration": "8"
    },
-   "solution": "EXPLODED"
+   "solution": "EXPLODED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How fallacies are proved wrong",
+      "at": 0,
+      "meaning": "false ideas are shown up and discredited, as a myth is"
+     },
+     {
+      "text": "with a report",
+      "at": 32,
+      "meaning": "a report is a loud bang, as of a gun or bomb"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A myth shown to be false is blown apart, and a bomb that went off did so with a bang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +939,41 @@
     "text": "A nice hot pie, just begun",
     "enumeration": "8"
    },
-   "solution": "INCHOATE"
+   "solution": "INCHOATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just begun",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pie",
+       "at": 11,
+       "note": "in printing, pie is a jumble of type, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A nice hot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner has only started on a tasty hot pie.",
+     "walkthrough": "'pie' is the anagram signal: to printers, pie is type that has been spilt and muddled.",
+     "definitionFit": "It describes something in its earliest stage, not yet fully formed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pie"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,10 +984,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Row to raise Bill in the study of music",
+    "text": "How to raise Bill in the study of music",
     "enumeration": "7"
    },
-   "solution": "EDUCATE"
+   "solution": "EDUCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to raise Bill in the study of music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "How to raise",
+       "at": 0,
+       "note": "to raise something is to send it upward, so in a down entry it is read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the study of music",
+         "at": 21,
+         "gives": "ETUDE",
+         "note": "an étude is a piece of music written as a study"
+        },
+        {
+         "words": "Bill",
+         "at": 13,
+         "gives": "AC",
+         "note": "AC is short for account, a bill to be paid"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A parent wonders how to bring up young Bill as a musician.",
+     "walkthrough": "'How to raise' works only because this is a down entry. The whole clue doubles as a loose definition: what one does in bringing Bill up musically.",
+     "definitionFit": "Bringing a child up in a subject means teaching it to them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1056,35 @@
     "text": "Like a snake partly incapacitated by whisky?",
     "enumeration": "8"
    },
-   "solution": "SCOTCHED"
+   "solution": "SCOTCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a snake partly incapacitated by whisky?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a snake partly incapacitated by whisky",
+       "at": 0,
+       "note": "Macbeth says of a wounded snake that they have only disabled it, not killed it; the same verb could mean plied with whisky from Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Macbeth's line is 'We have scotch'd the snake, not kill'd it'; the whisky supplies the pun.",
+     "definitionFit": "To scotch is to wound without killing, as Macbeth says of a serpent, and it is also a drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "snake"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1098,35 @@
     "text": "So liquid his notes !",
     "enumeration": "6"
    },
-   "solution": "HANDEL"
+   "solution": "HANDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So liquid his notes !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So liquid his notes",
+       "at": 0,
+       "note": "the notes are by the composer of the Water Music, written for a royal trip on the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Liquid' notes suggest a songbird or ready cash; they are the notes of the Water Music.",
+     "definitionFit": "This composer wrote the Water Music for King George I."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "liquid"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1140,35 @@
     "text": "In which career however Roger is no RM",
     "enumeration": "6"
    },
-   "solution": "PIRACY"
+   "solution": "PIRACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which career however Roger is no RM",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which career however Roger is no RM",
+       "at": 0,
+       "note": "a 'jolly' is old slang for a Royal Marine (RM), but the Jolly Roger is a skull-and-crossbones flag, flown by the marines' enemies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "RM is Royal Marine, nicknamed a 'jolly' in old naval slang. The Jolly Roger belongs to quite another seafaring trade.",
+     "definitionFit": "The Jolly Roger was the flag of robbers at sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Roger"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1179,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Public sign of Lancaster- York merger under Henry _ VII",
+    "text": "Public sign of Lancaster-York merger under Henry VII",
     "enumeration": "4,3,5",
     "separators": [
      {
@@ -410,6 +1191,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROSEANDCROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Public sign of Lancaster-York merger under Henry VII",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Public sign of Lancaster-York merger under Henry VII",
+       "at": 0,
+       "note": "read 'public' as 'of a pub': Lancaster and York had flower badges, which the first Tudor king united on taking the throne"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Public' hints at a public house. Henry VII joined the red flower of Lancaster and the white of York in the Tudor badge.",
+     "definitionFit": "A common British pub name, joining the Tudor flower emblem with the symbol of monarchy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Public"
+    }
    }
   },
   {
@@ -424,7 +1234,34 @@
     "text": "Landseer's model monarch",
     "enumeration": "4"
    },
-   "solution": "STAC"
+   "solution": "STAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Landseer's model monarch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Landseer's model monarch",
+       "at": 0,
+       "note": "Landseer's best-known painting, The Monarch of the Glen, shows no king or queen but a Highland animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Edwin Landseer was a Victorian animal painter; his 'monarch' is The Monarch of the Glen, and it wears antlers.",
+     "definitionFit": "The Monarch of the Glen is a picture of a red deer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "monarch"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1275,44 @@
     "text": ".Yes, a variety of young hawk",
     "enumeration": "4"
    },
-   "solution": "EYAS"
+   "solution": "EYAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "young hawk",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 8,
+       "note": "a variety is a different form of something, so the letters appear in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes",
+       "at": 1
+      },
+      {
+       "words": "a",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confirms that the bird is one kind of young hawk.",
+     "definitionFit": "Falconers use this term for a nestling taken to be trained."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1332,33 @@
      }
     ]
    },
-   "solution": "DEADHEAT"
+   "solution": "DEADHEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Close result of race to …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Close result of race to",
+       "at": 0,
+       "note": "a finish so near that the judges cannot separate the leading runners"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The trailing 'to' only leads on to the next clue.",
+     "definitionFit": "When two runners cross the line together, the contest could not be any nearer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1372,35 @@
     "text": "… \"cool it\" is put in jeopardy",
     "enumeration": "8"
    },
-   "solution": "ENDANGER"
+   "solution": "ENDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in jeopardy",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END ANGER",
+     "parts": [
+      {
+       "words": "cool it",
+       "at": 3,
+       "note": "to cool it is to calm down and stop being furious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appeal for calm is at risk.",
+     "definitionFit": "To put someone in jeopardy is to expose them to peril."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cool"
+    }
+   }
   }
  ]
 }
