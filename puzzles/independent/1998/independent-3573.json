@@ -16,8 +16,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "SEASCAPES",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "STANDARD",
+    "sure": 93,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LYRIC",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "GIFTWRAPPED",
+    "sure": 99,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "CLUBSANDWICHES",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ROTOR",
+    "sure": 92,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ORPHANAGE",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DETENTE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +78,41 @@
    "clue": {
     "text": "Screwed up, having credit relaxed?",
     "enumeration": "7"
+   },
+   "solution": "CREASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Screwed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "credit",
+       "at": 19,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "relaxed",
+       "at": 26,
+       "gives": "EASED",
+       "note": "relaxed means loosened or eased"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a mess of things after being given easier borrowing terms.",
+     "definitionFit": "Paper that has been crumpled or screwed up is full of wrinkles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Screwed"
+    }
    }
   },
   {
@@ -43,6 +126,57 @@
    "clue": {
     "text": "Keep changing time for soprano? Neat!",
     "enumeration": "6"
+   },
+   "solution": "CATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 5,
+       "note": "changing signals that one letter is swapped"
+      },
+      {
+       "text": "for",
+       "at": 19,
+       "note": "for marks an exchange, with one thing given in place of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keep",
+       "at": 0,
+       "gives": "CASTLE",
+       "note": "a keep is a stronghold, loosely a castle"
+      },
+      {
+       "words": "soprano",
+       "at": 23,
+       "gives": "S",
+       "note": "S stands for soprano in choral music"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer's schedule is constantly altered, to an onlooker's approval.",
+     "walkthrough": "'changing' and 'for' swap the first S of CASTLE for T. 'Neat' is the old word for oxen.",
+     "definitionFit": "Neat is an old word for oxen or cows, surviving in neat's-foot oil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Neat"
+    }
    }
   },
   {
@@ -56,6 +190,58 @@
    "clue": {
     "text": "Ruler through in Rome, perhaps",
     "enumeration": "7"
+   },
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 23,
+         "note": "perhaps suggests another possible version, so the letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rome",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "through",
+       "at": 6,
+       "gives": "PER",
+       "note": "per is Latin for through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch may be passing through the Italian capital.",
+     "walkthrough": "'in' puts PER inside EMOR, the anagram of ROME signalled by 'perhaps'.",
+     "definitionFit": "Such a sovereign, like Augustus or Nero, governs a whole group of territories."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -69,6 +255,34 @@
    "clue": {
     "text": "Not, presumably, works of Landseer",
     "enumeration": "9"
+   },
+   "solution": "SEASCAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, presumably, works of Landseer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, presumably, works of Landseer",
+       "at": 0,
+       "note": "split the Victorian painter's surname in two: someone who sees land would not paint views of water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These paintings show the ocean, which a 'land-seer' would not be expected to paint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Landseer"
+    }
    }
   },
   {
@@ -82,6 +296,41 @@
    "clue": {
     "text": "Dim for players, soccer ended in confusion",
     "enumeration": "11"
+   },
+   "solution": "DECRESCENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dim for players",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in confusion",
+       "at": 30,
+       "note": "things in confusion are muddled, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soccer ended",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad light left the footballers in chaos and the match was abandoned.",
+     "walkthrough": "'in confusion' signals the anagram. The players are musicians: 'dim' is how a score abbreviates diminuendo.",
+     "definitionFit": "In a musical score dim. is short for diminuendo, another instruction to get quieter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -95,6 +344,45 @@
    "clue": {
     "text": "Fool's means of raising a vessel",
     "enumeration": "7"
+   },
+   "solution": "JACKASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "means of raising",
+       "at": 7,
+       "gives": "JACK",
+       "note": "a jack is the device that lifts a car off the road"
+      },
+      {
+       "words": "a",
+       "at": 24
+      },
+      {
+       "words": "vessel",
+       "at": 26,
+       "gives": "SS",
+       "note": "SS, for steamship, is a standard abbreviation for a vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot has a plan for bringing up a sunken ship.",
+     "definitionFit": "A male donkey lends its name to a stupid person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raising"
+    }
    }
   },
   {
@@ -108,6 +396,42 @@
    "clue": {
     "text": "Shock when rule is overthrown",
     "enumeration": "3"
+   },
+   "solution": "JAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "overthrown",
+       "at": 19,
+       "note": "something overthrown is turned upside down, so in a down entry it reads upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rule",
+       "at": 11,
+       "gives": "RAJ",
+       "note": "the Raj was British rule in India"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are stunned as a government is toppled.",
+     "definitionFit": "Either can mean a sudden jolt, or to give one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -121,6 +445,41 @@
    "clue": {
     "text": "Star's brief appearance amounted to nothing",
     "enumeration": "5"
+   },
+   "solution": "CAMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star's brief appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "amounted to",
+       "at": 24,
+       "gives": "CAME",
+       "note": "a bill that came to ten pounds amounted to ten pounds"
+      },
+      {
+       "words": "nothing",
+       "at": 36,
+       "gives": "O",
+       "note": "O looks like zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity's short time on stage achieved nothing.",
+     "definitionFit": "A famous actor's tiny role in a film goes by this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "amounted"
+    }
    }
   },
   {
@@ -134,6 +493,40 @@
    "clue": {
     "text": "Not being able to call up mobile cinemas?",
     "enumeration": "7"
+   },
+   "solution": "AMNESIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not being able to call up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mobile",
+       "at": 26,
+       "note": "something mobile moves about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cinemas",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cannot get through by phone to some travelling picture houses.",
+     "definitionFit": "To call up can mean to remember, which a person with memory loss cannot do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -147,6 +540,29 @@
    "clue": {
     "text": "Sample colours",
     "enumeration": "8"
+   },
+   "solution": "STANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sample",
+      "at": 0,
+      "meaning": "a specimen used as the model that others are measured against"
+     },
+     {
+      "text": "colours",
+      "at": 7,
+      "meaning": "a regiment's flag is called its colours"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A reference sample sets the level others are judged by, and a regiment's colours are its flag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colours"
+    }
    }
   },
   {
@@ -166,6 +582,46 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TAPDANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Austerlitz originally",
+      "at": 33,
+      "note": "Fred Astaire was born Frederick Austerlitz, so this points to his profession"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TAPDANCER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 19,
+       "note": "what reaches the ear counts here, so go by sound and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Telegraphed reply",
+       "at": 0,
+       "gives": "TAPPEDANSWER",
+       "note": "a message sent in Morse was tapped out, and a reply is an answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wired response came in from Napoleon's battlefield.",
+     "walkthrough": "Austerlitz suggests Napoleon's battle, but it is the surname Fred Astaire was born with.",
+     "definitionFit": "Fred Astaire, whose family name at birth was Austerlitz, made a career of rhythmic footwork."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Austerlitz"
+    }
    }
   },
   {
@@ -179,6 +635,40 @@
    "clue": {
     "text": "An aim to treat a thing",
     "enumeration": "5"
+   },
+   "solution": "MANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a thing",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to treat",
+       "at": 7,
+       "note": "to treat something is to process it, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An aim",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's goal is to process or cure something.",
+     "definitionFit": "Having a thing about something is having an obsession or craze for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thing"
+    }
    }
   },
   {
@@ -192,6 +682,28 @@
    "clue": {
     "text": "Intended for singing in a light voice",
     "enumeration": "5"
+   },
+   "solution": "LYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intended for singing",
+      "at": 0,
+      "meaning": "describes verse of the kind originally performed to a stringed instrument"
+     },
+     {
+      "text": "in a light voice",
+      "at": 21,
+      "meaning": "describes a singer, such as a soprano or tenor, whose tone is not heavy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Poetry meant to be sung is so described, and so is a soprano or tenor with a light, flexible voice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -205,6 +717,59 @@
    "clue": {
     "text": "Absorbed fat in need, possibly",
     "enumeration": "9"
+   },
+   "solution": "ENGROSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absorbed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 22,
+         "note": "possibly suggests other arrangements, so the letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "need",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "fat",
+       "at": 9,
+       "gives": "GROSS",
+       "note": "gross can mean repulsively fat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A starving body may have used up its reserves of fat.",
+     "walkthrough": "'in' puts GROSS inside ENED, the anagram of NEED signalled by 'possibly'.",
+     "definitionFit": "Both words describe someone whose attention is completely held, as by a good book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Absorbed"
+    }
    }
   },
   {
@@ -224,6 +789,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GIFTWRAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provided with cover for the present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Provided with cover for the present",
+       "at": 0,
+       "note": "not insured for the time being: the present is something given at a birthday, and the cover is decorative paper"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A birthday parcel in decorative paper has a cover fit for a present."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -247,6 +840,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TROPICOFCANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0,
+      "meaning": "a work of fiction by Henry Miller"
+     },
+     {
+      "text": "No, the other one!",
+      "at": 36,
+      "meaning": "Henry Miller wrote two books with matching titles, and this is the one without Capricorn"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coming out",
+       "at": 24,
+       "note": "coming out, as in how things turn out, means the letters emerge in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of Capricorn, etc",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks if a certain Henry Miller book is being published, and is corrected.",
+     "walkthrough": "'coming out' signals the anagram. Henry Miller wrote a Tropic of Capricorn too, so 'the other one' rules that book out.",
+     "definitionFit": "Henry Miller's 1934 book was followed by a Capricorn companion, so this is the other of the pair."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Novel"
+    }
    }
   },
   {
@@ -260,6 +894,54 @@
    "clue": {
     "text": "A sin originally inevitable? Find out!",
     "enumeration": "9"
+   },
+   "solution": "ASCERTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find out",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 6,
+         "note": "originally means at the start, so take an initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sin",
+         "at": 2
+        }
+       ]
+      },
+      {
+       "words": "inevitable",
+       "at": 17,
+       "gives": "CERTAIN",
+       "note": "something inevitable is certain to happen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theologian asks whether original sin could have been avoided.",
+     "definitionFit": "Both mean to discover or establish a fact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -273,6 +955,60 @@
    "clue": {
     "text": "Cab's ordered by poet — one taking in Toledo",
     "enumeration": "8"
+   },
+   "solution": "SCABBARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one taking in Toledo",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 14,
+       "note": "by means next to, so two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 6,
+         "note": "ordered means put into an arrangement, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cab's",
+         "at": 0,
+         "note": "these letters are used as printed, with the apostrophe ignored"
+        }
+       ]
+      },
+      {
+       "words": "poet",
+       "at": 17,
+       "gives": "BARD",
+       "note": "a bard is a poet, as in the Bard, Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet calls for a taxi to go sightseeing in a Spanish city.",
+     "walkthrough": "'ordered' makes SCAB from CABS, and 'by' puts it next to BARD. Toledo is the Spanish city known for swords, and so a sword itself.",
+     "definitionFit": "A Toledo is a sword made in that Spanish city, and this sheath takes the blade in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Toledo"
+    }
    }
   },
   {
@@ -292,6 +1028,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLUBSANDWICHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three-round courses — finished off in the nineteenth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Three-round courses — finished off in the nineteenth",
+       "at": 0,
+       "note": "golfing terms describe food: a round is a slice of bread, a course is something eaten, and the nineteenth hole is the bar where golfers relax"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This snack uses three slices of bread, and the golf bar, or nineteenth hole, is a fitting place to eat one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
    }
   },
   {
@@ -305,6 +1069,47 @@
    "clue": {
     "text": "Parvenu at university receives shock",
     "enumeration": "7"
+   },
+   "solution": "UPSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parvenu",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "receives",
+       "at": 22,
+       "note": "receives means gets, so one part gets another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at university",
+       "at": 8,
+       "gives": "UP",
+       "note": "in British usage, a student in residence at Oxford or Cambridge is up"
+      },
+      {
+       "words": "shock",
+       "at": 31,
+       "gives": "START",
+       "note": "a start is a sudden jump of surprise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A social climber has a nasty surprise at college.",
+     "definitionFit": "Both are scornful names for someone newly risen to wealth or position."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -318,6 +1123,40 @@
    "clue": {
     "text": "Tricks to enrage parents",
     "enumeration": "7"
+   },
+   "solution": "ENTRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tricks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "enrage",
+       "at": 10,
+       "note": "to enrage is to stir into a frenzy, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parents",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child's pranks are designed to make Mum and Dad furious.",
+     "definitionFit": "As a verb, tricks means lures someone into a snare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tricks"
+    }
    }
   },
   {
@@ -331,6 +1170,40 @@
    "clue": {
     "text": "Bad-tempered American in corner, yodelling",
     "enumeration": "6"
+   },
+   "solution": "ORNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad-tempered American",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "the letters wanted lie within the words nearby"
+      }
+     ],
+     "parts": [
+      {
+       "words": "corner, yodelling",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy visitor from the States is singing Alpine style in the corner.",
+     "walkthrough": "'in' signals the run inside 'cORNER, Yodelling'. 'American' marks the adjective as American usage.",
+     "definitionFit": "It is the American dialect adjective for cantankerous, altered from 'ordinary'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -350,6 +1223,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BOSSANOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brazilian measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "manager",
+       "at": 26,
+       "gives": "BOSS",
+       "note": "a boss is the person in charge"
+      },
+      {
+       "words": "a",
+       "at": 34
+      },
+      {
+       "words": "star",
+       "at": 36,
+       "gives": "NOVA",
+       "note": "a nova is a star that suddenly flares brighter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brazil takes steps to turn a football coach into a celebrity.",
+     "definitionFit": "A measure can be a dance or its music, and this one, like samba, came from Brazil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -363,6 +1275,40 @@
    "clue": {
     "text": "White-faced like Partlet",
     "enumeration": "5"
+   },
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White-faced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 12,
+       "gives": "AS",
+       "note": "as means in the same way, or like"
+      },
+      {
+       "words": "Partlet",
+       "at": 17,
+       "gives": "HEN",
+       "note": "Dame Partlet, or Pertelote in Chaucer, is a traditional name for a hen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is as pale as a person named Partlet.",
+     "definitionFit": "A face drained of colour by shock is pale grey like burnt wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -376,6 +1322,34 @@
    "clue": {
     "text": "Arm with revolver?",
     "enumeration": "5"
+   },
+   "solution": "ROTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arm with revolver?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arm with revolver?",
+       "at": 0,
+       "note": "not a gun: the arm is a mechanical part and the revolver is simply something that goes round"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the part of a machine that revolves, and it gives its name to the spinning arm in a car's distributor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolver"
+    }
    }
   },
   {
@@ -389,6 +1363,11 @@
    "clue": {
     "text": "Shame car has been spilt",
     "enumeration": "5"
+   },
+   "solution": "ABASH",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Shame car has been spilt'. ABASH fits 'Shame' and all crossings, but no wordplay gives it from 'car has been spilt': HAS gives only ASH and nothing gives AB (or SAAB leaves H unexplained); the OCR may have misread 'car'.",
+    "clue": "Shame car has been spilt"
    }
   },
   {
@@ -402,6 +1381,34 @@
    "clue": {
     "text": "Annie's home, raising the issue",
     "enumeration": "9"
+   },
+   "solution": "ORPHANAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annie's home, raising the issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Annie's home, raising the issue",
+       "at": 0,
+       "note": "Annie is the parentless heroine of the musical, and raising the issue means bringing up children"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The musical's Little Annie lives in this institution, where children without parents are brought up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -415,6 +1422,41 @@
    "clue": {
     "text": "Circle of French lines",
     "enumeration": "3"
+   },
+   "solution": "ODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lines",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Circle",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is round"
+      },
+      {
+       "words": "of French",
+       "at": 7,
+       "gives": "DE",
+       "note": "the French for of is de"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ring of troops holds the French defences.",
+     "definitionFit": "Lines of verse make up a poem, such as Keats's to a nightingale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -428,6 +1470,35 @@
    "clue": {
     "text": "Helping poor relations",
     "enumeration": "7"
+   },
+   "solution": "DETENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helping poor relations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Helping poor relations",
+       "at": 0,
+       "note": "not needy family members: the relations are between countries, and they are strained"
+      }
+     ]
+    },
+    "spelling": "DÉTENTE",
+    "explanation": {
+     "definitionFit": "This easing of tension between hostile states improves bad diplomatic relations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relations"
+    }
    }
   },
   {
@@ -441,6 +1512,51 @@
    "clue": {
     "text": "Extremely dirty, unpleasant house?",
     "enumeration": "7"
+   },
+   "solution": "DYNASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "house",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "the extremes of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dirty",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "unpleasant",
+       "at": 17,
+       "gives": "NASTY",
+       "note": "nasty means unpleasant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A filthy home that nobody would care to live in.",
+     "definitionFit": "A royal house, such as the Tudors, is a line of rulers from one family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   }
  ]
