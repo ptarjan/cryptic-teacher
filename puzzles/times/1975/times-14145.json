@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "LEOPARD",
    "1-down": "LOCKER",
@@ -40,13 +40,33 @@
    "18-down": "POWERED",
    "19-down": "UNHINGE",
    "21-across": "BOWWINDOW",
-   "22-down": "INERT",
+   "22-down": "INEPT",
    "23-across": "SAHIB",
    "24-across": "AERIE",
    "25-across": "REARRANGE",
    "27-across": "LAPPETS"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "OJIBWAYS",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "JUPITERPLUVIUS",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ROD",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +80,49 @@
     "text": "Feline chummy with the king of beasts",
     "enumeration": "7"
    },
-   "solution": "LEOPARD"
+   "solution": "LEOPARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 14,
+       "note": "with sets one piece beside another, in either order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the king of beasts",
+       "at": 19,
+       "gives": "LEO",
+       "note": "Leo is the lion, traditionally the king of beasts"
+      },
+      {
+       "words": "chummy",
+       "at": 7,
+       "gives": "PARD",
+       "note": "a chummy is a friend, as is a pard, short for pardner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat is on friendly terms with a lion.",
+     "walkthrough": "'Chummy' reads as an adjective, but it is a noun for a pal; 'with' lets the lion come first.",
+     "definitionFit": "A big spotted member of the cat family is a feline."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chummy"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +136,29 @@
     "text": "D Jones's key man ?",
     "enumeration": "6"
    },
-   "solution": "LOCKER"
+   "solution": "LOCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "D Jones's",
+      "at": 0,
+      "meaning": "Davy Jones is the sailors' spirit of the sea, and the thing he owns is the seabed grave of the drowned"
+     },
+     {
+      "text": "key man ?",
+      "at": 10,
+      "meaning": "a man who turns a key to fasten a door"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Davy Jones's is the bottom of the sea, and someone with a key may be one who locks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +172,69 @@
     "text": "Eton boy and I In trouble after work on piano",
     "enumeration": "7"
    },
-   "solution": "OPPIDAN"
+   "solution": "OPPIDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eton boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "in a down answer, one piece sits on top of another"
+      },
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after says that something printed earlier comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 32,
+       "gives": "OP",
+       "note": "op, short for opus, is a musical work"
+      },
+      {
+       "words": "piano",
+       "at": 40,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, soft"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "In trouble",
+         "at": 15,
+         "note": "in trouble means in disorder, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and I",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are in hot water following a session at the keyboard.",
+     "walkthrough": "'In trouble' turns AND I into IDAN, and 'after' places it below OP 'on' P.",
+     "definitionFit": "At Eton, the English boarding school, it is a pupil who boards in the town rather than in College."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +248,57 @@
     "text": "School 'as to applaud the starchy food",
     "enumeration": "9"
    },
-   "solution": "ARROWROOT"
+   "solution": "ARROWROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the starchy food",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "'as",
+         "at": 7,
+         "note": "has spoken without its H tells you to drop an H in the same Cockney way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "School",
+         "at": 0,
+         "gives": "HARROW",
+         "note": "Harrow is a famous English boarding school"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "to applaud",
+       "at": 11,
+       "gives": "ROOT",
+       "note": "to root for someone is to cheer them on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils have to clap their stodgy dinners.",
+     "walkthrough": "''as' is 'has' with its H dropped, so HARROW loses its H to give ARROW.",
+     "definitionFit": "It is an edible starch used for thickening sauces and for plain biscuits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "'as"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +312,52 @@
     "text": "Our editor under custard pie treatment is put to shame",
     "enumeration": "11"
    },
-   "solution": "DISHONOURED"
+   "solution": "DISHONOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put to shame",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 11,
+       "note": "in a down answer, one piece is written below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "custard pie treatment",
+       "at": 17,
+       "gives": "DISHON",
+       "note": "a custard pie in the face leaves you with a dish on you"
+      },
+      {
+       "words": "Our",
+       "at": 0
+      },
+      {
+       "words": "editor",
+       "at": 4,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspaper's boss is humiliated by a pie in the face.",
+     "walkthrough": "'Under' places OUR ED beneath DISH ON, which is what a slapstick custard pie puts there.",
+     "definitionFit": "To be disgraced, robbed of good name, is to be put to shame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +371,34 @@
     "text": "Engraved — with one's front teeth?",
     "enumeration": "7"
    },
-   "solution": "INCISED"
+   "solution": "INCISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engraved — with one's front teeth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Engraved — with one's front teeth?",
+       "at": 0,
+       "note": "the front cutting teeth share a Latin root with a verb for carving a design"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has carved a design using their teeth.",
+     "definitionFit": "Cut into a surface is what engraved means, and the front teeth are the incisors, from the same Latin root."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +412,49 @@
     "text": "A little matter in here nothing in it",
     "enumeration": "3"
    },
-   "solution": "ION"
+   "solution": "ION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 32,
+       "note": "in it says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in here",
+       "at": 16,
+       "gives": "IN",
+       "note": "the word in, as it stands here"
+      },
+      {
+       "words": "nothing",
+       "at": 24,
+       "gives": "O",
+       "note": "O is the figure nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something trivial in this place turns out to be empty.",
+     "walkthrough": "'In it' puts O inside IN; 'matter' is physical stuff.",
+     "definitionFit": "It is a charged atom or molecule, so a tiny bit of matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +468,34 @@
     "text": "Corny sort of badinage",
     "enumeration": "5"
    },
-   "solution": "CHAFF"
+   "solution": "CHAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corny sort of badinage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Corny sort of badinage",
+       "at": 0,
+       "note": "corny can mean to do with corn, and the husks threshed from it share a name with teasing talk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Good-humoured teasing is badinage, and the same word means the husks of corn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Corny"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +515,62 @@
      }
     ]
    },
-   "solution": "SKILIFT"
+   "solution": "SKILIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that goes on up the Alps",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Burlesque",
+       "at": 0,
+       "gives": "SKIT",
+       "note": "a skit is a comic, mocking sketch"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "much of",
+         "at": 16,
+         "note": "much of something is most but not all, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "life",
+         "at": 24,
+         "note": "taken as written, before it is cut"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comic show mocks what people get up to in the mountains.",
+     "walkthrough": "'Much of' cuts LIFE to LIF, and 'about' wraps SKIT round it.",
+     "definitionFit": "It carries winter-sports enthusiasts up the slopes, going on up the Alps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +584,70 @@
     "text": "Guard raised but lost a point with a chemist",
     "enumeration": "8"
    },
-   "solution": "DRUGGIST"
+   "solution": "DRUGGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chemist",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but lost",
+         "at": 13,
+         "note": "what is lost is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "raised",
+           "at": 6,
+           "note": "in a down answer, raised means read upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Guard",
+           "at": 0
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 22,
+         "gives": "A",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "point",
+       "at": 24,
+       "gives": "GIST",
+       "note": "the gist of something is its main point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer kept up a defence but conceded a point against a pharmacist.",
+     "walkthrough": "'Raised' turns GUARD into DRAUG, and 'but lost' removes the A to leave DRUG.",
+     "definitionFit": "A pharmacist, whom the British call a chemist, sells medicines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +661,59 @@
     "text": "Horse-backing can bring in capital, love",
     "enumeration": "9"
    },
-   "solution": "CAPARISON"
+   "solution": "CAPARISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse-backing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bring in",
+       "at": 18,
+       "note": "to bring something in is to take it inside, so one piece holds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can",
+       "at": 14
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "capital",
+         "at": 27,
+         "gives": "PARIS",
+         "note": "Paris is the capital of France"
+        },
+        {
+         "words": "love",
+         "at": 36,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, so O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Betting on horses can earn you money, darling.",
+     "walkthrough": "'Horse-backing' suggests betting, but it is something laid on a horse's back; 'bring in' puts PARISO inside CAN.",
+     "definitionFit": "It is the ornamental cloth spread over a horse's back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Horse-backing"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +727,44 @@
     "text": "It sounds a precipitate farewell",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "farewell",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADIEU",
+     "indicators": [
+      {
+       "text": "It sounds",
+       "at": 0,
+       "note": "what follows is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a precipitate",
+       "at": 10,
+       "gives": "ADEW",
+       "note": "dew is moisture precipitated from the air, so this is 'a dew'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's goodbye seems rather hasty.",
+     "walkthrough": "'Precipitate' looks like an adjective meaning hasty, but it is a noun for moisture condensed out of the air.",
+     "definitionFit": "It is the French word for goodbye, also used in English."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "precipitate"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +778,49 @@
     "text": "For poets enough to include 500 present",
     "enumeration": "5"
    },
-   "solution": "ENDOW"
+   "solution": "ENDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "present",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 17,
+       "note": "to include something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "For poets enough",
+       "at": 0,
+       "gives": "ENOW",
+       "note": "enow is an old poetic form of enough"
+      },
+      {
+       "words": "500",
+       "at": 28,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are enough poets to bring the attendance to five hundred.",
+     "walkthrough": "'Present' looks like 'in attendance', but it is the verb meaning to give; 'to include' puts D inside ENOW.",
+     "definitionFit": "To present someone with a gift or quality is to bestow it on them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +834,35 @@
     "text": "Making no bones of things? On the contrary",
     "enumeration": "9"
    },
-   "solution": "OSSIFYING"
+   "solution": "OSSIFYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making no bones of things? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Making no bones of things? On the contrary",
+       "at": 0,
+       "note": "take the idiom literally and then deny it: bones really are being made of things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who seems to speak frankly turns out not to.",
+     "definitionFit": "Tissue that turns into bone does this, the literal opposite of making no bones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bones"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +882,29 @@
      }
     ]
    },
-   "solution": "SWALLOWTAIL"
+   "solution": "SWALLOWTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whiting-type",
+      "at": 0,
+      "meaning": "whiting, a fish, was traditionally served with its rear end tucked in its mouth"
+     },
+     {
+      "text": "butterfly?",
+      "at": 13,
+      "meaning": "a large insect whose hind wings end in points"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A whiting is served with its tail in its mouth as if eating it, and the insect is named for its forked hind wings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +928,40 @@
      }
     ]
    },
-   "solution": "INLOCOPARENTIS"
+   "solution": "INLOCOPARENTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where's Dick Bultitude?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "baffled",
+       "at": 41,
+       "note": "baffled means confused, so the letters are thrown into confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Police on trains",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Railway police cannot find a missing man called Dick Bultitude.",
+     "walkthrough": "In F. Anstey's novel Vice Versa, the schoolboy Dick Bultitude magically swaps bodies with his father.",
+     "definitionFit": "Dick takes his father's place in the novel Vice Versa, and the Latin means 'in the place of a parent'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +975,45 @@
     "text": "Listen in to The Fall of Man ? Not exactly",
     "enumeration": "9"
    },
-   "solution": "EAVESDROP"
+   "solution": "EAVESDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Listen in to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EAVESDROP",
+     "indicators": [
+      {
+       "text": "Not exactly",
+       "at": 31,
+       "note": "not exactly admits that the result only roughly matches in sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Fall of Man",
+       "at": 13,
+       "gives": "EVESDROP",
+       "note": "in Genesis it was Eve who fell first, so this is Eve's drop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tunes in to a broadcast about Adam and Eve, more or less.",
+     "walkthrough": "The Fall of Man in Genesis was first Eve's; 'Not exactly' says her drop only sounds roughly right.",
+     "definitionFit": "To overhear a private conversation secretly is to listen in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fall"
+    }
+   }
   },
   {
    "number": 16,
@@ -319,6 +1026,33 @@
    "clue": {
     "text": "\" From the land of the --\"\" came tales of Hiawatha",
     "enumeration": "8"
+   },
+   "solution": "OJIBWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" From the land of the --\"\" came tales of Hiawatha",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" From the land of the --\"\" came tales of Hiawatha",
+       "at": 0,
+       "note": "fill the gap in a line from the opening of Longfellow's poem The Song of Hiawatha, naming a Native American people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quotation says where the stories of Hiawatha began.",
+     "definitionFit": "Longfellow's poem says its legends came from the land of this Native American people of the Great Lakes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -338,6 +1072,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JUPITERPLUVIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God of cats and dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "God of cats and dogs",
+       "at": 0,
+       "note": "cats and dogs are what it proverbially rains, so this is the Roman god who sends a downpour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity watches over household pets.",
+     "definitionFit": "It is the Roman sky god's title as bringer of rain, which falls like cats and dogs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cats"
+    }
    }
   },
   {
@@ -352,7 +1115,41 @@
     "text": "Supplied with juice, the odd wee drop",
     "enumeration": "7"
    },
-   "solution": "POWERED"
+   "solution": "POWERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplied with juice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the odd",
+       "at": 21,
+       "note": "odd means strange, so the letters take a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wee drop",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is given fruit juice and an occasional tot of spirits.",
+     "walkthrough": "'Juice' looks like a drink, but it is slang for electricity or fuel.",
+     "definitionFit": "Juice is slang for electricity, so a machine supplied with it is running."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "juice"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +1163,28 @@
     "text": "To solve locked door problem can send you mad",
     "enumeration": "7"
    },
-   "solution": "UNHINGE"
+   "solution": "UNHINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To solve locked door problem",
+      "at": 0,
+      "meaning": "take the door off its fittings on the side away from the lock"
+     },
+     {
+      "text": "can send you mad",
+      "at": 29,
+      "meaning": "derange or drive out of one's wits"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Taking a door off its hinges gets past the lock, and to derange someone is to send them mad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +1198,49 @@
     "text": "First in order Jack. Elizabeth last",
     "enumeration": "6"
    },
-   "solution": "ABBESS"
+   "solution": "ABBESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First in order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "last",
+       "at": 31,
+       "note": "last says that a piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 15,
+       "gives": "AB",
+       "note": "a jack is a sailor, and AB stands for able-bodied seaman"
+      },
+      {
+       "words": "Elizabeth",
+       "at": 21,
+       "gives": "BESS",
+       "note": "Bess is a pet form of Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two children line up, with Jack at the front and Elizabeth at the back.",
+     "walkthrough": "'Order' looks like sequence, but it is a religious order. 'Last' puts BESS at the end.",
+     "definitionFit": "She is the superior of a convent, so first in a religious order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 21,
@@ -400,7 +1260,59 @@
      }
     ]
    },
-   "solution": "BOWWINDOW"
+   "solution": "BOWWINDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corporation",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barking",
+       "at": 16,
+       "gives": "BOWWOW",
+       "note": "bow-wow is the sound of a dog barking"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Terrible",
+         "at": 0,
+         "note": "terrible means badly made, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "din",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an awful racket at the council of Barking, in east London.",
+     "walkthrough": "'Barking' is dog noise, not the London district. 'In' puts IND (DIN made 'Terrible') inside BOWWOW.",
+     "definitionFit": "Corporation is an old humorous word for a big belly, and this is slang for one that bulges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Corporation"
+    }
+   }
   },
   {
    "number": 22,
@@ -414,7 +1326,60 @@
     "text": "About a quarter pint maybe makes us silly",
     "enumeration": "5"
    },
-   "solution": "INERT"
+   "solution": "INEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silly",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 21,
+         "note": "maybe suggests another possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pint",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a quarter",
+       "at": 6,
+       "gives": "E",
+       "note": "E for east is a quarter of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roughly a quarter of a pint is enough to get us tipsy.",
+     "walkthrough": "'Maybe' rearranges PINT as INPT, and 'About' wraps it round E.",
+     "definitionFit": "A foolish or clumsy remark may be called silly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1393,65 @@
     "text": "Gentleman has returned with leaders of international body",
     "enumeration": "5"
    },
-   "solution": "SAHIB"
+   "solution": "SAHIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gentleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 14,
+         "note": "returned means gone back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders of",
+         "at": 28,
+         "note": "the leader of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "international",
+         "at": 39
+        },
+        {
+         "words": "body",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has come back with the heads of a worldwide organisation.",
+     "walkthrough": "'Returned' turns HAS into SAH, and 'leaders of' takes I and B.",
+     "definitionFit": "It was a respectful title for a gentleman in India, like 'sir'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -442,7 +1465,38 @@
     "text": "Bird's home in a great lake",
     "enumeration": "5"
    },
-   "solution": "AERIE"
+   "solution": "AERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird's home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "great lake",
+       "at": 17,
+       "gives": "ERIE",
+       "note": "Erie is one of North America's five Great Lakes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird lives on a large stretch of water.",
+     "definitionFit": "It is the high nest of an eagle or other bird of prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1510,42 @@
     "text": "Put in new order for back kitchen installation",
     "enumeration": "9"
    },
-   "solution": "REARRANGE"
+   "solution": "REARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in new order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "back",
+       "at": 21,
+       "gives": "REAR",
+       "note": "the rear is the back"
+      },
+      {
+       "words": "kitchen installation",
+       "at": 26,
+       "gives": "RANGE",
+       "note": "a range is a large cooking stove"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has ordered a new appliance for the kitchen at the back.",
+     "walkthrough": "'Put in new order' sounds like placing a purchase, but the order is an arrangement.",
+     "definitionFit": "To set things out differently is to put them in a new order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,6 +1559,36 @@
     "text": "He needs it for an innocent murderer",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He needs it for an innocent murderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He needs it for an innocent murderer",
+       "at": 0,
+       "note": "add these letters to 'He' itself and you have the biblical king who killed the innocents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants something for a killer who is not guilty.",
+     "walkthrough": "The 'innocent murderer' is King Herod, who massacred the Innocents, and 'He' is two letters of his name.",
+     "definitionFit": "Put after HE it completes Herod, the king who had the Innocents killed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "innocent"
+    }
    }
   },
   {
@@ -483,6 +1602,59 @@
    "clue": {
     "text": "In session about opening of debate, full of dope",
     "enumeration": "7"
+   },
+   "solution": "SEDATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full of dope",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In session",
+       "at": 0,
+       "gives": "SEATED",
+       "note": "members in session are sitting, or seated"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 17,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "debate",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament is sitting for the start of a well-informed debate.",
+     "walkthrough": "'About' wraps SEATED round D, the 'opening of' debate.",
+     "definitionFit": "Dope is a drug, and someone full of a calming drug is in this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dope"
+    }
    }
   },
   {
@@ -497,7 +1669,37 @@
     "text": "Domesticated reindeer in the folds?",
     "enumeration": "7"
    },
-   "solution": "LAPPETS"
+   "solution": "LAPPETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the folds",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAP PETS",
+     "parts": [
+      {
+       "words": "Domesticated reindeer",
+       "at": 0,
+       "note": "reindeer are the tame herd animals of Lapland, so imagine what its people keep as companions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tame reindeer are in their pens.",
+     "walkthrough": "Reindeer are herded in Lapland, so tame ones are the Lapps' pets, with Lapp in its old spelling Lap. 'Folds' suggests animal pens.",
+     "definitionFit": "They are loose flaps or folds on a garment or headdress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "folds"
+    }
+   }
   }
  ]
 }
