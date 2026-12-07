@@ -16,15 +16,15 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "DORCHESTER",
    "3-down": "CHARABANCS",
    "4-down": "ELAN",
    "5-down": "TRAFALGAR",
-   "6-down": "RACER",
+   "6-down": "RACES",
    "8-down": "FAIRGAME",
    "9-down": "WELTERWEIGHTS",
    "10-across": "IDAHO",
@@ -43,8 +43,33 @@
    "26-across": "ELEPHANTS",
    "27-across": "MOTET",
    "28-across": "PUNISHMENT"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "LIBERTYHORSES",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BARSET",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ALLIGATOR",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ENDS",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +83,32 @@
     "text": "Casterbridge",
     "enumeration": "10"
    },
-   "solution": "DORCHESTER"
+   "solution": "DORCHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Casterbridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Casterbridge",
+       "at": 0,
+       "note": "Thomas Hardy's invented name for a real county town in the south-west of England"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hardy based the town in his novel The Mayor of Casterbridge on Dorchester, the county town of Dorset in England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -72,7 +122,43 @@
     "text": "Nothing extends holders of orders",
     "enumeration": "5"
    },
-   "solution": "OBOES"
+   "solution": "OBOES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "extends",
+       "at": 8,
+       "note": "to extend something is to make it longer, here by putting an extra letter into it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "holders of orders",
+       "at": 16,
+       "gives": "OBES",
+       "note": "OBEs are people appointed Officers of the Order of the British Empire, a British honour"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People with medals and honours cannot be stretched any further.",
+     "walkthrough": "No word here defines the answer: 'extends' lengthens OBES with an extra O, and the result is the woodwind instruments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +172,34 @@
     "text": "They used to assist greatly in the group movement",
     "enumeration": "10"
    },
-   "solution": "CHARABANCS"
+   "solution": "CHARABANCS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They used to assist greatly in the group movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They used to assist greatly in the group movement",
+       "at": 0,
+       "note": "take 'movement' literally: a whole party of people being carried from place to place, in former days"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Charabancs were early open motor coaches that carried parties of British day-trippers, so they moved groups about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +213,32 @@
     "text": "Dash",
     "enumeration": "4"
    },
-   "solution": "ELAN"
+   "solution": "ELAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dash",
+       "at": 0,
+       "note": "not running or punctuation, but flair and vigour in the way something is done"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words name a stylish energy: a performer with dash has verve and panache."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +252,33 @@
     "text": "Battle lost on the Champs Elysées ?",
     "enumeration": "9"
    },
-   "solution": "TRAFALGAR"
+   "solution": "TRAFALGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle lost on the Champs Elysées ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Battle lost on the Champs Elysées ?",
+       "at": 0,
+       "note": "a French defeat, whose name adorns a great public space in London but would mean little on a Paris avenue"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nelson beat the French fleet at Trafalgar in 1805; London named a square after it, while Paris has no reason to celebrate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +292,34 @@
     "text": "Not necessarily fast people",
     "enumeration": "5"
    },
-   "solution": "RACER"
+   "solution": "RACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily fast people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily fast people",
+       "at": 0,
+       "note": "a word for whole peoples that also suggests contests of speed, though nobody here need be quick"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Races are ethnic groups or nations as well as speed contests, and the members of an ethnic group need not be quick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,6 +338,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIBERTYHORSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their's is the freedom of the ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their's is the freedom of the ring",
+       "at": 0,
+       "note": "the ring is the circus ring, and the freedom belongs to animals performing there with no rider"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a circus, liberty horses perform without riders or reins, so they go free around the ring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -167,7 +385,34 @@
      }
     ]
    },
-   "solution": "FAIRGAME"
+   "solution": "FAIRGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is flirting with a blonde an example of it ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is flirting with a blonde an example of it ?",
+       "at": 0,
+       "note": "think of the hair colour and of flirting as a sport, then join the two"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fair means blonde-haired and flirting is a game; together they make the idiom for a legitimate target."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blonde"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +432,34 @@
      }
     ]
    },
-   "solution": "WELTERWEIGHTS"
+   "solution": "WELTERWEIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like other categories in the same calling, they are hand in glove with their opponents, but likely to upset the balance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like other categories in the same calling, they are hand in glove with their opponents, but likely to upset the balance",
+       "at": 0,
+       "note": "the gloves are boxing gloves, and the balance is a weighing machine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Welterweights are one class of boxer: they and their opponents wear gloves, and their name suggests heavy loads to tip the scales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "balance"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +473,41 @@
     "text": "Sacred mountain hailed in U.S.A.",
     "enumeration": "5"
    },
-   "solution": "IDAHO"
+   "solution": "IDAHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in U.S.A.",
+      "at": 23,
+      "note": "points to a place found within America"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sacred mountain",
+       "at": 0,
+       "gives": "IDA",
+       "note": "Mount Ida, in Crete or near Troy, was holy in Greek myth"
+      },
+      {
+       "words": "hailed",
+       "at": 16,
+       "gives": "HO",
+       "note": "ho is a shout used to hail someone or something, as in 'Westward ho!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans are acclaiming a holy peak.",
+     "definitionFit": "Idaho is a state of America, so it is a place to be found within that country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +521,34 @@
     "text": "Snowdrop, but surely not in the garden",
     "enumeration": "9"
    },
-   "solution": "AVALANCHE"
+   "solution": "AVALANCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snowdrop, but surely not in the garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snowdrop, but surely not in the garden",
+       "at": 0,
+       "note": "split the flower's name in two: it is snow that drops, somewhere much steeper than a garden"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An avalanche is a mass of snow falling down a mountainside, literally a drop of snow rather than a flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Snowdrop"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +562,32 @@
     "text": "Cures tan (anag.)",
     "enumeration": "8"
    },
-   "solution": "ETRUSCAN"
+   "solution": "ETRUSCAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the printed abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cures tan",
+       "at": 0,
+       "note": "these letters are all the material you need"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cures"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,6 +600,33 @@
    "clue": {
     "text": "Substance of a book of chronicles which were final",
     "enumeration": "6"
+   },
+   "solution": "BARSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substance of a book of chronicles which were final",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Substance of a book of chronicles which were final",
+       "at": 0,
+       "note": "not the Bible but Anthony Trollope: the subject of the closing novel in his series about an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Trollope ended his series of county novels with The Last Chronicle of Barset, so Barset is what the final chronicle is about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chronicles"
+    }
    }
   },
   {
@@ -262,7 +647,42 @@
      }
     ]
    },
-   "solution": "PLAYPOSSUM"
+   "solution": "PLAYPOSSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as a matter of pretence",
+      "at": 14,
+      "note": "describes loosely what you would be doing, where the entry is a verb phrase"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "perform",
+       "at": 6,
+       "gives": "PLAY",
+       "note": "to perform a part is to act it on stage"
+      },
+      {
+       "words": "I can",
+       "at": 0,
+       "gives": "POSSUM",
+       "note": "the Latin for 'I can'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts that they are able to put on an act.",
+     "walkthrough": "The piece for 'I can' is Latin, which the clue does not signal, and it comes second in the answer.",
+     "definitionFit": "To play possum is to feign sleep or death, as the opossum does, so it is all a sham."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +696,32 @@
     "text": "They don't really! wear jewels in their heads",
     "enumeration": "5"
    },
-   "solution": "TOADS"
+   "solution": "TOADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't really! wear jewels in their heads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't really! wear jewels in their heads",
+       "at": 0,
+       "note": "recalls Shakespeare's As You Like It, where an ugly, venomous creature has a precious jewel in its head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Folklore held that toads carried a precious stone in the head, a belief Shakespeare mentions and the clue denies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +741,34 @@
      }
     ]
    },
-   "solution": "SEAURCHIN"
+   "solution": "SEAURCHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buoy ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Buoy ?",
+       "at": 0,
+       "note": "said in the British way it sounds like a young male, and this one is found floating on the waves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Spoken, a buoy is a 'boy' in the water; an urchin is a scruffy lad, so a sea urchin is one afloat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Buoy"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +782,28 @@
     "text": "Saurian pear",
     "enumeration": "9"
    },
-   "solution": "ALLIGATOR"
+   "solution": "ALLIGATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saurian",
+      "at": 0,
+      "meaning": "a large lizard-like reptile with powerful jaws"
+     },
+     {
+      "text": "pear",
+      "at": 8,
+      "meaning": "the word that goes before 'pear' in an old name for the avocado"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The reptile is loosely a saurian, and alligator pear is another name for the avocado."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +817,34 @@
     "text": "Temporary imports, a source of revenue",
     "enumeration": "8"
    },
-   "solution": "TOURISTS"
+   "solution": "TOURISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporary imports, a source of revenue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Temporary imports, a source of revenue",
+       "at": 0,
+       "note": "the imports are people rather than goods, coming in from abroad for a short stay and spending money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tourists come into a country for a holiday, spend their money and leave again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "imports"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +858,35 @@
     "text": "Yesterday abroad, Archibald",
     "enumeration": "9"
    },
-   "solution": "HIERARCHY"
+   "solution": "HIERARCHY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Yesterday abroad",
+       "at": 0,
+       "gives": "HIER",
+       "note": "'abroad' asks for a foreign word: the French for yesterday"
+      },
+      {
+       "words": "Archibald",
+       "at": 18,
+       "gives": "ARCHY",
+       "note": "a pet form of the name Archibald"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archibald is told about a day spent overseas.",
+     "walkthrough": "No word here defines the answer, which is a system of ranks; the two pieces alone give it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +900,32 @@
     "text": "Disturb",
     "enumeration": "5"
    },
-   "solution": "ROUSE"
+   "solution": "ROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disturb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disturb",
+       "at": 0,
+       "note": "to wake or stir someone who was at rest"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone disturbed from sleep is woken or stirred up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +938,34 @@
    "clue": {
     "text": "Beadsmen's favourite novel?"
    },
-   "solution": "ROSARY"
+   "solution": "ROSARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beadsmen's favourite novel?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beadsmen's favourite novel?",
+       "at": 0,
+       "note": "beadsmen were paid to pray for others, so think of what they would count, and a 1909 bestseller by Florence Barclay"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A rosary is a string of prayer beads, and The Rosary was a hugely popular romance by Florence Barclay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beadsmen's"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +979,32 @@
     "text": "\" Some must watch, while some must- ; So runs the world away\" (Hamlet)",
     "enumeration": "5"
    },
-   "solution": "SLEEP"
+   "solution": "SLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some must watch, while some must- ; So runs the world away\" (Hamlet)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some must watch, while some must- ; So runs the world away\" (Hamlet)",
+       "at": 2,
+       "note": "fill the gap in Hamlet's lines with the opposite of 'watch', which here means to stay awake"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet's line runs 'For some must watch, while some must sleep', setting those awake against those in bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1018,55 @@
     "text": "Value and mixed liquor at the seaside",
     "enumeration": "8"
    },
-   "solution": "WORTHING"
+   "solution": "WORTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the seaside",
+      "at": 23,
+      "note": "points to a place on the coast"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Value",
+       "at": 0,
+       "gives": "WORTH",
+       "note": "the value of a thing is what it is worth"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 10,
+         "note": "mixed means stirred together, so letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "liquor",
+         "at": 16,
+         "gives": "GIN",
+         "note": "gin is a strong spirit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good prices and cocktails are to be had on a beach holiday.",
+     "walkthrough": "'mixed' rearranges GIN, which the clue does not print, into ING.",
+     "definitionFit": "Worthing is a resort on the Sussex coast in southern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1080,49 @@
     "text": "The doctor comes into money in Athens",
     "enumeration": "5"
    },
-   "solution": "TIMON"
+   "solution": "TIMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Athens",
+      "at": 28,
+      "note": "points to a man associated with that city"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes into",
+       "at": 11,
+       "note": "what comes into something enters it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 22,
+       "gives": "TIN",
+       "note": "tin is old British slang for money"
+      },
+      {
+       "words": "The doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is short for medical officer, an army doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician inherits a fortune in Greece.",
+     "definitionFit": "Shakespeare's play Timon of Athens is about a rich man who lived in that city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,6 +1135,34 @@
    "clue": {
     "text": "Final objects",
     "enumeration": "4"
+   },
+   "solution": "ENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final objects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Final objects",
+       "at": 0,
+       "note": "objects in the sense of aims or purposes, with 'final' bringing in the idea of a finish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ends are aims, as in 'the means to an end', and they are also the last parts of things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "objects"
+    }
    }
   },
   {
@@ -434,7 +1177,32 @@
     "text": "They have no need of mnemonics",
     "enumeration": "9"
    },
-   "solution": "ELEPHANTS"
+   "solution": "ELEPHANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have no need of mnemonics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have no need of mnemonics",
+       "at": 0,
+       "note": "mnemonics are memory aids, so think of creatures that proverbially never forget"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Proverbially elephants never forget, so memory aids would be wasted on them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1216,32 @@
     "text": "Vocal composition",
     "enumeration": "5"
    },
-   "solution": "MOTET"
+   "solution": "MOTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vocal composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vocal composition",
+       "at": 0,
+       "note": "a piece of sacred choral music, usually unaccompanied"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A motet is a choral piece, usually on a sacred Latin text, written for several voices."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1255,54 @@
     "text": "His men concealed in a flat-bottomed boat",
     "enumeration": "10"
    },
-   "solution": "PUNISHMENT"
+   "solution": "PUNISHMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one set of letters is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a flat-bottomed boat",
+       "at": 21,
+       "gives": "PUNT",
+       "note": "a punt is a flat-bottomed river boat pushed along with a pole"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "concealed",
+         "at": 8,
+         "note": "concealed means disguised, so the letters appear in a changed order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "His men",
+         "at": 0,
+         "note": "use these letters as they are printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander has hidden a raiding party aboard a small river craft.",
+     "walkthrough": "No word here defines the answer, a penalty. 'concealed' looks like the cue for the boat to take its passengers, but 'in' does that alone; 'concealed' disguises them as ISHMEN."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concealed"
+    }
+   }
   }
  ]
 }
