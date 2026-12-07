@@ -15,9 +15,70 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 7 answers the paper printed",
+  "printed": {
+   "5-down": "LEGHORN",
+   "7-down": "ATTICSALT",
+   "10-across": "VITAL",
+   "12-across": "TROSSACHS",
+   "19-down": "SEGMENT",
+   "26-across": "ELABORATE",
+   "28-across": "TOTAL"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "BALACLAVA",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "ALBUM",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HIVES",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "LABELLING",
+    "sure": 93,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "COMIC",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "RHYME",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ROPES",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "PLANT",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ALLEY",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +91,11 @@
    "clue": {
     "text": "Supply of food for starving poet?",
     "enumeration": "5"
+   },
+   "solution": "BOARD",
+   "annotationWithheld": {
+    "why": "'Supply of food for starving poet?' = BOARD: BARD (poet) with O inside, but 'starving' alone does two jobs, giving the O (nothing) and signalling that it is inside.",
+    "clue": "Supply of food for starving poet?"
    }
   },
   {
@@ -43,6 +109,29 @@
    "clue": {
     "text": "Is associated with charge for headgear?",
     "enumeration": "9"
+   },
+   "solution": "BALACLAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is associated with charge",
+      "at": 0,
+      "meaning": "the Crimean War battle of the Charge of the Light Brigade"
+     },
+     {
+      "text": "headgear",
+      "at": 30,
+      "meaning": "a knitted covering for the head and neck"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The 1854 battle saw the Charge of the Light Brigade, and gave its name to the woollen helmet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -56,6 +145,35 @@
    "clue": {
     "text": "Snaps into it!",
     "enumeration": "5"
+   },
+   "solution": "ALBUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snaps into it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snaps into it",
+       "at": 0,
+       "note": "snaps are photographs, and this is where they are put"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase sounds like 'snap into it', meaning hurry up, but 'snaps' is a noun.",
+     "definitionFit": "It is the book into which family photographs are stuck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Snaps"
+    }
    }
   },
   {
@@ -69,6 +187,42 @@
    "clue": {
     "text": "French artist writes of the cross-words ?",
     "enumeration": "9"
+   },
+   "solution": "DELACROIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "writes of the",
+       "at": 14,
+       "gives": "DELA",
+       "note": "a person from France writes 'of the' as de la"
+      },
+      {
+       "words": "cross-words",
+       "at": 28,
+       "gives": "CROIX",
+       "note": "the word for a cross, in French, is croix"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Parisian painter pens an account of puzzles like this one.",
+     "walkthrough": "'French' belongs to the definition but also tells you the language in which 'of the cross' is written.",
+     "definitionFit": "Eugène Delacroix was the Romantic painter of Liberty Leading the People."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cross-words"
+    }
    }
   },
   {
@@ -82,6 +236,48 @@
    "clue": {
     "text": "Novelist includes principal sources",
     "enumeration": "9"
+   },
+   "solution": "WELLHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sources",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 9,
+       "note": "to include is to hold within, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Novelist",
+       "at": 0,
+       "gives": "WELLS",
+       "note": "H. G. Wells, author of The Time Machine"
+      },
+      {
+       "words": "principal",
+       "at": 18,
+       "gives": "HEAD",
+       "note": "the principal of a school is its head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of fiction acknowledges their main reference material.",
+     "definitionFit": "These are the places where springs rise, and so origins in general."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "principal"
+    }
    }
   },
   {
@@ -95,6 +291,51 @@
    "clue": {
     "text": "Cut holiday and let building",
     "enumeration": "7"
+   },
+   "solution": "WHITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "holiday",
+       "at": 4,
+       "gives": "WHIT",
+       "note": "Whit, or Whitsun, was a British public holiday in late spring"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "building",
+         "at": 20,
+         "note": "building means constructing, so letters are put together in a new way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shortened their break and rented out a property.",
+     "definitionFit": "To pare wood with a knife is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
    }
   },
   {
@@ -109,7 +350,29 @@
     "text": "A layer of fine straw",
     "enumeration": "7"
    },
-   "solution": "LEGHORN"
+   "solution": "LEGHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "layer",
+      "at": 2,
+      "meaning": "a hen, a bird that lays eggs; this is a Mediterranean breed"
+     },
+     {
+      "text": "fine straw",
+      "at": 11,
+      "meaning": "a plaited material from Tuscany, used for hats"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a breed of egg-laying hen, and also the fine plaited straw used for hats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "layer"
+    }
+   }
   },
   {
    "number": 6,
@@ -122,6 +385,29 @@
    "clue": {
     "text": "Complaint — singular in Innisfree?",
     "enumeration": "5"
+   },
+   "solution": "HIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0,
+      "meaning": "an illness, here an itchy rash"
+     },
+     {
+      "text": "singular in Innisfree?",
+      "at": 12,
+      "meaning": "in Yeats's poem The Lake Isle of Innisfree the speaker plans to have only one, for the honey-bee"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an itchy skin complaint; and Yeats's poem about Innisfree promises just one hive, in the singular."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    }
    }
   },
   {
@@ -142,7 +428,52 @@
      }
     ]
    },
-   "solution": "ATTICSALT"
+   "solution": "ATTICSALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "topping story",
+       "at": 7,
+       "gives": "ATTIC",
+       "note": "the attic is the top floor, or storey, of a house"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "translated",
+         "at": 26,
+         "note": "to translate is to turn into another form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is humour in an excellent tale, put into English at last.",
+     "walkthrough": "'Story' looks like a tale but is a floor of a building, 'topping' because it is highest; 'translated' rearranges LAST into SALT.",
+     "definitionFit": "The phrase is a literary name for refined, delicate humour, from the Athenians' reputation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "story"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,6 +486,49 @@
    "clue": {
     "text": "Drink on board attracting buyers?",
     "enumeration": "5"
+   },
+   "solution": "SALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attracting buyers?",
+      "at": 15,
+      "note": "a loose description of events rather than a straight noun, as the question mark admits"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "being on a vessel is being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 9,
+       "gives": "SS",
+       "note": "on board means in a ship, and SS is the abbreviation for steamship"
+      },
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "ALE",
+       "note": "ale is a drink, a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruise ship's bar tempts the passengers to spend.",
+     "definitionFit": "Shops hold these cut-price events to draw in customers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -168,6 +542,35 @@
    "clue": {
     "text": "Something to do namely with the case of the holidaymaker",
     "enumeration": "9"
+   },
+   "solution": "LABELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something to do namely with the case of the holidaymaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something to do namely with the case of the holidaymaker",
+       "at": 0,
+       "note": "the case is a suitcase, and 'namely' hints at putting a name on it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Case' suggests an instance or legal matter, but it is luggage; 'namely' is a pun on putting a name to something.",
+     "definitionFit": "Attaching a tag with your name to a suitcase is a job for a traveller before setting off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "namely"
+    }
    }
   },
   {
@@ -182,7 +585,56 @@
     "text": "Essential to return money at four",
     "enumeration": "5"
    },
-   "solution": "VITAL"
+   "solution": "VITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to return",
+       "at": 10,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "money",
+         "at": 20,
+         "gives": "L",
+         "note": "L is the pound sign's letter, from the Latin libra"
+        },
+        {
+         "words": "at",
+         "at": 26
+        },
+        {
+         "words": "four",
+         "at": 29,
+         "gives": "IV",
+         "note": "IV is four in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody insists that the cash be handed back by four o'clock.",
+     "definitionFit": "Both words describe something absolutely necessary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -195,6 +647,29 @@
    "clue": {
     "text": "Funny fellow sometimes gives us the horrors",
     "enumeration": "5"
+   },
+   "solution": "COMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Funny fellow",
+      "at": 0,
+      "meaning": "a comedian, a person who makes people laugh"
+     },
+     {
+      "text": "sometimes gives us the horrors",
+      "at": 13,
+      "meaning": "an illustrated magazine, of which the horror kind is one type"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word is a comedian, and also a picture-strip magazine, some of which tell horror stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horrors"
+    }
    }
   },
   {
@@ -209,7 +684,61 @@
     "text": "Scottish beauty-spot seen by kind retired German poet",
     "enumeration": "9"
    },
-   "solution": "TROSSACHS"
+   "solution": "TROSSACHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish beauty-spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seen by",
+       "at": 21,
+       "note": "being seen by something is being next to it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 34,
+         "note": "to retire is to withdraw or go back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "kind",
+         "at": 29,
+         "gives": "SORT",
+         "note": "a kind is a sort or type"
+        }
+       ]
+      },
+      {
+       "words": "German poet",
+       "at": 42,
+       "gives": "SACHS",
+       "note": "Hans Sachs, the Nuremberg shoemaker-poet who appears in Wagner's Mastersingers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentle old German man of letters admires a Highland view.",
+     "walkthrough": "'Retired' looks as if it describes the poet, but it turns SORT round to give TROS.",
+     "definitionFit": "This area of wooded glens and lochs near Stirling in Scotland is famous for its scenery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
+   }
   },
   {
    "number": 13,
@@ -222,6 +751,68 @@
    "clue": {
     "text": "A dog's treat includes a pound of sea-food",
     "enumeration": "7"
+   },
+   "solution": "ABALONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sea-food",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "includes",
+         "at": 14,
+         "note": "to include is to hold within, so one piece has another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dog's treat",
+         "at": 2,
+         "gives": "BONE",
+         "note": "a bone is what a dog likes to gnaw"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 23,
+           "gives": "A"
+          },
+          {
+           "words": "pound",
+           "at": 25,
+           "gives": "L",
+           "note": "L stands for a pound, from the Latin libra"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lucky pet is being given a generous helping of fish.",
+     "definitionFit": "It is an edible shellfish, a kind of sea snail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -235,6 +826,39 @@
    "clue": {
     "text": "Is on a plan for rebuilding US port",
     "enumeration": "9"
+   },
+   "solution": "ANNAPOLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US port",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for rebuilding",
+       "at": 13,
+       "note": "to rebuild is to put together afresh, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is on a plan",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American harbour is scheduled for reconstruction.",
+     "definitionFit": "It is the capital of Maryland, a harbour city and home of the US Naval Academy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -248,6 +872,45 @@
    "clue": {
     "text": "Nazi politician in the NUR — a misfit",
     "enumeration": "7"
+   },
+   "solution": "NEURATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nazi politician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misfit",
+       "at": 31,
+       "note": "something that is a misfit does not sit properly, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the NUR",
+       "at": 19
+      },
+      {
+       "words": "a",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fascist feels out of place in the railwaymen's trade union.",
+     "walkthrough": "The NUR was Britain's National Union of Railwaymen, but here it is just letters.",
+     "definitionFit": "Konstantin von Neurath was Hitler's foreign minister until 1938."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "misfit"
+    }
    }
   },
   {
@@ -261,6 +924,59 @@
    "clue": {
     "text": "Extreme, say doctors and leader of 28",
     "enumeration": "9"
+   },
+   "solution": "UTTERMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extreme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "say",
+       "at": 9,
+       "gives": "UTTER",
+       "note": "to utter is to say"
+      },
+      {
+       "words": "doctors",
+       "at": 13,
+       "gives": "MOS",
+       "note": "MOs are medical officers, army doctors"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 25,
+         "note": "the leader is the one in front, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "28",
+         "at": 35,
+         "gives": "TOTAL",
+         "note": "the number points to the answer at 28 across"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medics and the head of a group of twenty-eight give their drastic verdict.",
+     "definitionFit": "Both mean to the greatest possible degree or at the furthest limit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "28"
+    }
    }
   },
   {
@@ -274,6 +990,41 @@
    "clue": {
     "text": "Uncompromising in difficult case of explosives",
     "enumeration": "9"
+   },
+   "solution": "HARDSHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncompromising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "difficult",
+       "at": 18,
+       "gives": "HARD",
+       "note": "hard means difficult"
+      },
+      {
+       "words": "case of explosives",
+       "at": 28,
+       "gives": "SHELL",
+       "note": "a shell is a metal case filled with explosive and fired from a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a firm line over a tricky bomb-making trial.",
+     "definitionFit": "Like a crab's armour, a person so described is rigid and will not yield."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -287,6 +1038,42 @@
    "clue": {
     "text": "Adds a girl to cut costs",
     "enumeration": "7"
+   },
+   "solution": "ANNEXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 5,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "cut costs",
+       "at": 15,
+       "gives": "EXES",
+       "note": "exes is a cut-down form of expenses, which are costs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm takes on a young woman as an economy measure.",
+     "walkthrough": "'Cut costs' reads as a verb and its object, but it means the word for costs in shortened form.",
+     "definitionFit": "To attach or append something, such as an extra part to a document, is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -301,7 +1088,60 @@
     "text": "Part with key people in firm",
     "enumeration": "7"
    },
-   "solution": "SEGMENT"
+   "solution": "SEGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "firm",
+       "at": 24,
+       "gives": "SET",
+       "note": "set means firm, as of jelly or concrete"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "key",
+         "at": 10,
+         "gives": "G",
+         "note": "G is a musical key"
+        },
+        {
+         "words": "people",
+         "at": 14,
+         "gives": "MEN",
+         "note": "men can stand for people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company says goodbye to its most important staff.",
+     "walkthrough": "'Part with' looks like a verb, and 'firm' like a company; 'Part' is a noun and 'firm' is an adjective.",
+     "definitionFit": "Both mean a section, such as a piece of an orange."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 20,
@@ -314,6 +1154,45 @@
    "clue": {
     "text": "Turner gives list to King",
     "enumeration": "7"
+   },
+   "solution": "ROTATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "list",
+       "at": 13,
+       "gives": "ROTA",
+       "note": "a rota is a list of people's turns of duty"
+      },
+      {
+       "words": "to",
+       "at": 18
+      },
+      {
+       "words": "King",
+       "at": 21,
+       "gives": "R",
+       "note": "R stands for King, from the Latin rex"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The painter Turner hands a monarch a catalogue.",
+     "definitionFit": "It is a thing that revolves, so literally something that turns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Turner"
+    }
    }
   },
   {
@@ -327,6 +1206,49 @@
    "clue": {
     "text": "Laurel in some measure for a French dramatist",
     "enumeration": "7"
+   },
+   "solution": "ROSTAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French dramatist",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some measure",
+       "at": 10,
+       "gives": "ROD",
+       "note": "a rod is an old measure of length, five and a half yards"
+      },
+      {
+       "words": "Laurel",
+       "at": 0,
+       "gives": "STAN",
+       "note": "Stan Laurel, the thin half of the film comedy pair Laurel and Hardy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Parisian playwright receives a partial honour.",
+     "walkthrough": "'Laurel' looks like a crown of honour, but it is the film comedian.",
+     "definitionFit": "Edmond Rostand wrote the play Cyrano de Bergerac."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Laurel"
+    }
    }
   },
   {
@@ -340,6 +1262,53 @@
    "clue": {
     "text": "Delicacy found in a box, with a note to us",
     "enumeration": "9"
+   },
+   "solution": "ASPARAGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delicacy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "box",
+       "at": 20,
+       "gives": "SPAR",
+       "note": "to box is to spar in the ring"
+      },
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "words": "note",
+       "at": 32,
+       "gives": "G",
+       "note": "G is a note in music"
+      },
+      {
+       "words": "us",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gourmet gift turns up in a package with a message addressed to its recipients.",
+     "definitionFit": "The tender green spears are prized as a luxury vegetable."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -353,6 +1322,37 @@
    "clue": {
     "text": "Gather it's an admission of foolishness",
     "enumeration": "5"
+   },
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM ASS",
+     "parts": [
+      {
+       "words": "it's an admission of foolishness",
+       "at": 7,
+       "note": "a clipped way of confessing to being a fool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone understands that a person has confessed to being silly.",
+     "walkthrough": "'Gather' suggests 'understand' but means collect; the confession is a telegraphic '(I) am (an) ass'.",
+     "definitionFit": "To collect things into a heap, as with a fortune, is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Gather"
+    }
    }
   },
   {
@@ -366,6 +1366,34 @@
    "clue": {
     "text": "Day is one for play",
     "enumeration": "5"
+   },
+   "solution": "RHYME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Day is one for play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Day is one for play",
+       "at": 0,
+       "note": "look at the two words 'day' and 'play' themselves, and how they end"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It seems to be about a day off, but 'day' and 'play' are meant as words, which share an ending sound.",
+     "definitionFit": "The words 'day' and 'play' end in the same sound, so a poet could pair them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Day"
+    }
    }
   },
   {
@@ -379,6 +1407,28 @@
    "clue": {
     "text": "Lines experts know",
     "enumeration": "5"
+   },
+   "solution": "ROPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0,
+      "meaning": "lengths of cord, as on a ship"
+     },
+     {
+      "text": "experts know",
+      "at": 6,
+      "meaning": "the things an experienced person is said to know in a common idiom"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lines are cords on a ship, and an experienced person is said to know the ropes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -392,6 +1442,29 @@
    "clue": {
     "text": "Machinery put to bed",
     "enumeration": "5"
+   },
+   "solution": "PLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Machinery",
+      "at": 0,
+      "meaning": "the heavy equipment used in industry"
+     },
+     {
+      "text": "put to bed",
+      "at": 10,
+      "meaning": "to set something growing in a flower bed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is industrial equipment, and as a verb means to set in a garden bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -405,6 +1478,29 @@
    "clue": {
     "text": "Passage from Carey's song",
     "enumeration": "5"
+   },
+   "solution": "ALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passage",
+      "at": 0,
+      "meaning": "a narrow lane between buildings"
+     },
+     {
+      "text": "Carey's song",
+      "at": 13,
+      "meaning": "the 18th-century songwriter Henry Carey wrote of Sally, who lived in one of these"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a narrow lane, and Henry Carey's best-known song is 'Sally in Our Alley'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Passage"
+    }
    }
   },
   {
@@ -419,7 +1515,54 @@
     "text": "Complicated bundle returned, so to speak",
     "enumeration": "9"
    },
-   "solution": "ELABORATE"
+   "solution": "ELABORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complicated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 19,
+         "note": "something returned is sent back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bundle",
+         "at": 12,
+         "gives": "BALE",
+         "note": "a bale is a bundle, as of hay"
+        }
+       ]
+      },
+      {
+       "words": "so to speak",
+       "at": 29,
+       "gives": "ORATE",
+       "note": "to speak, in a formal way, is to orate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tricky parcel comes back to its sender, in a manner of speaking.",
+     "walkthrough": "'So to speak' looks like a throwaway phrase, but 'to speak' gives a verb.",
+     "definitionFit": "Both describe something intricate with many detailed parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speak"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,6 +1575,40 @@
    "clue": {
     "text": "Conjectured PC used set for revision",
     "enumeration": "9"
+   },
+   "solution": "SUSPECTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conjectured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for revision",
+       "at": 24,
+       "note": "revision is altering something, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "PC used set",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was guessed that a police constable swotted from a set of books.",
+     "definitionFit": "To guess that something is so without proof is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revision"
+    }
    }
   },
   {
@@ -446,7 +1623,36 @@
     "text": "Very expensive dram, that's all!",
     "enumeration": "5"
    },
-   "solution": "TOTAL"
+   "solution": "TOTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TOT A L",
+     "parts": [
+      {
+       "words": "Very expensive dram",
+       "at": 0,
+       "note": "a dram is a small drink of spirits, here priced at a pound (L) each, very dear in 1978"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker grumbles at the price of one small whisky.",
+     "walkthrough": "A 'tot' is a small measure of spirits; 'a L' is 'a pound' for each, a shocking price when the clue was set.",
+     "definitionFit": "As a noun or adjective, it means the complete amount, everything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
