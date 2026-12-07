@@ -20,7 +20,19 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 58 crossings, 0 conflicts"
+  "check": "28 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "DROVE",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "DEATHWARRANT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -1766,7 +1778,69 @@
      }
     ]
    },
-   "solution": "SANDFLEA"
+   "solution": "SANDFLEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crustacean — one will hop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 45,
+       "note": "going into something means ending up inside it, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water",
+       "at": 50,
+       "gives": "SEA",
+       "note": "the sea is a large body of water"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "and",
+         "at": 26,
+         "note": "taken as written"
+        },
+        {
+         "op": "alternate",
+         "indicators": [
+          {
+           "text": "regularly",
+           "at": 35,
+           "note": "at regular intervals, so only every other letter is kept"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fall",
+           "at": 30
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little shore creature bounces about and keeps tumbling into the water.",
+     "walkthrough": "'and' looks like a mere joining word, but its three letters go into the answer. 'regularly' takes F and L from 'fall', and 'into' puts ANDFL inside SEA.",
+     "definitionFit": "It is a small jumping beach creature, also called a sandhopper, and belongs to the same class as crabs and shrimps."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 26,
