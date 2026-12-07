@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 47 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "BRIDGE",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "SUBURBIA",
+    "sure": 93,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "HEARTS",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "CLUBS",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "DIAMONDS",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ISSUE",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "SUITS",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +79,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TENONSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 34,
+       "note": "in a down entry, going up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 22,
+         "note": "to hold something is to have it inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wasn't",
+         "at": 15,
+         "gives": "WASNT",
+         "note": "taken as written, without the apostrophe"
+        },
+        {
+         "words": "one",
+         "at": 30,
+         "gives": "ONE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of cutting equipment failed to support somebody.",
+     "walkthrough": "'holding' puts ONE inside WASN'T to make WASONENT, then 'up' turns the whole lot over.",
+     "definitionFit": "A tenon saw is a fine-toothed woodworker's tool used for shaping the joints in timber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {
@@ -49,6 +147,30 @@
    "clue": {
     "text": "Composer of chamber music that's played by quartets",
     "enumeration": "6"
+   },
+   "solution": "BRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer of chamber music",
+      "at": 0,
+      "meaning": "an English musician, first name Frank, who taught Benjamin Britten"
+     },
+     {
+      "text": "that's played by quartets",
+      "at": 26,
+      "meaning": "a card game that takes four people at the table"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Frank Bridge wrote string quartets and other chamber works, and bridge is a card game for four players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quartets"
+    }
    }
   },
   {
@@ -62,6 +184,44 @@
    "clue": {
     "text": "Staff will, we hear, argue stubbornly",
     "enumeration": "7"
+   },
+   "solution": "STICKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "argue stubbornly",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STICKLE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 12,
+       "note": "what reaches our ears matters, so the words are taken by sound and not spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Staff will",
+       "at": 0,
+       "gives": "STICKLL",
+       "note": "a staff is a stick, and 'will' shortens to 'll: stick'll"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that the employees are going to dig in for a quarrel.",
+     "walkthrough": "'Staff will' looks like employees about to act, but the staff is a rod and 'will' is cut down to 'll.",
+     "definitionFit": "To stickle is to hold out obstinately over small points, which is what a stickler does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Staff"
+    }
    }
   },
   {
@@ -75,6 +235,34 @@
    "clue": {
     "text": "Dormitory areas in Harrow etc.",
     "enumeration": "8"
+   },
+   "solution": "SUBURBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dormitory areas in Harrow etc.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dormitory areas in Harrow etc.",
+       "at": 0,
+       "note": "Harrow suggests the English boarding school, but it is also an outer district of London, where commuters go home to sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Commuter districts where people mostly go home to sleep are called dormitory areas, and London's Harrow is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dormitory"
+    }
    }
   },
   {
@@ -88,6 +276,29 @@
    "clue": {
     "text": "Centres getting red cards",
     "enumeration": "6"
+   },
+   "solution": "HEARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Centres",
+      "at": 0,
+      "meaning": "the cores or middles of things, as of cities or matters"
+     },
+     {
+      "text": "red cards",
+      "at": 16,
+      "meaning": "one of the two suits in a pack that are not black"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The hearts of things are their middles, and hearts are a red suit in a pack of playing cards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Centres"
+    }
    }
   },
   {
@@ -101,6 +312,11 @@
    "clue": {
     "text": "Stay in resort for Monday's solute reason",
     "enumeration": "6"
+   },
+   "solution": "SANITY",
+   "annotationWithheld": {
+    "why": "Held as \"Stay in resort for Monday's solute reason\": 'Monday's solute' is the heading of another puzzle's solution run into the clue; likely printed 'Stay in resort for reason' (anagram, SANITY); no scan to confirm.",
+    "clue": "Stay in resort for Monday's solute reason"
    }
   },
   {
@@ -120,6 +336,37 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTRUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three of these will do for game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT RUMPS",
+     "parts": [
+      {
+       "words": "as opposed to seats",
+       "at": 33,
+       "note": "'as opposed to' gives the negative, and seats are the parts of the body one sits on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A game needs three of something, and they are not chairs.",
+     "walkthrough": "The break between the words moves: the wordplay is NOT + RUMPS, the answer is (2,6).",
+     "definitionFit": "In the card game bridge, a contract of three no-trumps scores enough points to make game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seats"
+    }
    }
   },
   {
@@ -143,6 +390,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NORTHANDSOUTH",
+   "annotationWithheld": {
+    "why": "Held as \"Novel partnership, at R A R right angles to U D S E B opponents\": stray solution-grid letters R A R / U D S E B run into the clue; likely 'Novel partnership, at right angles to opponents'; no scan to confirm.",
+    "clue": "Novel partnership, at R A R right angles to U D S E B opponents"
    }
   },
   {
@@ -156,6 +408,11 @@
    "clue": {
     "text": "One breaking picket, C say, for the sake of VAMP argument",
     "enumeration": "5"
+   },
+   "solution": "POSIT",
+   "annotationWithheld": {
+    "why": "Held as \"One breaking picket, C say, for the sake of VAMP argument\": stray solution-grid letters C / VAMP run into the clue; likely 'One breaking picket, say, for the sake of argument'; no scan to confirm.",
+    "clue": "One breaking picket, C say, for the sake of VAMP argument"
    }
   },
   {
@@ -169,6 +426,49 @@
    "clue": {
     "text": "Fellow grabbed by antisocial type, one from Chelsea or West Ham, say",
     "enumeration": "8"
+   },
+   "solution": "LONDONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one from Chelsea or West Ham, say",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbed by",
+       "at": 7,
+       "note": "something grabbed is held within the grasp of another, so one piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "antisocial type",
+       "at": 18,
+       "gives": "LONER",
+       "note": "someone who avoids company is a loner"
+      },
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "DON",
+       "note": "a fellow of a university college is a don"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thuggish football fan seizes a man.",
+     "walkthrough": "'grabbed by' puts DON inside LONER. The clubs' names suggest football, but they are simply districts of the capital.",
+     "definitionFit": "Chelsea and West Ham are districts of the British capital, so a person from either lives in London."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fellow"
+    }
    }
   },
   {
@@ -182,6 +482,30 @@
    "clue": {
     "text": "Strikers for Arsenal and Spurs, for example",
     "enumeration": "5"
+   },
+   "solution": "CLUBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strikers",
+      "at": 0,
+      "meaning": "heavy sticks, or golfing implements, used for hitting"
+     },
+     {
+      "text": "Arsenal and Spurs, for example",
+      "at": 13,
+      "meaning": "two football organisations in north London"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Clubs are weapons or golf sticks that strike, and Arsenal and Spurs are football clubs in London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strikers"
+    }
    }
   },
   {
@@ -200,7 +524,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "ISWEST"
   },
   {
    "number": 12,
@@ -219,6 +544,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HALFBUTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help with difficult shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seeing only 50% of",
+       "at": 26,
+       "gives": "HALF",
+       "note": "50 per cent of something is half of it"
+      },
+      {
+       "words": "target",
+       "at": 45,
+       "gives": "BUTT",
+       "note": "a butt is a target, as in the butt of a joke or an archery mound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marksman with a partly blocked view needs assistance.",
+     "walkthrough": "The shot is in snooker, the table game played with cues, and not in shooting.",
+     "definitionFit": "In snooker a half-butt is an extra-long cue used for reaching a distant ball."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -237,7 +598,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "WEST"
   },
   {
    "number": 14,
@@ -250,6 +612,60 @@
    "clue": {
     "text": "Amount I'm raising with effort in high-level diplomacy",
     "enumeration": "8"
+   },
+   "solution": "SUMMITRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high-level diplomacy",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Amount",
+       "at": 0,
+       "gives": "SUM",
+       "note": "an amount of money is a sum"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raising",
+         "at": 11,
+         "note": "in a down entry, raising letters means reading them upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 7,
+         "gives": "IM",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "effort",
+       "at": 24,
+       "gives": "TRY",
+       "note": "an effort or attempt is a try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fundraiser describes the money they are working to collect among diplomats.",
+     "walkthrough": "'raising' turns only I'M, making MI, which sits between SUM and TRY.",
+     "definitionFit": "Talks between heads of government are summits, and the practice of holding them is summitry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raising"
+    }
    }
   },
   {
@@ -268,7 +684,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "AND"
   },
   {
    "number": 16,
@@ -288,13 +705,40 @@
      }
     ]
    },
+   "solution": "EAST",
    "group": [
     "16-across",
     "22-across",
     "15-across",
     "13-across",
     "11-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet's tautologous and divisive line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poet's tautologous and divisive line",
+       "at": 0,
+       "note": "Kipling wrote it: each half says a thing equals itself, with 'never the twain shall meet' following"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's line says each side equals itself, a tautology, then keeps the two apart: 'never the twain shall meet'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,6 +751,11 @@
    "clue": {
     "text": "People who were FAMIL P E R E willing, say, to infiltrate LETSON D set-up",
     "enumeration": "8"
+   },
+   "solution": "TESTATES",
+   "annotationWithheld": {
+    "why": "Held as \"People who were FAMIL P E R E willing, say, to infiltrate LETSON D set-up\": stray solution-grid letters run into the clue; likely 'People who were willing, say, to infiltrate set-up'; no scan to confirm.",
+    "clue": "People who were FAMIL P E R E willing, say, to infiltrate LETSON D set-up"
    }
   },
   {
@@ -326,6 +775,44 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ONESTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "low rating of Texas?",
+      "at": 20,
+      "note": "a poor review score, with a nod to the state's 'Lone Star' nickname"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awful",
+       "at": 5,
+       "note": "something awful is in a bad state, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "senator",
+       "at": 11,
+       "note": "taken as written, as the letters to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful politician gives Texas a poor score.",
+     "walkthrough": "Texas is the Lone Star State, so the poor rating also fits its flag.",
+     "definitionFit": "The lowest score for a hotel or review is a single star, and Texas is the Lone Star State."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rating"
+    }
    }
   },
   {
@@ -339,6 +826,37 @@
    "clue": {
     "text": "So-called wife, beauty queen?",
     "enumeration": "6"
+   },
+   "solution": "MISSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So-called wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MISS US",
+     "parts": [
+      {
+       "words": "beauty queen",
+       "at": 16,
+       "note": "the winner of an American pageant might hold this title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supposed wife may be a pageant winner.",
+     "walkthrough": "A pageant winner's title, MISS + US, runs together as one word.",
+     "definitionFit": "A man may call his spouse 'the missus', an informal British way of referring to her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "So-called"
+    }
    }
   },
   {
@@ -352,6 +870,29 @@
    "clue": {
     "text": "Ice fields in US",
     "enumeration": "8"
+   },
+   "solution": "DIAMONDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ice",
+      "at": 0,
+      "meaning": "slang for precious stones"
+     },
+     {
+      "text": "fields in US",
+      "at": 4,
+      "meaning": "the playing areas in baseball, named for their shape"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ice is slang for diamonds as jewels, and American baseball is played on diamonds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ice"
+    }
    }
   },
   {
@@ -365,6 +906,29 @@
    "clue": {
     "text": "Broadcast seed",
     "enumeration": "5"
+   },
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcast",
+      "at": 0,
+      "meaning": "to send out or make public"
+     },
+     {
+      "text": "seed",
+      "at": 10,
+      "meaning": "offspring, in the biblical sense, as in Abraham's descendants"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To issue a statement is to send it out publicly, and issue, like seed, can mean offspring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seed"
+    }
    }
   },
   {
@@ -387,7 +951,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "ISEAST"
   },
   {
    "number": 23,
@@ -400,6 +965,53 @@
    "clue": {
     "text": "Are crazy with rage — that could make hearing difficult",
     "enumeration": "6"
+   },
+   "solution": "EARWAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that could make hearing difficult",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crazy",
+         "at": 4,
+         "note": "crazy means disordered, so letters are put out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Are",
+         "at": 0,
+         "note": "taken as written, as the letters to work on"
+        }
+       ]
+      },
+      {
+       "words": "rage",
+       "at": 15,
+       "gives": "WAX",
+       "note": "a wax is an old British slang word for a fit of temper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People furious with anger might find it hard to listen.",
+     "walkthrough": "'crazy' turns ARE into EAR; WAX is dated British slang for a fit of anger.",
+     "definitionFit": "A build-up of wax can block the ear canal, which muffles sounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hearing"
+    }
    }
   },
   {
@@ -413,6 +1025,29 @@
    "clue": {
     "text": "Executives in legal actions",
     "enumeration": "5"
+   },
+   "solution": "SUITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Executives",
+      "at": 0,
+      "meaning": "slang for business managers, from the clothes they wear"
+     },
+     {
+      "text": "legal actions",
+      "at": 14,
+      "meaning": "cases brought to a court"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Business bosses are called suits after their formal dress, and cases brought in court are lawsuits, or suits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "actions"
+    }
    }
   },
   {
@@ -426,6 +1061,60 @@
    "clue": {
     "text": "At Oxford, say, travel in boat across river, against the current",
     "enumeration": "8"
+   },
+   "solution": "UPSTREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "against the current",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At Oxford, say",
+       "at": 0,
+       "gives": "UP",
+       "note": "in British usage a student in residence at university is 'up'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "across",
+         "at": 31,
+         "note": "going across something means lying on either side of it, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "travel in boat",
+         "at": 16,
+         "gives": "STEAM",
+         "note": "to steam is to travel in a steamship"
+        },
+        {
+         "words": "river",
+         "at": 38,
+         "gives": "R",
+         "note": "R is the map abbreviation for river"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students in Oxford boat over the water, battling the flow.",
+     "walkthrough": "'across' puts STEAM around R, giving STREAM. UP is British university talk for being in residence at Oxford or Cambridge.",
+     "definitionFit": "Heading towards a river's source means moving opposite to the flow of the water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -439,6 +1128,42 @@
    "clue": {
     "text": "Censure Republican, a pest in the house",
     "enumeration": "8"
+   },
+   "solution": "REPROACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Censure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Republican",
+       "at": 8,
+       "gives": "REP",
+       "note": "Rep is a short form of Republican in American politics"
+      },
+      {
+       "words": "a pest in the house",
+       "at": 20,
+       "gives": "ROACH",
+       "note": "a roach, short for cockroach, is an insect that infests homes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls for a troublesome Republican in Congress to be condemned.",
+     "walkthrough": "'the house' suggests the House of Representatives, but it is an ordinary home.",
+     "definitionFit": "To censure someone is to express disapproval or blame for what they have done."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -452,6 +1177,42 @@
    "clue": {
     "text": "Mistakenly passed — with lots of these, should bid",
     "enumeration": "6"
+   },
+   "solution": "SPADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with lots of these, should bid",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mistakenly",
+       "at": 0,
+       "note": "done in error, so letters have gone into the wrong places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "passed",
+       "at": 11,
+       "note": "taken as written, as the letters to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player wrongly stayed silent on a hand that deserved a bid.",
+     "walkthrough": "The whole clue describes a bridge blunder, saying nothing with a long holding in the top suit.",
+     "definitionFit": "In bridge this is the highest-ranking suit, so a player holding many of them ought to make a bid."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "passed"
+    }
    }
   }
  ]
