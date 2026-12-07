@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "NIGHTSHADE",
+   "1-down": "NABS",
+   "2-down": "GULL",
+   "3-down": "TRAVELAGENTS",
+   "4-down": "HOOKS",
+   "5-down": "DENTISTRY",
+   "6-across": "WARD",
+   "7-down": "AMPHITRYON",
+   "8-down": "DILLYDALLY",
+   "9-across": "BELLADONNA",
+   "10-across": "OPAL",
+   "11-down": "BALANCESHEET",
+   "12-across": "PERSPICACITY",
+   "14-down": "CRUSTACEAN",
+   "15-across": "PERMANENT",
+   "16-down": "ENDURANCE",
+   "17-across": "AORTA",
+   "18-across": "LISLE",
+   "19-across": "DAYSCHOOL",
+   "20-across": "CHARTERHOUSE",
+   "21-down": "OZONE",
+   "22-down": "PEON",
+   "23-down": "STYE",
+   "24-across": "NOES",
+   "25-across": "INCOHERENT",
+   "26-across": "SONS",
+   "27-across": "REPENTANCE"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "APPLICANTS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,32 @@
     "text": "One falling in Longfellow's Alpine village-deadly for 9",
     "enumeration": "10"
    },
-   "solution": "NIGHTSHADE"
+   "solution": "NIGHTSHADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One falling in Longfellow's Alpine village",
+      "at": 0,
+      "meaning": "Longfellow's poem Excelsior opens with dusk: darkness is falling fast as a youth passes through an Alpine village"
+     },
+     {
+      "text": "deadly for 9",
+      "at": 43,
+      "meaning": "the plant at 9 across has a common English name that usually follows the word 'deadly'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tumbles in a poetic mountain village, with fatal results.",
+     "walkthrough": "Longfellow's 'Excelsior' begins 'The shades of night were falling fast, As through an Alpine village passed...', so the faller is darkness, not a climber.",
+     "definitionFit": "Longfellow's shades of night fall on the Alpine village, and with 'deadly' in front it is the common name of the poisonous plant at 9 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "falling"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +111,39 @@
     "text": "Catches in an absurd situation",
     "enumeration": "4"
    },
-   "solution": "NABS"
+   "solution": "NABS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "the letters wanted sit inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an absurd situation",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is discovered in a ridiculous predicament.",
+     "definitionFit": "Informally, to arrest or grab someone is to catch them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +157,50 @@
     "text": "Fool of a traveller booked to Iver",
     "enumeration": "4"
    },
-   "solution": "GULL"
+   "solution": "GULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 27,
+       "note": "one part is joined to another to make the whole, so the part wanted is what is left when that other comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a traveller booked",
+       "at": 8,
+       "gives": "GULLIVER",
+       "note": "a traveller in a book: Gulliver, hero of Swift's Gulliver's Travels"
+      },
+      {
+       "words": "Iver",
+       "at": 30,
+       "gives": "IVER",
+       "note": "taken as written: Iver is a village in Buckinghamshire, west of London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish passenger has bought a ticket to a village in Buckinghamshire.",
+     "walkthrough": "'Booked' looks like a ticket but means 'in a book'. The fool added 'to' IVER makes Swift's GULLIVER, so take IVER off.",
+     "definitionFit": "An old word for someone easily tricked, from which we get 'gullible'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "booked"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +220,35 @@
      }
     ]
    },
-   "solution": "TRAVELAGENTS"
+   "solution": "TRAVELAGENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their businesses are your going concern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their businesses are your going concern",
+       "at": 0,
+       "note": "a going concern is a thriving firm, but here the concern is with your going away on holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other people's firms are flourishing, and you own them.",
+     "definitionFit": "Firms that book holidays and journeys are concerned with your going places."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +262,35 @@
     "text": "One of these should catch the eye",
     "enumeration": "5"
    },
-   "solution": "HOOKS"
+   "solution": "HOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of these should catch the eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of these should catch the eye",
+       "at": 0,
+       "note": "the eye is a small metal loop on a dress, and one of these bent pieces fastens into it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Among several things, one ought to attract attention.",
+     "definitionFit": "On clothing, a bent metal fastener catches in a loop called an eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +304,35 @@
     "text": "Practised in the drawing-room ?",
     "enumeration": "9"
    },
-   "solution": "DENTISTRY"
+   "solution": "DENTISTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Practised in the drawing-room ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Practised in the drawing-room ?",
+       "at": 0,
+       "note": "not a lounge: here drawing means pulling out, and the practice is a professional one that patients dread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been rehearsing in the lounge.",
+     "definitionFit": "Teeth are drawn, that is, pulled out, in the surgery where this profession is practised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawing-room"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,10 +343,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Back with this protection for \" honours even '\"",
+    "text": "Back with this protection for \"honours even\"",
     "enumeration": "4"
    },
-   "solution": "WARD"
+   "solution": "WARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protection",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back with this",
+       "at": 0,
+       "note": "going back means that something in the clue is read from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "honours even",
+       "at": 31,
+       "gives": "DRAW",
+       "note": "when honours are even neither side has won, so the match is a draw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to return with a safeguard that keeps the contest level.",
+     "definitionFit": "An old sense is guarding or keeping safe, as in keeping watch over someone, or the part of a lock that blocks the wrong key."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +394,35 @@
     "text": "He was impersonated, by Zeus, in an entertaining way",
     "enumeration": "10"
    },
-   "solution": "AMPHITRYON"
+   "solution": "AMPHITRYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was impersonated, by Zeus, in an entertaining way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was impersonated, by Zeus, in an entertaining way",
+       "at": 0,
+       "note": "Zeus took the form of this Theban to visit his wife Alcmene, and gave a feast in his house; the name came to mean a host who entertains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The king of the gods did an amusing impression of somebody.",
+     "walkthrough": "'Entertaining' suggests comedy, but it means playing host: in Molière's version, the true one is 'the one who gives the dinner'.",
+     "definitionFit": "Alcmene's husband, whose shape Zeus borrowed and whose guests he feasted, gave his name to any generous host."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "entertaining"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,7 +433,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Not the way one should follow. low the van",
+    "text": "Not the way one should follow the van",
     "enumeration": "5-5",
     "separators": [
      {
@@ -154,7 +442,35 @@
      }
     ]
    },
-   "solution": "DILLYDALLY"
+   "solution": "DILLYDALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the way one should follow the van",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the way one should follow the van",
+       "at": 0,
+       "note": "in an old music-hall song a wife is told to follow the removal van and not to loiter on the way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice about driving badly behind another vehicle.",
+     "walkthrough": "Marie Lloyd's London music-hall song runs: 'My old man said follow the van, And don't dilly-dally on the way'.",
+     "definitionFit": "Loitering is exactly what Marie Lloyd's song warns against when following the van."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +484,30 @@
     "text": "The beauty of Italy (see 1 ac)",
     "enumeration": "10"
    },
-   "solution": "BELLADONNA"
+   "solution": "BELLADONNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beauty of Italy",
+      "at": 0,
+      "meaning": "put into Italian, a beautiful lady"
+     },
+     {
+      "text": "(see 1 ac)",
+      "at": 20,
+      "meaning": "the plant whose common English name is the entry at 1 across"
+     }
+    ],
+    "explanation": {
+     "surface": "A tribute to the loveliness of the Italian landscape.",
+     "definitionFit": "The Italian words mean 'beautiful lady', and botanists use the name for the poisonous plant at 1 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "beauty"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +521,41 @@
     "text": "Ring a friend. Stone by name",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone by name",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      },
+      {
+       "words": "a friend",
+       "at": 5,
+       "gives": "PAL",
+       "note": "a friend is a pal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Telephone a chum whose surname is Stone.",
+     "definitionFit": "The iridescent gem is a precious mineral, and its name is also given to girls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +575,35 @@
      }
     ]
    },
-   "solution": "BALANCESHEET"
+   "solution": "BALANCESHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account of equilibrists ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Account of equilibrists ?",
+       "at": 0,
+       "note": "equilibrists are tightrope walkers; the account is a financial statement, whose name could suggest a page about their skill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A report about some tightrope walkers.",
+     "definitionFit": "A company's statement of assets and liabilities sounds like a page belonging to tightrope walkers, who balance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Account"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +617,34 @@
     "text": "Discernment of a radiographer ?",
     "enumeration": "12"
    },
-   "solution": "PERSPICACITY"
+   "solution": "PERSPICACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discernment of a radiographer ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Discernment of a radiographer ?",
+       "at": 0,
+       "note": "a radiographer takes X-rays, and so literally sees through people; the word wanted means seeing through things with the mind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wondering how good an X-ray operator's judgment is.",
+     "definitionFit": "Clear-sighted insight comes from the Latin for 'look through', which is what an X-ray operator does to patients."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -229,6 +657,35 @@
    "clue": {
     "text": "It may be a job to satisfy one of these",
     "enumeration": "10"
+   },
+   "solution": "APPLICANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be a job to satisfy one of these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be a job to satisfy one of these",
+       "at": 0,
+       "note": "'a job' suggests a hard task, but it is employment: these people have asked for a post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pleasing any of these people could be hard work.",
+     "definitionFit": "People who apply for posts are satisfied when they are given a job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "job"
+    }
    }
   },
   {
@@ -243,7 +700,35 @@
     "text": "A hard case, his",
     "enumeration": "10"
    },
-   "solution": "CRUSTACEAN"
+   "solution": "CRUSTACEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hard case, his",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hard case, his",
+       "at": 0,
+       "note": "not a tough criminal: the case is an outer covering, the hard shell that this kind of creature wears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "He is a tough character, or his lawsuit is difficult.",
+     "definitionFit": "A crab or lobster has a hard shell for its casing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 15,
@@ -257,7 +742,36 @@
     "text": "A way British Rail has",
     "enumeration": "9"
    },
-   "solution": "PERMANENT"
+   "solution": "PERMANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A way British Rail has",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A way British Rail has",
+       "at": 0,
+       "note": "the 'way' is a track: railwaymen have a set term for the finished rails and sleepers, and the entry is the adjective in front of 'way'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark on the habits of the national train company.",
+     "walkthrough": "British Rail ran Britain's nationalised trains. 'Way' suggests a habit, but it is the railway term for a laid track.",
+     "definitionFit": "Railway engineers call the finished track, with its sleepers and ballast, the 'permanent way', as opposed to temporary construction lines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +785,45 @@
     "text": "Poor Anne cured by long suffering",
     "enumeration": "9"
    },
-   "solution": "ENDURANCE"
+   "solution": "ENDURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "long suffering",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poor",
+       "at": 0,
+       "note": "something poor is in a bad state, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anne",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "cured",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unlucky Anne only got better after a drawn-out illness.",
+     "definitionFit": "The ability to bear hardship over a lengthy period."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -285,7 +837,35 @@
     "text": "A vital trunk line",
     "enumeration": "5"
    },
-   "solution": "AORTA"
+   "solution": "AORTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vital trunk line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A vital trunk line",
+       "at": 0,
+       "note": "not a main railway or telephone route: the trunk is the body's torso, and the line carries something life depends on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An essential main route on the railway or telephone network.",
+     "definitionFit": "The great artery carries blood from the heart down through the torso, so life depends on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trunk"
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +879,39 @@
     "text": "Thread woven by Ellis",
     "enumeration": "5"
    },
-   "solution": "LISLE"
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "woven by",
+       "at": 7,
+       "note": "weaving works strands in and out of each other, so the letters are intertwined into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ellis",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weaver called Ellis has been busy with some yarn.",
+     "definitionFit": "A fine, smooth cotton yarn used especially for stockings, named after the old spelling of Lille."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -319,7 +931,35 @@
      }
     ]
    },
-   "solution": "DAYSCHOOL"
+   "solution": "DAYSCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein youngsters are not kept in the dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein youngsters are not kept in the dark",
+       "at": 0,
+       "note": "the children are not kept overnight, when it is dark, and while there they are kept informed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where children are told everything.",
+     "definitionFit": "Pupils who do not board go home before nightfall, and lessons keep them from ignorance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
+   }
   },
   {
    "number": 20,
@@ -333,7 +973,41 @@
     "text": "Hire a building for scholastic purposes",
     "enumeration": "12"
    },
-   "solution": "CHARTERHOUSE"
+   "solution": "CHARTERHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for scholastic purposes",
+      "at": 16,
+      "note": "a loose description of what the place is used for, not a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hire",
+       "at": 0,
+       "gives": "CHARTER",
+       "note": "to charter a boat or plane is to hire it"
+      },
+      {
+       "words": "a building",
+       "at": 5,
+       "gives": "HOUSE",
+       "note": "a house is one kind of building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Renting premises to hold classes in.",
+     "definitionFit": "A famous English public school, that is, a fee-paying private one, in Surrey, so it exists for education."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -347,7 +1021,34 @@
     "text": "Atmosphere of low pressure at the seaside ?",
     "enumeration": "5"
    },
-   "solution": "OZONE"
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Atmosphere of low pressure at the seaside ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Atmosphere of low pressure at the seaside ?",
+       "at": 0,
+       "note": "bracing seaside air is popularly called by the name of this gas; low pressure hints at the relaxed mood there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather forecast of unsettled conditions on the coast.",
+     "definitionFit": "The gas is popularly credited with making sea air bracing, and holiday life there is free from pressure."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pressure"
+    }
+   }
   },
   {
    "number": 22,
@@ -361,7 +1062,48 @@
     "text": "The labourer has nothing to write about",
     "enumeration": "4"
    },
-   "solution": "PEON"
+   "solution": "PEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The labourer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to write",
+       "at": 25,
+       "gives": "PEN",
+       "note": "to pen something is to write it"
+      },
+      {
+       "words": "nothing",
+       "at": 17,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A working man has no news to put in a letter.",
+     "definitionFit": "A farm worker or unskilled hand, especially in Latin America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -375,7 +1117,52 @@
     "text": "Beginnings of swelling troubling your eye",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginnings of swelling troubling your eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Beginnings of",
+       "at": 0,
+       "note": "the beginning of a word is its first letter, so take one from each word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swelling",
+       "at": 14
+      },
+      {
+       "words": "troubling",
+       "at": 23
+      },
+      {
+       "words": "your",
+       "at": 33
+      },
+      {
+       "words": "eye",
+       "at": 38
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The first signs of a sore lump near the eye.",
+     "definitionFit": "An inflamed lump on the eyelid is a swelling that troubles the eye."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -389,7 +1176,35 @@
     "text": "Disagreeable ones in the house",
     "enumeration": "4"
    },
-   "solution": "NOES"
+   "solution": "NOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disagreeable ones in the house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disagreeable ones in the house",
+       "at": 0,
+       "note": "not unpleasant lodgers: the house is the House of Commons, and these are people who disagree with a motion when it votes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unpleasant people are sharing the home.",
+     "definitionFit": "MPs who vote against a motion in Parliament are those who disagree, opposite the ayes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Disagreeable"
+    }
+   }
   },
   {
    "number": 25,
@@ -403,7 +1218,35 @@
     "text": "What a rambler may be, so to speak",
     "enumeration": "10"
    },
-   "solution": "INCOHERENT"
+   "solution": "INCOHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a rambler may be, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a rambler may be, so to speak",
+       "at": 0,
+       "note": "not a country walker: this person rambles in speech, wandering from the point until nobody can follow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figurative description of someone on a country walk.",
+     "definitionFit": "Someone whose talk rambles is disconnected and hard to understand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rambler"
+    }
+   }
   },
   {
    "number": 26,
@@ -417,7 +1260,49 @@
     "text": "Boys go to sea at various times",
     "enumeration": "4"
    },
-   "solution": "EONS"
+   "solution": "SONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "go to",
+       "at": 5,
+       "note": "one thing goes up to another to make something longer, so the shorter part is what remains when that other is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at various times",
+       "at": 15,
+       "gives": "SEASONS",
+       "note": "spring, summer, autumn and winter are seasons, various times of the year"
+      },
+      {
+       "words": "sea",
+       "at": 11,
+       "gives": "SEA",
+       "note": "taken as written, to be removed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lads join the navy on different dates.",
+     "walkthrough": "The clue works forwards: the boys 'go to' SEA to make SEASONS, the 'various times', so taking SEA from SEASONS leaves them.",
+     "definitionFit": "Male children in a family are its boys."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 27,
@@ -431,7 +1316,35 @@
     "text": "Omar bids us burn this winter garment",
     "enumeration": "10"
    },
-   "solution": "REPENTANCE"
+   "solution": "REPENTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omar bids us burn this winter garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Omar bids us burn this winter garment",
+       "at": 0,
+       "note": "Omar Khayyam's Rubaiyat, in FitzGerald's translation, tells us to fling into the fire of Spring our winter garment of regret for sins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Omar tells everyone to set fire to a coat.",
+     "walkthrough": "FitzGerald's Rubaiyat of Omar Khayyam: 'Come, fill the Cup, and in the fire of Spring Your Winter-garment of Repentance fling'.",
+     "definitionFit": "Omar Khayyam's verse calls remorse a winter garment to be flung into the fire of Spring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "garment"
+    }
+   }
   }
  ]
 }
