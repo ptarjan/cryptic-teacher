@@ -990,31 +990,54 @@ worker_commit_looks() {   # id...
   worker_commit "Second look at ${#ids[@]} puzzles" "${specs[@]}" || { for id in "${ids[@]}"; do discard_puzzle "$id"; done; return 1; }
 }
 
-# One lane job on puzzle $1 (prereset_backfill.sh look_tick), a child of the burn,
-# markers in directory $3: `$1.run` holds its pid while it works. Kind $2 is `look`
-# (the blind second look of a published puzzle; its file stays published, the look
+# One lane job (prereset_backfill.sh look_tick), a child of the burn, markers in
+# directory $3: `<id>.run` holds its pid while it works. $1 is one puzzle id, or for a
+# look a bag of ids, comma-separated (one call looks at them all, second_look.py ID ID
+# ... --sweep). Kind $2 is `look`
+# (the blind second look of published puzzles; their files stay published, the look
 # only records `looked` and flags) or `resolve` (solve the flagged lights again with
 # the answers in place, worker_resolve_flagged, which commits its own). A look ends
 # with `$1.done` when the file changed, for the batch commit (worker_commit_looks);
 # any job that did not do its work ends with `$1.fail`, so the lane does not pick
 # it again this burn. Exit 0, or 3 when the call failed (a spent window looks
 # like this), or 4 when nothing was recorded or the file was not clean.
-worker_lane_job() {   # id kind markerdir
-  local id="$1" kind="$2" dir="$3" rc=0
-  local -a one
-  puzzle_specs "$id" one
-  echo "$BASHPID" >"$dir/$id.run"
-  if [ -n "$(git --no-optional-locks status --porcelain -- "${one[@]}")" ]; then
-    rc=4   # another run has its file
-  elif [ "$kind" = resolve ]; then
-    worker_resolve_flagged "$id" || rc=4
-  else
-    python3 tools/second_look.py "$id" --sweep >/dev/null 2>&1 || rc=$?
-    [ "$rc" -ne 0 ] || [ -n "$(git --no-optional-locks status --porcelain -- "${one[@]}")" ] || rc=4
-    [ "$rc" -ne 0 ] || : >"$dir/$id.done"
+worker_lane_job() {   # id[,id...] kind markerdir
+  local ids="$1" kind="$2" dir="$3" rc=0 id first=""
+  local -a one clean=()
+  # A look job is a bag of puzzles ($1 comma-separated): ONE call looks at all of them,
+  # each puzzle with its own markers. A failed call is one failure: only the first
+  # puzzle's .fail holds `3` (what the lane's three-failures rest counts), the others `3b`.
+  for id in ${ids//,/ }; do echo "$BASHPID" >"$dir/$id.run"; done
+  for id in ${ids//,/ }; do
+    puzzle_specs "$id" one
+    if [ -n "$(git --no-optional-locks status --porcelain -- "${one[@]}")" ]; then
+      echo 4 >"$dir/$id.fail"   # another run has its file
+      rm -f "$dir/$id.run"
+      rc=4
+    else
+      clean+=("$id")
+    fi
+  done
+  if [ "${#clean[@]}" -gt 0 ] && [ "$kind" = resolve ]; then
+    worker_resolve_flagged "${clean[0]}" || { echo 4 >"$dir/${clean[0]}.fail"; rc=4; }
+    rm -f "$dir/${clean[0]}.run"
+  elif [ "${#clean[@]}" -gt 0 ]; then
+    local call=0
+    python3 tools/second_look.py "${clean[@]}" --sweep >/dev/null 2>&1 || call=$?
+    for id in "${clean[@]}"; do
+      puzzle_specs "$id" one
+      if [ "$call" -ne 0 ]; then
+        [ -n "$first" ] && echo 3b >"$dir/$id.fail" || echo "$call" >"$dir/$id.fail"
+        first=1 rc=$call
+      elif [ -n "$(git --no-optional-locks status --porcelain -- "${one[@]}")" ]; then
+        : >"$dir/$id.done"
+      else
+        echo 4 >"$dir/$id.fail"   # nothing recorded for it (its replies missing)
+        [ "$rc" -ne 0 ] || rc=4
+      fi
+      rm -f "$dir/$id.run"
+    done
   fi
-  [ "$rc" -eq 0 ] || : >"$dir/$id.fail"
-  rm -f "$dir/$id.run"
   return "$rc"
 }
 
@@ -1080,16 +1103,21 @@ worker_resolve_flagged() {   # id
 # re-annotated ones (the second look's log), are solved again
 # (worker_resolve_flagged), at most CT_SECOND_LOOK_RESOLVE_MAX (10) puzzles.
 worker_second_look_sweep() {   # [max]
-  local switch max="${1:-${CT_SECOND_LOOK_SWEEP_MAX:-30}}" id n=0 r=0
+  local switch max="${1:-${CT_SECOND_LOOK_SWEEP_MAX:-30}}" id bag n=0 r=0
   switch=$(python3 tools/second_look.py --switch 2>/dev/null) || return 0
   [ -n "$switch" ] && [ -e "$switch" ] || return 0
   echo "=== second look at published puzzles $(date '+%H:%M') ==="
-  for id in $(python3 tools/prereset_plan.py --second-look "$max"); do
+  # Bags of about 41 lights, one call each; one bag a ten puzzles of $max, rounded up.
+  while read -r bag; do
+    [ -n "$bag" ] || continue
     [ -e "$switch" ] || { echo "second look sweep: its switch is gone, stopping"; break; }
     if declare -F past_deadline >/dev/null && past_deadline; then echo "second look sweep: past the deadline, stopping"; break; fi
-    python3 tools/second_look.py "$id" --sweep >/dev/null 2>&1 || true
-    worker_commit_look "$id" "Second look $id" "A blind second solve of its cryptic and double definitions, from the clue and crossings alone; its answers stand and the flags are recorded (solutions.looked)." && n=$((n + 1))
-  done
+    # shellcheck disable=SC2086  # ids, one word each
+    python3 tools/second_look.py $bag --sweep >/dev/null 2>&1 || true
+    for id in $bag; do
+      worker_commit_look "$id" "Second look $id" "A blind second solve of its cryptic and double definitions, from the clue and crossings alone; its answers stand and the flags are recorded (solutions.looked)." && n=$((n + 1))
+    done
+  done < <(python3 tools/prereset_plan.py --second-look $(( (max + 9) / 10 )) --bags)
   echo "second look sweep: $n puzzles looked at"
   for id in $(python3 tools/resolve_flagged.py --ids "${CT_SECOND_LOOK_RESOLVE_MAX:-10}" 2>/dev/null); do
     [ -e "$switch" ] || { echo "second look sweep: its switch is gone, stopping"; break; }

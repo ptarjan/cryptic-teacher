@@ -96,8 +96,8 @@ worker_second_look_sweep >"$d/said"
 check "it looks at nothing" "$(grep -c 'second_look.py [a-z]\|--second-look' "$calls")" 0
 mkdir -p "$d/none"; : >"$d/none/second-look.sweep"
 worker_second_look_sweep >"$d/said"
-check "with the switch it asks the planner and looks at each candidate, swept" \
-  "$(grep -c '^python3 tools/prereset_plan.py --second-look' "$calls") $(grep -c '^python3 tools/second_look.py [ab] --sweep' "$calls")" "1 2"
+check "with the switch it asks the planner for bags and looks at a bag in one call, swept" \
+  "$(grep -c '^python3 tools/prereset_plan.py --second-look [0-9]* --bags' "$calls") $(grep -c '^python3 tools/second_look.py a b --sweep$' "$calls")" "1 1"
 check "a changed puzzle is committed on its own and nothing is reopened" \
   "$(grep -c '^COMMIT Second look' "$calls") $(grep -c '^REOPEN' "$calls")" "2 0"
 

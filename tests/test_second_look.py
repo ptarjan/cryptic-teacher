@@ -96,6 +96,56 @@ again, _ = S.look(copy.deepcopy(base), ask)
 second, rep = S.look(again, ask)
 check("a second look finds nothing left to ask", len(ask.calls) == 1 and rep["eligible"] == 0)
 
+# A bag: the lights of several puzzles in ONE call, the lines numbered on across them,
+# the replies split back by puzzle.
+def other(pid):
+    p = copy.deepcopy(base)
+    p["id"] = pid
+    return p
+bag = [copy.deepcopy(base), other("t-2"), other("t-3")]
+bag_text = []
+def bag_ask(*replies, cost=0.06):
+    def ask(t):
+        bag_text.append(t)
+        return json.dumps([{"id": n, "answer": a, "sure": s} for n, (a, s) in enumerate(replies)]), cost
+    return ask
+res, failed = S.look_bag(bag, bag_ask(("PARENTAL", 90), ("JUMP", 90), ("PARENTAL", 90), ("LEAP", 90),
+                                       ("PARENTAL", 50), ("JUMP", 90)))
+check("one call for the whole bag", len(bag_text) == 1 and not failed)
+check("its lines number on across the puzzles, 0 to 5",
+      [l.split(" | ")[0] for l in bag_text[0].split("\n")] == ["0", "1", "2", "3", "4", "5"])
+check("a bag's text is each puzzle's own lines, numbered on",
+      bag_text[0] == "\n".join([S.prompt_text(base, S.definition_lights(base)),
+                                S.prompt_text(bag[1], S.definition_lights(bag[1]), 2),
+                                S.prompt_text(bag[2], S.definition_lights(bag[2]), 4)]))
+check("each puzzle gets its own replies and flags",
+      [r["flagged"] for _, r in res] == [[], ["16-across"], ["12-across"]]
+      and [r["checked"] for _, r in res] == [2, 2, 2])
+check("each puzzle's looked is its own", provenance.solution_detail(res[1][0])["looked"]["16-across"]["answer"] == "LEAP"
+      and provenance.solution_detail(res[2][0])["looked"]["12-across"]["sure"] == 50)
+check("each puzzle carries its share of the call's cost and the bag's size",
+      [r["cost"] for _, r in res] == [0.02, 0.02, 0.02] and res[0][1]["bag"] == {"puzzles": 3, "lights": 6})
+# Replies missing for a puzzle leave only those lights unlooked.
+res, failed = S.look_bag([copy.deepcopy(base), other("t-2")], lambda t: (json.dumps(
+    [{"id": 0, "answer": "PARENTAL", "sure": 90}, {"id": 3, "answer": "JUMP", "sure": 90}]), 0.04))
+check("a light with no reply is unlooked, the others of the bag recorded",
+      [r["checked"] for _, r in res] == [1, 1] and [r.get("unanswered") for _, r in res] == [1, 1]
+      and list(provenance.solution_detail(res[0][0])["looked"]) == ["12-across"]
+      and list(provenance.solution_detail(res[1][0])["looked"]) == ["16-across"])
+res, failed = S.look_bag([copy.deepcopy(base), other("t-2")], lambda t: (json.dumps(
+    [{"id": 2, "answer": "PARENTAL", "sure": 90}, {"id": 3, "answer": "JUMP", "sure": 90}]), 0.04))
+check("a puzzle with no reply at all is left as it was and the other recorded",
+      res[0][0] == base and res[0][1]["checked"] == 0 and res[1][1]["checked"] == 2)
+# A failed call leaves every puzzle in the bag unlooked: one failed call.
+res, failed = S.look_bag([copy.deepcopy(base), other("t-2")], boom)
+check("a failed call leaves every puzzle unlooked, says so for each, and is one failure",
+      failed is True and res[0][0] == base and all("TimeoutError" in r["failed"] and r["checked"] == 0 for _, r in res))
+check("a bag with no light to look at makes no call",
+      S.look_bag([{**copy.deepcopy(base), "numeric": True}], boom) == ([({**copy.deepcopy(base), "numeric": True}, {"id": base["id"], "checked": 0, "flagged": [], "eligible": 0})], False))
+check("a call's time grows with its lights: a puzzle's few are TIMEOUT, 41 get more",
+      S.call_timeout("a\nb\nc\nd") == S.TIMEOUT and S.call_timeout("\n".join("x" * 41)) > S.TIMEOUT
+      and S.call_timeout("\n".join("x" * 41)) == S.TIMEOUT + S.TIMEOUT_EXTRA * 31)
+
 # The reopen route accepts a flagged light, and only that.
 # The fixture's other lights have no annotation, so --which lists those as unparsed.
 def listed(p):
@@ -212,6 +262,28 @@ with tempfile.TemporaryDirectory() as tmp:
             check("no index is an error", False)
         except SystemExit as x:
             check("no index is an error, not an empty list", "no puzzle index" in str(x))
+    finally:
+        fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _read, _resolve
+        del os.environ["CT_MAIN_CHECKOUT"]
+
+# The sweep's bags: puzzles (2 lights each here) filled in newest first until a bag holds
+# `size` lights; a puzzle is never split; the last bag may be short; the count bounds them.
+with tempfile.TemporaryDirectory() as tmp:
+    os.environ["CT_MAIN_CHECKOUT"] = tmp
+    rows = [{"id": f"p-{n}", "date": f"2026-01-{n:02d}", "annotated": True, "hasSolutions": True,
+             "solutionsUnofficial": True} for n in range(1, 9)]
+    has = {"p-8", "p-7", "p-6", "p-4", "p-2"}
+    _read, _resolve = fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle
+    fetch_puzzle.read_puzzle_file = lambda path: copy.deepcopy(base) if path in has else {**copy.deepcopy(base), "numeric": True}
+    fetch_puzzle.resolve_puzzle = lambda pid: pid
+    try:
+        check("a bag is filled to its size, the next one started",
+              P.second_look_bags(2, size=4, rows=rows) == [["p-8", "p-7"], ["p-6", "p-4"]])
+        check("the count bounds the bags", P.second_look_bags(1, size=4, rows=rows) == [["p-8", "p-7"]])
+        check("ids in hand are skipped, and a short last bag is kept",
+              P.second_look_bags(3, size=4, rows=rows, skip=["p-8"]) == [["p-7", "p-6"], ["p-4", "p-2"]])
+        check("a bag may run over, never splits a puzzle", P.second_look_bags(1, size=3, rows=rows) == [["p-8", "p-7"]])
+        check("the default size is the measured one", S.BAG_LIGHTS == 41)
     finally:
         fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _read, _resolve
         del os.environ["CT_MAIN_CHECKOUT"]

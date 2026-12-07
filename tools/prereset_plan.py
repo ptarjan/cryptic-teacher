@@ -4121,12 +4121,37 @@ SECOND_LOOK_SCAN = 4000
 
 def second_look_ids(limit, rows=None, scan=SECOND_LOOK_SCAN, skip=(), index_path=INDEX):
     """Up to `limit` ids for the second look's sweep of published puzzles
-    (tools/second_look.py, puzzle_worker.sh worker_look_child): a cold solve (the
+    (tools/second_look.py, puzzle_worker.sh worker_lane_job): a cold solve (the
     index's solutionsUnofficial), answered and annotated, whose file still has a
     cryptic or double-definition light not looked at, newest first. `skip` are ids
     the caller has in hand (in flight, failed). An id whose file has no such light
     is remembered (second_look.scanned_path()) and never read again; at most `scan`
     files are read a call. No index to read is an error, not an empty list."""
+    return [pid for pid, _ in second_look_lights(limit, rows, scan, skip, index_path)]
+
+
+def second_look_bags(count, size=None, rows=None, scan=SECOND_LOOK_SCAN, skip=(), index_path=INDEX):
+    """Up to `count` bags of ids for the sweep, newest first, each filled until it
+    holds `size` lights (second_look.BAG_LIGHTS) or the candidates run out: one
+    `claude` call looks at a whole bag. The last bag may be short; a puzzle is
+    never split, so a bag may run a few lights over."""
+    import second_look
+    size = size or second_look.BAG_LIGHTS
+    bags, cur, held = [], [], 0
+    for pid, n in second_look_lights(10 ** 9, rows, scan, skip, index_path, lights=count * size):
+        cur.append(pid)
+        held += n
+        if held >= size:
+            bags.append(cur)
+            cur, held = [], 0
+    if cur:
+        bags.append(cur)
+    return bags[:count]
+
+
+def second_look_lights(limit, rows, scan, skip, index_path, lights=float("inf")):
+    """[(id, definition lights left)], at most `limit` ids and until `lights` are
+    held, for second_look_ids and second_look_bags."""
     import second_look
     from fetch_puzzle import read_puzzle_file, resolve_puzzle
     if rows is None:
@@ -4142,13 +4167,15 @@ def second_look_ids(limit, rows=None, scan=SECOND_LOOK_SCAN, skip=(), index_path
     rows = sorted((r for r in rows if r.get("annotated") and r.get("hasSolutions")
                    and r.get("solutionsUnofficial") and not r.get("numeric") and r["id"] not in skip),
                   key=lambda r: r.get("date") or "", reverse=True)
-    out, empty = [], []
+    out, empty, held = [], [], 0
     for r in rows[:scan]:
-        if len(out) >= limit:
+        if len(out) >= limit or held >= lights:
             break
         try:
-            if second_look.definition_lights(read_puzzle_file(resolve_puzzle(r["id"]))):
-                out.append(r["id"])
+            n = len(second_look.definition_lights(read_puzzle_file(resolve_puzzle(r["id"]))))
+            if n:
+                out.append((r["id"], n))
+                held += n
             else:
                 empty.append(r["id"])
         except (OSError, ValueError, KeyError, SystemExit):
@@ -4166,6 +4193,12 @@ def main():
     if "--second-look" in sys.argv:
         at = sys.argv.index("--second-look")
         # --second-look N [ID ...]: the ids after N are skipped (in flight, failed)
+        if "--bags" in sys.argv:
+            # --bags: N bags of ids, one a line, each of about BAG_LIGHTS lights
+            rest = [a for a in sys.argv[at + 2:] if a != "--bags"]
+            for bag in second_look_bags(int(sys.argv[at + 1]), skip=rest):
+                print(" ".join(bag))
+            return 0
         print(" ".join(second_look_ids(int(sys.argv[at + 1]) if at + 1 < len(sys.argv) else 20,
                                        skip=sys.argv[at + 2:])))
         return 0

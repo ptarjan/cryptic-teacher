@@ -3,6 +3,7 @@
 
     python3 tools/second_look.py ID            # the puzzle's file, as the worker left it
     python3 tools/second_look.py ID --sweep    # the same for a published puzzle (logged as the sweep's)
+    python3 tools/second_look.py ID ID ... --sweep   # a bag: one call for the lights of several puzzles
     python3 tools/second_look.py --report      # lights looked at, flagged, re-solved, changed (old -> new), off this tree's files
     python3 tools/second_look.py --switch      # the file whose existence turns the sweep on
 
@@ -25,6 +26,14 @@ Each light is second-solved once: `solutions.looked` (entry id -> {answer, sure,
 flag}, provenance.SOLUTION_DETAIL) is written into the puzzle file, which is
 where a sweep of published puzzles sees it too. A flagged light later carries
 `now`, the answer after its re-solve, so `changed` is counted off the files.
+
+The sweep asks for a bag of about BAG_LIGHTS lights drawn from several puzzles in
+one call (the clue lines just number across the puzzles; the prompt is unchanged):
+the same catches and false alarms as a puzzle a call, a third cheaper (measured
+2026-12-06, 41 a call). The replies are split back by puzzle and each puzzle is
+written and logged as if it had its own call. A reply missing for a light leaves
+only that light unlooked; a failed call leaves every puzzle in the bag unlooked.
+The live hook on a new solve stays one puzzle a call.
 
 A call that fails, is slow or comes back unparseable is logged and the puzzle
 ships as it is; the light stays unlooked. The log is one JSON line per puzzle in
@@ -56,7 +65,10 @@ from groups import entry_id, leader_of
 ROOT = Path(__file__).resolve().parent.parent
 MODEL, EFFORT = "opus", "medium"
 SURE_MAX = 70          # flagged at this much surety or less
-TIMEOUT = int(os.environ.get("CT_SECOND_LOOK_TIMEOUT") or 420)
+TIMEOUT = int(os.environ.get("CT_SECOND_LOOK_TIMEOUT") or 420)   # a call of up to TIMEOUT_LIGHTS lights
+TIMEOUT_LIGHTS = 10    # past this many lights a call gets TIMEOUT_EXTRA seconds more for each
+TIMEOUT_EXTRA = 10
+BAG_LIGHTS = 41        # the lights a sweep's bag is filled up to (prereset_plan.second_look_bags)
 
 # Verbatim from the trial (/tmp/defcheck.2/run.py SYS_BLIND).
 SYSTEM_PROMPT = """You are an expert solver of British cryptic crosswords. You get unrelated clues, each with its enumeration and a letter pattern (known letters come from crossing answers, ? is unknown). For each, find the answer that fits the pattern and that the clue truly gives. Before settling for a cryptic or double definition, try other words that fit the pattern for letter wordplay (anagram, charade, container, hidden, homophone, deletion, reversal). Letters in the pattern are very probably right.
@@ -127,10 +139,11 @@ def pattern(puzzle, entry):
     return "".join(held.get(c, "?") for c in cells(entry))
 
 
-def prompt_text(puzzle, entries):
-    """One line a clue: `n | clue (enumeration) | pattern`. Nothing else is shown."""
+def prompt_text(puzzle, entries, start=0):
+    """One line a clue: `n | clue (enumeration) | pattern`. Nothing else is shown.
+    `start` numbers the first line: a bag numbers on across its puzzles."""
     return "\n".join(f"{n} | {e['clue']['text']} ({e['clue'].get('enumeration') or e['length']}) | "
-                     f"{pattern(puzzle, e)}" for n, e in enumerate(entries))
+                     f"{pattern(puzzle, e)}" for n, e in enumerate(entries, start))
 
 
 def parse_replies(txt):
@@ -161,6 +174,12 @@ def verdict(ours, reply):
     return answer, int(sure), answer != letters(ours) or sure <= SURE_MAX
 
 
+def call_timeout(text):
+    """Seconds a call may take: TIMEOUT for a puzzle's few lights, more for a bag
+    (its answers are longer): TIMEOUT_EXTRA a light past TIMEOUT_LIGHTS."""
+    return TIMEOUT + TIMEOUT_EXTRA * max(0, text.count("\n") + 1 - TIMEOUT_LIGHTS)
+
+
 def call_claude(text):
     """(reply text, cost) from one tool-less `claude -p` in an empty directory;
     raises on any failure."""
@@ -174,44 +193,72 @@ def call_claude(text):
                             "--setting-sources", "project", "--system-prompt", SYSTEM_PROMPT,
                             "--output-format", "json"],
                            input=text, capture_output=True, text=True, cwd=cwd, env=env,
-                           timeout=TIMEOUT, check=False)
+                           timeout=call_timeout(text), check=False)
     if r.returncode:
         raise RuntimeError(f"claude exited {r.returncode}: {r.stderr[-300:]}")
     o = json.loads(r.stdout)
     return o["result"], o.get("total_cost_usd")
 
 
-def look(puzzle, ask=call_claude):
-    """(puzzle with `solutions.looked` filled for the lights answered, report).
-    `ask(text) -> (reply text, cost)` may raise: nothing is recorded then."""
-    entries = definition_lights(puzzle)
-    rep = {"id": puzzle["id"], "checked": 0, "flagged": [], "eligible": len(entries)}
-    if not entries:
-        return puzzle, rep
+def look_bag(puzzles, ask=call_claude):
+    """([(puzzle with `solutions.looked` filled for the lights answered, report)],
+    call_failed): ONE call for the lights of all `puzzles`, its replies split back
+    by puzzle. `ask(text) -> (reply text, cost)` may raise: nothing is recorded
+    then, for any puzzle of the bag. A puzzle's cost is its share of the call's."""
+    plan, parts, total = [], [], 0
+    for puzzle in puzzles:
+        entries = definition_lights(puzzle)
+        rep = {"id": puzzle["id"], "checked": 0, "flagged": [], "eligible": len(entries)}
+        plan.append((puzzle, entries, rep, total))
+        if entries:
+            parts.append(prompt_text(puzzle, entries, total))
+            total += len(entries)
+    if not total:
+        return [(puzzle, rep) for puzzle, _, rep, _ in plan], False
+    bag = sum(1 for _, entries, _, _ in plan if entries)
     try:
-        txt, rep["cost"] = ask(prompt_text(puzzle, entries))
-    except Exception as x:   # a failed, slow or garbled call never holds the puzzle
-        rep["failed"] = f"{type(x).__name__}: {str(x)[:200]}"
-        return puzzle, rep
-    got = {}
+        txt, cost = ask("\n".join(parts))
+    except Exception as x:   # a failed, slow or garbled call never holds a puzzle
+        for _, entries, rep, _ in plan:
+            if entries:
+                rep["failed"] = f"{type(x).__name__}: {str(x)[:200]}"
+        return [(puzzle, rep) for puzzle, _, rep, _ in plan], True
+    answered = {}
     for r in parse_replies(txt):
         n = r.get("id")
-        if isinstance(n, int) and 0 <= n < len(entries) and n not in got:
-            v = verdict(entries[n]["solution"], r)
+        if isinstance(n, int) and 0 <= n < total and n not in answered:
+            answered[n] = r
+    out = []
+    for puzzle, entries, rep, start in plan:
+        if not entries:
+            out.append((puzzle, rep))
+            continue
+        rep["cost"] = cost if bag == 1 or cost is None else round(cost * len(entries) / total, 6)
+        if bag > 1:
+            rep["bag"] = {"puzzles": bag, "lights": total}
+        got = {}
+        for k, entry in enumerate(entries):
+            v = verdict(entry["solution"], answered[start + k]) if start + k in answered else None
             if v:
-                got[n] = v
-    looked = dict((puzzle.get("solutions") or {}).get("looked") or {})
-    for n, (answer, sure, flag) in sorted(got.items()):
-        eid = entry_id(entries[n])
-        looked[eid] = {"answer": answer, "sure": sure, "flag": flag}
-        rep["flagged"] += [eid] if flag else []
-    rep["checked"] = len(got)
-    if len(got) < len(entries):
-        rep["unanswered"] = len(entries) - len(got)
-    if not got:
-        return puzzle, rep
-    detail = provenance.solution_detail(puzzle)
-    return provenance.with_solution_detail(puzzle, {**detail, "looked": looked}), rep
+                got[k] = v
+        looked = dict((puzzle.get("solutions") or {}).get("looked") or {})
+        for k, (answer, sure, flag) in sorted(got.items()):
+            eid = entry_id(entries[k])
+            looked[eid] = {"answer": answer, "sure": sure, "flag": flag}
+            rep["flagged"] += [eid] if flag else []
+        rep["checked"] = len(got)
+        if len(got) < len(entries):
+            rep["unanswered"] = len(entries) - len(got)
+        if got:
+            puzzle = provenance.with_solution_detail(puzzle, {**provenance.solution_detail(puzzle), "looked": looked})
+        out.append((puzzle, rep))
+    return out, False
+
+
+def look(puzzle, ask=call_claude):
+    """(puzzle with `solutions.looked` filled for the lights answered, report):
+    a bag of one. `ask(text) -> (reply text, cost)` may raise: nothing is recorded then."""
+    return look_bag([puzzle], ask)[0][0]
 
 
 def committed_puzzle(pid):
@@ -263,30 +310,50 @@ def log(rec):
     print("second_look: " + json.dumps(rec, ensure_ascii=False), file=sys.stderr)
 
 
-def second_look(pid, via="live", ask=call_claude, rep_out=None):
-    """Look at puzzle `pid`'s file in place; the flagged light ids (leader ids)
-    the caller may reopen. A published puzzle's are none: its look and flags
-    are recorded and its answers stay (see published()). `rep_out`, a dict,
-    gets the report (checked, failed, ...) for a caller that must tell a call
-    that failed from one with nothing flagged."""
+def second_look_bag(pids, via="live", ask=call_claude, reps_out=None):
+    """Look at the files of puzzles `pids` in place with ONE call: ({id: the
+    flagged light ids (leader ids) the caller may reopen}, whether the call
+    failed). A published puzzle's are none: its look and flags are recorded and
+    its answers stay (see published()). `reps_out`, a dict, gets each puzzle's
+    report (checked, failed, ...) for a caller that must tell a call that failed
+    from one with nothing flagged."""
     from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
-    path = resolve_puzzle(pid)
-    puzzle = read_puzzle_file(path)
-    out, changed = settle(puzzle)
-    out, rep = look(out, ask)
-    rep.update(via=via, changed=changed)
-    if rep["flagged"] and published(pid):
-        rep.update(published=True, held=rep["flagged"], flagged=[])
-    if out is not puzzle:
+    loaded, reps = [], {}
+    for pid in pids:
         try:
-            write_puzzle_file(path, out)
-        except Exception as x:   # refused write: the puzzle ships as it was
-            rep.update(failed=f"write: {str(x)[:200]}", flagged=[], checked=0)
-    if rep["checked"] or changed or rep.get("failed") or via == "sweep":
-        log(rep)
+            path = resolve_puzzle(pid)
+            puzzle = read_puzzle_file(path)
+        except (Exception, SystemExit) as x:   # one unreadable puzzle never holds the bag
+            reps[pid] = {"id": pid, "checked": 0, "flagged": [], "failed": f"read: {type(x).__name__}: {str(x)[:200]}"}
+            continue
+        loaded.append((pid, path, puzzle) + settle(puzzle))
+    results, call_failed = look_bag([settled for _, _, _, settled, _ in loaded], ask)
+    for (pid, path, puzzle, _, changed), (out, rep) in zip(loaded, results):
+        rep.update(via=via, changed=changed)
+        if rep["flagged"] and published(pid):
+            rep.update(published=True, held=rep["flagged"], flagged=[])
+        if out is not puzzle:
+            try:
+                write_puzzle_file(path, out)
+            except Exception as x:   # refused write: the puzzle ships as it was
+                rep.update(failed=f"write: {str(x)[:200]}", flagged=[], checked=0)
+        reps[pid] = rep
+    for rep in reps.values():
+        if rep["checked"] or rep.get("changed") or rep.get("failed") or via == "sweep":
+            log(rep)
+    if reps_out is not None:
+        reps_out.update(reps)
+    return {pid: reps[pid]["flagged"] for pid in pids}, call_failed
+
+
+def second_look(pid, via="live", ask=call_claude, rep_out=None):
+    """Look at puzzle `pid`'s file in place (a bag of one); its flagged light
+    ids. `rep_out`, a dict, gets the report."""
+    reps = {}
+    flagged, _ = second_look_bag([pid], via, ask, reps)
     if rep_out is not None:
-        rep_out.update(rep)
-    return rep["flagged"]
+        rep_out.update(reps[pid])
+    return flagged[pid]
 
 
 def report(root=None):
@@ -325,20 +392,23 @@ def main(argv):
     if argv[:1] == ["--switch"]:
         print(switch_path())
         return 0
-    if len(argv) not in (1, 2) or (len(argv) == 2 and argv[1] != "--sweep"):
+    sweep = "--sweep" in argv
+    pids = [a for a in argv if a != "--sweep"]
+    if not pids or any(a.startswith("-") for a in pids) or (len(pids) > 1 and not sweep):
         print(__doc__)
         return 2
-    rep = {}
+    reps, flagged, call_failed = {}, {}, False
     try:
-        flagged = second_look(argv[0], via="sweep" if argv[1:] else "live", rep_out=rep)
-    except Exception as x:   # whatever goes wrong here, the puzzle ships
-        print(f"second_look: {argv[0]}: {type(x).__name__}: {x}", file=sys.stderr)
-        flagged, rep = [], {"failed": f"{type(x).__name__}: {x}"}
-    print("flagged: " + " ".join(flagged))
-    # The sweep's caller (puzzle_worker.sh worker_look_child) must know a call that
-    # failed (a spent window, a timeout) from one that answered: 3. The live hook
-    # always ships the puzzle, so it stays 0.
-    return 3 if argv[1:] and rep.get("failed") else 0
+        flagged, call_failed = second_look_bag(pids, via="sweep" if sweep else "live", reps_out=reps)
+    except Exception as x:   # whatever goes wrong here, the puzzles ship
+        print(f"second_look: {' '.join(pids)}: {type(x).__name__}: {x}", file=sys.stderr)
+        call_failed = True
+    print("flagged: " + " ".join(i for p in pids for i in flagged.get(p, [])))
+    # The sweep's caller (puzzle_worker.sh worker_lane_job) must know a call that
+    # failed (a spent window, a timeout) from one that answered: 3, once for the
+    # whole bag. The live hook always ships the puzzle, so it stays 0.
+    one_failed = len(pids) == 1 and any(r.get("failed") for r in reps.values())
+    return 3 if sweep and (call_failed or one_failed) else 0
 
 
 if __name__ == "__main__":

@@ -1383,6 +1383,10 @@ ledger_tick() {
 # (worker_resolve_flagged). Its state is files in $LOOK_DIR (.run pid, .done, .fail),
 # so a re-exec adopts the jobs in flight with nothing carried. Looks are committed
 # LOOK_BATCH at a time (worker_commit_looks: one commit, one push).
+# A look job is a BAG: about 41 lights of several published puzzles, one `claude` call
+# (the picker's --bags; one marker set a puzzle, all with the job's pid, so the picker
+# never hands a puzzle out twice and look_live counts the bag once). A failed call is
+# one failure for the three-failures rest, however many puzzles were in the bag.
 LOOK_DIR="$RUNS/look"
 mkdir -p "$LOOK_DIR"
 [ -n "$REEXEC_STATE" ] || rm -f "$LOOK_DIR"/*   # a re-exec adopts its jobs; a start has none
@@ -1398,13 +1402,19 @@ LOOK_LOOKED=0        # puzzles committed this burn
 look_rest() { LOOK_PAUSE_US=$(( ${EPOCHREALTIME/[.,]/} + $1 * 1000000 )); }
 # Running jobs: a .run file holds the pid of its child (empty just after the launch).
 # A pid that is gone without the job ending (killed) is a failure.
+# A bag job holds one .run a puzzle, all with its one pid: it counts once. An old-style
+# job (one puzzle, one pid) is the same case, which is how a re-exec adopts either.
 look_live() {
   local f p n=0
+  local -A seen=()
   for f in "$LOOK_DIR"/*.run; do
     [ -e "$f" ] || continue
     p=$(cat "$f" 2>/dev/null)
-    if [ -z "$p" ] || { kill -0 "$p" 2>/dev/null && [[ "$(ps -o stat= -p "$p" 2>/dev/null)" != Z* ]]; }; then
-      n=$((n + 1))
+    if [ -z "$p" ]; then
+      n=$((n + 1))   # just launched, its pid not yet written
+    elif kill -0 "$p" 2>/dev/null && [[ "$(ps -o stat= -p "$p" 2>/dev/null)" != Z* ]]; then
+      [ -n "${seen[$p]:-}" ] || n=$((n + 1))
+      seen[$p]=1
     else
       echo 1 >"${f%.run}.fail"
       rm -f "$f"
@@ -1445,10 +1455,11 @@ look_may_launch() {
   past_deadline && return 1
   pool_pressed && return 1
   # Calls failing: three failed in 10 min is a spent window or a dead login. Rest, and let
-  # those puzzles be picked again after.
+  # those puzzles be picked again after. A failed bag is ONE failed call: its first
+  # puzzle's .fail holds `3`, the others' `3b` (not counted, but cleared with it).
   if [ "$(find "$LOOK_DIR" -name '*.fail' -mmin -10 -exec grep -l '^3$' {} + 2>/dev/null | wc -l)" -ge 3 ]; then
     echo "second look: three calls failed in 10 min (a spent window?): resting 15 min"
-    find "$LOOK_DIR" -name '*.fail' -exec grep -l '^3$' {} + 2>/dev/null | xargs -r rm -f
+    find "$LOOK_DIR" -name '*.fail' -exec grep -l '^3' {} + 2>/dev/null | xargs -r rm -f
     look_rest 900
     return 1
   fi
@@ -1472,12 +1483,15 @@ look_refill() {
   fi
   if [ ${#LOOK_QUEUE[@]} -eq 0 ]; then
     # shellcheck disable=SC2086  # ids, one word each
-    if ! picked=$(python3 tools/prereset_plan.py --second-look 12 $marked); then
+    # One bag a line, about 41 lights of several puzzles: one job, one call.
+    if ! picked=$(python3 tools/prereset_plan.py --second-look "$LOOK_WIDTH" --bags $marked); then
       alert "$WORKER_JOB: the second look's picker failed (its message is in the log above), so the lane rests an hour. Most likely there is no puzzles/index.json in this tree."
       look_rest 3600
       return 1
     fi
-    for id in $picked; do LOOK_QUEUE+=("look:$id"); done
+    while read -r bag; do
+      [ -z "$bag" ] || LOOK_QUEUE+=("look:${bag// /,}")
+    done <<<"$picked"
   fi
   [ ${#LOOK_QUEUE[@]} -gt 0 ] && return 0
   echo "second look: nothing left to look at or solve again; the lane rests an hour"
@@ -1487,7 +1501,7 @@ look_refill() {
 # One round of the lane, from run_pool's loop: commit what is done, then top up.
 look_tick() {
   [ "$DRY_RUN" = 1 ] && return 0
-  local job
+  local job ids id
   look_flush
   [ -n "$LOOK_SWITCH" ] || LOOK_SWITCH=$(python3 tools/second_look.py --switch 2>/dev/null) || LOOK_SWITCH=""
   [ -n "$LOOK_SWITCH" ] && [ -e "$LOOK_SWITCH" ] || return 0
@@ -1495,8 +1509,9 @@ look_tick() {
     [ ${#LOOK_QUEUE[@]} -gt 0 ] || look_refill || break
     job=${LOOK_QUEUE[0]}
     LOOK_QUEUE=("${LOOK_QUEUE[@]:1}")
-    : >"$LOOK_DIR/${job#*:}.run"
-    ( worker_lane_job "${job#*:}" "${job%%:*}" "$LOOK_DIR" ) &
+    ids=${job#*:}   # a bag's puzzle ids, comma-separated; a re-solve's one id (a marker each)
+    for id in ${ids//,/ }; do : >"$LOOK_DIR/$id.run"; done
+    ( worker_lane_job "$ids" "${job%%:*}" "$LOOK_DIR" ) &   # it writes its pid into each .run
   done
 }
 # The burn is ending: the jobs in flight finish, their looks are committed. Before
