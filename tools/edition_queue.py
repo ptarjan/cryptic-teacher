@@ -4050,15 +4050,24 @@ def overruns_save(store, path=None):
         pass
 
 
-def scan_share(ceiling, reads_due, pair=None, reread=None, ready_first=0):
+def scan_share(ceiling, reads_due, pair=None, reread=None, ready_first=0, serving=0):
     """The most scans at once while reads are due; None when no read waits (scans keep their whole pool).
     Unmeasured (`pair` None: scan_pair_rate of all decades, `reread`: reread_rate): a third of the unit ceiling, at least 1.
     Measured: the ceiling in proportion to a never-scanned page's new files per unit-hour (scan plus read) and the
     waiting rereads', at least 1 and at most what leaves the reads their measured share of the time (the pair's
     read_fraction, at least 1 slot). While more scanned pages wait for their first read, or for a hint-redo one
-    (`ready_first`), than there are slots, scans hold no more than the unmeasured third: those reads need no scan. 12-04 20:03-21:05 UTC: scans held to a third while never-read reads ran out (3.0 against 0.8)."""
+    (`ready_first`), than there are slots, scans hold no more than the unmeasured third: those reads need no scan. 12-04 20:03-21:05 UTC: scans held to a third while never-read reads ran out (3.0 against 0.8).
+    While more scans of editions printing a missing solution wait (`serving`) than there are slots, scans hold at least half:
+    such a scan pays in the puzzle of ANOTHER edition (its answers-linked reread), which the pair's own new files leave out.
+    12-07: 1,700 fetched FT solution pages waited behind 2 scan slots of 8, the scans and their rereads giving ~20 puzzles
+    their whole answers per unit-hour and the Times solution-grid rereads in the other slots ~6."""
     if not reads_due:
         return None
+    return max(_scan_share(ceiling, pair, reread, ready_first), ceiling // 2 if serving > ceiling else 0)
+
+
+def _scan_share(ceiling, pair, reread, ready_first):
+    """scan_share with reads due, before the scans that serve a missing solution."""
     if pair is None or reread is None:
         return max(1, ceiling // 3)
     rate, read_fraction = pair
@@ -5702,7 +5711,10 @@ class _SlotBalancer:
             tf_ready > 0 or (not tf_pending and any(k not in self.tried and not self.waits(u) for u, k in self.read_cands)))
         ready_first = sum(1 for u, k in self.read_cands if (u.get("reason") == "never read" or (u["paper"], u["rel"]) in _REDO)
                           and k not in self.tried and k not in self.busy and not self.waits(u)) if reads_due else 0
-        share = scan_share(mem_gate.unit_ceiling(), reads_due, CLASS_YIELD.scan_value(), CLASS_YIELD.reread_rate(), ready_first)
+        share = scan_share(mem_gate.unit_ceiling(), reads_due, CLASS_YIELD.scan_value(), CLASS_YIELD.reread_rate(), ready_first,
+                           sum(1 for us in self.scan_keys[2] for u in us if u.get("serves") and not stale_rescan(u)
+                               and key_of(u) not in self.tried and key_of(u) not in self.busy
+                               and (u["paper"], u["rel"]) not in self.scanned) if reads_due else 0)
         if self.free.get("scan", 0) > 0 and share is not None:
             live = sum(1 for _, (v, _) in self.units_running() if v["kind"] == "scan")
             if live + self.free["scan"] > share:
