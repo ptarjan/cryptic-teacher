@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-08",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ETHNARCH",
    "1-down": "EGOIST",
@@ -46,8 +46,18 @@
    "24-across": "PUFFIN",
    "25-across": "WOODLARK",
    "27-across": "ANODYNES"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "DODGER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,40 @@
     "text": "Does he rule the roost ? The ranch perhaps",
     "enumeration": "8"
    },
-   "solution": "ETHNARCH"
+   "solution": "ETHNARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he rule the roost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 35,
+       "note": "perhaps suggests one possibility among several, so the letters may stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The ranch",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a man is in charge at home, or maybe of a cattle farm.",
+     "definitionFit": "This is a governor of a people or province, so he is certainly in charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ranch"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +118,34 @@
     "text": "Patterne provides his pattern",
     "enumeration": "6"
    },
-   "solution": "EGOIST"
+   "solution": "EGOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patterne provides his pattern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Patterne provides his pattern",
+       "at": 0,
+       "note": "Sir Willoughby Patterne is the self-centred hero of a Meredith novel, whose title says what type of man he is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Meredith's novel The Egoist has Sir Willoughby Patterne as the very model of self-absorption."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Patterne"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +159,42 @@
     "text": "Take notice about the French",
     "enumeration": "6"
    },
-   "solution": "HEELED"
+   "solution": "HEELED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take notice",
+       "at": 0,
+       "gives": "HEED",
+       "note": "to heed something is to take notice of it"
+      },
+      {
+       "words": "the French",
+       "at": 18,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to pay attention where people from France are concerned.",
+     "walkthrough": "No word defines the answer: 'about' wraps the first part round the second, and that is the whole clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +208,47 @@
     "text": "Everything therefore slightly mixed",
     "enumeration": "7"
    },
-   "solution": "ALLEGRO"
+   "solution": "ALLEGRO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Everything",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all means everything"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "slightly mixed",
+         "at": 21,
+         "note": "mixed means jumbled, and slightly says only a little of the order changes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "therefore",
+         "at": 11,
+         "gives": "ERGO",
+         "note": "ergo is Latin for therefore"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As a result, the whole lot is in a bit of a muddle.",
+     "walkthrough": "No word defines the answer. 'slightly mixed' changes ERGO to EGRO by swapping two letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +262,33 @@
     "text": "If you want the right time consult him",
     "enumeration": "12"
    },
-   "solution": "CHRONOLOGIST"
+   "solution": "CHRONOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you want the right time consult him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If you want the right time consult him",
+       "at": 0,
+       "note": "the time wanted is not shown on a clock: he is an expert in dating the events of the past"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is a scholar who fixes the correct dates of historical events."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,6 +301,61 @@
    "clue": {
     "text": "Mountain cat upset about company",
     "enumeration": "6"
+   },
+   "solution": "SCOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 13,
+         "note": "something upset is thrown into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 9,
+         "gives": "PUSS",
+         "note": "puss is a familiar name for a cat"
+        }
+       ]
+      },
+      {
+       "words": "company",
+       "at": 25,
+       "gives": "CO",
+       "note": "Co is the business abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild feline of the hills is distressed by the visitors it has.",
+     "walkthrough": "'Mountain cat' looks like one animal, but the mountain stands alone. 'upset' turns PUSS into SPUS, which goes 'about' CO.",
+     "definitionFit": "Mount Scopus is a height overlooking Jerusalem, home of the Hebrew University."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cat"
+    }
    }
   },
   {
@@ -144,7 +370,34 @@
     "text": "She brings the answer to a burning question",
     "enumeration": "7"
    },
-   "solution": "COLLIER"
+   "solution": "COLLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She brings the answer to a burning question",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She brings the answer to a burning question",
+       "at": 0,
+       "note": "she is a ship, and what she brings is literally for burning"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ships are called she, and this one carries coal, which settles the matter of what to burn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "burning"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +411,34 @@
     "text": "They once were a revolting lot",
     "enumeration": "8"
    },
-   "solution": "PEASANTS"
+   "solution": "PEASANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They once were a revolting lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They once were a revolting lot",
+       "at": 0,
+       "note": "revolting here means rising in rebellion, as English country people did in 1381"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Poor farm workers rose against the poll tax in England's revolt of 1381."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolting"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +458,34 @@
      }
     ]
    },
-   "solution": "SEAHORSE"
+   "solution": "SEAHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to back in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to back in the main",
+       "at": 0,
+       "note": "the main is the ocean, and backing is what a punter does at a racecourse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Punters back a racing animal, and the main is an old word for ocean, where this fish swims."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +499,34 @@
     "text": "The bowlers' boss ?",
     "enumeration": "8"
    },
-   "solution": "OVERLORD"
+   "solution": "OVERLORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bowlers' boss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bowlers' boss",
+       "at": 0,
+       "note": "bowlers in cricket deliver six balls at a time, and the boss is an aristocratic master of that set"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A supreme ruler is the boss, and cricket bowlers bowl in overs, so theirs would be lord of the over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowlers'"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +540,34 @@
     "text": "Beastly material",
     "enumeration": "6"
    },
-   "solution": "ALPACA"
+   "solution": "ALPACA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beastly material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beastly material",
+       "at": 0,
+       "note": "not nasty stuff but cloth that comes from, and shares its name with, a beast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The woollen cloth is named after the South American llama-like animal that grows it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beastly"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +591,61 @@
      }
     ]
    },
-   "solution": "DARBYANDJOAN"
+   "solution": "DARBYANDJOAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coupled",
+      "at": 35,
+      "note": "read as paired off in a couple, where the solution names the pair"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "DARBY",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 8,
+         "note": "sound tells you to go by what is heard, not by the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A 'racy",
+         "at": 0,
+         "gives": "DERBY",
+         "note": "to do with a race: the Derby is the famous English horse race, pronounced with an 'ar'"
+        }
+       ]
+      },
+      {
+       "words": "and",
+       "at": 14,
+       "gives": "AND",
+       "note": "taken as written"
+      },
+      {
+       "words": "mythical pontiff",
+       "at": 18,
+       "gives": "JOAN",
+       "note": "Pope Joan is the legendary female pope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A risqué noise and a legendary pope get together.",
+     "definitionFit": "The names are the proverbial devoted old husband and wife, a pair joined for life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "'racy"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +665,60 @@
      }
     ]
    },
-   "solution": "STENGUN"
+   "solution": "STENGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn the nets to a weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "to here means up against, so one part is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something round is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the nets",
+         "at": 5,
+         "gives": "NETS",
+         "note": "taken as written, without the article"
+        }
+       ]
+      },
+      {
+       "words": "a weapon",
+       "at": 17,
+       "gives": "GUN",
+       "note": "a gun is a weapon that fires bullets"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is told to convert netting into armaments.",
+     "definitionFit": "The Sten was a light British submachine-gun of the Second World War, so the turning does yield a weapon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +732,33 @@
     "text": "That'll shake 'em, as the musician said",
     "enumeration": "7"
    },
-   "solution": "AGITATO"
+   "solution": "AGITATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That'll shake 'em, as the musician said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That'll shake 'em, as the musician said",
+       "at": 0,
+       "note": "a musician's written instruction, in Italian, that tells players to sound shaken up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the Italian score marking for a restless, hurried manner, literally 'shaken'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shake"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +772,31 @@
     "text": "Local boaster (anag.)",
     "enumeration": "12"
    },
-   "solution": "COLLABORATES"
+   "solution": "COLLABORATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 14,
+       "note": "short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Local boaster",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Local"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +810,34 @@
     "text": "Fought to extinction, as it were",
     "enumeration": "8"
    },
-   "solution": "SCRAPPED"
+   "solution": "SCRAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fought to extinction, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fought to extinction, as it were",
+       "at": 0,
+       "note": "one verb covers both having a brawl and doing away with something for good"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A scrap is a fight, and to throw something out as useless is to end its existence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "extinction"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +857,34 @@
      }
     ]
    },
-   "solution": "SPOONFED"
+   "solution": "SPOONFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nourished like, some poor fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nourished like, some poor fish",
+       "at": 0,
+       "note": "one way to nourish a helpless baby uses a utensil whose name is also an angler's shiny lure"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Babies are given food this way, and a fish caught on a spoon lure gets the same treatment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +904,41 @@
      }
     ]
    },
-   "solution": "COPPERGLANCE"
+   "solution": "COPPERGLANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the policeman",
+       "at": 26,
+       "gives": "COPPER",
+       "note": "copper is British slang for a police officer"
+      },
+      {
+       "words": "look",
+       "at": 40,
+       "gives": "GLANCE",
+       "note": "a glance is a quick look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of metal catches an officer's eye.",
+     "definitionFit": "It is the mineral chalcocite, a shiny ore of a metal, loosely called the metal itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +952,48 @@
     "text": "A sort of hatchet turns up belonging to me",
     "enumeration": "7"
    },
-   "solution": "EXAMINE"
+   "solution": "EXAMINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 18,
+         "note": "in a down entry, turning upwards means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A sort of hatchet",
+         "at": 0,
+         "gives": "AXE",
+         "note": "an axe is a chopping tool like a hatchet"
+        }
+       ]
+      },
+      {
+       "words": "belonging to me",
+       "at": 27,
+       "gives": "MINE",
+       "note": "mine means belonging to me"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost chopper of the speaker's has been found.",
+     "walkthrough": "No word here defines the answer: 'turns up' suits a down entry, and the wordplay is the whole clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1007,33 @@
     "text": "That cane of Pope's",
     "enumeration": "7"
    },
-   "solution": "CLOUDED"
+   "solution": "CLOUDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That cane of Pope's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That cane of Pope's",
+       "at": 0,
+       "note": "Alexander Pope's The Rape of the Lock praises Sir Plume's 'nice conduct' of a cane, with one adjective before it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Rape of the Lock, Sir Plume's walking stick has this adjective, meaning mottled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pope's"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1047,40 @@
     "text": "One can recognize a knight in a wag",
     "enumeration": "6"
    },
-   "solution": "GAWAIN"
+   "solution": "GAWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a knight",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One can recognize",
+       "at": 0,
+       "note": "it says something can be made out here, inviting you to look at the letters afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a wag",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joker can be seen to have a noble title.",
+     "walkthrough": "The definition sits mid-clue, between the hint 'One can recognize' and the letters INAWAG to be rearranged.",
+     "definitionFit": "Sir Gawain was King Arthur's nephew and a member of the Round Table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1094,42 @@
     "text": "What tree-covering's willin' ?",
     "enumeration": "6"
    },
-   "solution": "BARKIS"
+   "solution": "BARKIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "willin'",
+      "at": 21,
+      "note": "a catchphrase word standing for the Dickens character who sends it as his message"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tree-covering",
+       "at": 5,
+       "gives": "BARK",
+       "note": "bark is the outer layer of a tree"
+      },
+      {
+       "words": "'s",
+       "at": 18,
+       "gives": "IS",
+       "note": "short for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks which coating for a trunk is ready to oblige.",
+     "definitionFit": "In David Copperfield the carrier proposes marriage with the message that he 'is willin''."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "willin'"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1143,32 @@
     "text": "\" A scroll of crystal blazoning the name of\" (Shelley)",
     "enumeration": "7"
    },
-   "solution": "ADONAIS"
+   "solution": "ADONAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scroll of crystal blazoning the name of",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A scroll of crystal blazoning the name of",
+       "at": 2,
+       "note": "a line from Shelley's elegy for Keats; the next words give the name he used for the dead poet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shelley's 1821 elegy for Keats completes this line with the poetic name he gave his friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1182,42 @@
     "text": "A beloved of Zeus in the play",
     "enumeration": "7"
    },
-   "solution": "DIORAMA"
+   "solution": "DIORAMA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means within, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the play",
+       "at": 21,
+       "gives": "DRAMA",
+       "note": "a drama is a play for the stage"
+      },
+      {
+       "words": "A beloved of Zeus",
+       "at": 0,
+       "gives": "IO",
+       "note": "Io is the priestess Zeus loved and turned into a heifer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the god's lovers appears as a character on stage.",
+     "walkthrough": "No word here defines the answer: 'in' places one part inside the other and that is the whole clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1231,34 @@
     "text": "Not an avian blow-out, just the reverse",
     "enumeration": "6"
    },
-   "solution": "PUFFIN"
+   "solution": "PUFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an avian blow-out, just the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not an avian blow-out, just the reverse",
+       "at": 0,
+       "note": "the avian is a bird whose name, split in two, would describe blowing the opposite way from out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The seabird's name splits into puff and in, the opposite of a blow-out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow-out"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1272,34 @@
     "text": "Does the bird offer a succinct description of Bottom's goings-on ?",
     "enumeration": "8"
    },
-   "solution": "WOODLARK"
+   "solution": "WOODLARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the bird offer a succinct description of Bottom's goings-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the bird offer a succinct description of Bottom's goings-on",
+       "at": 0,
+       "note": "Bottom is the weaver in A Midsummer Night's Dream, whose escapades happen among trees; a songbird's name sums them up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The songbird's name splits into a frolic among trees, which is what Shakespeare's weaver has."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bottom's"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1313,33 @@
     "text": "Artful as Dawkins",
     "enumeration": "6"
    },
-   "solution": "DODGER"
+   "solution": "DODGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artful as Dawkins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artful as Dawkins",
+       "at": 0,
+       "note": "Jack Dawkins is the young pickpocket in Dickens's Oliver Twist, and Artful is half of his nickname"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jack Dawkins, the pickpocket in Oliver Twist, is nicknamed with Artful plus this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Artful"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1353,40 @@
     "text": "Days none may find solace in",
     "enumeration": "8"
    },
-   "solution": "ANODYNES"
+   "solution": "ANODYNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "find solace in",
+      "at": 14,
+      "note": "read as things to find solace in, so the phrase does a plural noun's job"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 10,
+       "note": "may suggests a possible outcome, so the letters could be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Days none",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are grim days that offer comfort to nobody.",
+     "definitionFit": "Painkillers and other soothing things are what people turn to for comfort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
