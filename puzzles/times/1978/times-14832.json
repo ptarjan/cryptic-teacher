@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 15-across, 16-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "2-down": "LORENZO",
    "3-down": "PANTALOON",
@@ -44,8 +44,23 @@
    "26-across": "GALLING",
    "27-across": "ENSUE",
    "28-across": "ENTRECHAT"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "WICKS",
+    "sure": 88,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "WOLFWHISTLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,6 +79,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WILLPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "determination",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "depend on",
+       "at": 29,
+       "note": "to depend is literally to hang from, so one part is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shall",
+       "at": 0,
+       "gives": "WILL",
+       "note": "shall and will both form the future tense"
+      },
+      {
+       "words": "electricity, oil, coal",
+       "at": 6,
+       "gives": "POWER",
+       "note": "all three are sources of power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An energy planner wonders whether fuel supplies will come down to sheer resolve.",
+     "definitionFit": "Both name the strength of mind that keeps a person to a purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shall"
+    }
    }
   },
   {
@@ -77,6 +135,30 @@
    "clue": {
     "text": "Hamlet's lit up",
     "enumeration": "5"
+   },
+   "solution": "WICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet's",
+      "at": 0,
+      "meaning": "an old word for a small village, surviving in place names, with the 's added"
+     },
+     {
+      "text": "lit up",
+      "at": 9,
+      "meaning": "things that are set alight, in candles or lamps"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hamlet' is a village rather than the prince, and the second half points to what gets lit.",
+     "definitionFit": "A wick is an old word for a village, and candles have wicks that are lit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hamlet's"
+    }
    }
   },
   {
@@ -88,10 +170,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "DEL in Italy",
+    "text": "DHL in Italy",
     "enumeration": "7"
    },
-   "solution": "LORENZO"
+   "solution": "LORENZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "DHL in Italy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "DHL in Italy",
+       "at": 0,
+       "note": "the initials are those of the novelist D. H. Lawrence, whose surname is to be turned into the matching Italian first name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the Italian form of Lawrence, and the novelist D. H. Lawrence was called it by friends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "DHL"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,10 +210,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Oi character on the world stage",
+    "text": "Old character on the world stage",
     "enumeration": "9"
    },
-   "solution": "PANTALOON"
+   "solution": "PANTALOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old character on the world stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old character on the world stage",
+       "at": 0,
+       "note": "in As You Like It all the world's a stage, and one of the seven ages of man is this lean, slippered old figure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran statesman is still active in international affairs.",
+     "definitionFit": "Jaques's speech 'All the world's a stage' gives the sixth age to the lean and slippered pantaloon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,6 +259,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WOLFWHISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Grandma's \" call to Red Riding Hood?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Grandma's \" call to Red Riding Hood?",
+       "at": 0,
+       "note": "the inverted commas hint that Grandma is an impostor; think who is in her bed and how such a male might call to a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The beast disguised as Grandma would greet a pretty girl with this admiring two-note sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -138,7 +301,46 @@
     "text": "Family a shade unkind",
     "enumeration": "3"
    },
-   "solution": "RED"
+   "solution": "RED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shade",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unkind",
+       "at": 15,
+       "note": "read as 'un-kind': the prefix un- takes away the rest of its own word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "KINDRED",
+       "note": "kindred means family, one's relatives"
+      },
+      {
+       "gives": "KIND"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The relatives are slightly nasty.",
+     "definitionFit": "The colour is one example of a shade or hue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shade"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +354,48 @@
     "text": "Lose Penny at Wembley, the little charmer",
     "enumeration": "5"
    },
-   "solution": "CUTIE"
+   "solution": "CUTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the little charmer",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Lose",
+       "at": 0,
+       "note": "losing something means it is taken away from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at Wembley",
+       "at": 11,
+       "gives": "CUPTIE",
+       "note": "a cup tie is a knockout football match; Wembley is the London stadium that stages the final"
+      },
+      {
+       "words": "Penny",
+       "at": 5,
+       "gives": "P",
+       "note": "P is the abbreviation for a penny in British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give a charming girl called Penny the slip at the stadium.",
+     "definitionFit": "An informal, affectionate word for a small and appealing person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Penny"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,6 +408,42 @@
    "clue": {
     "text": "The motor's died, old bean",
     "enumeration": "5"
+   },
+   "solution": "CAROB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old bean",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The motor's",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a motor is a car"
+      },
+      {
+       "words": "died",
+       "at": 12,
+       "gives": "OB",
+       "note": "ob. is short for the Latin obiit, 'died', seen beside dates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plummy chap tells a friend that the engine has cut out.",
+     "walkthrough": "'Old bean' is dated upper-class British slang for 'my friend' in the surface.",
+     "definitionFit": "The Mediterranean tree's edible pod, also called locust bean, has been eaten since ancient times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bean"
+    }
    }
   },
   {
@@ -179,7 +458,60 @@
     "text": "Somewhat peppery seaman embraced by a Scot gone berserk",
     "enumeration": "7"
    },
-   "solution": "TABASCO"
+   "solution": "TABASCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhat peppery",
+      "at": 0,
+      "note": "an adjective in the clue, standing for something with that taste"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 24,
+       "note": "being embraced means being held within other letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gone berserk",
+         "at": 43,
+         "note": "berserk means wildly out of control, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a Scot",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "seaman",
+       "at": 17,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rather irritable sailor is hugged by a wild man from Scotland.",
+     "walkthrough": "'gone berserk' makes TASCO from A SCOT, and 'embraced by' puts AB inside it.",
+     "definitionFit": "The hot sauce is made from chilli peppers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "peppery"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +525,47 @@
     "text": "Asian bird friend forever!",
     "enumeration": "9"
    },
-   "solution": "ETERNALLY"
+   "solution": "ETERNALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forever!",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Asian",
+       "at": 0,
+       "gives": "E",
+       "note": "E stands for Eastern, and Asia is the East"
+      },
+      {
+       "words": "bird",
+       "at": 6,
+       "gives": "TERN",
+       "note": "a tern is a seabird"
+      },
+      {
+       "words": "friend",
+       "at": 11,
+       "gives": "ALLY",
+       "note": "an ally is a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pledges lasting loyalty to a bird from the East.",
+     "definitionFit": "Both mean for all time, without end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Asian"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,6 +578,60 @@
    "clue": {
     "text": "Painter and orange-seller endlessly battle",
     "enumeration": "7"
+   },
+   "solution": "CORONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 26,
+       "note": "without an end, so the final letter goes from each name it covers"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Painter",
+         "at": 0,
+         "gives": "COROT",
+         "note": "Corot was a French landscape painter"
+        },
+        {
+         "words": "orange-seller",
+         "at": 12,
+         "gives": "NELL",
+         "note": "Nell Gwyn sold oranges in a London theatre before becoming Charles II's mistress"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist and a fruit vendor never stop fighting.",
+     "walkthrough": "'endlessly' works on both names, so each loses its last letter.",
+     "definitionFit": "The Royal Navy lost a 1914 sea fight of this name off the coast of Chile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "battle"
+    }
    }
   },
   {
@@ -220,7 +646,34 @@
     "text": "Last to buy such goods ? On the contrary",
     "enumeration": "7"
    },
-   "solution": "DURABLE"
+   "solution": "DURABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last to buy such goods ? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Last to buy such goods ? On the contrary",
+       "at": 0,
+       "note": "turn the opening round: such goods are ones you buy to last"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goods of this sort are bought to last, which is the clue's first three words turned round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Last"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +687,34 @@
     "text": "Present-day stocking stocker",
     "enumeration": "5"
    },
-   "solution": "SANTA"
+   "solution": "SANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present-day stocking stocker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Present-day stocking stocker",
+       "at": 0,
+       "note": "the day for presents is Christmas, and the stockings are the ones hung up to be filled"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Father Christmas fills children's stockings on the day presents are given."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Present-day"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,6 +733,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WASHBASIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleanse a degree of wickedness herein",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cleanse",
+       "at": 0,
+       "gives": "WASH",
+       "note": "to cleanse something is to wash it"
+      },
+      {
+       "words": "a degree",
+       "at": 8,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts degree"
+      },
+      {
+       "words": "wickedness",
+       "at": 20,
+       "gives": "SIN",
+       "note": "wickedness is sin"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A place to rinse away some of one's guilt.",
+     "definitionFit": "It is the bathroom fixture in which dirt, or figuratively guilt, is cleaned off the hands."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -264,7 +786,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Therein Moore's memories hour",
+    "text": "Therein Moore's memoried hour",
     "enumeration": "6,5",
     "separators": [
      {
@@ -273,7 +795,34 @@
      }
     ]
    },
-   "solution": "STILLYNIGHT"
+   "solution": "STILLYNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Therein Moore's memoried hour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Therein Moore's memoried hour",
+       "at": 0,
+       "note": "the Irish poet Thomas Moore wrote of fond memory bringing the light of other days, at a time named in his first line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet looks back on one time he cannot forget.",
+     "definitionFit": "Thomas Moore's poem begins 'Oft in the stilly night', when fond memory visits him."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Moore's"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +836,35 @@
     "text": "Call of the Low Countries ?",
     "enumeration": "3"
    },
-   "solution": "MOO"
+   "solution": "MOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call of the Low Countries ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call of the Low Countries ?",
+       "at": 0,
+       "note": "to low is to make the noise cattle make, so the countries suggest pasture land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Netherlands and Belgium exert their pull on a traveller.",
+     "definitionFit": "Cattle low, so their call is the sound heard across the fields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Low"
+    }
+   }
   },
   {
    "number": 14,
@@ -298,7 +875,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "When the wild game I'd 'ed may tire",
+    "text": "When the wild game I'd led may tire",
     "enumeration": "6-3",
     "separators": [
      {
@@ -307,7 +884,41 @@
      }
     ]
    },
-   "solution": "MIDDLEAGE"
+   "solution": "MIDDLEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When the wild game I'd led may tire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 9,
+       "note": "wild means out of control, so the letters run loose"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game I'd led",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone expects one day to weary of their riotous way of life.",
+     "definitionFit": "It is the stage of life, roughly forty to sixty, when youthful excesses begin to pall."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 15,
@@ -327,7 +938,41 @@
      }
     ]
    },
-   "solution": "OPINIONPOLL"
+   "solution": "OPINIONPOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "party hopes and fears",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wingless",
+       "at": 0,
+       "gives": "OPINION",
+       "note": "a pinion is a wing, and the figure nought in front of it says there is none"
+      },
+      {
+       "words": "parrot",
+       "at": 9,
+       "gives": "POLL",
+       "note": "Poll is the traditional name for a pet parrot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet bird without wings sits among the anxieties of a political party.",
+     "definitionFit": "Political parties look to a survey of voters with optimism or dread, depending on its figures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 16,
@@ -341,7 +986,44 @@
     "text": "\"Stately\" home of teeth-grinding townsfolk, say?",
     "enumeration": "9"
    },
-   "solution": "NASHVILLE"
+   "solution": "NASHVILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Stately\" home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NASHVILLE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 44,
+       "note": "say means speak it, so go by how it is pronounced rather than written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "teeth-grinding townsfolk",
+       "at": 18,
+       "gives": "GNASHVILLE",
+       "note": "to gnash is to grind the teeth, and -ville is a town, so they might live in Gnashville"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Residents grind their teeth in some grand country mansion.",
+     "definitionFit": "It is a state capital, that of Tennessee, hence the punning 'Stately'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stately"
+    }
+   }
   },
   {
    "number": 17,
@@ -361,7 +1043,33 @@
      }
     ]
    },
-   "solution": "DEADNETTLES"
+   "solution": "DEADNETTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dangers disarmed for Hotspur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dangers disarmed for Hotspur",
+       "at": 0,
+       "note": "in Shakespeare's Henry IV Part 1 Hotspur likens danger to a stinging plant; disarmed, it would have no sting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hotspur says 'out of this nettle, danger, we pluck this flower, safety'; the dead kind cannot sting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "disarmed"
+    }
+   }
   },
   {
    "number": 18,
@@ -375,7 +1083,58 @@
     "text": "Ask distractedly about a girl in weatherproofs",
     "enumeration": "7"
    },
-   "solution": "ANORAKS"
+   "solution": "ANORAKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weatherproofs",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one part goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distractedly",
+         "at": 4,
+         "note": "distractedly means in a confused way, so the letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ask",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a girl",
+       "at": 23,
+       "gives": "NORA",
+       "note": "Nora is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flustered person asks after a girl dressed for the rain.",
+     "definitionFit": "They are hooded jackets made to keep out rain and wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -389,7 +1148,30 @@
     "text": "Fish, not rightly bream",
     "enumeration": "3"
    },
-   "solution": "RAY"
+   "solution": "RAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a flat-bodied sea fish with a long tail"
+     },
+     {
+      "text": "not rightly bream",
+      "at": 6,
+      "meaning": "bream without R for 'rightly' leaves beam, a shaft of light"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half needs a step: 'not rightly' strikes the R from 'bream', leaving 'beam', which is then the definition.",
+     "definitionFit": "It is a flat sea fish, and also a beam of light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rightly"
+    }
+   }
   },
   {
    "number": 19,
@@ -403,7 +1185,51 @@
     "text": "Elizabethan end of Aurora, Aurora",
     "enumeration": "7"
    },
-   "solution": "RALEIGH"
+   "solution": "RALEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elizabethan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 12,
+         "note": "the end of a word is its closing letters, here two of them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Aurora",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "Aurora",
+       "at": 27,
+       "gives": "LEIGH",
+       "note": "Aurora Leigh is the heroine of Elizabeth Barrett Browning's verse novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dawn after dawn fades for someone of Good Queen Bess's day.",
+     "definitionFit": "Sir Walter was a courtier and explorer under Elizabeth I."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Aurora"
+    }
+   }
   },
   {
    "number": 20,
@@ -417,7 +1243,52 @@
     "text": "Slipped ice-load if lukewarm",
     "enumeration": "9"
    },
-   "solution": "LAODICEAN"
+   "solution": "LAODICEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lukewarm",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Slipped",
+         "at": 0,
+         "note": "something that has slipped is out of position, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ice-load",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "if",
+       "at": 17,
+       "gives": "AN",
+       "note": "'an' is an old word for if, common in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cargo of ice slides off once it starts to warm up.",
+     "walkthrough": "'Slipped' makes an anagram of ICE-LOAD, giving LAODICE.",
+     "definitionFit": "The Book of Revelation rebukes the church of Laodicea for being neither hot nor cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
+   }
   },
   {
    "number": 21,
@@ -431,7 +1302,40 @@
     "text": "Just picture, in Lima, gentlemen …",
     "enumeration": "5"
    },
-   "solution": "IMAGE"
+   "solution": "IMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just picture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says the letters are to be found within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lima, gentlemen",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men in the Peruvian capital are invited to imagine something.",
+     "definitionFit": "As a verb, it means to form a mental likeness of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lima"
+    }
+   }
   },
   {
    "number": 22,
@@ -445,7 +1349,41 @@
     "text": "Boatmen here opposing a female compatriot",
     "enumeration": "5"
    },
-   "solution": "VOLGA"
+   "solution": "VOLGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boatmen here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "opposing",
+       "at": 13,
+       "gives": "V",
+       "note": "V is short for versus, against"
+      },
+      {
+       "words": "a female compatriot",
+       "at": 22,
+       "gives": "OLGA",
+       "note": "Olga is a woman's name from the same country as the boatmen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rowers face a woman from their own country.",
+     "definitionFit": "The famous boatmen of Russian song hauled barges along this river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 23,
@@ -459,7 +1397,59 @@
     "text": "A return to Greek type of speech",
     "enumeration": "5"
    },
-   "solution": "ARGOT"
+   "solution": "ARGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of speech",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 2,
+         "note": "a return is a going back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "to",
+           "at": 9
+          },
+          {
+           "words": "Greek",
+           "at": 12,
+           "gives": "GR"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes back to speaking a classical language.",
+     "definitionFit": "It is the slang or jargon of a particular group, originally of thieves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 24,
@@ -473,7 +1463,47 @@
     "text": "State in the manner of two degrees",
     "enumeration": "7"
    },
-   "solution": "ALABAMA"
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the manner of",
+       "at": 6,
+       "gives": "ALA",
+       "note": "the French phrase 'a la' means in the manner of"
+      },
+      {
+       "words": "two degrees",
+       "at": 23,
+       "gives": "BA",
+       "note": "the first is BA, Bachelor of Arts"
+      },
+      {
+       "words": "two degrees",
+       "at": 23,
+       "gives": "MA",
+       "note": "the second is MA, Master of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to say something as a double graduate would.",
+     "definitionFit": "One of the southern United States, whose capital is Montgomery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 25,
@@ -487,7 +1517,29 @@
     "text": "Hand to mouth goddess ?",
     "enumeration": "3"
    },
-   "solution": "ATE"
+   "solution": "ATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand to mouth",
+      "at": 0,
+      "meaning": "putting the hand to the mouth is how food went in"
+     },
+     {
+      "text": "goddess ?",
+      "at": 14,
+      "meaning": "the Greek goddess of mischief and reckless folly"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who moved hand to mouth consumed food, and Greek myth has a goddess of mischief so named."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hand"
+    }
+   }
   },
   {
    "number": 26,
@@ -501,7 +1553,48 @@
     "text": "Painful to a child's horse that's about all in",
     "enumeration": "7"
    },
-   "solution": "GALLING"
+   "solution": "GALLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that's about",
+       "at": 27,
+       "note": "being about something means standing on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a child's horse",
+       "at": 11,
+       "gives": "GG",
+       "note": "gee-gee is a child's word for a horse, written GG"
+      },
+      {
+       "words": "all in",
+       "at": 40,
+       "gives": "ALLIN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster's weary pony is in some distress.",
+     "definitionFit": "To gall is to make sore by rubbing, so both describe something that hurts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 27,
@@ -515,7 +1608,41 @@
     "text": "Directions Gay's black-eyed girl has to follow",
     "enumeration": "5"
    },
-   "solution": "ENSUE"
+   "solution": "ENSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to follow",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Directions",
+       "at": 0,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      },
+      {
+       "words": "Gay's black-eyed girl",
+       "at": 11,
+       "gives": "SUE",
+       "note": "John Gay wrote a ballad about black-eyed Susan, here in her short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl with dark eyes has been given a route.",
+     "definitionFit": "Both say that one thing comes after another, as a result or in time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Directions"
+    }
+   }
   },
   {
    "number": 28,
@@ -529,7 +1656,42 @@
     "text": "Jump up 'twixt talk",
     "enumeration": "9"
    },
-   "solution": "ENTRECHAT"
+   "solution": "ENTRECHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jump up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'twixt",
+       "at": 8,
+       "gives": "ENTRE",
+       "note": "'twixt is betwixt, between, which is 'entre' in French"
+      },
+      {
+       "words": "talk",
+       "at": 15,
+       "gives": "CHAT",
+       "note": "to chat is to talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaps to their feet between bits of conversation.",
+     "walkthrough": "Nothing in the clue says that 'between' is to be put into French.",
+     "definitionFit": "In ballet it is a vertical leap in which the feet cross rapidly in the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jump"
+    }
+   }
   }
  ]
 }
