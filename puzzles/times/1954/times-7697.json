@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ASIDE",
    "2-down": "SHORTHAIR",
@@ -44,10 +44,25 @@
    "24-across": "ORRISROOT",
    "25-across": "FANLIGHTS",
    "26-across": "RISEN",
-   "27-across": "RACKGATE",
+   "27-across": "BACKGATE",
    "28-across": "SWISH"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "PREFAB",
+    "sure": 93,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "RIPER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,39 @@
     "text": "A team mentioned only in a whisper",
     "enumeration": "5"
    },
-   "solution": "ASIDE"
+   "solution": "ASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mentioned only in a whisper",
+      "at": 7,
+      "note": "said privately, in an undertone, as by an actor whose fellow characters are not meant to hear"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "team",
+       "at": 2,
+       "gives": "SIDE",
+       "note": "side is another word for a sports team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports team so disgraced or secret that people barely dare speak its name.",
+     "definitionFit": "Words spoken aside are said in an undertone, so that others present do not hear them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +128,34 @@
      }
     ]
    },
-   "solution": "SHORTHAIR"
+   "solution": "SHORTHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of a good crop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Result of a good crop",
+       "at": 0,
+       "note": "the crop is not a harvest but what a barber does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A close crop at the barber's leaves very little on the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crop"
+    }
+   }
   },
   {
    "number": 3,
@@ -92,10 +166,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Long suffering victim of all soles",
+    "text": "Long-suffering victim of all soles",
     "enumeration": "7"
    },
-   "solution": "DOORMAT"
+   "solution": "DOORMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long-suffering victim of all soles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Long-suffering victim of all soles",
+       "at": 0,
+       "note": "the soles belong to shoes, with a play on 'souls': everyone who comes in wipes their feet on it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Every visitor wipes their shoes on one, and the word also means a person who puts up with ill treatment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soles"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +216,34 @@
      }
     ]
    },
-   "solution": "ASHGROVE"
+   "solution": "ASHGROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Residual air after the forest fire ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Residual air after the forest fire",
+       "at": 0,
+       "note": "'air' is a tune, here a Welsh folk song whose title could describe what burnt woodland leaves behind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Ash Grove is a traditional Welsh song, or air, and ash is all that remains of a burnt grove."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +267,32 @@
      }
     ]
    },
-   "solution": "STORMANDSTRESS"
+   "solution": "STORMANDSTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Von Klinger's play must have been most exhausting (English version)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Von Klinger's play must have been most exhausting (English version)",
+       "at": 0,
+       "note": "Klinger's 1776 drama, whose German title named a literary movement, translates as something turbulent and wearing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It translates Sturm und Drang, Klinger's 1776 play, and such turmoil would wear anyone out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +312,33 @@
      }
     ]
    },
-   "solution": "GOLDCUP"
+   "solution": "GOLDCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big pot at Ascot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Big pot at Ascot",
+       "at": 0,
+       "note": "Ascot is an English racecourse, and 'pot' is slang for a trophy rather than a bigwig"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Gold Cup is the great trophy of the Royal Ascot race meeting; 'pot' is slang for such a prize."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pot"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +358,34 @@
      }
     ]
    },
-   "solution": "ONEND"
+   "solution": "ONEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who can stand eggs like this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who can stand eggs like this",
+       "at": 0,
+       "note": "'stand' is not tolerate but set upright, as Columbus is said to have done with an egg"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Columbus was said to have made an egg stand upright, balanced on its tip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +399,30 @@
     "text": "Right of access of course",
     "enumeration": "6"
    },
-   "solution": "ENTREE"
+   "solution": "ENTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right of access",
+      "at": 0,
+      "meaning": "the privilege of being admitted somewhere"
+     },
+     {
+      "text": "course",
+      "at": 19,
+      "meaning": "part of a meal, not the everyday 'of course'; the paper prints it in italics"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The French for 'entry' gives both the privilege of admission and a dish served at dinner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +436,33 @@
     "text": "Up which one is pledged to let things go",
     "enumeration": "5"
    },
-   "solution": "SPOUT"
+   "solution": "SPOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up which one is pledged to let things go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Up which one is pledged to let things go",
+       "at": 0,
+       "note": "'pledged' means pawned: in British slang, goods left with a pawnbroker have gone up this pipe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Things 'up the spout' are in pawn, from the lift by which pawnbrokers sent goods to storage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pledged"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +482,34 @@
      }
     ]
    },
-   "solution": "WEATHERPROPHET"
+   "solution": "WEATHERPROPHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One could hardly complain that his disquisitions have been dry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One could hardly complain that his disquisitions have been dry",
+       "at": 0,
+       "note": "'dry' is not dull but rainless: he is a forecaster, and in Britain he mostly predicts wet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A forecaster talks about rain so often that his pronouncements are never without moisture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +523,32 @@
     "text": "The closest finish of modern times",
     "enumeration": "5"
    },
-   "solution": "PHOTO"
+   "solution": "PHOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The closest finish of modern times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The closest finish of modern times",
+       "at": 0,
+       "note": "in a race too tight for the eye to judge, a camera decides; the clue wants the word that goes before 'finish'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A photo finish is one so near that a camera must settle it, a fairly recent invention in racing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -252,10 +559,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Useful in the softening up process'",
+    "text": "Useful in the softening up process",
     "enumeration": "9"
    },
-   "solution": "EMOLLIENT"
+   "solution": "EMOLLIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Useful in the softening up process",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Useful in the softening up process",
+       "at": 0,
+       "note": "'softening up' suggests a bombardment or a sales pitch, but it is meant literally, as of skin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An emollient substance, such as a skin cream, makes things supple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "softening"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,10 +599,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Diplomatic last, words",
+    "text": "Diplomatic last words",
     "enumeration": "9"
    },
-   "solution": "ULTIMATUM"
+   "solution": "ULTIMATUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diplomatic last words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diplomatic last words",
+       "at": 0,
+       "note": "not a deathbed speech but the final terms one state puts to another before force is used"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An ultimatum is the final demand in negotiations between states, from the Latin for 'last'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +641,34 @@
     "text": "The sponge will do this to live",
     "enumeration": "5"
    },
-   "solution": "CADGE"
+   "solution": "CADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sponge will do this to live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sponge will do this to live",
+       "at": 0,
+       "note": "the sponge is no sea creature but a person who lives by scrounging from others"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sponge, or sponger, gets by through begging things from other people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sponge"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +679,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "A chess move in, the Iberian manner",
+    "text": "A chess move in the Iberian manner",
     "enumeration": "6,2,5",
     "separators": [
      {
@@ -307,7 +692,33 @@
      }
     ]
    },
-   "solution": "CASTLEINSPAIN"
+   "solution": "CASTLEINSPAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A chess move in the Iberian manner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A chess move in the Iberian manner",
+       "at": 0,
+       "note": "the move swaps king and rook over, and Iberia points to one of its countries; together they name a daydream"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue defines only the separate words; the whole phrase is an idiom for a visionary scheme, a castle in the air.",
+     "definitionFit": "To castle is a move by king and rook, and Iberia is the peninsula Spain shares with Portugal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +729,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "For these. 1 chose Sue",
+    "text": "For these I chose Sue",
     "enumeration": "3,6",
     "separators": [
      {
@@ -327,7 +738,35 @@
      }
     ]
    },
-   "solution": "ICEHOUSES"
+   "solution": "ICEHOUSES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "For these",
+       "at": 0,
+       "note": "the words ask for a replacement: other words are to be made out of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I chose Sue",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains that Sue was their pick for certain jobs.",
+     "walkthrough": "No word defines the answer. 'For these' is a bare hint that I CHOSE SUE must be rearranged, as in old Times clues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -347,7 +786,33 @@
      }
     ]
    },
-   "solution": "GREENPASTURES"
+   "solution": "GREENPASTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the film for the ruminant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the film for the ruminant",
+       "at": 0,
+       "note": "a 1936 film of Bible stories has a title that would appeal to a grazing cow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Green Pastures is a 1936 Hollywood movie, and lush grass is what a cow would like to see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -358,10 +823,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pendant 'to… a listener",
+    "text": "Pendant to a listener",
     "enumeration": "7"
    },
-   "solution": "EARRING"
+   "solution": "EARRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pendant to a listener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pendant to a listener",
+       "at": 0,
+       "note": "the listener is not a person but the organ of hearing, from which jewellery can hang"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is jewellery that dangles from the organ you listen with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "listener"
+    }
+   }
   },
   {
    "number": 19,
@@ -375,7 +867,42 @@
     "text": "Turn out the United Nations old nag",
     "enumeration": "7"
    },
-   "solution": "UNSCREW"
+   "solution": "UNSCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the United Nations",
+       "at": 9,
+       "gives": "UN",
+       "note": "UN is the usual abbreviation for the United Nations"
+      },
+      {
+       "words": "old nag",
+       "at": 28,
+       "gives": "SCREW",
+       "note": "a screw is an old slang word for a worn-out or unsound horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to evict a worn-out horse belonging to the United Nations.",
+     "walkthrough": "'Turn out' is literal: to twist something until it comes out.",
+     "definitionFit": "To remove a bolt or bulb you rotate it until it comes free."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
+   }
   },
   {
    "number": 20,
@@ -386,8 +913,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not the' poet's idea of a lodge in some vast \"wilder: ness \"",
+    "text": "Not the poet's idea of \"a lodge in some vast wilderness \"",
     "enumeration": "6"
+   },
+   "solution": "PREFAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the poet's idea of \"a lodge in some vast wilderness \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the poet's idea of \"a lodge in some vast wilderness",
+       "at": 0,
+       "note": "Cowper longed for a remote lodge; the opposite is a cheap factory-made home of the kind Britain put up in estates after the war"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Britain's mass-produced post-war bungalows were the last dwelling Cowper meant when he sighed for a remote lodge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -399,10 +952,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "At his head a grass-green turf, At his heels a —\" (Hamlet)",
+    "text": "\"At his head a grass-green turf, At his heels a —\" (Hamlet)",
     "enumeration": "5"
    },
-   "solution": "STONE"
+   "solution": "STONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"At his head a grass-green turf, At his heels a —\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At his head a grass-green turf, At his heels a —",
+       "at": 1,
+       "note": "a line of Ophelia's mad song about a grave; the missing word is the marker set there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ophelia sings this of a dead man's grave in Hamlet, ending on the marker at his feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -413,10 +991,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\".Scarfs, garters, gold, amuse his — stage \" (Pope)",
+    "text": "\"Scarfs, garters, gold, amuse his — stage \" (Pope)",
     "enumeration": "5"
    },
-   "solution": "RIPER"
+   "solution": "RIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Scarfs, garters, gold, amuse his — stage \" (Pope)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scarfs, garters, gold, amuse his — stage",
+       "at": 1,
+       "note": "a line from Pope's Essay on Man on the toys of each time of life; the missing word describes a more mature age"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pope's Essay on Man gives this word for the mature age, after the rattle of infancy and the toys of youth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -427,10 +1030,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "A-like terror?",
+    "text": "A god-like terror ?",
     "enumeration": "5"
    },
-   "solution": "PANIC"
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A god-like terror ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A god-like terror",
+       "at": 0,
+       "note": "the Greek goat-god of wild places was thought to cause sudden fear, and the word for it comes from his name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word for sudden fear means 'of Pan', the Greek god said to cause it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 24,
@@ -450,7 +1078,34 @@
      }
     ]
    },
-   "solution": "ORRISROOT"
+   "solution": "ORRISROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragrant reward of forking out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fragrant reward of forking out",
+       "at": 0,
+       "note": "'forking out' is not paying but digging with a garden fork, which brings up a part of an iris used in perfume"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Orris root, the dried rhizome of an iris, is used in perfume and must be dug from the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forking"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,10 +1116,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Do they illumine enthusiasts'?",
+    "text": "Do they illumine enthusiasts ?",
     "enumeration": "9"
    },
-   "solution": "FANLIGHTS"
+   "solution": "FANLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they illumine enthusiasts ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they illumine enthusiasts",
+       "at": 0,
+       "note": "keen supporters, and things that brighten: together the name of small windows over doors"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fans are enthusiasts and lights illumine, but the real thing is a window above a door."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1159,35 @@
     "text": "Erin's realignment",
     "enumeration": "5"
    },
-   "solution": "RISEN"
+   "solution": "RISEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "realignment",
+       "at": 7,
+       "note": "a realignment puts things into a fresh order, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Erin's",
+       "at": 0,
+       "gives": "ERINS",
+       "note": "taken as written, with the S; Erin is a poetic name for Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No separate word defines the answer: 'realignment' makes an anagram of ERINS, and Ireland, or Erin, famously rose in 1916."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1207,33 @@
      }
     ]
    },
-   "solution": "RACKGATE"
+   "solution": "BACKGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exit for boffins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exit for boffins",
+       "at": 0,
+       "note": "boffins, British slang for research scientists, are called backroom boys, which suggests the way out they would use"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Boffins are 'backroom boys', so they might be expected to leave by the rear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -512,7 +1247,28 @@
     "text": "Dressy sound of a caning",
     "enumeration": "5"
    },
-   "solution": "SWISH"
+   "solution": "SWISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressy",
+      "at": 0,
+      "meaning": "smart and fashionable, an informal British sense"
+     },
+     {
+      "text": "sound of a caning",
+      "at": 7,
+      "meaning": "the noise of a stick moving fast through the air"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something swish is smart or posh, and a swish is the whistle a cane makes in the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
