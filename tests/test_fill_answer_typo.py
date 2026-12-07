@@ -139,6 +139,14 @@ check("a blog's typo on an unsolved grid is accepted as [blog's, corrected, evid
 check("the fill's answer then passes the blog check", S.check_sources(p, answers, blog(), typos) == [])
 check("and without the accepted typo the blog still refuses it", S.check_sources(p, answers, blog()) != [])
 
+p = {**unsolved(), "solutions": {"model": "test", "printed": {"1-across": "DOPE"}}}
+p["entries"][0]["solution"] = "DOPE"
+typos, problems = S.answer_typos(p, raw, answers, blog())
+check("a printed answer a blog mistypes (independent-6725 CREOLISE) is claimed against the blog",
+      problems == [] and typos == {"1-across": ("COPE", "DOPE", WHY)}
+      and S.check_sources(p, answers, blog(), typos) == [] and S.check_printed(p, answers, typos) == [])
+check("and where the blog agrees there is nothing to file", S.answer_typos(p, raw, answers, blog("DOPE")) == ({}, []))
+
 (typos, problems), _, _ = blog_run({**raw, "1-across": {**raw["1-across"], "answerTypo": ["DOPE", "OCR misread"]}})
 check("the evidence floor holds for a blog's typo", not typos and any("40 characters" in x for x in problems))
 

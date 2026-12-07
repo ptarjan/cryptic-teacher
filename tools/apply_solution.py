@@ -342,8 +342,10 @@ def answer_typos(puzzle, raw, fill, sources=None):
         key = f"{puzzle['id']}/{eid}"
         served = (rows[key][0] if key in rows else answer_typo.letters(printed.get(eid))
                   or blog_served(filled, eid, fixed, sources))
-        if served == fixed:   # corrected already (a re-solve repeating its claim): nothing to file
-            continue
+        if served == fixed:   # printed as claimed (a re-solve repeating it): only a write-up's typo is left to file
+            served = blog_served(filled, eid, fixed, sources)
+            if not served:
+                continue
         found = answer_typo.judge(filled, eid, claims[eid], served, fixes)
         problems += [f"{eid}: answerTypo {p}" for p in found]
         if not found:
