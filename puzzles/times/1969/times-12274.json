@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-across": "BLOWGREAT",
    "1-down": "BASIC",
@@ -52,8 +52,18 @@
    "30-across": "EPEES",
    "31-across": "DANK",
    "32-across": "HEYPRESTO"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "CLOUDESLEY",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -81,7 +91,34 @@
    "group": [
     "1-across",
     "6-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blast the battery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blast the battery",
+       "at": 0,
+       "note": "a blast is a strong gust of wind and a battery is a set of heavy artillery: together they suggest an idiom for a fierce gale"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gale that is said to blow great guns is a violent blast, and great guns are the cannon making up a battery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Blast"
+    }
+   }
   },
   {
    "number": 1,
@@ -95,7 +132,33 @@
     "text": "The English for \"slag\"?",
     "enumeration": "5"
    },
-   "solution": "BASIC"
+   "solution": "BASIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The English for \"slag\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The English for \"slag\"",
+       "at": 0,
+       "note": "not a translation: one word can stand before English, as a simplified language, and before slag, as a steel-making waste"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Basic English is a simplified form of the language, and basic slag is a furnace by-product used as fertilizer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "English"
+    }
+   }
   },
   {
    "number": 2,
@@ -109,7 +172,32 @@
     "text": "This too was a famous victory",
     "enumeration": "9"
    },
-   "solution": "OUDENARDE"
+   "solution": "OUDENARDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This too was a famous victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This too was a famous victory",
+       "at": 0,
+       "note": "Southey's poem about Blenheim calls it 'a famous victory', so another of the Duke of Marlborough's battles is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Marlborough beat the French at Oudenarde in 1708, four years after Blenheim, the 'famous victory' of Southey's poem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -123,7 +211,54 @@
     "text": "Helps the changing of gears, note that",
     "enumeration": "6"
    },
-   "solution": "GREASE"
+   "solution": "GREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helps the changing of gears, note that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the changing of",
+         "at": 6,
+         "note": "changing something alters it, so these letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gears",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 29,
+       "gives": "E",
+       "note": "E is one of the musical notes"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A driving tip about moving smoothly from one gear to the next.",
+     "walkthrough": "'The changing of' makes GREAS from GEARS.",
+     "definitionFit": "Gears turn and shift more easily with a lubricant such as grease."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +269,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"Give us back our was the cry 'in 1752",
+    "text": "\"Give us back our ——\" was the cry in 1752",
     "enumeration": "6,4",
     "separators": [
      {
@@ -143,7 +278,32 @@
      }
     ]
    },
-   "solution": "ELEVENDAYS"
+   "solution": "ELEVENDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give us back our ——\" was the cry in 1752",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give us back our ——\" was the cry in 1752",
+       "at": 1,
+       "note": "Britain changed to the Gregorian calendar in 1752, and people were said to have protested about the time dropped from September"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 1752 Britain's calendar skipped from 2 to 14 September, so crowds supposedly demanded the eleven days back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -160,7 +320,34 @@
      "Little-endians"
     ]
    },
-   "solution": "TIPS"
+   "solution": "TIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hints for Little-endians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hints for Little-endians",
+       "at": 0,
+       "note": "in Gulliver's Travels the Little-endians break their eggs at the small end: a word for hints also means small pointed ends"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tips are useful hints, and also the narrow ends where Swift's Little-endians open their eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hints"
+    }
+   }
   },
   {
    "number": 6,
@@ -187,7 +374,34 @@
     "text": "Lack of aspiration professed by a lawyer's clerk",
     "enumeration": "5"
    },
-   "solution": "UMBLE"
+   "solution": "UMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lack of aspiration professed by a lawyer's clerk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lack of aspiration professed by a lawyer's clerk",
+       "at": 0,
+       "note": "Uriah Heep, the clerk in David Copperfield, boasts of being lowly, and aspiration is also the sounding of an H, which he drops"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dickens's clerk Uriah Heep keeps calling himself 'umble: no ambition, and no aspirated H."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "aspiration"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +415,33 @@
     "text": "Put in a spot",
     "enumeration": "9"
    },
-   "solution": "STATIONED"
+   "solution": "STATIONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in a spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in a spot",
+       "at": 0,
+       "note": "to be in a spot is to be in trouble, but here a spot is just a place or post"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone stationed somewhere has been placed at a particular post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,10 +452,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"My heart is at your festival, My head hath its\" (Wordsworth)",
+    "text": "\"My heart is at your festival, My head hath its ——\" (Wordsworth)",
     "enumeration": "7"
    },
-   "solution": "CORONAL"
+   "solution": "CORONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My heart is at your festival, My head hath its ——\" (Wordsworth)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "My heart is at your festival, My head hath its ——\" (Wordsworth)",
+       "at": 1,
+       "note": "the missing word comes from the Immortality ode and is a garland worn on the head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's Immortality ode has 'My head hath its coronal', meaning a wreath of flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +494,41 @@
     "text": "Blue that is for a girl",
     "enumeration": "5"
    },
-   "solution": "SADIE"
+   "solution": "SADIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Blue",
+       "at": 0,
+       "gives": "SAD",
+       "note": "feeling blue is feeling sad"
+      },
+      {
+       "words": "that is",
+       "at": 5,
+       "gives": "IE",
+       "note": "i.e., short for the Latin id est, means that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is picking out the colour meant for a baby girl, and oddly it is blue.",
+     "definitionFit": "Sadie is a female name, a pet form of Sarah."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blue"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +542,63 @@
     "text": "Spurge puts the capital of Belgium in a state of elation",
     "enumeration": "9"
    },
-   "solution": "EUPHORBIA"
+   "solution": "EUPHORBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spurge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 7,
+       "note": "putting something somewhere means one part is placed within another"
+      },
+      {
+       "text": "in",
+       "at": 35,
+       "note": "the part just named goes inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a state of elation",
+       "at": 38,
+       "gives": "EUPHORIA",
+       "note": "euphoria is intense happiness"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the capital of",
+         "at": 12,
+         "note": "a capital is the large letter that opens a name, so only the initial is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Belgium",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant with a comic name has sent the citizens of Brussels into ecstasies.",
+     "definitionFit": "Euphorbia is the botanical name of the spurges, plants with a milky sap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +612,33 @@
     "text": "The locker for the shot ?",
     "enumeration": "8"
    },
-   "solution": "CANISTER"
+   "solution": "CANISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The locker for the shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The locker for the shot",
+       "at": 0,
+       "note": "a locker is a place of storage, and the shot is small balls fired from a cannon: think of the metal case that holds them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Canister is a metal case packed with small shot, which bursts when it is fired from a gun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +649,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "What to do about the motorway-.14 way? Produce some notes to scale",
+    "text": "What to do about the motorway? Produce some notes to scale",
     "enumeration": "2,2,2",
     "separators": [
      {
@@ -281,7 +662,49 @@
      }
     ]
    },
-   "solution": "DOREMI"
+   "solution": "DOREMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some notes to scale",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "What to do",
+       "at": 0,
+       "gives": "DO",
+       "note": "only the word do is needed, taken as written"
+      },
+      {
+       "words": "about",
+       "at": 11,
+       "gives": "RE",
+       "note": "re is the business-letter word for about or concerning"
+      },
+      {
+       "words": "the motorway",
+       "at": 17,
+       "gives": "MI",
+       "note": "the M1 is the motorway from London to Leeds, its figure one written as a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Planners fretting over a new road are asked for a paper drawn accurately to scale.",
+     "walkthrough": "The notes are sung ones, and the scale is a musical scale.",
+     "definitionFit": "Do, re and mi are the first three notes of the sol-fa musical scale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scale"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,6 +717,34 @@
    "clue": {
     "text": "Shovel aboard",
     "enumeration": "10"
+   },
+   "solution": "CLOUDESLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shovel aboard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shovel aboard",
+       "at": 0,
+       "note": "Shovel is a surname, that of a British admiral, and aboard suggests life on ship: his first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Cloudesley Shovell, also spelt Shovel, was the admiral whose fleet was wrecked off Scilly in 1707."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shovel"
+    }
    }
   },
   {
@@ -308,7 +759,33 @@
     "text": "Light enough for Fry",
     "enumeration": "4"
    },
-   "solution": "DARK"
+   "solution": "DARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light enough for Fry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Light enough for Fry",
+       "at": 0,
+       "note": "Christopher Fry was an English playwright, and one of his titles says that its opposite is light enough"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Christopher Fry's 1954 play is called The Dark Is Light Enough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fry"
+    }
+   }
   },
   {
    "number": 15,
@@ -322,7 +799,34 @@
     "text": "Cambridge school broken up?",
     "enumeration": "9"
    },
-   "solution": "DISPERSED"
+   "solution": "DISPERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cambridge school broken up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cambridge school broken up",
+       "at": 0,
+       "note": "a school breaks up for the holidays: the Perse is a school in Cambridge, and its name lies inside a word for scattered"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gathering that has broken up is dispersed, and the word has Cambridge's Perse School in its middle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 16,
@@ -336,7 +840,43 @@
     "text": "His worship causes an upset at the bathing beach",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His worship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "causes an upset at",
+       "at": 12,
+       "note": "to upset something is to throw it into disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bathing beach",
+       "at": 31,
+       "gives": "LIDO",
+       "note": "a lido is a bathing beach, named after the one at Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mayor behaves scandalously among the swimmers at the seaside.",
+     "walkthrough": "'His worship' is how a British mayor or magistrate is addressed, but here it means the thing a man worships.",
+     "definitionFit": "The object a man adores is his worship, as an idol is for its devotee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "worship"
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +890,53 @@
     "text": "Restoration favourite a backer of Barbara",
     "enumeration": "5"
    },
-   "solution": "ALLEN"
+   "solution": "ALLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Barbara",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backer",
+       "at": 24,
+       "note": "a backer is taken as something that sends letters backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Restoration favourite",
+         "at": 0,
+         "gives": "NELL",
+         "note": "Nell Gwyn was the actress who became mistress of Charles II after the Restoration"
+        },
+        {
+         "words": "a",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courtier of Charles II lends support to someone called Barbara.",
+     "walkthrough": "Barbara Villiers really was a favourite of Charles II, so she tempts; this Barbara is the cruel heroine of a ballad.",
+     "definitionFit": "The surname of Barbara in the old ballad of Barbara Allen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backer"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +950,33 @@
     "text": "Idle fellows of criminal intent?",
     "enumeration": "9"
    },
-   "solution": "LOITERERS"
+   "solution": "LOITERERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idle fellows of criminal intent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Idle fellows of criminal intent",
+       "at": 0,
+       "note": "think of the police charge against people who hang about with intent to commit an offence"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Loiterers hang about idly, and 'loitering with intent' was an offence in English law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "intent"
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +990,43 @@
     "text": "Hop, darling creature not meaning the seal kept in this",
     "enumeration": "7"
    },
-   "solution": "SKIPPET"
+   "solution": "SKIPPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not meaning the seal kept in this",
+      "at": 22,
+      "note": "the seal is not an animal but a wax stamp, and this is its container"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hop",
+       "at": 0,
+       "gives": "SKIP",
+       "note": "to skip is to hop along"
+      },
+      {
+       "words": "darling creature",
+       "at": 5,
+       "gives": "PET",
+       "note": "a pet is a favourite animal, or a darling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone coaxes a favourite animal to jump, though not the seal in the pool.",
+     "definitionFit": "A skippet is a small flat box that protects the wax seal of a document."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seal"
+    }
+   }
   },
   {
    "number": 20,
@@ -403,7 +1051,32 @@
     "20-across",
     "21-across",
     "22-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't mince matters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't mince matters",
+       "at": 0,
+       "note": "to mince matters is to soften what one says, so this is an order to be frank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are advice to say bluntly what one thinks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -449,7 +1122,42 @@
     "text": "Hubbub of cheers at Jutland",
     "enumeration": "6"
    },
-   "solution": "SCHEER"
+   "solution": "SCHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at Jutland",
+      "at": 17,
+      "note": "a man who was at the naval battle of Jutland in 1916"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Hubbub of",
+       "at": 0,
+       "note": "a hubbub is confusion, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheers",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors raise a noisy shout of triumph at a great sea battle.",
+     "definitionFit": "Admiral Reinhard Scheer commanded the German fleet in the 1916 battle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cheers"
+    }
+   }
   },
   {
    "number": 24,
@@ -463,7 +1171,65 @@
     "text": "Francesca and Pedro, partial to each other, elope",
     "enumeration": "6"
    },
-   "solution": "ESCAPE"
+   "solution": "ESCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "elope",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "partial",
+         "at": 21,
+         "note": "partial means in part, so only a portion of a name is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Francesca",
+         "at": 0,
+         "gives": "ESCA"
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "to each other",
+         "at": 29,
+         "note": "each name is treated the same way, and the two portions are put together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pedro",
+         "at": 14,
+         "gives": "PE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two fond lovers run away together to be married.",
+     "walkthrough": "'Partial to each other' reads as fond, but says that each of the names gives only a part.",
+     "definitionFit": "Lovers who elope slip away secretly, making their escape."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "partial"
+    }
+   }
   },
   {
    "number": 25,
@@ -477,7 +1243,41 @@
     "text": "One who flies directly North to the King's Head",
     "enumeration": "5"
    },
-   "solution": "CROWN"
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the King's Head",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One who flies directly",
+       "at": 0,
+       "gives": "CROW",
+       "note": "'as the crow flies' means in a straight line"
+      },
+      {
+       "words": "North",
+       "at": 23,
+       "gives": "N",
+       "note": "N is the compass abbreviation for North"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot heads straight up the map to a pub called the King's Head.",
+     "definitionFit": "The crown is the top of the head, and also what a king wears there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 26,
@@ -497,7 +1297,33 @@
      }
     ]
    },
-   "solution": "SEACHEST"
+   "solution": "SEACHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many a sailor's lies in Davy Jones's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many a sailor's lies in Davy Jones's",
+       "at": 0,
+       "note": "both possessives lack a noun: Davy Jones's locker is the ocean bed, and a seaman's own box for his belongings may end up there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sailor kept belongings in a sea-chest, and many such boxes sank to the sea bed, Davy Jones's locker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lies"
+    }
+   }
   },
   {
    "number": 27,
@@ -511,7 +1337,53 @@
     "text": "Poet who reversed the old style weekend",
     "enumeration": "5"
    },
-   "solution": "TASSO"
+   "solution": "TASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "who reversed",
+       "at": 5,
+       "note": "to reverse is to turn round, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the old style",
+         "at": 18,
+         "gives": "OS",
+         "note": "OS is the abbreviation for Old Style, the dating of the Julian calendar"
+        },
+        {
+         "words": "weekend",
+         "at": 32,
+         "gives": "SAT",
+         "note": "Sat is short for Saturday, a day of the weekend"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A versifier has undone the traditional way of spending Saturday and Sunday.",
+     "definitionFit": "Torquato Tasso was the Italian who wrote the epic Jerusalem Delivered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "style"
+    }
+   }
   },
   {
    "number": 28,
@@ -525,7 +1397,34 @@
     "text": "City of amateur vocalists ?",
     "enumeration": "4"
    },
-   "solution": "BATH"
+   "solution": "BATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City of amateur vocalists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City of amateur vocalists",
+       "at": 0,
+       "note": "a place in Somerset shares its name with the spot at home where untrained singers let themselves go"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bath is an English city, and people who sing only for themselves do so in the bath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "City"
+    }
+   }
   },
   {
    "number": 29,
@@ -539,7 +1438,34 @@
     "text": "Confederate's masonic sobriquet",
     "enumeration": "9"
    },
-   "solution": "STONEWALL"
+   "solution": "STONEWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confederate's masonic sobriquet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Confederate's masonic sobriquet",
+       "at": 0,
+       "note": "a general of the Southern side in the American Civil War had a nickname that suggests the work of a mason"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Confederate general Thomas Jackson was nicknamed Stonewall, and masons build such things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "masonic"
+    }
+   }
   },
   {
    "number": 30,
@@ -553,7 +1479,34 @@
     "text": "Duel-purpose steel",
     "enumeration": "5"
    },
-   "solution": "EPEES"
+   "solution": "EPEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duel-purpose steel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duel-purpose steel",
+       "at": 0,
+       "note": "a play on dual-purpose: steel is a word for swords, and these are for fighting duels"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Epees are pointed steel swords used in duelling and fencing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "steel"
+    }
+   }
   },
   {
    "number": 31,
@@ -564,10 +1517,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"Now that the fields are, and ways are mire\" (Milton)",
+    "text": "\"Now that the fields are ——, and ways are mire\" (Milton)",
     "enumeration": "4"
    },
-   "solution": "DANK"
+   "solution": "DANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now that the fields are ——, and ways are mire\" (Milton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now that the fields are ——, and ways are mire\" (Milton)",
+       "at": 1,
+       "note": "the missing word comes from Milton's sonnet to Lawrence and describes wet winter fields"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's sonnet to Lawrence has 'Now that the fields are dank', meaning unpleasantly wet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -587,7 +1565,35 @@
      }
     ]
    },
-   "solution": "HEYPRESTO"
+   "solution": "HEYPRESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick, while the sun shines! -That'll do the trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quick, while the sun shines! -That'll do the trick",
+       "at": 0,
+       "note": "a conjuror's cry: the proverb says what to make while the sun shines, and a musical word for quick follows something very like it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb is 'make hay while the sun shines', and HAY is a pun on HEY; presto means quick in music.",
+     "definitionFit": "A conjuror says hey presto as a trick comes off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trick"
+    }
+   }
   }
  ]
 }
