@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BACKROW",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "WHOA",
+    "sure": 95,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "WIND",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +53,69 @@
    "clue": {
     "text": "Being upset about last scan, but result is not malignant",
     "enumeration": "6"
+   },
+   "solution": "BENIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not malignant",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 6,
+         "note": "upset means disturbed, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Being",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 18,
+         "note": "last asks for the final letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scan",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient is distressed over a recent scan, but the news is good.",
+     "walkthrough": "'upset' turns BEING into BEIGN, which goes 'about' the final letter of 'scan'.",
+     "definitionFit": "Doctors use this word for a growth that is harmless rather than cancerous."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -49,6 +135,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BACKROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cinema lovers' seats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cinema lovers' seats",
+       "at": 0,
+       "note": "not film fans but courting couples, who sit at a picture house where nobody can see them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Courting couples traditionally choose the seats furthest from the screen, where it is dark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lovers'"
+    }
    }
   },
   {
@@ -62,6 +176,39 @@
    "clue": {
     "text": "Be rough in jostling person nearby",
     "enumeration": "9"
+   },
+   "solution": "NEIGHBOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "person nearby",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "jostling",
+       "at": 12,
+       "note": "jostling means pushing and shoving, so letters are knocked about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be rough in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on shoving whoever is next to you in a crowd.",
+     "definitionFit": "Someone who lives next door or sits next to you."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -75,6 +222,63 @@
    "clue": {
     "text": "Sentry detailed to protect it, the instrument",
     "enumeration": "6"
+   },
+   "solution": "GUITAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the instrument",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to protect",
+       "at": 16,
+       "note": "to protect is to shield, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 7,
+         "note": "read as de-tailed, with the tail cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sentry",
+         "at": 0,
+         "gives": "GUARD",
+         "note": "a sentry is a guard"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier has been assigned to stand watch over a valuable instrument.",
+     "walkthrough": "'detailed' is read as 'de-tailed', so GUARD becomes GUAR; 'to protect' puts that round IT.",
+     "definitionFit": "A six-stringed example of a musical instrument."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "detailed"
+    }
    }
   },
   {
@@ -86,8 +290,74 @@
    },
    "length": 8,
    "clue": {
-    "text": "Disjointed notes on Cock ney's instrument, for example, and I go mad",
+    "text": "Disjointed notes on Cockney's instrument, for example, and I go mad",
     "enumeration": "8"
+   },
+   "solution": "ARPEGGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disjointed notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Cockney's",
+         "at": 20,
+         "note": "a Cockney, a working-class Londoner, is known for dropping an opening aitch"
+        }
+       ],
+       "parts": [
+        {
+         "words": "instrument",
+         "at": 30,
+         "gives": "HARP",
+         "note": "a harp is a large stringed instrument"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "for example",
+       "at": 42,
+       "gives": "EG"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mad",
+         "at": 64,
+         "note": "mad means disordered, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I go",
+         "at": 59
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is driven crazy by a Londoner's choppy playing.",
+     "walkthrough": "The 'Cockney's' way of speaking drops the H of HARP, leaving ARP; 'mad' turns I GO into GIO.",
+     "definitionFit": "It is a chord broken up, its notes played one after another instead of together."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cockney's"
+    }
    }
   },
   {
@@ -101,6 +371,39 @@
    "clue": {
     "text": "Run out of top covering",
     "enumeration": "4"
+   },
+   "solution": "ROOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top covering",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Run out",
+       "at": 0,
+       "gives": "RO",
+       "note": "RO is the cricket scorer's abbreviation for run out, a way of being dismissed"
+      },
+      {
+       "words": "of",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are no more lids left.",
+     "definitionFit": "It covers a building at its highest part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {
@@ -113,6 +416,55 @@
    "length": 8,
    "clue": {
     "text": "Starts eating milk — mad for dairy produce!"
+   },
+   "solution": "EMMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dairy produce",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Starts",
+         "at": 0,
+         "note": "starts asks for the opening letters only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eating",
+         "at": 7
+        },
+        {
+         "words": "milk",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "mad",
+       "at": 21,
+       "gives": "MENTAL",
+       "note": "mental is slang for mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone crazy about dairy food tries, oddly, to eat milk.",
+     "definitionFit": "A Swiss cheese with holes, and so an example of food made from milk."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Starts"
+    }
    }
   },
   {
@@ -126,6 +478,48 @@
    "clue": {
     "text": "About to obtain the Italian waistcoat",
     "enumeration": "5"
+   },
+   "solution": "GILET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waistcoat",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to obtain",
+       "at": 6,
+       "gives": "GET",
+       "note": "to get is to obtain"
+      },
+      {
+       "words": "the Italian",
+       "at": 16,
+       "gives": "IL",
+       "note": "il is Italian for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is on the point of buying a garment from Italy.",
+     "definitionFit": "A sleeveless jacket, worn like a waistcoat and often padded."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
    }
   },
   {
@@ -139,6 +533,11 @@
    "clue": {
     "text": "Covering how the hens pro- POTT N E ING A duce too many eggs'?",
     "enumeration": "7"
+   },
+   "solution": "OVERLAY",
+   "annotationWithheld": {
+    "why": "Held as \"Covering how the hens pro- POTT N E ING A duce too many eggs?\": stray print breaks the word produce; no scan to confirm the print",
+    "clue": "Covering how the hens pro- POTT N E ING A duce too many eggs'?"
    }
   },
   {
@@ -152,6 +551,75 @@
    "clue": {
     "text": "Emergency to bring one knight back into the Civil Service?",
     "enumeration": "6"
+   },
+   "solution": "CRISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emergency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to bring",
+       "at": 10,
+       "note": "to bring something in is to place it within something else"
+      },
+      {
+       "text": "into",
+       "at": 35,
+       "note": "into means one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Civil Service",
+       "at": 44,
+       "gives": "CS"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 30,
+         "note": "back means what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 19,
+           "gives": "I",
+           "note": "one is I in Roman numerals"
+          },
+          {
+           "words": "knight",
+           "at": 23,
+           "gives": "SIR",
+           "note": "a knight is addressed as Sir"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired titled official is recalled to government to deal with an urgent problem.",
+     "walkthrough": "'back' turns I + SIR into RISI, and 'to bring ... into' puts it inside CS.",
+     "definitionFit": "Both words name a sudden time of serious danger or difficulty."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -165,6 +633,80 @@
    "clue": {
     "text": "Specifications carry a word of warning about bringing a chimney back inside",
     "enumeration": "8"
+   },
+   "solution": "FORMULAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specifications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carry",
+       "at": 15,
+       "note": "to carry something is to hold it, so one part holds another"
+      },
+      {
+       "text": "about bringing",
+       "at": 39,
+       "note": "about means around, so one part surrounds another"
+      },
+      {
+       "text": "inside",
+       "at": 69,
+       "note": "inside means one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a word of warning",
+       "at": 21,
+       "gives": "FORE",
+       "note": "fore is the golfer's shout to people in the path of a ball"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 64,
+         "note": "back means what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 54
+          },
+          {
+           "words": "chimney",
+           "at": 56,
+           "gives": "LUM",
+           "note": "lum is a Scots word for a chimney"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Building plans caution against reinstating a chimney indoors.",
+     "walkthrough": "'back' turns A LUM into MULA; 'carry', 'about bringing' and 'inside' all say that FORE holds it.",
+     "definitionFit": "Both can mean precise statements of what something is made up of, as in a chemist's recipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -178,6 +720,40 @@
    "clue": {
     "text": "Hoped to rise from despair",
     "enumeration": "7"
+   },
+   "solution": "ASPIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to rise from",
+       "at": 6,
+       "note": "to rise from is to emerge out of, so a new word comes out of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "despair",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at their lowest looks forward to better days.",
+     "walkthrough": "'to rise from' is the anagram signal: the letters of 'despair' come up in a new order.",
+     "definitionFit": "Both mean had an ambition or longing for something."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,6 +767,59 @@
    "clue": {
     "text": "Before last performance, tries again to practise",
     "enumeration": "8"
+   },
+   "solution": "REHEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practise",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Before",
+       "at": 0,
+       "note": "before means one part stands ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tries again",
+       "at": 25,
+       "gives": "REHEARS",
+       "note": "a court that tries a case a second time rehears it"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 7,
+         "note": "last asks for the final letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "performance",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor has another go at practising ahead of the final night.",
+     "walkthrough": "'tries' is the judge's sense of the word. 'Before' puts REHEARS ahead of the 'last' letter of 'performance'.",
+     "definitionFit": "Actors and musicians run through a show in advance to get it right."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tries"
+    }
    }
   },
   {
@@ -204,6 +833,39 @@
    "clue": {
     "text": "Unfortunately Stalin was put in office",
     "enumeration": "6"
+   },
+   "solution": "INSTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in office",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unfortunately",
+       "at": 0,
+       "note": "unfortunately means badly, so letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stalin",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is regretted that the Soviet dictator came to power.",
+     "definitionFit": "To place someone formally in a post, as with a new bishop or mayor; the single-L spelling is a variant."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -217,6 +879,11 @@
    "clue": {
     "text": "Beseech university to lie REELTOREEL about charm",
     "enumeration": "7"
+   },
+   "solution": "BEGUILE",
+   "annotationWithheld": {
+    "why": "Held as \"Beseech university to lie REELTOREEL about charm\": REELTOREEL is stray print in the clue; no scan to confirm the print",
+    "clue": "Beseech university to lie REELTOREEL about charm"
    }
   },
   {
@@ -230,6 +897,34 @@
    "clue": {
     "text": "Call a halt to Arab progress?",
     "enumeration": "4"
+   },
+   "solution": "WHOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call a halt to Arab progress?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call a halt to Arab progress?",
+       "at": 0,
+       "note": "an Arab is a breed of horse, and the call is what its rider shouts to make it stop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the rider's cry to stop a horse, and an Arab is a horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Arab"
+    }
    }
   },
   {
@@ -241,8 +936,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Study of crystalline sub stances with my regional manager",
+    "text": "Study of crystalline substances with my regional manager",
     "enumeration": "10"
+   },
+   "solution": "MINERALOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study of crystalline substances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manager",
+       "at": 49,
+       "note": "a manager arranges and organises things, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my regional",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee looks into crystals alongside the area boss.",
+     "definitionFit": "The science of minerals, natural solids that mostly form crystals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "manager"
+    }
    }
   },
   {
@@ -256,6 +985,60 @@
    "clue": {
     "text": "Back firm with best ways of using marine creatures",
     "enumeration": "9"
+   },
+   "solution": "OCTOPUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marine creatures",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "back means what it points at is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "firm",
+         "at": 5,
+         "gives": "CO",
+         "note": "Co is the abbreviation for company, a firm"
+        }
+       ]
+      },
+      {
+       "words": "best",
+       "at": 15,
+       "gives": "TOP",
+       "note": "top can mean best"
+      },
+      {
+       "words": "ways of using",
+       "at": 20,
+       "gives": "USES",
+       "note": "uses are the ways in which something can be employed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investors are urged to support a company that makes the most of sea life.",
+     "walkthrough": "'Back' looks like the verb 'support', but it turns CO into OC.",
+     "definitionFit": "Eight-armed animals that live in the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
    }
   },
   {
@@ -269,6 +1052,69 @@
    "clue": {
     "text": "He chats about hiding the first choppers",
     "enumeration": "8"
+   },
+   "solution": "HATCHETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "choppers",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 15,
+       "note": "hiding means concealing, so one part conceals another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about means turned here and there, so letters move round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He chats",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 26,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man talks of concealing the earliest helicopters.",
+     "walkthrough": "'about' rearranges HE CHATS into HACHETS, 'hiding' the 'first' letter of 'the'.",
+     "definitionFit": "Small axes are tools for chopping wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "choppers"
+    }
    }
   },
   {
@@ -282,6 +1128,60 @@
    "clue": {
     "text": "Well rounded dog you in France hold to be champion",
     "enumeration": "10"
+   },
+   "solution": "CURVACEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well rounded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dog",
+       "at": 13,
+       "gives": "CUR",
+       "note": "a cur is a mongrel dog"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "hold to be",
+         "at": 31,
+         "note": "to hold is to contain, so one part contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you in France",
+         "at": 17,
+         "gives": "VOUS",
+         "note": "vous is French for you"
+        },
+        {
+         "words": "champion",
+         "at": 42,
+         "gives": "ACE",
+         "note": "an ace is a champion, a star performer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plump dog is reckoned by the French owner to be a prizewinner.",
+     "walkthrough": "'hold to be' says VOUS contains ACE.",
+     "definitionFit": "Describes a figure with full, shapely curves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
    }
   },
   {
@@ -295,6 +1195,58 @@
    "clue": {
     "text": "Incite revolution about unknown townsman",
     "enumeration": "7"
+   },
+   "solution": "CITIZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "townsman",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolution",
+         "at": 7,
+         "note": "revolution means upheaval, so letters are overturned"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Incite",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "unknown",
+       "at": 24,
+       "gives": "Z",
+       "note": "z is one of the letters used for an unknown in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stirs up an uprising over an anonymous local.",
+     "walkthrough": "'revolution' turns INCITE into CITIEN, which goes 'about' Z.",
+     "definitionFit": "An inhabitant of a city or town, especially one with civic rights."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -308,6 +1260,42 @@
    "clue": {
     "text": "Way to record part of flight",
     "enumeration": "4"
+   },
+   "solution": "STEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of flight",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Way",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the abbreviation for street, a way"
+      },
+      {
+       "words": "record",
+       "at": 7,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger wonders how to film some of a plane trip.",
+     "definitionFit": "The flight is a flight of stairs, and this is one stair of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -321,6 +1309,40 @@
    "clue": {
     "text": "Spend a lot of time on the journey",
     "enumeration": "7"
+   },
+   "solution": "PASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the journey",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spend",
+       "at": 0,
+       "gives": "PASS",
+       "note": "to pass the time is to spend it"
+      },
+      {
+       "words": "a lot of time",
+       "at": 6,
+       "gives": "AGE",
+       "note": "an age is a very long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The traveller has a long trip ahead.",
+     "definitionFit": "Both can mean a voyage, especially one by sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -334,6 +1356,11 @@
    "clue": {
     "text": "First to turn east for con",
     "enumeration": "6"
+   },
+   "solution": "STRIFE",
+   "annotationWithheld": {
+    "why": "Held as \"First to turn east for con\": the OCR cut the last word, the definition (conflict?); no scan to confirm the print",
+    "clue": "First to turn east for con"
    }
   },
   {
@@ -347,6 +1374,47 @@
    "clue": {
     "text": "Convulsions about work themes",
     "enumeration": "6"
+   },
+   "solution": "TOPICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "themes",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Convulsions",
+       "at": 0,
+       "gives": "TICS",
+       "note": "tics are involuntary twitches of the muscles"
+      },
+      {
+       "words": "work",
+       "at": 18,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrown into fits by the subjects raised at the office.",
+     "definitionFit": "Both mean the subjects of a talk or piece of writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -360,6 +1428,56 @@
    "clue": {
     "text": "Father came back up on a Commonwealth island",
     "enumeration": "5"
+   },
+   "solution": "PAPUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commonwealth island",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "Pa is a word for father"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "came back",
+         "at": 7,
+         "note": "came back means returned, so what it points at is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad returned to a place in the old Empire.",
+     "walkthrough": "'came back' turns UP into PU.",
+     "definitionFit": "The territory is part of New Guinea, the island shared by a Commonwealth state north of Australia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -372,6 +1490,40 @@
    "length": 8,
    "clue": {
     "text": "Monotreme is in supply at doctors"
+   },
+   "solution": "PLATYPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monotreme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "doctors",
+       "at": 26,
+       "note": "to doctor something is to tamper with it, so letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supply at",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange egg-laying animal is kept in stock at the surgery.",
+     "definitionFit": "Monotremes are the egg-laying mammals, and the duck-billed one from Australia is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "doctors"
+    }
    }
   },
   {
@@ -385,6 +1537,29 @@
    "clue": {
     "text": "Turn to the oboes",
     "enumeration": "4"
+   },
+   "solution": "WIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn",
+      "at": 0,
+      "meaning": "to twist or coil, as a road or a clock spring does"
+     },
+     {
+      "text": "the oboes",
+      "at": 8,
+      "meaning": "the section of an orchestra these instruments belong to"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A road can turn or twist this way, and oboes sit in this section of an orchestra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -398,6 +1573,75 @@
    "clue": {
     "text": "Transport Buddhist faith around: terrible pile-up (non-U!)",
     "enumeration": "8"
+   },
+   "solution": "ZEPPELIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 25,
+       "note": "around means one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Buddhist faith",
+       "at": 10,
+       "gives": "ZEN",
+       "note": "Zen is a school of Buddhism"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terrible",
+         "at": 33,
+         "note": "terrible means in a bad state, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "non-U",
+           "at": 51,
+           "note": "non-U says the letter U is not there"
+          }
+         ],
+         "parts": [
+          {
+           "words": "pile-up",
+           "at": 42,
+           "note": "taken as written"
+          },
+          {
+           "gives": "U"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moving a Buddhist creed about ends in a vulgar, dreadful crash.",
+     "walkthrough": "'non-U', a dated British label for manners that are not upper-class, takes U from PILE-UP; 'terrible' turns PILEP into PPELI, and ZEN goes 'around' it.",
+     "definitionFit": "A rigid airship that once carried passengers, so an example of a means of travel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "non-U"
+    }
    }
   },
   {
@@ -411,6 +1655,11 @@
    "clue": {
     "text": "Carnival that is fast devel journey",
     "enumeration": "6"
+   },
+   "solution": "FIESTA",
+   "annotationWithheld": {
+    "why": "Held as \"Carnival that is fast devel journey\": the OCR cut the last word (developing?) and ran in the end of 21 down; no scan to confirm the print",
+    "clue": "Carnival that is fast devel journey"
    }
   },
   {
@@ -424,6 +1673,40 @@
    "clue": {
     "text": "Gets close to fish on the left",
     "enumeration": "8"
+   },
+   "solution": "NEARSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the left",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gets close to",
+       "at": 0,
+       "gives": "NEARS",
+       "note": "to near something is to approach it"
+      },
+      {
+       "words": "fish",
+       "at": 14,
+       "gives": "IDE",
+       "note": "an ide is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler or diver edges up to a fish on one side.",
+     "definitionFit": "In Britain, where traffic keeps left, it describes the side of a car by the kerb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -437,6 +1720,41 @@
    "clue": {
     "text": "The French understand he is a tenant",
     "enumeration": "6"
+   },
+   "solution": "LESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he is a tenant",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LES",
+       "note": "les is the plural French word for 'the'"
+      },
+      {
+       "words": "understand",
+       "at": 11,
+       "gives": "SEE",
+       "note": "to see is to understand, as in 'I see'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France gather that a man rents his home.",
+     "definitionFit": "The person who holds a lease is the one renting the property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   }
  ]
