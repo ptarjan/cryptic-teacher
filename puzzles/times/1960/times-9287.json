@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 33 answers the paper printed; printed-crossing fills: 15-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "36 entries, 74 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
   "printed": {
    "1-across": "INCOGNITO",
    "1-down": "INCUS",
@@ -53,8 +53,28 @@
    "29-across": "VICARIOUS",
    "30-across": "AMASS",
    "32-across": "REDRESSES"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "KIDGLOVES",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "LARGE",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "SERGE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +88,33 @@
     "text": "\"The Great Unknown \" ?",
     "enumeration": "9"
    },
-   "solution": "INCOGNITO"
+   "solution": "INCOGNITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Great Unknown",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Great Unknown",
+       "at": 1,
+       "note": "a nickname of Sir Walter Scott, who published his novels without his name: think of how such a celebrity goes about"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A celebrity who conceals their identity travels this way, remaining both great and unrecognised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Unknown"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,10 +125,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Funny place for a bone-in a pin cushion !",
+    "text": "Funny place for a bone — in a pin cushion !",
     "enumeration": "5"
    },
-   "solution": "INCUS"
+   "solution": "INCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bone",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Funny place for",
+       "at": 0,
+       "note": "a place for something tells you where it can be found"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that the letters lie within what is printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pin cushion",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is startled to find a bone stuck among the sewing things.",
+     "definitionFit": "This is the tiny anvil-shaped bone of the middle ear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Funny"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +181,34 @@
     "text": "She's just sweet !",
     "enumeration": "9"
    },
-   "solution": "CHARLOTTE"
+   "solution": "CHARLOTTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's just sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's just sweet",
+       "at": 0,
+       "note": "in Britain a sweet is a dessert: find a girl's name that is also a pudding with fruit and bread or sponge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a woman's name and also a moulded fruit pudding, which the British call a sweet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +222,11 @@
     "text": "A turn of horseplay ashore",
     "enumeration": "7"
    },
-   "solution": "GARLAND"
+   "solution": "GARLAND",
+   "annotationWithheld": {
+    "why": "Clue as held, A turn of horseplay ashore, gives RAG backwards + LAND but has no word defining GARLAND; every word is used in the wordplay.",
+    "clue": "A turn of horseplay ashore"
+   }
   },
   {
    "number": 4,
@@ -124,7 +240,42 @@
     "text": "Darnel I gather here",
     "enumeration": "7"
    },
-   "solution": "IRELAND"
+   "solution": "IRELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gather",
+       "at": 9,
+       "note": "gathering things up brings them together in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Darnel I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is out in the fields picking weeds.",
+     "walkthrough": "Darnel is a grass-like weed. 'gather' rearranges DARNEL I, and 'here' is a very loose definition: merely the place where the gathering is done.",
+     "definitionFit": "The clue's 'here' only says that a place is wanted, and this is a country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gather"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +289,50 @@
     "text": "At the most favourable optimism may develop doubt",
     "enumeration": "7"
    },
-   "solution": "OPTIMUM"
+   "solution": "OPTIMUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the most favourable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "may develop",
+       "at": 32,
+       "note": "to develop is to change into another form, so part of a word gives way to something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "optimism",
+       "at": 23,
+       "note": "taken as written, before its ending changes"
+      },
+      {
+       "gives": "ISM"
+      },
+      {
+       "words": "doubt",
+       "at": 44,
+       "gives": "UM",
+       "note": "um is what someone in doubt says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even in the best conditions a hopeful outlook can turn uncertain.",
+     "definitionFit": "Conditions at their best possible, or most favourable, are described by this Latin superlative."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "develop"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +346,34 @@
     "text": "It's quite a relief",
     "enumeration": "5"
    },
-   "solution": "CAMEO"
+   "solution": "CAMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's quite a relief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's quite a relief",
+       "at": 0,
+       "note": "not comfort after worry: relief here is carving that stands out from its background"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This small carved gem or brooch has its design raised above the background, which sculptors call relief."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 6,
@@ -166,7 +387,34 @@
     "text": "Thackeray wrote of new ones",
     "enumeration": "5"
    },
-   "solution": "COMES"
+   "solution": "COMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thackeray wrote of new ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thackeray wrote of new ones",
+       "at": 0,
+       "note": "one of his novels is about a family whose surname begins with 'New': what is the rest of it?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thackeray's novel The Newcomes supplies the word once 'new' is taken from the family surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +428,43 @@
     "text": "He's antipodean, or am I ?",
     "enumeration": "5"
    },
-   "solution": "MAORI"
+   "solution": "MAORI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's antipodean, or am I",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "He's antipodean",
+       "at": 0,
+       "note": "the antipodes are on the opposite side of the world, so things there are turned about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or am I",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A speaker wonders which of two people comes from the far side of the world.",
+     "walkthrough": "'antipodean' does double work: it suggests OR AM I is turned about, and it says where he lives.",
+     "definitionFit": "He belongs to the indigenous people of New Zealand, on the other side of the globe from Britain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "antipodean"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +478,34 @@
     "text": "Result of looking too far ahead ?",
     "enumeration": "9"
    },
-   "solution": "OVERSIGHT"
+   "solution": "OVERSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of looking too far ahead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Result of looking too far ahead",
+       "at": 0,
+       "note": "if the gaze passes above what is close by, something gets missed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Looking beyond what is near makes you miss it, and such a mistake is a failure to notice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ahead"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +519,34 @@
     "text": "This man, presumably, has a safe seat .",
     "enumeration": "5"
    },
-   "solution": "CHAIR"
+   "solution": "CHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This man, presumably, has a safe seat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This man, presumably, has a safe seat",
+       "at": 0,
+       "note": "not an MP sure of re-election: put the missing word in front of 'man' and you have someone who presides at a meeting, seated"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Added to 'man' it names whoever presides at a meeting, and by itself it is something to sit on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +560,33 @@
     "text": "Offhand, in a manner of speaking",
     "enumeration": "9"
    },
-   "solution": "EXTEMPORE"
+   "solution": "EXTEMPORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offhand, in a manner of speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Offhand, in a manner of speaking",
+       "at": 0,
+       "note": "not a casual 'so to say': it is a literal manner in which a speech can be made, off the cuff"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A speech made without preparation or notes is delivered this way, literally an offhand style of talking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Offhand"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +600,34 @@
     "text": "She doesn't take the cake, on the contrary",
     "enumeration": "7"
    },
-   "solution": "SULTANA"
+   "solution": "SULTANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She doesn't take the cake, on the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She doesn't take the cake, on the contrary",
+       "at": 0,
+       "note": "turn it round, so that the cake takes her: a royal wife who shares her name with a baking ingredient"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Muslim ruler's wife shares her name with a dried grape, and it is the cake that takes the fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +641,48 @@
     "text": "Mother jibs at joining clubs !",
     "enumeration": "7"
    },
-   "solution": "MASHIES"
+   "solution": "MASHIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clubs",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 15,
+       "note": "joining means connecting, so the pieces are fixed side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "Ma is a familiar name for a mother"
+      },
+      {
+       "words": "jibs at",
+       "at": 7,
+       "gives": "SHIES",
+       "note": "a horse that jibs at a fence shies at it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother refuses to become a member of any clubs.",
+     "definitionFit": "These are old-fashioned golf irons, roughly today's five-irons, used for medium shots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clubs"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +696,34 @@
     "text": "Example of current verse ?",
     "enumeration": "5"
    },
-   "solution": "ANODE"
+   "solution": "ANODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Example of current verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Example of current verse",
+       "at": 0,
+       "note": "current is electrical rather than modern: a terminal it flows through, whose letters also divide into an article and a type of poem"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an electrode through which current flows, and its letters also spell out a single lyric poem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +737,40 @@
     "text": "A word from the announcer",
     "enumeration": "4"
    },
-   "solution": "NOUN"
+   "solution": "NOUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from shows the letters are to be taken out of a longer stretch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the announcer",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio presenter is about to say something.",
+     "definitionFit": "It is one of the parts of speech, the kind that names a person, place or thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "word"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +784,34 @@
     "text": "Who caught the grasshopper ?",
     "enumeration": "7"
    },
-   "solution": "KATYDID"
+   "solution": "KATYDID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who caught the grasshopper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who caught the grasshopper",
+       "at": 0,
+       "note": "reply to the question with a girl's name and a verb, and the reply names the insect itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This American insect, a relative of grasshoppers, is named after its call, which sounds like a girl being blamed for something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Who"
+    }
+   }
   },
   {
    "number": 15,
@@ -312,7 +831,34 @@
      }
     ]
    },
-   "solution": "KIDGLOVES"
+   "solution": "KIDGLOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy for Nanny's little ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handy for Nanny's little ones",
+       "at": 0,
+       "note": "Nanny is a goat, her little ones give a soft leather, and 'handy' means worn on the hands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A nanny goat's young give the fine leather for this handwear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nanny's"
+    }
+   }
   },
   {
    "number": 16,
@@ -326,7 +872,34 @@
     "text": "Cool-headed old Britons ?",
     "enumeration": "5"
    },
-   "solution": "ICENI"
+   "solution": "ICENI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cool-headed old Britons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cool-headed old Britons",
+       "at": 0,
+       "note": "an ancient tribe, Boudicca's people, whose name is headed by something cold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Boudicca's ancient British tribe has a name that starts with frozen water, so it is cool at its head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cool-headed"
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +913,33 @@
     "text": "It's at seven, said Browning",
     "enumeration": "7"
    },
-   "solution": "MORNING"
+   "solution": "MORNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's at seven, said Browning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's at seven, said Browning",
+       "at": 0,
+       "note": "not an appointment: recall the song in Robert Browning's Pippa Passes, which begins 'The year's at the spring'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pippa's song in Browning's poem Pippa Passes places this part of the day 'at seven'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seven"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +953,36 @@
     "text": "A tumbler seems to hold the preservative",
     "enumeration": "9"
    },
-   "solution": "ISINGLASS"
+   "solution": "ISINGLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the preservative",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IS IN GLASS",
+     "parts": [
+      {
+       "words": "A tumbler seems to hold",
+       "at": 0,
+       "note": "a tumbler is a drinking vessel, so whatever it holds can be said to be inside one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinking vessel appears to contain something used in pickling.",
+     "definitionFit": "This gelatin obtained from fish was once used in British homes for preserving eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tumbler"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +996,34 @@
     "text": "Article of furniture for a green room?",
     "enumeration": "7"
    },
-   "solution": "DRESSER"
+   "solution": "DRESSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Article of furniture for a green room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Article of furniture for a green room",
+       "at": 0,
+       "note": "a green room is where actors wait, so think of a kitchen piece that is also a person who helps actors with costumes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a sideboard for crockery, and also the theatre assistant who helps actors into costume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1037,11 @@
     "text": "Spite",
     "enumeration": "7"
    },
-   "solution": "RANCOUR"
+   "solution": "RANCOUR",
+   "annotationWithheld": {
+    "why": "Clue as held is the single word 'Spite', a bare synonym of RANCOUR with no wordplay: the rest of the clue seems to have been lost in the OCR.",
+    "clue": "Spite"
+   }
   },
   {
    "number": 21,
@@ -396,7 +1055,47 @@
     "text": "See a practical man concerning a catalogue",
     "enumeration": "7"
    },
-   "solution": "REALIST"
+   "solution": "REALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See a practical man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 20,
+       "gives": "RE",
+       "note": "re means about or on the subject of"
+      },
+      {
+       "words": "a",
+       "at": 31,
+       "gives": "A"
+      },
+      {
+       "words": "catalogue",
+       "at": 33,
+       "gives": "LIST",
+       "note": "a catalogue is an itemised list"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to consult a sensible fellow about a brochure.",
+     "walkthrough": "'See' only invites you to picture the practical man; the rest of the clue builds the word.",
+     "definitionFit": "Someone who takes things as they are, without idealism, is practical."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 21,
@@ -410,7 +1109,41 @@
     "text": "Sat again in comfort",
     "enumeration": "7"
    },
-   "solution": "REPOSED"
+   "solution": "REPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in comfort",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 4,
+       "gives": "RE",
+       "note": "the prefix re- means again"
+      },
+      {
+       "words": "Sat",
+       "at": 0,
+       "gives": "POSED",
+       "note": "one who sat for an artist posed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody returned to a cosy armchair.",
+     "definitionFit": "Someone lying at rest is settled in comfort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sat"
+    }
+   }
   },
   {
    "number": 22,
@@ -424,7 +1157,34 @@
     "text": "Extent of a Middle East battlefield ?",
     "enumeration": "7"
    },
-   "solution": "ACREAGE"
+   "solution": "ACREAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extent of a Middle East battlefield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extent of a Middle East battlefield",
+       "at": 0,
+       "note": "an area of land, beginning with the port besieged by the Crusaders and later by Napoleon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an extent of land, and opens with Acre, the port fought over by Crusaders and by Napoleon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Extent"
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1198,42 @@
     "text": "Give 'em an inversion",
     "enumeration": "4"
    },
-   "solution": "NAME"
+   "solution": "NAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "inversion",
+       "at": 12,
+       "note": "an inversion is a turning upside down, so the order is turned about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'em an",
+       "at": 5,
+       "gives": "EMAN",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody should show them something upside down.",
+     "definitionFit": "Asked to give three examples of something, you state or cite them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Give"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1247,34 @@
     "text": "Wool can make one fat, apparently",
     "enumeration": "7"
    },
-   "solution": "LANOLIN"
+   "solution": "LANOLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wool can make one fat, apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wool can make one fat, apparently",
+       "at": 0,
+       "note": "nobody puts on weight: 'one fat' is a type of grease, and sheep's fleece yields it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This grease used in ointments is extracted from sheep's fleece, so wool does produce a fat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fat"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1288,28 @@
     "text": "Harder to please, or more agreeable ?",
     "enumeration": "5"
    },
-   "solution": "NICER"
+   "solution": "NICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harder to please",
+      "at": 0,
+      "meaning": "in an older sense, more fussy or fastidious"
+     },
+     {
+      "text": "more agreeable",
+      "at": 21,
+      "meaning": "in the everyday sense, more pleasant"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The adjective once meant fastidious, hence harder to satisfy, and now means pleasant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -479,6 +1322,33 @@
    "clue": {
     "text": "One is quite free to be at it",
     "enumeration": "5"
+   },
+   "solution": "LARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is quite free to be at it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is quite free to be at it",
+       "at": 0,
+       "note": "put the missing word after 'at', and the phrase describes an escaped prisoner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Following 'at', it makes a phrase meaning at liberty, like an escaped convict."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -493,7 +1363,34 @@
     "text": "Father, the model tramp ?",
     "enumeration": "7"
    },
-   "solution": "PARAGON"
+   "solution": "PARAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father, the model tramp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Father, the model tramp",
+       "at": 0,
+       "note": "a short name for father, followed by two short words for how a tramp is dressed, in tatters; together they name a model of excellence"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a model of perfection, and splits into a familiar father and the tattered clothing he wears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 28,
@@ -507,7 +1404,34 @@
     "text": "Their following is a straightforward procedure",
     "enumeration": "5"
    },
-   "solution": "NOSES"
+   "solution": "NOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their following is a straightforward procedure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their following is a straightforward procedure",
+       "at": 0,
+       "note": "no disciples here: the parts of the face that people are told to follow when the way is straight ahead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To go straight forward is, idiomatically, to follow this facial feature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 29,
@@ -521,7 +1445,11 @@
     "text": "A service-man gets promises to pay",
     "enumeration": "9"
    },
-   "solution": "VICARIOUS"
+   "solution": "VICARIOUS",
+   "annotationWithheld": {
+    "why": "Clue as held, A service-man gets promises to pay, gives VICAR + IOUS but has no word defining VICARIOUS; every word is used in the wordplay.",
+    "clue": "A service-man gets promises to pay"
+   }
   },
   {
    "number": 30,
@@ -535,7 +1463,39 @@
     "text": "Get together a great deal",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "great deal",
+       "at": 15,
+       "gives": "MASS",
+       "note": "a mass of something is a large quantity of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people collaborate to arrange a splendid bargain.",
+     "definitionFit": "To gather or accumulate things, such as a fortune, is to get them together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 31,
@@ -548,6 +1508,30 @@
    "clue": {
     "text": "It might suit a Russian",
     "enumeration": "5"
+   },
+   "solution": "SERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might suit",
+      "at": 0,
+      "meaning": "suit in the tailoring sense: a hard-wearing cloth that can be made into one"
+     },
+     {
+      "text": "a Russian",
+      "at": 14,
+      "meaning": "a man's first name borne by the Russian ballet impresario Diaghilev"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A strong twilled fabric is used for suits, and the same word is the first name of Diaghilev, the Russian impresario."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -562,7 +1546,33 @@
     "text": "How 19 makes amends ?",
     "enumeration": "9"
    },
-   "solution": "REDRESSES"
+   "solution": "REDRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How 19 makes amends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How 19 makes amends",
+       "at": 0,
+       "note": "think what the theatre worker at 19 across would do to an actor wrongly clothed: do the job a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who puts right a wrong does this, and a theatre costume assistant correcting a mistake would clothe the actor again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
