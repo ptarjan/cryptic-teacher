@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-05",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed; printed-crossing fills: 21-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "2-down": "ILLBRED",
    "5-down": "PHANTOM",
@@ -44,8 +44,38 @@
    "24-across": "SPIRITS",
    "25-across": "MARMION",
    "26-across": "ARTESIANWELL"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "PRINCERUPERT",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "ROCKY",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "TACKLES",
+    "sure": 92,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DINED",
+    "sure": 88,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "HARRIER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,6 +94,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRINCERUPERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King Charles's favourite charger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "King Charles's favourite charger",
+       "at": 0,
+       "note": "not a warhorse: think of the royal nephew and favourite who led cavalry charges in the English Civil War"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Charles I's nephew commanded the Royalist cavalry and was famous for headlong charges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charger"
+    }
    }
   },
   {
@@ -77,6 +135,36 @@
    "clue": {
     "text": "Pedlar of forward type? .",
     "enumeration": "7"
+   },
+   "solution": "PACKMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pedlar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PACK MAN",
+     "parts": [
+      {
+       "words": "forward type",
+       "at": 10,
+       "note": "in rugby the forwards together form the pack, so a forward is a man of the pack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A door-to-door seller is rather pushy.",
+     "definitionFit": "An old name for a travelling seller who carried goods in a bundle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "forward"
+    }
    }
   },
   {
@@ -97,7 +185,52 @@
      }
     ]
    },
-   "solution": "ILLBRED"
+   "solution": "ILLBRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rude",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 1,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terribly",
+         "at": 16,
+         "note": "terribly means badly, so letters are put in a bad order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dr Bell",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain doctor has appalling manners.",
+     "definitionFit": "Someone badly brought up shows poor manners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "terribly"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,6 +243,48 @@
    "clue": {
     "text": "Big building chief is able to 'get round the Swift girl",
     "enumeration": "9"
+   },
+   "solution": "CASTELLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big building chief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get round",
+       "at": 31,
+       "note": "to get round something is to surround it, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is able to",
+       "at": 19,
+       "gives": "CAN",
+       "note": "to be able to is expressed by can"
+      },
+      {
+       "words": "the Swift girl",
+       "at": 41,
+       "gives": "STELLA",
+       "note": "Stella was Jonathan Swift's name for Esther Johnson, addressed in his Journal to Stella"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A construction boss manages to charm a quick young woman.",
+     "definitionFit": "The governor of a castle is in charge of a very large building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Swift"
+    }
    }
   },
   {
@@ -123,6 +298,33 @@
    "clue": {
     "text": "Like a logan stone in both senses ?",
     "enumeration": "5"
+   },
+   "solution": "ROCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a logan stone in both senses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a logan stone in both senses",
+       "at": 0,
+       "note": "a logan stone is a boulder so balanced that it sways: one sense is what it is made of, the other is how it moves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A logan stone is a boulder, so made of stone, and is balanced so that it wobbles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -137,7 +339,71 @@
     "text": "Ghost of member turns up without hat on-odd !",
     "enumeration": "7"
    },
-   "solution": "PHANTOM"
+   "solution": "PHANTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 25,
+       "note": "without can mean outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 16,
+         "note": "to turn upwards in a down clue is to be read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "member",
+         "at": 9,
+         "gives": "MP",
+         "note": "an MP is a member of Parliament"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 40,
+         "note": "odd means peculiar, so letters are strangely arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat on",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The spirit of a club member appears, strangely bareheaded.",
+     "definitionFit": "Both are names for an apparition of the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +417,41 @@
     "text": "Disturbance in court",
     "enumeration": "7"
    },
-   "solution": "RUCTION"
+   "solution": "RUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disturbance in court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Disturbance",
+       "at": 0,
+       "note": "a disturbance upsets good order, so letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in court",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A trial is interrupted by a rowdy scene.",
+     "definitionFit": "A noisy row or quarrel is just what would disrupt a trial."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -164,6 +464,59 @@
    "clue": {
     "text": "Toper trips over feet, seeing flying reptiles",
     "enumeration": "12"
+   },
+   "solution": "PTERODACTYLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flying reptiles",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 12,
+       "note": "over means above, which in a down entry puts one piece ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trips",
+         "at": 6,
+         "note": "to trip is to stumble, so the letters fall about out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Toper",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "feet",
+       "at": 17,
+       "gives": "DACTYLS",
+       "note": "in poetry a dactyl is a metrical foot, one long syllable then two short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunk stumbles about and hallucinates prehistoric monsters overhead.",
+     "definitionFit": "These were winged creatures of the dinosaur age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -177,6 +530,33 @@
    "clue": {
     "text": "Tries to stop 1 dn on the field ?",
     "enumeration": "7"
+   },
+   "solution": "TACKLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tries to stop 1 dn on the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tries to stop 1 dn on the field",
+       "at": 0,
+       "note": "1 down can be a rugby forward, and this is how an opponent attempts to bring such a player to a halt"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In rugby a player who grabs an opposing forward is attempting to bring that runner down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tries"
+    }
    }
   },
   {
@@ -191,7 +571,51 @@
     "text": "Church to clean out, or part of it",
     "enumeration": "7"
    },
-   "solution": "CHANCEL"
+   "solution": "CHANCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of it",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Church",
+       "at": 0,
+       "gives": "CH"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 16,
+         "note": "out can mean wrong or in disorder, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clean",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleaner faces sweeping the whole church, or just a section.",
+     "definitionFit": "The 'it' is the church, and this is the area around its altar."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +629,32 @@
     "text": "Book of Jeremiah",
     "enumeration": "12"
    },
-   "solution": "LAMENTATIONS"
+   "solution": "LAMENTATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book of Jeremiah",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book of Jeremiah",
+       "at": 0,
+       "note": "not the book that bears the prophet's name, but another in the Old Testament traditionally credited to that prophet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This Old Testament work of mourning for Jerusalem was traditionally ascribed to the prophet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +668,40 @@
     "text": "Compunction shown about a walrus",
     "enumeration": "7"
    },
-   "solution": "REMORSE"
+   "solution": "REMORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compunction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 18,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a letter"
+      },
+      {
+       "words": "a walrus",
+       "at": 24,
+       "gives": "MORSE",
+       "note": "morse is an old name for the walrus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels guilty over their treatment of a large tusked sea animal.",
+     "definitionFit": "Both are the pricking of conscience after doing wrong."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -232,6 +714,70 @@
    "clue": {
     "text": "My tutor and I lose 'nothing resolving this element",
     "enumeration": "7"
+   },
+   "solution": "YTTRIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this element",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resolving",
+       "at": 29,
+       "note": "resolving can mean breaking down into parts, so letters are re-sorted"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lose",
+         "at": 15,
+         "note": "to lose something is to be without it, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "My tutor",
+           "at": 0,
+           "note": "taken as written"
+          },
+          {
+           "words": "I",
+           "at": 13,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "nothing",
+         "at": 21,
+         "gives": "O",
+         "note": "nothing is zero, written as the round letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student and teacher have no harm in trying to work out a chemistry puzzle.",
+     "walkthrough": "'lose nothing' takes the O out of MY TUTOR and I; 'resolving' then rearranges MYTUTRI.",
+     "definitionFit": "It is a metallic chemical element, symbol Y, atomic number 39."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -245,6 +791,34 @@
    "clue": {
     "text": "Lowered fare late in the day",
     "enumeration": "5"
+   },
+   "solution": "DINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowered fare late in the day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lowered fare late in the day",
+       "at": 0,
+       "note": "not a cheap evening ticket: fare is food, and to lower it is to swallow it down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To lower food is to get it down one's throat, and the evening meal comes late in the day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
    }
   },
   {
@@ -269,7 +843,32 @@
      }
     ]
    },
-   "solution": "LASTMANIN"
+   "solution": "LASTMANIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One encouraged to play the game in a close match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One encouraged to play the game in a close match",
+       "at": 0,
+       "note": "recalls Newbolt's poem about a tense cricket match, with its refrain 'Play up! play up! and play the game!'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Newbolt's 'Vitai Lampada' the number eleven batsman, with ten runs needed, is urged to 'play the game'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +882,49 @@
     "text": "The controller of course has cattle on the island",
     "enumeration": "9"
    },
-   "solution": "STEERSMAN"
+   "solution": "STEERSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The controller of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cattle",
+       "at": 29,
+       "gives": "STEERS",
+       "note": "steers are young castrated bulls"
+      },
+      {
+       "words": "the island",
+       "at": 39,
+       "gives": "MAN",
+       "note": "Man is an island in the Irish Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, the person in charge keeps a herd on the isle.",
+     "definitionFit": "The course is a ship's, and the helm is in the hands of this sailor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,6 +937,41 @@
    "clue": {
     "text": "Organizers of one creche are sticking together",
     "enumeration": "9"
+   },
+   "solution": "COHERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sticking together",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Organizers of",
+       "at": 0,
+       "note": "organizers put things into order, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one creche",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people who run a nursery are staying loyal to each other.",
+     "definitionFit": "From the Latin for clinging to one another, it names the state of holding firmly as a whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Organizers"
+    }
    }
   },
   {
@@ -309,6 +985,29 @@
    "clue": {
     "text": "Dog worries someone ?",
     "enumeration": "7"
+   },
+   "solution": "HARRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0,
+      "meaning": "a hound bred for hunting hares"
+     },
+     {
+      "text": "worries someone",
+      "at": 4,
+      "meaning": "stands for one who pesters or torments other people"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a hound used for hunting hares, and a person who harries others worries them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worries"
+    }
    }
   },
   {
@@ -323,7 +1022,52 @@
     "text": "Understand Madrid team is taking a point",
     "enumeration": "7"
    },
-   "solution": "REALISE"
+   "solution": "REALISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 26,
+       "note": "taking means picking up, so one more piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Madrid team",
+       "at": 11,
+       "gives": "REAL",
+       "note": "Real Madrid is the famous Spanish football club"
+      },
+      {
+       "words": "is",
+       "at": 23
+      },
+      {
+       "words": "a point",
+       "at": 33,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Learn that the Spanish footballers have settled for a draw.",
+     "definitionFit": "Both mean to become aware of or grasp a fact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1081,64 @@
     "text": "Some difficulty about Mr .French going to a dance",
     "enumeration": "5"
    },
-   "solution": "RUMBA"
+   "solution": "RUMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 33,
+       "note": "going to means travelling up to, so what is built so far meets the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 16,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Some difficulty",
+         "at": 0,
+         "gives": "RUB",
+         "note": "a rub is a snag, as in Hamlet's 'ay, there's the rub'"
+        },
+        {
+         "words": "Mr .French",
+         "at": 22,
+         "gives": "M",
+         "note": "M is the French abbreviation for Monsieur, their Mr"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a problem over whether a Mr French will attend a ball.",
+     "definitionFit": "It is a rhythmic ballroom step of Cuban origin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1152,48 @@
     "text": "Day-dream of a little turn on the lake?",
     "enumeration": "7"
    },
-   "solution": "REVERIE"
+   "solution": "REVERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Day-dream",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little turn",
+       "at": 13,
+       "gives": "REV",
+       "note": "a turn is a revolution, made little as rev"
+      },
+      {
+       "words": "the lake",
+       "at": 30,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muses about a short boat trip.",
+     "definitionFit": "Both mean a state of being lost in pleasant thought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1207,28 @@
     "text": "Warlike epigrammatist ?",
     "enumeration": "7"
    },
-   "solution": "MARTIAL"
+   "solution": "MARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warlike",
+      "at": 0,
+      "meaning": "to do with fighting, from the Roman god of battle"
+     },
+     {
+      "text": "epigrammatist",
+      "at": 8,
+      "meaning": "the Roman poet of the first century AD known for short witty verses"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The adjective means soldierly; the name is that of the Roman poet who wrote the Epigrams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1248,43 @@
      }
     ]
    },
-   "solution": "FATFARM"
+   "solution": "YARDARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on board",
+      "at": 11,
+      "note": "stands for something found on board a ship"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "CID",
+       "at": 0,
+       "gives": "YARD",
+       "note": "the CID is the detective branch at Scotland Yard, London's police headquarters, called 'the Yard'"
+      },
+      {
+       "words": "member",
+       "at": 4,
+       "gives": "ARM",
+       "note": "a member is a limb, such as an arm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police detective sits on a committee or has joined a ship.",
+     "definitionFit": "It is the end of the spar carrying a square sail, so it is found on a ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1298,71 @@
     "text": "African people like morning rising, one concludes",
     "enumeration": "5"
    },
-   "solution": "MASAI"
+   "solution": "MASAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "concludes",
+       "at": 40,
+       "note": "to conclude is to come last, so this piece goes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 28,
+         "note": "rising in a down entry means reading upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "like",
+           "at": 15,
+           "gives": "AS",
+           "note": "as means like in a comparison"
+          },
+          {
+           "words": "morning",
+           "at": 20,
+           "gives": "AM",
+           "note": "am marks times before noon"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody decides that Africans enjoy getting up early.",
+     "definitionFit": "They are a cattle-herding people of Kenya and Tanzania."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1376,52 @@
     "text": "Clergyman gets the odd rise. What's the game ?",
     "enumeration": "7"
    },
-   "solution": "REVERSI"
+   "solution": "REVERSI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the game",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clergyman",
+       "at": 0,
+       "gives": "REV",
+       "note": "Rev is short for Reverend"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 19,
+         "note": "odd means peculiar, so the letters take a strange arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rise",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vicar's occasional pay increases make someone suspicious.",
+     "definitionFit": "It is a board contest with two-coloured discs, also sold as Othello."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1435,30 @@
     "text": "Late drinks ?.",
     "enumeration": "7"
    },
-   "solution": "SPIRITS"
+   "solution": "SPIRITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late",
+      "at": 0,
+      "meaning": "late means dead, so the late are ghosts"
+     },
+     {
+      "text": "drinks",
+      "at": 5,
+      "meaning": "strong alcoholic ones such as gin or whisky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The late are the dead, met as ghosts; whisky, gin and rum are strong drinks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Late"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1472,33 @@
     "text": "He' finally exhorted Stanley to 'advance",
     "enumeration": "7"
    },
-   "solution": "MARMION"
+   "solution": "MARMION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He' finally exhorted Stanley to 'advance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He' finally exhorted Stanley to 'advance",
+       "at": 0,
+       "note": "not the African explorer: recalls the dying words 'On, Stanley, on!' in Sir Walter Scott's poem of Flodden Field"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Scott's hero dies at Flodden crying 'Charge, Chester, charge! On, Stanley, on!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stanley"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1518,43 @@
      }
     ]
    },
-   "solution": "ARTESIANWELL"
+   "solution": "ARTESIANWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might be bored",
+      "at": 30,
+      "note": "stands for a thing that might be bored, that is, drilled"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "given a break",
+       "at": 15,
+       "note": "something given a break is broken up, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walter Lane is",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walter Lane has time off and may find nothing to do.",
+     "definitionFit": "It is drilled into the ground so that water rises under natural pressure, and drilling is boring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bored"
+    }
+   }
   }
  ]
 }
