@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "DECOCT",
    "1-down": "DURABLE",
@@ -50,8 +50,18 @@
    "28-across": "SHRIMP",
    "29-across": "NOBODIES",
    "30-across": "GRASSE"
+  },
+  "looked": {
+   "20-across": {
+    "answer": "BLUE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,42 @@
     "text": "Cook for two short months",
     "enumeration": "6"
    },
-   "solution": "DECOCT"
+   "solution": "DECOCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two short months",
+       "at": 9,
+       "gives": "DEC",
+       "note": "the first of the two is December, shortened as on a calendar"
+      },
+      {
+       "words": "two short months",
+       "at": 9,
+       "gives": "OCT",
+       "note": "the second is October, shortened in the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes on a brief job in a kitchen.",
+     "walkthrough": "'Short' sounds like February; here it means abbreviated, so any two months of the year may qualify.",
+     "definitionFit": "To prepare something by boiling it down to extract its essence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +124,59 @@
     "text": "Hardy baled out round the old city",
     "enumeration": "7"
    },
-   "solution": "DURABLE"
+   "solution": "DURABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "round means surrounding, so one part goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 12,
+         "note": "out can mean wrong or dislocated, so letters come out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "baled",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "the old city",
+       "at": 22,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia, a crossword regular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman named Hardy parachutes down near an ancient town.",
+     "walkthrough": "'Hardy' looks like a person's name; it is the plain adjective. 'out' rearranges BALED to DABLE, and 'round' puts that about UR.",
+     "definitionFit": "Both describe something tough that stands up to long wear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +190,32 @@
     "text": "Ready reckoners in a big way",
     "enumeration": "9"
    },
-   "solution": "COMPUTERS"
+   "solution": "COMPUTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready reckoners in a big way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ready reckoners in a big way",
+       "at": 0,
+       "note": "a ready reckoner was a small book of worked sums; think of machines that do such sums on a huge scale"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These machines calculate swiftly and in vast quantity, outdoing the old printed tables of sums."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +229,33 @@
     "text": "What-ho say the little birds on observing them!",
     "enumeration": "6"
    },
-   "solution": "CRUMBS"
+   "solution": "CRUMBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What-ho say the little birds on observing them!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What-ho say the little birds on observing them!",
+       "at": 0,
+       "note": "a mild British cry of surprise is also the scraps of food that garden birds come to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A British exclamation of surprise, and also bits of bread that birds are glad to find."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +269,36 @@
     "text": "Harold looks as though he might skate in Polar regions",
     "enumeration": "8"
    },
-   "solution": "SKIMPOLE"
+   "solution": "SKIMPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SKIM POLE",
+     "parts": [
+      {
+       "words": "looks as though he might skate in Polar regions",
+       "at": 7,
+       "note": "to glide lightly over a surface, as on ice, then the far north or south of the globe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Harold seems dressed for gliding about the Arctic ice.",
+     "walkthrough": "The surname splits into two words that would suit a skater near the top or bottom of the world.",
+     "definitionFit": "Harold is the first name of the sponging character in Dickens's novel Bleak House."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +312,11 @@
     "text": "Upturned nose for a' U\" person",
     "enumeration": "4"
    },
-   "solution": "KNOB"
+   "solution": "KNOB",
+   "annotationWithheld": {
+    "why": "Clue as held: Upturned nose for a 'U' person, answer KNOB. A 'U' person is a NOB, but nothing in the clue supplies the K, and KNOB turned up is BONK, which is not a word for nose; CONK upturned gives KNOC.",
+    "clue": "Upturned nose for a' U\" person"
+   }
   },
   {
    "number": 6,
@@ -149,7 +330,28 @@
     "text": "Lizards of broadcasting",
     "enumeration": "8"
    },
-   "solution": "MONITORS"
+   "solution": "MONITORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lizards",
+      "at": 0,
+      "meaning": "large carnivorous reptiles such as the Komodo dragon"
+     },
+     {
+      "text": "of broadcasting",
+      "at": 8,
+      "meaning": "in broadcasting, the people or screens that check what is being transmitted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a family of big tropical reptiles; the other is staff who listen to broadcasts or the screens that check them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +365,42 @@
     "text": "It's clear to see there's no green",
     "enumeration": "5"
    },
-   "solution": "OVERT"
+   "solution": "OVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's clear to see",
+      "at": 0,
+      "note": "the phrase describes a thing as plainly visible"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 26,
+       "gives": "O",
+       "note": "no is nought, written as the figure resembling a letter"
+      },
+      {
+       "words": "green",
+       "at": 29,
+       "gives": "VERT",
+       "note": "vert is the heraldic word for green, from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone can tell that the colour green is missing.",
+     "definitionFit": "Something done openly, with no concealment, is plain for everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +414,41 @@
     "text": "Leads off to a nice' set",
     "enumeration": "7"
    },
-   "solution": "ENTICES"
+   "solution": "ENTICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 6,
+       "note": "off can mean gone wrong, as food does, so letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice' set",
+       "at": 15,
+       "gives": "NICESET",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A path heads away towards some pleasant company.",
+     "definitionFit": "To tempt people is to draw them along after you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +462,58 @@
     "text": "Sailor's drink for a Manx cat ? What a fuss !",
     "enumeration": "6"
    },
-   "solution": "RUMPUS"
+   "solution": "RUMPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a fuss",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor's drink",
+       "at": 0,
+       "gives": "RUM",
+       "note": "rum was the traditional daily ration in the Royal Navy"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Manx",
+         "at": 21,
+         "note": "a Manx cat, from the Isle of Man, has no tail, so the final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 26,
+         "gives": "PUSS",
+         "note": "puss is a pet name for a cat"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a commotion over giving a seaman's tot to a tailless cat.",
+     "walkthrough": "'Manx' takes the tail, an S, off PUSS: Isle of Man cats are born without one.",
+     "definitionFit": "Both mean a noisy commotion or row."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Manx"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +533,32 @@
      }
     ]
    },
-   "solution": "CORNRENT"
+   "solution": "CORNRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Payment often preceded by pepper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Payment often preceded by pepper",
+       "at": 0,
+       "note": "put the seasoning in front and you have the legal phrase for a token sum paid by a tenant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tenant may pay in grain; with pepper in front it becomes the nominal charge on a lease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +572,34 @@
     "text": "So the backs of old crocodiles were ornamented",
     "enumeration": "7"
    },
-   "solution": "PLAITED"
+   "solution": "PLAITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So the backs of old crocodiles were ornamented",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So the backs of old crocodiles were ornamented",
+       "at": 0,
+       "note": "in Britain a crocodile is a line of schoolchildren walking in pairs; think of girls' hair seen from behind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Schoolgirls walking in file once wore their hair in braids down their backs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crocodiles"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +613,32 @@
     "text": "The' flower of railway lines?",
     "enumeration": "8"
    },
-   "solution": "BLUEBELL"
+   "solution": "BLUEBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The' flower of railway lines?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The' flower of railway lines?",
+       "at": 0,
+       "note": "a preserved steam line in Sussex, reopened in 1960, is named after a spring woodland plant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A spring woodland plant that gives its name to a preserved steam railway in Sussex, England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +652,47 @@
     "text": "Cast it in a still way",
     "enumeration": "6"
    },
-   "solution": "STATIC"
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 8,
+       "note": "with the later word this makes 'in a way', after a fashion, so letters take another form"
+      },
+      {
+       "text": "way",
+       "at": 19,
+       "note": "completes 'in a way', meaning in some fashion, so letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cast it",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler is told to throw the line calmly.",
+     "walkthrough": "'in a ... way' is split around the definition, and signals the anagram of CAST IT. 'Cast' looks like the anagram signal but is needed for its letters.",
+     "definitionFit": "Both describe something at rest, not moving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cast"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +706,32 @@
     "text": "The kind of urn to accompany an animated bust",
     "enumeration": "7"
    },
-   "solution": "STORIED"
+   "solution": "STORIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of urn to accompany an animated bust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The kind of urn to accompany an animated bust",
+       "at": 0,
+       "note": "a line of Gray's Elegy Written in a Country Churchyard pairs an animated bust with an urn described by this adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's Elegy asks whether such an urn, decorated with scenes from history, or an animated bust can bring back the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -278,10 +742,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"The grey-hooded Like a… sad votarist \" (Milton)",
+    "text": "\"The grey-hooded … Like a sad votarist\" (Milton)",
     "enumeration": "4"
    },
-   "solution": "EVEN"
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The grey-hooded … Like a sad votarist\" (Milton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The grey-hooded … Like a sad votarist\" (Milton)",
+       "at": 1,
+       "note": "a line of Milton's masque Comus with a word left out: a poetic name for the close of day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's Comus personifies the evening, under its old poetic name, as a hooded pilgrim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +784,32 @@
     "text": "The biographically eminent",
     "enumeration": "10"
    },
-   "solution": "VICTORIANS"
+   "solution": "VICTORIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The biographically eminent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The biographically eminent",
+       "at": 0,
+       "note": "think of Lytton Strachey's 1918 book of four lives, whose title begins with the word eminent"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lytton Strachey's book of biographies calls its nineteenth-century subjects Eminent in its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +823,49 @@
     "text": "Work unit among friends brings us out in spots!",
     "enumeration": "9"
    },
-   "solution": "ALLERGIES"
+   "solution": "ALLERGIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brings us out in spots",
+      "at": 24,
+      "note": "the phrase describes the cause of a rash, where the answer is a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 10,
+       "note": "among means in the midst of, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friends",
+       "at": 16,
+       "gives": "ALLIES",
+       "note": "allies are friends, especially in war"
+      },
+      {
+       "words": "Work unit",
+       "at": 0,
+       "gives": "ERG",
+       "note": "the erg is a unit of work or energy in physics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having a team from the workplace mixed in with our friends gives us a rash.",
+     "definitionFit": "Sensitivities to foods or pollen can cause a rash on the skin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "unit"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +879,41 @@
     "text": "Evidently top people were in debt; didn't they put by ?",
     "enumeration": "8"
    },
-   "solution": "BESTOWED"
+   "solution": "BESTOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "didn't they put by ?",
+      "at": 35,
+      "note": "to put by is to store away, here in the past tense"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Evidently top people",
+       "at": 0,
+       "gives": "BEST",
+       "note": "top people are the best, the finest of all"
+      },
+      {
+       "words": "were in debt",
+       "at": 21,
+       "gives": "OWED",
+       "note": "owed means had money still to pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The upper crust are short of money and seem never to have saved any.",
+     "definitionFit": "In an old sense the verb means stowed or deposited away for keeping."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +927,32 @@
     "text": "A trio of gunmen",
     "enumeration": "10"
    },
-   "solution": "MUSKETEERS"
+   "solution": "MUSKETEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trio of gunmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A trio of gunmen",
+       "at": 0,
+       "note": "not gangsters but the famous threesome of Alexandre Dumas's novel, named after their firearm"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dumas's heroes Athos, Porthos and Aramis were three soldiers named for the guns they carried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +966,48 @@
     "text": "Redskin makes lament round here of old",
     "enumeration": "7"
    },
-   "solution": "MOHICAN"
+   "solution": "MOHICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Redskin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 21,
+       "note": "round means surrounding, so one part goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lament",
+       "at": 14,
+       "gives": "MOAN",
+       "note": "a moan is a lament or complaint"
+      },
+      {
+       "words": "here of old",
+       "at": 27,
+       "gives": "HIC",
+       "note": "hic is the Latin for here, the language of ancient Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Native American grieves near a place known long ago.",
+     "walkthrough": "'of old' points to Latin, and 'round' wraps MOAN about HIC. The definition is a dated term, now considered offensive.",
+     "definitionFit": "A member of a Native American people, famous from Fenimore Cooper's novel about the last of them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -364,6 +1020,34 @@
    "clue": {
     "text": "But to do it with the cash may, put you in the red!",
     "enumeration": "4"
+   },
+   "solution": "BLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But to do it with the cash may, put you in the red!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But to do it with the cash may, put you in the red!",
+       "at": 0,
+       "note": "a British slang verb for squandering money is also a colour, set against the colour of debt"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British slang for squandering money, which may leave you overdrawn; it is also a colour to contrast with red."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -378,7 +1062,34 @@
     "text": "Namely, what the racehorse did 'to his rivals",
     "enumeration": "7"
    },
-   "solution": "ECLIPSE"
+   "solution": "ECLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Namely, what the racehorse did 'to his rivals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Namely, what the racehorse did 'to his rivals",
+       "at": 0,
+       "note": "'Namely' means by name: a famous unbeaten racehorse of the 1700s had a name that says he put the others in the shade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The unbeaten eighteenth-century champion's name is also a verb for outshining or overshadowing others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Namely"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1109,41 @@
      }
     ]
    },
-   "solution": "BENHUR"
+   "solution": "BENHUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a film",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "You can make",
+       "at": 0,
+       "note": "making is building something new from materials, so letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her bun",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director could shoot a movie about a woman's cake or hairdo.",
+     "definitionFit": "A Hollywood epic of 1959 with Charlton Heston and a famous chariot race."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1157,41 @@
     "text": "Goddess who produces the ace",
     "enumeration": "6"
    },
-   "solution": "HECATE"
+   "solution": "HECATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produces",
+       "at": 12,
+       "note": "producing is making something out of materials, so letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ace",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divine card player lays down the winning card.",
+     "definitionFit": "The Greek deity of witchcraft, magic and the night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ace"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1205,34 @@
     "text": "This chap hasn't a bean",
     "enumeration": "5"
    },
-   "solution": "CARIB"
+   "solution": "CARIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This chap hasn't a bean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This chap hasn't a bean",
+       "at": 0,
+       "note": "having no bean means penniless, but here take the letters of bean off the name of a warm sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A native of the West Indies, whose sea takes its name from this people with BEAN added."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bean"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1246,32 @@
     "text": "It takes brains to be this !",
     "enumeration": "8"
    },
-   "solution": "CEREBRAL"
+   "solution": "CEREBRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes brains to be this !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes brains to be this !",
+       "at": 0,
+       "note": "an adjective for intellectual people that literally means relating to the organ in the skull"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The adjective means intellectual, and literally belonging to the organ of thought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -451,10 +1282,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"But still the her ancient Ruby yields \" (Omar Khayyam)",
+    "text": "\"But still the … her ancient Ruby yields\" (Omar Khayyam)",
     "enumeration": "4"
    },
-   "solution": "VINE"
+   "solution": "VINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But still the … her ancient Ruby yields\" (Omar Khayyam)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But still the … her ancient Ruby yields\" (Omar Khayyam)",
+       "at": 1,
+       "note": "a line of FitzGerald's Rubaiyat with a word left out: the ruby is red wine, so think of the plant it comes from"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The grape plant yields ruby-red wine in FitzGerald's translation of the Rubaiyat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1324,11 @@
     "text": "Shoe — leather in a crowd",
     "enumeration": "8"
    },
-   "solution": "CORDWAIN"
+   "solution": "CORDWAIN",
+   "annotationWithheld": {
+    "why": "Clue as held: Shoe — leather in a crowd, answer CORDWAIN. It is an anagram of IN A CROWD defined by shoe-leather, but no word in the clue is left to signal the anagram.",
+    "clue": "Shoe — leather in a crowd"
+   }
   },
   {
    "number": 28,
@@ -482,7 +1342,34 @@
     "text": "Not that this girl of Hogarth's'is likely to 'make a catch in Trafalgar Square!",
     "enumeration": "6"
    },
-   "solution": "SHRIMP"
+   "solution": "SHRIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not that this girl of Hogarth's'is likely to 'make a catch in Trafalgar Square!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not that this girl of Hogarth's'is likely to 'make a catch in Trafalgar Square!",
+       "at": 0,
+       "note": "Hogarth's portrait of a street seller is in the National Gallery, on that London square; she is named for the small seafood she sold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hogarth's painting of a girl selling this small shellfish hangs in the National Gallery on Trafalgar Square, London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1383,32 @@
     "text": "Company for Mr. Pooter ?",
     "enumeration": "8"
    },
-   "solution": "NOBODIES"
+   "solution": "NOBODIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company for Mr. Pooter ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Company for Mr. Pooter ?",
+       "at": 0,
+       "note": "Mr Pooter keeps the comic diary in a Victorian book by the Grossmiths; think of others as unimportant as its title calls him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pooter is the insignificant clerk in The Diary of a Nobody, so his fellows would be the same."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -511,7 +1423,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "GRASSE"
+   "solution": "GRASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verdure, however, is not enough, for this flowery place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Verdure, however, is not enough, for this flowery place",
+       "at": 0,
+       "note": "a word for green lawn covers all but one letter of a French town known for its flowers and perfume"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French town is famous for growing flowers for perfume; the green stuff GRASS falls one letter short of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
