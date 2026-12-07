@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 4-across",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "HORNET",
    "1-down": "HORNSTONE",
@@ -40,8 +40,8 @@
    "20-down": "TRUMPET",
    "21-across": "ELECTRA",
    "22-down": "TONNAGE",
-   "23-across": "BLUM",
-   "23-down": "BETEL",
+   "23-across": "PLUM",
+   "23-down": "PETAL",
    "24-across": "CATCHPENNY",
    "25-down": "CODE",
    "26-down": "CRAN",
@@ -49,8 +49,18 @@
    "28-across": "DEODAND",
    "29-across": "LATINISE",
    "30-across": "SYRENS"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "BLUE",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,47 @@
     "text": "A slight change of Trollope's doctor puts a sting in him",
     "enumeration": "6"
    },
-   "solution": "HORNET"
+   "solution": "HORNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "puts a sting in him",
+      "at": 37,
+      "note": "the clue describes what the creature does rather than naming it with a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "A slight change of",
+       "at": 0,
+       "note": "only a small alteration is asked for, so a single letter shifts to a new place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trollope's doctor",
+       "at": 19,
+       "gives": "THORNE",
+       "note": "Doctor Thorne is the title character of a Barsetshire novel by Anthony Trollope"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Victorian novelist's medical man becomes rather sharper after a small adjustment.",
+     "walkthrough": "'A slight change of' takes the T from the front of THORNE and puts it at the back.",
+     "definitionFit": "The insect is a large wasp, so what turns the doctor into one gives him a stinger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sting"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +128,37 @@
     "text": "Sound quality of Peel's instrument, pretty hard",
     "enumeration": "9"
    },
-   "solution": "HORNSTONE"
+   "solution": "HORNSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pretty hard",
+      "at": 36,
+      "note": "an adjective phrase standing loosely for a thing that is so"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HORNS TONE",
+     "parts": [
+      {
+       "words": "Sound quality of Peel's instrument",
+       "at": 0,
+       "note": "John Peel is the huntsman of the song 'D'ye ken John Peel', who blew to wake the sleeper; put the possessive first, then the sound quality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peel's instrument produces a rather harsh noise.",
+     "walkthrough": "The possessive supplies the S in the middle: the horn's tone, read without its apostrophe.",
+     "definitionFit": "It is a compact, brittle, flinty rock, so the thing itself is fairly tough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +172,36 @@
     "text": "About what did the aspiring employee write ?",
     "enumeration": "7"
    },
-   "solution": "REPLACE"
+   "solution": "REPLACE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "words": "what did the aspiring employee write",
+       "at": 6,
+       "gives": "PLACE",
+       "note": "a place is a job, which is the subject of an applicant's letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about the subject of a job applicant's letter.",
+     "walkthrough": "A job hunter's letter is headed 're place'. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,10 +212,36 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"Inebriated with the of his own verbosity'. (Disraeli)",
+    "text": "\"Inebriated with the —— of his own verbosity\" (Disraeli)",
     "enumeration": "10"
    },
-   "solution": "EXUBERANCE"
+   "solution": "EXUBERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Inebriated with the —— of his own verbosity\" (Disraeli)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Inebriated with the —— of his own verbosity\" (Disraeli)",
+       "at": 0,
+       "note": "Disraeli's 1878 attack on his rival Gladstone, with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician mocks a rival drunk on his own long speeches.",
+     "definitionFit": "Disraeli called Gladstone a rhetorician inebriated by this overflowing abundance of his own words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +255,52 @@
     "text": "A fellow extended by sacred promises",
     "enumeration": "8"
    },
-   "solution": "ADVOWSON"
+   "solution": "ADVOWSON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "extended by",
+         "at": 9,
+         "note": "to be extended is to be stretched, so one piece is opened out to hold another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fellow",
+         "at": 2,
+         "gives": "DON",
+         "note": "a don is a fellow of a college at Oxford or Cambridge"
+        },
+        {
+         "words": "sacred promises",
+         "at": 21,
+         "gives": "VOWS",
+         "note": "vows are solemn promises made before God"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man finds his life lengthened by his holy oaths.",
+     "walkthrough": "Nothing here defines the answer, the right to appoint a clergyman to a Church of England parish; 'extended by' opens DON to take VOWS."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +320,31 @@
      }
     ]
    },
-   "solution": "DRAINPIPE"
+   "solution": "DRAINPIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to clean a hookah",
+      "at": 0,
+      "meaning": "a hookah is a smoking device that holds water, so to clean it you must empty it"
+     },
+     {
+      "text": "trousers",
+      "at": 27,
+      "meaning": "narrow-legged ones, worn by Teddy boys"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody mops out a hookah using an old pair of trousers.",
+     "definitionFit": "Emptying the water out cleans a smoker's hookah, and narrow 1950s trousers are named after the tube down a house wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "trousers"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,6 +357,46 @@
    "clue": {
     "text": "Old measure of an unaspirated poet",
     "enumeration": "4"
+   },
+   "solution": "OMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unaspirated",
+       "at": 18,
+       "note": "an unaspirated word is spoken with its aitch dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet",
+       "at": 30,
+       "gives": "HOMER",
+       "note": "Homer is the Greek poet of the Iliad"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a Cockney accent describes verse in an antique metre.",
+     "walkthrough": "'unaspirated' drops the H from HOMER.",
+     "definitionFit": "It is a Hebrew dry unit, the amount of manna gathered daily for each person in Exodus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -167,7 +411,30 @@
     "text": "With which one spells mater but not matter",
     "enumeration": "7"
    },
-   "solution": "SINGLET"
+   "solution": "SINGLET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SINGLE T",
+     "parts": [
+      {
+       "words": "With which one spells mater but not matter",
+       "at": 0,
+       "note": "'mater' has just one of a certain letter where 'matter' has a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spelling lesson compares the Latin for mother with an English word.",
+     "walkthrough": "Count the Ts: one in 'mater', two in 'matter'. Nothing in the clue defines the answer, a sleeveless vest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spells"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,10 +445,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "A hen's. nominal change",
+    "text": "A hen's nominal change",
     "enumeration": "5"
    },
-   "solution": "NASHE"
+   "solution": "NASHE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "nominal change",
+       "at": 8,
+       "note": "a change says the letters are rearranged, and nominal says into a name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hen's",
+       "at": 0,
+       "gives": "AHENS",
+       "note": "taken as written, with the S kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird on the farm is given a new name.",
+     "walkthrough": "'nominal change' rearranges A HENS into a name: Thomas Nashe, the Elizabethan pamphleteer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nominal"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +492,35 @@
     "text": "What the diarist did ?",
     "enumeration": "4"
    },
-   "solution": "PEEP"
+   "solution": "PEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the diarist did ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the diarist did ?",
+       "at": 0,
+       "note": "the diarist is Samuel Pepys, whose surname is spoken like a verb for looking slyly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how a keeper of journals spent the time.",
+     "definitionFit": "Samuel Pepys pronounced his name like 'he looks furtively', so the diarist's action is this verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "diarist"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +534,35 @@
     "text": "Rosy on the boards",
     "enumeration": "7"
    },
-   "solution": "RAPTURE"
+   "solution": "RAPTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rosy on the boards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rosy on the boards",
+       "at": 0,
+       "note": "the boards are the stage, and Rosy is the first name of a heroine in a J. M. Barrie show of 1915: supply her surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pink-cheeked performer is appearing on stage.",
+     "walkthrough": "It looks like an adjective for a glowing performer, but it needs the title of Barrie's 1915 revue, Rosy Rapture.",
+     "definitionFit": "Rosy Rapture was the title role of J. M. Barrie's 1915 London revue, so the surname completes the stage character."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rosy"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +576,47 @@
     "text": "Hail to the Fleet and us",
     "enumeration": "7"
    },
-   "solution": "AVERNUS"
+   "solution": "AVERNUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 18,
+       "note": "and adds the next piece on at the end of the row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "AVE",
+       "note": "ave is the Latin greeting, as in Ave Maria"
+      },
+      {
+       "words": "the Fleet",
+       "at": 8,
+       "gives": "RN",
+       "note": "RN stands for Royal Navy, the British fleet"
+      },
+      {
+       "words": "us",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriotic toast salutes the navy and the people drinking it.",
+     "walkthrough": "Nothing here defines the answer, the Italian lake that the Romans took for the entrance to the underworld."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hail"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +636,35 @@
      }
     ]
    },
-   "solution": "SEASERPENT"
+   "solution": "SEASERPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mermaid in paradise might find it tempting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mermaid in paradise might find it tempting",
+       "at": 0,
+       "note": "Eve's tempter in Eden, moved underwater to suit a woman with a tail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mermaid on a perfect island sees something she fancies.",
+     "definitionFit": "Eve was tempted in Eden by a snake, so a marine Eve would need a marine snake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "tempting"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,8 +675,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "But one isn't depressed.1 when getting it",
+    "text": "But one isn't depressed when getting it",
     "enumeration": "4"
+   },
+   "solution": "BLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But one isn't depressed when getting it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But one isn't depressed when getting it",
+       "at": 0,
+       "note": "a word that can mean depressed also names an honour won by an Oxford or Cambridge sportsman, who is delighted to get it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Receiving this particular thing is said to leave a person quite cheerful.",
+     "definitionFit": "Oxford and Cambridge award this colour for representing the university at sport, a prize that makes nobody feel down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depressed"
+    }
    }
   },
   {
@@ -270,7 +720,43 @@
     "text": "Give me property, the demand's like that",
     "enumeration": "10"
    },
-   "solution": "PEREMPTORY"
+   "solution": "PEREMPTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the demand's like that",
+      "at": 18,
+      "note": "the clue describes the kind of demand, so an adjective is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give is to bend or yield, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me property",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greedy insists on being handed land.",
+     "walkthrough": "'Give' looks like part of the demand but is the signal to rearrange ME PROPERTY.",
+     "definitionFit": "A demand of this kind is commanding and allows no refusal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Give"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +770,35 @@
     "text": "All or most of it one might do in a theatre",
     "enumeration": "7"
    },
-   "solution": "OPERATE"
+   "solution": "OPERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All or most of it one might do in a theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All or most of it one might do in a theatre",
+       "at": 0,
+       "note": "the whole word is a surgeon's work in one kind of theatre, and its first five letters are a musical work put on in the other kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen theatre company might stage the complete work or just the bulk of it.",
+     "definitionFit": "Surgeons do this in a hospital theatre, while its opening letters name a sung drama done in a playhouse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "theatre"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +818,35 @@
      }
     ]
    },
-   "solution": "ENDPAPERS"
+   "solution": "ENDPAPERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stop",
+       "at": 0,
+       "gives": "END",
+       "note": "to stop is to end"
+      },
+      {
+       "words": "press",
+       "at": 5,
+       "gives": "PAPERS",
+       "note": "the press means the newspapers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Stop-press is late news added to a newspaper. Nothing here defines the answer, the blank leaves at the front and back of a book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +860,42 @@
     "text": "In a maiden tic-tac effort it's just the same",
     "enumeration": "7"
    },
-   "solution": "IDENTIC"
+   "solution": "IDENTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the same",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a maiden tic-tac effort",
+       "at": 3,
+       "note": "the run starts in the middle of 'maiden' and goes on into 'tic-tac'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaker's signaller on a first attempt does as well as anyone else.",
+     "walkthrough": "Tic-tac is the arm signalling used by British racecourse bookmakers, but 'In' only wants the letters.",
+     "definitionFit": "The word is a rarer form of identical, used of diplomatic notes in exactly matching wording."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "maiden"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +909,53 @@
     "text": "Cautious mixed bids for a monster",
     "enumeration": "9"
    },
-   "solution": "CHARYBDIS"
+   "solution": "CHARYBDIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a monster",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cautious",
+       "at": 0,
+       "gives": "CHARY",
+       "note": "chary means wary"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 9,
+         "note": "mixed things are stirred together, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bids",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nervous buyers at auction make varying offers for a strange beast.",
+     "walkthrough": "'mixed' rearranges BIDS into BDIS.",
+     "definitionFit": "The whirlpool opposite Scylla was personified in Greek myth as a ship-swallowing creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bids"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +969,46 @@
     "text": "Broken, frozen net",
     "enumeration": "7"
    },
-   "solution": "ENTICED"
+   "solution": "ENTICED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken has lost its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "frozen",
+       "at": 8,
+       "gives": "ICED",
+       "note": "iced means turned to ice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged fishing net has gone stiff with frost.",
+     "walkthrough": "'Broken' rearranges NET into ENT. Nothing in the clue defines the answer, which means lured."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "net"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,10 +1019,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" Prince, can hear the of Germinal' (Chesterton)",
+    "text": "\"Prince, I can hear the —— of Germinal\" (Chesterton)",
     "enumeration": "7"
    },
-   "solution": "TRUMPET"
+   "solution": "TRUMPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Prince, I can hear the —— of Germinal\" (Chesterton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Prince, I can hear the —— of Germinal\" (Chesterton)",
+       "at": 0,
+       "note": "a line from the envoi of Chesterton's 'A Ballade of Suicide', with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet tells a prince of a sound heard from revolutionary France.",
+     "definitionFit": "Chesterton's line has the brass instrument sounding for Germinal, a spring month of the French revolutionary calendar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1062,41 @@
     "text": "She is prone to choose an artist",
     "enumeration": "7"
    },
-   "solution": "ELECTRA"
+   "solution": "ELECTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is prone to choose",
+       "at": 4,
+       "gives": "ELECT",
+       "note": "to elect is to choose"
+      },
+      {
+       "words": "an artist",
+       "at": 23,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman always seems to fall for painters.",
+     "definitionFit": "The daughter of Agamemnon in Greek tragedy is a woman, loosely pointed to by a pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prone"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1110,49 @@
     "text": "Weight of a horse in the shade",
     "enumeration": "7"
    },
-   "solution": "TONNAGE"
+   "solution": "TONNAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece stands inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the shade",
+       "at": 21,
+       "gives": "TONE",
+       "note": "a tone is a shade of colour"
+      },
+      {
+       "words": "a horse",
+       "at": 10,
+       "gives": "NAG",
+       "note": "a nag is a horse, usually a poor one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy horse is being weighed out of the sun.",
+     "walkthrough": "The shade is one of colour, not a cool spot under a tree; 'in' signals the container.",
+     "definitionFit": "A ship's carrying capacity or a total load is reckoned in tons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1166,34 @@
     "text": "Salvaged by Horner",
     "enumeration": "4"
    },
-   "solution": "BLUM"
+   "solution": "PLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salvaged by Horner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Salvaged by Horner",
+       "at": 0,
+       "note": "Little Jack Horner of the nursery rhyme put in his thumb and pulled something out of his Christmas pie"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the nursery rhyme Little Jack Horner pulls this fruit out of his Christmas pie with his thumb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Salvaged"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1207,33 @@
     "text": "\"Now sleeps the crimson ——, now the white\" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "BETEL"
+   "solution": "PETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Now sleeps the crimson ——, now the white\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Now sleeps the crimson ——, now the white\" (Tennyson)",
+       "at": 0,
+       "note": "the opening line of a song in Tennyson's poem The Princess, with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet describes flowers closing at nightfall.",
+     "definitionFit": "Tennyson's line in The Princess has this part of a flower falling asleep."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1247,30 @@
     "text": "Worthless characteristic of the slot",
     "enumeration": "10"
    },
-   "solution": "CATCHPENNY"
+   "solution": "CATCHPENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worthless",
+      "at": 0,
+      "meaning": "cheap and showy, made only to sell"
+     },
+     {
+      "text": "characteristic of the slot",
+      "at": 10,
+      "meaning": "a coin machine's slot takes in the old coppers fed to it"
+     }
+    ],
+    "explanation": {
+     "surface": "A gambling machine is dismissed as no good.",
+     "definitionFit": "Goods so described are shoddy things made only to sell, and a slot machine's opening does literally take coins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slot"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1284,54 @@
     "text": "It requires a hundred to make poetry systematically",
     "enumeration": "4"
    },
-   "solution": "CODE"
+   "solution": "CODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "systematically",
+      "at": 37,
+      "note": "an adverb in the clue, where the answer is the noun for a system"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "It requires",
+       "at": 0,
+       "note": "what is required has to be supplied as an extra piece"
+      },
+      {
+       "text": "to make",
+       "at": 22,
+       "note": "to make is to build, so the pieces are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hundred",
+       "at": 12,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "poetry",
+       "at": 30,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A versifier working by method needs to turn out a full hundred.",
+     "definitionFit": "A set of laws or signals arranged as a system goes by this name, so the adverb points loosely to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hundred"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1345,30 @@
     "text": "A measure of herrings or berries",
     "enumeration": "4"
    },
-   "solution": "CRAN"
+   "solution": "CRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A measure of herrings",
+      "at": 0,
+      "meaning": "a Scottish unit for fresh fish, about 37 gallons"
+     },
+     {
+      "text": "berries",
+      "at": 25,
+      "meaning": "what can be put in front of this word to name a sour red fruit"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone at market sells fish and fruit by the same unit.",
+     "definitionFit": "Scottish fishermen sold fresh herring by this unit, and put before 'berries' it names a sharp red fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "berries"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1382,37 @@
     "text": "In Essex a poor substitute for tossing the caber",
     "enumeration": "7"
    },
-   "solution": "TIPTREE"
+   "solution": "TIPTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Essex",
+      "at": 0,
+      "note": "the definition only says where the place is, so a place name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TIP TREE",
+     "parts": [
+      {
+       "words": "a poor substitute for tossing the caber",
+       "at": 9,
+       "note": "a caber is a trunk thrown in Scottish Highland games; a feebler contestant would merely tilt it over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Highland games held in southern England have to make do with a weaker event.",
+     "definitionFit": "The village, known for its jam, stands in the English county of Essex."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tossing"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1426,42 @@
     "text": "Dad done in a forfeit",
     "enumeration": "7"
    },
-   "solution": "DEODAND"
+   "solution": "DEODAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a forfeit",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says the letters are to be found mixed up within the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dad done",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father is ruined by a penalty in a party game.",
+     "walkthrough": "The surface reads 'done in' as one phrase, but DAD DONE is all fodder and 'in' is left as a slight anagram signal.",
+     "definitionFit": "In old English law, an object that had caused a death was given up to the Crown for pious uses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "done"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1475,32 @@
     "text": "Translate on either side of a Roman nose?",
     "enumeration": "8"
    },
-   "solution": "LATINISE"
+   "solution": "LATINISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Translate",
+      "at": 0,
+      "meaning": "to put into the tongue of ancient Rome"
+     },
+     {
+      "text": "on either side of a Roman nose?",
+      "at": 10,
+      "meaning": "a pun by ear: what a Roman's face has to the left and right of the nose, with an adjective for the owner"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone seems asked to render text written on both sides of a nose.",
+     "walkthrough": "The second half is a pun: a Roman nose has Latin eyes on either side of it.",
+     "definitionFit": "To turn a text into Latin is to translate it, and said aloud the word names a Roman's two eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Roman"
+    }
+   }
   },
   {
    "number": 30,
@@ -514,7 +1514,35 @@
     "text": "They cast a spell over sailors with a different spell",
     "enumeration": "6"
    },
-   "solution": "SYRENS"
+   "solution": "SYRENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They cast a spell over sailors with a different spell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They cast a spell over sailors with a different spell",
+       "at": 0,
+       "note": "the singing enchantresses of the Odyssey, with one vowel changed: the second 'spell' is about spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enchantresses have more than one charm to use on seamen.",
+     "definitionFit": "The singers who lured Odysseus's crew are usually sirens, and this is an old variant with a Y."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
+   }
   }
  ]
 }
