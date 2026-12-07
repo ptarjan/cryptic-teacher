@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 3-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ABDUCTED",
    "1-down": "ASHBIN",
@@ -46,8 +46,26 @@
    "26-across": "ROLLER",
    "27-across": "LANDARMY",
    "12-across": "PLOT"
+  },
+  "reopened": {
+   "5-across": "BLUFFS"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "CASABIANCA",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "CLIFFS",
+    "sure": 66,
+    "flag": true
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +79,34 @@
     "text": "Quite carried away",
     "enumeration": "8"
    },
-   "solution": "ABDUCTED"
+   "solution": "ABDUCTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite carried away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite carried away",
+       "at": 0,
+       "note": "not overcome by enthusiasm, but physically borne off by someone against one's will"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A kidnap victim has quite literally been taken off by force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +126,46 @@
      }
     ]
    },
-   "solution": "ASHBIN"
+   "solution": "ASHBIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed to",
+         "at": 4,
+         "note": "something changed has been altered, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Has",
+         "at": 0,
+         "note": "taken as written, as raw material"
+        }
+       ]
+      },
+      {
+       "words": "a receptacle",
+       "at": 15,
+       "gives": "BIN",
+       "note": "a bin is a container, especially for rubbish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been converted into a container.",
+     "walkthrough": "'changed to' rearranges HAS into ASH. No separate definition is left, as 'a receptacle' is needed for BIN, though it describes the whole answer too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +185,34 @@
      }
     ]
    },
-   "solution": "DIRECTORGENERAL"
+   "solution": "DIRECTORGENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A high officer on the board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A high officer on the board",
+       "at": 0,
+       "note": "the officer is of top military rank by title, yet the board belongs to a company or public body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The chief executive of a public body, whose title joins a board member with a top army rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "officer"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +226,34 @@
     "text": "He was blown up in the Orient",
     "enumeration": "10"
    },
-   "solution": "CASABLANCA"
+   "solution": "CASABIANCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was blown up in the Orient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was blown up in the Orient",
+       "at": 0,
+       "note": "the Orient is not the East but the French flagship L'Orient, which exploded at the Battle of the Nile in 1798"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The boy who 'stood on the burning deck' in Mrs Hemans's poem died when the French ship L'Orient exploded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Orient"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +267,48 @@
     "text": "The festival holds its head half up",
     "enumeration": "6"
    },
-   "solution": "EFFETE"
+   "solution": "EFFETE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 33,
+         "note": "in a down clue, up means the letters climb, so they run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "its head half",
+         "at": 19,
+         "gives": "FE",
+         "note": "the top two letters of the four-letter festival word"
+        }
+       ]
+      },
+      {
+       "words": "The festival holds",
+       "at": 0,
+       "gives": "FETE",
+       "note": "a fete is a festival, and it keeps hold of the other letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A festival personified keeps its head partly raised.",
+     "walkthrough": "There is no definition. 'up' turns FE, the first half of FETE, into EF, and 'holds' keeps that at the head of FETE."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 5,
@@ -156,7 +335,32 @@
     "text": "\" Towers to a -, reddens to a rose\" (Watson)",
     "enumeration": "4"
    },
-   "solution": "LILY"
+   "solution": "LILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Towers to a -, reddens to a rose\" (Watson)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Towers to a -, reddens to a rose\" (Watson)",
+       "at": 2,
+       "note": "a line of verse by William Watson with a flower missing, one that is tall and traditionally white"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in the poet William Watson's line is a tall white flower, set against the red rose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +380,43 @@
      }
     ]
    },
-   "solution": "FAMILYSOLICITOR"
+   "solution": "FAMILYSOLICITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lawyer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lots of children",
+       "at": 21,
+       "gives": "FAMILY",
+       "note": "a family is a set of children, here a big one"
+      },
+      {
+       "words": "who advocates",
+       "at": 7,
+       "gives": "SOLICITOR",
+       "note": "a solicitor is, literally, one who solicits or pleads for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legal man campaigns for people to have plenty of offspring.",
+     "walkthrough": "Read as a pun, a solicitor is one who solicits, asking people to have families.",
+     "definitionFit": "In Britain this is the legal adviser who handles a household's affairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "advocates"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +430,50 @@
     "text": "They provide sunburn in boxes",
     "enumeration": "8"
    },
-   "solution": "SPARTANS"
+   "solution": "SPARTANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one piece is placed within the other, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boxes",
+       "at": 24,
+       "gives": "SPARS",
+       "note": "to spar is to box, so boxes means spars"
+      },
+      {
+       "words": "sunburn",
+       "at": 13,
+       "gives": "TAN",
+       "note": "a tan is skin browned by the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody supplies a suntan in packaged form.",
+     "walkthrough": "The definition is the bare pronoun 'They'. 'boxes' is a verb from the boxing ring, not containers.",
+     "definitionFit": "The pronoun tells only that the answer is a plural, here the famously tough people of ancient Greece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "boxes"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +487,29 @@
     "text": "Homely skill",
     "enumeration": "7"
    },
-   "solution": "ADDRESS"
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Homely",
+      "at": 0,
+      "meaning": "an adjective used loosely for something concerning the home, such as the place where one lives"
+     },
+     {
+      "text": "skill",
+      "at": 7,
+      "meaning": "an old sense: dexterity or adroitness in handling things"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It tells where one's home is, and in an older sense means adroitness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Homely"
+    }
+   }
   },
   {
    "number": 10,
@@ -232,7 +537,34 @@
      }
     ]
    },
-   "solution": "HORNSOFADILEMMA"
+   "solution": "HORNSOFADILEMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two points to choose from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two points to choose from",
+       "at": 0,
+       "note": "the points are sharp ones, like those on a bull's head, and neither choice is pleasant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Proverbially one is caught between a pair of sharp, equally unwelcome alternatives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +578,34 @@
     "text": "They provide a means of shelling out artificially",
     "enumeration": "10"
    },
-   "solution": "INCUBATORS"
+   "solution": "INCUBATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They provide a means of shelling out artificially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They provide a means of shelling out artificially",
+       "at": 0,
+       "note": "nothing to do with paying: think of coming out of a shell without a mother hen's help"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These heated machines hatch eggs without a hen, so chicks leave their shells by artificial means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shelling"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +619,34 @@
     "text": "Scheme for food production",
     "enumeration": "4"
    },
-   "solution": "PLOT"
+   "solution": "PLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scheme for food production",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scheme for food production",
+       "at": 0,
+       "note": "a word for a scheme or conspiracy is also a piece of ground where vegetables are grown"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A secret plan shares its name with a patch of ground for growing vegetables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scheme"
+    }
+   }
   },
   {
    "number": 13,
@@ -284,7 +670,36 @@
      }
     ]
    },
-   "solution": "HANDINHAND"
+   "solution": "HANDINHAND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Four inches",
+       "at": 0,
+       "gives": "HAND",
+       "note": "a hand is the four-inch unit used to measure the height of horses"
+      },
+      {
+       "words": "not yet expended",
+       "at": 12,
+       "gives": "INHAND",
+       "note": "money still in hand has not been spent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody still has a short length of material unused.",
+     "walkthrough": "There is no definition: a measure for horses is followed by a phrase for what remains available."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inches"
+    }
+   }
   },
   {
    "number": 14,
@@ -298,7 +713,36 @@
     "text": "A friendly associate in the varnish industry",
     "enumeration": "5"
    },
-   "solution": "COPAL"
+   "solution": "COPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the varnish industry",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CO PAL",
+     "parts": [
+      {
+       "words": "A friendly associate",
+       "at": 0,
+       "note": "'co-' marks an associate, as in co-worker, and a friendly one would be a chum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade reporter mentions a pleasant business contact who makes varnish.",
+     "definitionFit": "It is a tropical tree resin used as an ingredient of varnishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "associate"
+    }
+   }
   },
   {
    "number": 15,
@@ -312,7 +756,44 @@
     "text": "Ass in ass in",
     "enumeration": "8"
    },
-   "solution": "ASSASSIN"
+   "solution": "ASSASSIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "pick": 1,
+       "note": "one item is placed within another, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ass in",
+       "at": 7,
+       "gives": "ASSIN",
+       "note": "these two words are run together as written"
+      },
+      {
+       "words": "Ass",
+       "at": 0,
+       "gives": "ASS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stammers about a donkey that has got inside another donkey.",
+     "walkthrough": "There is no definition: the first 'in' is an instruction, putting ASS into the run of letters 'ass in'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +813,34 @@
      }
     ]
    },
-   "solution": "CLASSWAR"
+   "solution": "CLASSWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which standards are seen in battle ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which standards are seen in battle ?",
+       "at": 0,
+       "note": "the standards are not flags but grades or ranks, of the social kind, that are in conflict"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a conflict between social ranks, taking 'standards' to be grades rather than flags."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "standards"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,7 +854,34 @@
     "text": "Dives ? Nothing like, poor fellow",
     "enumeration": "7"
    },
-   "solution": "LAZARUS"
+   "solution": "LAZARUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dives ? Nothing like, poor fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dives ? Nothing like, poor fellow",
+       "at": 0,
+       "note": "Dives is the traditional name of the rich man in a parable in Luke's Gospel; the man wanted is the beggar at his gate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The beggar in the New Testament parable is the opposite of Dives, the rich man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dives"
+    }
+   }
   },
   {
    "number": 18,
@@ -360,7 +895,34 @@
     "text": "He should be quite reasonable",
     "enumeration": "8"
    },
-   "solution": "LOGICIAN"
+   "solution": "LOGICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should be quite reasonable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should be quite reasonable",
+       "at": 0,
+       "note": "'reasonable' is taken as able to reason, the skill this expert practises"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An expert in formal reasoning ought to be good at using reason."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reasonable"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +936,42 @@
     "text": "This era but last month",
     "enumeration": "5"
    },
-   "solution": "ADULT"
+   "solution": "ADULT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 9,
+       "note": "a conjunction, simply joining what comes before it to what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This era",
+       "at": 0,
+       "gives": "AD",
+       "note": "AD, Anno Domini, labels the years of the present era"
+      },
+      {
+       "words": "last month",
+       "at": 13,
+       "gives": "ULT",
+       "note": "ult., short for ultimo, was used in business letters to mean of last month"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists a thing belongs to our own times, though it happened a month ago.",
+     "walkthrough": "The clue has no definition: two abbreviations used with dates stand side by side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +985,42 @@
     "text": "Sorts in 2",
     "enumeration": "6"
    },
-   "solution": "GENERA"
+   "solution": "GENERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sorts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "the letters wanted lie within something longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "2",
+       "at": 9,
+       "gives": "DIRECTORGENERAL",
+       "note": "the number sends you to the answer at 2 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arranges things into a pair of groups.",
+     "definitionFit": "In biology these are classes or kinds of living things, ranking above species."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sorts"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1034,33 @@
     "text": "Does it throw light on wagering ?",
     "enumeration": "6"
    },
-   "solution": "BETRAY"
+   "solution": "BETRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it throw light on wagering ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it throw light on wagering ?",
+       "at": 0,
+       "note": "split the word in two: a gamble, and then a beam; as a whole it can mean to reveal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word splits fancifully into a beam for gambling, and to disclose a secret is to throw light on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1074,29 @@
     "text": "Without Latin it is a ratio",
     "enumeration": "4"
    },
-   "solution": "SINE"
+   "solution": "SINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without Latin",
+      "at": 0,
+      "meaning": "the Latin word for 'without', as in the phrases that end in 'die' and 'qua non'"
+     },
+     {
+      "text": "a ratio",
+      "at": 20,
+      "meaning": "in trigonometry, the opposite side divided by the hypotenuse"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Latin preposition meaning without is spelt like the trigonometrical function that compares two sides of a triangle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Without"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1110,32 @@
     "text": "A tented chapel",
     "enumeration": "10"
    },
-   "solution": "TABERNACLE"
+   "solution": "TABERNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tented chapel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tented chapel",
+       "at": 0,
+       "note": "one word names both the Israelites' tent sanctuary in the wilderness and a Nonconformist place of worship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Israelites' portable sanctuary was a tent, and the word is now used for some Nonconformist places of worship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1149,33 @@
     "text": "Wynken, Blynken and Nod's craft",
     "enumeration": "4"
    },
-   "solution": "SHOE"
+   "solution": "SHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wynken, Blynken and Nod's craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wynken, Blynken and Nod's craft",
+       "at": 0,
+       "note": "the three children in Eugene Field's bedtime poem 'sailed off' in a vessel made of wood and normally worn"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Eugene Field's poem the three sailed off one night in wooden footwear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1195,34 @@
      }
     ]
    },
-   "solution": "WORKHOUSEMASTER"
+   "solution": "WORKHOUSEMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Union official who supported the labour policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Union official who supported the labour policy",
+       "at": 0,
+       "note": "not a trade union: under the old Poor Law, a union was a group of parishes that jointly housed and employed paupers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He ran the institution of a Poor Law union, a group of British parishes, where paupers had to labour for their keep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Union"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1236,29 @@
     "text": "Wave like a bird",
     "enumeration": "6"
    },
-   "solution": "ROLLER"
+   "solution": "ROLLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wave",
+      "at": 0,
+      "meaning": "a long, heavy swell of the sea"
+     },
+     {
+      "text": "a bird",
+      "at": 10,
+      "meaning": "a brightly coloured crow-like species that tumbles in its display flight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A long swelling breaker at sea has the same name as a colourful, tumbling species of bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wave"
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1278,30 @@
      }
     ]
    },
-   "solution": "LANDARMY"
+   "solution": "LANDARMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The women",
+      "at": 0,
+      "meaning": "the British female farm workers of wartime"
+     },
+     {
+      "text": "show us the way to invade",
+      "at": 10,
+      "meaning": "taken as a phrase or order, it is about putting troops ashore"
+     }
+    ],
+    "explanation": {
+     "surface": "Female leaders guide everyone on how to mount an invasion.",
+     "definitionFit": "The wartime body of British women farm workers; as a command, it would put troops ashore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
