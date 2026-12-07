@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Calculate vital statistics",
     "enumeration": "6"
    },
-   "solution": "FIGURE"
+   "solution": "FIGURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calculate",
+      "at": 0,
+      "meaning": "a verb here: to work something out by arithmetic"
+     },
+     {
+      "text": "vital statistics",
+      "at": 10,
+      "meaning": "bust, waist and hip measurements, describing a person's shape"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To work out a sum, chiefly in American usage, and the bodily shape that bust, waist and hip measurements describe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vital"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +70,49 @@
     "text": "Plane body to fall behind in match",
     "enumeration": "8"
    },
-   "solution": "FUSELAGE"
+   "solution": "FUSELAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plane body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "match",
+       "at": 29,
+       "gives": "FUSEE",
+       "note": "a fusee is an old large-headed match that stays alight in wind"
+      },
+      {
+       "words": "to fall behind",
+       "at": 11,
+       "gives": "LAG",
+       "note": "to lag is to fail to keep up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plane's crew, or the aircraft itself, is losing ground in a contest.",
+     "walkthrough": "The match is for striking, not playing: 'in' puts LAG inside FUSEE, an old wind-resistant match.",
+     "definitionFit": "The main body of an aircraft, to which the wings and tail are attached."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +126,62 @@
     "text": "USSR feature, something transparent almost? No way!",
     "enumeration": "8"
    },
-   "solution": "GLASNOST"
+   "solution": "GLASNOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "USSR feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 36,
+         "note": "almost means not quite complete, so the final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "something transparent",
+         "at": 14,
+         "gives": "GLASS",
+         "note": "glass is a see-through material"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "No",
+       "at": 44,
+       "note": "taken as written"
+      },
+      {
+       "words": "way",
+       "at": 47,
+       "gives": "ST",
+       "note": "ST is short for street, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea that anything in the Soviet Union was nearly open to view.",
+     "walkthrough": "'almost' trims GLASS to GLAS. 'No way!' reads as one exclamation but splits into NO and ST.",
+     "definitionFit": "Gorbachev's policy of openness in the late 1980s Soviet Union."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +195,40 @@
     "text": "Say by heart and quote again",
     "enumeration": "6"
    },
-   "solution": "RECITE"
+   "solution": "RECITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say by heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 23,
+       "gives": "RE",
+       "note": "re- is the prefix meaning once more"
+      },
+      {
+       "words": "quote",
+       "at": 17,
+       "gives": "CITE",
+       "note": "to cite is to quote a source"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone repeats a memorised passage and then repeats it once more.",
+     "definitionFit": "To speak a memorised poem or passage out loud to an audience."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +242,47 @@
     "text": "It's crazy to take cocaine and cannabis",
     "enumeration": "8"
    },
-   "solution": "CRACKPOT"
+   "solution": "CRACKPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crazy",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 11,
+       "note": "taking means acquiring, so one piece picks up another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cocaine",
+       "at": 19,
+       "gives": "CRACK",
+       "note": "crack is a smokable form of cocaine"
+      },
+      {
+       "words": "cannabis",
+       "at": 31,
+       "gives": "POT",
+       "note": "pot is slang for cannabis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that mixing two drugs is madness.",
+     "definitionFit": "Describes a wildly eccentric or foolish person or scheme, as in a harebrained idea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +296,32 @@
     "text": "City requiring conformity to local custom",
     "enumeration": "4"
    },
-   "solution": "ROME"
+   "solution": "ROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City requiring conformity to local custom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City requiring conformity to local custom",
+       "at": 0,
+       "note": "think of the proverb that tells visitors to behave as the residents do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says that when you are there, you should do as its inhabitants do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +335,42 @@
     "text": "Shell makes motor fast",
     "enumeration": "8"
    },
-   "solution": "CARAPACE"
+   "solution": "CARAPACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motor",
+       "at": 12,
+       "gives": "CAR",
+       "note": "a motor is an old-fashioned word for a car"
+      },
+      {
+       "words": "fast",
+       "at": 18,
+       "gives": "APACE",
+       "note": "apace means swiftly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The oil company's fuel gets a vehicle going quickly.",
+     "walkthrough": "Shell wants to be the petrol company; it is the kind a tortoise wears.",
+     "definitionFit": "The hard upper covering on the back of a tortoise or crab."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shell"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +384,41 @@
     "text": "Insignificant friend gets shot",
     "enumeration": "6"
    },
-   "solution": "PALTRY"
+   "solution": "PALTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insignificant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "friend",
+       "at": 14,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "shot",
+       "at": 26,
+       "gives": "TRY",
+       "note": "a shot is an attempt, as in 'have a shot at it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unimportant acquaintance is gunned down.",
+     "definitionFit": "Describes an amount so small that it is contemptible, as in a miserable sum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +432,41 @@
     "text": "Model composer has to get around",
     "enumeration": "6"
    },
-   "solution": "TRAVEL"
+   "solution": "TRAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get around",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Model",
+       "at": 0,
+       "gives": "T",
+       "note": "T is the famous Ford model of car"
+      },
+      {
+       "words": "composer",
+       "at": 6,
+       "gives": "RAVEL",
+       "note": "Maurice Ravel was the French composer of Boléro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exemplary writer of music needs to be out and about.",
+     "definitionFit": "Someone who gets around goes on journeys to many places."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Model"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +480,47 @@
     "text": "Endeavour to communicate creates a scene",
     "enumeration": "6"
    },
-   "solution": "SEANCE"
+   "solution": "SEANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Endeavour to communicate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "creates",
+       "at": 25,
+       "note": "creating means making something new out of the material supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 33,
+       "note": "taken as written"
+      },
+      {
+       "words": "scene",
+       "at": 35,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trying to talk to someone ends in an embarrassing public row.",
+     "walkthrough": "The definition leaves out whom you are trying to reach: the dead. 'creates' is the anagram signal for A SCENE.",
+     "definitionFit": "A gathering where a medium tries to contact the spirits of the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "creates"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +534,35 @@
     "text": "It keeps water from locks",
     "enumeration": "8"
    },
-   "solution": "UMBRELLA"
+   "solution": "UMBRELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It keeps water from locks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It keeps water from locks",
+       "at": 0,
+       "note": "these locks are not on a canal but on your head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'water' and 'locks' suggest canals, but the locks are hair and the water is rain.",
+     "definitionFit": "Held overhead, it stops rain from wetting your hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "locks"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +576,48 @@
     "text": "Condition supporting 6 like this",
     "enumeration": "7"
    },
-   "solution": "PROVISO"
+   "solution": "PROVISO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "supporting",
+       "at": 10,
+       "gives": "PRO",
+       "note": "pro means in favour of"
+      },
+      {
+       "words": "6",
+       "at": 21,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      },
+      {
+       "words": "like this",
+       "at": 23,
+       "gives": "SO",
+       "note": "so means in this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A state of affairs that backs up another clue's answer in just this manner.",
+     "walkthrough": "The 6 looks like a reference to 6 down, but it is just the number.",
+     "definitionFit": "A stipulation attached to an agreement, as in 'with one condition'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +637,35 @@
      }
     ]
    },
-   "solution": "LONGTERM"
+   "solution": "LONGTERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Policy of short holidays?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Policy of short holidays?",
+       "at": 0,
+       "note": "think of the school year: if the breaks are brief, what must the teaching periods be? The same words describe planning far ahead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "British schools divide the year into terms separated by holidays, so shorter holidays mean more time in class.",
+     "definitionFit": "A kind of policy that looks years ahead, and what a school with brief holidays would have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Policy"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +679,48 @@
     "text": "Plant in Spain on impulse",
     "enumeration": "6"
    },
-   "solution": "SPURGE"
+   "solution": "SPURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "on can mean sitting next to, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spain",
+       "at": 9,
+       "gives": "SP",
+       "note": "SP is an abbreviation for Spain or Spanish"
+      },
+      {
+       "words": "impulse",
+       "at": 18,
+       "gives": "URGE",
+       "note": "an urge is a sudden impulse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abroad does a bit of spontaneous gardening.",
+     "definitionFit": "Any euphorbia, a herb or shrub with bitter milky sap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +734,49 @@
     "text": "Swagger — about publicity being well done!",
     "enumeration": "7"
    },
-   "solution": "BRAVADO"
+   "solution": "BRAVADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swagger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "well done",
+       "at": 32,
+       "gives": "BRAVO",
+       "note": "bravo is a shout of praise to a performer"
+      },
+      {
+       "words": "publicity",
+       "at": 16,
+       "gives": "AD",
+       "note": "an ad is a piece of publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone struts because their promotional campaign went splendidly.",
+     "walkthrough": "'about' looks like 'concerning', but it wraps BRAVO around AD.",
+     "definitionFit": "A showy display of boldness, often put on to impress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +790,40 @@
     "text": "Become: quiet, causing exclamation",
     "enumeration": "4"
    },
-   "solution": "GOSH"
+   "solution": "GOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exclamation",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Become",
+       "at": 0,
+       "gives": "GO",
+       "note": "to go can mean to become, as in 'go mad'"
+      },
+      {
+       "words": "quiet",
+       "at": 8,
+       "gives": "SH",
+       "note": "sh is a request for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falls silent, and it provokes a cry of surprise.",
+     "definitionFit": "A mild cry of surprise, an old-fashioned euphemism for 'God'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -261,7 +837,49 @@
     "text": "A right within a sin is a sin",
     "enumeration": "7"
    },
-   "solution": "AVARICE"
+   "solution": "AVARICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sin",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 8,
+       "note": "within means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sin",
+       "at": 15,
+       "gives": "AVICE",
+       "note": "the article A, then vice, a word for wickedness"
+      },
+      {
+       "words": "A right",
+       "at": 0,
+       "gives": "AR",
+       "note": "the article A, then R for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moral puzzle: something good found inside wickedness is still wicked.",
+     "walkthrough": "'within' puts AR inside A VICE. The first 'a sin' is wordplay and the second is the definition.",
+     "definitionFit": "Greed for wealth, one of the traditional seven deadly sins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 17,
@@ -275,7 +893,60 @@
     "text": "Nothing crooked about what's straight and dutiful",
     "enumeration": "8"
    },
-   "solution": "OBEDIENT"
+   "solution": "OBEDIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dutiful",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 16,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crooked",
+         "at": 8,
+         "gives": "BENT",
+         "note": "bent means crooked, in shape or in honesty"
+        },
+        {
+         "words": "what's straight",
+         "at": 22,
+         "gives": "DIE",
+         "note": "a die is proverbially straight, as in 'straight as a die'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise for an honest, conscientious person with no dishonesty in them.",
+     "walkthrough": "'about' wraps BENT around DIE, which comes from the British saying 'straight as a die', meaning completely honest.",
+     "definitionFit": "Willing to follow orders and do what is expected, like a good child."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -289,7 +960,61 @@
     "text": "He keeps stock of varied drams swallowed by bird",
     "enumeration": "8"
    },
-   "solution": "HERDSMAN"
+   "solution": "HERDSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He keeps stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 31,
+       "note": "something swallowed ends up inside, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 44,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "varied",
+         "at": 18,
+         "note": "varied means changed, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drams",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man holds a supply of assorted whiskies that a bird has drunk.",
+     "walkthrough": "The stock is livestock, not whisky. 'swallowed by' puts RDSMA (the anagram of DRAMS, from 'varied') inside HEN.",
+     "definitionFit": "A man who looks after livestock such as cattle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 19,
@@ -303,7 +1028,28 @@
     "text": "Chaos at the butcher's?",
     "enumeration": "8"
    },
-   "solution": "SHAMBLES"
+   "solution": "SHAMBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chaos",
+      "at": 0,
+      "meaning": "a state of complete disorder"
+     },
+     {
+      "text": "at the butcher's?",
+      "at": 6,
+      "meaning": "an old name for a meat market or slaughterhouse, hence the question mark"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A scene of total disorder; originally it meant a meat market or slaughterhouse, a sense that survives in a famous street in York."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -317,7 +1063,54 @@
     "text": "I have followed a coach very likely to rail",
     "enumeration": "7"
    },
-   "solution": "ABUSIVE"
+   "solution": "ABUSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very likely to rail",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed",
+       "at": 7,
+       "note": "to follow is to come after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "coach",
+       "at": 18,
+       "gives": "BUS",
+       "note": "a coach is a kind of bus"
+      },
+      {
+       "words": "I have",
+       "at": 0,
+       "gives": "IVE",
+       "note": "'I have' contracts to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver has tailed a bus that was probably heading for the train station.",
+     "walkthrough": "With a coach about, 'rail' suggests trains, but here it means to rant. 'followed' puts IVE after A BUS.",
+     "definitionFit": "To rail is to rant or hurl insults, which a foul-mouthed person is prone to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "rail"
+    }
+   }
   },
   {
    "number": 21,
@@ -331,7 +1124,40 @@
     "text": "Network for time sharing",
     "enumeration": "4"
    },
-   "solution": "MESH"
+   "solution": "MESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Network",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 8,
+       "note": "for here is 'to be had from', so the letters are found among the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time sharing",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A computer system, or a group of holiday owners, splits hours between users.",
+     "walkthrough": "The only signal is the slight word 'for': the letters run across the join of 'time sharing'.",
+     "definitionFit": "A web of interlaced threads or wires, such as netting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -345,7 +1171,52 @@
     "text": "Spread all over the place, twists the other way — left",
     "enumeration": "6"
    },
-   "solution": "SPRAWL"
+   "solution": "SPRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spread all over the place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the other way",
+         "at": 34,
+         "note": "the other way means in the opposite direction, so a word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twists",
+         "at": 27,
+         "gives": "WARPS",
+         "note": "warps means twists out of shape, as damp wood does"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 50,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something scattered everywhere turns back on itself, towards the left.",
+     "walkthrough": "'the other way' turns WARPS into SPRAW, then L follows.",
+     "definitionFit": "To extend untidily in all directions, as a growing city does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -359,7 +1230,48 @@
     "text": "Crab or goat? Subject's about right",
     "enumeration": "6"
    },
-   "solution": "TROPIC"
+   "solution": "TROPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crab or goat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Subject's",
+       "at": 14,
+       "gives": "TOPIC",
+       "note": "a topic is a subject; the 's is short for 'is'"
+      },
+      {
+       "words": "right",
+       "at": 30,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asked to pick between two animals is told they have nearly got it.",
+     "walkthrough": "The animals are Cancer and Capricorn. 'about' puts TOPIC around R.",
+     "definitionFit": "Cancer is Latin for the crab and Capricorn is the goat, and each names a line of latitude."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Crab"
+    }
+   }
   },
   {
    "number": 24,
@@ -373,7 +1285,45 @@
     "text": "Strangely muted, I find boredom",
     "enumeration": "6"
    },
-   "solution": "TEDIUM"
+   "solution": "TEDIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boredom",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strangely",
+       "at": 0,
+       "note": "strangely means in an odd way, so the letters come in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "muted",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "I",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone oddly subdued discovers they have nothing to interest them.",
+     "definitionFit": "The state of finding something dull and monotonous."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -387,7 +1337,33 @@
     "text": "Show on the square?",
     "enumeration": "6"
    },
-   "solution": "PARADE"
+   "solution": "PARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show on the square?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Show on the square?",
+       "at": 0,
+       "note": "the square is the drill ground at a barracks, where soldiers put on a display"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Soldiers march and display themselves on the barrack square."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 26,
@@ -401,7 +1377,52 @@
     "text": "A theologian's conclusion with hesitation; it ought to have been included",
     "enumeration": "8"
    },
-   "solution": "ADDENDUM"
+   "solution": "ADDENDUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it ought to have been included",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "theologian's",
+       "at": 2,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, a theologian's degree"
+      },
+      {
+       "words": "conclusion",
+       "at": 15,
+       "gives": "END",
+       "note": "the end is the conclusion"
+      },
+      {
+       "words": "hesitation",
+       "at": 31,
+       "gives": "UM",
+       "note": "um is a sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious scholar falters at the close of an argument, having left something out.",
+     "definitionFit": "Extra material tacked on to a book because it was left out of the main text."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "conclusion"
+    }
+   }
   },
   {
    "number": 27,
@@ -415,7 +1436,42 @@
     "text": "Murmur regretfully to the listener, perhaps, at farm building",
     "enumeration": "4"
    },
-   "solution": "SILO"
+   "solution": "SILO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "farm building",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SILO",
+     "indicators": [
+      {
+       "text": "to the listener, perhaps",
+       "at": 19,
+       "note": "a listener goes by what is heard, so the spelling may differ from the sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Murmur regretfully",
+       "at": 0,
+       "gives": "SIGHLOW",
+       "note": "to sigh low is to let out a soft, sad breath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor to a barn quietly tells a companion how sorry they are.",
+     "definitionFit": "A tower or pit where grain or animal feed is stored."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -435,7 +1491,29 @@
      }
     ]
    },
-   "solution": "APPLEPIE"
+   "solution": "APPLEPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0,
+      "meaning": "perfect tidiness is called this sort of order"
+     },
+     {
+      "text": "uncomfortable bed?",
+      "at": 6,
+      "meaning": "a practical joke in which the sheets are folded so the sleeper cannot stretch out their legs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The phrase goes before 'order' for perfect neatness, and before 'bed' for the dormitory prank with a doubled-over sheet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 29,
@@ -449,7 +1527,48 @@
     "text": "Hell with bad suffix is depressing",
     "enumeration": "6"
    },
-   "solution": "DISMAL"
+   "solution": "DISMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "depressing",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "suffix",
+       "at": 14,
+       "note": "a suffix is attached at the end of a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hell",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the underworld"
+      },
+      {
+       "words": "bad",
+       "at": 10,
+       "gives": "MAL",
+       "note": "mal- means bad or badly, as in maltreat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place of torment with a nasty ending is a gloomy thought.",
+     "walkthrough": "MAL is normally a prefix; 'suffix' says to put it on the end of DIS instead.",
+     "definitionFit": "Gloomy and cheerless, like wet grey weather."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -463,7 +1582,61 @@
     "text": "Spot nothing feline in feline?",
     "enumeration": "8"
    },
-   "solution": "LOCATION"
+   "solution": "LOCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feline",
+       "at": 23,
+       "gives": "LION",
+       "note": "a lion is a large feline"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 5,
+         "gives": "O",
+         "note": "O looks like a zero"
+        },
+        {
+         "words": "feline",
+         "at": 13,
+         "gives": "CAT",
+         "note": "a cat is a feline"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks at a cat and sees no trace of cat in it.",
+     "walkthrough": "'Spot' reads as 'notice' but is a noun. 'in' puts O CAT inside LION.",
+     "definitionFit": "A particular place, as in 'a nice spot for a picnic'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Spot"
+    }
+   }
   },
   {
    "number": 31,
@@ -477,7 +1650,34 @@
     "text": "Reparation is what happens at noon",
     "enumeration": "6"
    },
-   "solution": "AMENDS"
+   "solution": "AMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reparation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM ENDS",
+     "parts": [
+      {
+       "words": "what happens at noon",
+       "at": 14,
+       "note": "at twelve the morning half of the clock is over: say that in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays damages every day at twelve o'clock.",
+     "definitionFit": "Compensation for a wrong, as in making it up to somebody you have hurt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
