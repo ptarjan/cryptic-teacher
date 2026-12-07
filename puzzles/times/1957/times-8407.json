@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "LILYPADS",
    "1-down": "LAWYER",
@@ -46,8 +46,18 @@
    "25-across": "MORALIST",
    "26-across": "STEEPS",
    "27-across": "GNASHING"
+  },
+  "looked": {
+   "11-down": {
+    "answer": "DARBYANDJOAN",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +68,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Does the girl improve' her figure with leaves ?",
+    "text": "Does the girl improve her figure with leaves ?",
     "enumeration": "4,4",
     "separators": [
      {
@@ -67,7 +77,41 @@
      }
     ]
    },
-   "solution": "LILYPADS"
+   "solution": "LILYPADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leaves",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Does the girl",
+       "at": 0,
+       "gives": "LILY",
+       "note": "the girl is Lily; 'does' only turns the sentence into a question"
+      },
+      {
+       "words": "improve her figure",
+       "at": 14,
+       "gives": "PADS",
+       "note": "someone who pads adds stuffing to fill out a shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether a young woman's diet of greens is slimming her.",
+     "definitionFit": "The flat floating foliage of a water plant, the kind frogs sit on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,10 +122,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Shifting his side as a knows how \"(Cowper)",
+    "text": "\"Shifting his side as a —— knows how \"(Cowper)",
     "enumeration": "6"
    },
-   "solution": "LAWYER"
+   "solution": "LAWYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Shifting his side as a —— knows how \"(Cowper)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shifting his side as a —— knows how \"(Cowper)",
+       "at": 1,
+       "note": "a quotation with one word left out, from a comic poem about a court case between Nose and Eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cowper's court advocate argues one side and then the other, as the profession can."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +164,33 @@
     "text": "There's no key to the mythical nautical one",
     "enumeration": "6"
    },
-   "solution": "LOCKER"
+   "solution": "LOCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no key to the mythical nautical one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no key to the mythical nautical one",
+       "at": 0,
+       "note": "Davy Jones owns one at the bottom of the sea, where drowned sailors go"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Davy Jones's is the sea bed, a storage chest in name only, so it needs no key."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +210,34 @@
      }
     ]
    },
-   "solution": "PRESSGANG"
+   "solution": "PRESSGANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It didn't recruit journalists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It didn't recruit journalists",
+       "at": 0,
+       "note": "a band that forced men into the navy, whose name suggests newspapers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This band seized men for naval service; 'press' here means force, not newspapers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "journalists"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +257,37 @@
      }
     ]
    },
-   "solution": "DOMESTICPETS"
+   "solution": "DOMESTICPETS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 26,
+       "gives": "DOMESTIC",
+       "note": "domestic describes whatever belongs to the household"
+      },
+      {
+       "words": "Little displays of temper",
+       "at": 0,
+       "gives": "PETS",
+       "note": "a pet is a fit of sulks or bad humour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household is troubled by minor tantrums.",
+     "walkthrough": "Nothing in the clue defines the answer: the tantrums and the household between them suggest the cat and the dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "temper"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +298,7 @@
    },
    "length": 6,
    "clue": {
-    "text": ".Twelve coppers all thirsty",
+    "text": "Twelve coppers all thirsty",
     "enumeration": "3,3",
     "separators": [
      {
@@ -155,7 +307,37 @@
      }
     ]
    },
-   "solution": "DRYBOB"
+   "solution": "DRYBOB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "all thirsty",
+       "at": 15,
+       "gives": "DRY",
+       "note": "anyone in need of a drink is dry"
+      },
+      {
+       "words": "Twelve coppers",
+       "at": 0,
+       "gives": "BOB",
+       "note": "twelve old British pennies made a shilling, known in slang as a bob"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dozen policemen are in want of a drink.",
+     "walkthrough": "Nothing in the clue defines the answer, an Eton boy who plays cricket rather than rowing. 'Coppers' are pennies, not policemen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +351,33 @@
     "text": "Learn anatomically",
     "enumeration": "5"
    },
-   "solution": "RENAL"
+   "solution": "RENAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anatomically",
+       "at": 6,
+       "note": "anatomy is dissection, so the letters are to be taken apart and set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learn",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An adverb cannot define the answer, the adjective for the kidneys; 'anatomically' signals the rearrangement and only hints at its field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +391,34 @@
     "text": "Not a bit's mixed",
     "enumeration": "8"
    },
-   "solution": "BOTANIST"
+   "solution": "BOTANIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 12,
+       "note": "things that are mixed are stirred together into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not a bit's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that nothing at all has been muddled.",
+     "walkthrough": "Nothing in the clue defines the answer, a plant scientist; the letters are all you get."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +438,34 @@
      }
     ]
    },
-   "solution": "BRASSHAT"
+   "solution": "BRASSHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This officer might feel equipped for the fire brigade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This officer might feel equipped for the fire brigade",
+       "at": 0,
+       "note": "a slang name for a senior army officer also describes the metal helmet firemen once wore"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is slang for a high-ranking officer, and British firemen used to wear brass helmets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "equipped"
+    }
+   }
   },
   {
    "number": 9,
@@ -223,7 +485,40 @@
      }
     ]
    },
-   "solution": "WYCHELMS"
+   "solution": "WYCHELMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the trees",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 11,
+       "note": "being among things is being mixed in with them, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Why's Clem",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what Clem is doing in the woods.",
+     "definitionFit": "These are a kind of elm native to Britain, so a plural woodland name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "among"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +532,40 @@
     "text": "Art in a character suffers reverse",
     "enumeration": "6"
    },
-   "solution": "ANITRA"
+   "solution": "ANITRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "character",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "suffers reverse",
+       "at": 19,
+       "note": "to suffer a reverse is to be turned back, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Art in a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's artistic side meets with a setback.",
+     "definitionFit": "She is the Bedouin chief's daughter in Ibsen's Peer Gynt, who dances to Grieg's music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 11,
@@ -260,6 +588,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DARBYANDJOAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This couple might keep 4, but certainly not display them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This couple might keep 4, but certainly not display them",
+       "at": 0,
+       "note": "a proverbially contented old married pair, who may own the animals at 4 but never show the bad tempers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the proverbial devoted elderly husband and wife, who might own a cat but would never throw a tantrum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -274,7 +629,29 @@
     "text": "Makes matters smooth on the racecourse",
     "enumeration": "5"
    },
-   "solution": "EVENS"
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes matters smooth",
+      "at": 0,
+      "meaning": "levels things out, so that no bumps or differences remain"
+     },
+     {
+      "text": "on the racecourse",
+      "at": 21,
+      "meaning": "a betting price at which a winning stake is doubled"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To level something out is to even it; a bookmaker's one-to-one odds are also called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "matters"
+    }
+   }
   },
   {
    "number": 13,
@@ -288,7 +665,30 @@
     "text": "Birds that aspire to a filmy future, perhaps",
     "enumeration": "9"
    },
-   "solution": "STARLINGS"
+   "solution": "STARLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0,
+      "meaning": "common noisy songbirds that gather in huge flocks"
+     },
+     {
+      "text": "that aspire to a filmy future, perhaps",
+      "at": 6,
+      "meaning": "little would-be celebrities of the cinema, taking the ending as a diminutive"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The flocking songbirds' name also looks like a word for tiny film celebrities, as ducklings are tiny ducks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "filmy"
+    }
+   }
   },
   {
    "number": 14,
@@ -308,7 +708,30 @@
      }
     ]
    },
-   "solution": "CARIBBEANSEA"
+   "solution": "CARIBBEANSEA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "the standard abbreviation telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bee's in a crab",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -322,7 +745,33 @@
     "text": "It has been said that finally good ones go to Paris",
     "enumeration": "9"
    },
-   "solution": "AMERICANS"
+   "solution": "AMERICANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has been said that finally good ones go to Paris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has been said that finally good ones go to Paris",
+       "at": 0,
+       "note": "an old quip about what happens to a certain nationality after death; 'finally' means when they die"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The quip, reused by Oscar Wilde, runs that good people from the United States go to Paris when they die."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 16,
@@ -336,7 +785,43 @@
     "text": "A seaman is above taints of guilt",
     "enumeration": "8"
    },
-   "solution": "ABSTAINS"
+   "solution": "ABSTAINS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is above",
+       "at": 9,
+       "note": "in a down entry, what stands above comes earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A seaman",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is the abbreviation for an able-bodied seaman"
+      },
+      {
+       "words": "taints of guilt",
+       "at": 18,
+       "gives": "STAINS",
+       "note": "stains are marks of disgrace on a character"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is too virtuous to be touched by wrongdoing.",
+     "walkthrough": "Nothing in the clue defines the answer, though a sailor who rises above guilt perhaps holds back from temptation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "above"
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +835,54 @@
     "text": "Pretend that Tappertit is told he's tardy",
     "enumeration": "8"
    },
-   "solution": "SIMULATE"
+   "solution": "SIMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tappertit",
+       "at": 13,
+       "gives": "SIM",
+       "note": "Sim Tappertit is the vain apprentice in Dickens's Barnaby Rudge"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ULATE",
+       "indicators": [
+        {
+         "text": "is told",
+         "at": 23,
+         "note": "what is told is spoken, so go by the sound and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he's tardy",
+         "at": 31,
+         "gives": "YOULATE",
+         "note": "said to his face, this becomes 'you late'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Play along with the idea that Dickens's apprentice has been scolded for lateness.",
+     "definitionFit": "To feign or put on a false show of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
+   }
   },
   {
    "number": 18,
@@ -361,7 +893,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "He may share some contract, .though he figures as a dummy",
+    "text": "He may share some contract, though he figures as a dummy",
     "enumeration": "6,6",
     "separators": [
      {
@@ -370,7 +902,33 @@
      }
     ]
    },
-   "solution": "BRIDGEPLAYER"
+   "solution": "BRIDGEPLAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may share some contract, though he figures as a dummy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may share some contract, though he figures as a dummy",
+       "at": 0,
+       "note": "the contract and the dummy belong to a card game, where one partner lays the hand face up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Two partners at the card table share a contract, and one of them sits out the hand as dummy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
+   }
   },
   {
    "number": 19,
@@ -384,7 +942,59 @@
     "text": "Turn over the paw with it, I follow",
     "enumeration": "6"
    },
-   "solution": "WAPITI"
+   "solution": "WAPITI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 29,
+       "note": "whatever follows comes last in line"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn over",
+         "at": 0,
+         "note": "to turn something over is to set it facing the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the paw",
+         "at": 10,
+         "gives": "PAW",
+         "note": "the word paw itself is used"
+        }
+       ]
+      },
+      {
+       "words": "with it",
+       "at": 18,
+       "gives": "IT",
+       "note": "the word it is taken along as well"
+      },
+      {
+       "words": "I",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flips an animal's foot and says they understand.",
+     "walkthrough": "Nothing in the clue defines the answer, a large North American deer. 'Turn over' makes WAP of PAW."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +1008,11 @@
     "text": "He's got up with its inside",
     "enumeration": "6"
    },
-   "solution": "TOSTIG"
+   "solution": "TOSTIG",
+   "annotationWithheld": {
+    "why": "He's got up with its inside: TOSTIG is GOT with ITS inside, all turned by 'up', which stands between the two pieces; the check accepts a reversal only of the piece beside its indicator, and that gives no answer.",
+    "clue": "He's got up with its inside"
+   }
   },
   {
    "number": 21,
@@ -412,7 +1026,34 @@
     "text": "Cut short-a long-distance call ?",
     "enumeration": "9"
    },
-   "solution": "TRUNCATED"
+   "solution": "TRUNCATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut short-a long-distance call ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cut short-a long-distance call",
+       "at": 0,
+       "note": "a long-distance telephone call in Britain was a trunk call, and that first word is heard at the start of a word for shortened"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means shortened, and its opening sounds like 'trunk', the old British name for a long-distance call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1067,11 @@
     "text": "Peach not so costly",
     "enumeration": "5"
    },
-   "solution": "CHEAP"
+   "solution": "CHEAP",
+   "annotationWithheld": {
+    "why": "Peach not so costly: CHEAP is an anagram of Peach, but 'not so' would have to be both the anagram indicator and part of the definition 'not so costly'; there is no other indicator.",
+    "clue": "Peach not so costly"
+   }
   },
   {
    "number": 23,
@@ -440,7 +1085,32 @@
     "text": "Insectile perfection",
     "enumeration": "5"
    },
-   "solution": "IMAGO"
+   "solution": "IMAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insectile perfection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Insectile perfection",
+       "at": 0,
+       "note": "an entomologist calls the final, fully developed adult stage the perfect insect"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the final winged adult stage, which entomologists call the perfect form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1124,35 @@
     "text": "I do take a long time, as the sculptor might reflect",
     "enumeration": "6"
    },
-   "solution": "IMAGES"
+   "solution": "IMAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as the sculptor might reflect",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM AGES",
+     "parts": [
+      {
+       "words": "I do take a long time",
+       "at": 0,
+       "note": "a slow person's apology: 'I am' shortened, then a word for a very long while"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carver ruefully admits to being slow at the work.",
+     "definitionFit": "Statues are likenesses, so these are what a carver would reflect in stone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reflect"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,10 +1163,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"Teach the' rustic -to die \"(Gray)",
+    "text": "\"Teach the rustic —— to die \"(Gray)",
     "enumeration": "8"
    },
-   "solution": "MORALIST"
+   "solution": "MORALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Teach the rustic —— to die \"(Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Teach the rustic —— to die \"(Gray)",
+       "at": 1,
+       "note": "a quotation with one word left out, from the Elegy Written in a Country Churchyard"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's Elegy has holy texts 'that teach the rustic moralist to die'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1205,28 @@
     "text": "Submerges the heights",
     "enumeration": "6"
    },
-   "solution": "STEEPS"
+   "solution": "STEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Submerges",
+      "at": 0,
+      "meaning": "leaves something soaking in liquid"
+     },
+     {
+      "text": "the heights",
+      "at": 10,
+      "meaning": "sheer slopes or precipices, used as a noun"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To soak tea or cloth is to steep it; as a noun, a steep is a precipitous hillside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1240,48 @@
     "text": "Dental demonstration of a beau in company",
     "enumeration": "8"
    },
-   "solution": "GNASHING"
+   "solution": "GNASHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dental demonstration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one thing is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 34,
+       "gives": "GING",
+       "note": "ging is an old word for a company or troop of people, a relative of gang"
+      },
+      {
+       "words": "a beau",
+       "at": 24,
+       "gives": "NASH",
+       "note": "Beau Nash was the dandy who ruled fashionable society in eighteenth-century Bath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor shows off his teeth to the people around him.",
+     "definitionFit": "Grinding the teeth together is a show of rage made with them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "beau"
+    }
+   }
   }
  ]
 }
