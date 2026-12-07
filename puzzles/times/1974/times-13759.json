@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed; printed-crossing fills: 13-across",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-across": "BULLETIN",
    "4-down": "INTERNS",
@@ -42,8 +42,33 @@
   },
   "hand": {
    "22-down": "2026-12-07"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "EVANS",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FILES",
+    "sure": 93,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "REGARDS",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "OPIUM",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +82,36 @@
     "text": "Loaded rifle has this sort of report",
     "enumeration": "8"
    },
-   "solution": "BULLETIN"
+   "solution": "BULLETIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of report",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BULLET IN",
+     "parts": [
+      {
+       "words": "Loaded rifle has",
+       "at": 0,
+       "note": "a gun that is ready to fire has its ammunition inside it: say what it holds, and where"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun that is ready to fire makes a particular kind of bang.",
+     "definitionFit": "A news broadcast or official statement is a kind of report, nothing to do with gunfire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,6 +124,48 @@
    "clue": {
     "text": "Wait before crossing Devon town",
     "enumeration": "8"
+   },
+   "solution": "BIDEFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Devon town",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 5,
+       "note": "one piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wait",
+       "at": 0,
+       "gives": "BIDE",
+       "note": "to bide is to wait, as in biding your time"
+      },
+      {
+       "words": "crossing",
+       "at": 12,
+       "gives": "FORD",
+       "note": "a ford is a shallow place to cross a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers are told to pause before going through a town in Devon.",
+     "definitionFit": "It is a port on the River Torridge in north Devon, a county in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crossing"
+    }
    }
   },
   {
@@ -81,8 +177,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Brat condition associated with Lilli Marlene",
+    "text": "Beat condition associated with Lilli Marlene",
     "enumeration": "9"
+   },
+   "solution": "LAMPLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "associated with Lilli Marlene",
+      "at": 15,
+      "note": "read as 'what is associated with Lilli Marlene', so it can stand for a thing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beat",
+       "at": 0,
+       "gives": "LAM",
+       "note": "to lam is to beat or thrash"
+      },
+      {
+       "words": "condition",
+       "at": 5,
+       "gives": "PLIGHT",
+       "note": "a plight is a condition, usually a bad one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rhythmic state is linked with a famous wartime song.",
+     "definitionFit": "The girl in the wartime song waits beneath a lantern by the barrack gate, in its glow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Beat"
+    }
    }
   },
   {
@@ -94,8 +226,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Broke sailor later mounted the peerage",
+    "text": "Broke sailor later mounted in the peerage",
     "enumeration": "5"
+   },
+   "solution": "EVANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broke sailor later mounted in the peerage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Broke sailor later mounted in the peerage",
+       "at": 0,
+       "note": "HMS Broke was a British destroyer of the First World War; when its commander became a baron, 'Mount' was put before the surname to make the title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless seaman eventually rose to join the nobility.",
+     "definitionFit": "Edward Evans, the naval hero known by his ship HMS Broke, was made Baron Mountevans in 1945."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Broke"
+    }
    }
   },
   {
@@ -110,7 +271,53 @@
     "text": "Hospital workers appear in vocal acts",
     "enumeration": "7"
    },
-   "solution": "INTERNS"
+   "solution": "INTERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hospital workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 24,
+       "gives": "IN"
+      },
+      {
+       "op": "homophone",
+       "spelt": "TERNS",
+       "indicators": [
+        {
+         "text": "vocal",
+         "at": 27,
+         "note": "vocal means spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "acts",
+         "at": 33,
+         "gives": "TURNS",
+         "note": "acts in a variety show are turns"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medical staff perform as singers on stage.",
+     "definitionFit": "Trainee doctors working on the wards are called this, especially in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "acts"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +331,41 @@
     "text": "Promises to give points to listeners",
     "enumeration": "6"
    },
-   "solution": "SWEARS"
+   "solution": "SWEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "points",
+       "at": 17,
+       "gives": "SW",
+       "note": "south and west are points of the compass, abbreviated S and W"
+      },
+      {
+       "words": "listeners",
+       "at": 27,
+       "gives": "EARS",
+       "note": "the organs that do the listening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone vows to award marks to the audience.",
+     "definitionFit": "To take an oath is to make a solemn vow, so one who does it promises."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "listeners"
+    }
+   }
   },
   {
    "number": 6,
@@ -138,7 +379,30 @@
     "text": "Coastline shown in paper?",
     "enumeration": "9"
    },
-   "solution": "WATERMARK"
+   "solution": "WATERMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coastline",
+      "at": 0,
+      "meaning": "the line the sea leaves along the shore"
+     },
+     {
+      "text": "shown in paper?",
+      "at": 10,
+      "meaning": "a faint design that appears when a sheet is held to the light"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The sea's edge marks a line on the shore, and a maker's design shows in a sheet held to the light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,7 +416,42 @@
     "text": "A grain seen in wood?",
     "enumeration": "5"
    },
-   "solution": "ACORN"
+   "solution": "ACORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen in wood?",
+      "at": 8,
+      "note": "read as 'something seen in a wood', so it can stand for a thing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "grain",
+       "at": 2,
+       "gives": "CORN",
+       "note": "corn is a cereal grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter notices the pattern of lines in a plank.",
+     "walkthrough": "'Grain' and 'wood' suggest timber, but the wood is a group of trees and the grain is a cereal.",
+     "definitionFit": "The nut of the oak lies on the ground where trees grow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grain"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +465,51 @@
     "text": "Lady needs new hat in this case",
     "enumeration": "6"
    },
-   "solution": "SHEATH"
+   "solution": "SHEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this case",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lady",
+       "at": 0,
+       "gives": "SHE",
+       "note": "a lady is referred to as she"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 11,
+         "note": "something new is made afresh, so letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On this occasion a woman ought to buy fresh headgear.",
+     "definitionFit": "A close-fitting cover for a sword or knife is a case for its blade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,6 +522,51 @@
    "clue": {
     "text": "Possibly the main country to show hostility",
     "enumeration": "6"
+   },
+   "solution": "ANIMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hostility",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly suggests one of several arrangements the letters might take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "main",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "country",
+       "at": 18,
+       "gives": "US",
+       "note": "the US is a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This may be the nation most likely to be unfriendly.",
+     "definitionFit": "A feeling of ill will or strong dislike is hostility."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -192,6 +580,40 @@
    "clue": {
     "text": "Tram bound to be replaced in a Scottish town",
     "enumeration": "9"
+   },
+   "solution": "DUMBARTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Scottish town",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be replaced",
+       "at": 11,
+       "note": "to be re-placed is to be put in new positions, as the letters must be"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tram bound",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Scotland is about to lose one of its trams.",
+     "definitionFit": "It stands on the Clyde north-west of Glasgow and is known for its castle rock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "replaced"
+    }
    }
   },
   {
@@ -205,6 +627,52 @@
    "clue": {
     "text": "Tom's head bell-ringer, figuratively speaking",
     "enumeration": "5"
+   },
+   "solution": "TROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "figuratively speaking",
+      "at": 24,
+      "note": "read as a noun phrase: speaking in figures, as a metaphor does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 6,
+         "note": "the head of a word is the letter it begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "bell-ringer",
+       "at": 11,
+       "gives": "ROPE",
+       "note": "the cord pulled in a church tower is what sets the bell ringing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom is, as it were, in charge of the people ringing the church bells.",
+     "definitionFit": "It is a figure of speech, such as metaphor or irony, so using one is figurative speaking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bell-ringer"
+    }
    }
   },
   {
@@ -216,8 +684,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "The most abrasive part of 2 an office job?",
+    "text": "The most abrasive part of an office job?",
     "enumeration": "5"
+   },
+   "solution": "FILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most abrasive part of an office job?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The most abrasive part of an office job?",
+       "at": 0,
+       "note": "take abrasive literally: think of rough metal tools for smoothing that share a name with something clerks handle all day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An office clerk deals with folders of papers, and the same word names rough tools that rub metal or nails smooth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "abrasive"
+    }
    }
   },
   {
@@ -232,7 +728,58 @@
     "text": "Old master uses new term about Ibsen's hero",
     "enumeration": "9"
    },
-   "solution": "REMBRANDT"
+   "solution": "REMBRANDT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "to be about something is to surround it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 16,
+         "note": "something new is made afresh, so letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "term",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "Ibsen's hero",
+       "at": 31,
+       "gives": "BRAND",
+       "note": "Brand is the priest at the centre of Ibsen's verse play of the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly teacher adopts fresh vocabulary to discuss the leading man in a Norwegian play.",
+     "definitionFit": "The Dutch painter of The Night Watch is among the greatest of the Old Masters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 14,
@@ -243,8 +790,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Looks correspondingly Lind?",
+    "text": "Looks correspondingly kind?",
     "enumeration": "7"
+   },
+   "solution": "REGARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks",
+      "at": 0,
+      "meaning": "as a verb: gazes at or considers"
+     },
+     {
+      "text": "correspondingly kind?",
+      "at": 6,
+      "meaning": "correspondence means letters: these are often called 'kind' in the line above a signature"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To look at something is to regard it, and letter-writers in correspondence sign off with kind ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "correspondingly"
+    }
    }
   },
   {
@@ -265,7 +836,34 @@
      }
     ]
    },
-   "solution": "RELIEFMAP"
+   "solution": "RELIEFMAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An outstanding plan?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An outstanding plan?",
+       "at": 0,
+       "note": "outstanding means literally standing out: think of a chart on which the high ground is raised"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A plan of the land on which hills are moulded or shaded to stand out from the surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +877,47 @@
     "text": "Perhaps officers going to a Hebridean island",
     "enumeration": "6"
    },
-   "solution": "STAFFA"
+   "solution": "STAFFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hebridean island",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 17,
+       "note": "one thing going to another arrives beside it, so the pieces meet"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Perhaps officers",
+       "at": 0,
+       "gives": "STAFF",
+       "note": "army officers may be staff, as in staff officers at headquarters"
+      },
+      {
+       "words": "a",
+       "at": 26,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military men may be heading for a remote Scottish isle.",
+     "definitionFit": "This uninhabited island in the Inner Hebrides, off western Scotland, is famous for Fingal's Cave."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "officers"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +931,35 @@
     "text": "He can make the point if he doesn't make a slip",
     "enumeration": "9"
    },
-   "solution": "FIELDSMAN"
+   "solution": "FIELDSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He can make the point if he doesn't make a slip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He can make the point if he doesn't make a slip",
+       "at": 0,
+       "note": "point and slip are both positions on a cricket ground, so ask who would stand in one or the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker will win the argument unless an error is made.",
+     "definitionFit": "A cricketer trying to stop the ball may be placed at point or, if not there, at slip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slip"
+    }
+   }
   },
   {
    "number": 18,
@@ -307,7 +973,30 @@
     "text": "Bondman's representing the natives",
     "enumeration": "8"
    },
-   "solution": "FLEMINGS"
+   "solution": "FLEMINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bondman's",
+      "at": 0,
+      "meaning": "not a slave: the man who created James Bond, in the possessive"
+     },
+     {
+      "text": "representing the natives",
+      "at": 10,
+      "meaning": "people belonging to a northern part of Belgium"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ian Fleming was the man behind James Bond, and natives of Flanders are Flemings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bondman's"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +1010,35 @@
     "text": "You can't say this character lacks inclination",
     "enumeration": "6"
    },
-   "solution": "ITALIC"
+   "solution": "ITALIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can't say this character lacks inclination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can't say this character lacks inclination",
+       "at": 0,
+       "note": "a character may be a printed letter, and inclination a physical slope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody could accuse this person of being unwilling.",
+     "definitionFit": "A letter in this sloping typeface always leans to the right, so it has plenty of inclination."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,6 +1051,51 @@
    "clue": {
     "text": "Old island church-only rough sort",
     "enumeration": "6"
+   },
+   "solution": "CEYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "church",
+       "at": 11,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough sort",
+         "at": 23,
+         "note": "a rough sorting leaves the letters in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "only",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient isle has nothing on it but a crude sort of chapel.",
+     "definitionFit": "The island state south of India used this name until it became Sri Lanka in 1972."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -354,7 +1116,35 @@
      }
     ]
    },
-   "solution": "INKWELL"
+   "solution": "INKWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of some writer's material?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source of some writer's material?",
+       "at": 0,
+       "note": "the material is not ideas or plots but the liquid a pen needs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Where an author might find ideas for a book.",
+     "definitionFit": "A pot set in a desk supplied the liquid into which old-fashioned writers dipped their pens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,7 +1158,54 @@
     "text": "Country in which, one gets many antelope",
     "enumeration": "7"
    },
-   "solution": "ICELAND"
+   "solution": "ICELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 22,
+       "note": "the first piece receives what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "many",
+       "at": 27,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which is a large number"
+      },
+      {
+       "words": "antelope",
+       "at": 32,
+       "gives": "ELAND",
+       "note": "the eland is a large African antelope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A land with plenty of graceful wild animals.",
+     "definitionFit": "The island republic in the North Atlantic, with Reykjavik as capital, is a country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 22,
@@ -382,7 +1219,30 @@
     "text": "Used in dining clubs?",
     "enumeration": "6"
    },
-   "solution": "SPOONS"
+   "solution": "SPOONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used in dining",
+      "at": 0,
+      "meaning": "cutlery for soup or pudding"
+     },
+     {
+      "text": "clubs?",
+      "at": 15,
+      "meaning": "old golf clubs with a wooden or lofted head"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are used at table for soup and pudding, and golfers once carried wooden clubs of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clubs"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,8 +1253,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Unpoetic words a Writer has to convert",
+    "text": "Unpoetic words a hymn-writer has to convert",
     "enumeration": "9"
+   },
+   "solution": "PROSELYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "convert",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unpoetic words",
+       "at": 0,
+       "gives": "PROSE",
+       "note": "writing that is not verse is prose"
+      },
+      {
+       "words": "a hymn-writer",
+       "at": 15,
+       "gives": "LYTE",
+       "note": "Henry Francis Lyte wrote the hymn Abide with Me"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer of hymns must turn some dull language into verse.",
+     "walkthrough": "The surface makes 'convert' a verb; it is the noun, with the stress on its first syllable.",
+     "definitionFit": "Someone newly won over to a religion or opinion is a convert."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "convert"
+    }
    }
   },
   {
@@ -408,6 +1304,58 @@
    "clue": {
     "text": "Basket-maker appears about one — so upsetting!",
     "enumeration": "5"
+   },
+   "solution": "OSIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basket-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upsetting",
+       "at": 36,
+       "note": "upsetting is turning something over, so in a down clue the run is read from the bottom up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 21,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "so",
+         "at": 33,
+         "gives": "SO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weaver turns up at around one o'clock, and it is most distressing.",
+     "definitionFit": "This willow's flexible twigs are what baskets are made from, so it is the material maker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Basket-maker"
+    }
    }
   },
   {
@@ -422,7 +1370,57 @@
     "text": "Make obscure plot with one Moorish leader",
     "enumeration": "5"
    },
-   "solution": "BEDIM"
+   "solution": "BEDIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make obscure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "plot",
+       "at": 13,
+       "gives": "BED",
+       "note": "a plot in a garden is a bed"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 35,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Moorish",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to hatch a secret plan with a North African chief.",
+     "definitionFit": "To take the brightness from something is to darken it and so make it hard to see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1434,51 @@
     "text": "Princess finds half a bean stick",
     "enumeration": "5"
    },
-   "solution": "BEGUM"
+   "solution": "BEGUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half a",
+         "at": 15,
+         "note": "only half of a word is wanted, here its opening half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bean",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "stick",
+       "at": 27,
+       "gives": "GUM",
+       "note": "to gum things together is to stick them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady comes across a broken pole from a vegetable garden.",
+     "definitionFit": "A Muslim lady of high rank, such as a princess, holds this title in South Asia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,6 +1491,33 @@
    "clue": {
     "text": "People's religion-Marxist view",
     "enumeration": "5"
+   },
+   "solution": "OPIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People's religion-Marxist view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People's religion-Marxist view",
+       "at": 0,
+       "note": "recall the famous remark of Karl Marx on what religion is to the people"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Marx wrote that religion is this drug of the people, dulling their pain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "view"
+    }
    }
   },
   {
@@ -463,7 +1532,48 @@
     "text": "Has he no scope in Irish politics?",
     "enumeration": "9"
    },
-   "solution": "ORANGEMAN"
+   "solution": "ORANGEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Irish politics?",
+      "at": 16,
+      "note": "read as 'one found in Irish politics', so it can stand for a person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 7,
+       "gives": "O",
+       "note": "no, as in none, is shown by the figure nought, written O"
+      },
+      {
+       "words": "scope",
+       "at": 10,
+       "gives": "RANGE",
+       "note": "the scope of something is its range"
+      },
+      {
+       "words": "he",
+       "at": 4,
+       "gives": "MAN",
+       "note": "he is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is there any room for this fellow in the political life of Ireland?",
+     "definitionFit": "A member of the Protestant, unionist Order named after William III is a figure in Northern Irish politics."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "scope"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1587,30 @@
     "text": "Fights appear in book ?",
     "enumeration": "6"
    },
-   "solution": "SCRAPS"
+   "solution": "SCRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fights",
+      "at": 0,
+      "meaning": "brawls or scuffles"
+     },
+     {
+      "text": "appear in book ?",
+      "at": 7,
+      "meaning": "cuttings and pictures are pasted into an album with a name of this kind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Small fights are called this, and so are the cuttings that fill a scrapbook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 29,
@@ -491,7 +1624,53 @@
     "text": "Eccentrics with a way to return bits and pieces",
     "enumeration": "8"
    },
-   "solution": "ODDMENTS"
+   "solution": "ODDMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bits and pieces",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eccentrics",
+       "at": 0,
+       "gives": "ODDMEN",
+       "note": "eccentric fellows are odd men"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to return",
+         "at": 22,
+         "note": "to return is to go back, so the piece runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a way",
+         "at": 16,
+         "gives": "ST",
+         "note": "a way through a town is a street, abbreviated ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some peculiar people have found how to give back assorted items.",
+     "definitionFit": "Assorted remnants and leftover scraps are bits and pieces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   }
  ]
 }
