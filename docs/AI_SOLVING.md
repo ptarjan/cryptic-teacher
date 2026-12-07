@@ -193,7 +193,7 @@ answers were not yet published. On 08-29 the annotation rules moved from
   compares copies of a puzzle from several sources and lets a majority of
   three fix ours. Published answer keys turned out to have typos (MINISCULE
   for MINUSCULE, a T where both crossing clues need an R), so
-  `tools/data/source_answer_wrong.json` records corrections, and from 10-04
+  `tools/data/source_answer_wrong/` records corrections, and from 10-04
   the annotator can file one itself with an `answerTypo` field when the
   wordplay plainly builds a real word one or two letters from a printed
   non-word. The validator refuses it if a crossing disagrees. Clue misprints
