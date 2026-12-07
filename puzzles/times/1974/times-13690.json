@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-25",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-across": "PATENTLEATHER",
    "3-down": "NIPPERKINS",
@@ -46,8 +46,28 @@
    "26-across": "NOISE",
    "27-across": "NARCOTICS",
    "28-across": "NOGREATSHAKES"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "PASTANDPRESENT",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "DRINKER",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "STATION",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +87,36 @@
      }
     ]
    },
-   "solution": "PATENTLEATHER"
+   "solution": "PATENTLEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's used for shining shoes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's used for shining shoes",
+       "at": 0,
+       "note": "'shining' describes the shoes rather than the work of polishing them: this is what such shoes are made from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is reaching for the polish or the brush to clean footwear.",
+     "walkthrough": "The obvious reading sends you to polish or a duster; read 'shining' as an adjective, and the clue asks for the material.",
+     "definitionFit": "Glossy dress footwear is made from this lacquered hide."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shining"
+    }
+   }
   },
   {
    "number": 1,
@@ -90,6 +139,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PASTANDPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No future for Carlyle's work in these times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No future for Carlyle's work in these times",
+       "at": 0,
+       "note": "of the three divisions of time, the title of an 1843 book by Thomas Carlyle leaves out the future"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody will read the Victorian sage Carlyle any more.",
+     "walkthrough": "Thomas Carlyle's book of 1843 compares medieval England with his own day; 'these times' are the two tenses in its title.",
+     "definitionFit": "Carlyle's 1843 book is named after the two tenses that remain once the future is left out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "future"
+    }
    }
   },
   {
@@ -103,6 +182,51 @@
    "clue": {
     "text": "The start of the circle in Herts .",
     "enumeration": "5"
+   },
+   "solution": "TRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Herts",
+      "at": 24,
+      "note": "a place to be found in Hertfordshire, a county north of London"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "The start of",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "circle",
+       "at": 17,
+       "gives": "RING",
+       "note": "a circle is a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A round trip sets out from somewhere in Hertfordshire.",
+     "definitionFit": "It is a small market town in Hertfordshire, the English county shortened to Herts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -117,7 +241,49 @@
     "text": "Family surrounded by kids -little tots.",
     "enumeration": "10"
    },
-   "solution": "NIPPERKINS"
+   "solution": "NIPPERKINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little tots",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 7,
+       "note": "what is surrounded has the other piece on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kids",
+       "at": 21,
+       "gives": "NIPPERS",
+       "note": "nippers is British slang for young children"
+      },
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "KIN",
+       "note": "your kin are your relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household is overrun by toddlers.",
+     "walkthrough": "'tots' looks like more children, but these are tots of drink. 'surrounded by' puts KIN within NIPPERS.",
+     "definitionFit": "An old word for small measures of liquor, a tot being a little drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tots"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,10 +294,64 @@
    },
    "length": 7,
    "clue": {
-    "text": "Without, gold rotten miler '. may yet make a bit",
+    "text": "Without gold rotten miler may yet make a bit",
     "enumeration": "7"
    },
-   "solution": "LORIMER"
+   "solution": "LORIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may yet make a bit",
+      "at": 26,
+      "note": "it describes what the person does: one who can make a horse's bit"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "'without' in its old sense of outside: one part stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rotten",
+         "at": 13,
+         "note": "something rotten has gone bad and broken down, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "miler",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 8,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor runner with no medals may still earn some money.",
+     "walkthrough": "'rotten' rearranges MILER as LIMER, and 'Without', meaning outside, sets it around OR. The 'bit' goes in a horse's mouth.",
+     "definitionFit": "This is a craftsman producing the metal parts of a horse's harness, such as the mouthpiece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +365,29 @@
     "text": "Direct speech",
     "enumeration": "7"
    },
-   "solution": "ADDRESS"
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct",
+      "at": 0,
+      "meaning": "as a verb: to aim words or a letter at someone"
+     },
+     {
+      "text": "speech",
+      "at": 7,
+      "meaning": "a formal talk to an audience"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To direct a letter is to write its destination on it; a speech is a formal talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Direct"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,6 +400,40 @@
    "clue": {
     "text": "This possibly leads to blows",
     "enumeration": "4"
+   },
+   "solution": "HITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blows",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 5,
+       "note": "'possibly' says the letters may take another form, so they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something looks likely to end in a fight.",
+     "definitionFit": "Punches or strikes, when they land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -172,7 +448,49 @@
     "text": "Show hesitation in tearing up a performance",
     "enumeration": "9"
    },
-   "solution": "RENDERING"
+   "solution": "RENDERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a performance",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece goes within the other, as the preposition says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tearing up",
+       "at": 19,
+       "gives": "RENDING",
+       "note": "to rend is to rip apart, so this is the -ing form"
+      },
+      {
+       "words": "Show hesitation",
+       "at": 0,
+       "gives": "ER",
+       "note": "'er' is what a hesitant speaker says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wavers while ripping a show to pieces.",
+     "walkthrough": "'in' puts ER within RENDING.",
+     "definitionFit": "A musician's or actor's interpretation of a piece is meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +510,36 @@
      }
     ]
    },
-   "solution": "WEDDINGDRESSES"
+   "solution": "WEDDINGDRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misfits when donned; but not when doffed, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Misfits when donned; but not when doffed, we hear",
+       "at": 0,
+       "note": "say the first word as two: the wearer is a 'Miss' as she puts the garment on, and a 'Mrs' by the time she takes it off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some badly cut clothes look better off than on.",
+     "walkthrough": "'we hear' turns 'Misfits' into 'Miss fits': the garment fits a Miss when put on, and by the time it comes off she is a Mrs.",
+     "definitionFit": "A bride puts hers on while still a Miss and removes it as a married woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Misfits"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,6 +552,48 @@
    "clue": {
     "text": "Castigated in mistake by the editor",
     "enumeration": "9"
+   },
+   "solution": "SLIPPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Castigated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mistake",
+       "at": 14,
+       "gives": "SLIP",
+       "note": "a mistake is a slip"
+      },
+      {
+       "words": "by",
+       "at": 22,
+       "gives": "PER",
+       "note": "'by' is per, as in 'by post' or 'by the hour'"
+      },
+      {
+       "words": "the editor",
+       "at": 25,
+       "gives": "ED",
+       "note": "ED is the usual abbreviation for an editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper's boss has told off the wrong person.",
+     "walkthrough": "'by' looks like part of the passive 'by the editor', but it supplies letters of its own.",
+     "definitionFit": "In British schools, beating a pupil with a gym shoe was an old form of punishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -219,7 +608,54 @@
     "text": "The colour of your money, for example, reversed",
     "enumeration": "5"
    },
-   "solution": "TINGE"
+   "solution": "TINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "your money",
+       "at": 14,
+       "gives": "TIN",
+       "note": "tin is old British slang for cash"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversed",
+         "at": 39,
+         "note": "to reverse something is to turn it round, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 26,
+         "gives": "EG",
+         "note": "'for example' is e.g."
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to prove they can pay, with the request turned about.",
+     "walkthrough": "'The colour of your money' is a set phrase meaning proof you can pay, but the definition stops after 'colour'. 'reversed' turns EG into GE.",
+     "definitionFit": "Both name a hue, usually a slight one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,6 +668,46 @@
    "clue": {
     "text": "Corner found by Frenchmen in England",
     "enumeration": "5"
+   },
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "found",
+       "at": 7,
+       "note": "something found lies within a larger thing, so only a part, here the opening part, is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by Frenchmen in England",
+       "at": 13,
+       "gives": "ANGLETERRE",
+       "note": "Angleterre is what the French call England"
+      },
+      {
+       "gives": "TERRE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors from across the Channel discover a quiet nook of the English countryside.",
+     "walkthrough": "The French name for England is ANGLETERRE, and 'found' picks out the English word for a corner that stands at its start.",
+     "definitionFit": "Two lines meeting form one, as two walls do in a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frenchmen"
+    }
    }
   },
   {
@@ -246,7 +722,42 @@
     "text": "Get bearing from motorway directions",
     "enumeration": "4"
    },
-   "solution": "MIEN"
+   "solution": "MIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bearing",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 17,
+       "gives": "MI",
+       "note": "the M1 is Britain's London to Leeds motorway, its figure 1 read as the letter I"
+      },
+      {
+       "words": "directions",
+       "at": 26,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost driver uses the road signs to work out which way to head.",
+     "walkthrough": "'bearing' suggests a compass reading beside 'directions', but it is the way a person carries themselves.",
+     "definitionFit": "A person's manner or look is meant, as in a dignified carriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +771,30 @@
     "text": "Conduct weighty matter",
     "enumeration": "4"
    },
-   "solution": "LEAD"
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conduct",
+      "at": 0,
+      "meaning": "as a verb: to guide people along or direct an orchestra"
+     },
+     {
+      "text": "weighty matter",
+      "at": 8,
+      "meaning": "a physical substance that is notably heavy: a metal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To conduct people is to guide them from the front; the dense metal is proverbially heavy matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +814,43 @@
      }
     ]
    },
-   "solution": "TABLECLOTH"
+   "solution": "TABLECLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used at mealtimes",
+      "at": 16,
+      "note": "it describes an object used when people eat"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "List",
+       "at": 0,
+       "gives": "TABLE",
+       "note": "a table is a list, as in a table of contents"
+      },
+      {
+       "words": "the clergy",
+       "at": 5,
+       "gives": "CLOTH",
+       "note": "the cloth is a collective name for the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vicars read from a roll or menu over dinner.",
+     "walkthrough": "'List' looks like an instruction, but it is a noun.",
+     "definitionFit": "The linen is spread beneath plates when people dine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "List"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,6 +863,35 @@
    "clue": {
     "text": "He'd want more than a kiss within the cup",
     "enumeration": "7"
+   },
+   "solution": "DRINKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'd want more than a kiss within the cup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He'd want more than a kiss within the cup",
+       "at": 0,
+       "note": "Ben Jonson's lover in 'To Celia' says 'leave a kiss but in the cup, and I'll not look for wine'; this person would insist on the wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor finds one kiss far too little.",
+     "walkthrough": "The clue twists Ben Jonson's poem 'Drink to me only with thine eyes', whose speaker would take a kiss left in the cup instead of wine.",
+     "definitionFit": "Someone fond of alcohol expects the cup to hold wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kiss"
+    }
    }
   },
   {
@@ -307,7 +906,36 @@
     "text": "Blowing up feared by government ?.",
     "enumeration": "9"
    },
-   "solution": "INFLATION"
+   "solution": "INFLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blowing up feared by government ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blowing up feared by government ?",
+       "at": 0,
+       "note": "'blowing up' is filling with air, as with a balloon, and the kind that worries ministers is in prices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ministers dread a bomb in Westminster.",
+     "walkthrough": "The surface has a Gunpowder Plot explosion in mind; read 'blowing up' as swelling with air.",
+     "definitionFit": "Blowing up a balloon swells it, and swelling prices are what a government dreads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Blowing"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +949,29 @@
     "text": "London Bridge is-standing",
     "enumeration": "7"
    },
-   "solution": "STATION"
+   "solution": "STATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London Bridge",
+      "at": 0,
+      "meaning": "a railway terminus in London, not only the river crossing"
+     },
+     {
+      "text": "standing",
+      "at": 17,
+      "meaning": "as a noun: a person's social position or rank"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "London Bridge is a railway terminus, and a person's standing is their place in society."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Bridge"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,6 +984,49 @@
    "clue": {
     "text": "Very nice-and super in colour!",
     "enumeration": "7"
+   },
+   "solution": "REFINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very nice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece goes within the other, as the preposition says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 23,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      },
+      {
+       "words": "super",
+       "at": 14,
+       "gives": "FINE",
+       "note": "super, as a word of praise, means fine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enthusiast raves about something that looks good and comes in full colour.",
+     "walkthrough": "'nice' has its older sense of fastidious or delicate, so the definition is not mere praise. 'in' puts FINE within RED.",
+     "definitionFit": "In its older sense, a nice taste or distinction is a fastidious and subtle one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
    }
   },
   {
@@ -347,6 +1040,49 @@
    "clue": {
     "text": "Imprisonment of nitwit harbouring gun-men",
     "enumeration": "7"
+   },
+   "solution": "DURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imprisonment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "harbouring",
+       "at": 23,
+       "note": "to harbour is to shelter, so one piece has the other inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nitwit",
+       "at": 16,
+       "gives": "DUNCE",
+       "note": "a nitwit is a dunce"
+      },
+      {
+       "words": "gun-men",
+       "at": 34,
+       "gives": "RA",
+       "note": "the RA is the Royal Artillery, the British Army's gunners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool is jailed for giving shelter to armed criminals.",
+     "walkthrough": "'gun-men' suggests gangsters, but they are the Royal Artillery. 'harbouring' puts RA within DUNCE.",
+     "definitionFit": "An archaic word for captivity, surviving in the phrase 'in durance vile'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gun-men"
+    }
    }
   },
   {
@@ -361,7 +1097,54 @@
     "text": "Emulated J. Pluvius — brought drag into the act",
     "enumeration": "7"
    },
-   "solution": "DELUGED"
+   "solution": "DELUGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emulated J. Pluvius",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought",
+       "at": 22,
+       "note": "bringing a thing somewhere carries it to a new place, here to the interior"
+      },
+      {
+       "text": "into",
+       "at": 35,
+       "note": "going into something means ending up within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the act",
+       "at": 40,
+       "gives": "DEED",
+       "note": "an act is a deed"
+      },
+      {
+       "words": "drag",
+       "at": 30,
+       "gives": "LUG",
+       "note": "to drag something heavy is to lug it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer copying some J. Pluvius has added women's clothes to the show.",
+     "walkthrough": "Jupiter Pluvius was the Roman god as bringer of rain. 'drag' is hauling, not costume, and 'brought into' puts LUG within DEED.",
+     "definitionFit": "Jupiter Pluvius was the Roman sender of rain, so to copy him is to flood with water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "drag"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,10 +1155,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Gentle, pace for Barker. & Crone",
+    "text": "Gentle pace for Barker & Crone",
     "enumeration": "7"
    },
-   "solution": "DOGTROT"
+   "solution": "DOGTROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gentle pace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Barker",
+       "at": 16,
+       "gives": "DOG",
+       "note": "a barker is an animal that barks"
+      },
+      {
+       "words": "Crone",
+       "at": 25,
+       "gives": "TROT",
+       "note": "trot is an old word for an old woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm named Barker and Crone works without any hurry.",
+     "walkthrough": "'Barker' is no surname but an animal that barks, and a trot was once a word for an old woman.",
+     "definitionFit": "It is an easy jogging gait."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Barker"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1208,29 @@
     "text": "Overcharge steep",
     "enumeration": "4"
    },
-   "solution": "SOAK"
+   "solution": "SOAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overcharge",
+      "at": 0,
+      "meaning": "slang: to make someone pay an extortionate sum"
+     },
+     {
+      "text": "steep",
+      "at": 11,
+      "meaning": "as a verb: to leave in liquid, like tea leaves"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In slang it is to extort too much money; to steep something is to leave it in liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "steep"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1244,42 @@
     "text": "Steal, or pawn clothes",
     "enumeration": "4"
    },
-   "solution": "PRIG"
+   "solution": "PRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pawn",
+       "at": 10,
+       "gives": "P",
+       "note": "P is the chess abbreviation for a pawn"
+      },
+      {
+       "words": "clothes",
+       "at": 15,
+       "gives": "RIG",
+       "note": "a rig is an outfit of clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone short of cash must turn thief or take the wardrobe to the pawnbroker.",
+     "walkthrough": "'pawn' looks like a verb, but it is the chess piece.",
+     "definitionFit": "An old cant word for thieving: Shakespeare's Winter's Tale uses it of a thief."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pawn"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1293,31 @@
     "text": "Length-a chain, maybe ?",
     "enumeration": "5"
    },
-   "solution": "CABLE"
+   "solution": "CABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Length",
+      "at": 0,
+      "meaning": "a nautical measure, about a tenth of a nautical mile"
+     },
+     {
+      "text": "a chain, maybe",
+      "at": 7,
+      "meaning": "a ship's anchor may hang on a chain, though a thick rope would also count"
+     }
+    ],
+    "explanation": {
+     "surface": "A surveyor thinks of the old measure of 22 yards.",
+     "walkthrough": "A chain is itself a unit of length, so the clue seems to ask for one definition; the second half is really the thing holding an anchor.",
+     "definitionFit": "It is a nautical unit of about 200 yards, and also an anchor's line, whether of links or rope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chain"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1331,39 @@
     "text": "Lively — born to danger",
     "enumeration": "5"
    },
-   "solution": "BRISK"
+   "solution": "BRISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "born",
+       "at": 9,
+       "gives": "B"
+      },
+      {
+       "words": "danger",
+       "at": 17,
+       "gives": "RISK",
+       "note": "danger is risk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An energetic person was made for a life of peril.",
+     "definitionFit": "Both mean quick and energetic, as of a walk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -444,6 +1376,42 @@
    "clue": {
     "text": "Bach, Weber, Grieg there are four composers!",
     "enumeration": "4"
+   },
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bach, Weber, Grieg there are four composers!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "there are",
+       "at": 19,
+       "note": "'there are' says something exists in that stretch of text, so look within its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bach, Weber, Grieg",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody lists three composers and claims there are four.",
+     "walkthrough": "Only three names are printed; the fourth runs across the end of one and the start of the next.",
+     "definitionFit": "Alban, the Austrian who wrote the opera Wozzeck, is the missing fourth musician."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "four"
+    }
    }
   },
   {
@@ -458,7 +1426,49 @@
     "text": "One held by the organ's sound",
     "enumeration": "5"
    },
-   "solution": "NOISE"
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 4,
+       "note": "what is held by something sits within its grasp, so one piece goes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the organ's",
+       "at": 12,
+       "gives": "NOSE",
+       "note": "the organ of smell is the nose"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single long note comes from the church organ.",
+     "walkthrough": "'organ' suggests pipes and music, but it is part of the body. 'held by' puts I within NOSE.",
+     "definitionFit": "Both are anything the ear picks up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "organ's"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1482,72 @@
     "text": "Cantor's worried about one caught with drugs",
     "enumeration": "9"
    },
-   "solution": "NARCOTICS"
+   "solution": "NARCOTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drugs",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "'about' means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "worried",
+         "at": 9,
+         "note": "to worry something is to shake and disturb it, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cantor's",
+         "at": 0,
+         "gives": "CANTORS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 23,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "caught",
+         "at": 27,
+         "gives": "C",
+         "note": "C is the cricket scorer's abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A synagogue singer frets about somebody arrested in possession.",
+     "walkthrough": "'worried' rearranges CANTORS as NARCOTS, and 'about' wraps that round I and C.",
+     "definitionFit": "Opiates and similar sleep-inducing substances are meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1571,36 @@
      }
     ]
    },
-   "solution": "NOGREATSHAKES"
+   "solution": "NOGREATSHAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing much for the seismologist to write home about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nothing much for the seismologist to write home about",
+       "at": 0,
+       "note": "an idiom for something unimpressive, taken literally by a person who studies earth tremors and has had a quiet time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An earthquake scientist has no exciting news for the family.",
+     "walkthrough": "The idiom means nothing special; taken literally, it is how a seismologist would report the absence of big tremors.",
+     "definitionFit": "The idiom means unimpressive, and a seismologist with no big tremors would have little to report."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seismologist"
+    }
+   }
   }
  ]
 }
