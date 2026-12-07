@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 7-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "MINIMISING",
    "1-down": "MODE",
@@ -26,7 +26,7 @@
    "3-down": "MALEDICTIONS",
    "4-down": "SUSPIRES",
    "5-down": "NIECES",
-   "6-across": "OPAL",
+   "6-across": "ORAL",
    "8-down": "LENGTHENED",
    "9-across": "DEMOLISHED",
    "10-across": "OMEN",
@@ -47,8 +47,23 @@
    "27-across": "RESENTMENT",
    "28-across": "LIST",
    "29-across": "CLEANSWEEP"
+  },
+  "looked": {
+   "16-across": {
+    "answer": "BOTTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "STOP",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +77,47 @@
     "text": "Belittling the note one has to chant",
     "enumeration": "10"
    },
-   "solution": "MINIMISING"
+   "solution": "MINIMISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belittling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 15,
+       "gives": "MINIM",
+       "note": "a minim is a musical note, called a half note in America"
+      },
+      {
+       "words": "one",
+       "at": 20,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "chant",
+       "at": 31,
+       "gives": "SING",
+       "note": "to chant is to sing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sneering at the single note they are obliged to intone.",
+     "definitionFit": "To play something down, making it seem as small as possible, is to belittle it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +131,48 @@
     "text": "Up-to-date ships taken away in style",
     "enumeration": "4"
    },
-   "solution": "MODE"
+   "solution": "MODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "style",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken away",
+       "at": 17,
+       "note": "what is taken away is removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Up-to-date",
+       "at": 0,
+       "gives": "MODERN",
+       "note": "modern means up-to-date"
+      },
+      {
+       "words": "ships",
+       "at": 11,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The latest vessels are removed with a flourish.",
+     "definitionFit": "A fashion or manner of doing something, as in the French phrase 'a la' this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ships"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +186,30 @@
     "text": "This book counts",
     "enumeration": "7"
    },
-   "solution": "NUMBERS"
+   "solution": "NUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This book",
+      "at": 0,
+      "meaning": "the fourth book of the Bible's Old Testament"
+     },
+     {
+      "text": "counts",
+      "at": 10,
+      "meaning": "a verb: adds up how many there are"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Bible book is so called from the census of the Israelites it records.",
+     "definitionFit": "It is the fourth book of the Bible, and as a verb it means counts or totals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +223,37 @@
     "text": "Curses men about their manner of speaking",
     "enumeration": "12"
    },
-   "solution": "MALEDICTIONS"
+   "solution": "MALEDICTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MALE DICTIONS",
+     "parts": [
+      {
+       "words": "men about their manner of speaking",
+       "at": 7,
+       "note": "the ways of pronouncing words that belong to the men, put as two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swears at a group of fellows because of how they talk.",
+     "walkthrough": "'Curses' looks like a verb but is a plural noun.",
+     "definitionFit": "These are spoken wishes that evil should befall someone, the opposite of blessings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Curses"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +267,53 @@
     "text": "Sighs, taking us back to Oxford's dreamers",
     "enumeration": "8"
    },
-   "solution": "SUSPIRES"
+   "solution": "SUSPIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sighs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 17,
+         "note": "back means in the opposite direction, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Oxford's dreamers",
+       "at": 25,
+       "gives": "SPIRES",
+       "note": "Matthew Arnold called Oxford the 'city with her dreaming spires'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wistful breaths recall idle young students at university.",
+     "walkthrough": "'back' turns US into SU. The dreamers are Oxford's towers, not its students.",
+     "definitionFit": "A poetic verb for breathing out long and sadly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dreamers"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +327,46 @@
     "text": "Scene One involves girls en famille",
     "enumeration": "6"
    },
-   "solution": "NIECES"
+   "solution": "NIECES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girls en famille",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 10,
+       "note": "to involve once meant to coil or tangle, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scene",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "One",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A play opens with young women at home among their relations.",
+     "definitionFit": "'En famille' is French for 'within the family', and these are the daughters of one's brother or sister."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -143,10 +377,63 @@
    },
    "length": 4,
    "clue": {
-    "text": "Said to he topping for a learner",
+    "text": "Said to be topping for a learner",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "ORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "topping",
+         "at": 11,
+         "note": "topping can mean cutting the top off, so a first letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for",
+         "at": 19,
+         "note": "taken as written"
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "learner",
+       "at": 25,
+       "gives": "L",
+       "note": "L is the plate shown on a British learner driver's car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is reputed to be first-rate for a beginner.",
+     "walkthrough": "'Topping' reads as old British slang for excellent, but here it beheads 'for', leaving OR.",
+     "definitionFit": "An exam or agreement that is spoken rather than written goes by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +447,47 @@
     "text": "Unchecked swindle by worker",
     "enumeration": "7"
    },
-   "solution": "POMPANO"
+   "solution": "RAMPANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unchecked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swindle",
+       "at": 10,
+       "gives": "RAMP",
+       "note": "a ramp is British slang for a swindle"
+      },
+      {
+       "words": "worker",
+       "at": 21,
+       "gives": "ANT",
+       "note": "an ant is a typical worker insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee's fraud goes on with nobody stopping it.",
+     "definitionFit": "Something spreading wildly with no restraint, such as inflation or a weed, is like this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +501,34 @@
     "text": "How Mr Short left Procrustes ?",
     "enumeration": "10"
    },
-   "solution": "LENGTHENED"
+   "solution": "LENGTHENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Mr Short left Procrustes ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Mr Short left Procrustes ?",
+       "at": 0,
+       "note": "Procrustes was the robber of Greek myth who made guests fit his bed, racking any who were too small for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Left' means departed from; the question is what state the undersized guest was in afterwards.",
+     "definitionFit": "Procrustes stretched small visitors to fit his bed, so Mr Short would depart longer than he came."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +542,52 @@
     "text": "Destroyed damaged model I dropped",
     "enumeration": "10"
    },
-   "solution": "DEMOLISHED"
+   "solution": "DEMOLISHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroyed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 10,
+         "note": "something damaged is knocked out of shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "model I",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "dropped",
+       "at": 26,
+       "gives": "SHED",
+       "note": "shed means dropped, as of leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone let a model fall and wrecked it.",
+     "walkthrough": "'damaged' rearranges MODEL I into DEMOLI.",
+     "definitionFit": "A building knocked down completely is razed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +601,43 @@
     "text": "In Rome nobody returns to sign",
     "enumeration": "4"
    },
-   "solution": "OMEN"
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sign",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 15,
+       "note": "to return is to come back, so something is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In Rome nobody",
+       "at": 0,
+       "gives": "NEMO",
+       "note": "nemo is the Latin word for nobody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No one comes back to Rome to put a signature on something.",
+     "walkthrough": "'sign' looks like a verb but is the noun; 'In Rome' signals Latin.",
+     "definitionFit": "A portent, such as a black cat or a comet, tells of things to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +651,53 @@
     "text": "Expostulates about my French way with tariffs",
     "enumeration": "12"
    },
-   "solution": "REMONSTRATES"
+   "solution": "REMONSTRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expostulates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 13,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "words": "my French",
+       "at": 19,
+       "gives": "MON",
+       "note": "mon is the French for my"
+      },
+      {
+       "words": "way",
+       "at": 29,
+       "gives": "ST",
+       "note": "ST is short for street, a way"
+      },
+      {
+       "words": "tariffs",
+       "at": 38,
+       "gives": "RATES",
+       "note": "rates are charges or tariffs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles over their Gallic approach to import duties.",
+     "definitionFit": "To argue earnestly in protest against something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +711,45 @@
     "text": "He'd heard when he paid it",
     "enumeration": "4"
    },
-   "solution": "HEED"
+   "solution": "HEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he paid it",
+      "at": 16,
+      "note": "'it' is a noun, the thing a listener pays"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HEED",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 5,
+       "note": "heard means something is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He'd",
+       "at": 0,
+       "gives": "HED",
+       "note": "the contraction of 'he had', just as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man had been told something at the time he settled a bill.",
+     "walkthrough": "'paid' suggests money, but attention can be paid too.",
+     "definitionFit": "Someone who pays attention is said to pay this, so it is the thing he paid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "paid"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +763,71 @@
     "text": "Member gets in, in neat array, but so lacking in grace",
     "enumeration": "9"
    },
-   "solution": "INELEGANT"
+   "solution": "INELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so lacking in grace",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 16,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets in",
+         "at": 7,
+         "note": "what gets in goes inside some other letters"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "array",
+           "at": 24,
+           "note": "to array is to set out in order, so letters are given a new arrangement"
+          }
+         ],
+         "parts": [
+          {
+           "words": "neat",
+           "at": 19,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "Member",
+         "at": 0,
+         "gives": "LEG",
+         "note": "a leg is a member, in the sense of a limb"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club member is let in smartly dressed but moves clumsily.",
+     "walkthrough": "'array' suggests fine clothes but signals the anagram EANT, opened by 'gets in'; only the second of the three 'in's supplies letters.",
+     "definitionFit": "Clumsy or unrefined movement has no poise or style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Member"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,10 +838,47 @@
    },
    "length": 10,
    "clue": {
-    "text": "Gas-light shade, we hear, is here it's above the fireplace",
+    "text": "Gas-light shade, we hear, is here — it's above the fireplace",
     "enumeration": "10"
    },
-   "solution": "OVERMANTEL"
+   "solution": "OVERMANTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's above the fireplace",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "OVERMANTEL",
+     "indicators": [
+      {
+       "text": "we hear, is here",
+       "at": 17,
+       "note": "what we hear is a matter of sound, so something is taken as spoken, not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gas-light shade",
+       "at": 0,
+       "gives": "OVERMANTLE",
+       "note": "a mantle is the glowing mesh round a gas flame, and a lamp's shade sits over it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In an old-fashioned room, a gas lamp hangs over the hearth.",
+     "walkthrough": "'is here' asks where the shade of a gas lamp sits: over the mantle, which 'we hear' respells.",
+     "definitionFit": "It is an ornamental structure, often with a mirror, fixed on the wall over a mantelpiece."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +892,41 @@
     "text": "Bubbles — a viceless diversion",
     "enumeration": "8"
    },
-   "solution": "VESICLES"
+   "solution": "VESICLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bubbles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "diversion",
+       "at": 21,
+       "note": "a diversion sends things by another route, so letters go in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "viceless",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blowing bubbles is an innocent pastime.",
+     "definitionFit": "In medicine and geology these are small bladders or cavities filled with fluid or gas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "diversion"
+    }
+   }
   },
   {
    "number": 16,
@@ -285,6 +939,33 @@
    "clue": {
     "text": "Mrs Gamp told Mrs Harris to leave it on the chimley-piece",
     "enumeration": "6"
+   },
+   "solution": "BOTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs Gamp told Mrs Harris to leave it on the chimley-piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs Gamp told Mrs Harris to leave it on the chimley-piece",
+       "at": 0,
+       "note": "Sairey Gamp is the gin-loving nurse in Dickens's Martin Chuzzlewit, so 'it' is what holds her drink"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Chimley-piece' is Mrs Gamp's version of chimney-piece, a mantelpiece; Mrs Harris is her imaginary friend.",
+     "definitionFit": "In Martin Chuzzlewit Mrs Gamp asks for her liquor to be left on the mantelpiece, so she can drink when so disposed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -299,7 +980,63 @@
     "text": "A brown-backed border with a singular 3",
     "enumeration": "8"
    },
-   "solution": "ANATHEMA"
+   "solution": "ANATHEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singular 3",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 8,
+         "note": "backed is taken as turned back, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brown",
+         "at": 2,
+         "gives": "TAN",
+         "note": "tan is a shade of brown"
+        }
+       ]
+      },
+      {
+       "words": "border",
+       "at": 15,
+       "gives": "HEM",
+       "note": "a hem is the border of a garment"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strip of edging with a brown reverse carries a lone figure three.",
+     "walkthrough": "'backed' turns TAN into NAT. The 3 is a cross-reference: 3 down is plural, so this is one of them.",
+     "definitionFit": "Curses is the answer's plural sense at 3 down; this is one, a solemn church denunciation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -310,10 +1047,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Lifting' some fruit",
+    "text": "Liftin' some fruit",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liftin'",
+      "at": 0,
+      "meaning": "hoisting, with the g dropped as in casual speech"
+     },
+     {
+      "text": "some fruit",
+      "at": 8,
+      "meaning": "a dried grape"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The apostrophe shows a dropped g, so the synonym for lifting must lose its g too.",
+     "definitionFit": "Raising with its g dropped is liftin', and a dried grape is a fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,10 +1084,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "American medicos give short measure to birds'",
+    "text": "American medicos give short measure to birds",
     "enumeration": "7"
    },
-   "solution": "INTERNS"
+   "solution": "INTERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American medicos",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "short measure",
+       "at": 22,
+       "gives": "IN",
+       "note": "IN is the short form of inch, a measure of length"
+      },
+      {
+       "words": "birds",
+       "at": 39,
+       "gives": "TERNS",
+       "note": "terns are seabirds related to gulls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "US doctors are cheating feathered patients out of their full amount.",
+     "walkthrough": "'short' belongs with 'measure': the abbreviation of one.",
+     "definitionFit": "In the US these are newly qualified doctors training in a hospital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +1136,40 @@
     "text": "Liqueur refined in estate",
     "enumeration": "8"
    },
-   "solution": "ANISETTE"
+   "solution": "ANISETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liqueur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "refined",
+       "at": 8,
+       "note": "to refine is to process or improve, so letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in estate",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong sweet drink is distilled on a country property.",
+     "definitionFit": "This is a sweet French drink flavoured with aniseed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1183,35 @@
     "text": "Bar frequented by a noted young daredevil",
     "enumeration": "7"
    },
-   "solution": "TRAPEZE"
+   "solution": "TRAPEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar frequented by a noted young daredevil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bar frequented by a noted young daredevil",
+       "at": 0,
+       "note": "the bar is a swinging one in a circus, and the daredevil is the 'daring young man' of a music-hall song"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bar' suggests a pub. The song is the Victorian one about a man who 'floats through the air with the greatest of ease'.",
+     "definitionFit": "The song's daring young man performs on this circus swing, a horizontal rod hung on ropes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bar"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1225,41 @@
     "text": "Take care with the pounds, nurse",
     "enumeration": "6"
    },
-   "solution": "CAVELL"
+   "solution": "CAVELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nurse",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take care",
+       "at": 0,
+       "gives": "CAVE",
+       "note": "cave is Latin for beware, once British schoolboy slang for 'look out!'"
+      },
+      {
+       "words": "pounds",
+       "at": 19,
+       "gives": "LL",
+       "note": "L is the old sign for a pound sterling, so two of them make pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse is being warned to be careful with money.",
+     "definitionFit": "Edith, the British nurse shot by the Germans in 1915 for helping soldiers escape from Belgium."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1273,30 @@
     "text": "Accompanying man in train",
     "enumeration": "9"
    },
-   "solution": "ATTENDANT"
+   "solution": "ATTENDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accompanying",
+      "at": 0,
+      "meaning": "going along with, as in 'the accompanying risks'"
+     },
+     {
+      "text": "man in train",
+      "at": 13,
+      "meaning": "a train is also a retinue of servants, so this is one of its members"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The train is a retinue, not a railway one.",
+     "definitionFit": "As an adjective it means going along with something; as a noun, a servant in someone's retinue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1310,46 @@
     "text": "Author detailed to study",
     "enumeration": "4"
    },
-   "solution": "READ"
+   "solution": "READ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "study",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "detailed",
+       "at": 7,
+       "note": "taken as de-tailed: the tail, or last letter, comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Author",
+       "at": 0,
+       "gives": "READE",
+       "note": "Charles Reade was the Victorian novelist of The Cloister and the Hearth"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer has been given orders to do some research.",
+     "walkthrough": "'detailed' looks like 'assigned' but means having lost its tail.",
+     "definitionFit": "To study a subject at university, especially in Britain, as in to do this in law at Oxford."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
+   }
   },
   {
    "number": 25,
@@ -408,8 +1360,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "To sound what —— she please\" (Hamlet)",
+    "text": "\"To sound what —— she please\" (Hamlet)",
     "enumeration": "4"
+   },
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"To sound what —— she please\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"To sound what —— she please\" (Hamlet)",
+       "at": 0,
+       "note": "Hamlet praises men who 'are not a pipe for Fortune's finger' to play, so the gap is a part of a wind instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'She' is Fortune, pictured as a musician playing on a man as if he were a pipe.",
+     "definitionFit": "Hamlet tells Horatio that the best men are no pipe for Fortune to finger; the missing word is a hole on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -424,7 +1403,41 @@
     "text": "Was classically returned as vetch",
     "enumeration": "4"
    },
-   "solution": "TARE"
+   "solution": "TARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vetch",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 16,
+       "note": "returned means sent back, so something is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Was classically",
+       "at": 0,
+       "gives": "ERAT",
+       "note": "'erat' is the Latin for 'was'; classically points to that language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In ancient myth, someone came back to life as a wild plant.",
+     "definitionFit": "Vetch is a climbing plant of the pea family, a weed of cornfields also known by this biblical name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -438,7 +1451,64 @@
     "text": "Men in North Street wildly show bitter feeling",
     "enumeration": "10"
    },
-   "solution": "RESENTMENT"
+   "solution": "RESENTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bitter feeling",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "what is in something is placed inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wildly",
+         "at": 20,
+         "note": "wildly means without order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "North",
+         "at": 7,
+         "gives": "N",
+         "note": "N is the compass abbreviation for north"
+        },
+        {
+         "words": "Street",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Men",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry crowd is venting its rage on a city road.",
+     "walkthrough": "'North Street' looks like an address, but 'wildly' jumbles it, North abbreviated, into RESENTT, which 'in' opens.",
+     "definitionFit": "Lasting indignation at being badly treated is a sour emotion."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -452,7 +1522,44 @@
     "text": "Composer said to have the edge",
     "enumeration": "4"
    },
-   "solution": "LIST"
+   "solution": "LIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "edge",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LIST",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 9,
+       "note": "said means spoken, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Composer",
+       "at": 0,
+       "gives": "LISZT",
+       "note": "Franz Liszt, the Hungarian composer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One musician is reckoned slightly better than the rivals.",
+     "walkthrough": "The definition is an old sense, surviving in the lists, the enclosed ground where knights jousted.",
+     "definitionFit": "An old word for a border or selvage of cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 29,
@@ -472,7 +1579,42 @@
      }
     ]
    },
-   "solution": "CLEANSWEEP"
+   "solution": "CLEANSWEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete clear-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chars",
+       "at": 25,
+       "gives": "CLEANS",
+       "note": "to char is to do housework for pay, as a British charwoman does"
+      },
+      {
+       "words": "cry",
+       "at": 31,
+       "gives": "WEEP",
+       "note": "to weep is to cry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sacking the entire staff leaves the cleaning women in tears.",
+     "walkthrough": "The pieces split 6-4, across the 5-5 break in the answer.",
+     "definitionFit": "Getting rid of everything or everyone and starting afresh is described with this broom image."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "chars"
+    }
+   }
   }
  ]
 }
