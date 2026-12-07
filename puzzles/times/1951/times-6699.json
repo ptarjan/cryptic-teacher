@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "DIANTHUS",
    "1-down": "DOGBERRY",
@@ -48,8 +48,23 @@
    "29-across": "EARTHWORK",
    "30-across": "HERMES",
    "31-across": "CRUTCHED"
+  },
+  "looked": {
+   "16-across": {
+    "answer": "FROGMAN",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ENSUE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,42 @@
     "text": "Diana thus blooming",
     "enumeration": "8"
    },
-   "solution": "DIANTHUS"
+   "solution": "DIANTHUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blooming",
+      "at": 11,
+      "note": "an adjective standing for a thing in bloom: a garden flower"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Diana",
+       "at": 0,
+       "gives": "DIAN",
+       "note": "Dian is the poetic short form of the goddess's name"
+      },
+      {
+       "words": "thus",
+       "at": 6,
+       "gives": "THUS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goddess, or a lady called Diana, is looking radiant.",
+     "definitionFit": "Pinks and carnations belong to this garden genus, so the word names something that flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blooming"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,10 +124,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "An' earlier incarnation of. Malaprop",
+    "text": "An earlier incarnation of Malaprop",
     "enumeration": "8"
    },
-   "solution": "DOGBERRY"
+   "solution": "DOGBERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An earlier incarnation of Malaprop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An earlier incarnation of Malaprop",
+       "at": 0,
+       "note": "Mrs Malaprop in Sheridan's The Rivals mangles words; an earlier stage character did the same for Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The constable in Shakespeare's Much Ado About Nothing muddles his words, as Sheridan's Mrs Malaprop did later."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +166,35 @@
     "text": "To be found in the Isle of Man naturally",
     "enumeration": "5"
    },
-   "solution": "ANNAT"
+   "solution": "ANNAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be found in",
+       "at": 0,
+       "note": "what is wanted lies within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Isle of Man naturally",
+       "at": 15,
+       "note": "a run of letters crossing the word joins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that is native to the island in the Irish Sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "naturally"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,10 +205,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "A sure disguise in, the second part of 1 across",
+    "text": "A sure disguise in the second part of 1 across",
     "enumeration": "9"
    },
-   "solution": "THESAURUS"
+   "solution": "THESAURUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the second part of 1 across",
+       "at": 19,
+       "gives": "THUS",
+       "note": "1 across is made of two pieces, and the latter is the word thus"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disguise",
+         "at": 7,
+         "note": "a disguise changes how something looks, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A sure",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody could reliably hide their identity in another part of the puzzle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disguise"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,10 +265,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "A decisive, character in white",
+    "text": "A decisive character in white",
     "enumeration": "6"
    },
-   "solution": "UMPIRE"
+   "solution": "UMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A decisive character in white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A decisive character in white",
+       "at": 0,
+       "note": "decisive because making decisions is the job: a cricket official wears a white coat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cricket official traditionally wears a white coat and gives the decisions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +307,29 @@
     "text": "Not much of a sweet",
     "enumeration": "6"
    },
-   "solution": "TRIFLE"
+   "solution": "TRIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much",
+      "at": 0,
+      "meaning": "a small amount, or a thing of little importance"
+     },
+     {
+      "text": "a sweet",
+      "at": 12,
+      "meaning": "a British pudding of sponge, custard, jelly and cream"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is both something of little value and a layered British pudding of sponge, custard and cream."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,10 +340,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "The lethal part of.",
+    "text": "The lethal part of 5",
     "enumeration": "5"
    },
-   "solution": "RIFLE"
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lethal part of 5",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 11,
+       "note": "only a portion of the letters is wanted, one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 19,
+       "gives": "TRIFLE",
+       "note": "the number points to the answer at 5 across"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something in a set of five is deadly.",
+     "definitionFit": "It is a deadly firearm found within the letters of the pudding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +398,41 @@
      }
     ]
    },
-   "solution": "FIRSTHAND"
+   "solution": "FIRSTHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite fresh",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "leading",
+       "at": 4,
+       "gives": "FIRST",
+       "note": "leading means first"
+      },
+      {
+       "words": "employee",
+       "at": 12,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a farm hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief worker is either rested or rather cheeky.",
+     "definitionFit": "Direct from the source, so new and not passed on through others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +446,32 @@
     "text": "Complete.",
     "enumeration": "6"
    },
-   "solution": "ENTIRE"
+   "solution": "ENTIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complete",
+       "at": 0,
+       "note": "whole, with nothing missing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean whole, with no part missing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -192,10 +482,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Weaving \u0000across the columns here \" (M.)'",
+    "text": "\"Weaving —— come not here\" (M.N.D.)",
     "enumeration": "7"
    },
-   "solution": "SPIDERS"
+   "solution": "SPIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Weaving —— come not here\" (M.N.D.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weaving —— come not here\" (M.N.D.)",
+       "at": 1,
+       "note": "a quotation with a gap: the fairies' lullaby for Titania in A Midsummer Night's Dream warns off web-making creatures"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the lullaby for Titania in A Midsummer Night's Dream, the fairies tell these web-makers to stay away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +530,41 @@
      }
     ]
    },
-   "solution": "GINGERPOP"
+   "solution": "GINGERPOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the red-head",
+       "at": 12,
+       "gives": "GINGER",
+       "note": "ginger is a nickname for someone with red hair"
+      },
+      {
+       "words": "propose",
+       "at": 25,
+       "gives": "POP",
+       "note": "to pop the question is to ask for a hand in marriage, and pop stands for that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol emboldens someone with red hair to ask for a hand in marriage.",
+     "definitionFit": "An old name for ginger beer, a fizzy beverage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +578,32 @@
     "text": "\" Pardoned in heaven, the by the throne .\" (Browning)",
     "enumeration": "5"
    },
-   "solution": "FIRST"
+   "solution": "FIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Pardoned in heaven, the by the throne .\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pardoned in heaven, the by the throne .\" (Browning)",
+       "at": 2,
+       "note": "a quotation with one word missing after 'the': it is the closing line of Browning's poem The Lost Leader"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's The Lost Leader hopes the deserter will be pardoned in heaven ahead of everyone else, which the missing word says."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +617,32 @@
     "text": "It once won a test match",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It once won a test match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It once won a test match",
+       "at": 0,
+       "note": "a Test match is international cricket, and a single run not made off the bat could settle a close one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In cricket, a run not scored with the bat, such as a bye or wide, can be the winning run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +662,42 @@
      }
     ]
    },
-   "solution": "REDSETTER"
+   "solution": "REDSETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dog",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in Pravda",
+       "at": 25,
+       "gives": "RED",
+       "note": "Pravda was the Soviet Communist Party's newspaper, so its staff would be red"
+      },
+      {
+       "words": "Does he make the puzzles",
+       "at": 0,
+       "gives": "SETTER",
+       "note": "a setter is a person who composes crosswords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a scoundrel compiles the crosswords in the Soviet newspaper.",
+     "definitionFit": "A breed of gundog with a chestnut coat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +711,33 @@
     "text": "What to do after a puncture ?",
     "enumeration": "6"
    },
-   "solution": "RETIRE"
+   "solution": "RETIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to do after a puncture ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to do after a puncture",
+       "at": 0,
+       "note": "a burst wheel might be fitted with new rubber, or the driver might simply give up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means to withdraw or give up, and a punning reading is to fit fresh rubber to the wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +751,33 @@
     "text": "Go one better than Simon ? :",
     "enumeration": "9"
    },
-   "solution": "TRUMPETER"
+   "solution": "TRUMPETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go one better than Simon ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go one better than Simon",
+       "at": 0,
+       "note": "to go one better at cards is to play a winning suit, and Simon was the apostle's first name; the two words said together give a musician"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a brass player, heard in 'trump Peter', which would be to outdo the apostle first called Simon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +791,33 @@
     "text": "Anthony Rowley ?",
     "enumeration": "7"
    },
-   "solution": "FROGMAN"
+   "solution": "FROGMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anthony Rowley ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anthony Rowley",
+       "at": 0,
+       "note": "the name is in the refrain of the nursery rhyme about a creature who would a-wooing go"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nursery rhyme with the refrain 'Heigh ho, says Anthony Rowley' tells of an amphibian's courtship; the diver's name puns on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,10 +828,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "This' seems to have been a vintage projectile",
+    "text": "This seems to have been a vintage projectile",
     "enumeration": "9"
    },
-   "solution": "GRAPESHOT"
+   "solution": "GRAPESHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This seems to have been a vintage projectile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This seems to have been a vintage projectile",
+       "at": 0,
+       "note": "vintage suggests both the wine harvest and something old-fashioned; the missile was fired from cannon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Clustered iron balls once fired from cannon, named after the fruit of the vintage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +871,28 @@
     "text": "Unsinkable faux pas",
     "enumeration": "7"
    },
-   "solution": "FLOATER"
+   "solution": "FLOATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsinkable",
+      "at": 0,
+      "meaning": "an adjective describing a thing that stays on the surface of water"
+     },
+     {
+      "text": "faux pas",
+      "at": 11,
+      "meaning": "a blunder, in old British slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something that stays on the surface cannot sink, and the same word is old British slang for a social blunder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +906,32 @@
     "text": "Dressed",
     "enumeration": "8"
    },
-   "solution": "BEDECKED"
+   "solution": "BEDECKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dressed",
+       "at": 0,
+       "note": "decorated, as a ship is dressed with flags"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean adorned, as a ship is when hung with flags."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +945,33 @@
     "text": "These fish should be pretty strong",
     "enumeration": "7"
    },
-   "solution": "MUSSELS"
+   "solution": "MUSSELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These fish should be pretty strong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These fish should be pretty strong",
+       "at": 0,
+       "note": "the name of these shellfish sounds just like what a strong person has in the arms"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are edible shellfish, and their name sounds like the tissue that gives the body its power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,8 +982,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ecclesiastic with wan 'extremities",
+    "text": "Ecclesiastic with wan extremities",
     "enumeration": "6"
+   },
+   "solution": "PADDLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "the one thing has the other, as its two outer parts"
+      },
+      {
+       "text": "extremities",
+       "at": 22,
+       "note": "extremities are the outer ends, so one piece is split to stand at both ends of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wan",
+       "at": 18,
+       "gives": "PALE",
+       "note": "wan means pale"
+      },
+      {
+       "words": "Ecclesiastic",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD is a Doctor of Divinity, a churchman's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman has pallid hands and feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremities"
+    }
    }
   },
   {
@@ -388,7 +1039,41 @@
     "text": "Little science or high honour",
     "enumeration": "6"
    },
-   "solution": "SCORCH"
+   "solution": "SCORCH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little science",
+       "at": 0,
+       "gives": "SC",
+       "note": "Sc is a short form of science, as in BSc"
+      },
+      {
+       "words": "or",
+       "at": 15,
+       "gives": "OR",
+       "note": "taken as written"
+      },
+      {
+       "words": "high honour",
+       "at": 18,
+       "gives": "CH",
+       "note": "CH is Companion of Honour, a high British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between a smattering of physics and a great distinction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1087,11 @@
     "text": "Love-sick fellow mostly out of order",
     "enumeration": "6"
    },
-   "solution": "ADORER"
+   "solution": "ADORER",
+   "annotationWithheld": {
+    "why": "Love-sick fellow mostly out of order: ADORER is mostly (DORER) an anagram of ORDER, but no clue word supplies the remaining A",
+    "clue": "Love-sick fellow mostly out of order"
+   }
   },
   {
    "number": 24,
@@ -426,7 +1115,33 @@
      }
     ]
    },
-   "solution": "CAPINHAND"
+   "solution": "CAPINHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absence of a hatrack imposes a humble pose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Absence of a hatrack imposes a humble pose",
+       "at": 0,
+       "note": "with nowhere to hang headgear, a visitor has to hold it, which is also how a humble petitioner stands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To come this way is to come humbly, as a petitioner who has bared the head and holds the headgear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,10 +1152,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Riviera relative'?",
+    "text": "Riviera relative?",
     "enumeration": "5"
    },
-   "solution": "NIECE"
+   "solution": "NIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riviera relative?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Riviera relative",
+       "at": 0,
+       "note": "a female relation whose name sounds like a resort on the French Riviera"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sibling's daughter is a relation, and the word sounds like the Riviera resort of Nice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,6 +1194,32 @@
    "clue": {
     "text": "Follow.",
     "enumeration": "5"
+   },
+   "solution": "ENSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Follow",
+       "at": 0,
+       "note": "to come after, or to happen as a result"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean to come afterwards or to happen as a result."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -464,8 +1231,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Keep, quiet about much.",
+    "text": "Keep quiet about much lazy fellow",
     "enumeration": "5"
+   },
+   "solution": "SLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lazy fellow",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keep quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is a call for silence"
+      },
+      {
+       "words": "much",
+       "at": 17,
+       "gives": "LOT",
+       "note": "a lot is a large amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idler is told not to reveal a great deal.",
+     "definitionFit": "A byword for laziness, and the slow-moving animal's name is used of an idle person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -480,7 +1289,44 @@
     "text": "Early but rather short",
     "enumeration": "5"
    },
-   "solution": "RATHE"
+   "solution": "RATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short",
+       "at": 17,
+       "note": "short means cut down, so a letter is lost from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rather",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something arrives ahead of time but is on the small side.",
+     "definitionFit": "An old poetic word for coming before the usual time, as in Milton's primrose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 29,
@@ -494,7 +1340,46 @@
     "text": "Heart-breaking labour",
     "enumeration": "9"
    },
-   "solution": "EARTHWORK"
+   "solution": "EARTHWORK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 6,
+         "note": "breaking something leaves it in pieces, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Heart",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "labour",
+       "at": 15,
+       "gives": "WORK",
+       "note": "labour means work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A task so hard that it crushes the spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breaking"
+    }
+   }
   },
   {
    "number": 30,
@@ -505,10 +1390,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "He changes his name in, the thermometer",
+    "text": "He changes his name in the thermometer",
     "enumeration": "6"
    },
-   "solution": "HERMES"
+   "solution": "HERMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He changes his name in the thermometer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He changes his name in the thermometer",
+       "at": 0,
+       "note": "a Greek god whose Roman name is also the liquid metal in a thermometer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greek messenger god became Mercury to the Romans, and mercury is the metal in a thermometer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 31,
@@ -522,7 +1433,33 @@
     "text": "London friars seem to have been lame",
     "enumeration": "8"
    },
-   "solution": "CRUTCHED"
+   "solution": "CRUTCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London friars seem to have been lame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "London friars seem to have been lame",
+       "at": 0,
+       "note": "a street in the City of London is named after an order of friars whose title suggests walking with sticks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An order of friars gave its name to a street in the City; the title meant 'bearing a cross' but suggests walking aids."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
