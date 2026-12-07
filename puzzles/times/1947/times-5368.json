@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 26-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "2-down": "OFFENBACH",
    "3-down": "EXTOL",
@@ -47,8 +47,18 @@
    "23-across": "BLEAK",
    "23-down": "BETEL",
    "24-across": "IMAGO"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "GENTLEMANLIKE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +69,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "What's afoot? Fish if it world weren't for the aspirate",
+    "text": "What's afoot? Fish if it weren't for the aspirate",
     "enumeration": "5,3,5",
     "separators": [
      {
@@ -71,6 +81,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOLESANDHEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's afoot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "if it weren't for",
+       "at": 19,
+       "note": "something is in the way: the first reading holds only without it, so it has been put in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 14,
+       "gives": "SOLESANDEELS",
+       "note": "two kinds of fish, soles and eels"
+      },
+      {
+       "words": "the aspirate",
+       "at": 37,
+       "gives": "H",
+       "note": "the aspirate is the breathed sound written H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what is going on, and hears of fish and a point of pronunciation.",
+     "walkthrough": "'if it weren't for' says the phrase would name two fish but for the H placed inside it.",
+     "definitionFit": "These are the parts of a shoe, or the undersides of it, that lie beneath your foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "afoot"
+    }
    }
   },
   {
@@ -91,7 +145,34 @@
      }
     ]
    },
-   "solution": "OFFENBACH"
+   "solution": "OFFENBACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The composer who frequently returned?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The composer who frequently returned?",
+       "at": 0,
+       "note": "said with a slight slip, this composer's name suggests someone who came home many times"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jacques, who wrote Orpheus in the Underworld, has a surname resembling 'often back'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +186,33 @@
     "text": "Laud",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Laud",
+       "at": 0,
+       "note": "not Charles I's archbishop but the verb, to praise highly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to praise to the skies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Laud"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +226,34 @@
     "text": "Used, perhaps, to prevent inflation",
     "enumeration": "7"
    },
-   "solution": "AIRLOCK"
+   "solution": "AIRLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used, perhaps, to prevent inflation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used, perhaps, to prevent inflation",
+       "at": 0,
+       "note": "inflation is not rising prices but filling with gas, as a balloon is filled"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sealed chamber stops pressure passing through, so whatever lies beyond cannot be blown up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflation"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,10 +264,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Red seat becomes far from purple and gold",
+    "text": "Red seat becomes far from cheap",
     "enumeration": "7"
    },
-   "solution": "DEAREST"
+   "solution": "DEAREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far from cheap",
+      "at": 17,
+      "note": "taken to the extreme, as distant from cheap as can be, hence a superlative"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes",
+       "at": 9,
+       "note": "to become is to turn into something else, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red seat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crimson chair goes up sharply in price.",
+     "definitionFit": "What costs the most is at the opposite end of the price scale from cheap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +314,34 @@
     "text": "Lens should be the place for show-downs like this",
     "enumeration": "9"
    },
-   "solution": "EXPOSURES"
+   "solution": "EXPOSURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lens should be the place for show-downs like this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lens should be the place for show-downs like this",
+       "at": 0,
+       "note": "Lens is a French town, but a camera's lens suggests photographs; a show-down is also a revealing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A show-down brings things into the open, and a camera's lens lets in light for each shot taken."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lens"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +355,32 @@
     "text": "\"Remuneration! O, that's the —— word for three farthings\" (L.L.L.)",
     "enumeration": "5"
    },
-   "solution": "LATIN"
+   "solution": "LATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Remuneration! O, that's the —— word for three farthings\" (L.L.L.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Remuneration! O, that's the —— word for three farthings\" (L.L.L.)",
+       "at": 0,
+       "note": "a quotation with a gap, from Costard in Shakespeare's Love's Labour's Lost: which language does the grand word belong to?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Costard the clown, tipped three farthings, supposes the learned term comes from the Romans' language."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +394,32 @@
     "text": "Penitential wear",
     "enumeration": "6"
    },
-   "solution": "SHEETS"
+   "solution": "SHEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Penitential wear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Penitential wear",
+       "at": 0,
+       "note": "wrongdoers doing public penance in church once had to stand wrapped in white bed linen"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Public penitents stood in church draped in white linen, the origin of 'standing in a white' one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +433,34 @@
     "text": "There may be delay here but there's no waiting",
     "enumeration": "9"
    },
-   "solution": "CAFETERIA"
+   "solution": "CAFETERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There may be delay here but there's no waiting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There may be delay here but there's no waiting",
+       "at": 0,
+       "note": "waiting is what waiters do: in this place you queue and carry your own tray"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a self-service restaurant, so nobody waits at table even if the queue is slow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waiting"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +474,33 @@
     "text": "Foreign field",
     "enumeration": "5"
    },
-   "solution": "CHAMP"
+   "solution": "CHAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foreign field",
+       "at": 0,
+       "note": "Rupert Brooke's 'corner of a foreign field' is the echo; translate the second word into French"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is simply the French noun for a field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Foreign"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,10 +511,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "A fool for mending so refined",
+    "text": "A fool for mending",
     "enumeration": "5"
    },
-   "solution": "PATCH"
+   "solution": "PATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fool",
+      "at": 0,
+      "meaning": "an old word for a jester or clown, used by Shakespeare"
+     },
+     {
+      "text": "for mending",
+      "at": 7,
+      "meaning": "a piece of cloth sewn over a hole is meant for this"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Shakespeare uses the word for a jester, and it is also the scrap of material that repairs torn clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +549,33 @@
     "text": "Make nothing of it",
     "enumeration": "5"
    },
-   "solution": "ANNUL"
+   "solution": "ANNUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make nothing of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make nothing of it",
+       "at": 0,
+       "note": "usually to fail to understand or to belittle; here, literally turn it into nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To cancel a marriage or contract is to reduce it to nothing in law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,10 +586,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Down Bacon, I see, in an attitude of submission",
+    "text": "Bacon, I see, in an attitude of submission",
     "enumeration": "9"
    },
-   "solution": "OBEISANCE"
+   "solution": "OBEISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an attitude of submission",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "being in a new posture means the letters have been put into a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bacon, I see",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Francis Bacon is noticed bowing low before someone.",
+     "walkthrough": "The only signal for the anagram of BACON I SEE is 'in': the letters take up a new position.",
+     "definitionFit": "A bow or curtsy made to show deference to a superior."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bacon"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +637,28 @@
     "text": "Proud poet",
     "enumeration": "7"
    },
-   "solution": "PEACOCK"
+   "solution": "PEACOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proud",
+      "at": 0,
+      "meaning": "an adjective standing for the bird of the saying 'proud as a ...', famed for its tail"
+     },
+     {
+      "text": "poet",
+      "at": 6,
+      "meaning": "Thomas Love, the English satirical novelist who also wrote verse"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The bird is the byword for pride, and Thomas Love of that surname was an English poet and novelist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +678,33 @@
      }
     ]
    },
-   "solution": "ORRISROOT"
+   "solution": "ORRISROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iris's contribution to perfumery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Iris's contribution to perfumery",
+       "at": 0,
+       "note": "Iris is not a woman but a flower, and one part of it is dried for scent"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The dried underground stem of certain irises smells of violets and is used in scents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Iris's"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +718,34 @@
     "text": "Links with the past, as it were",
     "enumeration": "7"
    },
-   "solution": "TORCHES"
+   "solution": "TORCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Links with the past, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Links with the past, as it were",
+       "at": 0,
+       "note": "a link is an old word for a burning light carried to show people the way through dark streets"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Before street lighting, hired link-boys carried flaming lights called links."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Links"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +759,35 @@
     "text": "Mount, and what to do with it at the races",
     "enumeration": "9"
    },
-   "solution": "HORSEBACK"
+   "solution": "HORSEBACK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mount",
+       "at": 0,
+       "gives": "HORSE",
+       "note": "a mount is an animal for riding"
+      },
+      {
+       "words": "and what to do with it at the races",
+       "at": 7,
+       "gives": "BACK",
+       "note": "to back a runner is to bet on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on climbing into the saddle and what to do at a race meeting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mount"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,10 +798,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "The Assyrian's gleamed in",
+    "text": "The Assyrian's gleamed in purple and gold",
     "enumeration": "7"
    },
-   "solution": "COHORTS"
+   "solution": "COHORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Assyrian's gleamed in purple and gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Assyrian's gleamed in purple and gold",
+       "at": 0,
+       "note": "a quotation from Byron's poem The Destruction of Sennacherib, about an army's attack; name the troops"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's poem says the invading Assyrian's bands of soldiers were gleaming in those colours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -341,7 +846,34 @@
      }
     ]
    },
-   "solution": "CUPTIE"
+   "solution": "CUPTIE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 8,
+       "note": "the letters are all to be found in the solution, though in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put ice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction for cooling a drink.",
+     "walkthrough": "'in it' signals an anagram of PUT ICE. Nothing defines the result, a knockout match in a sporting competition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -352,10 +884,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mostly, a very 'careless national",
+    "text": "Mostly a very careless national",
     "enumeration": "7"
    },
-   "solution": "SLOVENE"
+   "solution": "SLOVENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mostly a very careless national",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mostly a very careless national",
+       "at": 0,
+       "note": "a European whose name is, all but its last letter, a word for a slack and untidy person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "SLOVEN, a careless person, is most of the word; nothing in the clue gives the final E.",
+     "definitionFit": "This is a native of the country whose capital is Ljubljana, and all but the end is a slattern."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -369,7 +927,33 @@
     "text": "Wind largely fog",
     "enumeration": "7"
    },
-   "solution": "MISTRAL"
+   "solution": "MISTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wind largely fog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wind largely fog",
+       "at": 0,
+       "note": "a wind whose name is mostly, in its first four letters of seven, a word for fog"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "MIST supplies only the first four letters; the clue leaves the last three to your knowledge of winds.",
+     "definitionFit": "It is the cold northerly that blows down the Rhone valley to the Mediterranean; its name begins with a haze."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -380,10 +964,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "The finishing touch to'\" Two Lovely Black Eyes '",
+    "text": "The finishing touch to \"Two Lovely Black Eyes\"",
     "enumeration": "7"
    },
-   "solution": "MASCARA"
+   "solution": "MASCARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The finishing touch to \"Two Lovely Black Eyes\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The finishing touch to \"Two Lovely Black Eyes\"",
+       "at": 0,
+       "note": "the title is an old music-hall song about being punched; here the eyes are blackened with make-up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the cosmetic that darkens the lashes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Black"
+    }
+   }
   },
   {
    "number": 20,
@@ -397,7 +1008,32 @@
     "text": "Large examples of 8 if wet",
     "enumeration": "5"
    },
-   "solution": "LAKES"
+   "solution": "LAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large examples of 8 if wet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Large examples of 8 if wet",
+       "at": 0,
+       "note": "put in the solution to 8 down, then think of broad stretches of it made of water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Each is a big inland sheet of water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -411,7 +1047,34 @@
     "text": "Their profit derives from the left",
     "enumeration": "9"
    },
-   "solution": "PAWNSHOPS"
+   "solution": "PAWNSHOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their profit derives from the left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their profit derives from the left",
+       "at": 0,
+       "note": "the left is not politics but the goods people have left there as security for a loan"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These businesses lend money against articles deposited with them, and gain from interest or unclaimed goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 22,
@@ -425,7 +1088,32 @@
     "text": "Hamlet and Polonius thought the cloud like a camel, a weasel or this",
     "enumeration": "5"
    },
-   "solution": "WHALE"
+   "solution": "WHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet and Polonius thought the cloud like a camel, a weasel or this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet and Polonius thought the cloud like a camel, a weasel or this",
+       "at": 0,
+       "note": "in Shakespeare's play Hamlet teases Polonius into seeing three animals in a cloud; the third lives in the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the third creature Polonius agrees he can see: 'Very like' this sea mammal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1126,33 @@
    "clue": {
     "text": "Fish that should appreciate 19 across"
    },
-   "solution": "BLEAK"
+   "solution": "BLEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish that should appreciate 19 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fish that should appreciate 19 across",
+       "at": 0,
+       "note": "a small river fish whose name is also an adjective for cold, windswept places"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The small silvery freshwater fish shares its name with a word for raw and exposed, suiting a cold wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -452,7 +1166,34 @@
     "text": "A quid for coloured people",
     "enumeration": "5"
    },
-   "solution": "BETEL"
+   "solution": "BETEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quid for coloured people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A quid for coloured people",
+       "at": 0,
+       "note": "a quid is not a pound sterling but a lump for chewing, here one used in Asia (the clue's wording is of its time)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The leaf is wrapped round areca nut and chewed as a wad across South and South-East Asia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quid"
+    }
+   }
   },
   {
    "number": 24,
@@ -463,10 +1204,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "The last stage in the insect What's",
+    "text": "The last stage in the insect world",
     "enumeration": "5"
    },
-   "solution": "IMAGO"
+   "solution": "IMAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last stage in the insect world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last stage in the insect world",
+       "at": 0,
+       "note": "the stage is one of growth: what comes after egg, larva and pupa"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the biologist's term for the fully developed winged adult."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 25,
@@ -480,7 +1247,40 @@
     "text": "Stains are the making of some adherents to a system",
     "enumeration": "9"
    },
-   "solution": "ERASTIANS"
+   "solution": "ERASTIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some adherents to a system",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the making of",
+       "at": 11,
+       "note": "the making of something is what it is built from, so letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stains are",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blemishes turn out to be the saving grace of certain party loyalists.",
+     "definitionFit": "They follow the doctrine, named after Thomas Erastus, that the state should rule over the church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 26,
@@ -494,7 +1294,32 @@
     "text": "No doubt John Halifax was so refined",
     "enumeration": "13"
    },
-   "solution": "GENTLEMANLIKE"
+   "solution": "GENTLEMANLIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt John Halifax was so refined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt John Halifax was so refined",
+       "at": 0,
+       "note": "John Halifax is the hero of a Victorian novel by Dinah Craik, whose title adds one word saying what he was"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Craik's novel is 'John Halifax, Gentleman', so its hero must be well-bred and courteous in manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
