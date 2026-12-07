@@ -314,6 +314,15 @@ build reads `view_puzzle()` too (`fetch_puzzle.browser_puzzle`), so app.js
 sees the derived fields. `tests/test_puzzle_format.py`,
 `tests/test_shim_format.py` and `tools/smoke_test.js` hold this.
 
+The browser's annotation also carries `nice: true` on a clue that earns the "Nice clue" mark, which
+the build computes (`fetch_puzzle.browser_annotation` asks `nice_clue.is_nice`) from the
+`features` it then drops: never stored in a puzzle file, and never a model call. The rule lives only
+in `tools/nice_clue.py`: tight wordplay (`cost` at most 0.5: the filler, picked letters,
+abbreviations and pieces the clue's words do not earn), a `joke` set, and `aptDefinition` true or
+`answerInScene` false (one is enough up to a cost of 0.25, both above it). The page draws it at the
+end of the walkthrough rung only, where the answer is already out. `tests/test_nice_clue.py` holds
+it to four approved clues and four near-misses.
+
 **What the annotate run writes** (`tools/annotate_prompt.md`'s Schema) is a
 shape of its own, the model's, which is never stored: per clue `def` (the
 definition's clue words, or a list of two for a double definition), `wp` (the

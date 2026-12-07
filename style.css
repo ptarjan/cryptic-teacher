@@ -1532,6 +1532,20 @@ mark.link {
   color: var(--muted); margin-bottom: 1px;
 }
 
+/* "Nice clue": the last line of a walkthrough, so it appears only once the answer is out
+   (it would hint that the definition is a pun). A quiet outlined tag in the page's own muted
+   and line colours, which already switch for dark mode; a tap or click on it opens the one
+   line saying what it means. It is not a score, so it carries no number or star. */
+.nice-clue { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+.nice-clue summary {
+  display: inline-block; list-style: none; cursor: help;
+  border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px;
+}
+.nice-clue summary::-webkit-details-marker { display: none; }
+.nice-clue summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nice-clue[open] summary { color: var(--fg); }
+.nice-clue[open] { line-height: 1.5; }
+
 /* ---------- the lesson, at /learn/ ---------- */
 /* Its sections land as h2, which .static-main already styles; these are the
    subsections and the worked examples inside them. */

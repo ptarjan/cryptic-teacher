@@ -1459,9 +1459,15 @@
     // part shown, so the version after the Pieces step agrees with the other.
     const trick = prose.walkthrough && !wp.lines.length
       ? `<p><b class="wt-part">The trick</b>${esc(prose.walkthrough)}</p>` : "";
+    // The "Nice clue" mark (ann.nice, set at build by tools/nice_clue.py). It lives in the
+    // walkthrough and nowhere earlier: that rung gives the answer, and the mark would hint
+    // that the definition is a pun. A <details> so a tap shows what it means, as a hover does.
+    const NICE_CLUE = "Witty, tightly built and well disguised";
+    const nice = ann.nice
+      ? `<details class="nice-clue"><summary title="${esc(NICE_CLUE)}">Nice clue</summary>${esc(NICE_CLUE)}</details>` : "";
     const wtBody = (wpPart, mech) => srcNote + mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
-      (fit ? "" : `<p>Answer: <span class="gives">${esc(ann.answer)}</span></p>`) + enteredHTML(ann);
+      (fit ? "" : `<p>Answer: <span class="gives">${esc(ann.answer)}</span></p>`) + enteredHTML(ann) + nice;
     if (!ann.fromBlog) steps.push({
       key: "walkthrough",
       label: LABELS.walkthrough,
