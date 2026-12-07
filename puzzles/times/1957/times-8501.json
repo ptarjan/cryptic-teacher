@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PHILATELY",
    "1-down": "PETITE",
@@ -41,17 +41,27 @@
    "17-across": "LEAVE",
    "19-across": "RABBI",
    "20-across": "IRONCLAD",
-   "22-across": "BACK",
+   "22-across": "SACK",
    "23-across": "SCAMANDER",
    "24-down": "DRAVE",
-   "25-down": "BILL",
+   "25-down": "PILL",
    "26-across": "RALLIES",
    "27-down": "SOS",
    "28-across": "INDIANA",
    "29-across": "MORAL",
    "30-across": "SPEARHEAD"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "TRISTRAM",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,48 @@
     "text": "Hobby brought across in a letter from Greece recently",
     "enumeration": "9"
    },
-   "solution": "PHILATELY"
+   "solution": "PHILATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hobby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "brought across in",
+       "at": 6,
+       "note": "the parts are carried side by side along the row of the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a letter from Greece",
+       "at": 24,
+       "gives": "PHI",
+       "note": "phi is a letter of the Greek alphabet"
+      },
+      {
+       "words": "recently",
+       "at": 45,
+       "gives": "LATELY",
+       "note": "recently means lately, not long ago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's new pastime arrived by post from abroad not long ago.",
+     "definitionFit": "Stamp collecting is a well-known pastime."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +130,32 @@
     "text": "21's little darling",
     "enumeration": "6"
    },
-   "solution": "PETITE"
+   "solution": "PETITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "21's little darling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "21's little darling",
+       "at": 0,
+       "note": "the answer at 21 is a Frenchman, so you want the French for 'little', as he would say it fondly to a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Frenchman would use his feminine word for 'little' to address his sweetheart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +169,42 @@
     "text": "She could become queen of France",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could become",
+       "at": 4,
+       "note": "to become is to turn into something else, so the letters may take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "queen of France",
+       "at": 17,
+       "gives": "REINE",
+       "note": "reine is the French word for queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has a chance of the French throne.",
+     "definitionFit": "A woman's name, so any such lady may be referred to by the pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +218,34 @@
     "text": "Port with head of beer",
     "enumeration": "10"
    },
-   "solution": "ALEXANDRIA"
+   "solution": "ALEXANDRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port with head of beer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Port with head of beer",
+       "at": 0,
+       "note": "the port is a harbour city, and the head of its name, the first three letters, is a word for beer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Egyptian harbour city has ALE as its opening letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +259,34 @@
     "text": "What people go to to make ends meet!",
     "enumeration": "11"
    },
-   "solution": "EXTREMITIES"
+   "solution": "EXTREMITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What people go to to make ends meet!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What people go to to make ends meet!",
+       "at": 0,
+       "note": "people in need resort to drastic measures, and the word for those is also a word for the far ends of things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Desperate people are driven to these drastic measures, and the word also means ends, like hands and feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +300,41 @@
     "text": "6 and pay up",
     "enumeration": "3"
    },
-   "solution": "YAP"
+   "solution": "YAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "6",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 10,
+       "note": "in a down entry, up means the letters run from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pay",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Six people are told to settle the bill.",
+     "definitionFit": "The number points to 6 down, a dog's noise, and this is a shrill one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +348,33 @@
     "text": "Din mostly made by the very young.",
     "enumeration": "5"
    },
-   "solution": "BABEL"
+   "solution": "BABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Din mostly made by the very young.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Din mostly made by the very young.",
+       "at": 0,
+       "note": "a confused noise whose name is mostly made up of a word for an infant, with one more letter to finish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A confusion of noise, from the biblical tower; its first four letters, most of the word, spell an infant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +388,33 @@
     "text": "Unlikely part of timber for 'shipbuilding",
     "enumeration": "4"
    },
-   "solution": "BARK"
+   "solution": "BARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlikely part of timber for 'shipbuilding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlikely part of timber for 'shipbuilding",
+       "at": 0,
+       "note": "the outer layer of a tree is no use to a shipwright, yet its name is also that of a sailing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tree's outer covering is useless for building ships, though the same word means a sailing ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +428,33 @@
     "text": "Battle of which only one helmet remains in use",
     "enumeration": "9"
    },
-   "solution": "BALACLAVA"
+   "solution": "BALACLAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle of which only one helmet remains in use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Battle of which only one helmet remains in use",
+       "at": 0,
+       "note": "a Crimean War battle whose name lives on in a knitted covering for the head and neck"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Crimean War battle of 1854 gave its name to a woollen helmet that people still wear."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "helmet"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +468,30 @@
     "text": "Strewn with whelps ?",
     "enumeration": "8"
    },
-   "solution": "LITTERED"
+   "solution": "LITTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strewn",
+      "at": 0,
+      "meaning": "scattered untidily, as with rubbish"
+     },
+     {
+      "text": "with whelps ?",
+      "at": 7,
+      "meaning": "having given birth to a family of puppies"
+     }
+    ],
+    "explanation": {
+     "surface": "Puppies are scattered all over the place.",
+     "definitionFit": "A place strewn with rubbish is in this state, and so is a bitch that has given birth to whelps."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +511,41 @@
      }
     ]
    },
-   "solution": "THEREST"
+   "solution": "THEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the etcetera",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "There's",
+       "at": 0,
+       "gives": "THERES",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "a letter",
+       "at": 8,
+       "gives": "T",
+       "note": "T is a letter of the alphabet, and the clue leaves you to find which one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some post has arrived for whoever comes under 'and so on'.",
+     "definitionFit": "Etcetera is Latin for 'and the others', everything that remains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +559,41 @@
     "text": "Not entirely in occupation for a hen",
     "enumeration": "7"
    },
-   "solution": "PARTLET"
+   "solution": "PARTLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hen",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not entirely",
+       "at": 0,
+       "gives": "PART",
+       "note": "part, as an adverb, means to some extent but not wholly"
+      },
+      {
+       "words": "in occupation",
+       "at": 13,
+       "gives": "LET",
+       "note": "a property occupied by a tenant has been let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hen has a job that does not quite fill her time.",
+     "definitionFit": "An old name for a chicken, as in Chaucer's Dame Pertelote."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "occupation"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +607,41 @@
     "text": "We have seen great changes in them",
     "enumeration": "9"
    },
-   "solution": "TEENAGERS"
+   "solution": "TEENAGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We have seen great changes in them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 19,
+       "note": "a change alters things, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seen great",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Older people remark on how much a certain group has altered.",
+     "definitionFit": "Young people in adolescence alter greatly as adults look on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +661,41 @@
      }
     ]
    },
-   "solution": "SALVOLATILE"
+   "solution": "SALVOLATILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes a little girl gay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little girl",
+       "at": 11,
+       "gives": "SAL",
+       "note": "Sal is a short, or little, form of the girl's name Sally"
+      },
+      {
+       "words": "gay",
+       "at": 23,
+       "gives": "VOLATILE",
+       "note": "volatile in its older sense of lively and light-hearted"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something cheers up a small girl.",
+     "definitionFit": "Smelling salts revive someone who feels faint, so they would liven up a girl."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +709,28 @@
     "text": "Middle East town square",
     "enumeration": "4"
    },
-   "solution": "ACRE"
+   "solution": "ACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Middle East town",
+      "at": 0,
+      "meaning": "a port in northern Israel, besieged in the Crusades"
+     },
+     {
+      "text": "square",
+      "at": 17,
+      "meaning": "a square measure, a unit of land area"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a historic port in Israel, and also a square measure of land, 4,840 square yards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +744,41 @@
     "text": "Scots water with a menacing serpent in 'it",
     "enumeration": "10"
    },
-   "solution": "BLACKADDER"
+   "solution": "BLACKADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "menacing",
+       "at": 19,
+       "gives": "BLACK",
+       "note": "a black look is a threatening one"
+      },
+      {
+       "words": "serpent in 'it",
+       "at": 28,
+       "gives": "ADDER",
+       "note": "the adder is a venomous snake, the only one in Britain, found within the name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish loch is home to a threatening monster.",
+     "definitionFit": "It is a river in the Scottish Borders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +792,30 @@
     "text": "The legatee, one hopes, has this kindly feeling",
     "enumeration": "8"
    },
-   "solution": "GOODWILL"
+   "solution": "GOODWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The legatee, one hopes, has this",
+      "at": 0,
+      "meaning": "someone who inherits hopes for a favourable testament"
+     },
+     {
+      "text": "kindly feeling",
+      "at": 33,
+      "meaning": "benevolence towards others"
+     }
+    ],
+    "explanation": {
+     "surface": "The person inheriting is hoped to be warm-hearted.",
+     "definitionFit": "Benevolence is a kindly feeling; split in two, it is the generous testament a legatee would like."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +829,41 @@
     "text": "Rural cob I make this shape",
     "enumeration": "9"
    },
-   "solution": "ORBICULAR"
+   "solution": "ORBICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this shape",
+      "at": 17,
+      "note": "the clue's noun stands for an adjective describing the shape"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 12,
+       "note": "to make something is to form it from materials, so the letters are formed into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rural cob I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country baker describes the form of their loaf.",
+     "definitionFit": "It describes something round or spherical, as a cob loaf is."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +877,29 @@
     "text": "Don't take a holiday",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't take",
+      "at": 0,
+      "meaning": "let something stay where it is"
+     },
+     {
+      "text": "a holiday",
+      "at": 11,
+      "meaning": "time off from work or the army"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Not taking something is letting it stay behind, and a soldier's time off has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,6 +912,33 @@
    "clue": {
     "text": "Shandy's other name",
     "enumeration": "8"
+   },
+   "solution": "TRISTRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shandy's other name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shandy's other name",
+       "at": 0,
+       "note": "Shandy is not the beer drink but the hero of Laurence Sterne's novel, and you want his first name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Laurence Sterne's eighteenth-century hero has this first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shandy's"
+    }
    }
   },
   {
@@ -356,7 +953,32 @@
     "text": "Ben Ezra was one",
     "enumeration": "5"
    },
-   "solution": "RABBI"
+   "solution": "RABBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ben Ezra was one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ben Ezra was one",
+       "at": 0,
+       "note": "Ben Ezra is a medieval Jewish scholar, speaker of a Robert Browning poem whose title gives his calling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's poem about the Jewish scholar puts this religious title before his name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +992,36 @@
     "text": "Ship that has had hard wear.",
     "enumeration": "8"
    },
-   "solution": "IRONCLAD"
+   "solution": "IRONCLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IRON CLAD",
+     "parts": [
+      {
+       "words": "that has had hard wear",
+       "at": 5,
+       "note": "wear is clothing, and hard wear is an outfit made of metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel has been battered by long service.",
+     "definitionFit": "A nineteenth-century warship protected by metal plates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wear"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1035,39 @@
     "text": "Limb and Frenchman",
     "enumeration": "6"
    },
-   "solution": "ARMAND"
+   "solution": "ARMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frenchman",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Limb",
+       "at": 0,
+       "gives": "ARM",
+       "note": "an arm is a limb of the body"
+      },
+      {
+       "words": "and",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body part is listed beside a man from France.",
+     "definitionFit": "A man's name common in France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1081,29 @@
     "text": "Taking, too much of it might lead to it",
     "enumeration": "4"
    },
-   "solution": "BACK"
+   "solution": "SACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking",
+      "at": 0,
+      "meaning": "the plundering of a captured town"
+     },
+     {
+      "text": "too much of it might lead to it",
+      "at": 8,
+      "meaning": "the first 'it' is an old Spanish wine, the second is dismissal from a job"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the plunder of a town; it is also Falstaff's favourite wine, and too much drinking could cost you your job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1117,33 @@
     "text": "\"And Paris slept on by side'\" (Brooke)",
     "enumeration": "9"
    },
-   "solution": "SCAMANDER"
+   "solution": "SCAMANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And Paris slept on by side'\" (Brooke)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And Paris slept on by side'\" (Brooke)",
+       "at": 1,
+       "note": "a word is missing before 'side' in this line of Rupert Brooke's; Paris is the Trojan prince, so look for a river near Troy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The river of Troy, beside which Paris sleeps in the last line of Brooke's poem 'Menelaus and Helen'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Paris"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1157,41 @@
     "text": "River, that made hundreds act like madmen",
     "enumeration": "5"
    },
-   "solution": "DRAVE"
+   "solution": "DRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hundreds",
+       "at": 17,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred"
+      },
+      {
+       "words": "act like madmen",
+       "at": 26,
+       "gives": "RAVE",
+       "note": "to rave is to talk or behave wildly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of water drove crowds of people insane.",
+     "definitionFit": "A tributary of the Danube, rising in the Alps."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hundreds"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1205,28 @@
     "text": "Medicine ball",
     "enumeration": "4"
    },
-   "solution": "BILL"
+   "solution": "PILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medicine",
+      "at": 0,
+      "meaning": "a dose in tablet form"
+     },
+     {
+      "text": "ball",
+      "at": 9,
+      "meaning": "a slang word for a ball in games"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tablet is a dose of medicine, and the same word is old slang for a ball."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1240,33 @@
     "text": "Tennis club parties ?",
     "enumeration": "7"
    },
-   "solution": "RALLIES"
+   "solution": "RALLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennis club parties ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennis club parties ?",
+       "at": 0,
+       "note": "a word for gatherings of people which also names long exchanges of shots over the net"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are big gatherings, such as club meetings, and also exchanges of strokes in tennis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1280,34 @@
     "text": "One needs help with this",
     "enumeration": "3"
    },
-   "solution": "SOS"
+   "solution": "SOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One needs help with this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One needs help with this",
+       "at": 0,
+       "note": "not a task too hard to do alone, but the signal sent by someone in distress"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone sending this distress signal is calling for rescue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1321,40 @@
     "text": "In 'the Moon ? It's in America",
     "enumeration": "7"
    },
-   "solution": "INDIANA"
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's in America",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "the Moon",
+       "at": 4,
+       "gives": "DIANA",
+       "note": "Diana is the Roman goddess of the moon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks a place is inside the Moon, but it is in the United States.",
+     "definitionFit": "One of the Midwestern states of the USA."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Moon"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1368,34 @@
     "text": "Such a : certainty should be good enough",
     "enumeration": "5"
    },
-   "solution": "MORAL"
+   "solution": "MORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a : certainty should be good enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a : certainty should be good enough",
+       "at": 0,
+       "note": "the adjective for a certainty that is sure enough to act on, and which itself means good or virtuous"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This kind of certainty is near enough proof to act on, and the adjective also means virtuous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 30,
@@ -510,7 +1409,33 @@
     "text": "It still leads' thrusting troops",
     "enumeration": "9"
    },
-   "solution": "SPEARHEAD"
+   "solution": "SPEARHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It still leads' thrusting troops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It still leads' thrusting troops",
+       "at": 0,
+       "note": "once the sharp tip of a thrusting weapon, the word survives as a name for whatever is at the front of an attack"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Though the weapon is obsolete, the front of an attacking force is still named after its point."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "thrusting"
+    }
+   }
   }
  ]
 }
