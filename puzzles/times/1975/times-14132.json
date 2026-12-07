@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-across": "GAINSAID",
+   "2-down": "ISSUES",
+   "4-down": "INDIFFERENCE",
+   "6-down": "ENACT",
+   "7-down": "VARIANTS",
+   "8-down": "LARGESSE",
+   "11-down": "WRETCHEDNESS",
+   "12-across": "EVENT",
+   "13-across": "FIRSTRATE",
+   "14-across": "INVESTIGATES",
+   "15-down": "GENERATOR",
+   "16-down": "SCHEDULE",
+   "17-down": "MESSUAGE",
+   "19-down": "CAREEN",
+   "20-down": "CHASTE",
+   "21-across": "ENSCONCED",
+   "23-across": "REACH",
+   "24-across": "UNAWED",
+   "25-across": "WEATHERS",
+   "26-across": "ELEVEN",
+   "27-across": "ESTRANGE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "GIRDED",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SUBSTANCE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "FAIRER",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +73,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Gets help otherwise 'denied",
+    "text": "Gets help otherwise denied",
     "enumeration": "8"
    },
-   "solution": "GAINSAID"
+   "solution": "GAINSAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "denied",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gets",
+       "at": 0,
+       "gives": "GAINS",
+       "note": "to get something is to gain it, so gets is gains"
+      },
+      {
+       "words": "help otherwise",
+       "at": 5,
+       "gives": "AID",
+       "note": "help is aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finally receives assistance that would have been refused.",
+     "definitionFit": "To contradict a statement is to declare it untrue, the past tense matching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "denied"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +123,30 @@
    "clue": {
     "text": "Jeered, but belted up",
     "enumeration": "6"
+   },
+   "solution": "GIRDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jeered",
+      "at": 0,
+      "meaning": "mocked or scoffed, an old verb usually followed by at"
+     },
+     {
+      "text": "belted up",
+      "at": 12,
+      "meaning": "fastened round the waist, as with a sword belt"
+     }
+    ],
+    "explanation": {
+     "surface": "A heckler shouted abuse and yet went quiet.",
+     "definitionFit": "To gird at someone is an old word for mocking, and to gird oneself is to fasten on a belt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "belted"
+    }
    }
   },
   {
@@ -57,7 +161,48 @@
     "text": "One's taking Susan's points in the debate",
     "enumeration": "6"
    },
-   "solution": "ISSUES"
+   "solution": "ISSUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "points in the debate",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 6,
+       "note": "taking means picking up, so one piece gains the other beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One's",
+       "at": 0,
+       "gives": "IS",
+       "note": "I is the Roman numeral for one, with the S of the possessive"
+      },
+      {
+       "words": "Susan's",
+       "at": 13,
+       "gives": "SUES",
+       "note": "Sue is short for Susan, with the S of the possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker steals a colleague's arguments in a discussion.",
+     "definitionFit": "They are the topics or matters that people argue over."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,6 +215,31 @@
    "clue": {
     "text": "What's the matter with wealth?",
     "enumeration": "9"
+   },
+   "solution": "SUBSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the matter",
+      "at": 0,
+      "meaning": "the stuff that a physical thing is made of"
+     },
+     {
+      "text": "wealth",
+      "at": 23,
+      "meaning": "property or means, as in a person of some standing"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders what is wrong with being rich.",
+     "definitionFit": "Physical material is matter, and a man of means or property is called a man of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -81,10 +251,42 @@
    },
    "length": 12,
    "clue": {
-    "text": "Inability, to care less in a disagreement",
+    "text": "Inability to care less in a disagreement",
     "enumeration": "12"
    },
-   "solution": "INDIFFERENCE"
+   "solution": "INDIFFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inability to care less",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 23
+      },
+      {
+       "words": "a disagreement",
+       "at": 26,
+       "gives": "DIFFERENCE",
+       "note": "a disagreement is a difference of opinion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in an argument just cannot stop minding about it.",
+     "walkthrough": "The definition plays on 'couldn't care less': a person who is unable to care less does not care at all.",
+     "definitionFit": "Someone who 'couldn't care less' has no interest or concern at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -97,6 +299,57 @@
    "clue": {
     "text": "Telescopically small and harmful insect",
     "enumeration": "6"
+   },
+   "solution": "WEEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insect",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Telescopically",
+       "at": 0,
+       "note": "a telescope shortens as its sections slide into each other, so a letter shared at the join is written only once"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "small",
+         "at": 15,
+         "gives": "WEE",
+         "note": "wee is a Scottish word for small"
+        },
+        {
+         "words": "harmful",
+         "at": 25,
+         "gives": "EVIL",
+         "note": "something harmful is evil"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny, dangerous bug is viewed through a lens.",
+     "walkthrough": "'Telescopically' slides the two words together, so WEE and EVIL share one E where they meet.",
+     "definitionFit": "This small beetle is a pest that eats stored grain and crops."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Telescopically"
+    }
    }
   },
   {
@@ -111,7 +364,53 @@
     "text": "Perform stick-up to a nicety .",
     "enumeration": "5"
    },
-   "solution": "ENACT"
+   "solution": "ENACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 14,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stick",
+         "at": 8,
+         "gives": "CANE",
+         "note": "a cane is a walking stick"
+        }
+       ]
+      },
+      {
+       "words": "to a nicety",
+       "at": 17,
+       "gives": "T",
+       "note": "exactly, as in the phrase 'to a T'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robber carries out a perfect armed hold-up.",
+     "definitionFit": "To act a scene out on stage is to play it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stick-up"
+    }
+   }
   },
   {
    "number": 7,
@@ -125,7 +424,53 @@
     "text": "Anitra's against changing to new forms",
     "enumeration": "8"
    },
-   "solution": "VARIANTS"
+   "solution": "VARIANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new forms",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 9,
+       "gives": "V",
+       "note": "V is short for versus, meaning against"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 17,
+         "note": "changing means altering, so the letters take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anitra's",
+         "at": 0,
+         "gives": "ANITRAS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anitra objects to switching over to unfamiliar paperwork.",
+     "definitionFit": "They are altered versions of something, such as a virus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forms"
+    }
+   }
   },
   {
    "number": 8,
@@ -136,10 +481,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "God! Grand to be: in Rome — so much free money",
+    "text": "God! Grand to be in Rome — so much free money",
     "enumeration": "8"
    },
-   "solution": "LARGESSE"
+   "solution": "LARGESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so much free money",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "God",
+       "at": 0,
+       "gives": "LAR",
+       "note": "a Lar was a Roman household god"
+      },
+      {
+       "words": "Grand",
+       "at": 5,
+       "gives": "G",
+       "note": "G is short for grand, a thousand pounds or dollars"
+      },
+      {
+       "words": "to be in Rome",
+       "at": 11,
+       "gives": "ESSE",
+       "note": "esse is the Latin verb meaning to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delighted tourist in Italy revels in the handouts.",
+     "definitionFit": "Generous giving hands out cash that costs the receiver nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grand"
+    }
+   }
   },
   {
    "number": 9,
@@ -152,6 +537,50 @@
    "clue": {
     "text": "US chum in girl's juvenile bloomers",
     "enumeration": "8"
+   },
+   "solution": "ROSEBUDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "juvenile bloomers",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl's",
+       "at": 11,
+       "gives": "ROSES",
+       "note": "the girl is Rose, and the possessive supplies a final S"
+      },
+      {
+       "words": "US chum",
+       "at": 0,
+       "gives": "BUD",
+       "note": "bud, short for buddy, is an American word for a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American friend has been caught wearing a young girl's baggy knickers.",
+     "walkthrough": "'in' puts the American friend inside ROSE'S. Bloomers are old-fashioned baggy knickers, but here they are things that bloom.",
+     "definitionFit": "Unopened flowers are bloomers that have not yet grown up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomers"
+    }
    }
   },
   {
@@ -163,8 +592,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "More: satisfactory lighter",
+    "text": "More satisfactory lighter",
     "enumeration": "6"
+   },
+   "solution": "FAIRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More satisfactory",
+      "at": 0,
+      "meaning": "better or more just, as in a more acceptable deal"
+     },
+     {
+      "text": "lighter",
+      "at": 18,
+      "meaning": "paler, said of hair or skin"
+     }
+    ],
+    "explanation": {
+     "surface": "A better device for igniting cigarettes.",
+     "definitionFit": "A more just offer is a more satisfactory one, and blonder hair is lighter in colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lighter"
+    }
    }
   },
   {
@@ -179,7 +632,58 @@
     "text": "Rotters about — ends badly in squalor",
     "enumeration": "12"
    },
-   "solution": "WRETCHEDNESS"
+   "solution": "WRETCHEDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "squalor",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rotters",
+       "at": 0,
+       "gives": "WRETCHES",
+       "note": "rotters are contemptible people, or wretches"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 21,
+         "note": "badly means in a poor or wrong way, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ends",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With scoundrels around, somebody finishes up in filthy poverty.",
+     "definitionFit": "Both name a state of filthy misery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 12,
@@ -190,10 +694,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "It happens in man's allotted 'span",
+    "text": "It happens in man's allotted span",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It happens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says to look inside, so only the interior letters are kept and both ends go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man's allotted span",
+       "at": 14,
+       "gives": "SEVENTY",
+       "note": "the Bible gives a lifetime as threescore years and ten, which is seventy"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is bound to occur during a person's lifetime.",
+     "walkthrough": "The Bible allots a person threescore years and ten; 'in' keeps the inside of SEVENTY, losing its first and last letters.",
+     "definitionFit": "An occurrence is anything that takes place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "span"
+    }
+   }
   },
   {
    "number": 13,
@@ -213,7 +759,39 @@
      }
     ]
    },
-   "solution": "FIRSTRATE"
+   "solution": "FIRSTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "starting",
+       "at": 10,
+       "gives": "FIRST",
+       "note": "the starting one in a series is the first"
+      },
+      {
+       "words": "speed",
+       "at": 19,
+       "gives": "RATE",
+       "note": "speed is the rate at which something moves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe something of top quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -237,7 +815,76 @@
      }
     ]
    },
-   "solution": "INVESTIGATES"
+   "solution": "INVESTIGATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a detective does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 22
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 37,
+         "note": "without in its old sense means outside, so one piece goes round the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "underwear",
+         "at": 25,
+         "gives": "VESTS",
+         "note": "vests are undershirts in Britain"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 45,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "gun",
+           "at": 49,
+           "gives": "GAT",
+           "note": "gat is old slang for a pistol"
+          },
+          {
+           "words": "point",
+           "at": 56,
+           "gives": "E",
+           "note": "E stands for east, a point of the compass"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A half-dressed sleuth has no weapon to aim.",
+     "walkthrough": "'without' wants to mean 'lacking', as it does in the picture; here it is the old opposite of 'within'.",
+     "definitionFit": "Looking into crimes is a sleuth's job, so this verb says what one does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +898,34 @@
     "text": "Dynamic dad -",
     "enumeration": "9"
    },
-   "solution": "GENERATOR"
+   "solution": "GENERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dynamic dad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dynamic dad",
+       "at": 0,
+       "note": "a father produces offspring, and dynamic points to a dynamo, a machine that produces power"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A dynamo makes electricity, and a father begets or produces children, so the word covers both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dynamic"
+    }
+   }
   },
   {
    "number": 16,
@@ -265,7 +939,30 @@
     "text": "On which one may arrive with an appendix",
     "enumeration": "8"
    },
-   "solution": "SCHEDULE"
+   "solution": "SCHEDULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which one may arrive",
+      "at": 0,
+      "meaning": "a timetable, since a punctual train gets in on it"
+     },
+     {
+      "text": "an appendix",
+      "at": 29,
+      "meaning": "a list or table added at the end of a legal document"
+     }
+    ],
+    "explanation": {
+     "surface": "A hospital patient comes in on something, internal organ intact.",
+     "definitionFit": "To be on time is to arrive on it, and an Act of Parliament has one attached as a list at the end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "appendix"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +976,48 @@
     "text": "Assume for example destruction of a house",
     "enumeration": "8"
    },
-   "solution": "MESSUAGE"
+   "solution": "MESSUAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a house",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destruction of",
+       "at": 19,
+       "note": "destruction means breaking up, so the letters are wrecked and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Assume",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "for example",
+       "at": 7,
+       "gives": "EG",
+       "note": "e.g. is short for exempli gratia, Latin for for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Suppose, for instance, that a home is demolished.",
+     "walkthrough": "'destruction of' breaks up ASSUME and EG together.",
+     "definitionFit": "In law it is a dwelling with its outbuildings and land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Assume"
+    }
+   }
   },
   {
    "number": 18,
@@ -290,7 +1028,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Precedence arranged to in crude his detailed material",
+    "text": "Precedence arranged to include his detailed material",
     "enumeration": "5-2-5",
     "separators": [
      {
@@ -302,6 +1040,60 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CREPEDECHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged to include",
+       "at": 11,
+       "note": "arranged means put in a new order, and to include says more letters join the mixture"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Precedence",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 35,
+         "note": "read as de-tailed, this means losing the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 31
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's thorough research is given priority on the agenda.",
+     "walkthrough": "'detailed' is de-tailed, so HIS becomes HI; 'arranged to include' jumbles it with PRECEDENCE.",
+     "definitionFit": "It is a fine silk fabric with a crinkled finish, named in French after China."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
    }
   },
   {
@@ -316,7 +1108,49 @@
     "text": "Turn over boat, about to enter Normandy town",
     "enumeration": "6"
    },
-   "solution": "CAREEN"
+   "solution": "CAREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn over boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 22,
+       "note": "to enter is to go in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Normandy town",
+       "at": 31,
+       "gives": "CAEN",
+       "note": "Caen is in Normandy, northern France"
+      },
+      {
+       "words": "about",
+       "at": 16,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel capsizes just before reaching a French port.",
+     "walkthrough": "'about to' reads as 'on the point of', but 'about' gives RE and 'to enter' puts it in CAEN.",
+     "definitionFit": "It is to tip a vessel on its side, usually to clean or repair the hull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +1164,46 @@
     "text": "Pure ? Not quite correct",
     "enumeration": "6"
    },
-   "solution": "CHASTE"
+   "solution": "CHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 7,
+       "note": "not quite means falling just short, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "correct",
+       "at": 17,
+       "gives": "CHASTEN",
+       "note": "to correct by punishing is to chasten"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Calling something clean is slightly wrong.",
+     "walkthrough": "'correct' looks like an adjective but is a verb, CHASTEN; 'Not quite' drops its final N.",
+     "definitionFit": "Both describe someone sexually innocent or virtuous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +1217,11 @@
     "text": "Established as' head, finally",
     "enumeration": "9"
    },
-   "solution": "ENSCONCED"
+   "solution": "ENSCONCED",
+   "annotationWithheld": {
+    "why": "Scan confirms the clue as 'Established as head, finally'. SCONCE (head) sits inside END, but no word signals the container: 'finally' would have to be both END and the 'in' of 'in the end', two jobs for one word.",
+    "clue": "Established as' head, finally"
+   }
   },
   {
    "number": 22,
@@ -357,6 +1234,42 @@
    "clue": {
     "text": "Awards a point-that's more than ample",
     "enumeration": "5"
+   },
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more than ample",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Awards",
+       "at": 0,
+       "gives": "OBES",
+       "note": "OBEs are British honours, short for Order of the British Empire"
+      },
+      {
+       "words": "a point",
+       "at": 7,
+       "gives": "E",
+       "note": "E stands for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous judge gives a contestant an extra mark.",
+     "walkthrough": "An OBE is a British royal honour. 'Ample' is a polite word for large in figure.",
+     "definitionFit": "Ample is a polite way to say plump, so to exceed it is to be very fat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ample"
+    }
    }
   },
   {
@@ -371,7 +1284,46 @@
     "text": "Range about with a man of honour",
     "enumeration": "5"
    },
-   "solution": "REACH"
+   "solution": "REACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Range",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means about or concerning, as in business letters"
+      },
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "man of honour",
+       "at": 19,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British royal award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone roams the country beside a noble gentleman.",
+     "walkthrough": "CH is a Companion of Honour, a member of a British order given for distinguished service.",
+     "definitionFit": "Both are the distance something extends, as a boxer's arm or a gun's shot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Range"
+    }
+   }
   },
   {
    "number": 24,
@@ -382,10 +1334,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Far from impressed when. one girl married",
+    "text": "Far from impressed when one girl married",
     "enumeration": "6"
    },
-   "solution": "UNAWED"
+   "solution": "UNAWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far from impressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one girl",
+       "at": 24,
+       "gives": "UNA",
+       "note": "Una is a girl's name, and also the Latin feminine for one"
+      },
+      {
+       "words": "married",
+       "at": 33,
+       "gives": "WED",
+       "note": "wed can be a past tense meaning married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wedding guest thinks little of a young woman's match.",
+     "definitionFit": "Someone not struck with wonder or fear stays quite without admiration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -399,7 +1384,44 @@
     "text": "Gets successfully through with rams, say",
     "enumeration": "8"
    },
-   "solution": "WEATHERS"
+   "solution": "WEATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets successfully through",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WEATHERS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 37,
+       "note": "say asks for a word to be spoken, so it is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rams",
+       "at": 31,
+       "gives": "WETHERS",
+       "note": "wethers are male sheep, strictly castrated ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone breaks down a barrier using battering equipment.",
+     "walkthrough": "'say' looks like 'for example' but is the homophone signal: wethers are male sheep.",
+     "definitionFit": "A ship that survives a storm comes safely out the other side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rams"
+    }
+   }
   },
   {
    "number": 26,
@@ -410,10 +1432,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Number one… team at Wembley?",
+    "text": "Number one team at Wembley?",
     "enumeration": "6"
    },
-   "solution": "ELEVEN"
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0,
+      "meaning": "simply a numeral, one more than ten"
+     },
+     {
+      "text": "one team at Wembley?",
+      "at": 7,
+      "meaning": "Wembley is England's national football stadium in London, and a football side is called by how many players it has"
+     }
+    ],
+    "explanation": {
+     "surface": "The best football side plays at England's national stadium.",
+     "definitionFit": "It is the count after ten, and the players in a football side, so either side in a Wembley final."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Number"
+    }
+   }
   },
   {
    "number": 27,
@@ -427,7 +1472,41 @@
     "text": "Separate note — funny",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Separate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 9,
+       "gives": "E",
+       "note": "E is a note of the musical scale"
+      },
+      {
+       "words": "funny",
+       "at": 16,
+       "gives": "STRANGE",
+       "note": "funny here means odd or strange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amusing message has been sent on its own.",
+     "definitionFit": "To alienate a couple or family is to drive them apart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
+    }
+   }
   }
  ]
 }
