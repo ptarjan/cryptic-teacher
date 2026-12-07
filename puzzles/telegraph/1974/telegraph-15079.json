@@ -59,10 +59,14 @@
    "13-across": {
     "answer": "SINGLEHEARTED",
     "sure": 50,
-    "flag": true
+    "flag": true,
+    "now": "SINGLEHEARTED"
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -76,7 +80,29 @@
     "text": "Dull yellow polish",
     "enumeration": "4"
    },
-   "solution": "BUFF"
+   "solution": "BUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull yellow",
+      "at": 0,
+      "meaning": "a pale yellowish-brown colour, like undyed leather"
+     },
+     {
+      "text": "polish",
+      "at": 12,
+      "meaning": "to rub something with a cloth until it shines"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The colour is named from undyed ox-hide, and that same soft leather was used for rubbing things to a shine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "polish"
+    }
+   }
   },
   {
    "number": 1,
@@ -90,7 +116,29 @@
     "text": "Beat the unbeatable",
     "enumeration": "4"
    },
-   "solution": "BEST"
+   "solution": "BEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0,
+      "meaning": "to get the better of an opponent"
+     },
+     {
+      "text": "the unbeatable",
+      "at": 5,
+      "meaning": "those that nothing can surpass"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to defeat somebody; as a noun it is what cannot be surpassed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,10 +149,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "I enter France resolved to 'be a connoisseur",
+    "text": "I enter France resolved to be a connoisseur",
     "enumeration": "7"
    },
-   "solution": "FANCIER"
+   "solution": "FANCIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a connoisseur",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 2,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "resolved",
+         "at": 15,
+         "note": "resolved can be read as re-solved, worked out again in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "France",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller crosses the Channel determined to become an expert, perhaps on wine.",
+     "walkthrough": "'resolved' makes FRANCE into FANCER by anagram, then 'enter' puts I inside it.",
+     "definitionFit": "Someone with expert taste in a thing, such as a breeder of prize pigeons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resolved"
+    }
+   }
   },
   {
    "number": 3,
@@ -118,7 +216,40 @@
     "text": "Trams are back-looking very spruce too",
     "enumeration": "5"
    },
-   "solution": "SMART"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very spruce too",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back-looking",
+       "at": 10,
+       "note": "facing backwards, so the letters are to be read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trams",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old-fashioned public transport is nevertheless kept very clean and neat.",
+     "definitionFit": "Both describe somebody neat and well turned out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back-looking"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +263,40 @@
     "text": "Parents-many different ones",
     "enumeration": "7"
    },
-   "solution": "MOTHERS"
+   "solution": "MOTHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 8,
+       "gives": "M",
+       "note": "M is an abbreviation for many, or the Roman numeral thousand"
+      },
+      {
+       "words": "different ones",
+       "at": 13,
+       "gives": "OTHERS",
+       "note": "others are people or things distinct from these"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are lots of kinds of mums and dads.",
+     "definitionFit": "They are the female half of those with children, so an example rather than an exact equivalent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -152,7 +316,30 @@
      }
     ]
    },
-   "solution": "REDHEAD"
+   "solution": "REDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brezhnev",
+      "at": 0,
+      "meaning": "Leonid, leader of the Soviet Union in 1974: chief of the Communists"
+     },
+     {
+      "text": "ginger at the summit",
+      "at": 11,
+      "meaning": "having hair of an orange colour on top"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Soviet leader was a chief Communist, and someone ginger on top has hair of that colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "summit"
+    }
+   }
   },
   {
    "number": 6,
@@ -166,7 +353,29 @@
     "text": "Parliamentary legislation after John",
     "enumeration": "4"
    },
-   "solution": "ACTS"
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parliamentary legislation",
+      "at": 0,
+      "meaning": "bills become these laws once passed by Parliament"
+     },
+     {
+      "text": "after John",
+      "at": 26,
+      "meaning": "the book of the New Testament that follows John's Gospel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Laws passed at Westminster, and the Bible book about the apostles that comes next after the fourth Gospel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "John"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +389,46 @@
     "text": "Come around pet, and try for the prize",
     "enumeration": "7"
    },
-   "solution": "COMPETE"
+   "solution": "COMPETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "try for the prize",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "one piece surrounds another, going on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Come",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "pet",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friendly invitation to drop in and have a go at winning something.",
+     "definitionFit": "Entering a contest is striving to win it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +442,30 @@
     "text": "The kind way to deal with sheep and goats",
     "enumeration": "4"
    },
-   "solution": "SORT"
+   "solution": "SORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind",
+      "at": 0,
+      "meaning": "a type or class of thing"
+     },
+     {
+      "text": "way to deal with sheep and goats",
+      "at": 9,
+      "meaning": "to separate them into groups, as in the Bible's parable"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is a type; as a verb it is to separate into groups, as the shepherd does in Matthew's Gospel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "kind"
+    }
+   }
   },
   {
    "number": 9,
@@ -218,7 +489,48 @@
      }
     ]
    },
-   "solution": "FLIGHTOFFANCY"
+   "solution": "FLIGHTOFFANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imaginative design",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decorative",
+       "at": 17,
+       "gives": "FANCY",
+       "note": "fancy means ornamental, not plain"
+      },
+      {
+       "words": "Unilluminated",
+       "at": 0,
+       "gives": "LIGHTOFF",
+       "note": "a room is dark with its lamp switched out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artistic piece of decoration has been left in the dark.",
+     "definitionFit": "A fanciful idea or scheme that has little to do with practical reality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 10,
@@ -238,7 +550,40 @@
      }
     ]
    },
-   "solution": "DEARLYBELOVED"
+   "solution": "DEARLYBELOVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the parson's words",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "affectionately interpreted",
+       "at": 16,
+       "note": "to interpret is to render in another form, so the letters are re-formed, with a tone of fondness"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Every bold lead",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman's sermon puts a kindly gloss on each daring example.",
+     "definitionFit": "The Church of England marriage service opens with the minister addressing the congregation so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 11,
@@ -252,7 +597,54 @@
     "text": "Only half-teetotal in habit?",
     "enumeration": "7"
    },
-   "solution": "SINGLET"
+   "solution": "SINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "habit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "SINGLE",
+       "note": "only, as in sole: one and no more"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half-",
+         "at": 5,
+         "note": "just one of two equal parts is to be used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "teetotal",
+         "at": 10,
+         "gives": "TT",
+         "note": "TT is the usual abbreviation for teetotal, someone who drinks no alcohol"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be off the drink but regularly lapses.",
+     "definitionFit": "Habit can mean clothing, and this is a sleeveless vest, one example of a garment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 12,
@@ -266,7 +658,41 @@
     "text": "He has visions of an old penny pipe-cleaner",
     "enumeration": "7"
    },
-   "solution": "DREAMER"
+   "solution": "DREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has visions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an old penny",
+       "at": 18,
+       "gives": "D",
+       "note": "D, from Latin denarius, marked pence in British money before 1971"
+      },
+      {
+       "words": "pipe-cleaner",
+       "at": 31,
+       "gives": "REAMER",
+       "note": "a reamer is a tool for scraping out the bowl of a tobacco pipe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man fantasises about a cheap smoker's accessory from days gone by.",
+     "definitionFit": "Visions come to a person in sleep, or to an idealist lost in fantasy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "visions"
+    }
+   }
   },
   {
    "number": 13,
@@ -285,6 +711,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SINGLEHEARTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dedicated to celibacy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dedicated to celibacy?",
+       "at": 0,
+       "note": "a word for being sincerely devoted to one purpose, taken as if it meant devoted to staying unmarried"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means devoted to one aim; read literally, the heart is set on remaining unmarried."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -299,7 +752,30 @@
     "text": "Implement a nursery runaway",
     "enumeration": "5"
    },
-   "solution": "SPOON"
+   "solution": "SPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implement",
+      "at": 0,
+      "meaning": "a piece of cutlery for eating or stirring"
+     },
+     {
+      "text": "a nursery runaway",
+      "at": 10,
+      "meaning": "in the rhyme Hey Diddle Diddle, the dish ran away with this"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A piece of cutlery, and the dish's companion in running away in the rhyme Hey Diddle Diddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nursery"
+    }
+   }
   },
   {
    "number": 15,
@@ -313,7 +789,55 @@
     "text": "The French volte-face to acquire weapons may be cause for it",
     "enumeration": "5"
    },
-   "solution": "ALARM"
+   "solution": "ALARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may be cause for it",
+      "at": 41,
+      "note": "'it' stands for the noun wanted: what the event described might give rise to"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "volte-face",
+         "at": 11,
+         "note": "a volte-face is an about-turn, so letters are turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The French",
+         "at": 0,
+         "gives": "LA",
+         "note": "la is French for the"
+        }
+       ]
+      },
+      {
+       "words": "to acquire weapons",
+       "at": 22,
+       "gives": "ARM",
+       "note": "to arm is to equip oneself for war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paris abruptly changes policy and starts rearming, worrying its neighbours.",
+     "walkthrough": "'volte-face' turns LA into AL. The definition hangs on 'it': a nation suddenly rearming may be cause for this.",
+     "definitionFit": "The 'it' is fear or a sense of danger, commonly met in the phrase 'cause for' it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "volte-face"
+    }
+   }
   },
   {
    "number": 16,
@@ -324,10 +848,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Yes, trip is arranged to dis cover mineral",
+    "text": "Yes, trip is arranged to discover mineral",
     "enumeration": "7"
    },
-   "solution": "PYRITES"
+   "solution": "PYRITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mineral",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged to discover",
+       "at": 13,
+       "note": "the letters are put in a new arrangement in order to find something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes, trip",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prospecting expedition is confirmed, in search of valuable ore.",
+     "definitionFit": "Iron sulphide is this, a yellow metallic-looking substance known as fool's gold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
+   }
   },
   {
    "number": 17,
@@ -347,7 +904,42 @@
      }
     ]
    },
-   "solution": "DRYCELL"
+   "solution": "DRYCELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of battery which",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "healthy",
+       "at": 35,
+       "gives": "DRY",
+       "note": "healthy accommodation is free from damp"
+      },
+      {
+       "words": "prison accommodation",
+       "at": 43,
+       "gives": "CELL",
+       "note": "a cell is the room a prisoner is locked up in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violent assault that leads to a spell in a decent jail.",
+     "definitionFit": "Torches and radios run on this kind of electrical power source, whose electrolyte is a paste and cannot spill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "battery"
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +959,41 @@
      }
     ]
    },
-   "solution": "ONOFFER"
+   "solution": "ONOFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when up for sale",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two switch positions",
+       "at": 0,
+       "gives": "ONOFF",
+       "note": "the two ways a light switch can be set, one after the other"
+      },
+      {
+       "words": "hesitation",
+       "at": 26,
+       "gives": "ER",
+       "note": "er is the sound a speaker makes when pausing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dithers over the settings of a switch on an item for sale.",
+     "definitionFit": "Goods available to buy, often at a reduced price, are described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hesitation"
+    }
+   }
   },
   {
    "number": 19,
@@ -387,7 +1013,41 @@
      }
     ]
    },
-   "solution": "OILDRUM"
+   "solution": "OILDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "suitable preservative",
+       "at": 20,
+       "gives": "OIL",
+       "note": "oil is rubbed into wood or leather to preserve it"
+      },
+      {
+       "words": "timpano",
+       "at": 45,
+       "gives": "DRUM",
+       "note": "a timpano is a kettledrum, one of a set of timpani"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tanker delivers something to keep an orchestra's instrument in good order.",
+     "definitionFit": "A large metal cylinder in which petroleum is stored and transported."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carrier"
+    }
+   }
   },
   {
    "number": 20,
@@ -400,7 +1060,46 @@
    "clue": {
     "text": "Artist in acknowledgment of applause gives fine promise"
    },
-   "solution": "RAINBOW"
+   "solution": "RAINBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine promise",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "in",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "acknowledgment of applause",
+       "at": 10,
+       "gives": "BOW",
+       "note": "a performer takes a bow when the audience claps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer taking a curtain call vows to do great things.",
+     "definitionFit": "The arch of colours heralds fine weather, and in Genesis it is God's promise of no second flood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 21,
@@ -414,7 +1113,48 @@
     "text": "What the helmsman may have to guide about the early hours",
     "enumeration": "7"
    },
-   "solution": "STEAMER"
+   "solution": "STEAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the helmsman may have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guide",
+       "at": 30,
+       "gives": "STEER",
+       "note": "to steer is to guide a vessel or vehicle"
+      },
+      {
+       "words": "the early hours",
+       "at": 42,
+       "gives": "AM",
+       "note": "AM marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor at the wheel faces duty in the middle of the night.",
+     "definitionFit": "A helmsman is at the wheel of a ship, and this is one driven by an engine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -434,7 +1174,41 @@
      }
     ]
    },
-   "solution": "SIGNOFF"
+   "solution": "SIGNOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the broadcasters do before that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ON THE AIR light",
+       "at": 38,
+       "gives": "SIGN",
+       "note": "the illuminated notice in a studio that warns people of a live programme"
+      },
+      {
+       "words": "goes out",
+       "at": 55,
+       "gives": "OFF",
+       "note": "a light that goes out is no longer lit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Announcers have a final duty before the studio's red lamp is extinguished.",
+     "definitionFit": "Announcers say goodnight to listeners this way at the end of transmission."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 22,
@@ -448,7 +1222,53 @@
     "text": "It may fail to hit the target and lie shattered",
     "enumeration": "7"
    },
-   "solution": "MISSILE"
+   "solution": "MISSILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may fail to hit the target and lie shattered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fail to hit the target",
+       "at": 7,
+       "gives": "MISS",
+       "note": "to miss is to shoot wide"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shattered",
+         "at": 38,
+         "note": "shattered means broken in bits, so letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something fired goes wide and ends up in pieces.",
+     "walkthrough": "'shattered' makes LIE into ILE by anagram. The whole clue also describes the answer.",
+     "definitionFit": "A rocket or thrown weapon can go wide and be found broken on the ground."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "lie"
+    }
+   }
   },
   {
    "number": 23,
@@ -468,7 +1288,30 @@
      }
     ]
    },
-   "solution": "CLEARINGHOUSE"
+   "solution": "CLEARINGHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of bank",
+      "at": 0,
+      "meaning": "a bank that settles cheques and accounts with the other banks"
+     },
+     {
+      "text": "job for furniture removers",
+      "at": 13,
+      "meaning": "emptying someone's home of its contents"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Banks exchange cheques through this institution; read as a verb and its object, it is emptying a home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 24,
@@ -482,7 +1325,48 @@
     "text": "Tax carbon monoxide in the street",
     "enumeration": "4"
    },
-   "solution": "SCOT"
+   "solution": "SCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the street",
+       "at": 23,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street in an address"
+      },
+      {
+       "words": "carbon monoxide",
+       "at": 4,
+       "gives": "CO",
+       "note": "CO is the chemical formula for carbon monoxide"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proposal to charge drivers for their exhaust fumes.",
+     "definitionFit": "An old word for a payment or levy, surviving in the phrase for getting away free."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tax"
+    }
+   }
   },
   {
    "number": 25,
@@ -496,7 +1380,30 @@
     "text": "Not the final-but it does lead to higher degrees",
     "enumeration": "4"
    },
-   "solution": "HEAT"
+   "solution": "HEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the final",
+      "at": 0,
+      "meaning": "a preliminary round in a race or contest"
+     },
+     {
+      "text": "it does lead to higher degrees",
+      "at": 18,
+      "meaning": "it makes the temperature on a thermometer go up"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An early round of a competition, and the warmth that raises a thermometer's reading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 26,
@@ -516,7 +1423,47 @@
      }
     ]
    },
-   "solution": "CORNCOB"
+   "solution": "CORNCOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seed carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "confinement to barracks",
+       "at": 23,
+       "gives": "CB",
+       "note": "CB is the army abbreviation for this punishment"
+      },
+      {
+       "words": "or NCO",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody or other, perhaps a corporal, is being punished by the army.",
+     "definitionFit": "The woody core of an ear of maize bears the kernels, which are its seeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 27,
@@ -536,7 +1483,29 @@
      }
     ]
    },
-   "solution": "ONETIME"
+   "solution": "ONETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once",
+      "at": 0,
+      "meaning": "former, as in the once champion"
+     },
+     {
+      "text": "Once",
+      "at": 6,
+      "meaning": "on a single occasion"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hyphenated it describes somebody who used to be something; as two words it is a single occasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -550,7 +1519,36 @@
     "text": "A book calling for self-dedication",
     "enumeration": "4"
    },
-   "solution": "TOME"
+   "solution": "TOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TO ME",
+     "parts": [
+      {
+       "words": "calling for self-dedication",
+       "at": 7,
+       "note": "a dedication opens with the word to; an author dedicating the work to himself would write this"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volume urges its readers to devote themselves to something.",
+     "definitionFit": "A large, heavy, scholarly volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "self-dedication"
+    }
+   }
   },
   {
    "number": 29,
@@ -564,7 +1562,30 @@
     "text": "Racy 18th century satirist?",
     "enumeration": "5"
    },
-   "solution": "SWIFT"
+   "solution": "SWIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racy",
+      "at": 0,
+      "meaning": "fast, in the way of something built for a race"
+     },
+     {
+      "text": "18th century satirist",
+      "at": 5,
+      "meaning": "Jonathan, the Irish author of Gulliver's Travels"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something built for racing is fast, and Jonathan of that name wrote the satire Gulliver's Travels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Racy"
+    }
+   }
   },
   {
    "number": 30,
@@ -578,7 +1599,29 @@
     "text": "A tendency to be crooked",
     "enumeration": "4"
    },
-   "solution": "BENT"
+   "solution": "BENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tendency",
+      "at": 0,
+      "meaning": "a natural leaning or aptitude"
+     },
+     {
+      "text": "crooked",
+      "at": 17,
+      "meaning": "not straight, or in slang dishonest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is a natural inclination; as an adjective it is out of straight, or corrupt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crooked"
+    }
+   }
   }
  ]
 }
