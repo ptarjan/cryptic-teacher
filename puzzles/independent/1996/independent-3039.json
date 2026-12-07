@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "INNOCENT",
+    "sure": 88,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CHAIRS",
+    "sure": 93,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DRAUGHTS",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "MINORITY",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FLYING",
+    "sure": 92,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "EARTHQUAKE",
+    "sure": 93,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "UNIVERSITY",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "REMOTE",
+    "sure": 92,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "JEWELLER",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,28 @@
    "clue": {
     "text": "Well-intentioned Vatican figure",
     "enumeration": "8"
+   },
+   "solution": "INNOCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-intentioned",
+      "at": 0,
+      "meaning": "meaning no harm, free of malice"
+     },
+     {
+      "text": "Vatican figure",
+      "at": 17,
+      "meaning": "a name taken by thirteen different Popes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone meaning no harm is innocent, and Innocent was the name of thirteen Popes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +117,44 @@
    "clue": {
     "text": "Alien almost returns",
     "enumeration": "6"
+   },
+   "solution": "INCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "returns",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 6,
+       "note": "almost means not quite all, so the final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alien",
+       "at": 0,
+       "gives": "INCOMER",
+       "note": "an alien is someone from elsewhere, an incomer"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Returns on an investment are the money it brings in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -55,6 +168,52 @@
    "clue": {
     "text": "Labelling article, inverted pot",
     "enumeration": "6"
+   },
+   "solution": "NAMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "inverted",
+         "at": 19,
+         "note": "inverted means upside down, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "article",
+         "at": 10,
+         "gives": "AN",
+         "note": "an is the indefinite article"
+        }
+       ]
+      },
+      {
+       "words": "pot",
+       "at": 28,
+       "gives": "MING",
+       "note": "Ming is the prized porcelain of a Chinese dynasty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is putting a label on an object, a pot turned upside down.",
+     "definitionFit": "To label something is to give it a title or term, as in 'labelling him a liar'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -68,6 +227,30 @@
    "clue": {
     "text": "Sedans for Oxbridge VIPs",
     "enumeration": "6"
+   },
+   "solution": "CHAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sedans",
+      "at": 0,
+      "meaning": "old enclosed seats carried on poles by two bearers"
+     },
+     {
+      "text": "Oxbridge VIPs",
+      "at": 11,
+      "meaning": "university professors, called after the posts they hold"
+     }
+    ],
+    "explanation": {
+     "surface": "Smart cars are laid on for important people at Oxford and Cambridge.",
+     "definitionFit": "Sedan chairs were carried seats, and a university chair is a professorship or the professor holding it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sedans"
+    }
    }
   },
   {
@@ -81,6 +264,74 @@
    "clue": {
     "text": "Gown from topless pieces, including variety of reds",
     "enumeration": "10"
+   },
+   "solution": "NIGHTDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 26,
+       "note": "including means having within, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "topless",
+         "at": 10,
+         "note": "topless means lacking its top, so in a down entry the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pieces",
+         "at": 18,
+         "gives": "KNIGHTS",
+         "note": "knights are pieces in a chess set"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 36,
+         "note": "a variety of something is another form of it, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reds",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dressmaker runs up a gown from skimpy garments in several shades of red.",
+     "walkthrough": "The pieces are chessmen: 'topless' leaves NIGHTS, and 'including' puts DRES (the anagram of REDS, from 'variety of') inside.",
+     "definitionFit": "A loose garment worn in bed is also called a nightgown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -94,6 +345,11 @@
    "clue": {
     "text": "Yield from a bank, in eluding francs",
     "enumeration": "6"
+   },
+   "solution": "AFFORD",
+   "annotationWithheld": {
+    "why": "Held as 'Yield from a bank, in eluding francs': the scan is garbled ('including' split) and 'bank' does not give FORD, so the wordplay for AFFORD is incomplete.",
+    "clue": "Yield from a bank, in eluding francs"
    }
   },
   {
@@ -105,8 +361,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Fellow criminal's track?",
+    "text": "Fellow criminal's crack?",
     "enumeration": "8"
+   },
+   "solution": "FLAWLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crack?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in FRS"
+      },
+      {
+       "words": "criminal's",
+       "at": 7,
+       "gives": "LAWLESS",
+       "note": "criminal as an adjective means lawless; the 's is for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An associate in crime makes a wisecrack.",
+     "definitionFit": "As an adjective, crack means first-rate, so without fault; the question mark admits that a thing with a crack would be the opposite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crack"
+    }
    }
   },
   {
@@ -120,6 +412,53 @@
    "clue": {
     "text": "Visitor's KO'd on drink, we hear",
     "enumeration": "8"
+   },
+   "solution": "OUTSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "KO'd",
+       "at": 10,
+       "gives": "OUT",
+       "note": "a boxer who has been knocked unconscious is out"
+      },
+      {
+       "op": "homophone",
+       "spelt": "SIDER",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 25,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 18,
+         "gives": "CIDER",
+         "note": "cider is an alcoholic drink made from apples"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a guest has passed out from drinking.",
+     "definitionFit": "A visitor comes from elsewhere and does not belong to the place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -133,6 +472,29 @@
    "clue": {
     "text": "Measures currents",
     "enumeration": "8"
+   },
+   "solution": "DRAUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measures",
+      "at": 0,
+      "meaning": "amounts of liquid drunk or poured, such as doses or swigs"
+     },
+     {
+      "text": "currents",
+      "at": 9,
+      "meaning": "chilly flows of air through a room"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A draught is a measured quantity of liquid to drink, and also a current of air indoors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Measures"
+    }
    }
   },
   {
@@ -146,6 +508,53 @@
    "clue": {
     "text": "Fight river cramp, audibly",
     "enumeration": "8"
+   },
+   "solution": "CAMPAIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 6,
+       "gives": "CAM",
+       "note": "the Cam is the river that flows through Cambridge"
+      },
+      {
+       "op": "homophone",
+       "spelt": "PAIGN",
+       "indicators": [
+        {
+         "text": "audibly",
+         "at": 19,
+         "note": "audibly means a word is taken by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cramp",
+         "at": 12,
+         "gives": "PAIN",
+         "note": "cramp is a muscular pain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struggling river swimmer battles cramp noisily.",
+     "definitionFit": "To fight for a cause or wage a series of battles, as in 'a campaign against cuts'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,6 +568,53 @@
    "clue": {
     "text": "Chant read from staff, well-turned creation",
     "enumeration": "6"
+   },
+   "solution": "MANTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chant read",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "staff",
+       "at": 16,
+       "gives": "MAN",
+       "note": "to staff a place is to man it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "well-turned",
+         "at": 23,
+         "note": "turned means facing the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "creation",
+         "at": 35,
+         "gives": "ART",
+         "note": "creative work such as painting is art"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians sing from a stave, an elegantly crafted piece of music.",
+     "definitionFit": "A sacred phrase recited over and over in meditation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -170,8 +626,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's early days for the Op-24 position",
+    "text": "It's early days for the Opposition",
     "enumeration": "8"
+   },
+   "solution": "MINORITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "early days",
+      "at": 5,
+      "meaning": "the years before someone comes of age"
+     },
+     {
+      "text": "the Opposition",
+      "at": 20,
+      "meaning": "in Parliament, the side with fewer seats than the government"
+     }
+    ],
+    "explanation": {
+     "surface": "The party out of power has only just begun its work.",
+     "definitionFit": "One's minority is the time before adulthood, and the parliamentary Opposition holds the smaller number of seats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "early"
+    }
    }
   },
   {
@@ -185,6 +665,30 @@
    "clue": {
     "text": "Brief's up in the air, perhaps",
     "enumeration": "6"
+   },
+   "solution": "FLYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief",
+      "at": 0,
+      "meaning": "short and hurried, as of a visit"
+     },
+     {
+      "text": "up in the air, perhaps",
+      "at": 8,
+      "meaning": "travelling by plane, or on the wing"
+     }
+    ],
+    "explanation": {
+     "surface": "A lawyer's instructions may still be undecided.",
+     "definitionFit": "A brief visit is a flying one, and anyone up in an aeroplane is flying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -198,6 +702,34 @@
    "clue": {
     "text": "Social upheaval that might bring the House down?",
     "enumeration": "10"
+   },
+   "solution": "EARTHQUAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social upheaval that might bring the House down?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Social upheaval that might bring the House down?",
+       "at": 0,
+       "note": "the capital suggests toppling Parliament, but take the upheaval and the falling building literally: the ground itself heaves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A seismic tremor is a literal upheaval that affects a whole society and makes houses collapse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "upheaval"
+    }
    }
   },
   {
@@ -211,6 +743,60 @@
    "clue": {
     "text": "Publication risk, by the way, she's entered into",
     "enumeration": "10"
+   },
+   "solution": "BROADSHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entered into",
+       "at": 36,
+       "note": "entered into means gone inside, so some letters sit within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "risk",
+       "at": 12,
+       "gives": "BET",
+       "note": "to bet is to risk money"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the way",
+         "at": 21,
+         "gives": "ROAD",
+         "note": "a road is a way"
+        },
+        {
+         "words": "she's",
+         "at": 30,
+         "gives": "SHE",
+         "note": "she is taken as written, with the 's for 'has'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has, incidentally, taken a gamble in publishing something.",
+     "walkthrough": "'By the way' reads as an aside, but the way is a road; 'entered into' puts ROAD and SHE inside BET.",
+     "definitionFit": "A newspaper printed in large format, traditionally the more serious kind in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -224,6 +810,52 @@
    "clue": {
     "text": "The end, wretched one, getting Saint stoned",
     "enumeration": "8"
+   },
+   "solution": "CURTAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wretched one",
+       "at": 9,
+       "gives": "CUR",
+       "note": "a cur is a contemptible person"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stoned",
+         "at": 37,
+         "note": "stoned means drugged and unsteady, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Saint",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A martyr's last moments: some wretch has a saint pelted with rocks.",
+     "walkthrough": "'Stoned' suggests St Stephen's martyrdom, but it is the drugged sense, making TAINS out of SAINT.",
+     "definitionFit": "'It's curtains for him' means he is finished, from the close of a play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stoned"
+    }
    }
   },
   {
@@ -237,6 +869,48 @@
    "clue": {
     "text": "Address occupied by trendy politician",
     "enumeration": "8"
+   },
+   "solution": "MINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "politician",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "occupied by",
+       "at": 8,
+       "note": "occupied by means having something inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Address",
+       "at": 0,
+       "gives": "MISTER",
+       "note": "mister is a form of address for a man"
+      },
+      {
+       "words": "trendy",
+       "at": 20,
+       "gives": "IN",
+       "note": "in means fashionable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashionable MP lives at this house.",
+     "definitionFit": "A politician who heads or helps to run a government department."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Address"
+    }
    }
   },
   {
@@ -250,6 +924,11 @@
    "clue": {
     "text": "Crazy a time",
     "enumeration": "8"
+   },
+   "solution": "SENTENCE",
+   "annotationWithheld": {
+    "why": "Held as 'Crazy a time': SENTENCE fits the crossings and 'a time' (in prison), but 'Crazy' gives no part of it; the clue looks garbled or cut short in the scan.",
+    "clue": "Crazy a time"
    }
   },
   {
@@ -263,6 +942,34 @@
    "clue": {
     "text": "What many get up to",
     "enumeration": "10"
+   },
+   "solution": "UNIVERSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What many get up to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What many get up to",
+       "at": 0,
+       "note": "not mischief: students who win a place are said to go 'up' to study"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Britain, students are said to go up to Oxford or Cambridge, so it is a place many manage to reach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -276,6 +983,29 @@
    "clue": {
     "text": "Slight is withdrawn",
     "enumeration": "6"
+   },
+   "solution": "REMOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slight",
+      "at": 0,
+      "meaning": "very small, as of a chance or possibility"
+     },
+     {
+      "text": "withdrawn",
+      "at": 10,
+      "meaning": "distant and unsociable in manner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A remote chance is a slight one, and a person aloof from others is remote."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Slight"
+    }
    }
   },
   {
@@ -289,6 +1019,42 @@
    "clue": {
     "text": "Like many beds for all needing treatment",
     "enumeration": "6"
+   },
+   "solution": "FLORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like many beds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needing treatment",
+       "at": 23,
+       "note": "something needing treatment is out of order, so its letters want putting right"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for all",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital ward has room for every patient who needs care.",
+     "walkthrough": "The beds belong in a garden, not a hospital; 'needing treatment' signals an anagram.",
+     "definitionFit": "Garden beds are often full of flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beds"
+    }
    }
   },
   {
@@ -302,6 +1068,53 @@
    "clue": {
     "text": "Left craft, capsizing clipper",
     "enumeration": "6"
+   },
+   "solution": "TRADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clipper",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "capsizing",
+       "at": 12,
+       "note": "capsizing means turning over, so the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Left",
+         "at": 0,
+         "gives": "RED",
+         "note": "a red is someone on the political left"
+        },
+        {
+         "words": "craft",
+         "at": 5,
+         "gives": "ART",
+         "note": "art and craft both mean a skill"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors abandon ship as their clipper overturns.",
+     "definitionFit": "Clippers were fast merchant ships carrying cargoes such as tea, and a trader can be a merchant vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -315,6 +1128,59 @@
    "clue": {
     "text": "Jerks round first of shoe buckles",
     "enumeration": "6"
+   },
+   "solution": "TWISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "buckles",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jerks",
+       "at": 0,
+       "gives": "TWITS",
+       "note": "jerks and twits are both foolish people"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 12,
+         "note": "first of asks for an opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shoe",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tugs at the first of the fastenings on their shoes.",
+     "walkthrough": "'Shoe buckles' wants to be one phrase, but it splits: 'first of' takes only the S of shoe, and 'round' puts TWITS about it.",
+     "definitionFit": "Metal that buckles under strain bends and warps out of shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "buckles"
+    }
    }
   },
   {
@@ -328,6 +1194,48 @@
    "clue": {
     "text": "This rat's from a hunting ship, without question",
     "enumeration": "8"
+   },
+   "solution": "SQUEALER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This rat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 32,
+       "note": "without in its old sense means outside, as in 'a green hill without a city wall'"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hunting ship",
+       "at": 16,
+       "gives": "SEALER",
+       "note": "a sealer is a ship that hunts seals"
+      },
+      {
+       "words": "question",
+       "at": 40,
+       "gives": "QU"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rodent has undoubtedly come off a whaling vessel.",
+     "walkthrough": "'Without' here means outside, so SEALER stands round QU.",
+     "definitionFit": "A rat is an informer, someone who squeals to the police."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -341,6 +1249,41 @@
    "clue": {
     "text": "Propose having home nurse",
     "enumeration": "6"
+   },
+   "solution": "INTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Propose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "home",
+       "at": 15,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "nurse",
+       "at": 20,
+       "gives": "TEND",
+       "note": "to nurse a patient is to tend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family suggests employing a carer at the house.",
+     "definitionFit": "'I propose to leave early' says what you plan to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
    }
   },
   {
@@ -354,6 +1297,48 @@
    "clue": {
     "text": "Pressed seaman within looked sullen",
     "enumeration": "8"
+   },
+   "solution": "LABOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 15,
+       "note": "within means inside, so one part goes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looked sullen",
+       "at": 22,
+       "gives": "LOURED",
+       "note": "to lour is to scowl or look gloomy"
+      },
+      {
+       "words": "seaman",
+       "at": 8,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor forced into the navy by the press gang looked gloomy below decks.",
+     "definitionFit": "To press a point too hard is to labour it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pressed"
+    }
    }
   },
   {
@@ -367,6 +1352,49 @@
    "clue": {
     "text": "Succession of spies in a state",
     "enumeration": "6"
+   },
+   "solution": "SERIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Succession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spies",
+       "at": 14,
+       "gives": "SEES",
+       "note": "to spy something is to see it"
+      },
+      {
+       "words": "a state",
+       "at": 23,
+       "gives": "RI",
+       "note": "RI is the postal abbreviation for Rhode Island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One secret agent after another operates in a country.",
+     "walkthrough": "'Spies' is a verb here, not a noun, and takes the state in.",
+     "definitionFit": "A number of things coming one after another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spies"
+    }
    }
   },
   {
@@ -380,6 +1408,34 @@
    "clue": {
     "text": "Rock enthusiast?",
     "enumeration": "8"
+   },
+   "solution": "JEWELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock enthusiast?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rock enthusiast?",
+       "at": 0,
+       "note": "not a music fan: rocks are slang for diamonds and other gems, and this person deals in them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rocks are gemstones in slang, and someone who works with them all day might well be keen on them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rock"
+    }
    }
   }
  ]
