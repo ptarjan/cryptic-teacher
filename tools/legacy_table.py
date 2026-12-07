@@ -2,6 +2,7 @@
 """A commit still editing a ledger's one file, replayed after the ledger became shards.
 
     python3 tools/legacy_table.py PARENT COMMIT CTREE PATH...
+    python3 tools/legacy_table.py --fold-stray NAME   # this tree's leftover one file
 
 A burn tree on code from before tools/sharded_table.py sharded a table commits its rows
 to tools/data/<name>.json. Once origin has deleted that file the replay (git merge-tree)
@@ -70,7 +71,29 @@ def resolve(parent, commit, ctree, paths):
     return git("write-tree", env=env).strip()
 
 
+def fold_stray(name):
+    """The rows a run filed in this tree's one file of `name` after its last committed
+    version, put into the tree's shards. The caller then removes the file."""
+    rel = f"tools/data/{name}.json"
+    stray = sharded_table.DATA / f"{name}.json"
+    if not sharded_table.sharded(name) or not stray.is_file():
+        return
+    gone = git("log", "-1", "--format=%H", "--diff-filter=D", "--", rel).strip()
+    base = rows_of(f"{gone}^", rel) if gone else {}
+    if not base:
+        return
+    filed = {k: v for k, v in json.loads(stray.read_text(encoding="utf-8")).items() if base.get(k) != v}
+    rows = sharded_table.load(name)
+    new = {k: v for k, v in filed.items() if k not in rows}
+    if new:
+        sharded_table.save(name, {**rows, **new})
+        print(f"legacy_table: {len(new)} rows of a stray {rel} moved into its shards")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--fold-stray":
+        fold_stray(sys.argv[2])
+        raise SystemExit(0)
     tree = resolve(*sys.argv[1:4], sys.argv[4:])
     if tree is None:
         raise SystemExit(1)

@@ -1906,6 +1906,10 @@ publish_shared_data() {
   # folder is there: before the data move it is still the live list.
   # source_answer_wrong's (12-07) was committed rows and all: a commit still editing it is folded into the
   # shards where it replays (tools/push_puzzle_commit.sh legacy_table_resolve).
+  # A run in flight across the split filed rows in the stray that no commit holds: those move to the shards first.
+  if [ -f tools/data/source_answer_wrong.json ] && [ -d tools/data/source_answer_wrong ]; then
+    python3 tools/legacy_table.py --fold-stray source_answer_wrong || true
+  fi
   rm -f tools/data/source_clue_wrong.json tools/data/blog_disagree.json tools/data/source_answer_wrong.json
   [ -d tools/data/shape_reannotate ] && rm -f tools/data/shape_reannotate.json
   # shellcheck disable=SC2046  # one path per line, none with a space
