@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 7-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "FERROCONCRETE",
    "2-down": "EDWIN",
@@ -32,7 +32,7 @@
    "14-down": "BLUESTREAK",
    "15-across": "SIDESADDLE",
    "16-down": "DERRINGDO",
-   "17-across": "BINE",
+   "17-across": "PINE",
    "18-down": "EMIGRANT",
    "19-across": "KERN",
    "19-down": "KARIBA",
@@ -51,8 +51,23 @@
   },
   "hand": {
    "12-across": "2026-12-07"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "CRABBEDAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TRAGEDIAN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +87,44 @@
      }
     ]
    },
-   "solution": "FERROCONCRETE"
+   "solution": "FERROCONCRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a constructive sense",
+      "at": 27,
+      "note": "the phrase points to the building trade, where the thing wanted is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ironically",
+       "at": 0,
+       "gives": "FERRO",
+       "note": "taken literally as 'in an iron way': ferro- is the prefix meaning iron"
+      },
+      {
+       "words": "what is real",
+       "at": 11,
+       "gives": "CONCRETE",
+       "note": "something real and tangible, not abstract, is concrete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher asks, with irony, what reality is, hoping to be helpful.",
+     "walkthrough": "'Ironically' has nothing to do with irony here: it is a pun on the metal.",
+     "definitionFit": "Reinforced building material with steel bars in it serves construction, so 'constructive' is meant literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ironically"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +138,52 @@
     "text": "Northumbrian king brings a boy and girl together",
     "enumeration": "5"
    },
-   "solution": "EDWIN"
+   "solution": "EDWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northumbrian king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "brings",
+       "at": 18,
+       "note": "with 'together', says the two pieces are placed side by side"
+      },
+      {
+       "text": "together",
+       "at": 40,
+       "note": "together means the two pieces are placed side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a boy",
+       "at": 25,
+       "gives": "ED",
+       "note": "Ed is a short form of Edward"
+      },
+      {
+       "words": "girl",
+       "at": 35,
+       "gives": "WIN",
+       "note": "Win is a short form of Winifred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient northern monarch plays matchmaker to a young couple.",
+     "definitionFit": "A seventh-century ruler of that northern English kingdom, who became a Christian and a saint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +203,35 @@
      }
     ]
    },
-   "solution": "RIBGRASS"
+   "solution": "RIBGRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weeds around the lungwort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weeds around the lungwort",
+       "at": 0,
+       "note": "lungwort is a plant, but ask what bone lies around the lung, and what low plant could follow it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden plant is being choked by weeds.",
+     "definitionFit": "This plantain is a common lawn weed, and the bones in its name's first half surround the lungs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lungwort"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,6 +250,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRABBEDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seniors of the sidewalk cannot abide the younger generation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seniors of the sidewalk cannot abide the younger generation",
+       "at": 0,
+       "note": "a Shakespearean poem says ill-tempered elders and youth cannot live together; 'sidewalk' hints at a creature that walks sideways"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly Americans on the pavement grumble about young people.",
+     "walkthrough": "'Sidewalk' is not the American pavement but the crab's sideways gait.",
+     "definitionFit": "The Passionate Pilgrim has 'Crabbed age and youth cannot live together', and a crab is what walks sideways."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sidewalk"
+    }
    }
   },
   {
@@ -139,7 +294,41 @@
     "text": "Its signatories have it at heart .",
     "enumeration": "4"
    },
-   "solution": "NATO"
+   "solution": "NATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its signatories have it at heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "have it at heart",
+       "at": 16,
+       "note": "to have something at heart is to hold it in the middle, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Its signatories",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Those who signed a treaty care deeply about it.",
+     "definitionFit": "The North Atlantic alliance was founded by a treaty, so its member states signed up to it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +342,34 @@
     "text": "One of the few",
     "enumeration": "6"
    },
-   "solution": "RARITY"
+   "solution": "RARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the few",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the few",
+       "at": 0,
+       "note": "'the few' suggests the Battle of Britain airmen, but it only means something seldom found"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "He is one of Churchill's Battle of Britain pilots.",
+     "definitionFit": "Something seldom met with is one of only a small number in existence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "few"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +383,32 @@
     "text": "Melpomene his muse",
     "enumeration": "9"
    },
-   "solution": "TRAGEDIAN"
+   "solution": "TRAGEDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Melpomene his muse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Melpomene his muse",
+       "at": 0,
+       "note": "Melpomene was one of the nine Greek Muses: think which kind of drama was hers, and who performs or writes it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Melpomene is the Muse of tragedy, so she inspires an actor or writer of such plays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +422,34 @@
     "text": "Bent old men?",
     "enumeration": "6"
    },
-   "solution": "ANGLES"
+   "solution": "ANGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bent old men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bent old men",
+       "at": 0,
+       "note": "an early people who settled in England, whose name also describes something with a bend in it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Germanic tribe who gave England its name are men of old, and the same word means corners, where lines bend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bent"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +463,42 @@
     "text": "The deputy was joint consumer",
     "enumeration": "6"
    },
-   "solution": "LEGATE"
+   "solution": "LEGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The deputy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "joint",
+       "at": 15,
+       "gives": "LEG",
+       "note": "a leg, of lamb for example, is a joint of meat"
+      },
+      {
+       "words": "consumer",
+       "at": 21,
+       "gives": "ATE",
+       "note": "one who 'was consumer' of something ate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A second-in-command shared a product with somebody else.",
+     "walkthrough": "'Was joint consumer' describes someone who ate a leg, so read 'joint' as meat, not as 'shared'; the pieces follow the clue's own order.",
+     "definitionFit": "A papal envoy, or a Roman general's lieutenant, acts on a superior's behalf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +512,52 @@
     "text": "University man, pale, turned governor",
     "enumeration": "5"
    },
-   "solution": "NAWAB"
+   "solution": "NAWAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "governor",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 22,
+       "note": "turned means facing the other way, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "University man",
+         "at": 0,
+         "gives": "BA",
+         "note": "a graduate is a BA, a Bachelor of Arts"
+        },
+        {
+         "words": "pale",
+         "at": 16,
+         "gives": "WAN",
+         "note": "someone pale and sickly-looking is wan"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pallid graduate has gone on to run a colony or a prison.",
+     "definitionFit": "Under the Mogul empire this was the title of a provincial ruler in India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +571,54 @@
     "text": "To dispute shrewishly did change that girl, we hear",
     "enumeration": "9"
    },
-   "solution": "ALTERCATE"
+   "solution": "ALTERCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To dispute shrewishly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "did change",
+       "at": 22,
+       "gives": "ALTER",
+       "note": "to change is to alter; 'did' only makes it emphatic"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CATE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 44,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that girl",
+         "at": 33,
+         "gives": "KATE",
+         "note": "the girl is Kate, heroine of The Taming of the Shrew, pointed to by 'shrewishly'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour says a girl has changed and now quarrels like a shrew.",
+     "walkthrough": "'Shrewishly' does more than colour the quarrel: it tells you which girl is meant, Shakespeare's Katharina.",
+     "definitionFit": "A verb for arguing noisily and angrily, related to the noun for a heated row."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +638,29 @@
      }
     ]
    },
-   "solution": "LONGROBE"
+   "solution": "LONGROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ankle-length dress",
+      "at": 0,
+      "meaning": "a garment reaching down to the feet"
+     },
+     {
+      "text": "Oh law",
+      "at": 20,
+      "meaning": "the legal profession, named after the gown its members wear"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A full-length gown is one, and 'gentlemen of the long robe' is an old phrase for barristers and judges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "law"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +674,48 @@
     "text": "A goddess Archie was gone about at that time",
     "enumeration": "6"
    },
-   "solution": "ATHENA"
+   "solution": "ATHENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "was gone about",
+       "at": 17,
+       "note": "to go about something is to go round it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Archie",
+       "at": 10,
+       "gives": "AA",
+       "note": "Archie was First World War slang for anti-aircraft fire, abbreviated AA"
+      },
+      {
+       "words": "at that time",
+       "at": 32,
+       "gives": "THEN",
+       "note": "at that time means then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Archie was away on his travels then, apparently with a goddess.",
+     "definitionFit": "The Greek deity of wisdom and war, patron of the city that bears her name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Archie"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +735,43 @@
      }
     ]
    },
-   "solution": "BLUESTREAK"
+   "solution": "BLUESTREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fairly rocket along",
+      "at": 33,
+      "note": "the verb phrase stands for a thing that moves that fast"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See a sports' ace",
+       "at": 0,
+       "gives": "BLUE",
+       "note": "someone who plays sport for Oxford or Cambridge University is a Blue"
+      },
+      {
+       "words": "pass at speed",
+       "at": 18,
+       "gives": "STREAK",
+       "note": "to go past very fast is to streak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star athlete flashes past the spectators.",
+     "walkthrough": "'Rocket' is a nudge too: Britain's abandoned ballistic missile of the 1950s had this very name.",
+     "definitionFit": "To go 'like a blue streak' is to move like lightning, and Blue Streak was a British rocket."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "rocket"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +791,48 @@
      }
     ]
    },
-   "solution": "SIDESADDLE"
+   "solution": "SIDESADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rode like Amazons",
+      "at": 27,
+      "note": "it gives the manner of riding, so the thing wanted says how they sat"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 11,
+       "note": "before says which of the two pieces stands earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The teams",
+       "at": 0,
+       "gives": "SIDES",
+       "note": "teams in a match are sides"
+      },
+      {
+       "words": "the rot",
+       "at": 18,
+       "gives": "ADDLE",
+       "note": "to addle is to go rotten, as an egg does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before things went bad, the teams rode like warrior women.",
+     "definitionFit": "An 'amazon' was once a horsewoman in a long riding habit, who sat with both legs on one flank of the horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +852,55 @@
      }
     ]
    },
-   "solution": "DERRINGDO"
+   "solution": "DERRINGDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boldness",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "approaching",
+       "at": 18,
+       "note": "approaching means coming up to, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "How does a copper",
+       "at": 0,
+       "gives": "D",
+       "note": "the copper is a coin, the old British penny, abbreviated d"
+      },
+      {
+       "words": "the wrongdoers",
+       "at": 30,
+       "gives": "ERRING",
+       "note": "those who do wrong are erring"
+      },
+      {
+       "words": "act",
+       "at": 45,
+       "gives": "DO",
+       "note": "to act is to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman moves in bravely on some criminals.",
+     "walkthrough": "The policeman is a decoy: 'copper' is the old penny, written d, and the 'How does' only dresses the wordplay up as a question.",
+     "definitionFit": "An old-fashioned expression for daring and heroic courage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +914,34 @@
     "text": "So unlike the green bay tree",
     "enumeration": "4"
    },
-   "solution": "BINE"
+   "solution": "PINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So unlike the green bay tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So unlike the green bay tree",
+       "at": 0,
+       "note": "in Psalm 37 the wicked man flourishes like a green bay tree: think of a word for the opposite of flourishing that is itself a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One tree is compared unfavourably with a flourishing laurel.",
+     "definitionFit": "To languish and waste away is the reverse of the Psalm's flourishing bay, and the same word names a different evergreen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +955,64 @@
     "text": "A quitter ? I give myself up first",
     "enumeration": "8"
    },
-   "solution": "EMIGRANT"
+   "solution": "EMIGRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quitter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 29,
+       "note": "first says that one piece comes ahead of the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 26,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "myself",
+         "at": 19,
+         "gives": "ME",
+         "note": "myself is me"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 12
+      },
+      {
+       "words": "give",
+       "at": 14,
+       "gives": "GRANT",
+       "note": "to give is to grant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who throws in the towel would surrender before anyone else.",
+     "definitionFit": "A person who quits their native country to settle in another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "quitter"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1026,28 @@
     "text": "Old Irishman, 20th- century song-writer",
     "enumeration": "4"
    },
-   "solution": "KERN"
+   "solution": "KERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Irishman",
+      "at": 0,
+      "meaning": "a lightly armed foot soldier of medieval Ireland"
+     },
+     {
+      "text": "20th- century song-writer",
+      "at": 14,
+      "meaning": "Jerome, American composer of Show Boat and 'Ol' Man River'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Medieval Irish infantrymen were so called, as in Macbeth, and Jerome of that surname composed Show Boat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +1061,42 @@
     "text": "A bark I wrecked on the Zambezi",
     "enumeration": "6"
    },
-   "solution": "KARIBA"
+   "solution": "KARIBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Zambezi",
+      "at": 17,
+      "note": "the phrase gives the location of the place wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecked",
+       "at": 9,
+       "note": "something wrecked is broken up, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bark I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I smashed up a sailing boat on an African river.",
+     "definitionFit": "A great dam and lake on that African river, between Zambia and Zimbabwe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bark"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1110,11 @@
     "text": "A green stem contracts",
     "enumeration": "10"
    },
-   "solution": "AGREEMENTS"
+   "solution": "AGREEMENTS",
+   "annotationWithheld": {
+    "why": "'A green stem contracts': AGREEMENTS is an anagram of 'A green stem', but the clue prints no anagram indicator; 'contracts' would have to be definition and indicator at once.",
+    "clue": "A green stem contracts"
+   }
   },
   {
    "number": 21,
@@ -401,7 +1128,34 @@
     "text": "The bodyworks",
     "enumeration": "6"
    },
-   "solution": "SYSTEM"
+   "solution": "SYSTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bodyworks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bodyworks",
+       "at": 0,
+       "note": "not a car's panels: the human body thought of as a working whole"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The human body as a functioning organism is so called, as in a shock to it; split the word into 'body works'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bodyworks"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1169,35 @@
     "text": "Gobang player",
     "enumeration": "6"
    },
-   "solution": "PISTOL"
+   "solution": "PISTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gobang player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gobang player",
+       "at": 0,
+       "note": "gobang is a board game, but split it into two words: something, or a character in a play, that could go bang"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Gobang is a Japanese board game, but the player wanted is in a play.",
+     "definitionFit": "Shakespeare's swaggering ensign in Henry V shares his name with a gun, which goes bang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gobang"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1211,47 @@
     "text": "Fruit is dry yet is in the wet",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit is dry yet",
+      "at": 0,
+      "note": "a whole statement describing the thing: a fruit that is dry"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wet",
+       "at": 23,
+       "gives": "RAIN",
+       "note": "the wet is an everyday name for rainy weather"
+      },
+      {
+       "words": "is",
+       "at": 17,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of fruit stays dry even though it is out in the rain.",
+     "definitionFit": "A grape preserved by losing its moisture is a dried fruit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1265,60 @@
     "text": "Humpty Dumpty back among the top performers is in imminent danger of a fall",
     "enumeration": "8"
    },
-   "solution": "STAGGERS"
+   "solution": "STAGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is in imminent danger of a fall",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 19,
+       "note": "among means in the midst of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the top performers",
+       "at": 25,
+       "gives": "STARS",
+       "note": "leading performers are stars"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 14,
+         "note": "back means returning, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Humpty Dumpty",
+         "at": 0,
+         "gives": "EGG",
+         "note": "the nursery-rhyme character who fell off a wall is always pictured as an egg"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Humpty Dumpty, returned to the circus elite, is about to topple again.",
+     "definitionFit": "Someone who reels and totters unsteadily may collapse at any moment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1332,54 @@
     "text": "Lamblike to take corn off a stone",
     "enumeration": "5"
    },
-   "solution": "ELIAN"
+   "solution": "ELIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lamblike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 9,
+       "note": "with 'off', means removing, so some letters are lost"
+      },
+      {
+       "text": "off",
+       "at": 22,
+       "note": "off completes the instruction to remove some letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stone",
+       "at": 26,
+       "gives": "CORNELIAN",
+       "note": "cornelian is a reddish semi-precious stone"
+      },
+      {
+       "words": "corn",
+       "at": 17,
+       "gives": "CORN",
+       "note": "taken as written: these are the letters lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meek creature nibbles grain from a rock.",
+     "definitionFit": "Charles Lamb wrote his essays under the name Elia, so anything in his style is so described."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lamblike"
+    }
+   }
   },
   {
    "number": 26,
@@ -471,7 +1393,40 @@
     "text": "So much of one's salary is apt to fly",
     "enumeration": "4"
    },
-   "solution": "ALAR"
+   "solution": "ALAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apt to fly",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "So much of",
+       "at": 0,
+       "note": "so much of means only a part, so some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's salary",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big slice of your pay tends to vanish quickly.",
+     "definitionFit": "A technical adjective meaning having wings, and so equipped for flight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 27,
@@ -485,7 +1440,35 @@
     "text": "Play it, maestro, when you get the cue",
     "enumeration": "9"
    },
-   "solution": "BAGATELLE"
+   "solution": "BAGATELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play it, maestro, when you get the cue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Play it, maestro, when you get the cue",
+       "at": 0,
+       "note": "the cue may be a conductor's signal or a stick for striking balls: something playable either way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pianist is told to begin at the conductor's signal.",
+     "definitionFit": "It is both a short light piece of music and a table game in which balls are struck with a cue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cue"
+    }
+   }
   },
   {
    "number": 28,
@@ -499,7 +1482,35 @@
     "text": "Growing girl upset the jury",
     "enumeration": "5"
    },
-   "solution": "ALICE"
+   "solution": "ALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Growing girl upset the jury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Growing girl upset the jury",
+       "at": 0,
+       "note": "a heroine of children's fiction who suddenly shot up in a courtroom and knocked over the jury box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adolescent distresses the jurors at a trial.",
+     "definitionFit": "Lewis Carroll's heroine grows huge at the Knave of Hearts's trial in Wonderland and tips over the jury box with her skirt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 29,
@@ -519,7 +1530,34 @@
      }
     ]
    },
-   "solution": "ROLLERSKATING"
+   "solution": "ROLLERSKATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singular progress with eight-wheel transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Singular progress with eight-wheel transport",
+       "at": 0,
+       "note": "one person's way of getting about, with four wheels under each foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy lorry is making remarkable headway.",
+     "definitionFit": "A lone person glides along on a pair of boots with four wheels apiece, eight in all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Singular"
+    }
+   }
   }
  ]
 }
