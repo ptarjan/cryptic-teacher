@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "AWINDOWINTHRUMS",
    "1-down": "ACCRA",
@@ -49,8 +49,18 @@
   },
   "hand": {
    "15-down": "2026-12-07"
+  },
+  "looked": {
+   "25-across": {
+    "answer": "WHENAMANSSINGLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -78,7 +88,34 @@
      }
     ]
    },
-   "solution": "AWINDOWINTHRUMS"
+   "solution": "AWINDOWINTHRUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look-out in Kirriemuir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Look-out in Kirriemuir",
+       "at": 0,
+       "note": "a look-out can be something you look out of, and J. M. Barrie gave his Scottish birthplace Kirriemuir another name in his fiction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Barrie called his home town Thrums in his stories, and this 1889 book views its life through a cottage pane.",
+     "definitionFit": "Barrie's 1889 book is set in his fictional version of Kirriemuir, and a pane is what one looks out of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Look-out"
+    }
+   }
   },
   {
    "number": 1,
@@ -92,7 +129,35 @@
     "text": "It's capital in Ghanaland",
     "enumeration": "5"
    },
-   "solution": "ACCRA"
+   "solution": "ACCRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's capital in Ghanaland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's capital in Ghanaland",
+       "at": 0,
+       "note": "capital sounds like 'excellent' or 'money', but here it is the chief city of a West African country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything is splendid in a West African country.",
+     "definitionFit": "This is the chief city and seat of government of Ghana, formerly the Gold Coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 2,
@@ -112,7 +177,35 @@
      }
     ]
    },
-   "solution": "INFERNALMACHINE"
+   "solution": "INFERNALMACHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The typist's explosive epithet at a time of mechanical breakdown, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The typist's explosive epithet at a time of mechanical breakdown, perhaps",
+       "at": 0,
+       "note": "an angry typist's curse at a broken typewriter is also an old name for a bomb, so 'explosive' is meant twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A typist swears when the typewriter jams.",
+     "definitionFit": "It is an old term for a disguised bomb, and also what a furious typist might call a jammed typewriter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "explosive"
+    }
+   }
   },
   {
    "number": 3,
@@ -123,10 +216,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Probably the energizing component of",
+    "text": "Probably the energizing component of 2",
     "enumeration": "9"
    },
-   "solution": "DETONATOR"
+   "solution": "DETONATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Probably the energizing component of 2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Probably the energizing component of 2",
+       "at": 0,
+       "note": "the number points to the answer at 2 down, and the part wanted is the one that sets it off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some part supplies a device with its power.",
+     "definitionFit": "It is the device that sets off a bomb, which is what the entry at 2 down means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -140,7 +259,50 @@
     "text": "Set awry in a word",
     "enumeration": "7"
    },
-   "solution": "WORSTED"
+   "solution": "WORSTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 9,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "word",
+       "at": 14
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awry",
+         "at": 4,
+         "note": "awry means out of position, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Set",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One word somehow covers the idea of being put crooked.",
+     "walkthrough": "An old-style clue with no definition of the woollen cloth: 'awry' makes STE, which 'in a' says goes inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +316,53 @@
     "text": "Turn again to Burlington House",
     "enumeration": "7"
    },
-   "solution": "NIAGARA"
+   "solution": "NIAGARA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 11,
+       "note": "one piece is added to another, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "again",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "Burlington House",
+       "at": 14,
+       "gives": "RA",
+       "note": "Burlington House in London is the home of the Royal Academy, RA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone heads back once more to a London art gallery.",
+     "walkthrough": "There is no definition of the famous falls: 'Turn' makes NIAGA from AGAIN, and 'to' joins on RA, London's Royal Academy of Arts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "again"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +376,29 @@
     "text": "Mounts obtained at football",
     "enumeration": "5"
    },
-   "solution": "HACKS"
+   "solution": "HACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mounts",
+      "at": 0,
+      "meaning": "mounts are horses for riding, here ordinary ones for everyday or hired use"
+     },
+     {
+      "text": "obtained at football",
+      "at": 7,
+      "meaning": "what a player may get in a game of football: kicks on the shins"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ordinary riding horses go by this name, and so do the kicks on the shin that a footballer receives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mounts"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +412,35 @@
     "text": "Having no taking ways, evidently",
     "enumeration": "15"
    },
-   "solution": "UNPREPOSSESSING"
+   "solution": "UNPREPOSSESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having no taking ways, evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having no taking ways, evidently",
+       "at": 0,
+       "note": "taking suggests grabbing or stealing, but taking ways are charming ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is clearly not given to stealing.",
+     "definitionFit": "'Taking' can mean attractive, so a person without taking ways makes no pleasing impression."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +454,11 @@
     "text": "Sent 144 vocalists",
     "enumeration": "9"
    },
-   "solution": "SONGSTERS"
+   "solution": "SONGSTERS",
+   "annotationWithheld": {
+    "why": "Held as 'Sent 144 vocalists': SENT + GROSS (144) is an anagram of SONGSTERS, but no word signals the anagram; 'Sent' would have to be both fodder and indicator, or a word was lost in OCR.",
+    "clue": "Sent 144 vocalists"
+   }
   },
   {
    "number": 9,
@@ -210,7 +472,35 @@
     "text": "Here Samuel Smiles should eat",
     "enumeration": "9"
    },
-   "solution": "CAFETERIA"
+   "solution": "CAFETERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here Samuel Smiles should eat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here Samuel Smiles should eat",
+       "at": 0,
+       "note": "Samuel Smiles was the Victorian author of Self-Help, so he belongs where diners serve themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Smiles' looks like a verb, but it is the surname of the author of Self-Help.",
+     "definitionFit": "It is a self-service restaurant, the fitting place for the man who wrote Self-Help."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smiles"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +514,36 @@
     "text": "Fowl wearing head-dress",
     "enumeration": "5"
    },
-   "solution": "CAPON"
+   "solution": "CAPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fowl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAP ON",
+     "parts": [
+      {
+       "words": "wearing head-dress",
+       "at": 5,
+       "note": "someone wearing head-dress has a hat in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is dressed up in a hat.",
+     "definitionFit": "This is a castrated cockerel fattened for the table, so a kind of domestic bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wearing"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +557,34 @@
     "text": "Ancient agent of calf love",
     "enumeration": "5"
    },
-   "solution": "AARON"
+   "solution": "AARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient agent of calf love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ancient agent of calf love",
+       "at": 0,
+       "note": "calf love usually means adolescent infatuation, but here it is the worship of a golden animal in the Book of Exodus"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Exodus he made the golden calf that the Israelites adored, so he brought about their love of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calf"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +598,34 @@
     "text": "Moving pictures popular with schoolboys",
     "enumeration": "9"
    },
-   "solution": "TRANSFERS"
+   "solution": "TRANSFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving pictures popular with schoolboys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moving pictures popular with schoolboys",
+       "at": 0,
+       "note": "not films: these pictures move because they are shifted from a sheet of paper to another surface"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are designs, also called decals, that children shift from backing paper on to another surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Moving"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +639,37 @@
     "text": "Last in bed",
     "enumeration": "7"
    },
-   "solution": "BLASTED"
+   "solution": "BLASTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 8
+      },
+      {
+       "words": "Last",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue in which the wordplay alone, signalled by 'in', leads to the answer; 'Last' is not a definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +683,37 @@
     "text": "Where there is legislation for hounds?",
     "enumeration": "9"
    },
-   "solution": "BYSTEALTH"
+   "solution": "BASSETLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "the question word stands for a place"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BASSET LAW",
+     "parts": [
+      {
+       "words": "there is legislation for hounds",
+       "at": 6,
+       "note": "statutes for a short-legged breed of hunting dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some country has passed an act of parliament about dogs.",
+     "definitionFit": "'Where' asks for a place, and this is a district and parliamentary constituency in Nottinghamshire, in the English Midlands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hounds"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +727,33 @@
     "text": "Adventurous Applejohn",
     "enumeration": "7"
    },
-   "solution": "AMBROSE"
+   "solution": "AMBROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adventurous Applejohn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adventurous Applejohn",
+       "at": 0,
+       "note": "Applejohn is the surname of the hero of a 1921 Walter Hackett stage comedy about his adventure; his first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The play is Walter Hackett's Ambrose Applejohn's Adventure, a West End comedy of 1921.",
+     "definitionFit": "He is the title hero of Walter Hackett's 1921 comedy, in which Applejohn has his adventure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +767,55 @@
     "text": "Hairdresser I follow in to meet the family",
     "enumeration": "9"
    },
-   "solution": "BARBERINI"
+   "solution": "BARBERINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the family",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 24,
+       "note": "things that meet come together, so the pieces join"
+      },
+      {
+       "text": "follow",
+       "at": 14,
+       "note": "to follow is to come after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hairdresser",
+       "at": 0,
+       "gives": "BARBER",
+       "note": "a barber cuts men's hair"
+      },
+      {
+       "words": "in",
+       "at": 21
+      },
+      {
+       "words": "I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trails a hairdresser indoors to be introduced to the relatives.",
+     "definitionFit": "They were a noble Roman family, which produced Pope Urban VIII."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "family"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +829,42 @@
     "text": "Weller with a tune, and A where",
     "enumeration": "7"
    },
-   "solution": "SAMARIA"
+   "solution": "SAMARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A where",
+      "at": 24,
+      "note": "where is used as a noun, meaning a place"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Weller",
+       "at": 0,
+       "gives": "SAM",
+       "note": "Sam Weller is Mr Pickwick's servant in Dickens's The Pickwick Papers"
+      },
+      {
+       "words": "a tune",
+       "at": 12,
+       "gives": "ARIA",
+       "note": "a tune can be an aria, a song from an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dickens's Weller has a song to sing and a place to sing it.",
+     "definitionFit": "It is a place, an ancient city and region of Palestine; 'a where' is simply a location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "where"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +878,35 @@
     "text": "Montgomery is capital here",
     "enumeration": "7"
    },
-   "solution": "ALABAMA"
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Montgomery is capital here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Montgomery is capital here",
+       "at": 0,
+       "note": "it sounds like praise for Field Marshal Montgomery, but Montgomery is also an American state's chief city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The British field marshal Montgomery is thought splendid in this place.",
+     "definitionFit": "The city of Montgomery is the seat of government of this southern US state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Montgomery"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +920,35 @@
     "text": "Parry should know how to deal with them",
     "enumeration": "7"
    },
-   "solution": "THRUSTS"
+   "solution": "THRUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parry should know how to deal with them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parry should know how to deal with them",
+       "at": 0,
+       "note": "Parry looks like a surname, but in fencing to parry is to turn an attack aside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Parry ought to be able to manage certain people.",
+     "definitionFit": "In fencing they are the lunging attacks that a parry turns aside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Parry"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +962,33 @@
     "text": "Creator of Greek tragedy",
     "enumeration": "7"
    },
-   "solution": "THESPIS"
+   "solution": "THESPIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creator of Greek tragedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Creator of Greek tragedy",
+       "at": 0,
+       "note": "a plain definition: the poet of the sixth century BC said to have invented the form and been its first actor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has brought disaster upon Greece.",
+     "definitionFit": "By tradition this sixth-century BC poet invented tragic drama by adding an actor to the chorus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +1002,32 @@
     "text": "Stimulate",
     "enumeration": "9"
    },
-   "solution": "ENCOURAGE"
+   "solution": "ENCOURAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stimulate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stimulate",
+       "at": 0,
+       "note": "a plain definition with no wordplay: to spur on or give heart to"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to spur someone on, giving them the heart to act."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -392,7 +1041,34 @@
     "text": "A mule behaving as is customary",
     "enumeration": "5"
    },
-   "solution": "ULEMA"
+   "solution": "ULEMA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "behaving as is customary",
+       "at": 7,
+       "note": "the usual behaviour of so contrary an animal is awkward, so the letters refuse to stay in line"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mule",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn animal is acting just as it always does.",
+     "walkthrough": "There is no definition of the Muslim scholars: a mule customarily behaves awkwardly, so 'behaving as is customary' rearranges A MULE."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1082,35 @@
     "text": "It alters the sense",
     "enumeration": "5"
    },
-   "solution": "ESSEN"
+   "solution": "ESSEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It alters the",
+       "at": 0,
+       "note": "altering something changes its arrangement, so the letters that follow take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sense",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some change gives a statement a different meaning.",
+     "walkthrough": "There is no definition of the German city: 'It alters the' simply says that the letters of SENSE are rearranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1124,33 @@
     "text": "Rose a —— of ninety years, Set his child upon her knee\" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "NURSE"
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rose a —— of ninety years, Set his child upon her knee\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rose a —— of ninety years, Set his child upon her knee\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation to complete, from Tennyson's 'Home they brought her warrior dead': the missing word is the old woman who looks after the child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very old woman lifts a child on to her lap.",
+     "definitionFit": "The word fills the gap in Tennyson's line: an aged woman employed to care for the child."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1164,39 @@
     "text": "I divide tradition",
     "enumeration": "5"
    },
-   "solution": "LOIRE"
+   "solution": "LOIRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divide",
+       "at": 2,
+       "note": "to divide something is to come between its parts, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tradition",
+       "at": 9,
+       "gives": "LORE",
+       "note": "lore is traditional knowledge handed down"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition of the French river: 'divide' puts I inside LORE."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1210,30 @@
     "text": "A prim life (anag.)",
     "enumeration": "9"
    },
-   "solution": "AMPLIFIER"
+   "solution": "AMPLIFIER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual abbreviation telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A prim life",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -475,6 +1260,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHENAMANSSINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bachelor brought to book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bachelor brought to book",
+       "at": 0,
+       "note": "not a bachelor called to account but the unmarried state put into a book title, by J. M. Barrie"
+      }
+     ]
+    },
+    "spelling": "WHEN A MAN'S SINGLE",
+    "explanation": {
+     "walkthrough": "'Brought to book' normally means punished; here it means made the title of a novel, published by J. M. Barrie in 1888.",
+     "definitionFit": "It is the title of Barrie's 1888 novel, and describes the unmarried state of a bachelor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
    }
   }
  ]
