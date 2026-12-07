@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-down": "EAGLES",
+   "2-down": "TROOPS",
+   "3-down": "ALWAYS",
+   "4-down": "ALLMODCONS",
+   "5-across": "TETHER",
+   "6-down": "ENDANGER",
+   "7-down": "HARRISON",
+   "8-down": "RESOLUTE",
+   "9-across": "GROWWILD",
+   "10-across": "ADORES",
+   "12-across": "ONEILL",
+   "13-down": "STATEDTIME",
+   "14-across": "ACTTHEGOAT",
+   "15-down": "SPOUTING",
+   "16-down": "ASSASSIN",
+   "17-down": "MINISTER",
+   "18-across": "PASSIONATE",
+   "19-down": "RIALTO",
+   "20-down": "STRIKE",
+   "21-down": "ADHERE",
+   "22-across": "URANIA",
+   "23-across": "ADMITTED",
+   "24-across": "INSETS",
+   "25-across": "HILLSIDE",
+   "26-across": "GENTRY",
+   "27-across": "VERONESE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "EXTRAPAY",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,6 +69,29 @@
    "length": 8,
    "clue": {
     "text": "Bonus to which every member of the film crowd is entitled?"
+   },
+   "solution": "EXTRAPAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bonus",
+      "at": 0,
+      "meaning": "money on top of the usual wages"
+     },
+     {
+      "text": "to which every member of the film crowd is entitled",
+      "at": 6,
+      "meaning": "wages due to someone hired for the crowd scenes of a film"
+     }
+    ],
+    "explanation": {
+     "surface": "Everyone in the cast's crowd scene deserves a reward on top of their wages.",
+     "definitionFit": "A bonus is money beyond normal wages; someone in a film's crowd scenes is called an extra, so the same words name that performer's wages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,7 +106,30 @@
     "text": "Keen-sighted predators that are well below par",
     "enumeration": "6"
    },
-   "solution": "EAGLES"
+   "solution": "EAGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen-sighted predators",
+      "at": 0,
+      "meaning": "large birds of prey, famous for sharp vision"
+     },
+     {
+      "text": "well below par",
+      "at": 32,
+      "meaning": "golf scores of two strokes under par for a hole"
+     }
+    ],
+    "explanation": {
+     "surface": "Sharp-eyed hunting animals are feeling rather poorly.",
+     "definitionFit": "These birds of prey have famously sharp eyes; in golf the name is given to holes played in two strokes under par."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "par"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,7 +143,60 @@
     "text": "Soldiers having nothing to jest about when climbing?",
     "enumeration": "6"
    },
-   "solution": "TROOPS"
+   "solution": "TROOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when climbing",
+       "at": 38,
+       "note": "climbing goes upwards, so in a down clue the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 32,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to jest",
+         "at": 24,
+         "gives": "SPORT",
+         "note": "to sport, in an older sense, is to jest or play"
+        },
+        {
+         "words": "nothing",
+         "at": 16,
+         "gives": "O",
+         "note": "O looks like a zero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Infantrymen struggling up a mountainside find little to laugh at.",
+     "walkthrough": "'about' puts O inside SPORT, making SPOORT, and 'when climbing' turns the whole thing upwards.",
+     "definitionFit": "Both are collective terms for members of an army."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -70,7 +210,48 @@
     "text": "Ever Capone's roundabout method",
     "enumeration": "6"
    },
-   "solution": "ALWAYS"
+   "solution": "ALWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "roundabout",
+       "at": 14,
+       "note": "read as round about, it says one piece encircles another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Capone's",
+       "at": 5,
+       "gives": "ALS",
+       "note": "the gangster Capone was Al, and the 's adds an S"
+      },
+      {
+       "words": "method",
+       "at": 25,
+       "gives": "WAY",
+       "note": "a way of doing something is a method"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Chicago gangster never did anything directly.",
+     "definitionFit": "Ever can mean at all times, as in 'ever hopeful'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "roundabout"
+    }
+   }
   },
   {
    "number": 4,
@@ -94,7 +275,34 @@
      }
     ]
    },
-   "solution": "ALLMODCONS"
+   "solution": "ALLMODCONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In short, everything an up-to date residence should have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In short, everything an up-to date residence should have",
+       "at": 0,
+       "note": "'In short' says the phrase is abbreviated, an estate agent's clipped wording for a home's up-to-the-minute fittings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sums up what a modern home needs.",
+     "definitionFit": "It is the shortened British estate agents' phrase for every modern convenience in a home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 5,
@@ -108,7 +316,34 @@
     "text": "Place restriction on the movement of stock",
     "enumeration": "6"
    },
-   "solution": "TETHER"
+   "solution": "TETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place restriction on the movement of stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place restriction on the movement of stock",
+       "at": 0,
+       "note": "the stock is livestock rather than goods or shares, and the restriction is a rope tied to a post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An authority limits the shipping of goods or trading of shares.",
+     "definitionFit": "Tying a grazing animal to a post with a rope limits how far it can wander."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 6,
@@ -122,7 +357,34 @@
     "text": "Bury the hatchet, though put in jeopardy?",
     "enumeration": "8"
    },
-   "solution": "ENDANGER"
+   "solution": "ENDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in jeopardy",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END ANGER",
+     "parts": [
+      {
+       "words": "Bury the hatchet",
+       "at": 0,
+       "note": "to make peace is to bring hostile feeling to a stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make peace with an enemy despite having been put at risk.",
+     "definitionFit": "To put someone in jeopardy is to expose them to peril."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -136,7 +398,41 @@
     "text": "English philosopher sporting his tweed jacket?",
     "enumeration": "8"
    },
-   "solution": "HARRISON"
+   "solution": "HARRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "his tweed jacket",
+       "at": 29,
+       "gives": "HARRIS",
+       "note": "Harris is the famous tweed woven in the Outer Hebrides of Scotland, so a jacket of it may go by that name"
+      },
+      {
+       "words": "sporting",
+       "at": 20,
+       "gives": "ON",
+       "note": "sporting a garment is wearing it, having it on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British thinker is showing off a country coat.",
+     "definitionFit": "Frederic was a Victorian thinker who led the Positivist movement in England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -150,7 +446,39 @@
     "text": "Reels out reform with determination",
     "enumeration": "8"
    },
-   "solution": "RESOLUTE"
+   "solution": "RESOLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with determination",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 10,
+       "note": "to re-form is to form again, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reels out",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker firmly rattles off plans for change.",
+     "definitionFit": "Someone with determination is firm of purpose and unwavering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +498,29 @@
      }
     ]
    },
-   "solution": "GROWWILD"
+   "solution": "GROWWILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get infuriated",
+      "at": 0,
+      "meaning": "become furious and lose all control"
+     },
+     {
+      "text": "explaining what the flowers of the fields do",
+      "at": 15,
+      "meaning": "spring up in nature without any gardener's help"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody loses their temper while giving a botany lesson.",
+     "definitionFit": "To become furious is to turn wild with anger; meadow flowers also come up without being cultivated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +534,41 @@
     "text": "Is very fond of present-day crude metals?",
     "enumeration": "6"
    },
-   "solution": "ADORES"
+   "solution": "ADORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is very fond of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "present-day",
+       "at": 16,
+       "gives": "AD",
+       "note": "AD, anno Domini, labels the years of the present era"
+      },
+      {
+       "words": "crude metals",
+       "at": 28,
+       "gives": "ORES",
+       "note": "ores are the raw rocks that metals are extracted from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a great liking for the raw metals of today.",
+     "definitionFit": "To be very fond of someone is to love them deeply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "present-day"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,6 +580,11 @@
    "length": 8,
    "clue": {
     "text": "A container that's quite free of charge"
+   },
+   "solution": "EMPTYBOX",
+   "annotationWithheld": {
+    "why": "A container that's quite free of charge: the answer is a guess. The crossings E?P?Y?O? leave EMPTY BOX and EMPTY POT both fitting, and nothing in the clue chooses between them.",
+    "clue": "A container that's quite free of charge"
    }
   },
   {
@@ -210,7 +599,42 @@
     "text": "A singularly unwell American playwright?",
     "enumeration": "6"
    },
-   "solution": "ONEILL"
+   "solution": "ONEILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American playwright",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A singularly",
+       "at": 0,
+       "gives": "ONE",
+       "note": "a single item is one"
+      },
+      {
+       "words": "unwell",
+       "at": 13,
+       "gives": "ILL",
+       "note": "ill is the everyday word for unwell"
+      }
+     ]
+    },
+    "spelling": "O'NEILL",
+    "explanation": {
+     "surface": "A dramatist from the United States is feeling uniquely poorly.",
+     "definitionFit": "Eugene O'Neill wrote Long Day's Journey into Night and won the Nobel Prize for drama."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "singularly"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +654,33 @@
      }
     ]
    },
-   "solution": "STATEDTIME"
+   "solution": "STATEDTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stipulated when the appointment should have taken place?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stipulated when the appointment should have taken place?",
+       "at": 0,
+       "note": "'when' works as a noun, the hour or date that had been laid down for a meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone specified the date on which a meeting ought to have happened.",
+     "definitionFit": "It is the hour or date that was specified in advance for a meeting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +704,35 @@
      }
     ]
    },
-   "solution": "ACTTHEGOAT"
+   "solution": "ACTTHEGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolishly take Billy's part?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foolishly take Billy's part?",
+       "at": 0,
+       "note": "Billy is the bearded farm animal, and taking a part is performing a role, which as an idiom means playing the fool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody unwisely sides with Billy in a quarrel.",
+     "definitionFit": "The idiom means to behave in a silly way; a billy is a male of the animal named in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Billy's"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +746,29 @@
     "text": "Making a declamatory speech below a sloping roof, perhaps",
     "enumeration": "8"
    },
-   "solution": "SPOUTING"
+   "solution": "SPOUTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making a declamatory speech",
+      "at": 0,
+      "meaning": "holding forth loudly and at length"
+     },
+     {
+      "text": "below a sloping roof, perhaps",
+      "at": 28,
+      "meaning": "the gutters and pipes fixed under the eaves to carry off rainwater"
+     }
+    ],
+    "explanation": {
+     "surface": "An orator holds forth from under the eaves.",
+     "definitionFit": "It means holding forth in a pompous way, and is also a name for the rainwater pipes and gutters under a roof."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +782,57 @@
     "text": "He treacherously puts paid to a couple of fools in the finish",
     "enumeration": "8"
    },
-   "solution": "ASSASSIN"
+   "solution": "ASSASSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He treacherously puts paid to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "the finish",
+       "at": 51,
+       "note": "the finish is the end, so this last piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "a couple of",
+         "at": 30,
+         "note": "a couple is two, so what follows is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fools",
+         "at": 42,
+         "gives": "ASS",
+         "note": "an ass is a fool"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 48
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traitor does away with two idiots in the end.",
+     "definitionFit": "He is a killer who murders by surprise, often for money or a cause."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +846,29 @@
     "text": "Government VIP who has a speaking engagement on sundays",
     "enumeration": "8"
    },
-   "solution": "MINISTER"
+   "solution": "MINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Government VIP",
+      "at": 0,
+      "meaning": "a politician in charge of a department of state"
+     },
+     {
+      "text": "who has a speaking engagement on sundays",
+      "at": 15,
+      "meaning": "a member of the clergy who preaches a weekly sermon"
+     }
+    ],
+    "explanation": {
+     "surface": "An important politician gives a talk every weekend.",
+     "definitionFit": "The title belongs to a politician heading a department, and to a member of the clergy who preaches at Sunday services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +882,44 @@
     "text": "Fervid construction of piano seats, maybe",
     "enumeration": "10"
    },
-   "solution": "PASSIONATE"
+   "solution": "PASSIONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fervid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "construction of",
+       "at": 7,
+       "note": "constructing is building, so the letters are put together in a new order"
+      },
+      {
+       "text": "maybe",
+       "at": 36,
+       "note": "maybe suggests one possible arrangement among several"
+      }
+     ],
+     "parts": [
+      {
+       "words": "piano seats",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman is feverishly building stools for pianists.",
+     "definitionFit": "Both describe burning with intense feeling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +933,34 @@
     "text": "Venice's busiest pedestrian crossing",
     "enumeration": "6"
    },
-   "solution": "RIALTO"
+   "solution": "RIALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venice's busiest pedestrian crossing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Venice's busiest pedestrian crossing",
+       "at": 0,
+       "note": "in a city of canals, people on foot cross water rather than a road, so this is a famous bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A striped road crossing in Venice is crowded with walkers.",
+     "definitionFit": "It is the famous bridge over Venice's Grand Canal, used on foot and always crowded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "crossing"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +974,29 @@
     "text": "Come up against industrial trouble",
     "enumeration": "6"
    },
-   "solution": "STRIKE"
+   "solution": "STRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come up against",
+      "at": 0,
+      "meaning": "hit or run into something"
+     },
+     {
+      "text": "industrial trouble",
+      "at": 16,
+      "meaning": "workers refusing to work as a protest"
+     }
+    ],
+    "explanation": {
+     "surface": "A company runs into unrest among its workers.",
+     "definitionFit": "To come up against something is to hit it; trouble in industry is often a stoppage by the workforce."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -352,7 +1010,66 @@
     "text": "He breaks a bent red stick",
     "enumeration": "6"
    },
-   "solution": "ADHERE"
+   "solution": "ADHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stick",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaks",
+       "at": 3,
+       "note": "to break something is to split it, so one piece opens up another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "bent",
+           "at": 12,
+           "note": "bent means out of shape, so the letters are twisted into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "red",
+           "at": 17
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "He",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man snaps a crooked crimson rod.",
+     "walkthrough": "'bent' rearranges RED as DRE, which follows A; 'breaks' then puts HE inside ADRE. The stick is a verb.",
+     "definitionFit": "Both are verbs for holding fast to a surface, as glue does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1083,57 @@
     "text": "Swiss canton holding an article for muse",
     "enumeration": "6"
    },
-   "solution": "URANIA"
+   "solution": "URANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muse",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 13,
+         "note": "to hold something is to have it within, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Swiss canton",
+         "at": 0,
+         "gives": "URI",
+         "note": "Uri is a canton in central Switzerland"
+        },
+        {
+         "words": "an",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 24,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A district of Switzerland keeps an object to inspire an artist.",
+     "definitionFit": "In Greek myth she is the one of the nine sister goddesses who presides over astronomy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 23,
@@ -380,7 +1147,39 @@
     "text": "Didn't deny dad met it in a devious way",
     "enumeration": "8"
    },
-   "solution": "ADMITTED"
+   "solution": "ADMITTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Didn't deny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a devious way",
+       "at": 23,
+       "note": "devious means winding or not straightforward, so the letters take a twisted course"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dad met it",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody confessed that their father had faced the matter slyly.",
+     "definitionFit": "A person who did not deny a thing confessed or accepted that it was true."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -394,7 +1193,34 @@
     "text": "Groups of extra-small pictures?",
     "enumeration": "6"
    },
-   "solution": "INSETS"
+   "solution": "INSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Groups of extra-small pictures?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Groups of extra-small pictures?",
+       "at": 0,
+       "note": "extra and small are two separate ideas: additional little pictures placed within the borders of bigger ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collection of tiny miniatures is on show.",
+     "definitionFit": "They are small additional pictures or maps printed within the frame of a larger one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extra-small"
+    }
+   }
   },
   {
    "number": 25,
@@ -408,7 +1234,49 @@
     "text": "It is naturally inclined to keep out of sight when troubles intervene",
     "enumeration": "8"
    },
-   "solution": "HILLSIDE"
+   "solution": "HILLSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is naturally inclined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "intervene",
+       "at": 60,
+       "note": "to intervene is to come between, so one piece stands in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to keep out of sight",
+       "at": 25,
+       "gives": "HIDE",
+       "note": "to hide is to keep out of sight"
+      },
+      {
+       "words": "troubles",
+       "at": 51,
+       "gives": "ILLS",
+       "note": "ills are troubles or misfortunes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid creature's instinct is to lie low whenever difficulties arise.",
+     "definitionFit": "It is sloping ground formed by nature, so the inclination is a gradient."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inclined"
+    }
+   }
   },
   {
    "number": 26,
@@ -422,7 +1290,41 @@
     "text": "Low-down attempt to define upper-class people",
     "enumeration": "6"
    },
-   "solution": "GENTRY"
+   "solution": "GENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upper-class people",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Low-down",
+       "at": 0,
+       "gives": "GEN",
+       "note": "gen is British slang for information, the low-down"
+      },
+      {
+       "words": "attempt",
+       "at": 9,
+       "gives": "TRY",
+       "note": "to make an attempt is to try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a shabby effort to say who counts as posh.",
+     "definitionFit": "The word covers people of good birth and high social standing, ranking just below the nobility."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Low-down"
+    }
+   }
   },
   {
    "number": 27,
@@ -436,7 +1338,45 @@
     "text": "Italian artist, one steeped in poetry",
     "enumeration": "8"
    },
-   "solution": "VERONESE"
+   "solution": "VERONESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "steeped in",
+       "at": 20,
+       "note": "steeped means soaked in something, so one piece is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poetry",
+       "at": 31,
+       "gives": "VERSE",
+       "note": "verse is another name for poetry"
+      },
+      {
+       "words": "one",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter from Italy is deeply versed in poems.",
+     "definitionFit": "Paolo, a Renaissance painter of Venice, was known by this name, from his birthplace Verona."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
