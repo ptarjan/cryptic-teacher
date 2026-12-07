@@ -154,7 +154,8 @@ EXAMPLE_MARKERS = frozenset("perhaps|say|maybe|for example|for instance|for one|
 #: Round 18: "originally", "primarily", "firstly" read as "initially" does (UPRIGHTS, WASTED: A primarily B = A first).
 #: Round 23: "at the outset" reads as "initially" (SPECIFY: spice* + outer, "at the outset"), "introducing" as "then"
 #: (TOPSYTURVY: A introducing B = A then B); the charade rule below still holds.
-POSITION_INDICATORS = frozenset("initially|originally|primarily|firstly|at the outset|introducing|covers|covering|covered by|to cover".split("|"))
+#: "to start with" likewise, when it moves a piece to the front (TOFFEE-NOSED: "smelled sweet to start with").
+POSITION_INDICATORS = frozenset("initially|originally|primarily|firstly|at the outset|to start with|introducing|covers|covering|covered by|to cover".split("|"))
 
 
 #: An inner container whose indicator says its piece goes in apart from the other
@@ -716,11 +717,15 @@ def _positional_charade(node, key):
     """Whether a POSITION_INDICATORS word on charade `node` plausibly says order. Not when a
     selection op among its pieces has no indicator of its own (quiptic-170 1a ADAMANT
     first(talk): the word belongs to that op), nor "initially" over a run of one-letter pieces
-    (cryptic-29255 SCAM: it picks the initials), nor a cover word beside a container or outer
+    (cryptic-29255 SCAM: it picks the initials), nor "to start with" on pieces already in the clue's
+    order (it moves nothing), nor a cover word beside a container or outer
     op (cryptic-29703 HIJACK: "covering" is the container's), or an outer op with no indicator of its own."""
     parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     if any(p.get("op") in wordplay.SELECT and not p.get("indicators") for p in parts):
         return False
+    if key == "to start with":
+        starts = [min((x["at"] for x in _walk(p) if isinstance(x.get("at"), int)), default=p.get("at")) for p in parts]
+        return None in starts or starts != sorted(starts)
     if key in ("initially", "originally", "primarily", "firstly", "at the outset"):
         return not (len(parts) >= 3 and all("op" not in p and len(wordplay.letters(p.get("gives"))) == 1 for p in parts))
     # an outer piece that carries its own indicator ("limits of zone", ZEROS) is no sign the cover word is its own

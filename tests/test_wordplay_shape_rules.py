@@ -468,6 +468,12 @@ for w, g in (("kosher", "K"), ("Little", "L"), ("quality", "Q")):
 check("perhaps on a charade of plain leaves marks an example, not misplaced", 0, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "perhaps"}], "parts": [
         {"words": "commercial vehicle", "gives": "VAN"}, {"words": "Person keeping eye on", "gives": "GUARD"}]}))
+_sweet = {"words": "sweet", "at": 26, "gives": "TOFFEE"}
+_smelled = {"words": "smelled", "at": 18, "gives": "NOSED"}
+check("to start with moving a piece to the front is not misplaced (TOFFEE-NOSED)", 0, v.misplaced_indicators(
+    {"op": "charade", "indicators": [{"text": "to start with"}], "parts": [_sweet, _smelled]}))
+check("to start with on pieces already in clue order is misplaced", 1, v.misplaced_indicators(
+    {"op": "charade", "indicators": [{"text": "to start with"}], "parts": [_smelled, _sweet]}))
 check("in the end on a charade is an ordering word, not misplaced", 0, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "in the end"}], "parts": [
         {"words": "without", "gives": "SINE"}, {"words": "Weak", "gives": "W"}]}))
