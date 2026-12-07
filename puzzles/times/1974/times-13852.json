@@ -15,8 +15,63 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "1-across": "LOVELACE",
+   "1-down": "LOWELL",
+   "2-down": "VOLUME",
+   "3-down": "LIGHTSHIP",
+   "4-down": "COMMONMARKET",
+   "5-across": "MAROON",
+   "6-down": "AXIOM",
+   "7-down": "ORGANIST",
+   "8-down": "NONESUCH",
+   "9-across": "WALLGAME",
+   "10-across": "PIDGIN",
+   "12-across": "LIMIT",
+   "13-across": "OINTMENTS",
+   "14-across": "CHAMBERMUSIC",
+   "18-across": "PERSPIRATION",
+   "21-across": "SWEETMEAT",
+   "22-down": "TAMIL",
+   "24-across": "RHEIMS",
+   "26-across": "ENSILE",
+   "27-across": "ASBESTOS"
+  },
+  "looked": {
+   "11-down": {
+    "answer": "INVESTITURES",
+    "sure": 88,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "MOONSHINE",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "FREEZERS",
+    "sure": 92,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "STATES",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SPORT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +85,53 @@
     "text": "Cavalier poet gets no score, to Alec's discomfiture",
     "enumeration": "8"
    },
-   "solution": "LOVELACE"
+   "solution": "LOVELACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cavalier poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no score",
+       "at": 19,
+       "gives": "LOVE",
+       "note": "love is a score of nil in tennis"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "discomfiture",
+         "at": 39,
+         "note": "someone in discomfiture is upset and unsettled, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alec's",
+         "at": 32,
+         "gives": "ALEC",
+         "note": "the name is the material to work on"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Royalist writer fails to score, which embarrasses Alec.",
+     "definitionFit": "Richard Lovelace wrote verse for the Royalist side in the English Civil War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 1,
@@ -41,10 +142,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "James Russell may see fit Lo be a writer",
+    "text": "James Russell may see fit to be a writer",
     "enumeration": "6"
    },
-   "solution": "LOWELL"
+   "solution": "LOWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "James Russell",
+      "at": 0
+     },
+     {
+      "text": "to be a writer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "see",
+       "at": 18,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      },
+      {
+       "words": "fit",
+       "at": 22,
+       "gives": "WELL",
+       "note": "someone fit is well, in good health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called James Russell might decide to take up writing.",
+     "walkthrough": "'James Russell' looks like a full name, but the surname is missing: it is what you enter.",
+     "definitionFit": "James Russell Lowell was a nineteenth-century American poet and critic."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +198,29 @@
     "text": "It's bound to be booked to capacity",
     "enumeration": "6"
    },
-   "solution": "VOLUME"
+   "solution": "VOLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's bound to be booked",
+      "at": 0,
+      "meaning": "it has a binding, as pages do"
+     },
+     {
+      "text": "capacity",
+      "at": 27,
+      "meaning": "the amount that something holds"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a bound book, and also the amount of space something holds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +234,37 @@
     "text": "Empty vessel at danger point",
     "enumeration": "9"
    },
-   "solution": "LIGHTSHIP"
+   "solution": "LIGHTSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Empty vessel at danger point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LIGHT SHIP",
+     "parts": [
+      {
+       "words": "Empty vessel",
+       "at": 0,
+       "note": "a boat with no cargo weighs little"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A drained container has reached a critical level.",
+     "walkthrough": "The vessel serves twice: unladen, it is not heavy; and the whole clue places it where there is danger.",
+     "definitionFit": "A moored boat carrying a beacon, stationed to warn sailors off rocks or sandbanks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +284,43 @@
      }
     ]
    },
-   "solution": "COMMONMARKET"
+   "solution": "COMMONMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continental trade-group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "land at Wimbledon",
+       "at": 36,
+       "gives": "COMMON",
+       "note": "Wimbledon Common is a large public heath in south-west London"
+      },
+      {
+       "words": "selling off",
+       "at": 24,
+       "gives": "MARKET",
+       "note": "to market something is to sell it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A European business is disposing of property in south-west London.",
+     "walkthrough": "Wimbledon suggests tennis, but the land is a public heath in London, Wimbledon Common.",
+     "definitionFit": "The popular name of the European Economic Community, the trading bloc that became the EU."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wimbledon"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +334,33 @@
     "text": "Isolate colour as warning",
     "enumeration": "6"
    },
-   "solution": "MAROON"
+   "solution": "MAROON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isolate",
+      "at": 0,
+      "meaning": "to strand someone, as on a desert island"
+     },
+     {
+      "text": "colour",
+      "at": 8,
+      "meaning": "a dark brownish red"
+     },
+     {
+      "text": "warning",
+      "at": 18,
+      "meaning": "a loud firework let off as an alarm, for instance to call out a lifeboat crew"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To strand someone, a brownish red, and a firework let off as a distress or alarm signal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +374,53 @@
     "text": "Island has a cross to bear, it's obvious",
     "enumeration": "5"
    },
-   "solution": "AXIOM"
+   "solution": "AXIOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's obvious",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to bear",
+       "at": 19,
+       "note": "to bear is to carry, so in this down entry one part holds others above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      },
+      {
+       "words": "cross",
+       "at": 13,
+       "gives": "X",
+       "note": "an X is a cross in shape"
+      },
+      {
+       "words": "Island",
+       "at": 0,
+       "gives": "IOM",
+       "note": "IOM is short for the Isle of Man, in the Irish Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of an island are plainly suffering some burden.",
+     "definitionFit": "A statement so self-evident that it needs no proof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +434,41 @@
     "text": "Player gets an awful roasting",
     "enumeration": "8"
    },
-   "solution": "ORGANIST"
+   "solution": "ORGANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awful",
+       "at": 15,
+       "note": "awful means very bad, so letters are in a bad order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roasting",
+       "at": 21,
+       "note": "the word is the material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman is given a terrible telling-off.",
+     "definitionFit": "A musician who performs on a church instrument with pipes, for example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Player"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +482,29 @@
     "text": "Lucerne's unique item",
     "enumeration": "8"
    },
-   "solution": "NONESUCH"
+   "solution": "NONESUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lucerne",
+      "at": 0,
+      "meaning": "a clover-like fodder plant, the kind also called medick"
+     },
+     {
+      "text": "unique item",
+      "at": 10,
+      "meaning": "a thing with no equal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a name for a fodder plant of the lucerne family, and for a thing without equal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lucerne"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +524,41 @@
      }
     ]
    },
-   "solution": "WALLGAME"
+   "solution": "WALLGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sport at school",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make enclosure for",
+       "at": 0,
+       "gives": "WALL",
+       "note": "to wall something in is to put an enclosure round it"
+      },
+      {
+       "words": "pheasants perhaps",
+       "at": 19,
+       "gives": "GAME",
+       "note": "pheasants are an example of game birds, shot for sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are told to build a pen for birds as a school pastime.",
+     "definitionFit": "A muddy form of football played alongside a brick barrier at Eton, the English public school."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sport"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +572,35 @@
     "text": "Business talk in the east ends, with a drink",
     "enumeration": "6"
    },
-   "solution": "PIDGIN"
+   "solution": "PIDGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Business talk in the east ends, with a drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Business talk in the east ends, with a drink",
+       "at": 0,
+       "note": "a trading language once used with merchants in China, whose name ends with the letters of a spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade meeting in Asia finishes over a glass of something.",
+     "walkthrough": "'Business talk in the east' is the definition; 'ends, with a drink' only tells you that the word finishes in GIN.",
+     "definitionFit": "A simplified trading language that grew up on the China coast, its name probably a Chinese pronunciation of 'business'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,6 +613,36 @@
    "clue": {
     "text": "Formal meetings for the issue of orders, etc",
     "enumeration": "12"
+   },
+   "solution": "INVESTITURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formal meetings for the issue of orders, etc",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Formal meetings for the issue of orders, etc",
+       "at": 0,
+       "note": "these orders are honours, such as the Order of the British Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers gather to be given their commands.",
+     "walkthrough": "'Orders' looks like commands, but they are honours: the OBE is the Order of the British Empire.",
+     "definitionFit": "Ceremonies at which the monarch hands out knighthoods, medals and other honours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
    }
   },
   {
@@ -209,7 +657,28 @@
     "text": "A boundary ? That's the last straw",
     "enumeration": "5"
    },
-   "solution": "LIMIT"
+   "solution": "LIMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A boundary",
+      "at": 0,
+      "meaning": "the edge beyond which you cannot go"
+     },
+     {
+      "text": "That's the last straw",
+      "at": 13,
+      "meaning": "what an exasperated person says when pushed too far"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an edge or border, and 'that's the limit!' is a cry of having had enough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -223,7 +692,36 @@
     "text": "Unctuous applications for outside help",
     "enumeration": "9"
    },
-   "solution": "OINTMENTS"
+   "solution": "OINTMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unctuous applications for outside help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unctuous applications for outside help",
+       "at": 0,
+       "note": "unctuous literally means greasy, and these are applied to the outside of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sends smarmy letters begging strangers for aid.",
+     "walkthrough": "'Applications' looks like written requests, but these are rubbed on.",
+     "definitionFit": "Greasy preparations applied to the skin to heal it: help for the outside of the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "applications"
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +741,35 @@
      }
     ]
    },
-   "solution": "CHAMBERMUSIC"
+   "solution": "CHAMBERMUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainment for French deputies?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Entertainment for French deputies?",
+       "at": 0,
+       "note": "French deputies are members of the lower house of parliament, so think what that house is called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the French parliament are treated to a show.",
+     "definitionFit": "French MPs sat in the Chamber of Deputies, so a concert by a small group might suit them by name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "deputies"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,6 +782,30 @@
    "clue": {
     "text": "Drink off duty? Nonsense",
     "enumeration": "9"
+   },
+   "solution": "MOONSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink off duty?",
+      "at": 0,
+      "meaning": "spirits made or smuggled illegally, on which no tax is paid"
+     },
+     {
+      "text": "Nonsense",
+      "at": 16,
+      "meaning": "foolish talk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is illicit liquor that escapes excise duty, and also foolish talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "duty"
+    }
    }
   },
   {
@@ -267,7 +817,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "How, for example, an acorn grows-with wrong result!",
+    "text": "How, for example, an acorn grows — with wrong result!",
     "enumeration": "4,4",
     "separators": [
      {
@@ -275,6 +825,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UPASTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrong result",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UP AS TREE",
+     "parts": [
+      {
+       "words": "How, for example, an acorn grows",
+       "at": 0,
+       "note": "it shoots skywards and becomes a trunk with branches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An acorn develops, but something goes amiss.",
+     "walkthrough": "An acorn should give an oak; read as one name, the phrase gives a different and poisonous species, hence 'wrong result'.",
+     "definitionFit": "An acorn becomes an oak, so this poisonous Javanese species would be the wrong thing to get."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -288,6 +868,36 @@
    "clue": {
     "text": "The causes of hard water in kitchens?",
     "enumeration": "8"
+   },
+   "solution": "FREEZERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The causes of hard water in kitchens?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The causes of hard water in kitchens?",
+       "at": 0,
+       "note": "this hard water is solid rather than full of minerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder wonders why the taps are furring up with limescale.",
+     "walkthrough": "Hard water is usually full of minerals; here it is ice.",
+     "definitionFit": "Kitchen appliances that turn water into ice, which is hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -302,7 +912,36 @@
     "text": "Output of sweaters worked up by strenuous effort",
     "enumeration": "12"
    },
-   "solution": "PERSPIRATION"
+   "solution": "PERSPIRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Output of sweaters worked up by strenuous effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Output of sweaters worked up by strenuous effort",
+       "at": 0,
+       "note": "these sweaters are hot people, not knitted garments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Knitters toil to turn out a batch of woollen jumpers.",
+     "walkthrough": "'Sweaters' suggests knitwear; here they are people who are sweating.",
+     "definitionFit": "Moisture produced on the skin by people who exert themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweaters"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,6 +960,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GOCART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a push-chair",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Top general",
+       "at": 0,
+       "gives": "GOC",
+       "note": "GOC stands for General Officer Commanding"
+      },
+      {
+       "words": "skill",
+       "at": 16,
+       "gives": "ART",
+       "note": "an art is a skill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior army commander is good at wheeling a toddler about.",
+     "definitionFit": "An older name for a light wheeled seat in which a small child is taken out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -334,6 +1008,34 @@
    "clue": {
     "text": "Lays down conditions in America",
     "enumeration": "6"
+   },
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lays down",
+      "at": 0,
+      "meaning": "declares or specifies formally"
+     },
+     {
+      "text": "conditions",
+      "at": 10,
+      "meaning": "the ways things are, as in of mind or of repair"
+     },
+     {
+      "text": "America",
+      "at": 24,
+      "meaning": "the United part of the country's name is often dropped"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To lay down is to declare, conditions are situations, and 'the States' is a familiar name for the USA."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "conditions"
+    }
    }
   },
   {
@@ -348,7 +1050,37 @@
     "text": "Confectioner's contribution to disorderly meal?",
     "enumeration": "9"
    },
-   "solution": "SWEETMEAT"
+   "solution": "SWEETMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confectioner's contribution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SWEET MEAT",
+     "parts": [
+      {
+       "words": "disorderly meal",
+       "at": 31,
+       "note": "the courses come in the wrong order, with the pudding served before the main dish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sugary treat is thrown into a chaotic dinner.",
+     "walkthrough": "In Britain the 'sweet' is the dessert course, so having it before the meat puts the meal out of order.",
+     "definitionFit": "An old word for a piece of candy, which is what a confectioner makes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disorderly"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +1094,40 @@
     "text": "Indian got a million in this",
     "enumeration": "5"
    },
-   "solution": "TAMIL"
+   "solution": "TAMIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in this",
+       "at": 21,
+       "note": "in this says to look inside a stretch of the clue's own text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "got a million",
+       "at": 7,
+       "note": "the run of letters crosses these words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from India made a fortune out of something.",
+     "definitionFit": "A member of a people of southern India and Sri Lanka."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -375,6 +1140,36 @@
    "clue": {
     "text": "Engage in shady activities with Amaryllis",
     "enumeration": "5"
+   },
+   "solution": "SPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engage in shady activities with Amaryllis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Engage in shady activities with Amaryllis",
+       "at": 0,
+       "note": "a quotation from Milton's Lycidas, in which the shepherdess Amaryllis is dallied with in the shade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets mixed up in crooked dealings with a person called Amaryllis.",
+     "walkthrough": "'Shady' looks like dishonest, but it means out of the sun: Milton's line in Lycidas is 'To sport with Amaryllis in the shade'.",
+     "definitionFit": "Milton's Lycidas uses the verb for frolicking with Amaryllis 'in the shade'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shady"
+    }
    }
   },
   {
@@ -389,7 +1184,57 @@
     "text": "City ruins her one manuscript",
     "enumeration": "6"
    },
-   "solution": "RHEIMS"
+   "solution": "RHEIMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruins",
+         "at": 5,
+         "note": "to ruin something is to wreck it, so letters are broken up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "her",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "manuscript",
+       "at": 19,
+       "gives": "MS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's only draft is spoilt by life in town.",
+     "definitionFit": "The English spelling of Reims, the cathedral town in north-east France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ruins"
+    }
+   }
   },
   {
    "number": 25,
@@ -402,6 +1247,40 @@
    "clue": {
     "text": "Man's work — is it a craft perhaps?",
     "enumeration": "8"
+   },
+   "solution": "ARTIFACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 27,
+       "note": "perhaps suggests another possibility, so letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it a craft",
+       "at": 16,
+       "note": "the three words are the material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a person's job counts as a skilled trade.",
+     "definitionFit": "An object made by human hands rather than by nature."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -416,7 +1295,36 @@
     "text": "Put in the Tower for feeding the animals?",
     "enumeration": "6"
    },
-   "solution": "ENSILE"
+   "solution": "ENSILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in the Tower for feeding the animals?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in the Tower for feeding the animals?",
+       "at": 0,
+       "note": "the tower is a farm one, where green fodder is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is locked up in the Tower of London for giving food to the animals.",
+     "walkthrough": "The capital T suggests the Tower of London, the old royal prison; the tower meant is a silo.",
+     "definitionFit": "To store green crops in a silo, a tall farm tower, as winter feed for livestock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tower"
+    }
+   }
   },
   {
    "number": 27,
@@ -430,7 +1338,59 @@
     "text": "Like The Good Queen about to produce non-inflammatory matter",
     "enumeration": "8"
    },
-   "solution": "ASBESTOS"
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "non-inflammatory matter",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like and as both make comparisons"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 20,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Good Queen",
+         "at": 5,
+         "gives": "BESS",
+         "note": "Good Queen Bess is a nickname of Elizabeth I"
+        },
+        {
+         "words": "to",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The monarch is on the point of publishing something that will upset nobody.",
+     "walkthrough": "'About to' looks like 'on the point of', but the two words do separate jobs. Good Queen Bess is a nickname of Elizabeth I.",
+     "definitionFit": "A fibrous mineral that will not catch fire, once widely used for fireproofing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   }
  ]
 }
