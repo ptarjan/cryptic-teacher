@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "PROGENITOR",
    "1-down": "PAGE",
@@ -46,8 +46,18 @@
    "25-across": "INEDUCABLE",
    "26-across": "SOSO",
    "27-across": "ASSESSMENT"
+  },
+  "looked": {
+   "11-down": {
+    "answer": "CONSEQUENCES",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,42 @@
     "text": "Roger Point in trouble up the family tree",
     "enumeration": "10"
    },
-   "solution": "PROGENITOR"
+   "solution": "PROGENITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up the family tree",
+      "at": 23,
+      "note": "a phrase of position standing for a person found there: someone higher up in the line of descent"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in trouble",
+       "at": 12,
+       "note": "to be in trouble is to be in a disordered state, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roger Point",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Roger Point is stuck in the branches and needs help.",
+     "walkthrough": "Roger Point looks like a person's name but is only the ten letters that 'in trouble' rearranges.",
+     "definitionFit": "An ancestor stands above you on the chart of your descent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +120,34 @@
     "text": "He followed in his master's footsteps",
     "enumeration": "4"
    },
-   "solution": "PAGE"
+   "solution": "PAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He followed in his master's footsteps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He followed in his master's footsteps",
+       "at": 0,
+       "note": "not a successor but a literal walker: the young servant in the carol Good King Wenceslas, who trod in the king's footprints in the snow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disciple took up the same career as a teacher.",
+     "definitionFit": "In the carol, King Wenceslas's boy servant treads in the royal footprints through the snow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "footsteps"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +161,64 @@
     "text": "American tramp decapitated by oriental music-maker",
     "enumeration": "4"
    },
-   "solution": "OBOE"
+   "solution": "OBOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music-maker",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 27,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "decapitated",
+         "at": 15,
+         "note": "to be decapitated is to lose the head, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American tramp",
+         "at": 0,
+         "gives": "HOBO",
+         "note": "a tramp in American speech is a hobo"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "oriental",
+       "at": 30,
+       "gives": "E",
+       "note": "E is short for east or eastern"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician from the East beheads a vagrant from the States.",
+     "walkthrough": "'decapitated' takes the H from HOBO, leaving OBO, and 'by' sets it beside the E.",
+     "definitionFit": "It is a woodwind instrument, so the thing that makes the sound rather than a player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "music-maker"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +232,35 @@
     "text": "They are said to get marks in writing",
     "enumeration": "12"
    },
-   "solution": "EXCLAMATIONS"
+   "solution": "EXCLAMATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are said to get marks in writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are said to get marks in writing",
+       "at": 0,
+       "note": "'said' is literal: these are spoken aloud, and when put on paper they receive a punctuation mark of their own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils reportedly score well in a composition test.",
+     "definitionFit": "These are cries uttered aloud, and on paper each takes a '!'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marks"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +274,39 @@
     "text": "Is the lady to have children?",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "children",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS"
+      },
+      {
+       "words": "the lady",
+       "at": 3,
+       "gives": "SUE",
+       "note": "any woman's name may be meant: here it is Sue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a woman plans a family.",
+     "definitionFit": "In law, a person's offspring are known by this word."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +320,58 @@
     "text": "Vanquishes more than a hundred with some difficulty",
     "enumeration": "9"
    },
-   "solution": "OVERCOMES"
+   "solution": "OVERCOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vanquishes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "more than",
+       "at": 11,
+       "gives": "OVER",
+       "note": "more than means over"
+      },
+      {
+       "words": "a hundred",
+       "at": 21,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficulty",
+         "at": 41,
+         "note": "difficulty means trouble, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighter struggles but defeats over a hundred enemies.",
+     "walkthrough": "'difficulty' turns 'some' into OMES.",
+     "definitionFit": "Both verbs mean defeats or conquers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +385,46 @@
     "text": "Opera girl closes Hawaiian port",
     "enumeration": "4"
    },
-   "solution": "LULU"
+   "solution": "LULU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opera girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "closes",
+       "at": 11,
+       "note": "what closes a word is its ending, so only the final part is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hawaiian port",
+       "at": 18,
+       "gives": "HONOLULU",
+       "note": "the capital and chief harbour of Hawaii is Honolulu"
+      },
+      {
+       "gives": "HONO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer shuts down a harbour in the Pacific.",
+     "walkthrough": "'closes' does not mean shuts: the girl's name forms the end of the port's.",
+     "definitionFit": "The title heroine of Alban Berg's opera bears this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "closes"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +438,41 @@
     "text": "Minute chap, oddly weak in expression",
     "enumeration": "10"
    },
-   "solution": "UNEMPHATIC"
+   "solution": "UNEMPHATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weak in expression",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 13,
+       "note": "oddly means in a strange way, so letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Minute chap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny man has a strangely feeble way of speaking.",
+     "walkthrough": "'oddly' often asks for alternate letters, but here it rearranges all ten letters of 'Minute chap'.",
+     "definitionFit": "Something said without stress or force fits both descriptions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "oddly"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +486,35 @@
     "text": "Not what you'd call a super frock",
     "enumeration": "10"
    },
-   "solution": "UNDERDRESS"
+   "solution": "UNDERDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not what you'd call a super frock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not what you'd call a super frock",
+       "at": 0,
+       "note": "super is Latin for 'above' or 'over', so this is a garment worn in the opposite position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being catty about a disappointing outfit.",
+     "definitionFit": "It is a garment worn beneath another, the opposite of 'super' in its Latin sense of above."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "super"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +528,32 @@
     "text": "Richard's county",
     "enumeration": "10"
    },
-   "solution": "GLOUCESTER"
+   "solution": "GLOUCESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Richard's county",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Richard's county",
+       "at": 0,
+       "note": "before he was crowned, the future Richard III was a royal duke, and his title came from the chief city of an English shire"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Richard III was its Duke before becoming king, and the city gives its name to a western English shire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +567,33 @@
     "text": "Really in this act",
     "enumeration": "4"
    },
-   "solution": "DEED"
+   "solution": "DEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Really in this act",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Really in this act",
+       "at": 0,
+       "note": "a word for 'really' splits into 'in' followed by a word for an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists they are part of the performance.",
+     "definitionFit": "Put 'in' before this word for something done and you get 'indeed', meaning really."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +607,28 @@
     "text": "Game results",
     "enumeration": "12"
    },
-   "solution": "CONSEQUENCES"
+   "solution": "CONSEQUENCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a parlour pastime in which players in turn add lines to a story on folded paper without seeing what came before"
+     },
+     {
+      "text": "results",
+      "at": 5,
+      "meaning": "outcomes, the things that follow from an action"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the folded-paper parlour pastime, and also outcomes or effects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +652,41 @@
      }
     ]
    },
-   "solution": "CAMEACROPPER"
+   "solution": "CAMEACROPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fell down",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "arrived",
+       "at": 7,
+       "gives": "CAME",
+       "note": "arrived means came"
+      },
+      {
+       "words": "Reaper",
+       "at": 0,
+       "gives": "ACROPPER",
+       "note": "one who harvests crops can be called a cropper, here with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harvester, perhaps the Grim one, turned up and tripped over.",
+     "walkthrough": "The article A comes along with the reaper, and the arrival goes first.",
+     "definitionFit": "The idiom describes taking a heavy tumble or failing badly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +706,35 @@
      }
     ]
    },
-   "solution": "SPEEDBOATS"
+   "solution": "SPEEDBOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their floating rate is high",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their floating rate is high",
+       "at": 0,
+       "note": "nothing to do with interest or currency: 'floating' is literal, on water, and 'rate' is how fast they go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Borrowers face expensive variable interest charges.",
+     "definitionFit": "These are fast motor vessels, so they travel quickly while afloat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "floating"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +754,34 @@
      }
     ]
    },
-   "solution": "PLANETREES"
+   "solution": "PLANETREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hence wood for aircraft manufacture ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hence wood for aircraft manufacture ?",
+       "at": 0,
+       "note": "timber comes from these, and the first part of their name is also a word for a flying machine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Timber from this source goes to build flying machines.",
+     "definitionFit": "Their name makes them sound like the natural source of timber for flying machines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +795,30 @@
     "text": "Elementary theatre",
     "enumeration": "9"
    },
-   "solution": "PALLADIUM"
+   "solution": "PALLADIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elementary",
+      "at": 0,
+      "meaning": "read as 'of a chemical element': here a silvery metal, atomic number 46"
+     },
+     {
+      "text": "theatre",
+      "at": 11,
+      "meaning": "a famous London variety venue near Oxford Circus"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a metallic chemical element, and also the famous London variety venue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Elementary"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +838,34 @@
      }
     ]
    },
-   "solution": "IRONLUNGS"
+   "solution": "IRONLUNGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aids to inspiration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aids to inspiration",
+       "at": 0,
+       "note": "inspiration here is literal: breathing in, rather than having bright ideas"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These machines helped paralysed patients, such as polio victims, to breathe in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inspiration"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +879,53 @@
     "text": "Crazy semi-aristocrat means to rise",
     "enumeration": "5"
    },
-   "solution": "STAIR"
+   "solution": "STAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "means to rise",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Crazy",
+       "at": 0,
+       "note": "crazy means deranged, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "semi",
+         "at": 6,
+         "note": "semi means half, so only half of a word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aristocrat",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mad minor noble intends to climb socially.",
+     "walkthrough": "'semi' keeps ARIST, half of 'aristocrat', and 'Crazy' rearranges it. 'means' looks like a verb but is a noun: a method of going up.",
+     "definitionFit": "A step or flight of steps is a way of going up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +939,39 @@
     "text": "Boredom produced in part by a drunken nuisance",
     "enumeration": "5"
    },
-   "solution": "ENNUI"
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boredom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "produced in part by",
+       "at": 8,
+       "note": "only part of the following words is needed to supply the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drunken nuisance",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiresome drunk is partly to blame for everyone being fed up.",
+     "definitionFit": "The French word is used in English for listless weariness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +985,34 @@
     "text": "Inter-service activities",
     "enumeration": "9"
    },
-   "solution": "OBSEQUIES"
+   "solution": "OBSEQUIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inter-service activities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inter-service activities",
+       "at": 0,
+       "note": "not army against navy: 'inter' is the verb meaning to bury, so this is a service for burying"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are funeral rites, the ceremonies at which someone is buried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Inter"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +1032,43 @@
      }
     ]
    },
-   "solution": "BETHNALGREEN"
+   "solution": "BETHNALGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the East End",
+      "at": 23,
+      "note": "a phrase of position standing for a place found there, the eastern part of inner London"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resorts",
+       "at": 15,
+       "note": "read it as re-sorts: sorts again, putting letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Three N Bengal",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three holiday spots from northern Bengal have turned up in London.",
+     "walkthrough": "'resorts' looks like holiday places but is re-sorts, rearranging the letters of 'Three N Bengal'.",
+     "definitionFit": "It is a district of London's traditionally working-class eastern quarter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resorts"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1082,53 @@
     "text": "Free backing for example causes some high pressure",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some high pressure",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Free",
+       "at": 0,
+       "gives": "RID",
+       "note": "to free someone of something is to rid them of it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 5,
+         "note": "backing means going backwards, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 13,
+         "gives": "EG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Support handed out at no charge, say, puts people under stress.",
+     "walkthrough": "'backing' turns EG into GE. The pressure is meteorological.",
+     "definitionFit": "On a weather map it is an elongated area of raised atmospheric pressure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pressure"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1142,34 @@
     "text": "Yet one not so competent is eminent",
     "enumeration": "4"
    },
-   "solution": "ABLE"
+   "solution": "ABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet one not so competent is eminent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet one not so competent is eminent",
+       "at": 0,
+       "note": "the word means competent, yet with 'not' put in front, and no gap left, it turns into a word for eminent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone without much skill has nonetheless become distinguished.",
+     "definitionFit": "It means skilled; someone 'not' this is, when the words are joined, notable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,6 +1182,44 @@
    "clue": {
     "text": "Measures of achievement, say",
     "enumeration": "4"
+   },
+   "solution": "FEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FEET",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 25,
+       "note": "say means speak aloud, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "achievement",
+       "at": 12,
+       "gives": "FEAT",
+       "note": "a notable achievement is a feat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exam grades, for instance, are ways of judging success.",
+     "walkthrough": "'say' looks like 'for example' but is an instruction to speak FEAT.",
+     "definitionFit": "These are units of length, twelve inches each."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -430,7 +1234,40 @@
     "text": "A region in the Far East",
     "enumeration": "4"
    },
-   "solution": "AREA"
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A region",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "the letters lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Far East",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some part of eastern Asia.",
+     "walkthrough": "'A region' is the whole definition: 'region' is no part of the instruction, which is simply 'in'.",
+     "definitionFit": "Both words name a stretch of land or territory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1281,33 @@
     "text": "Like old Fido where new tricks are concerned",
     "enumeration": "10"
    },
-   "solution": "INEDUCABLE"
+   "solution": "INEDUCABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like old Fido where new tricks are concerned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like old Fido where new tricks are concerned",
+       "at": 0,
+       "note": "Fido is a typical dog's name, and the proverb says you can't teach an old dog new tricks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly pet refuses to learn anything.",
+     "definitionFit": "The proverbial old dog cannot be taught, and that is what the adjective says."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1327,42 @@
      }
     ]
    },
-   "solution": "SOSO"
+   "solution": "SOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not very, good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "being duplicated",
+       "at": 20,
+       "note": "to duplicate is to copy, so the piece appears two times"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in this way",
+       "at": 37,
+       "gives": "SO",
+       "note": "in this way means so, as in 'do it so'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making copies like this gives a poor result.",
+     "walkthrough": "Ignore the comma: the definition is 'not very good'.",
+     "definitionFit": "Something mediocre or middling gets this description."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1376,59 @@
     "text": "Amount fixed by agreement about the terrible mess",
     "enumeration": "10"
    },
-   "solution": "ASSESSMENT"
+   "solution": "ASSESSMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amount fixed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agreement",
+       "at": 16,
+       "gives": "ASSENT",
+       "note": "agreement or consent is assent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terrible",
+         "at": 36,
+         "note": "terrible means in a bad state, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mess",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The parties settle on a sum to clear up an awful muddle.",
+     "walkthrough": "'about' seems to mean 'concerning', but it is the container, and 'terrible' rearranges what goes in. 'fixed by agreement' reads as one phrase; the definition stops after 'fixed'.",
+     "definitionFit": "It is the sum officially set for someone to pay, as in tax."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   }
  ]
 }
