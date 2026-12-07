@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 24-across",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "2-down": "BOBTAIL",
    "3-down": "RUMPUS",
@@ -48,8 +48,23 @@
    "28-across": "TIGER",
    "29-down": "RES",
    "30-across": "SWITCHBOARDS"
+  },
+  "looked": {
+   "20-across": {
+    "answer": "DRUM",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "GLORIANA",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,6 +77,42 @@
    "clue": {
     "text": "Do ruined bats get put down?",
     "enumeration": "12"
+   },
+   "solution": "SUBORDINATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put down",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 15,
+       "note": "to get is to become or turn into, so the letters turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do ruined bats",
+       "at": 0,
+       "note": "these twelve letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether wrecked old cricket bats are humanely destroyed.",
+     "walkthrough": "'ruined' wants to be the anagram signal, but its letters are needed in the mix; 'get' is the signal.",
+     "definitionFit": "Someone placed in a lower rank, beneath another, has been put down in importance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ruined"
+    }
    }
   },
   {
@@ -76,10 +127,38 @@
     "text": "They suggest money on the land",
     "enumeration": "6"
    },
+   "solution": "SHA",
    "group": [
     "1-down",
     "29-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They suggest money on the land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They suggest money on the land",
+       "at": 0,
+       "note": "one word serves both for stakes in a company and for the cutting blades of ploughs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people propose investing in farmland.",
+     "definitionFit": "Shares on the stock market are money, and the shares of a plough are the blades that cut the land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +172,32 @@
     "text": "Shilling queue",
     "enumeration": "7"
    },
-   "solution": "BOBTAIL"
+   "solution": "BOBTAIL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shilling",
+       "at": 0,
+       "gives": "BOB",
+       "note": "bob is slang for a shilling, an old British coin worth twelve pence"
+      },
+      {
+       "words": "queue",
+       "at": 9,
+       "gives": "TAIL",
+       "note": "a queue was originally a tail, the word's meaning in French"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "queue"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +211,54 @@
     "text": "A bit of bother from that odd cat ?",
     "enumeration": "6"
    },
-   "solution": "RUMPUS"
+   "solution": "RUMPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of bother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "odd",
+       "at": 26,
+       "gives": "RUM",
+       "note": "rum is old British slang for odd"
+      },
+      {
+       "op": "homophone",
+       "spelt": "PUS",
+       "indicators": [
+        {
+         "text": "?",
+         "at": 34,
+         "note": "the question mark warns that a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 30,
+         "gives": "PUSS",
+         "note": "puss is a pet name for a cat, spelt here with one letter fewer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar pet cat is causing some trouble.",
+     "definitionFit": "Both describe a noisy disturbance or commotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,10 +269,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Representation of a statement by",
+    "text": "Representation of a statement by 18",
     "enumeration": "5"
    },
-   "solution": "IMAGE"
+   "solution": "IMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Representation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM AGE",
+     "parts": [
+      {
+       "words": "a statement by 18",
+       "at": 18,
+       "note": "18 across is the Bible's oldest man, who might introduce himself as oldness in person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An account is given of what eighteen people said.",
+     "definitionFit": "A picture or statue that stands for a person or thing is a likeness of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,10 +311,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Fluid part of lo is sacred",
+    "text": "Fluid part of 10 is sacred",
     "enumeration": "4"
    },
-   "solution": "ALPH"
+   "solution": "ALPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fluid",
+      "at": 0
+     },
+     {
+      "text": "is sacred",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 6,
+       "note": "only a portion of the letters is wanted, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "10",
+       "at": 14,
+       "gives": "ALPHARAYS",
+       "note": "the solution at 10 across supplies the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A liquid making up some of a group of ten is holy.",
+     "definitionFit": "In Coleridge's Kubla Khan 'Alph, the sacred river, ran', so it is something fluid and holy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +366,31 @@
     "text": "Mean teas (anag.)",
     "enumeration": "8"
    },
-   "solution": "EMANATES"
+   "solution": "EMANATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 10,
+       "note": "the old abbreviation for anagram, saying outright that the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mean teas",
+       "at": 0,
+       "note": "these eight letters are the raw material"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +404,33 @@
     "text": "\"That blessed word,\" said Garrick",
     "enumeration": "11"
    },
-   "solution": "MESOPOTAMIA"
+   "solution": "MESOPOTAMIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"That blessed word,\" said Garrick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"That blessed word,\" said Garrick",
+       "at": 0,
+       "note": "the actor's tale of the preacher Whitefield, who could move a crowd to tears just by pronouncing a place name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor remarks on some annoying word.",
+     "definitionFit": "Garrick said the preacher Whitefield could make people weep by pronouncing Mesopotamia, hence the phrase 'that blessed word'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +444,35 @@
     "text": "Used by those with lofty intent, as it were",
     "enumeration": "6"
    },
-   "solution": "MASHIE"
+   "solution": "MASHIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used by those with lofty intent, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used by those with lofty intent, as it were",
+       "at": 0,
+       "note": "on a golf course, 'lofty' describes a shot hit high into the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High-minded people employ something in their noble cause.",
+     "definitionFit": "A mashie is an old golf club, about a five iron, chosen to loft the ball."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lofty"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +486,28 @@
     "text": "White book",
     "enumeration": "5"
    },
-   "solution": "ALBUM"
+   "solution": "ALBUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White",
+      "at": 0,
+      "meaning": "the Latin adjective for this colour, in its neuter form"
+     },
+     {
+      "text": "book",
+      "at": 6,
+      "meaning": "a blank volume for holding photographs or stamps"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Latin neuter adjective for the colour gave its name to a blank tablet, and so to a volume for photographs or stamps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +527,33 @@
      }
     ]
    },
-   "solution": "ALPHARAYS"
+   "solution": "ALPHARAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should show some light on the A.B.C.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should show some light on the A.B.C.",
+       "at": 0,
+       "note": "light arrives as beams, and the first letter of the Greek alphabet names this kind of radiation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Alpha begins the Greek alphabet, the original A.B.C., and rays are beams that shed light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +567,32 @@
     "text": "Calumniated",
     "enumeration": "8"
    },
-   "solution": "TRADUCED"
+   "solution": "TRADUCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calumniated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Calumniated",
+       "at": 0,
+       "note": "a plain definition: spoke ill of someone falsely"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean slandered, or damaged a person's good name with false statements."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +612,33 @@
      }
     ]
    },
-   "solution": "TIMEMACHINE"
+   "solution": "TIMEMACHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument of Wellsian horology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Instrument of Wellsian horology",
+       "at": 0,
+       "note": "horology is the study of clocks, and H. G. Wells wrote of a device for travelling through the centuries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clockmaker's tool is named after somebody called Wells.",
+     "definitionFit": "H. G. Wells's 1895 novel is about a device for travelling to the future, and horology concerns hours and clocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +658,32 @@
      }
     ]
    },
-   "solution": "WASHUP"
+   "solution": "WASHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the line or in the sink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On the line or in the sink",
+       "at": 0,
+       "note": "laundry hangs high on one, and dirty dishes are dealt with in the other"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The wash is up when laundry hangs on a clothes line, and British people wash up dirty dishes in the sink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +697,41 @@
     "text": "Porch from the nosebag",
     "enumeration": "4"
    },
-   "solution": "STOA"
+   "solution": "STOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 6,
+       "note": "one thing is got from another, so these letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the nosebag",
+       "at": 11,
+       "gives": "OATS",
+       "note": "a nosebag hangs on a horse's head and holds its feed, oats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A porch has been made out of a horse's feeding bag.",
+     "definitionFit": "In ancient Greece it was a covered, columned walk, the place where the Stoics met."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +745,32 @@
     "text": "\"Circumstantial evidence is occasionally very convincing, as when you find a trout in the ——\" (Conan Doyle)",
     "enumeration": "4"
    },
-   "solution": "MILK"
+   "solution": "MILK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Circumstantial evidence is occasionally very convincing, as when you find a trout in the ——\" (Conan Doyle)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Circumstantial evidence is occasionally very convincing, as when you find a trout in the ——\" (Conan Doyle)",
+       "at": 0,
+       "note": "a quotation to complete: a dairyman who waters down the goods from a stream might leave a fish behind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sherlock Holmes quotes Thoreau in The Noble Bachelor: a trout in the milk proves it was watered from a stream."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +784,46 @@
     "text": "Fight intended?",
     "enumeration": "10"
    },
-   "solution": "BATTLEMENT"
+   "solution": "BATTLEMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fight",
+       "at": 0,
+       "gives": "BATTLE",
+       "note": "a fight is a battle"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MENT",
+       "indicators": [
+        {
+         "text": "?",
+         "at": 14,
+         "note": "the question mark warns that a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intended",
+         "at": 6,
+         "gives": "MEANT",
+         "note": "intended is meant, which is spoken the same way as this ending"
+        }
+       ]
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "intended"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +837,41 @@
     "text": "Found in most normal establishments",
     "enumeration": "4"
    },
-   "solution": "ALES"
+   "solution": "ALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in most normal establishments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in most",
+       "at": 0,
+       "note": "what is wanted lies inside, taking up part of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "normal establishments",
+       "at": 14,
+       "note": "the run of letters crosses the join between these two words"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is usual in nearly all ordinary businesses.",
+     "definitionFit": "Beers are served in nearly every ordinary British pub."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +885,53 @@
     "text": "Cuff, a gnu turns: up in it",
     "enumeration": "8"
    },
-   "solution": "BUNGALOW"
+   "solution": "BUNGALOW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 22,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cuff",
+       "at": 0,
+       "gives": "BLOW",
+       "note": "a cuff is a blow with the hand"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns: up",
+         "at": 12,
+         "note": "in a down clue, turning up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a gnu",
+         "at": 6,
+         "note": "taken as written, before it is turned"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antelope unexpectedly appears inside somebody's sleeve end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cuff"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +945,34 @@
     "text": "The despair of the Ministry, of. Pensions",
     "enumeration": "10"
    },
-   "solution": "METHUSELAH"
+   "solution": "METHUSELAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The despair of the Ministry, of. Pensions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The despair of the Ministry, of. Pensions",
+       "at": 0,
+       "note": "someone who would draw an old-age payment from the government for centuries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Government officials in charge of retirement pay are in anguish.",
+     "definitionFit": "The Bible says Methuselah lived 969 years, so paying an old-age pension to anyone like that would ruin the department."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +986,34 @@
     "text": "To be raised East of Suez",
     "enumeration": "6"
    },
-   "solution": "THIRST"
+   "solution": "THIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be raised East of Suez",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To be raised East of Suez",
+       "at": 0,
+       "note": "Kipling's soldier in 'Mandalay' longs for a place there where a man can work one up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, perhaps a flag, will be hoisted in the Orient.",
+     "definitionFit": "Kipling's 'Mandalay' asks to be shipped east of Suez, where 'a man can raise a thirst'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,6 +1026,33 @@
    "clue": {
     "text": "Whitman's taps",
     "enumeration": "4"
+   },
+   "solution": "DRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whitman's taps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whitman's taps",
+       "at": 0,
+       "note": "the American poet's Civil War collection has a hyphenated title ending in 'Taps'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Walt Whitman's 1865 book of Civil War poems is called Drum-Taps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taps"
+    }
    }
   },
   {
@@ -390,7 +1067,51 @@
     "text": "Half the garden is actual and coloured",
     "enumeration": "7"
    },
-   "solution": "REALGAR"
+   "solution": "REALGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coloured",
+      "at": 30,
+      "note": "the adjective points loosely to a brightly coloured mineral"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "actual",
+       "at": 19,
+       "gives": "REAL",
+       "note": "actual means real"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half the",
+         "at": 0,
+         "note": "only fifty per cent of a word's letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "garden",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a garden is genuine and brightly hued.",
+     "definitionFit": "It is a bright orange-red arsenic mineral, once used as a pigment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1125,34 @@
     "text": "It would take a man to bring a couch into the decorated recess",
     "enumeration": "6"
    },
-   "solution": "GROTTO"
+   "solution": "GROTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would take a man to bring a couch into the decorated recess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It would take a man to bring a couch into the decorated recess",
+       "at": 0,
+       "note": "add MAN to the end of this decorated recess and the couch OTTOMAN appears in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy sofa needs a strong mover to get it into an ornate alcove.",
+     "definitionFit": "It is a cave-like alcove, often ornamented with shells; with MAN added it would contain OTTOMAN, a couch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1166,35 @@
     "text": "One might: expect the fawn to.",
     "enumeration": "6"
    },
-   "solution": "CRINGE"
+   "solution": "CRINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might: expect the fawn to.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might: expect the fawn to.",
+       "at": 0,
+       "note": "'fawn' is a young deer, easily scared, but as a verb it means to grovel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid young deer behaves as anyone would predict.",
+     "definitionFit": "A timid young deer would shrink back in fear, and to fawn is to behave in a servile way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fawn"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1208,32 @@
     "text": "Spenser's Elizabeth",
     "enumeration": "8"
    },
-   "solution": "GLORIANA"
+   "solution": "GLORIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenser's Elizabeth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spenser's Elizabeth",
+       "at": 0,
+       "note": "the name the poet gave to the character standing for Queen Elizabeth I"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Edmund Spenser's poem The Faerie Queene portrays Elizabeth I as the fairy queen Gloriana."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1247,35 @@
     "text": "The churl develops it",
     "enumeration": "5"
    },
-   "solution": "LURCH"
+   "solution": "LURCH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "develops it",
+       "at": 10,
+       "note": "to develop is to change form, so the letters grow into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The churl",
+       "at": 0,
+       "gives": "CHURL",
+       "note": "the five letters of 'churl' are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boorish person gradually acquires something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1289,42 @@
     "text": "Capsized mites? Just steer",
     "enumeration": "4"
    },
-   "solution": "STOT"
+   "solution": "STOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just steer",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Capsized",
+       "at": 0,
+       "note": "a capsized boat is upside down, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mites",
+       "at": 9,
+       "gives": "TOTS",
+       "note": "mites are small children, or tots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small sailors whose boat has overturned are told to keep steering.",
+     "definitionFit": "It is a Scots and northern English word for a young bullock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "steer"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1338,34 @@
     "text": "It makes Louis rant",
     "enumeration": "9"
    },
-   "solution": "INSULATOR"
+   "solution": "INSULATOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "one thing is made out of another, so the letters are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Louis rant",
+       "at": 9,
+       "note": "these nine letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sends a man called Louis into a furious tirade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1379,29 @@
     "text": "Stripes for a groom",
     "enumeration": "5"
    },
-   "solution": "TIGER"
+   "solution": "TIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stripes",
+      "at": 0,
+      "meaning": "a nickname for a big cat, from the markings on its coat"
+     },
+     {
+      "text": "a groom",
+      "at": 12,
+      "meaning": "an old word for a smartly liveried boy who attended a carriage"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stripes is a nickname for the striped big cat, and a tiger was also a liveried boy groom on a gentleman's carriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stripes"
+    }
+   }
   },
   {
    "number": 29,
@@ -515,7 +1428,34 @@
     "text": "Change round the directors",
     "enumeration": "12"
    },
-   "solution": "SWITCHBOARDS"
+   "solution": "SWITCHBOARDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Change round",
+       "at": 0,
+       "gives": "SWITCH",
+       "note": "to change things round is to switch them"
+      },
+      {
+       "words": "the directors",
+       "at": 13,
+       "gives": "BOARDS",
+       "note": "directors of companies sit on boards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company reshuffles the people who run it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
