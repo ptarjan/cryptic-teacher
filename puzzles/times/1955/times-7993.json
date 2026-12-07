@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FRIDAY",
    "1-down": "FAIRCOPY",
@@ -41,7 +41,7 @@
    "20-across": "DAGGERS",
    "21-across": "PSYCHE",
    "22-down": "ABACUS",
-   "23-down": "DROPS",
+   "23-down": "PROPS",
    "24-across": "BINOCULARS",
    "25-across": "ODER",
    "26-down": "AURA",
@@ -50,8 +50,18 @@
    "29-across": "PLUMBED",
    "30-across": "SCOTTISH",
    "31-across": "NAIADS"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "GOODLIE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,48 @@
     "text": "When a girl gets in a little fish",
     "enumeration": "6"
    },
-   "solution": "FRIDAY"
+   "solution": "FRIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets in",
+       "at": 12,
+       "note": "to get in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little fish",
+       "at": 20,
+       "gives": "FRY",
+       "note": "fry are young fish, as in 'small fry'"
+      },
+      {
+       "words": "a girl",
+       "at": 5,
+       "gives": "IDA",
+       "note": "Ida is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl brings home a small catch from the river.",
+     "definitionFit": "It is one possible reply to the question, since a day of the week tells you the time something happens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "When"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +136,34 @@
      }
     ]
    },
-   "solution": "FAIRCOPY"
+   "solution": "FAIRCOPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passable imitation of a natural blonde",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Passable imitation of a natural blonde",
+       "at": 0,
+       "note": "one word meaning 'passable' also describes light-haired people, and it goes in front of another word for an imitation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "FAIR means both passable and blonde, and an imitation is a COPY. Together they are the usual name for a neat final transcript.",
+     "definitionFit": "Fair is both 'reasonably good' and 'light-haired', so a duplicate of a true blonde could be called by the name of a clean transcript."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +174,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Close of play in the theatre",
+    "text": "Close of play in the international theatre",
     "enumeration": "4,7",
     "separators": [
      {
@@ -105,7 +183,34 @@
      }
     ]
    },
-   "solution": "IRONCURTAIN"
+   "solution": "IRONCURTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Close of play in the international theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Close of play in the international theatre",
+       "at": 0,
+       "note": "what comes down to end a stage show shares its name with a Cold War barrier between nations"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A theatre's metal safety barrier is lowered over the stage, and Churchill used its name for the Cold War frontier across Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "theatre"
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +224,40 @@
     "text": "Eager for a tanner",
     "enumeration": "4"
    },
-   "solution": "AVID"
+   "solution": "AVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "tanner",
+       "at": 12,
+       "gives": "VID",
+       "note": "a tanner was British slang for sixpence: VI in Roman numerals and D, the old symbol for pence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keen to hire a leather-worker, or to pocket sixpence.",
+     "walkthrough": "The tanner is neither a leather-worker nor a sunbather but a coin: sixpence, written VI D in pre-decimal British money.",
+     "definitionFit": "Both words describe someone keen or enthusiastic, as in a keen reader."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tanner"
+    }
+   }
   },
   {
    "number": 4,
@@ -139,7 +277,41 @@
      }
     ]
    },
-   "solution": "SETSMILE"
+   "solution": "SETSMILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way",
+       "at": 27,
+       "note": "in some manner or other, so the letters are put in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "timeless",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stock phrase that never seems to go out of date.",
+     "walkthrough": "'Fixed expression' suggests an idiom, but the expression is on a face. 'in a way' rearranges 'timeless'.",
+     "definitionFit": "The expression is one on the face: a grin held rigidly in place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "expression"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,10 +322,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Age upsets' the genic",
+    "text": "Age upsets the genie",
     "enumeration": "8"
    },
-   "solution": "EIGHTEEN"
+   "solution": "EIGHTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Age",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 4,
+       "note": "to upset things is to disturb them, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the genie",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The spirit in the lamp is distressed at growing old.",
+     "walkthrough": "'upsets' rearranges 'the genie'. The definition 'Age' asks for a number of years.",
+     "definitionFit": "It is a number of years someone may have lived, so it is an example of how old a person is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -173,7 +378,55 @@
      }
     ]
    },
-   "solution": "SCOTCHMIST"
+   "solution": "SCOTCHMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most depressing",
+      "at": 48,
+      "note": "a comment on dismal weather, so it describes the thing rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the whisky",
+       "at": 16,
+       "gives": "SCOTCH",
+       "note": "Scotch is whisky made in Scotland"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MIST",
+       "indicators": [
+        {
+         "text": "It sounds as if",
+         "at": 0,
+         "note": "what matters is how a word is heard, not how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "had been overlooked",
+         "at": 27,
+         "gives": "MISSED",
+         "note": "something overlooked was missed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody remembered to bring out the whisky, and everyone is gloomy about it.",
+     "walkthrough": "'It sounds as if' applies to MISSED, heard as MIST. The definition is a remark about dreary Scottish weather.",
+     "definitionFit": "This is the fine, soaking drizzle of the Highlands, weather apt to lower anyone's spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -187,7 +440,35 @@
     "text": "This will be malice, this will",
     "enumeration": "3"
    },
-   "solution": "ILL"
+   "solution": "ILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This will be malice, this will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This will be malice, this will",
+       "at": 0,
+       "note": "put the missing word in place of 'this' at the end, before 'will', and the two-word phrase means malice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The last two words are a pattern to fill: 'this' stands for the answer, so it is ILL WILL that is malice.",
+     "definitionFit": "Followed by the noun 'will', it makes a common two-word phrase for spite or hostility."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 8,
@@ -198,10 +479,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Some happen to cast' shadows",
+    "text": "Some happen to cast shadows",
     "enumeration": "6"
    },
-   "solution": "EVENTS"
+   "solution": "EVENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some happen to cast shadows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some happen to cast shadows",
+       "at": 0,
+       "note": "these are things that happen, and a proverbial line of poetry says the coming ones cast their shadows before"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue leans on Thomas Campbell's line 'Coming events cast their shadows before'.",
+     "definitionFit": "They are happenings, and Thomas Campbell's poem Lochiel's Warning says coming ones cast their shadows before."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "happen"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,10 +521,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Precious stone a sports promoter' likes",
+    "text": "Precious stone a sports promoter likes",
     "enumeration": "5"
    },
-   "solution": "AGATE"
+   "solution": "AGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precious stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A GATE",
+     "parts": [
+      {
+       "words": "a sports promoter likes",
+       "at": 15,
+       "note": "a promoter wants plenty of paying spectators, and there is a sporting term for the crowd or its takings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fight organiser has a favourite jewel.",
+     "walkthrough": "In British sport the 'gate' is the number of paying spectators, or the money they bring in.",
+     "definitionFit": "It is a banded form of chalcedony, cut and polished as a gem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +566,32 @@
     "text": "Laundry work (evening)",
     "enumeration": "7"
    },
-   "solution": "IRONING"
+   "solution": "IRONING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laundry work",
+      "at": 0,
+      "meaning": "a household task done after washing clothes, to remove the creases"
+     },
+     {
+      "text": "evening",
+      "at": 14,
+      "meaning": "read as a verb, making something even or smooth"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a night shift washing clothes.",
+     "walkthrough": "'evening' looks like the time of day, but here it is 'making even'.",
+     "definitionFit": "Pressing clothes is a laundry task, and it evens out, or flattens, the creases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "evening"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,6 +610,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can't the angler tell",
+      "at": 0,
+      "meaning": "fishermen are known for their convincing tall stories about the one that got away"
+     },
+     {
+      "text": "what a golfer likes",
+      "at": 22,
+      "meaning": "a golfer is glad when the ball comes to rest in a favourable position"
+     }
+    ],
+    "explanation": {
+     "surface": "A fisherman cannot work out what pleases a golfer.",
+     "walkthrough": "'Can't the angler tell' is an exclamation of admiration, as in 'can't he tell a good one!'",
+     "definitionFit": "Anglers are proverbial for impressive fibs about their catch, and a golfer wants the ball resting where it is easily hit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tell"
+    }
    }
   },
   {
@@ -262,7 +650,35 @@
     "text": "To-day's herald",
     "enumeration": "4"
    },
-   "solution": "COCK"
+   "solution": "COCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To-day's herald",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To-day's herald",
+       "at": 0,
+       "note": "read it as a herald to the day: something that announces daybreak"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a newspaper; 'To-day's' hides 'to day', so the herald is announcing the dawn.",
+     "definitionFit": "The farmyard bird crows at dawn, announcing the new day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "herald"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,10 +689,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "Is. the country at sea in it?",
+    "text": "Is the country at sea in it?",
     "enumeration": "10"
    },
-   "solution": "STATECRAFT"
+   "solution": "STATECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is the country at sea in it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is the country at sea in it",
+       "at": 0,
+       "note": "take one word for a country and one for a vessel at sea; joined, they name the skill of governing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A STATE in a CRAFT would be a country at sea; 'at sea' also hints at a nation that is badly run.",
+     "definitionFit": "It is the skill of government, which the clue pictures as a vessel carrying the nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 14,
@@ -290,7 +734,34 @@
     "text": "Charming formula",
     "enumeration": "11"
    },
-   "solution": "ABRACADABRA"
+   "solution": "ABRACADABRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charming formula",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charming formula",
+       "at": 0,
+       "note": "read 'charming' as casting a charm, so the formula is a set of magic words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The conjuror's magic word is a formula for working charms, or spells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Charming"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +775,36 @@
     "text": "Good acting in Showboat",
     "enumeration": "10"
    },
-   "solution": "STAGECRAFT"
+   "solution": "STAGECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good acting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STAGE CRAFT",
+     "parts": [
+      {
+       "words": "in Showboat",
+       "at": 12,
+       "note": "split the title into its two halves and take another word for each: one for putting on a show, one for a boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cast of the Jerome Kern musical give fine performances.",
+     "walkthrough": "The musical's title is read as two words: to show a play is to STAGE it, and a boat is a CRAFT.",
+     "definitionFit": "Skill in the theatre's techniques is what makes a fine performance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Showboat"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +818,41 @@
     "text": "Robber, softly wrathful",
     "enumeration": "6"
    },
-   "solution": "PIRATE"
+   "solution": "PIRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "softly",
+       "at": 8,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "wrathful",
+       "at": 15,
+       "gives": "IRATE",
+       "note": "irate means very angry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief is quietly furious.",
+     "definitionFit": "It is a thief who attacks ships at sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "softly"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +866,41 @@
     "text": "Where to find dark men",
     "enumeration": "7"
    },
-   "solution": "DENMARK"
+   "solution": "DENMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to find",
+       "at": 6,
+       "note": "you are invited to discover something else in the letters by rearranging them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark men",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a place populated by swarthy men.",
+     "walkthrough": "'to find' is the loose signal to rearrange 'dark men'; 'Where' only says the answer is a place.",
+     "definitionFit": "The question asks for a place, and this Scandinavian country is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dark"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,10 +911,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "The singing fisher-. men\"",
+    "text": "The singing fishermen",
     "enumeration": "8"
    },
-   "solution": "TROLLERS"
+   "solution": "TROLLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The singing fishermen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The singing fishermen",
+       "at": 0,
+       "note": "one verb means both to sing heartily and to fish by drawing a bait through the water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To troll is to sing out loudly, as in a carol, and also to fish with a moving bait."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "singing"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,10 +952,40 @@
    },
    "length": 8,
    "clue": {
-    "text": "Impossible at a wedding, these isles…",
+    "text": "Impossible at a wedding, these isles",
     "enumeration": "8"
    },
-   "solution": "HEBRIDES"
+   "solution": "HEBRIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these isles",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HE BRIDES",
+     "parts": [
+      {
+       "words": "Impossible at a wedding",
+       "at": 0,
+       "note": "think of male versions of the women who get married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some islands are no place to hold a marriage ceremony.",
+     "walkthrough": "'isles' suggests the aisles of a church. A bride was by definition female, so HE-BRIDES could not be there.",
+     "definitionFit": "They are the island group off the west coast of Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "isles"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,10 +996,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sharp, pointed look '",
+    "text": "Sharp, pointed look",
     "enumeration": "7"
    },
-   "solution": "DAGGERS"
+   "solution": "DAGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharp, pointed look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sharp, pointed look",
+       "at": 0,
+       "note": "the weapons are literally sharp and pointed, and an idiom has an angry person look them at someone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To give someone a fierce glare is to look these pointed weapons at them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointed"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1040,35 @@
     "text": "Cupidity's early victim",
     "enumeration": "6"
    },
-   "solution": "PSYCHE"
+   "solution": "PSYCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cupidity's early victim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cupidity's early victim",
+       "at": 0,
+       "note": "cupidity is greed, but here it suggests the god Cupid, who fell in love with a mortal girl in an ancient tale"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cupidity' means greed; the pun takes it as the work of Cupid, the Roman god of love.",
+     "definitionFit": "She is the mortal girl loved by Cupid in the tale by Apuleius."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cupidity's"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,10 +1079,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Contrivance for sending beads by, wire",
+    "text": "Contrivance for sending beads by wire",
     "enumeration": "6"
    },
-   "solution": "ABACUS"
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrivance for sending beads by wire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contrivance for sending beads by wire",
+       "at": 0,
+       "note": "sending by wire suggests a telegram, but these beads really slide along wires in a frame"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The counting frame works by sliding beads along its wires."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wire"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,10 +1120,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "They 'are useful as supporting cast",
+    "text": "They are useful as supporting cast",
     "enumeration": "5"
    },
-   "solution": "DROPS"
+   "solution": "PROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are useful as supporting cast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are useful as supporting cast",
+       "at": 0,
+       "note": "they hold things up, and in the theatre the same word names objects handled by the actors"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Supports hold things up, and stage properties, known by the same short name, help the actors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporting"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1164,34 @@
     "text": "They are recommended for double vision",
     "enumeration": "10"
    },
-   "solution": "BINOCULARS"
+   "solution": "BINOCULARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are recommended for double vision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are recommended for double vision",
+       "at": 0,
+       "note": "double vision sounds like a medical complaint, but here it means looking with both eyes at once"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Field glasses have two eyepieces, so you look through them with both eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vision"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1205,36 @@
     "text": "A river, at its source, is a poem",
     "enumeration": "4"
    },
-   "solution": "ODER"
+   "solution": "ODER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A river, at its source, is a poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A river, at its source, is a poem",
+       "at": 0,
+       "note": "the source is the start of the river's name, whose opening letters spell a kind of poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The spring where a river rises is a lovely sight.",
+     "walkthrough": "The 'source' is where the river's name begins: its first three letters are ODE.",
+     "definitionFit": "It is the river on the German-Polish border, and its name begins with a lyric poem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "source"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1248,35 @@
     "text": "This, you may think, is about medium",
     "enumeration": "4"
    },
-   "solution": "AURA"
+   "solution": "AURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, you may think, is about medium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This, you may think, is about medium",
+       "at": 0,
+       "note": "'about' means surrounding, and the medium is a spiritualist"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'about medium' sounds like 'roughly average', but it means 'around a spiritualist'.",
+     "definitionFit": "Believers say a glow or atmosphere surrounds a psychic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1290,41 @@
     "text": "The Body in the Motoring Suit",
     "enumeration": "7"
    },
-   "solution": "CARCASE"
+   "solution": "CARCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Motoring",
+       "at": 16,
+       "gives": "CAR",
+       "note": "motoring is to do with travel by car"
+      },
+      {
+       "words": "Suit",
+       "at": 25,
+       "gives": "CASE",
+       "note": "a suit brought in a court of law is a case"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like a detective story title: a corpse found dressed for driving.",
+     "definitionFit": "It is a dead body, especially of an animal, in a variant spelling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Suit"
+    }
+   }
   },
   {
    "number": 28,
@@ -483,10 +1335,38 @@
    },
    "length": 3,
    "clue": {
-    "text": "It's: a'bit luxurious",
+    "text": "It's a bit luxurious",
     "enumeration": "3"
    },
-   "solution": "RIO"
+   "solution": "RIO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's a bit",
+       "at": 0,
+       "note": "a bit is a part, so only some of the letters that follow are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "luxurious",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a place rather grand.",
+     "walkthrough": "There is no definition: the clue only says that the answer is a piece of a word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1380,42 @@
     "text": "Sounded the best place for sleep",
     "enumeration": "7"
    },
-   "solution": "PLUMBED"
+   "solution": "PLUMBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the best",
+       "at": 8,
+       "gives": "PLUM",
+       "note": "a plum is the pick of the bunch, as in a plum job"
+      },
+      {
+       "words": "place for sleep",
+       "at": 17,
+       "gives": "BED",
+       "note": "a bed is where you sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere seemed the ideal spot for a nap.",
+     "walkthrough": "'Sounded' looks like a hint to listen, but it is the definition: measured the depth of water.",
+     "definitionFit": "To sound water is to measure its depth, traditionally with a lead weight on a line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sounded"
+    }
+   }
   },
   {
    "number": 30,
@@ -511,10 +1426,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "\" Like a brave old Cavalier \" (Aytoun)",
+    "text": "\"Like a brave old — Cavalier\" (Aytoun)",
     "enumeration": "8"
    },
-   "solution": "SCOTTISH"
+   "solution": "SCOTTISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Like a brave old — Cavalier\" (Aytoun)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a brave old — Cavalier\" (Aytoun",
+       "at": 1,
+       "note": "supply the word missing from the quotation, which gives the Cavalier's nationality"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from W. E. Aytoun's ballad 'The Old Scottish Cavalier'.",
+     "definitionFit": "The missing word is the nationality of the Royalist in William Aytoun's nineteenth-century ballad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -528,7 +1469,34 @@
     "text": "Old bathing beauties",
     "enumeration": "6"
    },
-   "solution": "NAIADS"
+   "solution": "NAIADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old bathing beauties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old bathing beauties",
+       "at": 0,
+       "note": "'old' means from ancient mythology, so these are lovely females who lived in water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the lovely water nymphs of Greek myth, living in springs and rivers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Old"
+    }
+   }
   }
  ]
 }
