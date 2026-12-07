@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 54 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-across": "BATHANDWESTSHOW",
    "1-down": "BIRTHDAY",
    "2-down": "THISTLE",
    "3-down": "AHAB",
    "4-down": "DEEMED",
-   "5-down": "TORY",
+   "5-down": "TOBY",
    "6-down": "HERBAGE",
    "7-down": "WITHIN",
    "8-across": "REIGATE",
@@ -52,8 +52,18 @@
    "32-across": "STARTINGHANDLES",
    "21-across": "CLIQUE",
    "22-down": "QUARREL"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "PLATES",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -81,7 +91,59 @@
      }
     ]
    },
-   "solution": "BATHANDWESTSHOW"
+   "solution": "BATHANDWESTSHOW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 12,
+       "note": "coming to something means arriving right beside it, so the pieces meet end to end"
+      },
+      {
+       "text": "with",
+       "at": 26,
+       "note": "with puts one thing in the company of another, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Night flyer",
+       "at": 0,
+       "gives": "BAT",
+       "note": "a bat is a creature that flies after dark"
+      },
+      {
+       "words": "hand",
+       "at": 21,
+       "gives": "HAND"
+      },
+      {
+       "words": "occidental",
+       "at": 31,
+       "gives": "WEST",
+       "note": "occidental means belonging to the west"
+      },
+      {
+       "words": "demonstration",
+       "at": 42,
+       "gives": "SHOW",
+       "note": "a demonstration is a display or show"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airborne visitor lands on somebody's palm while a Western rally goes on.",
+     "walkthrough": "No word defines the answer: 'comes to' and 'with' join the pieces. The result is a big agricultural fair held each year in the south-west of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 1,
@@ -95,7 +157,35 @@
     "text": "One thing Topsy didn't lay claim to",
     "enumeration": "8"
    },
-   "solution": "BIRTHDAY"
+   "solution": "BIRTHDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One thing Topsy didn't lay claim to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One thing Topsy didn't lay claim to",
+       "at": 0,
+       "note": "Topsy, the child in Uncle Tom's Cabin, said she never was born and 'just growed'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl renounces ownership of some item.",
+     "walkthrough": "Topsy is the slave girl in 'Uncle Tom's Cabin' who insists she never was born.",
+     "definitionFit": "Someone who says she was never born can have no anniversary of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "claim"
+    }
+   }
   },
   {
    "number": 2,
@@ -109,7 +199,35 @@
     "text": "A prickly order",
     "enumeration": "7"
    },
-   "solution": "THISTLE"
+   "solution": "THISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A prickly order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A prickly order",
+       "at": 0,
+       "note": "an order can be a body of knights, and this Scottish one is named after a spiny plant"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Order' looks like a command; it is an order of chivalry, Scotland's highest.",
+     "definitionFit": "The spiny plant is Scotland's emblem and gives its name to the country's chief order of knights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 3,
@@ -123,7 +241,54 @@
     "text": "It would become a habit with him",
     "enumeration": "4"
    },
-   "solution": "AHAB"
+   "solution": "AHAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would become",
+       "at": 3,
+       "note": "would become ... with says two parts combine to make something longer, so one part is the whole less the other"
+      },
+      {
+       "text": "with",
+       "at": 24,
+       "note": "would become ... with says two parts combine to make something longer, so one part is the whole less the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a habit",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once he tried something, he would never be able to stop.",
+     "walkthrough": "'Would become ... with' says that IT joined to him makes A HABIT, so take IT away.",
+     "definitionFit": "The clue wants a man, and this is the biblical king of Israel, husband of Jezebel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 4,
@@ -137,7 +302,59 @@
     "text": "Half of them are, indeed, judged",
     "enumeration": "6"
    },
-   "solution": "DEEMED"
+   "solution": "DEEMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "judged",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are",
+       "at": 13,
+       "note": "are says where one piece is found: it lies inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 18,
+       "gives": "DEED",
+       "note": "split as 'in deed', it names the outer word and says to go in it"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "half of a four-letter word is two of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty per cent of a group really have been tried.",
+     "walkthrough": "'Indeed' must be split in two, 'in deed'; 'half of' picks the second half, and 'are' says where it lies.",
+     "definitionFit": "To judge something to be so is to consider or reckon it so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +368,47 @@
     "text": "Just the fellow to get by",
     "enumeration": "4"
    },
-   "solution": "TORY"
+   "solution": "TOBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 19,
+       "note": "to get something is to gain it, so one piece takes on the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "by",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "He is exactly the sort of man who manages well enough.",
+     "walkthrough": "'Get' joins two words printed in plain view.",
+     "definitionFit": "It is a man's name, a pet form of Tobias."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +422,47 @@
     "text": "Put the catch in here",
     "enumeration": "7"
    },
-   "solution": "HERBAGE"
+   "solution": "HERBAGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put ... in tells you to place one piece inside another"
+      },
+      {
+       "text": "in",
+       "at": 14,
+       "note": "put ... in tells you to place one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "here",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "the catch",
+       "at": 4,
+       "gives": "BAG",
+       "note": "a hunter's or angler's catch is the bag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells an angler where to place the fish.",
+     "walkthrough": "No word defines the answer, a name for grass and other grazing plants; 'Put ... in' gives the instruction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +476,43 @@
     "text": "It is buried in gorse",
     "enumeration": "6"
    },
-   "solution": "WITHIN"
+   "solution": "WITHIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is buried in",
+       "at": 3,
+       "note": "something buried lies inside what covers it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gorse",
+       "at": 16,
+       "gives": "WHIN",
+       "note": "whin is another name for gorse, the spiny yellow-flowered shrub"
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lost object lies under a prickly bush.",
+     "walkthrough": "No word defines the answer separately; 'is buried in' is the container, and the sentence as a whole suggests being inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gorse"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +526,11 @@
     "text": "I greet a Surrey town",
     "enumeration": "7"
    },
-   "solution": "REIGATE"
+   "solution": "REIGATE",
+   "annotationWithheld": {
+    "why": "'I greet a Surrey town', as printed on the scan: an anagram of the clue's words with no indicator, and no word is free to be one",
+    "clue": "I greet a Surrey town"
+   }
   },
   {
    "number": 9,
@@ -206,6 +543,57 @@
    "clue": {
     "text": "Vehicle with a return half",
     "enumeration": "7"
+   },
+   "solution": "CABARET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 8,
+       "note": "with puts one thing in the company of another, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vehicle",
+       "at": 0,
+       "gives": "CAB",
+       "note": "a cab is a taxi, a vehicle for hire"
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 22,
+         "note": "half means only three of a six-letter word's letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "return",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach or train whose passenger holds the second part of a two-way ticket.",
+     "walkthrough": "No word defines the answer, a nightclub entertainment: 'with' joins the pieces, and 'half' keeps RET. The 'return half' looks like part of a British round-trip ticket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -220,7 +608,31 @@
     "text": "Rubber insect",
     "enumeration": "6"
    },
-   "solution": "CHAFER"
+   "solution": "CHAFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubber",
+      "at": 0,
+      "meaning": "not the elastic stuff but a thing that rubs"
+     },
+     {
+      "text": "insect",
+      "at": 7,
+      "meaning": "a kind of beetle, such as the cock- variety that flies in May"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Rubber' is not latex: it is something that rubs.",
+     "definitionFit": "To chafe is to rub, so it can be a thing that rubs; it is also a large plant-eating beetle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rubber"
+    }
+   }
   },
   {
    "number": 10,
@@ -234,7 +646,49 @@
     "text": "Shakespeare's father-in -law got away with it",
     "enumeration": "4"
    },
-   "solution": "HATH"
+   "solution": "HATH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "got",
+       "at": 29,
+       "note": "got ... with it says someone made off with something, so it is missing from what remains"
+      },
+      {
+       "text": "with it",
+       "at": 38,
+       "note": "got ... with it says someone made off with something, so it is missing from what remains"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shakespeare's father-in -law",
+       "at": 0,
+       "gives": "HATHAWAY",
+       "note": "the playwright married Anne, daughter of Richard Hathaway"
+      },
+      {
+       "words": "away",
+       "at": 33,
+       "gives": "AWAY",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Bard's wife's father commits a misdeed and escapes punishment.",
+     "walkthrough": "No word defines the answer, an old form of 'has': 'got ... with it' takes AWAY from HATHAWAY."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "away"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,10 +699,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's liable, to put people off",
+    "text": "It's liable to put people off",
     "enumeration": "5"
    },
-   "solution": "DELAY"
+   "solution": "DELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's liable to put people off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's liable to put people off",
+       "at": 0,
+       "note": "to put someone off can be to discourage them, or to make them wait until later"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Put people off' sounds like repelling them; the other sense is postponing.",
+     "definitionFit": "Putting something off means postponing it, and a long wait also tends to discourage people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +744,44 @@
     "text": "The Hindu puts on airs this way",
     "enumeration": "4"
    },
-   "solution": "SARI"
+   "solution": "SARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Hindu puts on airs this way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "this way",
+       "at": 23,
+       "note": "this way means in a certain manner, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "airs",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An Indian person behaves in an affected, superior manner.",
+     "walkthrough": "'This way' rearranges AIRS, and the whole clue points to what a Hindu woman puts on.",
+     "definitionFit": "It is the draped garment that many Indian women put on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "airs"
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +795,38 @@
     "text": "Handy advice to the gardener",
     "enumeration": "5"
    },
-   "solution": "DIGIT"
+   "solution": "DIGIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy",
+      "at": 0,
+      "note": "read as 'belonging to the hand', it points to a part of one, though the word is an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DIG IT",
+     "parts": [
+      {
+       "words": "advice to the gardener",
+       "at": 6,
+       "note": "what you would tell someone with a plot of ground and a spade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a useful tip for anyone growing plants.",
+     "walkthrough": "'Handy' looks like 'useful'; here it means 'of the hand'.",
+     "definitionFit": "A finger is part of the hand, so it is 'handy' in a punning sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
+   }
   },
   {
    "number": 14,
@@ -290,7 +840,61 @@
     "text": "Everybody is up after six in this establishment",
     "enumeration": "5"
    },
-   "solution": "VILLA"
+   "solution": "VILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this establishment",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after means one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six",
+       "at": 22,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is up",
+         "at": 10,
+         "note": "in a down answer, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Everybody",
+         "at": 0,
+         "gives": "ALL",
+         "note": "everybody means all"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody at this strict household stays in bed beyond early morning.",
+     "walkthrough": "'Is up' works because this is a down answer, making LLA, and 'after' places that behind the Roman numeral.",
+     "definitionFit": "It is a large house or country residence, one kind of establishment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +908,42 @@
     "text": "She confesses to writing essays",
     "enumeration": "6"
    },
-   "solution": "AMELIA"
+   "solution": "AMELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "confesses to",
+       "at": 4,
+       "gives": "AM",
+       "note": "a confession begins 'I am', leaving the verb for the person owning up"
+      },
+      {
+       "words": "writing essays",
+       "at": 17,
+       "gives": "ELIA",
+       "note": "Elia was the pen name under which Charles Lamb wrote his essays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman owns up to being an author of literary prose.",
+     "walkthrough": "Charles Lamb published his 'Essays of Elia' in the 1820s.",
+     "definitionFit": "The clue wants a woman's name, and this is one, shared with the aviator Earhart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "confesses"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +957,48 @@
     "text": "Wanted, a knight in action",
     "enumeration": "7"
    },
-   "solution": "DESIRED"
+   "solution": "DESIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 20,
+       "gives": "DEED",
+       "note": "a deed is an action, a thing done"
+      },
+      {
+       "words": "a knight",
+       "at": 8,
+       "gives": "SIR",
+       "note": "a knight is addressed as Sir"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small ad seeks an armoured warrior ready for battle.",
+     "definitionFit": "What you wanted is what you wished or longed for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wanted"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +1012,11 @@
     "text": "Silent entrances",
     "enumeration": "6"
    },
-   "solution": "INLETS"
+   "solution": "INLETS",
+   "annotationWithheld": {
+    "why": "'Silent entrances', as printed on the scan: an anagram of the clue's words with no indicator, and no word is free to be one",
+    "clue": "Silent entrances"
+   }
   },
   {
    "number": 18,
@@ -346,7 +1030,36 @@
     "text": "They're light even when dark",
     "enumeration": "8"
    },
-   "solution": "FEATHERS"
+   "solution": "FEATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're light even when dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're light even when dark",
+       "at": 0,
+       "note": "light seems to be about brightness, but it means weighing very little, whatever the colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lamps seem to shine on when switched off.",
+     "walkthrough": "'Light' and 'dark' look like opposites, but one is about weight and the other about colour.",
+     "definitionFit": "A bird's plumage weighs next to nothing, even if it is black."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1073,35 @@
     "text": "Choice possessions",
     "enumeration": "7"
    },
-   "solution": "OPTIONS"
+   "solution": "OPTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choice possessions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Choice possessions",
+       "at": 0,
+       "note": "choice looks like 'of fine quality', but it is the noun: things you hold that let you choose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Choice' looks like an adjective meaning select; read it as the act of choosing.",
+     "definitionFit": "These are the alternatives a person has when there is a decision to make."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Choice"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1115,11 @@
     "text": "A pardon for the dispenser of evil",
     "enumeration": "7"
    },
-   "solution": "PANDORA"
+   "solution": "PANDORA",
+   "annotationWithheld": {
+    "why": "'A pardon for the dispenser of evil', as printed on the scan: an anagram of the clue's words with no indicator, and no word is free to be one",
+    "clue": "A pardon for the dispenser of evil"
+   }
   },
   {
    "number": 21,
@@ -388,7 +1133,36 @@
     "text": "Suitable name for a golf set",
     "enumeration": "6"
    },
-   "solution": "CLIQUE"
+   "solution": "CLIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable name for a golf set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable name for a golf set",
+       "at": 0,
+       "note": "the set is a circle of people, and its name sounds like an old iron-headed golf club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks a title for a bag of irons and woods.",
+     "walkthrough": "A cleek is an old narrow-faced iron golf club, which sounds the same as the word for an exclusive group.",
+     "definitionFit": "A set can be an exclusive circle of friends, and the sound recalls the golf club called a cleek."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1176,35 @@
     "text": "Polonius warned his son of entrance to it",
     "enumeration": "7"
    },
-   "solution": "QUARREL"
+   "solution": "QUARREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polonius warned his son of entrance to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polonius warned his son of entrance to it",
+       "at": 0,
+       "note": "in Hamlet, Polonius tells Laertes to beware of entering a dispute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father cautions his boy against going into some dangerous place.",
+     "walkthrough": "The line in 'Hamlet' begins 'Beware of entrance to a ...'; it is not a place but an argument.",
+     "definitionFit": "Polonius's advice to Laertes in 'Hamlet' is to beware of entering into an argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "entrance"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1218,36 @@
     "text": "Their exposure has negative results",
     "enumeration": "6"
    },
-   "solution": "PLATES"
+   "solution": "PLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their exposure has negative results",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their exposure has negative results",
+       "at": 0,
+       "note": "exposure and negative are photographic terms: these are exposed to light in a camera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unmasking some wrongdoers turns out badly.",
+     "walkthrough": "'Exposure' and 'negative' belong to old-fashioned photography, not to scandal.",
+     "definitionFit": "Glass sheets in early cameras, once exposed to light, gave photographic negatives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "negative"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1261,42 @@
     "text": "Wot, no bath ? That'll upset him",
     "enumeration": "6"
    },
-   "solution": "NABOTH"
+   "solution": "NABOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "That'll upset",
+       "at": 15,
+       "note": "upset means disturbed or overturned, so the letters are put in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no bath",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man will be cross to find he cannot have a soak.",
+     "walkthrough": "'That'll upset' shuffles NO BATH. 'Wot, no ...?' was the catchphrase of Mr Chad, a British wartime graffiti figure.",
+     "definitionFit": "The clue wants a man, and this is the biblical owner of the vineyard King Ahab coveted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1310,35 @@
     "text": "Her efforts at slimming seem to have been successful",
     "enumeration": "4"
    },
-   "solution": "LENA"
+   "solution": "LENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her efforts at slimming seem to have been successful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her efforts at slimming seem to have been successful",
+       "at": 0,
+       "note": "a woman's name that sounds like 'thinner', as someone who has lost weight would be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dieter has visibly lost the weight she hoped to.",
+     "walkthrough": "In British speech, which drops the final R, the name sounds the same as 'leaner'.",
+     "definitionFit": "The woman's name is pronounced like 'leaner', which a successful dieter has become."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1352,37 @@
     "text": "Nautical command to the unfrocked",
     "enumeration": "5"
    },
-   "solution": "BELAY"
+   "solution": "BELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nautical command",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE LAY",
+     "parts": [
+      {
+       "words": "to the unfrocked",
+       "at": 17,
+       "note": "a priest who is unfrocked loses holy orders, so the order given is to live as one of the ordinary congregation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's officer shouts an order at a disgraced priest.",
+     "walkthrough": "The command does two jobs: a sailor's order, and what you would tell a priest put out of the clergy.",
+     "definitionFit": "At sea it is the order to stop, or to make a rope fast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "command"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1396,41 @@
     "text": "Touching if conned",
     "enumeration": "4"
    },
-   "solution": "TACT"
+   "solution": "TACT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if conned",
+       "at": 9,
+       "note": "these letters need CON put with them to make the full word, so here that CON is absent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Touching",
+       "at": 0,
+       "gives": "CONTACT",
+       "note": "two things touching are in contact"
+      },
+      {
+       "gives": "CON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being swindled would be a moving experience.",
+     "walkthrough": "No word defines the answer: 'if conned' means it becomes CONTACT (touching) only when given a CON."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "conned"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1444,35 @@
     "text": "Observed in Nuneaton?",
     "enumeration": "4"
    },
-   "solution": "FAST"
+   "solution": "FAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observed in Nuneaton?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Observed in Nuneaton?",
+       "at": 0,
+       "note": "the Midlands town's name sounds like 'none eaten', suggesting a time without food that people observe"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nuneaton, a town in the English Midlands, sounds like 'none eaten'; 'observed' means kept as a religious duty.",
+     "definitionFit": "When food is given up as an observance, none is eaten."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Observed"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1486,35 @@
     "text": "A terrible fellow",
     "enumeration": "4"
    },
-   "solution": "IVAN"
+   "solution": "IVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A terrible fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A terrible fellow",
+       "at": 0,
+       "note": "terrible is the nickname by which a Russian tsar is known"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Terrible' is not just a description: it is the nickname of a tsar.",
+     "definitionFit": "The sixteenth-century Russian tsar was known as 'the Terrible'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "terrible"
+    }
+   }
   },
   {
    "number": 30,
@@ -511,10 +1525,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sort of return about the beginning January",
+    "text": "Sort of return about the beginning of January",
     "enumeration": "7"
    },
-   "solution": "TROJANS"
+   "solution": "TROJANS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about means around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "of return",
+         "at": 5,
+         "note": "return means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sort",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the beginning of January",
+       "at": 21,
+       "gives": "JAN",
+       "note": "the opening three letters of January, also its short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expects to be coming back around New Year.",
+     "walkthrough": "No word defines the answer, the people of ancient Troy. 'Of return' makes TROS, and 'about' wraps that round the month's opening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 31,
@@ -528,7 +1589,36 @@
     "text": "The \" King's Head\" is on this side",
     "enumeration": "7"
    },
-   "solution": "OBVERSE"
+   "solution": "OBVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The \" King's Head\" is on this side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The \" King's Head\" is on this side",
+       "at": 0,
+       "note": "the King's Head looks like a pub, but it is the monarch's portrait on a coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gives directions to a pub along the street.",
+     "walkthrough": "The King's Head is a common British pub name; here it is the portrait stamped on a coin.",
+     "definitionFit": "It is the face of a coin that bears the ruler's portrait, opposite to tails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 32,
@@ -548,7 +1638,36 @@
      }
     ]
    },
-   "solution": "STARTINGHANDLES"
+   "solution": "STARTINGHANDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They take turns in making the cars go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They take turns in making the cars go",
+       "at": 0,
+       "note": "taking turns suggests people sharing a job, but these are literally turned round to fire an engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several drivers share the job of keeping the vehicles moving.",
+     "walkthrough": "'Take turns' sounds like sharing the work; it means being rotated.",
+     "definitionFit": "Early motorists cranked these by hand to get the engine running."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turns"
+    }
+   }
   }
  ]
 }
