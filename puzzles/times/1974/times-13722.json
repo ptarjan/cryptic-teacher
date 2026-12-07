@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "COWES",
    "1-down": "COLUMBINE",
@@ -48,8 +48,18 @@
    "25-across": "MAINBRACE",
    "26-across": "RESONANCE",
    "27-across": "SINKS"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "SPARKLERS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,45 @@
     "text": "I.o.w. resort for the lower classes, we hear",
     "enumeration": "5"
    },
-   "solution": "COWES"
+   "solution": "COWES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I.o.w. resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COWES",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 37,
+       "note": "this signals a word taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lower classes",
+       "at": 18,
+       "gives": "COWS",
+       "note": "a lower can be an animal that lows, or moos, so these classes are cattle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside town on the Isle of Wight is said to cater for poor holidaymakers.",
+     "walkthrough": "'Lower' is not about social rank: cattle low, so they are lowers. 'we hear' marks the matching sound.",
+     "definitionFit": "I.o.w. is the Isle of Wight, off England's south coast, and this is its famous sailing town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lower"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +125,30 @@
     "text": "Dove-like daughter of a lean and slippered father",
     "enumeration": "9"
    },
-   "solution": "COLUMBINE"
+   "solution": "COLUMBINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dove-like",
+      "at": 0,
+      "meaning": "an adjective from the Latin for a pigeon"
+     },
+     {
+      "text": "daughter of a lean and slippered father",
+      "at": 10,
+      "meaning": "Shakespeare's 'lean and slippered pantaloon' points to Pantaloon of pantomime, and so to his daughter"
+     }
+    ],
+    "explanation": {
+     "surface": "A gentle girl has a thin father who pads about in slippers.",
+     "definitionFit": "Latin columba gives an adjective for pigeons and doves; the name also belongs to Pantaloon's daughter, Harlequin's sweetheart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lean"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,10 +159,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Demonstrate future hand action of Walpole's campana legists",
+    "text": "Demonstrate future hand action of Walpole's campanologists",
     "enumeration": "5"
    },
-   "solution": "WRING"
+   "solution": "WRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demonstrate future hand action of Walpole's campanologists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Demonstrate future hand action of Walpole's campanologists",
+       "at": 0,
+       "note": "in 1739 Robert Walpole said of the crowds sounding bells for war that they would soon be twisting their hands in grief"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Walpole said of the war-happy crowds: they may ring their bells now, but soon they will be doing this to their hands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +202,29 @@
     "text": "Churchillian jacket ?",
     "enumeration": "7"
    },
-   "solution": "SPENCER"
+   "solution": "SPENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churchillian",
+      "at": 0,
+      "meaning": "a middle name of Winston Churchill, and half of the family's double surname"
+     },
+     {
+      "text": "jacket",
+      "at": 13,
+      "meaning": "a short, close-fitting jacket named after an earl"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Winston Churchill bore this family name before his surname; it is also a short jacket named after an earl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Churchillian"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +244,51 @@
      }
     ]
    },
-   "solution": "MASSMEDIA"
+   "solution": "MASSMEDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press, Tv etc",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "service",
+       "at": 22,
+       "gives": "MASS",
+       "note": "a church service such as Mass"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be different",
+         "at": 36,
+         "note": "becoming different means the letters take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aimed",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers and broadcasters offer something intended to stand out.",
+     "definitionFit": "Newspapers and television are the channels that communicate with the general public on a large scale."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 4,
@@ -139,7 +302,65 @@
     "text": "Proposal to send it up in a satellite",
     "enumeration": "6"
    },
-   "solution": "MOTION"
+   "solution": "MOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a satellite",
+       "at": 26,
+       "gives": "MOON",
+       "note": "a moon is a natural satellite"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to send",
+         "at": 9,
+         "note": "with up, this sends letters the other way along the column"
+        },
+        {
+         "text": "up",
+         "at": 20,
+         "note": "in a down entry, going up means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests launching an object into space aboard a spacecraft.",
+     "walkthrough": "'to send ... up' turns IT into TI, and 'in' puts that inside MOON.",
+     "definitionFit": "In a debate, a formal suggestion put to the meeting for a vote."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "satellite"
+    }
+   }
   },
   {
    "number": 5,
@@ -153,7 +374,42 @@
     "text": "Point to press man as a dashing fellow",
     "enumeration": "8"
    },
-   "solution": "SPRINTER"
+   "solution": "SPRINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dashing fellow",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      },
+      {
+       "words": "press man",
+       "at": 9,
+       "gives": "PRINTER",
+       "note": "someone who works a printing press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should indicate a journalist as a stylish chap.",
+     "definitionFit": "Dashing is meant as running very fast, which is what this athlete does over a short distance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dashing"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,7 +423,49 @@
     "text": "Such a bath for a leading actor fallen in the mud?",
     "enumeration": "7"
    },
-   "solution": "MUSTARD"
+   "solution": "MUSTARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a bath",
+      "at": 0,
+      "note": "the answer is a word that can go before bath"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "fallen in",
+       "at": 32,
+       "note": "what has fallen in ends up within something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mud",
+       "at": 42,
+       "gives": "MUD",
+       "note": "taken as written"
+      },
+      {
+       "words": "a leading actor",
+       "at": 16,
+       "gives": "STAR",
+       "note": "a leading actor is a star"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film star who has slipped in the mire needs a good wash.",
+     "definitionFit": "A hot bath with this yellow powder added is a traditional remedy for colds and aching muscles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bath"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,8 +476,73 @@
    },
    "length": 9,
    "clue": {
-    "text": "Remove trees from So sites replanned for the Centre",
+    "text": "Remove trees from 500 sites replanned for the Centre",
     "enumeration": "9"
+   },
+   "solution": "DISFOREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove trees from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "the Centre",
+       "at": 42,
+       "note": "this places one part in the middle of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "500",
+         "at": 18,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "replanned",
+           "at": 28,
+           "note": "replanned means laid out again in a new way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sites",
+           "at": 22,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "for",
+       "at": 38,
+       "gives": "FOR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Woodland is to be cleared for a redesigned city-centre development.",
+     "walkthrough": "'replanned' turns SITES into ISEST, after D; then 'the Centre' puts the word FOR in the middle.",
+     "definitionFit": "It is a rarer form of 'deforest', to clear land of its woods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -194,7 +557,51 @@
     "text": "Hand out a tax rise",
     "enumeration": "5"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rise",
+         "at": 15,
+         "note": "in a down entry, rising letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tax",
+         "at": 11,
+         "gives": "TOLL",
+         "note": "a toll is a tax or charge, as on a road"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government imposes higher taxes on everyone.",
+     "definitionFit": "Both mean to give people their shares of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +615,29 @@
     "text": "Square sort of sheep",
     "enumeration": "9"
    },
-   "solution": "LEICESTER"
+   "solution": "LEICESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Square",
+      "at": 0,
+      "meaning": "a famous London square, home of cinemas and film premieres"
+     },
+     {
+      "text": "sort of sheep",
+      "at": 7,
+      "meaning": "a long-woolled English breed named after a Midlands county"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names both a famous cinema-lined square in London and an English breed of long-woolled sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +651,76 @@
     "text": "Fibre glass 14 returned about one",
     "enumeration": "5"
    },
-   "solution": "SISAL"
+   "solution": "SISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fibre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 15,
+         "note": "something returned goes back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "14",
+           "at": 12,
+           "note": "this sends you to the answer at 14 across, which describes a word lacking its top letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "glass",
+           "at": 6,
+           "gives": "GLASS",
+           "note": "taken as written"
+          },
+          {
+           "gives": "G"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 30,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A numbered piece of fibreglass was sent back around somebody.",
+     "walkthrough": "'Fibre glass' must be split. The word at '14' strips GLASS to LASS, 'returned' makes it SSAL, and 'about' wraps that round I.",
+     "definitionFit": "A tough plant material, taken from agave leaves, used for making rope and matting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "glass"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +740,43 @@
      }
     ]
    },
-   "solution": "MAGICROUNDABOUT"
+   "solution": "MAGICROUNDABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the box",
+      "at": 9,
+      "note": "the box is television, so this points to a programme shown there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wizard",
+       "at": 22,
+       "gives": "MAGIC",
+       "note": "wizard is old British slang for wonderful, as is magic"
+      },
+      {
+       "words": "Carousel",
+       "at": 0,
+       "gives": "ROUNDABOUT",
+       "note": "a fairground carousel is a roundabout in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrilled that the musical Carousel is being shown on television.",
+     "walkthrough": "The British children's series with Dougal the dog and Zebedee was a favourite of 1960s and 1970s television; the carousel is part of its title.",
+     "definitionFit": "The Magic Roundabout was a much-loved BBC children's show of the 1960s and 1970s, hence something on television."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wizard"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +790,41 @@
     "text": "Let on that I am a member",
     "enumeration": "6"
    },
-   "solution": "IMPART"
+   "solution": "IMPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 12,
+       "gives": "IM",
+       "note": "I am contracts to I'm"
+      },
+      {
+       "words": "a member",
+       "at": 17,
+       "gives": "PART",
+       "note": "a member is a part of the body or of a whole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reveals that they belong to a club.",
+     "definitionFit": "Both mean to disclose information to someone else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +838,54 @@
     "text": "Sell it, chump, when they're going up (sucker bait !)",
     "enumeration": "9"
    },
-   "solution": "PASTILLES"
+   "solution": "PASTILLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sucker bait",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when they're going up",
+       "at": 16,
+       "note": "in a down entry, going up means the letters read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sell it",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "chump",
+         "at": 9,
+         "gives": "SAP",
+         "note": "a chump, or fool, is a sap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool is urged to unload shares as prices rise: a trap for the gullible.",
+     "walkthrough": "'when they're going up' turns SELL IT and SAP together, so SELLITSAP is read from the bottom.",
+     "definitionFit": "These are sweets or lozenges, which tempt anyone who likes something to suck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sucker"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +899,35 @@
     "text": "Suffering principal deficiency, so she changes sex …",
     "enumeration": "8"
    },
-   "solution": "HEADLESS"
+   "solution": "HEADLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffering principal deficiency, so she changes sex",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suffering principal deficiency, so she changes sex",
+       "at": 0,
+       "note": "the principal is the top part, and 'she' with its top letter gone becomes 'he'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman with a serious lack of something decides to become a man.",
+     "definitionFit": "The principal is the chief or top, so lacking it means having been decapitated; decapitating 'she' leaves 'he'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "principal"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +941,29 @@
     "text": "Pyrotechnic diamonds",
     "enumeration": "9"
    },
-   "solution": "SPARKLERS"
+   "solution": "SPARKLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pyrotechnic",
+      "at": 0,
+      "meaning": "an adjective standing for things that are fireworks, held in the hand"
+     },
+     {
+      "text": "diamonds",
+      "at": 12,
+      "meaning": "a slang name for gems"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are hand-held fireworks that throw off bright points of light, and slang for glittering gems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pyrotechnic"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +977,41 @@
     "text": "Rare to see a French Womble-reserve",
     "enumeration": "8"
    },
-   "solution": "UNCOMMON"
+   "solution": "UNCOMMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a French",
+       "at": 12,
+       "gives": "UN",
+       "note": "un is the French for a"
+      },
+      {
+       "words": "Womble-reserve",
+       "at": 21,
+       "gives": "COMMON",
+       "note": "the Wombles, furry creatures of British children's books and television, live on Wimbledon Common"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is unusual to come across a sanctuary for Wombles in France.",
+     "definitionFit": "Both describe something seldom met with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +1025,41 @@
     "text": "Team seen arranging its right of way for instance",
     "enumeration": "8"
    },
-   "solution": "EASEMENT"
+   "solution": "EASEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right of way for instance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranging",
+       "at": 10,
+       "note": "arranging means putting things into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Team seen",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group is spotted organising its access across somebody's land.",
+     "definitionFit": "In law this is a right over another person's land, and crossing it on foot is a typical case."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Team"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +1073,41 @@
     "text": "Come and have a whirl at Philip's place",
     "enumeration": "7"
    },
-   "solution": "MACEDON"
+   "solution": "MACEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philip's place",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "have a whirl",
+       "at": 9,
+       "note": "a whirl is a spin, so the letters are spun into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Come and",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are invited to a dance at Philip's home.",
+     "definitionFit": "Philip II, father of Alexander the Great, was king of this ancient land north of Greece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Philip's"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1121,54 @@
     "text": "Wine — one taken by a \"Daniel come to judgment\"",
     "enumeration": "6"
    },
-   "solution": "PORTIA"
+   "solution": "PORTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Daniel come to judgment\"",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 11,
+       "note": "one thing taken by another is placed alongside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wine",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glass of wine is drunk by a wise judge.",
+     "walkthrough": "In The Merchant of Venice Shylock hails the disguised lawyer with 'A Daniel come to judgment!' 'taken by' simply sets the pieces together.",
+     "definitionFit": "Shylock calls Shakespeare's heroine this in The Merchant of Venice, when she is disguised as a lawyer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Daniel"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1182,67 @@
     "text": "Doctor lifted, writer on in American transport",
     "enumeration": "7"
    },
-   "solution": "OMNIBUS"
+   "solution": "OMNIBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transport",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "in a down entry, one part on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "lifted",
+         "at": 7,
+         "note": "in a down entry, lifted letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "MO",
+         "note": "MO is short for medical officer"
+        }
+       ]
+      },
+      {
+       "words": "writer",
+       "at": 15,
+       "gives": "NIB",
+       "note": "a nib is the part of a pen that writes"
+      },
+      {
+       "words": "American",
+       "at": 28,
+       "gives": "US",
+       "note": "US means American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor has been picked up and an author is riding in an American vehicle.",
+     "walkthrough": "'lifted' turns MO into OM, and 'on' sets NIB above US.",
+     "definitionFit": "The full form of 'bus', a public vehicle carrying many passengers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lifted"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1256,49 @@
     "text": "Take a good view of the publicity on Slough",
     "enumeration": "6"
    },
-   "solution": "ADMIRE"
+   "solution": "ADMIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a good view of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "in a down entry, one part on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the publicity",
+       "at": 20,
+       "gives": "AD",
+       "note": "a piece of publicity is an ad"
+      },
+      {
+       "words": "Slough",
+       "at": 37,
+       "gives": "MIRE",
+       "note": "a slough is a bog or swamp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a close look at the advertising for an English town.",
+     "walkthrough": "Slough looks like the town west of London, but here it is a bog. 'on' stacks the pieces.",
+     "definitionFit": "To regard someone or something with approval is to see it in a favourable light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Slough"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1322,34 @@
      }
     ]
    },
-   "solution": "PRINCEOFDENMARK"
+   "solution": "PRINCEOFDENMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little ham acting ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little ham acting",
+       "at": 0,
+       "note": "add the ending that means little, as in piglet, to 'ham' and you have a famous stage role"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A little ham would be a 'hamlet', and Hamlet is the Danish royal heir an actor plays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ham"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1363,31 @@
     "text": "News purveyor may go to the wall",
     "enumeration": "5"
    },
-   "solution": "PAPER"
+   "solution": "PAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "News purveyor",
+      "at": 0,
+      "meaning": "a daily or weekly publication, named in short"
+     },
+     {
+      "text": "may go to the wall",
+      "at": 14,
+      "meaning": "this describes a decorative covering that is pasted on a wall"
+     }
+    ],
+    "explanation": {
+     "surface": "A media company could soon be bankrupt.",
+     "definitionFit": "A daily publication supplies the news, and the decorator's patterned rolls are pasted on walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wall"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1401,58 @@
     "text": "A drink, Including a repeat order",
     "enumeration": "5"
    },
-   "solution": "AGAIN"
+   "solution": "AGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "repeat order",
+      "at": 21,
+      "note": "taken as an instruction to repeat, like a one-word command"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "Including",
+         "at": 9,
+         "note": "including means one part holds another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 2,
+         "gives": "GIN",
+         "note": "gin is an alcoholic drink"
+        },
+        {
+         "words": "a",
+         "at": 19,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the bar wants another of the same.",
+     "definitionFit": "Said as a command, this one word tells somebody to do it once more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1466,49 @@
     "text": "Fenced with Edward, my friend",
     "enumeration": "5"
    },
-   "solution": "PALED"
+   "solution": "PALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fenced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with puts one part beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my friend",
+       "at": 20,
+       "gives": "PAL",
+       "note": "a friend is a pal"
+      },
+      {
+       "words": "Edward",
+       "at": 12,
+       "gives": "ED",
+       "note": "Edward is shortened to Ed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a friend about a sword bout against Edward.",
+     "walkthrough": "'Fenced' suggests swordplay, but it means enclosed with stakes. 'with' joins the pieces.",
+     "definitionFit": "A pale is a fence stake, so the verb means to have enclosed with stakes, as in 'beyond the pale'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fenced"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1522,57 @@
     "text": "With mother at home the couple may get spliced",
     "enumeration": "9"
    },
-   "solution": "MAINBRACE"
+   "solution": "MAINBRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may get spliced",
+      "at": 31,
+      "note": "this describes the thing that gets spliced, so the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with puts one part beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother",
+       "at": 5,
+       "gives": "MA",
+       "note": "mother is ma"
+      },
+      {
+       "words": "at home",
+       "at": 12,
+       "gives": "IN",
+       "note": "at home is in"
+      },
+      {
+       "words": "the couple",
+       "at": 20,
+       "gives": "BRACE",
+       "note": "a couple is a brace, as of pheasants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair hope to marry while Mother is around.",
+     "walkthrough": "'Spliced' is slang for married, but here it is naval: to splice the mainbrace is to serve an extra ration of rum. 'With' joins the pieces.",
+     "definitionFit": "A rope controlling a ship's largest sail; 'splicing' it is the Royal Navy's phrase for issuing extra rum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spliced"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1586,41 @@
     "text": "Sound vibration on a screen perhaps",
     "enumeration": "9"
    },
-   "solution": "RESONANCE"
+   "solution": "RESONANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound vibration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 28,
+       "note": "perhaps suggests one possible ordering of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on a screen",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An audio signal might be displayed as a trace on a monitor.",
+     "definitionFit": "It is the prolonging or strengthening of a note when something oscillates in sympathy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "screen"
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1634,30 @@
     "text": "Declines to receive dirty dishes",
     "enumeration": "5"
    },
-   "solution": "SINKS"
+   "solution": "SINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declines",
+      "at": 0,
+      "meaning": "to decline here is to go down"
+     },
+     {
+      "text": "to receive dirty dishes",
+      "at": 9,
+      "meaning": "this describes the kitchen basins that receive the washing-up"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone refuses to accept unwashed crockery.",
+     "definitionFit": "As a verb it means goes down; as a noun, kitchen basins where the washing-up is put."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Declines"
+    }
+   }
   }
  ]
 }
