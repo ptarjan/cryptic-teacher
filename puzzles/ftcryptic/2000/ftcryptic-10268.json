@@ -16,8 +16,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "CARRIAGE",
+   "1-down": "CHANGE",
+   "2-down": "RUNSAMUCK",
+   "3-down": "IZARD",
+   "4-down": "GREASER",
+   "5-across": "DRIVER",
+   "6-down": "RAILTRACK",
+   "7-down": "VANDA",
+   "8-down": "RELINING",
+   "9-across": "ANNEALED",
+   "10-across": "SIGNAL",
+   "11-down": "CORD",
+   "12-across": "GUARD",
+   "13-across": "SLOWTRAIN",
+   "14-across": "BUFFER",
+   "15-down": "FOOTPLATE",
+   "16-across": "DEADPAN",
+   "17-down": "PASSENGER",
+   "18-down": "CUSTOMER",
+   "19-across": "UNKNOWN",
+   "20-down": "NOON",
+   "21-across": "RAKISH",
+   "21-down": "REDPOLL",
+   "22-down": "EMETIC",
+   "23-across": "TULIPWOOD",
+   "24-down": "LOCAL",
+   "25-across": "STEAM",
+   "25-down": "SALIC",
+   "26-across": "MACHAN",
+   "28-across": "ROLLED",
+   "29-across": "ELECTRIC"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +70,29 @@
     "text": "Bearing in stock",
     "enumeration": "8"
    },
-   "solution": "CARRIAGE"
+   "solution": "CARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearing",
+      "at": 0,
+      "meaning": "the way a person holds themselves, their deportment"
+     },
+     {
+      "text": "in stock",
+      "at": 8,
+      "meaning": "stock is rolling stock, the vehicles of a railway, and this is one found among them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone's posture and deportment is their carriage, and a railway coach is a carriage within a train's rolling stock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +106,50 @@
     "text": "To die in church is to go out of stock and in again",
     "enumeration": "6"
    },
-   "solution": "CHANGE"
+   "solution": "CHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to go out of stock and in again",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "pick": 1,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 10,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "words": "To die",
+       "at": 0,
+       "gives": "HANG",
+       "note": "to hang is to die on the gallows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about dying in church is sold out, then restocked.",
+     "walkthrough": "'Stock' is rolling stock, so going out of it and in again is leaving one train for another.",
+     "definitionFit": "A traveller who gets off one train and boards another has to change."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +169,41 @@
      }
     ]
    },
-   "solution": "RUNSAMUCK"
+   "solution": "RUNSAMUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goes wild",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One way to",
+       "at": 0,
+       "note": "one way to arrange things suggests a possible ordering of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unmask cur",
+       "at": 11,
+       "note": "taken as written, the letters to be arranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A method of exposing a scoundrel gets out of control.",
+     "definitionFit": "Someone who rushes about in an uncontrolled frenzy is out of hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +217,46 @@
     "text": "Chamois decapitates dragon",
     "enumeration": "5"
    },
-   "solution": "IZARD"
+   "solution": "IZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chamois",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "decapitates",
+       "at": 8,
+       "note": "to decapitate is to cut off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dragon",
+       "at": 20,
+       "gives": "LIZARD",
+       "note": "a dragon such as the Komodo dragon is a lizard"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountain goat-antelope beheads a fire-breathing monster.",
+     "definitionFit": "The name given in the Pyrenees to the local goat-antelope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dragon"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +270,35 @@
     "text": "Ingratiating mechanic",
     "enumeration": "7"
    },
-   "solution": "GREASER"
+   "solution": "GREASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ingratiating mechanic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ingratiating mechanic",
+       "at": 0,
+       "note": "a worker who lubricates machines, and also a person whose manner is oily"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word covers someone who oils machinery and someone who oils people with flattery.",
+     "definitionFit": "Both a person who lubricates engines and a smarmy flatterer can be described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ingratiating"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +312,29 @@
     "text": "Stockman in the club",
     "enumeration": "6"
    },
-   "solution": "DRIVER"
+   "solution": "DRIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stockman",
+      "at": 0,
+      "meaning": "a man working on rolling stock, at the controls of the train"
+     },
+     {
+      "text": "the club",
+      "at": 12,
+      "meaning": "a golf club, the one used for long shots from the tee"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The person at a train's controls is its driver, and a driver is also the golf club for long tee shots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stockman"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +348,35 @@
     "text": "A company that takes stock has its points",
     "enumeration": "9"
    },
-   "solution": "RAILTRACK"
+   "solution": "RAILTRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A company that takes stock has its points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A company that takes stock has its points",
+       "at": 0,
+       "note": "the stock is rolling stock and the points are the movable switches between lines; a British firm once owned them all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Railtrack was the company that owned Britain's railway lines from 1994 to 2002; it carried the stock and had the points, which are rail switches.",
+     "definitionFit": "The privatised British firm owned the lines that carry trains, complete with their switches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,7 +390,35 @@
     "text": "Orchid for the museum?",
     "enumeration": "5"
    },
-   "solution": "VANDA"
+   "solution": "VANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orchid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "V AND A",
+     "parts": [
+      {
+       "words": "the museum",
+       "at": 11,
+       "note": "a London museum of art and design, named after a queen and her consort, is usually known by its two initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower is intended for display in a gallery.",
+     "walkthrough": "The Victoria and Albert Museum in London is called the V&A.",
+     "definitionFit": "A genus of tropical Asian plants with showy flowers, popular with growers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -149,7 +432,31 @@
     "text": "Providing new protection for material or base for stock?",
     "enumeration": "8"
    },
-   "solution": "RELINING"
+   "solution": "RELINING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Providing new protection for material",
+      "at": 0,
+      "meaning": "giving a coat or curtain a fresh inner layer"
+     },
+     {
+      "text": "base for stock",
+      "at": 41,
+      "meaning": "carried on from 'Providing new': laying fresh rails for trains to run on"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Providing new' serves both halves: new protection inside a garment, or a new railway line under the rolling stock.",
+     "definitionFit": "Relining a coat gives it a fresh inner layer; read as re-line-ing, it would supply a new railway line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 9,
@@ -163,7 +470,41 @@
     "text": "English girl and Welsh boy are toughened",
     "enumeration": "8"
    },
-   "solution": "ANNEALED"
+   "solution": "ANNEALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "toughened",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English girl",
+       "at": 0,
+       "gives": "ANNE",
+       "note": "Anne is a typical English girl's name"
+      },
+      {
+       "words": "Welsh boy",
+       "at": 17,
+       "gives": "ALED",
+       "note": "Aled is a Welsh boy's name, as in the singer Aled Jones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two youngsters from either side of the border have been hardened by life.",
+     "definitionFit": "Metal or glass heated and slowly cooled has been made less brittle and so stronger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "toughened"
+    }
+   }
   },
   {
    "number": 10,
@@ -177,7 +518,29 @@
     "text": "Outstanding guide for stock",
     "enumeration": "6"
    },
-   "solution": "SIGNAL"
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding",
+      "at": 0,
+      "meaning": "notable or remarkable, as in an exceptional achievement"
+     },
+     {
+      "text": "guide for stock",
+      "at": 12,
+      "meaning": "stock is rolling stock, and this device by the line tells trains to stop or go"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A signal success is a remarkable one, and a railway signal tells trains when to proceed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +554,47 @@
     "text": "Third or fourth means of communication in stock",
     "enumeration": "4"
    },
-   "solution": "CORD"
+   "solution": "CORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "means of communication in stock",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Third",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the third letter of the alphabet"
+      },
+      {
+       "words": "or",
+       "at": 6,
+       "gives": "OR"
+      },
+      {
+       "words": "fourth",
+       "at": 9,
+       "gives": "D",
+       "note": "D is the fourth letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop holds several methods of getting in touch, and this is number three or four.",
+     "walkthrough": "British trains had a communication cord, a cable passengers pulled to make the train stop in an emergency.",
+     "definitionFit": "Passengers on a British train pulled the communication cord to stop it in an emergency."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +608,41 @@
     "text": "Stockman is a drug abuser",
     "enumeration": "5"
    },
-   "solution": "GUARD"
+   "solution": "GUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stockman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abuser",
+       "at": 19,
+       "note": "an abuser mistreats things, so the letters are knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drug",
+       "at": 12,
+       "note": "taken as written, the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cattle hand is addicted to narcotics.",
+     "definitionFit": "The railway official in charge of a train works with rolling stock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stockman"
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +662,60 @@
      }
     ]
    },
-   "solution": "SLOWTRAIN"
+   "solution": "SLOWTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stock that's stopping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 65,
+       "note": "outside says that one piece goes around the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being killed",
+       "at": 52,
+       "gives": "SLAIN",
+       "note": "slain means killed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "anything from Yorkshire",
+         "at": 22,
+         "gives": "OWT",
+         "note": "owt is Yorkshire dialect for anything"
+        },
+        {
+         "words": "river",
+         "at": 46,
+         "gives": "R",
+         "note": "R is the map abbreviation for river"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supplies put an end to slaughter beside a northern English waterway.",
+     "walkthrough": "'Yorkshire river' looks like a unit, but it splits: the dialect word for anything, then a plain abbreviation.",
+     "definitionFit": "Rolling stock that keeps stopping at every station takes a long time over its journey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stock"
+    }
+   }
   },
   {
    "number": 14,
@@ -239,7 +729,29 @@
     "text": "Old chap preventing progress of stock",
     "enumeration": "6"
    },
-   "solution": "BUFFER"
+   "solution": "BUFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old chap",
+      "at": 0,
+      "meaning": "a fusty or old-fashioned elderly fellow, in British slang"
+     },
+     {
+      "text": "preventing progress of stock",
+      "at": 9,
+      "meaning": "a sprung barrier at the end of a railway line, which stops trains going further"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An old buffer is a fusty elderly man in British slang, and a railway buffer stops a train at the end of the line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 15,
@@ -253,7 +765,47 @@
     "text": "Left pot of tea stewing in stock operating space",
     "enumeration": "9"
    },
-   "solution": "FOOTPLATE"
+   "solution": "FOOTPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stock operating space",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stewing",
+       "at": 16,
+       "note": "stewing mixes the ingredients in a pot, so the letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "pot of tea",
+       "at": 5,
+       "note": "taken as written, part of the letters to be mixed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forgotten teapot goes bitter in a warehouse.",
+     "walkthrough": "'Stock' is rolling stock: the space is where a steam engine's crew stand.",
+     "definitionFit": "The platform in a locomotive's cab where the crew stand to work the engine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +819,42 @@
     "text": "Not the living god? I won't have the expression!",
     "enumeration": "7"
    },
-   "solution": "DEADPAN"
+   "solution": "DEADPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I won't have the expression",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not the living",
+       "at": 0,
+       "gives": "DEAD",
+       "note": "those not living are dead"
+      },
+      {
+       "words": "god",
+       "at": 15,
+       "gives": "PAN",
+       "note": "Pan is the Greek god of shepherds and the wild"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody objects indignantly to a blasphemous phrase.",
+     "walkthrough": "'Expression' sounds like a turn of phrase, but it is the look on a face.",
+     "definitionFit": "Someone with a straight, blank face shows no emotion at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "expression"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +868,54 @@
     "text": "Certify English queen fit to be a person in stock.",
     "enumeration": "9"
    },
-   "solution": "PASSENGER"
+   "solution": "PASSENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a person in stock",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "fit",
+       "at": 22,
+       "note": "fit suggests parts slotting together side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Certify",
+       "at": 0,
+       "gives": "PASS",
+       "note": "to pass is to approve officially, as when an examiner certifies someone fit"
+      },
+      {
+       "words": "English",
+       "at": 8,
+       "gives": "ENG"
+      },
+      {
+       "words": "queen",
+       "at": 16,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, Queen Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor declares the monarch healthy enough to be kept on the shelves.",
+     "walkthrough": "'Fit' joins the pieces, and also colours 'Certify', since an examiner certifies someone fit.",
+     "definitionFit": "Somebody riding inside rolling stock is travelling by train."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 18,
@@ -295,7 +929,42 @@
     "text": "… now called to produce more cuts",
     "enumeration": "8"
    },
-   "solution": "CUSTOMER"
+   "solution": "CUSTOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "now called",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to produce",
+       "at": 13,
+       "note": "to produce is to make something new out of the letters supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more cuts",
+       "at": 24,
+       "note": "taken as written, the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is summoned to come up with further savings.",
+     "walkthrough": "The dots carry on from the previous down clue: a person in rolling stock is now called this by railway companies.",
+     "definitionFit": "Modern railway companies use this word for the people who travel on their trains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
+   }
   },
   {
    "number": 19,
@@ -309,7 +978,42 @@
     "text": "Piece of junk now needed in equation",
     "enumeration": "7"
    },
-   "solution": "UNKNOWN"
+   "solution": "UNKNOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in equation",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Piece of",
+       "at": 0,
+       "note": "Piece of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "junk now needed",
+       "at": 9,
+       "gives": "UNKNOWN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bit of scrap is suddenly required for a sum.",
+     "definitionFit": "The x or y in algebra is a quantity whose value has to be found."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Piece"
+    }
+   }
   },
   {
    "number": 20,
@@ -323,7 +1027,40 @@
     "text": "Time for continuous refusal?",
     "enumeration": "4"
    },
-   "solution": "NOON"
+   "solution": "NOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "refusal",
+       "at": 20,
+       "gives": "NO",
+       "note": "no is the word of refusal"
+      },
+      {
+       "words": "continuous",
+       "at": 9,
+       "gives": "ON",
+       "note": "something continuous is still on, still going"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The moment has come to keep turning something down.",
+     "definitionFit": "Twelve o'clock, the middle of the day, is a moment on the clock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -337,7 +1074,35 @@
     "text": "Disreputably inclined?",
     "enumeration": "6"
    },
-   "solution": "RAKISH"
+   "solution": "RAKISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disreputably inclined?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disreputably inclined",
+       "at": 0,
+       "note": "inclined can mean tending to behave a certain way or leaning at a slope"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A rake is a dissolute man, and also a slope, as of a theatre stage.",
+     "definitionFit": "A rake is both a dissolute man and a slope, so the word suits loose morals and a tilt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclined"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,7 +1116,41 @@
     "text": "Bird at left-wing election",
     "enumeration": "7"
    },
-   "solution": "REDPOLL"
+   "solution": "REDPOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left-wing",
+       "at": 8,
+       "gives": "RED",
+       "note": "red is the colour of the political left"
+      },
+      {
+       "words": "election",
+       "at": 18,
+       "gives": "POLL",
+       "note": "a poll is an election or vote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feathered creature turns up at a socialist ballot.",
+     "definitionFit": "A small finch with a crimson patch on its head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left-wing"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1164,72 @@
     "text": "Part of our theme and part of our authorisation makes one throw up",
     "enumeration": "6"
    },
-   "solution": "EMETIC"
+   "solution": "EMETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes one throw up",
+      "at": 48,
+      "note": "a phrase describing what the medicine does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "pick": 1,
+         "note": "part of says that only some letters of a word are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our theme",
+         "at": 8,
+         "gives": "EME",
+         "note": "three consecutive letters within the words as printed"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 22,
+         "pick": 2,
+         "note": "part of says that only a portion of a word is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our authorisation",
+         "at": 30,
+         "gives": "TICKET",
+         "note": "a ticket is what authorises a train traveller to be aboard"
+        },
+        {
+         "gives": "KET"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The puzzle's subject and its official approval together are enough to sicken anyone.",
+     "walkthrough": "'Our authorisation' is the traveller's TICKET, and the second 'part of' keeps only its first half.",
+     "definitionFit": "A substance that induces vomiting, given for instance after swallowing poison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "authorisation"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1243,70 @@
     "text": "I supply veneer to posh speaker interrupting couple with an overdose",
     "enumeration": "9"
    },
-   "solution": "TULIPWOOD"
+   "solution": "TULIPWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I supply veneer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "interrupting",
+         "at": 32,
+         "note": "interrupting means breaking in, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "couple",
+         "at": 45,
+         "gives": "TWO",
+         "note": "a couple is two"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "posh",
+           "at": 19,
+           "gives": "U",
+           "note": "U stands for upper-class, hence posh"
+          },
+          {
+           "words": "speaker",
+           "at": 24,
+           "gives": "LIP",
+           "note": "a lip is a part of the mouth used in speaking"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "an overdose",
+       "at": 57,
+       "gives": "OD",
+       "note": "OD is the abbreviation for overdose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furniture merchant helps a well-spoken orator who barges in on a drugged pair.",
+     "definitionFit": "A tree's pale or striped timber, cut thin by cabinet-makers to face furniture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speaker"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +1320,29 @@
     "text": "Stopping with stock at pub?",
     "enumeration": "5"
    },
-   "solution": "LOCAL"
+   "solution": "LOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopping with stock",
+      "at": 0,
+      "meaning": "stock is rolling stock: a train of this kind halts at every station nearby"
+     },
+     {
+      "text": "pub",
+      "at": 23,
+      "meaning": "the British drinking place nearest to home"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A local train stops at every station, and in Britain your local is your neighbourhood pub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 25,
@@ -407,7 +1356,40 @@
     "text": "Stock mover on the southern side",
     "enumeration": "5"
    },
-   "solution": "STEAM"
+   "solution": "STEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stock mover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 19,
+       "gives": "S"
+      },
+      {
+       "words": "side",
+       "at": 28,
+       "gives": "TEAM",
+       "note": "a side is a sports team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A removal worker for goods operates in the south.",
+     "definitionFit": "Vapour from boiling water powered the old locomotives that pulled rolling stock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stock"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1403,40 @@
     "text": "Gets a licence to keep law of succession",
     "enumeration": "5"
    },
-   "solution": "SALIC"
+   "solution": "SALIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "law of succession",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 15,
+       "note": "to keep is to hold within, so the letters lie inside neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets a licence",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody obtains permission to hang on to the rules of inheritance.",
+     "definitionFit": "The Frankish legal code famously barred women from inheriting a throne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1450,62 @@
     "text": "Chap insufficient in himself for tiger shooting",
     "enumeration": "6"
    },
-   "solution": "MACHAN"
+   "solution": "MACHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for tiger shooting",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "himself",
+       "at": 21,
+       "gives": "MAN",
+       "note": "himself refers to a man"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "insufficient",
+         "at": 5,
+         "note": "insufficient means not enough of it is there, so the end is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chap",
+         "at": 0,
+         "note": "taken as written before it is cut short"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow lacks the nerve to go hunting big cats.",
+     "definitionFit": "A raised platform in a tree, used in India by hunters waiting for big game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "insufficient"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,6 +1524,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FOGLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning that you can't see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 35,
+       "note": "during means in the course of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "air travel",
+       "at": 42,
+       "gives": "FLIGHT",
+       "note": "flight is travel by air"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 30,
+         "note": "back means in the opposite direction, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 27,
+         "gives": "GO",
+         "note": "taken as written before it is turned"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous passenger is told of an invisible hazard and wants the plane to turn round.",
+     "walkthrough": "The surface makes the warning invisible, but it is a lamp that shows up when you, the driver, can't see.",
+     "definitionFit": "A bright lamp on a vehicle alerts others when mist makes it impossible to see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Warning"
+    }
    }
   },
   {
@@ -468,7 +1593,29 @@
     "text": "What our stock definitively did to go with gold",
     "enumeration": "6"
    },
-   "solution": "ROLLED"
+   "solution": "ROLLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What our stock definitively did",
+      "at": 0,
+      "meaning": "our stock is a railway's vehicles, named for moving on wheels"
+     },
+     {
+      "text": "to go with gold",
+      "at": 32,
+      "meaning": "a word placed before gold names a thin coating of it on a cheaper metal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rolling stock by definition rolled along, and rolled gold is a thin gold coating on cheaper metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 29,
@@ -482,7 +1629,56 @@
     "text": "Choose almost wealthy power in stock",
     "enumeration": "8"
    },
-   "solution": "ELECTRIC"
+   "solution": "ELECTRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "power in stock",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Choose",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "to elect is to choose"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 7,
+         "note": "almost means not quite all, so the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wealthy",
+         "at": 14,
+         "gives": "RICH",
+         "note": "rich means wealthy"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor opts for the influence that nearly affluent shareholders have.",
+     "definitionFit": "Many modern trains run on current drawn from overhead wires or a third rail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   }
  ]
 }
