@@ -15,8 +15,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 1 answers the paper printed",
+  "printed": {
+   "27-across": "AROMA"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "BATTERY",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "TRANSIT",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "NEPENTHE",
+    "sure": 88,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "LIFELINES",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "LOSESFACE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "SAVOYARDS",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "SHAPE",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "DYER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,8 +78,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Guns accompany' assault?",
+    "text": "Guns accompany assault?",
     "enumeration": "7"
+   },
+   "solution": "BATTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guns",
+      "at": 0,
+      "meaning": "a group of artillery pieces that fire together, taken as one unit"
+     },
+     {
+      "text": "accompany assault",
+      "at": 5,
+      "meaning": "the legal offence that traditionally follows assault in a criminal charge"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Artillery pieces form one, and in law the charge of assault is commonly coupled with it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "accompany"
+    }
    }
   },
   {
@@ -40,8 +114,54 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fruit with a lot of ice, as .Tom ordered",
+    "text": "Fruit with a lot of ice, as Tom ordered",
     "enumeration": "9"
+   },
+   "solution": "BERGAMOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0,
+      "note": "fruit can be a plural, for several pieces of it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a lot of ice",
+       "at": 11,
+       "gives": "BERG",
+       "note": "a berg is a huge floating mass of ice"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 32,
+         "note": "putting things in order means arranging them, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as Tom",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom asked for a very cold fruity dessert.",
+     "definitionFit": "These are sour citrus growths whose rind oil flavours Earl Grey tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -55,6 +175,34 @@
    "clue": {
     "text": "Goods are still going in this",
     "enumeration": "7"
+   },
+   "solution": "TRANSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goods are still going in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goods are still going in this",
+       "at": 0,
+       "note": "'still going' sounds like trade carrying on, but the goods are literally travelling and have yet to arrive"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goods on their way have not arrived: they sit motionless in the vehicle yet keep moving."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -68,6 +216,59 @@
    "clue": {
     "text": "Come out with national communist youth leaders in a crisis",
     "enumeration": "9"
+   },
+   "solution": "EMERGENCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a crisis",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Come out",
+       "at": 0,
+       "gives": "EMERGE",
+       "note": "to emerge is to come out"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders",
+         "at": 39,
+         "note": "the leaders of words are their opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "national",
+         "at": 14
+        },
+        {
+         "words": "communist",
+         "at": 23
+        },
+        {
+         "words": "youth",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heads of a red youth movement go on strike at a tense time.",
+     "definitionFit": "Both are sudden dangerous situations that call for urgent action."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "leaders"
+    }
    }
   },
   {
@@ -81,6 +282,55 @@
    "clue": {
     "text": "Barker's outbursts raised wages a point",
     "enumeration": "4"
+   },
+   "solution": "YAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker's outbursts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 19,
+         "note": "raised means lifted up, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wages",
+         "at": 26,
+         "gives": "PAY",
+         "note": "pay is wages"
+        }
+       ]
+      },
+      {
+       "words": "a point",
+       "at": 32,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loud complaints from someone called Barker won a small increase in salary.",
+     "walkthrough": "'raised' turns PAY into YAP.",
+     "definitionFit": "The barker is a small dog, and these are its sharp shrill noises."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barker's"
+    }
    }
   },
   {
@@ -94,6 +344,60 @@
    "clue": {
     "text": "Painter of one vessel carried by officer",
     "enumeration": "7"
+   },
+   "solution": "MATISSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carried by",
+       "at": 22,
+       "note": "what is carried is held within its carrier, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "officer",
+       "at": 33,
+       "gives": "MATE",
+       "note": "a mate is an officer on a merchant ship"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 11,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "vessel",
+         "at": 15,
+         "gives": "SS",
+         "note": "SS, for steamship, is the prefix to a vessel's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's officer holds a man who paints one particular boat.",
+     "walkthrough": "'Painter' is also a boat's mooring rope, which suits the nautical surface, but here it is an artist. 'carried by' puts I and SS inside MATE.",
+     "definitionFit": "Henri Matisse was the French artist who led the Fauves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Painter"
+    }
    }
   },
   {
@@ -113,6 +417,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAILEDFIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show of physical strength",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Posted",
+       "at": 0,
+       "gives": "MAILED",
+       "note": "mailed means sent by post"
+      },
+      {
+       "words": "striker",
+       "at": 7,
+       "gives": "FIST",
+       "note": "a fist is what strikes a blow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker on strike is sent somewhere to display muscle.",
+     "walkthrough": "The striker is no worker on a picket line but the hand that hits; as the whole phrase, 'mailed' means armoured.",
+     "definitionFit": "The armoured hand stands for the threat of armed force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "striker"
+    }
    }
   },
   {
@@ -126,6 +466,59 @@
    "clue": {
     "text": "Banter poor East over sweetheart",
     "enumeration": "5"
+   },
+   "solution": "TEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "over means on top, so in a down clue one part stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 7,
+         "note": "poor means badly made, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "East",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "sweetheart",
+       "at": 22,
+       "gives": "E",
+       "note": "the heart of the word 'sweet' is its middle letter, E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feeble jokes from the East are made about a girlfriend.",
+     "walkthrough": "'over' stands TEAS (the anagram of EAST, from 'poor') above the E.",
+     "definitionFit": "As verbs, both mean to make fun of someone playfully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweetheart"
+    }
    }
   },
   {
@@ -137,8 +530,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fish swallowed by son poet",
+    "text": "Fish swallowed by son of poet",
     "enumeration": "7"
+   },
+   "solution": "SKELTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 5,
+       "note": "what is swallowed ends up inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "son",
+       "at": 18,
+       "gives": "SON",
+       "note": "taken as written"
+      },
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "KELT",
+       "note": "a kelt is a salmon that has just spawned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's boy has gulped down a fish.",
+     "definitionFit": "John Skelton was a Tudor writer of verse and tutor to the future Henry VIII."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
    }
   },
   {
@@ -152,6 +587,54 @@
    "clue": {
     "text": "Weird quarter up-country",
     "enumeration": "5"
+   },
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quarter",
+       "at": 6,
+       "gives": "E",
+       "note": "E is east, a quarter of the compass"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 14,
+         "note": "up means going upwards, so in a down clue the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "country",
+         "at": 17,
+         "gives": "EIRE",
+         "note": "Eire is Ireland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a strange district far inland.",
+     "walkthrough": "Split 'up-country': 'up' turns EIRE into ERIE.",
+     "definitionFit": "Both describe something strange in an unsettling, uncanny way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up-country"
+    }
    }
   },
   {
@@ -165,6 +648,40 @@
    "clue": {
     "text": "More adequate material herein for an author?",
     "enumeration": "5"
+   },
+   "solution": "READE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an author",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "material herein",
+       "at": 14,
+       "note": "the stuff you need is in here, so look inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "More adequate",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is promised better subject matter in these pages.",
+     "definitionFit": "Charles Reade was the Victorian novelist who wrote The Cloister and the Hearth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -178,6 +695,48 @@
    "clue": {
     "text": "Ship soldier joined with some hesitation",
     "enumeration": "9"
+   },
+   "solution": "PRIVATEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joined with",
+       "at": 13,
+       "note": "joining two things sets one directly alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldier",
+       "at": 5,
+       "gives": "PRIVATE",
+       "note": "a private is a soldier of the lowest rank"
+      },
+      {
+       "words": "some hesitation",
+       "at": 25,
+       "gives": "ER",
+       "note": "er is a sound made by a hesitant speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous soldier comes aboard a vessel rather unwillingly.",
+     "definitionFit": "A privately owned armed vessel licensed by a government to attack enemy merchantmen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joined"
+    }
    }
   },
   {
@@ -189,8 +748,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Allot gains for distribution about a quarter",
+    "text": "Allot gains for distribution — about a quarter",
     "enumeration": "6"
+   },
+   "solution": "ASSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "for distribution",
+         "at": 12,
+         "note": "things to be distributed are spread around, so letters get rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gains",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "a quarter",
+       "at": 37,
+       "gives": "S",
+       "note": "S is south, a quarter of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company is paying out about a quarter of its profits.",
+     "walkthrough": "'quarter' looks like 25 per cent but is a compass direction; 'about' wraps ASIGN (the anagram of GAINS, from 'for distribution') round it.",
+     "definitionFit": "Both mean to give out a share or a task to someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -204,6 +816,34 @@
    "clue": {
     "text": "Drink I was sorry to order?",
     "enumeration": "8"
+   },
+   "solution": "NEPENTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink I was sorry to order?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink I was sorry to order",
+       "at": 0,
+       "note": "it sounds like regretting a choice at the bar, but the sorrow came first: this is what you order because you are sad"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Homer it is the potion that banishes grief, so a sorrowful person would ask for it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sorry"
+    }
    }
   },
   {
@@ -217,6 +857,43 @@
    "clue": {
     "text": "Girls stop for player",
     "enumeration": "10"
+   },
+   "solution": "CLARABELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stop for player",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "CLARA",
+       "note": "Clara is a girl's name"
+      },
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "BELLA",
+       "note": "Bella is another girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young women pause to let a musician or sportsman by.",
+     "walkthrough": "'stop' reads as a verb, but it is a noun: the knob an organist pulls out.",
+     "definitionFit": "It is an organ stop with a soft flute-like tone, so the player is an organist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -228,8 +905,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "Frequently loud In tone, perhaps",
+    "text": "Frequently loud in tone, perhaps",
     "enumeration": "5"
+   },
+   "solution": "OFTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frequently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 25,
+         "note": "perhaps suggests it might be otherwise, so the letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tone",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "loud",
+       "at": 11,
+       "gives": "F",
+       "note": "F, for forte, marks loud music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's voice tends to be too noisy.",
+     "walkthrough": "'in' puts F inside OTEN, the anagram of TONE signalled by 'perhaps'.",
+     "definitionFit": "Both are adverbs saying something happens many times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -249,6 +978,32 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIFELINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ropes",
+      "at": 0,
+      "meaning": "cords thrown to people in danger in the water"
+     },
+     {
+      "text": "in Boswell",
+      "at": 6,
+      "meaning": "James Boswell wrote a famous biography of Samuel Johnson; think of what its title calls it and what its pages are made of"
+     }
+    ],
+    "explanation": {
+     "surface": "A biographer is being dragged into some scheme.",
+     "walkthrough": "'Ropes in' looks like a verb meaning recruits, but split it into two definitions.",
+     "definitionFit": "Cords thrown to save the drowning; and Boswell's book is the Life of Samuel Johnson, so its text consists of such lines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ropes"
+    }
    }
   },
   {
@@ -260,7 +1015,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "14 discountenanced ?",
+    "text": "Is discountenanced?",
     "enumeration": "5,4",
     "separators": [
      {
@@ -268,6 +1023,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSESFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is discountenanced?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is discountenanced",
+       "at": 0,
+       "note": "a countenance is the front of the head, so take the word literally as having it removed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To be discountenanced is to be embarrassed or humiliated, and the word contains countenance, the visage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "discountenanced"
+    }
    }
   },
   {
@@ -279,8 +1062,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old sailor is. to make counter-bombardment",
+    "text": "Old sailor is to make counter-bombardment",
     "enumeration": "9"
+   },
+   "solution": "SHELLBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHELL BACK",
+     "parts": [
+      {
+       "words": "to make counter-bombardment",
+       "at": 14,
+       "note": "to return artillery fire at those who fired on you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval veteran is about to return the enemy's fire.",
+     "definitionFit": "It is nautical slang for a veteran seaman, especially one who has crossed the equator."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "counter-bombardment"
+    }
    }
   },
   {
@@ -294,6 +1106,30 @@
    "clue": {
     "text": "Natives in the Mikado?",
     "enumeration": "9"
+   },
+   "solution": "SAVOYARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natives",
+      "at": 0,
+      "meaning": "people from a particular Alpine region between France and Italy"
+     },
+     {
+      "text": "in the Mikado",
+      "at": 8,
+      "meaning": "performers in Gilbert and Sullivan operas, named after the London theatre where they were staged"
+     }
+    ],
+    "explanation": {
+     "surface": "The Japanese townsfolk in a comic opera.",
+     "definitionFit": "People from Savoy in the Alps, and the members of the D'Oyly Carte company who sang Gilbert and Sullivan operas at the Savoy Theatre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Natives"
+    }
    }
   },
   {
@@ -307,6 +1143,48 @@
    "clue": {
     "text": "Clothing on the river being a waistcoat",
     "enumeration": "7"
+   },
+   "solution": "VESTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "on means on top of, so in a down clue one part stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a waistcoat",
+       "at": 28,
+       "gives": "VEST",
+       "note": "vest is the tailor's and American word for a waistcoat"
+      },
+      {
+       "words": "the river",
+       "at": 12,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The only garment floating on the water is a waistcoat.",
+     "definitionFit": "It is a literary word for garments or dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -318,8 +1196,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "A form of international HO",
+    "text": "A form of international HQ",
     "enumeration": "5"
+   },
+   "solution": "SHAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A form",
+      "at": 0,
+      "meaning": "an outline or figure"
+     },
+     {
+      "text": "international HQ",
+      "at": 10,
+      "meaning": "the acronym of NATO's military headquarters in Europe"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A form is an outline, and the acronym stands for Supreme Headquarters Allied Powers Europe, NATO's command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -333,6 +1234,56 @@
    "clue": {
     "text": "Sea-food for Jack, and a hash for Noel",
     "enumeration": "7"
+   },
+   "solution": "ABALONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea-food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 13,
+       "gives": "AB",
+       "note": "a jack is a sailor, and AB stands for able-bodied seaman"
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hash for",
+         "at": 25,
+         "note": "a hash is a jumbled mess, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Noel",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two diners order: one wants fish, the other a plate of chopped meat.",
+     "walkthrough": "The diners are fodder: Jack is a sailor, and 'hash for' makes LONE from NOEL.",
+     "definitionFit": "It is an edible shellfish with an ear-shaped shell lined with mother-of-pearl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
    }
   },
   {
@@ -346,6 +1297,59 @@
    "clue": {
     "text": "Give an account of seed distribution round bed",
     "enumeration": "8"
+   },
+   "solution": "DESCRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give an account of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 37,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distribution",
+         "at": 24,
+         "note": "distributing things scatters them, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seed",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "bed",
+       "at": 43,
+       "gives": "CRIB",
+       "note": "a crib is a baby's bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener reports on how the sowing was done in the border.",
+     "walkthrough": "The gardener's bed is really a child's; 'round' wraps DESE (the anagram of SEED, from 'distribution') about CRIB.",
+     "definitionFit": "Both mean to say in words what something was like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -359,6 +1363,54 @@
    "clue": {
     "text": "Pole, mounted, in charge of this sort of column",
     "enumeration": "5"
+   },
+   "solution": "DORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of column",
+      "at": 28,
+      "note": "the phrase asks for an adjective that can stand before the word column"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounted",
+         "at": 6,
+         "note": "mounted means gone up, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pole",
+         "at": 0,
+         "gives": "ROD",
+         "note": "a rod is a pole"
+        }
+       ]
+      },
+      {
+       "words": "in charge",
+       "at": 15,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Polish cavalryman commands a body of marching troops.",
+     "walkthrough": "The military column is really an architectural one; 'mounted' turns ROD into DOR.",
+     "definitionFit": "It is the plainest of the Greek orders of architecture, named by its style of pillar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "column"
+    }
    }
   },
   {
@@ -370,8 +1422,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Set out by road about une",
+    "text": "Set out by road about one",
     "enumeration": "5"
+   },
+   "solution": "RADIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 4,
+         "note": "out means not in the right place, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone began a drive at around one o'clock.",
+     "walkthrough": "Split 'Set out': 'Set' is a noun, and 'about' wraps RADO (the anagram of ROAD, from 'out') round I.",
+     "definitionFit": "A set is a broadcast receiver, as in a wireless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
    }
   },
   {
@@ -385,6 +1490,70 @@
    "clue": {
     "text": "Attack a girl returning about one",
     "enumeration": "6"
+   },
+   "solution": "ASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 24,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "returning",
+           "at": 14,
+           "note": "returning means going back, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "girl",
+           "at": 9,
+           "gives": "LASS",
+           "note": "a lass is a girl"
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 30,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is to be ambushed on her way home at around one o'clock.",
+     "walkthrough": "'about' looks like 'roughly' with a time, but it wraps SSAL (LASS turned by 'returning') round I.",
+     "definitionFit": "Both are verbs meaning to set upon someone violently."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -398,6 +1567,30 @@
    "clue": {
     "text": "Poet using colourful material?",
     "enumeration": "4"
+   },
+   "solution": "DYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "an eighteenth-century Welsh writer of verse, author of Grongar Hill"
+     },
+     {
+      "text": "using colourful material",
+      "at": 5,
+      "meaning": "describing a worker who changes the hue of cloth"
+     }
+    ],
+    "explanation": {
+     "surface": "A writer of verse draws on vivid subjects.",
+     "definitionFit": "John Dyer was a Welsh writer of verse; a person who tints cloth also works with colourful material."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -411,6 +1604,60 @@
    "clue": {
     "text": "A song or two about the East",
     "enumeration": "9"
+   },
+   "solution": "ROUNDELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so something is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "or two",
+         "at": 7,
+         "gives": "ROUND",
+         "note": "a round is a song sung by voices entering in turn"
+        },
+        {
+         "words": "or two",
+         "at": 7,
+         "gives": "LAY",
+         "note": "a lay is a song or ballad, the second of the pair"
+        }
+       ]
+      },
+      {
+       "words": "the East",
+       "at": 20,
+       "gives": "E",
+       "note": "E is the abbreviation for East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone performs a few numbers on an oriental theme.",
+     "walkthrough": "'two' means two more songs, ROUND and LAY, and 'about' sets them either side of E.",
+     "definitionFit": "It is a short simple tune with a refrain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -425,7 +1672,39 @@
     "text": "Pervasive quality of a capital to its citizens",
     "enumeration": "5"
    },
-   "solution": "AROMA"
+   "solution": "AROMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pervasive quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "capital to its citizens",
+       "at": 23,
+       "gives": "ROMA",
+       "note": "Roma is what Italians call their capital, Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Residents sense a special atmosphere that fills their city.",
+     "definitionFit": "A smell spreads through a place, and the word also covers a subtle distinctive character."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 28,
@@ -436,8 +1715,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fiddle in Carmen? Nothing .unusual",
+    "text": "Fiddle in Carmen? Nothing unusual",
     "enumeration": "7"
+   },
+   "solution": "CREMONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fiddle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 26,
+       "note": "out of the usual order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carmen",
+       "at": 10
+      },
+      {
+       "words": "Nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Violins turning up in the score of Bizet's opera are only to be expected.",
+     "definitionFit": "A fine violin made in the Italian city of that name, home of Stradivari, is called after it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -449,8 +1768,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pole demands whisky — two -gallons",
+    "text": "Pole demands whisky — two gallons",
     "enumeration": "7"
+   },
+   "solution": "RYEPECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "whisky",
+       "at": 13,
+       "gives": "RYE",
+       "note": "rye is a whisky distilled from that grain"
+      },
+      {
+       "words": "two gallons",
+       "at": 22,
+       "gives": "PECK",
+       "note": "a peck is an old dry measure equal to two gallons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thirsty man from Warsaw insists on an enormous amount of spirits.",
+     "walkthrough": "The Pole is not a person from Poland but a length of wood.",
+     "definitionFit": "It is an iron-tipped stake used on the Thames for mooring a punt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
    }
   }
  ]
