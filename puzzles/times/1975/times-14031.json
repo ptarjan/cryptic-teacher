@@ -15,9 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "2-down": "CLOUT",
+   "3-down": "IMPOLITIC",
+   "4-down": "TWENTY",
+   "6-down": "IRRITANT",
+   "7-down": "THROW",
+   "8-down": "EVANGELIC",
+   "9-across": "COMPRESSOR",
+   "10-across": "REAP",
+   "11-across": "STILETTO",
+   "12-across": "TOWAGE",
+   "14-down": "MARMADUKE",
+   "16-down": "TERMINATE",
+   "17-down": "RELEASED",
+   "19-across": "ROCK",
+   "20-down": "CLERIC",
+   "23-across": "LOLLIPOP",
+   "24-down": "OGLED",
+   "26-across": "SOMERSAULT",
+   "28-across": "CREEDS"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "WHISTLER",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "WISDOMOFSOLOMON",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,8 +66,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "The part of Holy writ known tu an actor",
+    "text": "The part of Holy Writ known to an actor",
     "enumeration": "6"
+   },
+   "solution": "SCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "known to an actor",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The part of",
+       "at": 0,
+       "note": "only a part is wanted, so some of the word's letters are left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Holy Writ",
+       "at": 12,
+       "gives": "SCRIPTURE",
+       "note": "Holy Writ is scripture, the sacred text of the Bible"
+      },
+      {
+       "gives": "URE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor has learned a passage of the Bible.",
+     "walkthrough": "'The part of' trims SCRIPTURE, dropping URE; 'part' sounds like a stage role.",
+     "definitionFit": "It is the text of a play, whose lines a performer has to learn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -44,7 +122,31 @@
     "text": "Blow the cloth!",
     "enumeration": "5"
    },
-   "solution": "FLOUT"
+   "solution": "CLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 0,
+      "meaning": "a hit or heavy punch"
+     },
+     {
+      "text": "the cloth!",
+      "at": 5,
+      "meaning": "an old or dialect word for a rag or garment, as in the saying about not casting one till May is out"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone curses the tablecloth.",
+     "walkthrough": "'Blow' looks like a mild oath or a puff; it is a punch.",
+     "definitionFit": "It is a heavy hit, and an old word for a piece of cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blow"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +160,77 @@
     "text": "I am quietly arranging oil credit — sound, if ill-advised",
     "enumeration": "9"
    },
-   "solution": "IMPOLITIC"
+   "solution": "IMPOLITIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill-advised",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "I am shortens to I'm"
+      },
+      {
+       "words": "quietly",
+       "at": 5,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranging",
+         "at": 13,
+         "note": "arranging means putting things in a new order, here letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "TIC",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 36,
+         "note": "sound tells you to go by the ear and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "credit",
+         "at": 27,
+         "gives": "TICK",
+         "note": "tick is British slang for credit, as in buying on tick"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A discreet financier is fixing a loan for petroleum, safe but perhaps unwise.",
+     "walkthrough": "'arranging' makes OLI from OIL; 'sound' means TICK is heard and loses its K, though it reads as 'reliable'.",
+     "definitionFit": "Both describe something unwise or imprudent to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +244,34 @@
     "text": "Age for kisses, mistress mine",
     "enumeration": "6"
    },
-   "solution": "TWENTY"
+   "solution": "TWENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Age for kisses, mistress mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Age for kisses, mistress mine",
+       "at": 0,
+       "note": "the clown's song 'O mistress mine' in Shakespeare's Twelfth Night asks for a kiss and calls the sweetheart by an age"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The song in Twelfth Night runs 'Then come kiss me, sweet and twenty'.",
+     "definitionFit": "Shakespeare's song begs a kiss from a sweetheart described by that number of years."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "mistress"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,6 +284,35 @@
    "clue": {
     "text": "Artistic referee?",
     "enumeration": "8"
+   },
+   "solution": "WHISTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistic referee?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artistic referee?",
+       "at": 0,
+       "note": "a match official blows for fouls, and one word for somebody who does that is also the surname of a famous American-born painter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The painter is James McNeill Whistler, known for the portrait of his mother.",
+     "definitionFit": "The painter's surname describes the official who blows to stop play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "referee?"
+    }
    }
   },
   {
@@ -96,7 +324,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Apocryphal talent revealed in The Case of the Changeing Baby",
+    "text": "Apocryphal talent revealed in The Case of the Changeling Baby",
     "enumeration": "6,2,7",
     "separators": [
      {
@@ -108,6 +336,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WISDOMOFSOLOMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apocryphal talent revealed in The Case of the Changeling Baby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Apocryphal talent revealed in The Case of the Changeling Baby",
+       "at": 0,
+       "note": "think of a book of the Apocrypha, and of the biblical king who judged between two women claiming one child"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'case' is a court case, not a detective story: the king offered to cut the disputed baby in two. 'Apocryphal' points to a book of the Apocrypha.",
+     "definitionFit": "The book is in the Apocrypha, and its king showed that shrewdness by judging between rival mothers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Apocryphal"
+    }
    }
   },
   {
@@ -119,10 +375,85 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's annoying to Find it in rough terrain, out East",
+    "text": "It's annoying to find it in rough terrain, out East",
     "enumeration": "8"
    },
-   "solution": "IRRITANT"
+   "solution": "IRRITANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's annoying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to find",
+       "at": 14,
+       "note": "what you find lies within something else, so one piece is enclosed"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 28,
+         "note": "rough means disordered, so letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "out",
+           "at": 43,
+           "note": "out means something is removed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "terrain",
+           "at": 34,
+           "note": "taken as written"
+          },
+          {
+           "words": "East",
+           "at": 47,
+           "gives": "E",
+           "note": "E is the compass abbreviation for east"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Searching for something in wild Asian country is a nuisance.",
+     "walkthrough": "'out' takes E from TERRAIN, 'rough' makes the rest IRRANT, and 'to find' and 'in' put IT inside.",
+     "definitionFit": "It is a thing that vexes or inflames, so it annoys."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "East"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,10 +464,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "The pointless quarrel with the last",
+    "text": "The pointless quarrel with the cast",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cast",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "pointless",
+         "at": 4,
+         "note": "without a point, and a point of the compass such as east is a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "quarrel",
+       "at": 14,
+       "gives": "ROW",
+       "note": "a row is a noisy quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director has a futile argument with the actors.",
+     "walkthrough": "'pointless' takes E, a compass point, from THE. The 'cast' seems to be actors but is an act of hurling.",
+     "definitionFit": "Both name a fling, as with a dice or a fishing line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 8,
@@ -147,10 +527,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "On a gospel messenger to vice reform",
+    "text": "Of a gospel messenger in vice reform",
     "enumeration": "9"
    },
-   "solution": "EVANGELIC"
+   "solution": "EVANGELIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of a gospel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reform",
+         "at": 30,
+         "note": "to reform is to form again, so letters take a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vice",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "messenger",
+       "at": 12,
+       "gives": "ANGEL",
+       "note": "an angel is a messenger of God; the Greek original means messenger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A preacher campaigns to clean up immorality.",
+     "walkthrough": "'reform' makes EVIC from VICE, and 'in' puts ANGEL inside it.",
+     "definitionFit": "The adjective means relating to the Christian good news in the New Testament."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,7 +597,41 @@
     "text": "A surgical pad or an engineer's pump",
     "enumeration": "10"
    },
-   "solution": "COMPRESSOR"
+   "solution": "COMPRESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an engineer's pump",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A surgical pad",
+       "at": 0,
+       "gives": "COMPRESS",
+       "note": "a compress is a pad pressed on a wound to stop bleeding"
+      },
+      {
+       "words": "or",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two quite different pieces of equipment, one for the hospital and one for the workshop.",
+     "walkthrough": "The clue poses as two definitions joined by 'or', but 'or' supplies letters.",
+     "definitionFit": "The machine squeezes air or gas to a higher pressure, as a pump does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,10 +642,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Crop? .About a penny",
+    "text": "Crop? About a penny",
     "enumeration": "4"
    },
-   "solution": "REAP"
+   "solution": "REAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "penny",
+       "at": 14,
+       "gives": "P",
+       "note": "P is the abbreviation for a penny in British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what the harvest is worth and hears it is roughly one penny.",
+     "definitionFit": "Both are verbs for cutting and gathering in a harvest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Crop"
+    }
+   }
   },
   {
    "number": 11,
@@ -192,7 +697,53 @@
     "text": "Street toilet wrecked? What a heel!",
     "enumeration": "8"
    },
-   "solution": "STILETTO"
+   "solution": "STILETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a heel!",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Street",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street in an address"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 14,
+         "note": "something wrecked is smashed up, so the letters end in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toilet",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public lavatory has been vandalised and the culprit is called a cad.",
+     "walkthrough": "'wrecked' turns TOILET into ILETTO. The 'heel' looks like a scoundrel but belongs to a shoe.",
+     "definitionFit": "It is a very high, thin shoe support, so a heel worth exclaiming over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heel"
+    }
+   }
   },
   {
    "number": 12,
@@ -206,7 +757,41 @@
     "text": "To carry on with the cost of Great Britain's return to Great Britain",
     "enumeration": "6"
    },
-   "solution": "TOWAGE"
+   "solution": "TOWAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cost of Great Britain's return to Great Britain",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "carry on",
+       "at": 3,
+       "gives": "WAGE",
+       "note": "to wage a war or campaign is to carry it on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nation presses ahead whatever the price of coming home to itself.",
+     "walkthrough": "The first Great Britain is Brunel's iron steamship, hauled from the Falkland Islands back to Bristol in 1970.",
+     "definitionFit": "It is the charge for hauling a vessel, as Brunel's old ship was hauled home by tugs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Britain's"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,6 +804,48 @@
    "clue": {
     "text": "Don't include it with the order",
     "enumeration": "4"
+   },
+   "solution": "OMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't include",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with sets one piece alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the order",
+       "at": 22,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "words": "it",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer or clerk is told to leave something out of the parcel.",
+     "walkthrough": "'it' seems to be the thing left out, but is itself part of the word.",
+     "definitionFit": "Both tell you to leave something out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -230,9 +857,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "He dumps our crazy kingdom in the sea off Weston (?)"
+    "text": "He dumps our crazy kingdom in the sea off Weston"
    },
-   "solution": "MARMADUKE"
+   "solution": "MARMADUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dumps",
+       "at": 3,
+       "note": "to dump something somewhere is to drop it inside"
+      },
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea off Weston",
+       "at": 30,
+       "gives": "MARE",
+       "note": "Weston-super-Mare is a seaside town in Somerset, and mare is Latin for sea"
+      },
+      {
+       "words": "our crazy kingdom",
+       "at": 9,
+       "gives": "MADUK",
+       "note": "crazy is mad, and our kingdom is the UK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tips the whole of a lunatic Britain into the Bristol Channel.",
+     "walkthrough": "'dumps' and 'in' put MAD UK inside MARE, the part of the town's name that is the sea.",
+     "definitionFit": "It is a man's forename, so the pronoun stands for him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Weston"
+    }
+   }
   },
   {
    "number": 15,
@@ -243,8 +917,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "With decorations of gold with brown backing, see? 7",
+    "text": "With decorations of gold with brown backing, see?",
     "enumeration": "8"
+   },
+   "solution": "ORNATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With decorations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 20,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 36,
+         "note": "backing means going backwards, so the letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brown",
+         "at": 30,
+         "gives": "TAN",
+         "note": "tan is a shade of brown"
+        }
+       ]
+      },
+      {
+       "words": "see",
+       "at": 45,
+       "gives": "ELY",
+       "note": "a see is a bishop's diocese, and Ely is one in eastern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out gilded ornaments mounted on a brown background.",
+     "walkthrough": "'backing' turns TAN into NAT; 'see' is a diocese, not a request to look.",
+     "definitionFit": "Something done in a richly embellished manner is done with decorations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -259,7 +987,58 @@
     "text": "End a school period in tea-making",
     "enumeration": "9"
    },
-   "solution": "TERMINATE"
+   "solution": "TERMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a school period",
+       "at": 4,
+       "gives": "TERM",
+       "note": "a term is one of the divisions of the school year"
+      },
+      {
+       "words": "in",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "making",
+         "at": 27,
+         "note": "making means constructing something new, here out of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils finish off a lesson by brewing up.",
+     "walkthrough": "'making' turns TEA into ATE. The 'period' reads as a lesson but lasts months.",
+     "definitionFit": "Both are verbs for bringing something to a close."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "period"
+    }
+   }
   },
   {
    "number": 17,
@@ -272,7 +1051,31 @@
    "clue": {
     "text": "Once more let or set free"
    },
-   "solution": "RELEASER"
+   "solution": "RELEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once more let",
+      "at": 0,
+      "meaning": "rented out to a tenant again"
+     },
+     {
+      "text": "set free",
+      "at": 17,
+      "meaning": "let go from prison or captivity"
+     }
+    ],
+    "explanation": {
+     "surface": "A prisoner is allowed out again.",
+     "walkthrough": "'let' looks like 'allowed', but it is what a landlord has done with a property.",
+     "definitionFit": "With a hyphen it means rented out again; without, it means liberated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 18,
@@ -285,6 +1088,43 @@
    "clue": {
     "text": "Six-footers have many an infantile complaint",
     "enumeration": "8"
+   },
+   "solution": "CRICKETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Six-footers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 17,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "an infantile complaint",
+       "at": 22,
+       "gives": "RICKETS",
+       "note": "rickets is a bone disease of children, caused by lack of vitamin D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tall people often suffer from a childish ailment.",
+     "walkthrough": "'Six-footers' are not tall people but creatures with six feet.",
+     "definitionFit": "They are insects, and every insect stands on six legs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Six-footers"
+    }
    }
   },
   {
@@ -299,7 +1139,32 @@
     "text": "Sticky sweet — this one's hard",
     "enumeration": "4"
    },
-   "solution": "ROCK"
+   "solution": "ROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticky sweet",
+      "at": 0,
+      "meaning": "British seaside confectionery sold in long sticks, with the resort's name running through"
+     },
+     {
+      "text": "this one's hard",
+      "at": 15,
+      "meaning": "stone is a byword for hardness"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone warns that one of the toffees is tough to chew.",
+     "walkthrough": "'Sticky' is a pun: the sweet comes as a stick.",
+     "definitionFit": "The seaside sweet is sold by the stick, and stone is proverbially hard."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sticky"
+    }
+   }
   },
   {
    "number": 20,
@@ -313,7 +1178,44 @@
     "text": "One with orders to reconstruct the circle",
     "enumeration": "6"
    },
-   "solution": "CLERIC"
+   "solution": "CLERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to reconstruct",
+       "at": 16,
+       "note": "to reconstruct is to build again, so letters are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the circle",
+       "at": 31,
+       "gives": "CIRCLE",
+       "note": "the word circle supplies its own letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker has been told to rebuild a ring.",
+     "walkthrough": "'to reconstruct' rearranges CIRCLE. The 'orders' look like instructions but are holy orders.",
+     "definitionFit": "A priest has taken holy orders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 21,
@@ -326,6 +1228,42 @@
    "clue": {
     "text": "Note the great lake in the land of little people",
     "enumeration": "6"
+   },
+   "solution": "FAERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the land of little people",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "FA",
+       "note": "fa is the fourth note of the sol-fa scale"
+      },
+      {
+       "words": "the great lake",
+       "at": 5,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is told to observe a fine lake in a country of tiny inhabitants.",
+     "walkthrough": "'Note' looks like an instruction but is a musical one.",
+     "definitionFit": "It is an old poetic name for the realm of elves and sprites, the little people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -339,6 +1277,42 @@
    "clue": {
     "text": "Make Colman act to music",
     "enumeration": "5"
+   },
+   "solution": "RONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make Colman",
+       "at": 0,
+       "gives": "RON",
+       "note": "the film star Ronald Colman, called by the short form of his first name as if being directed"
+      },
+      {
+       "words": "act",
+       "at": 12,
+       "gives": "DO",
+       "note": "to act is to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director gets a film star to perform to an accompaniment.",
+     "walkthrough": "Ronald Colman was a British star of Hollywood films; telling him to act, by his short name, gives the letters.",
+     "definitionFit": "It is a piece, often a last movement, whose main theme keeps returning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -352,7 +1326,35 @@
    "clue": {
     "text": "Sticky sweet — man, you've got it!"
    },
-   "solution": "LOLLIPOP"
+   "solution": "LOLLIPOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticky sweet — man, you've got it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sticky sweet — man, you've got it!",
+       "at": 0,
+       "note": "the sweet is on a stick, and in Britain the man who stops traffic for schoolchildren is named after it because his round sign on a pole looks like one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sticky' means on a stick, and 'man' completes the nickname of a British school-crossing warden.",
+     "definitionFit": "It is a sweet on a stick, and the crossing warden carries a sign shaped like one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sticky"
+    }
+   }
   },
   {
    "number": 24,
@@ -366,7 +1368,43 @@
     "text": "Sir Oliver embarrassed when given the glad eye",
     "enumeration": "5"
    },
-   "solution": "OGLED"
+   "solution": "OGLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given the glad eye",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "embarrassed",
+       "at": 11,
+       "note": "someone embarrassed is thrown into confusion, so letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sir Oliver",
+       "at": 0,
+       "gives": "LODGE",
+       "note": "Sir Oliver Lodge was a British physicist and pioneer of radio"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight blushes when someone gives him a flirtatious look.",
+     "walkthrough": "'embarrassed' rearranges LODGE, the surname you have to supply for Sir Oliver.",
+     "definitionFit": "The glad eye is a flirtatious look, so a person given it is leered at."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "embarrassed"
+    }
+   }
   },
   {
    "number": 25,
@@ -379,6 +1417,46 @@
    "clue": {
     "text": "To a bear decapitation spells disaster",
     "enumeration": "4"
+   },
+   "solution": "RUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disaster",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "decapitation",
+       "at": 10,
+       "note": "decapitation is beheading, so the opening letter is cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bear",
+       "at": 3,
+       "gives": "BRUIN",
+       "note": "Bruin is the traditional name for a bear in fables"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Losing its head is the end for a bear.",
+     "walkthrough": "'decapitation' takes the B off BRUIN.",
+     "definitionFit": "Both mean utter downfall, as when a business collapses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "spells"
+    }
    }
   },
   {
@@ -393,7 +1471,45 @@
     "text": "Acrobatic turn for summer season? Sound idea!",
     "enumeration": "10"
    },
-   "solution": "SOMERSAULT"
+   "solution": "SOMERSAULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acrobatic turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SOMERSAULT",
+     "indicators": [
+      {
+       "text": "Sound idea",
+       "at": 34,
+       "note": "the idea is one of sound, so go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "summer season",
+       "at": 19,
+       "gives": "SUMMERSALT",
+       "note": "summer stays, and to season food is to salt it, here run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Booking a tumbling act for the holiday months seems sensible.",
+     "walkthrough": "'Sound idea' says SUMMER SALT is heard; 'season' is what a cook does.",
+     "definitionFit": "It is a head-over-heels roll, a tumbler's stock trick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 27,
@@ -404,8 +1520,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Under obligation to lunk in, in France",
+    "text": "Under obligation to look in, in France",
     "enumeration": "8"
+   },
+   "solution": "BEHOLDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under obligation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "look",
+       "at": 20,
+       "gives": "BEHOLD",
+       "note": "behold is an old word for look"
+      },
+      {
+       "words": "in, in France",
+       "at": 25,
+       "gives": "EN",
+       "note": "the French word for in is en"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller feels bound to pay someone a visit across the Channel.",
+     "walkthrough": "'look in' reads as paying a visit, but the two words belong to separate pieces.",
+     "definitionFit": "Someone in another's debt for a favour is bound to repay it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -420,7 +1572,49 @@
     "text": "Beliefs of about 500 American Indians",
     "enumeration": "6"
    },
-   "solution": "CREEDS"
+   "solution": "CREEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beliefs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American Indians",
+       "at": 21,
+       "gives": "CREES",
+       "note": "the Cree are a native people of North America"
+      },
+      {
+       "words": "500",
+       "at": 17,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A study of what several hundred Native Americans hold to be true.",
+     "walkthrough": "'about' looks like 'roughly', but it puts CREES around D.",
+     "definitionFit": "They are statements of religious faith, what people hold to be true."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   }
  ]
 }
