@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "HALFTIME",
    "2-down": "ALICANTE",
@@ -44,8 +44,18 @@
    "25-across": "IRUN",
    "26-across": "THIRDMAN",
    "27-across": "DESIGNED"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "EFFECTS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,34 @@
      }
     ]
    },
-   "solution": "HALFTIME"
+   "solution": "HALFTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop for the rest of the players?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stop for the rest of the players",
+       "at": 0,
+       "note": "'the rest' looks like the remaining players, but it is their breather: the pause in the middle of a match"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Footballers break off at the interval so that they can have a rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,10 +113,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "can't &go in to drink Spanish port!",
+    "text": "I can't go in to drink Spanish port!",
     "enumeration": "8"
    },
-   "solution": "ALICANTE"
+   "solution": "ALICANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish port",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go in to",
+       "at": 8,
+       "note": "to go in to something is to enter it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 17,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "I can't",
+       "at": 0,
+       "gives": "ICANT",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frustrated drinker is kept out of the bar and away from the fortified wine.",
+     "walkthrough": "'port' suggests wine after 'drink', but it is a harbour.",
+     "definitionFit": "It is a harbour city on Spain's Mediterranean coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +178,34 @@
      }
     ]
    },
-   "solution": "FINGERPRINTS"
+   "solution": "FINGERPRINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots of unique lines in detective stories?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lots of unique lines in detective stories",
+       "at": 0,
+       "note": "the lines are not printed text but the ridges on a person's skin, different for everyone, that help a sleuth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Each person's ridge pattern is different, and the marks left behind are stock clues in crime fiction."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,7 +219,70 @@
     "text": "Ring number in middle of arranging tennis? That's rude!",
     "enumeration": "8"
    },
-   "solution": "INSOLENT"
+   "solution": "INSOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rude",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in middle of",
+       "at": 12,
+       "note": "one part is placed at the centre of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranging",
+         "at": 25,
+         "note": "to arrange things is to set them in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tennis",
+         "at": 35,
+         "note": "these six letters are the material"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ring",
+         "at": 0,
+         "gives": "O",
+         "note": "a ring is the round shape of the letter O"
+        },
+        {
+         "words": "number",
+         "at": 5,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A phone call interrupts someone fixing up a game, which is bad manners.",
+     "definitionFit": "Someone cheeky and disrespectful is being very impolite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +296,28 @@
     "text": "Produces the goods",
     "enumeration": "7"
    },
-   "solution": "EFFECTS"
+   "solution": "EFFECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produces",
+      "at": 0,
+      "meaning": "brings about or causes, as a verb"
+     },
+     {
+      "text": "the goods",
+      "at": 9,
+      "meaning": "someone's belongings, as in personal property"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means brings about, and as a plural noun it means belongings, as in personal effects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +331,30 @@
     "text": "A bit of a blow for a block-maker",
     "enumeration": "6"
    },
-   "solution": "BREEZE"
+   "solution": "BREEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of a blow",
+      "at": 0,
+      "meaning": "a blow here is wind, and this is a light one"
+     },
+     {
+      "text": "a block-maker",
+      "at": 20,
+      "meaning": "the cinders that go to make a lightweight British building block"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a gentle wind; the other is the furnace ash used in making breeze blocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +368,51 @@
     "text": "If country is upset, it's through a mystic",
     "enumeration": "4"
    },
-   "solution": "SUFI"
+   "solution": "SUFI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mystic",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is upset",
+       "at": 11,
+       "note": "in a down clue, upset means turned over, so letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "If",
+         "at": 0,
+         "gives": "IF"
+        },
+        {
+         "words": "country",
+         "at": 3,
+         "gives": "US",
+         "note": "US is the United States"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy visionary is blamed for unrest in a nation.",
+     "definitionFit": "It is a Muslim follower of an ascetic, contemplative path to God."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +426,28 @@
     "text": "Colourful, if horsy, old story",
     "enumeration": "8"
    },
-   "solution": "CHESTNUT"
+   "solution": "CHESTNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourful, if horsy",
+      "at": 0,
+      "meaning": "a reddish-brown shade, used especially of a horse's coat"
+     },
+     {
+      "text": "old story",
+      "at": 21,
+      "meaning": "a joke or tale that has been told far too often"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a reddish-brown horse colour, and an old chestnut is a tale everyone has heard before."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +461,34 @@
     "text": "Leave word for the colonel?",
     "enumeration": "8"
    },
-   "solution": "FURLOUGH"
+   "solution": "FURLOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave word for the colonel?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leave word for the colonel",
+       "at": 0,
+       "note": "'Leave' is not a verb here but time off duty, so this is the word an army officer would use for a holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Soldiers granted time off are on furlough, so it is an army officer's term for leave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leave"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,6 +501,41 @@
    "clue": {
     "text": "Indication of some learner's ignorance",
     "enumeration": "4"
+   },
+   "solution": "SIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 14,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "learner's ignorance",
+       "at": 19,
+       "gives": "SIGN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil gives away how little they know.",
+     "definitionFit": "Both words mean a pointer to something, as dark clouds are to rain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -210,7 +550,30 @@
     "text": "Chaperons we can make fools of",
     "enumeration": "12"
    },
-   "solution": "GOOSEBERRIES"
+   "solution": "GOOSEBERRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chaperons",
+      "at": 0,
+      "meaning": "in British slang, third parties whose presence keeps a courting couple from being alone"
+     },
+     {
+      "text": "we can make fools of",
+      "at": 10,
+      "meaning": "a fool is a British pudding of crushed fruit and cream, and these fruits are a favourite for it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To play gooseberry is to be the unwanted third with a couple, and the fruit is the classic one for the cream pudding called a fool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fools"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,10 +584,61 @@
    },
    "length": 12,
    "clue": {
-    "text": "Showing a troubled about this time",
+    "text": "Showing a troubled reign about this time",
     "enumeration": "12"
    },
-   "solution": "REPRESENTING"
+   "solution": "REPRESENTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 10,
+         "note": "troubled means disturbed, so letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reign",
+         "at": 19,
+         "note": "these five letters are the material"
+        }
+       ]
+      },
+      {
+       "words": "this time",
+       "at": 31,
+       "gives": "PRESENT",
+       "note": "the present is now, the time we are in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chronicle depicts the stormy rule of a monarch in our own day.",
+     "definitionFit": "A picture depicting a scene is portraying it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +652,30 @@
     "text": "Coming in the course of a board meeting ?",
     "enumeration": "6"
    },
-   "solution": "ENTREE"
+   "solution": "ENTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming in",
+      "at": 0,
+      "meaning": "the act of arriving, or the right to be admitted"
+     },
+     {
+      "text": "the course of a board meeting",
+      "at": 10,
+      "meaning": "a board is a dining table, so people meeting there are served a dish"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The French word means an entrance or admission, and also names a dish served at dinner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,8 +686,64 @@
    },
    "length": 8,
    "clue": {
-    "text": "The racing odds given one by an actor",
+    "text": "The racing odds given to one by an actor",
     "enumeration": "8"
+   },
+   "solution": "THESPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actor",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 16,
+       "note": "what is given to something is handed over and joined on to it"
+      },
+      {
+       "text": "by",
+       "at": 29,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "gives": "THE"
+      },
+      {
+       "words": "racing odds",
+       "at": 4,
+       "gives": "SP",
+       "note": "SP is the starting price, the odds on a horse as the race begins"
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "an",
+       "at": 32,
+       "gives": "AN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer passes a betting tip to somebody at the racecourse.",
+     "definitionFit": "Named after Thespis, the first Greek performer on stage, the word means anyone who acts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -265,7 +758,42 @@
     "text": "Northern town Is merged in Perth?",
     "enumeration": "7"
    },
-   "solution": "PENRITH"
+   "solution": "PENRITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "merged",
+       "at": 17,
+       "note": "merged things are blended together, so the letters are mixed into one new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Perth",
+       "at": 24,
+       "note": "both words are used, and their seven letters are the material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town up north has been absorbed into a Scottish city.",
+     "walkthrough": "'in' looks like a container signal, but it is part of the material that 'merged' rearranges.",
+     "definitionFit": "It is a market town in Cumbria, in the north of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +807,70 @@
     "text": "Appear confused over way to raise walls",
     "enumeration": "8"
    },
-   "solution": "PARAPETS"
+   "solution": "PARAPETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walls",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 16,
+       "note": "in a down clue, over means one part stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 7,
+         "note": "confused means muddled, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Appear",
+         "at": 0,
+         "note": "these six letters are the material"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to raise",
+         "at": 25,
+         "note": "to raise is to lift up, so in a down clue letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 21,
+         "gives": "ST",
+         "note": "ST is short for street, a kind of way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders seem baffled about how to put up their brickwork.",
+     "definitionFit": "They are low barriers along the edge of a roof, bridge or rampart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +884,46 @@
     "text": "Cloak for a quiet drink — spirits, perhaps",
     "enumeration": "7"
    },
-   "solution": "PALETOT"
+   "solution": "PALETOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 12,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "drink",
+       "at": 18,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "spirits, perhaps",
+       "at": 26,
+       "gives": "TOT",
+       "note": "a tot is a small measure of rum, whisky or the like"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wraps up to slip out unnoticed for a drop of something strong.",
+     "definitionFit": "It is a loose overcoat, from French, worn over other clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -307,7 +937,34 @@
     "text": "Creditable relations ?",
     "enumeration": "8"
    },
-   "solution": "ACCOUNTS"
+   "solution": "ACCOUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creditable relations ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Creditable relations",
+       "at": 0,
+       "note": "relations are tellings rather than family, and creditable hints at what a bank or shop can add credit to"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Relations can be narratives, and a bank credits money to its customers' accounts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relations"
+    }
+   }
   },
   {
    "number": 18,
@@ -321,7 +978,34 @@
     "text": "Conducted opening of negotiations?",
     "enumeration": "8"
    },
-   "solution": "OVERTURE"
+   "solution": "OVERTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conducted opening of negotiations?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conducted opening of negotiations",
+       "at": 0,
+       "note": "conducted suggests a baton and an orchestra starting an opera, while the rest is a first approach to the other side"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an orchestral introduction led by a conductor, and also a first move in bargaining."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Conducted"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,7 +1019,47 @@
     "text": "Keep off marshy ground in crossing",
     "enumeration": "7"
    },
-   "solution": "FORFEND"
+   "solution": "FORFEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crossing",
+       "at": 26,
+       "gives": "FORD",
+       "note": "a ford is a shallow place for getting over a river"
+      },
+      {
+       "words": "marshy ground",
+       "at": 9,
+       "gives": "FEN",
+       "note": "a fen is an area of wet, boggy land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning sign tells walkers to avoid the bog as they go over.",
+     "definitionFit": "An old verb meaning to avert or ward away, as in 'heaven forfend'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1070,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "German capital! put into iron ore combine in Argentina",
+    "text": "German capital put into iron ore combine in Argentina",
     "enumeration": "3,5",
     "separators": [
      {
@@ -354,6 +1078,70 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RIONEGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Argentina",
+      "at": 41,
+      "note": "a place to be found in that South American country"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 15,
+       "note": "one part is placed within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "combine",
+         "at": 33,
+         "note": "to combine things is to mix them together, so letters are blended anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "iron ore",
+         "at": 24,
+         "note": "these seven letters are the material"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 7,
+         "note": "a capital is the large letter that opens a name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "German",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "German investors back a South American mining company.",
+     "definitionFit": "It is a province and river of Patagonia, so a place found in that country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -368,7 +1156,41 @@
     "text": "Servants get key to lodgings",
     "enumeration": "6"
    },
-   "solution": "GROOMS"
+   "solution": "GROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "key",
+       "at": 13,
+       "gives": "G",
+       "note": "G is a musical key"
+      },
+      {
+       "words": "lodgings",
+       "at": 20,
+       "gives": "ROOMS",
+       "note": "rooms are rented living quarters, as in taking rooms in town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Household staff are let into their quarters.",
+     "definitionFit": "They are people employed to look after horses, or officers of a royal household."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 22,
@@ -382,7 +1204,43 @@
     "text": "This yarn has a savage sound",
     "enumeration": "6"
    },
-   "solution": "CREWEL"
+   "solution": "CREWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This yarn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CREWEL",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 23,
+       "note": "this says a word is taken by ear rather than as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "savage",
+       "at": 16,
+       "gives": "CRUEL",
+       "note": "savage means cruel, vicious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tale being told sounds wild and violent.",
+     "definitionFit": "It is a fine worsted thread used in embroidery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1260,40 @@
      }
     ]
    },
-   "solution": "PASSIONFRUIT"
+   "solution": "PASSIONFRUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps some dessert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of a sort",
+       "at": 21,
+       "note": "sorting is arranging, so letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "four pianists",
+       "at": 35,
+       "note": "these twelve letters are the material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four musicians are treated to a kind of pudding.",
+     "definitionFit": "It is something sweet and tropical that might be served at the end of a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1307,29 @@
     "text": "Bound to miss ?",
     "enumeration": "4"
    },
-   "solution": "SKIP"
+   "solution": "SKIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0,
+      "meaning": "to leap or spring along"
+     },
+     {
+      "text": "to miss",
+      "at": 6,
+      "meaning": "to leave out or not attend, as with a meal or a lesson"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is to leap lightly, the other to leave something out, such as breakfast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1343,40 @@
     "text": "One trip to a Spanish border town",
     "enumeration": "4"
    },
-   "solution": "IRUN"
+   "solution": "IRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Spanish border town",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "trip",
+       "at": 4,
+       "gives": "RUN",
+       "note": "a run is a short journey, as in a run to the coast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single excursion takes someone to the edge of Spain.",
+     "definitionFit": "It lies in the Basque Country, just across the river from France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1396,29 @@
      }
     ]
    },
-   "solution": "THIRDMAN"
+   "solution": "THIRDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abel",
+      "at": 0,
+      "meaning": "in Genesis he followed Adam and Cain, which gives his place in the order of males"
+     },
+     {
+      "text": "the cricketer",
+      "at": 5,
+      "meaning": "a fielder placed behind the slips, near the boundary on the off side"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Adam and Cain came before Abel in the Bible, and the same name belongs to a fielding position in cricket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1432,48 @@
     "text": "Intended to get something done about 10",
     "enumeration": "8"
    },
-   "solution": "DESIGNED"
+   "solution": "DESIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something done",
+       "at": 16,
+       "gives": "DEED",
+       "note": "a deed is an act, a thing someone does"
+      },
+      {
+       "words": "10",
+       "at": 37,
+       "gives": "SIGN",
+       "note": "the number points to the answer at 10 across, an indication"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone planned to see to a job at around ten o'clock.",
+     "definitionFit": "A scheme meant to do something was planned with that purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
+   }
   }
  ]
 }
