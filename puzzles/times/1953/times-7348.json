@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CHITCHAT",
    "1-down": "CATANDMOUSE",
@@ -50,8 +50,18 @@
    "27-across": "UMBRAGE",
    "28-across": "RIDING",
    "29-across": "TENEMENT"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "HOLBORN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,40 @@
     "text": "Gossip with a girl, and more gossip",
     "enumeration": "8"
    },
-   "solution": "CHITCHAT"
+   "solution": "CHITCHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gossip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 14,
+       "gives": "CHIT",
+       "note": "a chit is a pert or immature young woman"
+      },
+      {
+       "words": "more gossip",
+       "at": 24,
+       "gives": "CHAT",
+       "note": "to chat is to talk idly, as gossips do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trades rumours with a young woman and then trades some more.",
+     "definitionFit": "Both are names for idle small talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +132,33 @@
      }
     ]
    },
-   "solution": "CATANDMOUSE"
+   "solution": "CATANDMOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act of natural extremes in the progress of suffrage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Act of natural extremes in the progress of suffrage",
+       "at": 0,
+       "note": "the Act is a British law of 1913 used against hunger-striking suffragettes, nicknamed after a predator and its prey"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The 1913 law freed hunger-striking suffragettes and then rearrested them, like a pet playing with its prey; the two animals are natural opposites."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,10 +169,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "His' house was a doll's",
+    "text": "His house was a doll's",
     "enumeration": "5"
    },
-   "solution": "IBSEN"
+   "solution": "IBSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His house was a doll's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His house was a doll's",
+       "at": 0,
+       "note": "the house is a famous play of 1879, so think of the dramatist rather than a toy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Henrik Ibsen was the Norwegian playwright who wrote A Doll's House."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +212,30 @@
     "text": "Knightly Cockney of the boards",
     "enumeration": "9"
    },
-   "solution": "CHEVALIER"
+   "solution": "CHEVALIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knightly",
+      "at": 0,
+      "meaning": "of the rank or manner of a mounted nobleman, as the French name him"
+     },
+     {
+      "text": "Cockney of the boards",
+      "at": 9,
+      "meaning": "the boards are the stage: a music-hall star, first name Albert, famous for London costermonger songs"
+     }
+    ],
+    "explanation": {
+     "surface": "A gallant Londoner treads the stage.",
+     "definitionFit": "A chevalier is a French knight, and Albert Chevalier was the music-hall comedian who sang 'My Old Dutch'; the first sense stretches a noun to an adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boards"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +249,42 @@
     "text": "Away and know Scots",
     "enumeration": "6"
    },
-   "solution": "AWAKEN"
+   "solution": "AWAKEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "and joins one part to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Away",
+       "at": 0,
+       "gives": "AWA",
+       "note": "awa is how a Scot says away"
+      },
+      {
+       "words": "know Scots",
+       "at": 9,
+       "gives": "KEN",
+       "note": "to ken is to know, in Scots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to go off and get acquainted with people from Scotland.",
+     "walkthrough": "'and' simply joins two pieces, and 'Scots' at the end colours both: each word is put into Scottish dialect. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +298,34 @@
     "text": "Pedestrian craft",
     "enumeration": "6"
    },
-   "solution": "TRAMPS"
+   "solution": "TRAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pedestrian craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pedestrian craft",
+       "at": 0,
+       "note": "craft can be vessels, and these share their name with people who go about on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tramps are cargo steamers with no fixed route, and also vagrants who travel by walking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +339,33 @@
     "text": "Rover who encompassed his own destruction",
     "enumeration": "5"
    },
-   "solution": "RALPH"
+   "solution": "RALPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rover who encompassed his own destruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rover who encompassed his own destruction",
+       "at": 0,
+       "note": "a rover is a pirate: think of Southey's poem The Inchcape Rock, whose villain is wrecked through his own mischief"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Southey's poem Sir Ralph the Rover cuts the warning bell from the Inchcape Rock, and later drowns there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rover"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +379,29 @@
     "text": "Nonsense loved by lovers",
     "enumeration": "9"
    },
-   "solution": "MOONSHINE"
+   "solution": "MOONSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense",
+      "at": 0,
+      "meaning": "foolish talk or empty ideas"
+     },
+     {
+      "text": "loved by lovers",
+      "at": 9,
+      "meaning": "the pale night-time glow that courting couples enjoy"
+     }
+    ],
+    "explanation": {
+     "surface": "Couples in love delight in talking rubbish.",
+     "definitionFit": "Moonshine is an old word for foolish talk, and also the romantic light in the night sky."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -184,10 +412,36 @@
    },
    "length": 3,
    "clue": {
-    "text": "On reflection the provider of. 7",
+    "text": "On reflection the provider of 7",
     "enumeration": "3"
    },
-   "solution": "SUN"
+   "solution": "SUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On reflection the provider of 7",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On reflection the provider of 7",
+       "at": 0,
+       "note": "reflection is meant literally, as of light bouncing off a surface; 7 is the answer to 7 down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The glow of the moon is really daylight from our star, bounced back to Earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "reflection"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +455,60 @@
     "text": "To be in the reverse of art in Rome",
     "enumeration": "7"
    },
-   "solution": "TESSERA"
+   "solution": "TESSERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Rome",
+      "at": 28,
+      "note": "points to something found in ancient Rome, without naming the thing"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "pick": 1,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the reverse of",
+         "at": 9,
+         "note": "the reverse of something is that thing read from back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "To be",
+       "at": 0,
+       "gives": "ESSE",
+       "note": "esse is the Latin verb to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks forward to living among the opposite of art in the Italian capital.",
+     "walkthrough": "'in' puts ESSE inside TRA, which 'the reverse of' makes from ART. 'in Rome' also hints that 'To be' is wanted in Latin.",
+     "definitionFit": "A tessera is a small mosaic tile, or a token or ticket, typical of ancient Roman life."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +522,32 @@
     "text": "Where strawberries once grew as revealed in Richard III",
     "enumeration": "7"
    },
-   "solution": "HOLBORN"
+   "solution": "HOLBORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where strawberries once grew as revealed in Richard III",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where strawberries once grew as revealed in Richard III",
+       "at": 0,
+       "note": "in Shakespeare's play Richard asks the Bishop of Ely for fruit from his London garden: name the district"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's Richard says, 'My lord of Ely, when I was last in Holborn, I saw good strawberries in your garden there'; it is a central London district."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +561,34 @@
     "text": "All she makes of it",
     "enumeration": "6"
    },
-   "solution": "HELLAS"
+   "solution": "HELLAS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes of it",
+       "at": 8,
+       "note": "to make something of it is to fashion the material into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All she",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's interpretation of a matter, or their whole profit from it, is described.",
+     "walkthrough": "'makes of it' calls for an anagram of ALL SHE. Nothing in the clue defines the result, which is the Greeks' own name for Greece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +602,30 @@
     "text": "A unique type",
     "enumeration": "9"
    },
-   "solution": "NONPAREIL"
+   "solution": "NONPAREIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A unique",
+      "at": 0,
+      "meaning": "unique as a noun: a person or thing without equal"
+     },
+     {
+      "text": "type",
+      "at": 9,
+      "meaning": "printer's type: an old name for a small size, about six points"
+     }
+    ],
+    "explanation": {
+     "surface": "A one-off sort of person is described.",
+     "definitionFit": "A nonpareil is someone or something unmatched, and was also the printers' name for six-point lettering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +639,40 @@
     "text": "Salutation to the ocean by a prophet",
     "enumeration": "5"
    },
-   "solution": "HOSEA"
+   "solution": "HOSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a prophet",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salutation",
+       "at": 0,
+       "gives": "HO",
+       "note": "ho is a call used to hail someone"
+      },
+      {
+       "words": "the ocean",
+       "at": 14,
+       "gives": "SEA",
+       "note": "sea is another word for ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man stands on the shore and greets the waves.",
+     "definitionFit": "Hosea is one of the Old Testament's minor seers, with a book of the Bible in his name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +686,34 @@
     "text": "Great men ran to make it",
     "enumeration": "11"
    },
-   "solution": "ARRANGEMENT"
+   "solution": "ARRANGEMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make it",
+       "at": 14,
+       "note": "to make it here is to build something new out of the given material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great men ran",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eminent people hurried so as to arrive in time.",
+     "walkthrough": "'to make it' sounds like arriving on time, but it calls for an anagram of GREAT MEN RAN. No words define the result, which itself describes what is done to the letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -285,7 +727,40 @@
     "text": "Room to spoil the trap",
     "enumeration": "6"
    },
-   "solution": "MARGIN"
+   "solution": "MARGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spoil",
+       "at": 8,
+       "gives": "MAR",
+       "note": "to mar something is to damage it"
+      },
+      {
+       "words": "the trap",
+       "at": 14,
+       "gives": "GIN",
+       "note": "a gin is a snare for catching animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is space enough to ruin a snare.",
+     "definitionFit": "A margin is spare space or leeway, as when there is scope for error."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -296,10 +771,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "With the help of Dickens the comic, poet is 28",
+    "text": "With the help of Dickens the comic poet is 28",
     "enumeration": "9"
    },
-   "solution": "RIDERHOOD"
+   "solution": "RIDERHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With the help of Dickens",
+      "at": 0,
+      "note": "points to a character created by Dickens"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is 28",
+       "at": 40,
+       "gives": "RIDER",
+       "note": "28 across gives RIDING, and one who is doing that is a rider"
+      },
+      {
+       "words": "the comic poet",
+       "at": 25,
+       "gives": "HOOD",
+       "note": "Thomas Hood was a humorous English poet of the 19th century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A humorous poet, aided by a great novelist, reaches a certain age.",
+     "definitionFit": "Rogue Riderhood is the villainous waterman in the novel Our Mutual Friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "28"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +823,32 @@
     "text": "Old faces all gone",
     "enumeration": "8"
    },
-   "solution": "FAMILIAR"
+   "solution": "FAMILIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old faces all gone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old faces all gone",
+       "at": 0,
+       "note": "Charles Lamb's poem has the refrain 'All, all are gone, the old ... faces': supply the missing adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lamb's refrain runs 'All, all are gone, the old familiar faces', and the clue quotes it with that adjective left out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +862,30 @@
     "text": "Blue lions (anag.)",
     "enumeration": "9"
    },
-   "solution": "INSOLUBLE"
+   "solution": "INSOLUBLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 11,
+       "note": "the abbreviation for anagram: rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blue lions",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -338,10 +896,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"There is a in her face\" (Campion)",
+    "text": "\"There is a —— in her face\" (Campion)",
     "enumeration": "6"
    },
-   "solution": "GARDEN"
+   "solution": "GARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"There is a —— in her face\" (Campion)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"There is a —— in her face\" (Campion)",
+       "at": 0,
+       "note": "the opening of a song by Thomas Campion, in which roses and lilies grow in a woman's cheeks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Campion's Elizabethan song begins 'There is a garden in her face, where roses and white lilies grow'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +944,30 @@
      }
     ]
    },
-   "solution": "UNDERWAY"
+   "solution": "UNDERWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subterranean passage",
+      "at": 0,
+      "meaning": "a route beneath the ground, if the two words are taken literally"
+     },
+     {
+      "text": "on the move",
+      "at": 21,
+      "meaning": "in motion, as of a ship that has set off"
+     }
+    ],
+    "explanation": {
+     "surface": "A tunnel seems to be shifting about.",
+     "definitionFit": "A way that runs under the ground is a buried passage, and a ship that has started moving is under way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +981,32 @@
     "text": "What to find aft when divided",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to find aft when divided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to find aft when divided",
+       "at": 0,
+       "note": "the word means aft; split it after its first letter and it names the part of a ship you find there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Astern means aft, towards the rear of a ship, and splitting it gives 'a stern', the part found there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1020,41 @@
     "text": "Take it for granted it amuses",
     "enumeration": "6"
    },
-   "solution": "ASSUME"
+   "solution": "ASSUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take it for granted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it",
+       "at": 20,
+       "pick": 2,
+       "note": "a loose signal: it, the thing wanted, is made out of the material given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amuses",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You may be certain that something is entertaining.",
+     "walkthrough": "The old-style clue has no true anagram signal; only 'it' points to the letters of AMUSES, which rearrange to give the answer.",
+     "definitionFit": "To accept something as true without proof is both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1068,48 @@
     "text": "Russell turns to Stevenson, initially",
     "enumeration": "5"
    },
-   "solution": "EARLS"
+   "solution": "EARLS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns to",
+         "at": 8,
+         "note": "what turns goes round to face the other way, so it is read from the back"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Russell",
+         "at": 0,
+         "gives": "AE",
+         "note": "AE was the pen name of the Irish poet George William Russell"
+        }
+       ]
+      },
+      {
+       "words": "Stevenson, initially",
+       "at": 17,
+       "gives": "RLS",
+       "note": "RLS are the initials of Robert Louis Stevenson, author of Treasure Island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader or thinker named Russell first consults Stevenson.",
+     "walkthrough": "'turns to' makes EA from AE. Nothing strictly defines the answer, though the philosopher Bertrand Russell was one of these noblemen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1123,62 @@
     "text": "The team is short but gets on here",
     "enumeration": "5"
    },
-   "solution": "SIDON"
+   "solution": "SIDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 22,
+       "note": "gets means acquires, so another piece is attached"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is short",
+         "at": 9,
+         "note": "something short falls shy of its full length, so it loses its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The team",
+         "at": 0,
+         "gives": "SIDE",
+         "note": "a side is a sports team"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A side with players missing still manages well at this ground.",
+     "walkthrough": "'is short' cuts SIDE to SID, and 'gets' attaches ON. The definition says only that the answer is a place.",
+     "definitionFit": "Sidon is an ancient Phoenician port, now in Lebanon, so it is a place one could point to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1192,30 @@
     "text": "Asleep Sid ? (anag.)",
     "enumeration": "9"
    },
-   "solution": "DISPLEASE"
+   "solution": "DISPLEASE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 13,
+       "note": "the abbreviation for anagram: rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Asleep Sid",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -444,6 +1228,42 @@
    "clue": {
     "text": "Quick one-step",
     "enumeration": "5"
+   },
+   "solution": "APACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick",
+      "at": 0,
+      "note": "quick here is an adverb, as in 'come quick'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      },
+      {
+       "words": "step",
+       "at": 10,
+       "gives": "PACE",
+       "note": "a pace is a single stride"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively ballroom dance is under way.",
+     "definitionFit": "Used as an adverb, each means at speed or swiftly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one-step"
+    }
    }
   },
   {
@@ -458,7 +1278,65 @@
     "text": "More than half the capital in store, but he kept his balance",
     "enumeration": "7"
    },
-   "solution": "BLONDIN"
+   "solution": "BLONDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he kept his balance",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "store",
+       "at": 30,
+       "gives": "BIN",
+       "note": "a bin is a container for storing things, such as wine or corn"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "More than half",
+         "at": 0,
+         "note": "over half of a word means only its larger front portion is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the capital",
+         "at": 15,
+         "gives": "LONDON",
+         "note": "London is the capital of the United Kingdom"
+        },
+        {
+         "gives": "ON"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put most of their money aside, yet still has something in the account.",
+     "walkthrough": "'More than half' keeps LOND of LONDON, and 'in' puts it inside BIN. The surface talks of money, but this balance is physical.",
+     "definitionFit": "Charles Blondin was the French tightrope walker who crossed Niagara Falls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "balance"
+    }
+   }
   },
   {
    "number": 26,
@@ -469,10 +1347,35 @@
    },
    "length": 3,
    "clue": {
-    "text": "\" When I went to the as a very young man'\" (Gilbert)",
+    "text": "\"When I went to the —— as a very young man\" (Gilbert)",
     "enumeration": "3"
    },
-   "solution": "BAR"
+   "solution": "BAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"When I went to the —— as a very young man\" (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"When I went to the —— as a very young man\" (Gilbert)",
+       "at": 0,
+       "note": "a song of the Lord Chancellor in Gilbert and Sullivan's Iolanthe, about starting out as a lawyer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Iolanthe the Lord Chancellor sings of entering the legal profession: 'When I went to the Bar as a very young man'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -486,7 +1389,29 @@
     "text": "Resentment in the shadows",
     "enumeration": "7"
    },
-   "solution": "UMBRAGE"
+   "solution": "UMBRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resentment",
+      "at": 0,
+      "meaning": "the feeling of offence one may take at a slight"
+     },
+     {
+      "text": "the shadows",
+      "at": 14,
+      "meaning": "the older sense, the shade cast by trees"
+     }
+    ],
+    "explanation": {
+     "surface": "Bitterness lurks in dark places.",
+     "definitionFit": "Umbrage is offence taken, and in poetic use the shade given by foliage, from Latin umbra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -500,7 +1425,30 @@
     "text": "It would be a change for 5 in Yorkshire",
     "enumeration": "6"
    },
-   "solution": "RIDING"
+   "solution": "RIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would be a change for 5",
+      "at": 0,
+      "meaning": "5 across gives people who always walk, so a novelty for them would be to be carried"
+     },
+     {
+      "text": "in Yorkshire",
+      "at": 27,
+      "meaning": "points to something found in Yorkshire, the English county once split into three such parts"
+     }
+    ],
+    "explanation": {
+     "surface": "A small sum of money or a group of five could do with a trip to northern England.",
+     "definitionFit": "Tramps normally walk, so going by horse would be new; and each historic third of Yorkshire was called a riding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 29,
@@ -514,7 +1462,40 @@
     "text": "Men divide belief",
     "enumeration": "8"
    },
-   "solution": "TENEMENT"
+   "solution": "TENEMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divide",
+       "at": 4,
+       "note": "to divide something is to come between its parts and split it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "belief",
+       "at": 11,
+       "gives": "TENET",
+       "note": "a tenet is a principle or doctrine held to be true"
+      },
+      {
+       "words": "Men",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Humans cause a split in a faith.",
+     "walkthrough": "'divide' has MEN splitting TENET. Nothing in the clue defines the result, which is a building let out as flats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
