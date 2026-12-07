@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 13-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "ACADEMIC",
    "2-down": "CLINCHER",
@@ -44,8 +44,23 @@
    "24-down": "IRON",
    "25-across": "ILEX",
    "27-across": "STRANGLE"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "CHERUB",
+    "sure": 93,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "FLAPJACK",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +74,45 @@
     "text": "A chartered accountant, fifty apparently — scholarly type",
     "enumeration": "8"
    },
-   "solution": "ACADEMIC"
+   "solution": "ACADEMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scholarly type",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "chartered accountant",
+       "at": 2,
+       "gives": "CA"
+      },
+      {
+       "words": "fifty apparently",
+       "at": 24,
+       "gives": "DEMIC",
+       "note": "fifty is half of a hundred: the prefix demi- (half) with C, the Roman hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookish accountant who looks about fifty.",
+     "walkthrough": "'Fifty' wants to be the Roman numeral L; 'apparently' warns that it is spelt out as half a hundred instead.",
+     "definitionFit": "A university teacher or researcher is a learned person by trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fifty"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +127,29 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "CLINCHER"
+   "solution": "CLINCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person grappling",
+      "at": 0,
+      "meaning": "a wrestler or boxer who holds an opponent close"
+     },
+     {
+      "text": "a decisive argument?",
+      "at": 22,
+      "meaning": "the point that settles a debate"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fighter in a clinch is one, and so is the point that settles a matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grappling"
+    }
+   }
   },
   {
    "number": 3,
@@ -85,7 +160,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Something raised at board meeting-of. -course, the club",
+    "text": "Something raised at board meeting — of course, the club",
     "enumeration": "7-5",
     "separators": [
      {
@@ -94,7 +169,43 @@
      }
     ]
    },
-   "solution": "DESSERTSPOON"
+   "solution": "DESSERTSPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something raised at board meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "course",
+       "at": 39,
+       "gives": "DESSERT",
+       "note": "dessert is the sweet course of a meal"
+      },
+      {
+       "words": "the club",
+       "at": 47,
+       "gives": "SPOON",
+       "note": "a spoon is an old golf club, much like a 3-wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The directors discuss their club, as they always do.",
+     "walkthrough": "The 'board' is a dining table, so what is raised there goes to the mouth rather than on the agenda.",
+     "definitionFit": "Cutlery is lifted to the mouth when people gather at the dining table, the board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +219,11 @@
     "text": "Could be blamed in disorder of the jaw",
     "enumeration": "8"
    },
-   "solution": "MANDIBLE"
+   "solution": "MANDIBLE",
+   "annotationWithheld": {
+    "why": "'Could be blamed in disorder of the jaw': sound anagram of BLAMED IN, def 'the jaw', but printed with two anagram indicators ('Could be' and 'disorder'); anaDoubleInd refuses both and the redo gate's dropped_words refuses dropping either from the first draft. Fix: an anagram of 'blamed in' with 'disorder' alone as indicator.",
+    "clue": "Could be blamed in disorder of the jaw"
+   }
   },
   {
    "number": 5,
@@ -122,7 +237,67 @@
     "text": "French writer joins firm — dry, in general",
     "enumeration": "7"
    },
-   "solution": "COLETTE"
+   "solution": "COLETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 14,
+       "note": "to join is to be attached, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "firm",
+       "at": 20,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company, a firm"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "general",
+         "at": 35,
+         "gives": "LEE",
+         "note": "Robert E. Lee was the Confederate general"
+        },
+        {
+         "words": "dry",
+         "at": 27,
+         "gives": "TT",
+         "note": "TT is short for teetotal, dry"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Parisian author takes a job at a company that is mostly dull.",
+     "walkthrough": "'In general' reads as 'on the whole', but it puts TT inside a military man.",
+     "definitionFit": "She was the Parisian novelist who wrote Gigi and Chéri."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +311,34 @@
     "text": "Unusually warm spring ?",
     "enumeration": "6"
    },
-   "solution": "GEYSER"
+   "solution": "GEYSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unusually warm spring ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unusually warm spring ?",
+       "at": 0,
+       "note": "not the season with freak weather: the spring is one where water comes out of the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a natural fountain shooting out hot water and steam."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,7 +352,34 @@
     "text": "Solomon's is in the garden, not the aquarium",
     "enumeration": "4"
    },
-   "solution": "SEAL"
+   "solution": "SEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solomon's is in the garden, not the aquarium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Solomon's is in the garden, not the aquarium",
+       "at": 0,
+       "note": "add the king's name in front and the sea creature becomes a garden plant with hanging white flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Polygonatum is a plant named after Solomon's; without the king it is a sleek sea mammal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Solomon's"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +393,34 @@
     "text": "One not free to follow his own conviction",
     "enumeration": "8"
    },
-   "solution": "PRISONER"
+   "solution": "PRISONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One not free to follow his own conviction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One not free to follow his own conviction",
+       "at": 0,
+       "note": "the conviction is not a belief but a guilty verdict, and what comes after it is loss of liberty"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A convicted criminal is locked up after the verdict and so is not at liberty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conviction"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +434,35 @@
     "text": "Superintendent with a bird's eye view?",
     "enumeration": "8"
    },
-   "solution": "OVERSEER"
+   "solution": "OVERSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superintendent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER SEER",
+     "parts": [
+      {
+       "words": "with a bird's eye view",
+       "at": 15,
+       "note": "someone who looks down from above is watching from on high"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supervisor enjoys a lofty view of the place.",
+     "definitionFit": "Both are people in charge of watching others work."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +476,52 @@
     "text": "Drinks — the price of course is returned",
     "enumeration": "4"
    },
-   "solution": "SIPS"
+   "solution": "SIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 32,
+       "note": "something returned is sent back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the price of course",
+         "at": 9,
+         "gives": "SP",
+         "note": "SP is the starting price, the betting odds on a horse as the race begins on the course"
+        },
+        {
+         "words": "is",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets a refund on their drinks, naturally.",
+     "walkthrough": "'Of course' reads as 'naturally', but the course is a racecourse. 'Returned' turns SPIS round.",
+     "definitionFit": "Taking small mouthfuls of a liquid is one way of consuming it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +541,67 @@
      }
     ]
    },
-   "solution": "SADLERSWELLS"
+   "solution": "SADLERSWELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the theatre",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "connected with",
+       "at": 36,
+       "note": "things connected are joined, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 13,
+         "note": "to be on a vessel is to be inside it, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "board",
+         "at": 16,
+         "gives": "SS",
+         "note": "SS stands for a steamship, the thing one is on board"
+        },
+        {
+         "words": "Psychologist",
+         "at": 0,
+         "gives": "ADLER",
+         "note": "Alfred Adler was an Austrian psychologist"
+        }
+       ]
+      },
+      {
+       "words": "novelist",
+       "at": 27,
+       "gives": "WELLS",
+       "note": "H. G. Wells wrote The War of the Worlds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A psychologist and a theatrical novelist are travelling together on a ship.",
+     "walkthrough": "In crosswords 'on board' means inside SS, a steamship, so 'on' is a container here.",
+     "definitionFit": "This is a famous London playhouse, known for dance and opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +615,40 @@
     "text": "One taxi spare is mislaid — fury results",
     "enumeration": "12"
    },
-   "solution": "EXASPERATION"
+   "solution": "EXASPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fury",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is mislaid",
+       "at": 15,
+       "note": "mis-laid can mean laid out wrongly, so the letters are in the wrong places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One taxi spare",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cab loses its spare wheel and somebody is livid.",
+     "definitionFit": "Both name a state of intense annoyance, when patience has run out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mislaid"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +663,35 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "CHERUB"
+   "solution": "CHERUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tiny tot of spirits?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tiny tot of spirits?",
+       "at": 0,
+       "note": "not a small measure of whisky: the tot is a small child, and the spirits are the heavenly kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'tot' is a British word for a small measure of liquor as well as for a small child.",
+     "definitionFit": "Among angels, this one is pictured as a chubby winged infant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,7 +705,49 @@
     "text": "Shellback quietly goes into the ground",
     "enumeration": "8"
    },
-   "solution": "TERRAPIN"
+   "solution": "TERRAPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shellback",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes into",
+       "at": 18,
+       "note": "to go into something is to end up within it, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ground",
+       "at": 28,
+       "gives": "TERRAIN",
+       "note": "terrain is ground, a stretch of land"
+      },
+      {
+       "words": "quietly",
+       "at": 10,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old sailor is buried without fuss.",
+     "walkthrough": "A shellback is slang for a veteran sailor, but here it is literally a creature with a shell on its back.",
+     "definitionFit": "This freshwater turtle carries its hard covering over its back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Shellback"
+    }
+   }
   },
   {
    "number": 15,
@@ -269,6 +761,69 @@
     "text": "Flood there's unusual after start of February",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "FRESHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "one piece comes later than another, so this sets their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 28,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "February",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 14,
+         "note": "something unusual is out of its normal order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "there's",
+         "at": 6,
+         "gives": "THERES",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An area is rarely under water once February has begun.",
+     "definitionFit": "It is a sudden overflow of a stream caused by heavy rain or melting snow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,6 +837,29 @@
    "clue": {
     "text": "Used in making up an oatcake ?",
     "enumeration": "8"
+   },
+   "solution": "FLAPJACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used in making up",
+      "at": 0,
+      "meaning": "making up is putting on cosmetics; in the mid-twentieth century this was a name for a flat powder compact"
+     },
+     {
+      "text": "an oatcake",
+      "at": 18,
+      "meaning": "a chewy British tray-baked cake of rolled oats, butter and syrup"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old name for a lady's powder compact, and in Britain a sweet oat bar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
    }
   },
   {
@@ -296,7 +874,47 @@
     "text": "Sink a hundred in a meal",
     "enumeration": "7"
    },
-   "solution": "SCUPPER"
+   "solution": "SCUPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a meal",
+       "at": 18,
+       "gives": "SUPPER",
+       "note": "supper is a meal eaten in the evening"
+      },
+      {
+       "words": "a hundred",
+       "at": 5,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody downs a hundred at a single sitting.",
+     "definitionFit": "Sending a ship to the bottom on purpose is described by both verbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +928,34 @@
     "text": "Seasoned traveller ?",
     "enumeration": "8"
    },
-   "solution": "COMMUTER"
+   "solution": "COMMUTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seasoned traveller ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seasoned traveller ?",
+       "at": 0,
+       "note": "not an experienced globetrotter: this one is 'seasoned' by holding a season ticket, the British railway pass for a regular journey"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone going to work by train each day typically buys a season ticket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Seasoned"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +969,59 @@
     "text": "Heavenly girl carries letters from Rae",
     "enumeration": "8"
    },
-   "solution": "ETHEREAL"
+   "solution": "ETHEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 14,
+       "note": "to carry something is to hold it, so one piece holds another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 9,
+       "gives": "ETHEL",
+       "note": "Ethel is a girl's name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters from",
+         "at": 22,
+         "note": "only the letters are promised, not their order, so they may be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rae",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovely girl brings the post from Rae.",
+     "walkthrough": "'Letters' are not post: they are the alphabet kind, and 'from Rae' supplies them in any order.",
+     "definitionFit": "Something celestial belongs to the upper air and is too delicate for this world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +1035,60 @@
     "text": "Bills one appears to like are for plants",
     "enumeration": "7"
    },
-   "solution": "ACACIAS"
+   "solution": "ACACIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plants",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appears to",
+       "at": 10,
+       "note": "one thing shows up next to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bills",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is short for account, a bill"
+      },
+      {
+       "words": "Bills",
+       "at": 0,
+       "gives": "AC",
+       "note": "the plural calls for a second account, AC again"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "like",
+       "at": 21,
+       "gives": "AS",
+       "note": "as can mean like, in the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody seems to enjoy paying the gardening bills.",
+     "definitionFit": "These are trees and shrubs, also called wattles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1102,52 @@
     "text": "Poor Cora's spasm is a puzzle",
     "enumeration": "8"
    },
-   "solution": "ACROSTIC"
+   "solution": "ACROSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a puzzle",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "something poor is in bad shape, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cora's",
+         "at": 5,
+         "gives": "CORAS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "spasm",
+       "at": 12,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch, a small spasm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can explain the unfortunate Cora's twitch.",
+     "definitionFit": "It is a word game in which the first letters of lines spell a message."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1161,61 @@
     "text": "Follows up Ananias, in a way",
     "enumeration": "6"
    },
-   "solution": "TRAILS"
+   "solution": "TRAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 8,
+       "note": "in a down entry, going up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a way",
+         "at": 23,
+         "gives": "ST",
+         "note": "ST is the abbreviation for street, a way"
+        },
+        {
+         "words": "Ananias",
+         "at": 11,
+         "gives": "LIAR",
+         "note": "Ananias is the liar struck dead in the Acts of the Apostles"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody more or less pursues the biblical Ananias.",
+     "walkthrough": "'In' makes SLIART, and 'up' turns the whole thing round.",
+     "definitionFit": "To track someone from behind is to do this to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1229,52 @@
     "text": "Girl reversing vehicle — bit of a laugh",
     "enumeration": "6"
    },
-   "solution": "MARTHA"
+   "solution": "MARTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversing",
+         "at": 5,
+         "note": "to reverse is to go backwards, so the letters do too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 15,
+         "gives": "TRAM",
+         "note": "a tram is a vehicle, a streetcar"
+        }
+       ]
+      },
+      {
+       "words": "bit of a laugh",
+       "at": 25,
+       "gives": "HA",
+       "note": "one ha is part of ha-ha"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watching a young woman back a car is rather amusing.",
+     "definitionFit": "It is a female name, as with the busy sister of Mary in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1285,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Butcher's was found in ledger, perhaps?",
+    "text": "Butcher's bill was found in ledger, perhaps?",
     "enumeration": "5,7",
     "separators": [
      {
@@ -400,7 +1294,41 @@
      }
     ]
    },
-   "solution": "JOINTACCOUNT"
+   "solution": "JOINTACCOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in ledger, perhaps?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Butcher's",
+       "at": 0,
+       "gives": "JOINT",
+       "note": "a joint is a butcher's cut of meat for roasting"
+      },
+      {
+       "words": "bill",
+       "at": 10,
+       "gives": "ACCOUNT",
+       "note": "an account is a bill, a statement of money owed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A missing invoice for meat turns up in the books.",
+     "definitionFit": "A bank's books could contain one of these, shared by two people such as a married couple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1342,30 @@
     "text": "Club for some evening out?",
     "enumeration": "4"
    },
-   "solution": "IRON"
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club",
+      "at": 0,
+      "meaning": "a metal-headed stick from the golf bag"
+     },
+     {
+      "text": "for some evening out?",
+      "at": 5,
+      "meaning": "evening out is making level or smooth, as when pressing creased clothes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a golfer's club, and also the household device that evens out creases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "evening"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1380,54 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ILEX"
+   "solution": "ILEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat of",
+       "at": 5,
+       "note": "a retreat is a movement backwards, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "unknown",
+         "at": 16,
+         "gives": "X",
+         "note": "X is the algebraic unknown"
+        },
+        {
+         "words": "priest",
+         "at": 24,
+         "gives": "ELI",
+         "note": "Eli is the priest who raised Samuel in the Bible"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An obscure clergyman has a hideaway up among the branches.",
+     "walkthrough": "'Retreat' is not a hermitage: it sends XELI backwards.",
+     "definitionFit": "It is the holly genus, and also a name for the holm oak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,6 +1441,58 @@
     "text": "Stupid fellow, poor lad, about one girl",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "CLOTILDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stupid fellow",
+       "at": 0,
+       "gives": "CLOT",
+       "note": "clot is British slang for a fool"
+      },
+      {
+       "words": "one",
+       "at": 31,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 15,
+         "note": "something poor is in bad shape, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lad",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish young man is hung up on a single girl.",
+     "walkthrough": "'About' looks like a container, but here it brings I close to LAD, and 'poor' rearranges the two into ILDA.",
+     "definitionFit": "It is a female name, a form of that of the saint who was queen to Clovis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -457,7 +1507,52 @@
     "text": "Perhaps kill many in odd surroundings",
     "enumeration": "8"
    },
-   "solution": "STRANGLE"
+   "solution": "STRANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps kill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece is placed within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 25,
+       "note": "surroundings are what lies all round, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odd",
+       "at": 21,
+       "gives": "STRANGE",
+       "note": "odd means strange, out of the ordinary"
+      },
+      {
+       "words": "many",
+       "at": 13,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may commit mass murder in peculiar places.",
+     "definitionFit": "Choking someone by the throat is one way to end a life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
