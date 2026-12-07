@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 44 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-down": "PLAIN",
+   "2-down": "DEFECT",
+   "3-down": "SHRAPNEL",
+   "4-down": "EPISODE",
+   "5-down": "SUBPOENA",
+   "6-down": "CROSSOVER",
+   "7-across": "BLUECHIPS",
+   "8-across": "GUARD",
+   "9-down": "WREN",
+   "10-across": "SIDECARS",
+   "11-across": "REPOSE",
+   "12-across": "STEN",
+   "14-down": "DOUBLEACT",
+   "15-across": "TOMBOLA",
+   "16-down": "BOLLARDS",
+   "17-across": "BROADEN",
+   "18-down": "REMEDIAL",
+   "19-down": "ASHAMED",
+   "20-across": "OBELISKS",
+   "21-down": "SALT",
+   "22-across": "MARK",
+   "23-down": "RETAIN",
+   "24-down": "LONER",
+   "25-across": "BEWAIL",
+   "26-across": "AUDITION",
+   "27-across": "ACIDS",
+   "28-across": "RELATIVES"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "DENSEFOG",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,45 @@
     "text": "It's obvious I must be brought into the scheme",
     "enumeration": "5"
    },
-   "solution": "PLAIN"
+   "solution": "PLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obvious",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must be brought into",
+       "at": 15,
+       "note": "being brought into something means ending up in its interior"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the scheme",
+       "at": 36,
+       "gives": "PLAN",
+       "note": "a scheme is a plan"
+      },
+      {
+       "words": "I",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that they deserve a part in the plot.",
+     "definitionFit": "Something easily seen or understood, as in 'it was clear to everyone'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +124,28 @@
     "text": "What traitors do when they discover something wrong?",
     "enumeration": "6"
    },
-   "solution": "DEFECT"
+   "solution": "DEFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What traitors do",
+      "at": 0,
+      "meaning": "to desert one's own side and go over to the enemy"
+     },
+     {
+      "text": "something wrong",
+      "at": 36,
+      "meaning": "a fault or flaw"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to desert to the other side; as a noun it is a fault or flaw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +159,33 @@
     "text": "Shattering outburst of fire",
     "enumeration": "8"
    },
-   "solution": "SHRAPNEL"
+   "solution": "SHRAPNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shattering outburst of fire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shattering outburst of fire",
+       "at": 0,
+       "note": "'fire' is gunfire rather than flames, and 'shattering' is what the shell does as its pieces fly out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are the fragments flung out when an artillery shell bursts under fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +199,60 @@
     "text": "Part of a narrative poem on mince pies?",
     "enumeration": "7"
    },
-   "solution": "EPISODE"
+   "solution": "EPISODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a narrative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "on sets one piece against another, joining the two end to end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mince",
+         "at": 28,
+         "note": "to mince is to chop up finely, so the letters are cut up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pies",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "poem",
+       "at": 20,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of some story in verse celebrates the Christmas treat.",
+     "walkthrough": "'Narrative poem' and 'mince pies' both look like fixed phrases; split each one. 'Mince' is a verb that makes EPIS, and 'on' does the joining.",
+     "definitionFit": "A story told in instalments, such as a serial, is made up of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mince"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +266,42 @@
     "text": "Dish of bean soup with which one may legally be served",
     "enumeration": "8"
    },
-   "solution": "SUBPOENA"
+   "solution": "SUBPOENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with which one may legally be served",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dish of",
+       "at": 0,
+       "note": "a dish is ingredients mixed and cooked together, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bean soup",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowl of broth that the law allows a diner to be given.",
+     "definitionFit": "A writ ordering someone to appear in court is formally 'served' on that person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "served"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +321,40 @@
      }
     ]
    },
-   "solution": "CROSSOVER"
+   "solution": "CROSSOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what ferrymen do",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In a bad temper",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "cross means annoyed"
+      },
+      {
+       "words": "concerning",
+       "at": 16,
+       "gives": "OVER",
+       "note": "over can mean about, as in 'a row over money'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is grumpy about the way boatmen work.",
+     "definitionFit": "Ferry crews go from one bank of the water to the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +374,29 @@
      }
     ]
    },
-   "solution": "BLUECHIPS"
+   "solution": "BLUECHIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small fragments of lapis lazuli",
+      "at": 0,
+      "meaning": "lapis lazuli is a bright azure stone, so its little broken pieces share that colour"
+     },
+     {
+      "text": "well worth investing in",
+      "at": 32,
+      "meaning": "said of shares in large, reliable companies"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lapis lazuli is an azure stone, so bits of it are that colour; reliable company shares go by the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +410,47 @@
     "text": "His job is to watch a medicine being turned out",
     "enumeration": "5"
    },
-   "solution": "GUARD"
+   "solution": "GUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His job is to watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being turned out",
+       "at": 31,
+       "note": "turning out a drawer leaves its contents jumbled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "medicine",
+       "at": 22,
+       "gives": "DRUG",
+       "note": "a medicine is a drug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory inspector keeps an eye on a pharmaceutical production line.",
+     "walkthrough": "'Turned out' suggests manufacture; it is the signal to mix A with DRUG.",
+     "definitionFit": "A sentry or security man is employed to keep lookout."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +464,61 @@
     "text": "Revolutionary novel about small river bird",
     "enumeration": "4"
    },
-   "solution": "WREN"
+   "solution": "WREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Revolutionary",
+         "at": 0,
+         "note": "a revolution is a turning round, so what it points at runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "novel",
+         "at": 14,
+         "gives": "NEW",
+         "note": "novel as an adjective means new"
+        }
+       ]
+      },
+      {
+       "words": "small river",
+       "at": 26,
+       "gives": "R",
+       "note": "R is the abbreviation for river, 'small' hinting at the shortening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A groundbreaking work of fiction deals with a little waterside creature.",
+     "walkthrough": "'Revolutionary' turns NEW into WEN, which 'about' places round R.",
+     "definitionFit": "A tiny brown songster with a cocked tail."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +532,41 @@
     "text": "Kind of cocktails Cressida mixed",
     "enumeration": "8"
    },
-   "solution": "SIDECARS"
+   "solution": "SIDECARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of cocktails",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 27,
+       "note": "mixing means stirring together, so the letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cressida",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barmaid called Cressida has prepared some sort of drinks.",
+     "definitionFit": "These drinks are made from brandy, orange liqueur and lemon juice."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +580,29 @@
     "text": "Take a rest or continue with the sitting?",
     "enumeration": "6"
    },
-   "solution": "REPOSE"
+   "solution": "REPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a rest",
+      "at": 0,
+      "meaning": "to lie down or relax"
+     },
+     {
+      "text": "continue with the sitting",
+      "at": 15,
+      "meaning": "an artist's model who resumes a sitting takes up position once more"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is to lie at ease; the other, with a prefix for 'again', is what an artist's model does after a break."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +616,42 @@
     "text": "A machine-gun nest shot to pieces",
     "enumeration": "4"
    },
-   "solution": "STEN"
+   "solution": "STEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A machine-gun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shot to pieces",
+       "at": 19,
+       "note": "something blasted apart is left in disorder, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nest",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortified gun position has been destroyed in battle.",
+     "walkthrough": "'Machine-gun nest' is a natural phrase, but the clue splits it: the gun is the definition and NEST is the fodder.",
+     "definitionFit": "A light British weapon of the Second World War, firing rapid bursts."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nest"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,6 +670,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DENSEFOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White blanket that's far too thick to get through quickly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "White blanket that's far too thick to get through quickly",
+       "at": 0,
+       "note": "the blanket is weather lying over the land, and it is drivers who cannot hurry through it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Heavy mist covers everything in white and forces traffic to crawl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blanket"
+    }
    }
   },
   {
@@ -235,7 +717,60 @@
      }
     ]
    },
-   "solution": "DOUBLEACT"
+   "solution": "DOUBLEACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Morecambe and Wise Show, for instance",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there's uncertainty",
+       "at": 13,
+       "gives": "DOUBT",
+       "note": "uncertainty is doubt"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Sort of",
+         "at": 0,
+         "note": "to sort is to put into a different order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lace",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody is sure which fabric trimming was used on a television comedy.",
+     "walkthrough": "Eric Morecambe and Ernie Wise were a much-loved British comedy pair. 'Sort of' is the signal to rearrange, making LEAC, and 'about' is the container.",
+     "definitionFit": "Morecambe and Wise were a pair of British comedians who performed together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 15,
@@ -249,7 +784,63 @@
     "text": "Young Brown takes a high ball back and it's bingo!",
     "enumeration": "7"
    },
-   "solution": "TOMBOLA"
+   "solution": "TOMBOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bingo",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young Brown",
+       "at": 0,
+       "gives": "TOM",
+       "note": "Tom Brown is the schoolboy hero of 'Tom Brown's Schooldays'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 30,
+         "note": "back means the way you came, so what it points at runs in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 18
+          },
+          {
+           "words": "high ball",
+           "at": 20,
+           "gives": "LOB",
+           "note": "a lob is a ball hit high in the air"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad returns a lofted shot and is delighted with the result.",
+     "walkthrough": "Tom Brown is the boy hero of a Victorian novel about Rugby School. 'Back' turns A LOB into BOLA.",
+     "definitionFit": "Both are games of chance in which prizes go to numbers drawn at random."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bingo"
+    }
+   }
   },
   {
    "number": 16,
@@ -263,7 +854,60 @@
     "text": "Fat slob reversing round traffic posts that should be avoided!",
     "enumeration": "8"
    },
-   "solution": "BOLLARDS"
+   "solution": "BOLLARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "traffic posts that should be avoided",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 19,
+       "note": "round means on either side of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversing",
+         "at": 9,
+         "note": "reversing is going backwards, so what it points at runs the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slob",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Fat",
+       "at": 0,
+       "gives": "LARD",
+       "note": "lard is pig fat used in cooking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overweight lout backs a car past obstacles in the street.",
+     "walkthrough": "'Fat slob' looks like one person, but the words do separate jobs: 'reversing' affects only the second, making BOLS, and 'round' is the container.",
+     "definitionFit": "Short pillars set in the road, which drivers must steer clear of."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fat"
+    }
+   }
   },
   {
    "number": 17,
@@ -277,7 +921,47 @@
     "text": "Widen a motorway going into a Highland peak?",
     "enumeration": "7"
    },
-   "solution": "BROADEN"
+   "solution": "BROADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Widen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going into",
+       "at": 17,
+       "note": "going into something means entering it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Highland peak",
+       "at": 28,
+       "gives": "BEN",
+       "note": "ben is the Scottish word for a mountain, as in Ben Nevis"
+      },
+      {
+       "words": "a motorway",
+       "at": 6,
+       "gives": "ROAD",
+       "note": "a motorway is an example of a road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engineers add lanes to a route that tunnels into a Scottish mountain.",
+     "definitionFit": "To make something larger from side to side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -291,7 +975,32 @@
     "text": "Intended to put things right",
     "enumeration": "8"
    },
-   "solution": "REMEDIAL"
+   "solution": "REMEDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intended to put things right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Intended to put things right",
+       "at": 0,
+       "note": "said of something such as teaching or treatment meant to correct a fault"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It describes action or teaching designed to cure or correct a problem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -305,7 +1014,44 @@
     "text": "Not at all proud of being a bogus newspaper chief?",
     "enumeration": "7"
    },
-   "solution": "ASHAMED"
+   "solution": "ASHAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not at all proud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "bogus",
+       "at": 28,
+       "gives": "SHAM",
+       "note": "sham means fake"
+      },
+      {
+       "words": "newspaper chief",
+       "at": 34,
+       "gives": "ED",
+       "note": "Ed is short for editor, who runs a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impostor running a newspaper feels guilty about the deception.",
+     "definitionFit": "Feeling embarrassment or guilt is the opposite of taking pride."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -319,7 +1065,34 @@
     "text": "Points raised by monumental masons?",
     "enumeration": "8"
    },
-   "solution": "OBELISKS"
+   "solution": "OBELISKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Points raised by monumental masons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Points raised by monumental masons",
+       "at": 0,
+       "note": "the points are not matters for debate but tall tapering things of stone, physically set upright"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tall stone pillars tapering to a tip, put up as monuments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Points"
+    }
+   }
   },
   {
    "number": 21,
@@ -333,7 +1106,29 @@
     "text": "The US Soviet talks season?",
     "enumeration": "4"
    },
-   "solution": "SALT"
+   "solution": "SALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The US Soviet talks",
+      "at": 0,
+      "meaning": "the Cold War negotiations on limiting strategic arms, known by their initials"
+     },
+     {
+      "text": "season",
+      "at": 20,
+      "meaning": "a verb here: to add flavouring to food"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Strategic Arms Limitation Talks were Cold War negotiations; the same letters name what a cook adds for flavour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 22,
@@ -347,7 +1142,29 @@
     "text": "A foreign currency note, maybe",
     "enumeration": "4"
    },
-   "solution": "MARK"
+   "solution": "MARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreign currency",
+      "at": 0,
+      "meaning": "the money Germany used before the euro"
+     },
+     {
+      "text": "note, maybe",
+      "at": 19,
+      "meaning": "a verb here: to notice or pay attention to"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It was Germany's money before the euro; as a verb it means to heed, as in paying attention to someone's words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 23,
@@ -361,7 +1178,49 @@
     "text": "Keep the Territorial Army in control",
     "enumeration": "6"
    },
-   "solution": "RETAIN"
+   "solution": "RETAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "control",
+       "at": 29,
+       "gives": "REIN",
+       "note": "a rein is a means of control, as on a horse"
+      },
+      {
+       "words": "the Territorial Army",
+       "at": 5,
+       "gives": "TA",
+       "note": "TA is the abbreviation for Britain's volunteer reserve force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urges that the volunteer soldiers stay in charge.",
+     "walkthrough": "The Territorial Army was Britain's part-time volunteer force.",
+     "definitionFit": "To hold on to something rather than give it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
+   }
   },
   {
    "number": 24,
@@ -375,7 +1234,58 @@
     "text": "One left right out?",
     "enumeration": "5"
    },
-   "solution": "LONER"
+   "solution": "LONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One left right out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 15,
+       "note": "out means on the outside, so some letters go at the edges"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 4,
+         "gives": "L"
+        },
+        {
+         "words": "right",
+         "at": 9,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody has been completely excluded by everyone else.",
+     "walkthrough": "The whole clue defines the answer as well as building it: 'out' puts L and R on the outside of ONE.",
+     "definitionFit": "A solitary person is somebody excluded from the group."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 25,
@@ -389,7 +1299,60 @@
     "text": "Wrapped in security we turn and lament",
     "enumeration": "6"
    },
-   "solution": "BEWAIL"
+   "solution": "BEWAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lament",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Wrapped in",
+       "at": 0,
+       "note": "something wrapped has a covering all round it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "security",
+       "at": 11,
+       "gives": "BAIL",
+       "note": "bail is money pledged as security for a prisoner's release"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 23,
+         "note": "to turn is to face the other way, so what it points at runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Safely protected, a group nevertheless look round and grieve.",
+     "walkthrough": "'Turn' makes WE into EW, which is then 'wrapped in' BAIL.",
+     "definitionFit": "To express great sorrow over something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "security"
+    }
+   }
   },
   {
    "number": 26,
@@ -403,7 +1366,34 @@
     "text": "A sound practice in broadcasting",
     "enumeration": "8"
    },
-   "solution": "AUDITION"
+   "solution": "AUDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sound practice in broadcasting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sound practice in broadcasting",
+       "at": 0,
+       "note": "'sound' is not 'sensible' but to do with hearing: a performer is listened to as a trial for radio or television"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A performer's trial, named from the Latin for hearing, is how broadcasters choose whom to put on air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 27,
@@ -417,7 +1407,48 @@
     "text": "They eat as detectives are inside",
     "enumeration": "5"
    },
-   "solution": "ACIDS"
+   "solution": "ACIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They eat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are inside",
+       "at": 23,
+       "note": "being inside means being within, so one piece sits in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "detectives",
+       "at": 12,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department of a British police force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People carry on with their meal while police search the house.",
+     "walkthrough": "The CID is the detective branch of a British police force.",
+     "definitionFit": "Corrosive liquids are said to consume the metal they burn away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "eat"
+    }
+   }
   },
   {
    "number": 28,
@@ -431,7 +1462,41 @@
     "text": "Amazingly versatile members of the family",
     "enumeration": "9"
    },
-   "solution": "RELATIVES"
+   "solution": "RELATIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "members of the family",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Amazingly",
+       "at": 0,
+       "note": "amazingly means in a bewildering way, so the letters come out in a surprising order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "versatile",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household whose people can turn their hands to anything.",
+     "definitionFit": "Aunts, uncles and cousins are all kin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Amazingly"
+    }
+   }
   }
  ]
 }
