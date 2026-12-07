@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "FOOLSPARADISE",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "DARN",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ALLFORTHEBEST",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FOPS",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "NATURAL",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "DEADPAN",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "UGLY",
+    "sure": 94,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SPONGER",
+    "sure": 95,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "JEKYLLANDHYDE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +88,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FOOLSPARADISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where ignorance is bliss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where ignorance is bliss",
+       "at": 0,
+       "note": "take the proverb literally: name the blissful place that the ignorant live in"
+      }
+     ]
+    },
+    "spelling": "FOOL'S PARADISE",
+    "explanation": {
+     "definitionFit": "The phrase names a state of happiness that depends on not knowing the truth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -48,6 +128,68 @@
    "clue": {
     "text": "Creature taking most of a month to eat up",
     "enumeration": "7"
+   },
+   "solution": "OCTOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "taking most of",
+         "at": 9,
+         "note": "only the greater part is taken, so the end is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a month",
+         "at": 24,
+         "gives": "OCTOBER",
+         "note": "October is the month meant"
+        },
+        {
+         "gives": "BER"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 39,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eat",
+         "at": 35,
+         "gives": "SUP",
+         "note": "to sup is to eat an evening meal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal needs several weeks to finish its meal.",
+     "definitionFit": "The sea animal with eight arms is an example of a creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -59,8 +201,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "Slater neither started nor 0 finished in time",
+    "text": "Slater neither started nor finished in time",
     "enumeration": "4"
+   },
+   "solution": "LATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slater neither started nor finished in time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "neither started nor finished",
+       "at": 7,
+       "note": "with no start and no finish, the first and last letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slater",
+       "at": 0
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A roofer missed the deadline both for beginning and for ending a job.",
+     "walkthrough": "The whole clue also serves as the definition: the roofer was not in time at either end.",
+     "definitionFit": "Someone who did not begin or end in time was behind schedule."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -74,6 +257,58 @@
    "clue": {
     "text": "Bygone French back street chemist",
     "enumeration": "7"
+   },
+   "solution": "PASTEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemist",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bygone",
+       "at": 0,
+       "gives": "PAST",
+       "note": "something bygone is past"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "French",
+         "at": 7,
+         "note": "this calls for the word used in France, not the English one"
+        },
+        {
+         "text": "back",
+         "at": 14,
+         "note": "back tells you to read the letters in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 19,
+         "gives": "RUE",
+         "note": "rue is the French word for street"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old pharmacy once stood in a Paris alley.",
+     "definitionFit": "Louis, the French scientist who gave his name to heat-treated milk, trained in this field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -85,8 +320,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "Form of rise overdue-ard what's left after tax?",
+    "text": "Form of rise over due and what's left after tax?",
     "enumeration": "7"
+   },
+   "solution": "RESIDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's left after tax?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "in a down clue, over means one piece is written above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Form of",
+         "at": 0,
+         "note": "a form of something is a version of it, so letters take a different shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rise",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "due",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker thinks about a late pay increase and their take-home money.",
+     "definitionFit": "It is what remains once something else has been taken away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -100,6 +385,30 @@
    "clue": {
     "text": "Mild expletive from the sewer",
     "enumeration": "4"
+   },
+   "solution": "DARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mild expletive",
+      "at": 0,
+      "meaning": "a gentle swear word, like 'drat'"
+     },
+     {
+      "text": "from the sewer",
+      "at": 15,
+      "meaning": "a sewer here is someone who sews, so this is a mend made with needle and thread"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word is a polite form of 'damn', and also a repair sewn in a sock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sewer"
+    }
    }
   },
   {
@@ -113,6 +422,46 @@
    "clue": {
     "text": "Set about to destroy a culinary vessel",
     "enumeration": "7"
+   },
+   "solution": "SKILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a culinary vessel",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean around, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set",
+       "at": 0
+      },
+      {
+       "words": "to destroy",
+       "at": 10,
+       "gives": "KILL",
+       "note": "to destroy a living thing is to kill it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begins smashing up a cooking pot.",
+     "definitionFit": "It is a frying pan, or in Britain a small long-handled cooking pot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -140,6 +489,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLFORTHEBEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No demand, apparently, for anything inferior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No demand, apparently, for anything inferior",
+       "at": 0,
+       "note": "if nobody wants what is inferior, then everybody must be in favour of the top quality"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Taken literally, the consoling idiom says that everyone favours the finest quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -163,6 +539,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENTERAPROTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Object",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "go in",
+       "at": 10,
+       "gives": "ENTER",
+       "note": "to go in for a competition is to enter it"
+      },
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "professional",
+       "at": 22,
+       "gives": "PRO",
+       "note": "pro is short for professional"
+      },
+      {
+       "words": "trial",
+       "at": 35,
+       "gives": "TEST",
+       "note": "a trial is a test"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The aim is to have a try-out for a paid job.",
+     "walkthrough": "'Object' reads as a noun meaning aim; the definition is the verb, to complain.",
+     "definitionFit": "To object formally is to lodge a complaint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Object"
+    }
    }
   },
   {
@@ -176,6 +598,48 @@
    "clue": {
     "text": "Is deceptive about short measure? That's an understatement",
     "enumeration": "7"
+   },
+   "solution": "LITOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an understatement",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is deceptive",
+       "at": 0,
+       "gives": "LIES",
+       "note": "someone who is deceptive lies"
+      },
+      {
+       "words": "short measure",
+       "at": 19,
+       "gives": "TOT",
+       "note": "a tot is a small measure of spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cheats on the measures they serve, and that is putting it mildly.",
+     "definitionFit": "It is the rhetorical figure of deliberate playing down, as in calling something 'not bad'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -189,6 +653,41 @@
    "clue": {
     "text": "Language of bears in bad shape",
     "enumeration": "7"
+   },
+   "solution": "SERBIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bad shape",
+       "at": 21,
+       "note": "something in bad shape is bent out of its proper form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bears in",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Growls and grunts come from some unwell bears.",
+     "walkthrough": "'in' looks like part of 'in bad shape', but its letters belong to the fodder, with 'bad shape' alone signalling the anagram.",
+     "definitionFit": "It is a Slavonic tongue spoken in the Balkans, chiefly around Belgrade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -202,6 +701,32 @@
    "clue": {
     "text": "Popinjays possibly, but not parrots",
     "enumeration": "4"
+   },
+   "solution": "FOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Popinjays possibly, but not parrots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Popinjays possibly, but not parrots",
+       "at": 0,
+       "note": "popinjay is an old word for a parrot, but also for a vain, showy person; only the second sense is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Vain dandies are called popinjays, after the gaudy bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -215,6 +740,51 @@
    "clue": {
     "text": "Indigent enough to require your initial help",
     "enumeration": "5"
+   },
+   "solution": "NEEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indigent enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "require",
+       "at": 19,
+       "gives": "NEED",
+       "note": "to require something is to need it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initial help",
+         "at": 32,
+         "note": "an initial is an opening letter, and only that much is contributed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is so poor that they depend on you for a first handout.",
+     "definitionFit": "An indigent person is poor and short of life's essentials."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
    }
   },
   {
@@ -228,6 +798,50 @@
    "clue": {
     "text": "Nothing bitter about it? Could be",
     "enumeration": "4"
+   },
+   "solution": "ALOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing bitter about it? Could be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 15,
+       "note": "about can mean around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bitter",
+       "at": 8,
+       "gives": "ALE",
+       "note": "bitter is a kind of British ale"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a thing is free of any bitter taste.",
+     "walkthrough": "The whole clue also serves as the definition. 'Bitter' is the British beer in the wordplay and the taste of the plant.",
+     "definitionFit": "The whole clue hints at a plant whose juice is a famously bitter drug."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bitter"
+    }
    }
   },
   {
@@ -248,10 +862,36 @@
      }
     ]
    },
+   "solution": "LIGHT",
    "group": [
     "15-down",
     "16-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burns' poetry, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Burns' poetry, for instance",
+       "at": 0,
+       "note": "Robert Burns was the Scottish poet, some of whose work is humorous; burning also gives off a glow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Humorous, playful poems are described this way, and the Scottish poet wrote some."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -263,7 +903,8 @@
    "length": 5,
    "clue": {
     "text": "See 15"
-   }
+   },
+   "solution": "VERSE"
   },
   {
    "number": 17,
@@ -276,6 +917,40 @@
    "clue": {
     "text": "Less safe for a winter sports man from Rhode Island",
     "enumeration": "7"
+   },
+   "solution": "RISKIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Less safe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rhode Island",
+       "at": 39,
+       "gives": "RI",
+       "note": "RI is the postal abbreviation for this US state"
+      },
+      {
+       "words": "a winter sports man",
+       "at": 14,
+       "gives": "SKIER",
+       "note": "someone who goes down snowy slopes is a skier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete from New England finds conditions more dangerous.",
+     "definitionFit": "Something less safe carries more danger, so both are comparatives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -289,6 +964,39 @@
    "clue": {
     "text": "Agamemnon's offspring cooked treacle",
     "enumeration": "7"
+   },
+   "solution": "ELECTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agamemnon's offspring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 22,
+       "note": "cooking changes the ingredients, so letters are mixed into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treacle",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek king's children have been making something sticky in the kitchen.",
+     "definitionFit": "She was the daughter of the king of Mycenae in Greek myth, who helped avenge his murder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -302,6 +1010,41 @@
    "clue": {
     "text": "Passing difficulty in Hertfordshire",
     "enumeration": "7"
+   },
+   "solution": "HITCHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hertfordshire",
+      "at": 22,
+      "note": "the county stands for a town within it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Passing difficulty",
+       "at": 0,
+       "gives": "HITCH",
+       "note": "a hitch is a temporary problem"
+      },
+      {
+       "words": "in",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers struggle to overtake on the roads of an English county.",
+     "walkthrough": "'Passing' suggests overtaking or exams, but here it means temporary.",
+     "definitionFit": "This is a market town in that English county, north of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Passing"
+    }
    }
   },
   {
@@ -321,6 +1064,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TEAROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flower",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rip",
+       "at": 0,
+       "gives": "TEAR",
+       "note": "to rip is to tear"
+      },
+      {
+       "words": "round",
+       "at": 4,
+       "gives": "O",
+       "note": "the letter O is round"
+      },
+      {
+       "words": "the Home Counties",
+       "at": 10,
+       "gives": "SE",
+       "note": "the counties around London are in the south-east of England, SE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speeds about the country near London in search of a bloom.",
+     "walkthrough": "'round' looks like a container, but it is a letter shape.",
+     "definitionFit": "It is a garden bloom whose scent is said to resemble that of a hot drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -334,6 +1119,34 @@
    "clue": {
     "text": "Notably neither sharp nor flat",
     "enumeration": "7"
+   },
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notably neither sharp nor flat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notably neither sharp nor flat",
+       "at": 0,
+       "note": "read 'Notably' as 'in terms of musical notes'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In music, this is a note that is neither raised nor lowered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Notably"
+    }
    }
   },
   {
@@ -347,6 +1160,41 @@
    "clue": {
     "text": "Gloom of some French couple",
     "enumeration": "7"
+   },
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some French",
+       "at": 9,
+       "gives": "DES",
+       "note": "des is the French word for 'some'"
+      },
+      {
+       "words": "couple",
+       "at": 21,
+       "gives": "PAIR",
+       "note": "a couple is a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two lovers in France are very unhappy.",
+     "definitionFit": "Both are nouns for a state of hopeless low spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -360,6 +1208,33 @@
    "clue": {
     "text": "Suitable expression for a poker player",
     "enumeration": "7"
+   },
+   "solution": "DEADPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable expression for a poker player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable expression for a poker player",
+       "at": 0,
+       "note": "the expression is a look on the face, one which gives nothing away"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A face showing no emotion helps a card player to bluff."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -371,8 +1246,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "23 A poet holding a letter for one who loved Heloise",
+    "text": "A poet holding a letter for one who loved Heloise",
     "enumeration": "7"
+   },
+   "solution": "ABELARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who loved Heloise",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 7,
+         "note": "to hold is to have inside, so one piece contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poet",
+         "at": 2,
+         "gives": "BARD",
+         "note": "a bard is a poet"
+        },
+        {
+         "words": "a letter",
+         "at": 15,
+         "gives": "EL",
+         "note": "el is the name of the letter L spelt out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer carries a message to a woman's admirer.",
+     "definitionFit": "Peter, the medieval French philosopher, famously had a tragic love affair with his pupil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -386,6 +1312,42 @@
    "clue": {
     "text": "It sounds asinine following a fish",
     "enumeration": "4"
+   },
+   "solution": "BRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds asinine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "following a",
+       "at": 18,
+       "gives": "B",
+       "note": "the letter that comes after A in the alphabet"
+      },
+      {
+       "words": "fish",
+       "at": 30,
+       "gives": "RAY",
+       "note": "a ray is a flat-bodied fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chasing after a fish seems a silly thing to do.",
+     "definitionFit": "Asinine literally means of an ass, and this is the noise a donkey makes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "asinine"
+    }
    }
   },
   {
@@ -399,6 +1361,40 @@
    "clue": {
     "text": "Retrospective parts that can be binding",
     "enumeration": "5"
+   },
+   "solution": "STRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that can be binding",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Retrospective",
+       "at": 0,
+       "note": "retrospective means looking back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parts",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some clauses of an agreement apply to the past and may have legal force.",
+     "definitionFit": "A strip of leather used to fasten things together does the binding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "binding"
+    }
    }
   },
   {
@@ -412,6 +1408,49 @@
    "clue": {
     "text": "Win over Dante's ideal woman deprived of food",
     "enumeration": "4"
+   },
+   "solution": "BEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Win over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "deprived of",
+       "at": 29,
+       "note": "to be deprived is to have something taken away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dante's ideal woman",
+       "at": 9,
+       "gives": "BEATRICE",
+       "note": "Beatrice is the woman the poet Dante loved and idealised"
+      },
+      {
+       "words": "food",
+       "at": 41,
+       "gives": "RICE",
+       "note": "rice is a staple food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone charms the poet's starving beloved.",
+     "walkthrough": "'Win over' suggests charming someone; here it means to gain a victory over them.",
+     "definitionFit": "To gain a victory over an opponent is to defeat them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Win"
+    }
    }
   },
   {
@@ -425,6 +1464,29 @@
    "clue": {
     "text": "Frightful Victorian feminine wear?",
     "enumeration": "4"
+   },
+   "solution": "UGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightful",
+      "at": 0,
+      "meaning": "very unpleasant to look at"
+     },
+     {
+      "text": "Victorian feminine wear?",
+      "at": 10,
+      "meaning": "a hood-like shade that women wore on the front of a bonnet in the nineteenth century"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word means hideous, and was also the name of a Victorian sunshade attached to a bonnet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Victorian"
+    }
    }
   },
   {
@@ -438,6 +1500,41 @@
    "clue": {
     "text": "Saucy part of a particular character",
     "enumeration": "4"
+   },
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saucy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 6,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "particular character",
+       "at": 16,
+       "gives": "ARCH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's personality has a cheeky side.",
+     "definitionFit": "Both adjectives can mean playfully cheeky, as in a knowing smile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -451,6 +1548,33 @@
    "clue": {
     "text": "One expected to support a policy to soak the rich",
     "enumeration": "7"
+   },
+   "solution": "SPONGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One expected to support a policy to soak the rich",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One expected to support a policy to soak the rich",
+       "at": 0,
+       "note": "to soak the rich is to tax them heavily, but soaking up is also what a freeloader does with other people's money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A freeloader lives by soaking up the money of wealthier people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -464,6 +1588,40 @@
    "clue": {
     "text": "Has prep to revise, maybe",
     "enumeration": "7"
+   },
+   "solution": "PERHAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "maybe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to revise",
+       "at": 9,
+       "note": "to revise is to alter or rework, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has prep",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil possibly has homework to go over.",
+     "definitionFit": "Both adverbs say that a thing is possible but not certain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revise"
+    }
    }
   },
   {
@@ -487,6 +1645,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JEKYLLANDHYDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The novel dual personality of R.L.S.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The novel dual personality of R.L.S.",
+       "at": 0,
+       "note": "R.L.S. is the author Robert Louis Stevenson, and 'novel' points to the split character in his fiction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The doctor and his evil other self share one body in Stevenson's story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
