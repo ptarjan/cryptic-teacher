@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "6-down": {
+    "answer": "STERN",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "GOLDENGIRL",
+    "sure": 96,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "MASS",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "RICK",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,47 @@
    "clue": {
     "text": "Large organization politician established in Ireland",
     "enumeration": "6"
+   },
+   "solution": "EMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large organization",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "established in",
+       "at": 30,
+       "note": "something established in a place is set within it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ireland",
+       "at": 45,
+       "gives": "EIRE",
+       "note": "Eire is the Irish-language name for Ireland"
+      },
+      {
+       "words": "politician",
+       "at": 19,
+       "gives": "MP",
+       "note": "MP is short for Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician has set up some large body over in Ireland.",
+     "definitionFit": "A vast business group run by one owner, such as a media tycoon's, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +111,64 @@
    "clue": {
     "text": "Makes fast code, but incomplete without cipher",
     "enumeration": "5"
+   },
+   "solution": "MOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes fast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 32,
+       "note": "without in its old sense means outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but incomplete",
+         "at": 17,
+         "note": "something incomplete is unfinished, so the end is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "code",
+         "at": 11,
+         "gives": "MORSE",
+         "note": "Morse is the dot-and-dash code"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "cipher",
+       "at": 40,
+       "gives": "O",
+       "note": "a cipher is a zero, which looks like O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A programmer rushes out a program that is unfinished and lacks encryption.",
+     "walkthrough": "'but incomplete' trims MORSE to MORS, and 'without' means outside, so it goes around O.",
+     "definitionFit": "To make a boat fast is to tie it up securely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -55,6 +182,74 @@
    "clue": {
     "text": "Uranium-90, say, is best kept in non-nuclear one",
     "enumeration": "7"
+   },
+   "solution": "ISOTOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uranium-90, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "kept in",
+         "at": 25,
+         "note": "something kept in another is held inside it"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "non-nuclear",
+           "at": 33,
+           "note": "the nucleus is the centre, so non-nuclear means lacking the middle"
+          }
+         ],
+         "parts": [
+          {
+           "words": "one",
+           "at": 45,
+           "note": "taken as written before it is cut"
+          },
+          {
+           "gives": "N",
+           "note": "the central letter that is removed"
+          }
+         ]
+        },
+        {
+         "words": "best",
+         "at": 20,
+         "gives": "TOP",
+         "note": "top means best, as in top quality"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Radioactive material ought to be stored somewhere that is not a nuclear site.",
+     "walkthrough": "'non-nuclear' seems to be about power stations, but here it means having no centre, so the middle letter goes before 'kept in' does its work.",
+     "definitionFit": "A form of an element identified by its mass number is written this way, and 'say' marks an example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "non-nuclear"
+    }
    }
   },
   {
@@ -74,6 +269,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EDGETOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutting equipment",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashioned",
+       "at": 11,
+       "note": "fashioned means made into a new shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good steel",
+       "at": 0,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman forges fine metal into blades.",
+     "definitionFit": "Chisels, planes and knives are implements with a sharp blade."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -87,6 +316,48 @@
    "clue": {
     "text": "One getting amorous with new star behind house in Spain",
     "enumeration": "8"
+   },
+   "solution": "CASANOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One getting amorous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 34,
+       "note": "behind means following, so this piece comes after the one named next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "house in Spain",
+       "at": 41,
+       "gives": "CASA",
+       "note": "casa is the Spanish word for house"
+      },
+      {
+       "words": "new star",
+       "at": 25,
+       "gives": "NOVA",
+       "note": "a nova is a star that suddenly flares up, once thought to be newly born"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is canoodling with an up-and-coming celebrity round the back of a Spanish villa.",
+     "definitionFit": "The Venetian adventurer's name became a byword for any habitual seducer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -100,6 +371,72 @@
    "clue": {
     "text": "Saintly Irishman left university amidst endless strife",
     "enumeration": "7"
+   },
+   "solution": "COLUMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saintly Irishman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "amidst",
+       "at": 33,
+       "note": "amidst means in the middle of, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 40,
+         "note": "endless means without the end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strife",
+         "at": 48,
+         "gives": "COMBAT",
+         "note": "strife is fighting, or combat"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 17,
+         "gives": "L"
+        },
+        {
+         "words": "university",
+         "at": 22,
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy scholar quits college in Ireland to escape constant fighting.",
+     "walkthrough": "'endless' cuts COMBAT to COMBA, and 'amidst' puts LU inside it.",
+     "definitionFit": "The sixth-century monk from Ireland founded the abbey on Iona and spread Christianity in Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -113,6 +450,28 @@
    "clue": {
     "text": "Hard back",
     "enumeration": "5"
+   },
+   "solution": "STERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard",
+      "at": 0,
+      "meaning": "severe or strict in manner, as a harsh teacher is"
+     },
+     {
+      "text": "back",
+      "at": 5,
+      "meaning": "the rear end of a ship"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means strict or severe; as a noun it is a ship's rear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -126,6 +485,60 @@
    "clue": {
     "text": "Warm and dry, say, in rising country",
     "enumeration": "7"
+   },
+   "solution": "NIGERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 22,
+       "note": "in a down entry rising means going upwards, so the pieces are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Warm and dry",
+         "at": 0,
+         "gives": "AIR",
+         "note": "to air laundry is to warm and dry it"
+        },
+        {
+         "words": "say",
+         "at": 14,
+         "gives": "EG",
+         "note": "say means for example, e.g."
+        },
+        {
+         "words": "in",
+         "at": 19,
+         "gives": "IN",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather report for an upland region or emerging nation.",
+     "walkthrough": "'Warm and dry' looks like a forecast, but both are verbs, what an airing cupboard does. 'rising' turns AIR + EG + IN upwards.",
+     "definitionFit": "It is the most populous nation in Africa, with Abuja as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -139,6 +552,64 @@
    "clue": {
     "text": "Keeping awake with Independent and our group? That's about right for one of my colleagues",
     "enumeration": "9"
+   },
+   "solution": "VIRGILIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of my colleagues",
+      "at": 69
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 53,
+         "note": "about means around, so some letters surround another piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Keeping awake",
+         "at": 0,
+         "gives": "VIGIL",
+         "note": "a vigil is a spell of staying awake to watch or pray"
+        },
+        {
+         "words": "right",
+         "at": 59,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "Independent",
+       "at": 19,
+       "gives": "I"
+      },
+      {
+       "words": "our group",
+       "at": 35,
+       "gives": "US",
+       "note": "our group is us, the people speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper setter thinks a fellow contributor is just about managing to stay awake.",
+     "walkthrough": "'about' puts VIGILIUS around R. 'My' is the setter speaking, so the colleague is another compiler for the Independent newspaper.",
+     "definitionFit": "This was the pen name under which Brian Greer set crosswords for the Independent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -152,6 +623,40 @@
    "clue": {
     "text": "Who bothers to shelter this vagrant?",
     "enumeration": "4"
+   },
+   "solution": "HOBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vagrant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to shelter this",
+       "at": 12,
+       "note": "to shelter something is to keep it covered, so the letters are housed inside neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Who bothers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A despairing question about whether anyone will take in a homeless person.",
+     "definitionFit": "A homeless wanderer or tramp, especially in American use."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "shelter"
+    }
    }
   },
   {
@@ -171,6 +676,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOLDENGIRL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss being popular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss being popular",
+       "at": 0,
+       "note": "'Miss' looks like a verb, as if someone yearns for lost fame; take it as a young woman whom everyone admires"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Miss' reads as a verb, longing for lost popularity. It is a noun, a young woman who is everybody's favourite.",
+     "definitionFit": "A young woman who is successful and much admired, such as a sporting favourite, gets this label."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Miss"
+    }
    }
   },
   {
@@ -184,6 +717,42 @@
    "clue": {
     "text": "Player with integrity displays something moving on board",
     "enumeration": "9"
+   },
+   "solution": "SPORTSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player with integrity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "displays",
+       "at": 22,
+       "gives": "SPORTS",
+       "note": "to sport something is to wear or show it off, so displays gives sports"
+      },
+      {
+       "words": "something moving on board",
+       "at": 31,
+       "gives": "MAN",
+       "note": "a man is a piece moved about in chess or draughts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest actor puts on an affecting performance aboard ship.",
+     "walkthrough": "'Player' and 'moving' suggest the theatre, and 'on board' a ship, but the board is for chess or draughts.",
+     "definitionFit": "The word implies fair play and good grace as well as taking part in games."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -197,6 +766,41 @@
    "clue": {
     "text": "Strap on hip",
     "enumeration": "4"
+   },
+   "solution": "REIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means about or concerning, as on does in 'a talk on art'"
+      },
+      {
+       "words": "hip",
+       "at": 9,
+       "gives": "IN",
+       "note": "hip means fashionable, as does in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A belt or holster is worn at someone's side.",
+     "definitionFit": "A leather strip by which a rider guides a horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hip"
+    }
    }
   },
   {
@@ -210,6 +814,46 @@
    "clue": {
     "text": "Depth one goes to for fish",
     "enumeration": "4"
+   },
+   "solution": "DACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 10,
+       "note": "going to something means joining it, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Depth",
+       "at": 0,
+       "gives": "D"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "ACE",
+       "note": "an ace is the one in a pack of cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How far down an angler or diver must go to find a catch.",
+     "definitionFit": "A small freshwater swimmer of the carp family."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -223,6 +867,63 @@
    "clue": {
     "text": "Spiders and scorpions from area covered by Iran and Chad, strangely",
     "enumeration": "9"
+   },
+   "solution": "ARACHNIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spiders and scorpions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered by",
+       "at": 32,
+       "note": "something covered by others lies within them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strangely",
+         "at": 58,
+         "note": "strangely means in an odd way, so the letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Iran",
+         "at": 43,
+         "note": "taken as written, as anagram material"
+        },
+        {
+         "words": "Chad",
+         "at": 52,
+         "note": "taken as written, as anagram material"
+        }
+       ]
+      },
+      {
+       "words": "area",
+       "at": 27,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Creepy-crawlies come from a region that oddly spans two distant countries.",
+     "definitionFit": "This is the zoological class of eight-legged creatures, also including mites and ticks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "covered"
+    }
    }
   },
   {
@@ -242,6 +943,80 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OXALICACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bleaching agent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "neat",
+       "at": 17,
+       "gives": "OX",
+       "note": "neat is an old word for a bovine animal"
+      },
+      {
+       "words": "a",
+       "at": 51
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "dropping into",
+         "at": 37,
+         "note": "something dropping into another ends up within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 53,
+         "gives": "LID",
+         "note": "lid is slang for a hat"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "I",
+           "at": 23,
+           "gives": "I"
+          },
+          {
+           "words": "caught",
+           "at": 25,
+           "gives": "C",
+           "note": "C is the cricket scorecard abbreviation for caught"
+          },
+          {
+           "words": "Bill",
+           "at": 32,
+           "gives": "AC",
+           "note": "AC is short for account, a bill to be paid"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spots Bill tipping undiluted bleach into a hat.",
+     "walkthrough": "'Neat' looks like undiluted bleach, but it is the old word for cattle. 'dropping into' puts ICAC inside LID.",
+     "definitionFit": "This compound, found in rhubarb leaves, is used to whiten wood and remove rust stains."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -261,6 +1036,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INNERROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sanctum",
+      "at": 67
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 43,
+       "note": "this says the piece is complete only once the other action has happened"
+      },
+      {
+       "text": "entered",
+       "at": 59,
+       "note": "to enter is to go in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What was missing at Christmas, originally,",
+       "at": 0,
+       "gives": "INNROOM",
+       "note": "at the first Christmas Mary and Joseph could find no space for them to stay at Bethlehem's hostelry"
+      },
+      {
+       "words": "monarch's",
+       "at": 49,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the late Queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something proves absent one Christmas after the king or queen has gone into a private chamber.",
+     "walkthrough": "'originally' points to the Nativity story, when Bethlehem's lodgings were full; 'after' and 'entered' then say who goes inside.",
+     "definitionFit": "A private place within a building, as in the phrase for a holy or secluded chamber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
    }
   },
   {
@@ -274,6 +1097,58 @@
    "clue": {
     "text": "Cook plans to be incorporating old feature of recipe",
     "enumeration": "10"
+   },
+   "solution": "TABLESPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feature of recipe",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "incorporating",
+       "at": 17,
+       "note": "incorporating means taking in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Cook",
+         "at": 0,
+         "note": "to cook something is to alter or concoct it, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plans to be",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "old",
+       "at": 31,
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef intends to work a traditional touch into a dish.",
+     "walkthrough": "'Cook' looks like a person, but it is the order to rearrange PLANS TO BE as TABLESPON; 'incorporating' then puts O inside.",
+     "definitionFit": "It is a standard measure of ingredients in cookery instructions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cook"
+    }
    }
   },
   {
@@ -287,6 +1162,59 @@
    "clue": {
     "text": "Unknown character that is, in the end, least likely to produce work",
     "enumeration": "7"
+   },
+   "solution": "LAZIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "least likely to produce work",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 30,
+       "gives": "LAST",
+       "note": "the last of something is its end"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Unknown character",
+         "at": 0,
+         "gives": "Z",
+         "note": "Z is a letter used for an unknown in algebra"
+        },
+        {
+         "words": "that is",
+         "at": 18,
+         "gives": "IE",
+         "note": "i.e. is short for id est, that is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An obscure person turns out to be the worst bet for getting anything done.",
+     "definitionFit": "Whoever is most idle is the one who will do the smallest amount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -300,6 +1228,53 @@
    "clue": {
     "text": "Up to no good with song beat",
     "enumeration": "7"
+   },
+   "solution": "OUTPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beat",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "no good",
+         "at": 6,
+         "note": "something no good is faulty or broken, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Up to",
+         "at": 0,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "song",
+       "at": 19,
+       "gives": "LAY",
+       "note": "a lay is a ballad or short song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making mischief with the rhythm of a tune.",
+     "walkthrough": "'Up to no good' splits: 'no good' rearranges UP TO as OUTP. 'Beat' is then a verb, not rhythm.",
+     "definitionFit": "To perform better than opponents in a match is to defeat them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beat"
+    }
    }
   },
   {
@@ -313,6 +1288,28 @@
    "clue": {
     "text": "Assemble for service",
     "enumeration": "4"
+   },
+   "solution": "MASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assemble",
+      "at": 0,
+      "meaning": "to gather together in a crowd, as troops do on a border"
+     },
+     {
+      "text": "service",
+      "at": 13,
+      "meaning": "a church ceremony, chiefly Catholic, at which communion is taken"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to gather in large numbers; as a noun it is the Catholic Eucharist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -326,6 +1323,61 @@
    "clue": {
     "text": "Mother accepts you are, say, less green",
     "enumeration": "7"
+   },
+   "solution": "MATURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less green",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepts",
+       "at": 7,
+       "note": "to accept is to take in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MATER",
+       "note": "mater is Latin, and old public-school slang, for mother"
+      },
+      {
+       "op": "homophone",
+       "spelt": "UR",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 24,
+         "note": "say means to speak, so this is taken as it is heard"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you are",
+         "at": 15,
+         "note": "spoken quickly, these two words are the names of two letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum concedes that you are not so keen on saving the planet.",
+     "walkthrough": "'Green' suggests the environment, but here it means inexperienced.",
+     "definitionFit": "Green can mean inexperienced or unripe, so less green is more grown up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -339,6 +1391,44 @@
    "clue": {
     "text": "Sound made by champagne in mug",
     "enumeration": "4"
+   },
+   "solution": "PHIZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mug",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PHIZ",
+     "indicators": [
+      {
+       "text": "Sound made by",
+       "at": 0,
+       "note": "this says a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "champagne",
+       "at": 14,
+       "gives": "FIZZ",
+       "note": "fizz is slang for champagne"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bubbly is heard popping and hissing in an unsuitable cup.",
+     "walkthrough": "'Sound made by' signals the homophone. The mug is no cup: it is slang for a face.",
+     "definitionFit": "Both are old slang for the face, this one being short for physiognomy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mug"
+    }
    }
   },
   {
@@ -352,6 +1442,67 @@
    "clue": {
     "text": "An opening for Ross in manoeuvre around the South Pole",
     "enumeration": "9"
+   },
+   "solution": "ANTARCTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "around the South Pole",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in places one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "manoeuvre",
+         "at": 23,
+         "gives": "TACTIC",
+         "note": "a tactic is a clever move or manoeuvre"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "opening for",
+           "at": 3,
+           "note": "an opening is a start, so only the initial letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Ross",
+           "at": 15
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The explorer James Clark Ross sees his chance while navigating polar seas.",
+     "definitionFit": "As an adjective it describes the region that encircles the Earth's southernmost point."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -365,6 +1516,47 @@
    "clue": {
     "text": "Right to go after a Klingon?",
     "enumeration": "5"
+   },
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Klingon",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go after",
+       "at": 6,
+       "note": "to go after something is to follow it, so this piece comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "LIEN",
+       "note": "a lien is a legal right over property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it proper to chase down one of Star Trek's warriors?",
+     "definitionFit": "The question mark flags an example: a warrior race from space in Star Trek."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
@@ -378,6 +1570,47 @@
    "clue": {
     "text": "Plants do, in Jersey, etc.",
     "enumeration": "5"
+   },
+   "solution": "CACTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jersey, etc.",
+       "at": 14,
+       "gives": "CI",
+       "note": "CI is the Channel Islands, the group near France that includes Jersey and Guernsey"
+      },
+      {
+       "words": "do",
+       "at": 7,
+       "gives": "ACT",
+       "note": "to do something is to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greenery thrives on the island of Jersey and places like it.",
+     "definitionFit": "These are the spiny, fleshy succulents of the desert."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -401,6 +1634,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIKEBILLYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fiercely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "caprine",
+       "at": 9,
+       "gives": "LIKEBILLY",
+       "note": "caprine means goat-like, and a billy is a male goat"
+      },
+      {
+       "words": "circle",
+       "at": 17,
+       "gives": "O",
+       "note": "the letter O has the shape of a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ring of goats looks ready to charge.",
+     "definitionFit": "A British idiom meaning with great vigour or intensity, as in fighting or raining hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "caprine"
+    }
    }
   },
   {
@@ -414,6 +1682,31 @@
    "clue": {
     "text": "Guy making a pile on the farm",
     "enumeration": "4"
+   },
+   "solution": "RICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guy",
+      "at": 0,
+      "meaning": "a man's name, a short form of Richard"
+     },
+     {
+      "text": "pile on the farm",
+      "at": 13,
+      "meaning": "a stack of hay or straw"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Making a pile' sounds like getting rich, but the pile is hay.",
+     "definitionFit": "It is a man's name, short for Richard, and also a haystack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pile"
+    }
    }
   },
   {
@@ -427,6 +1720,40 @@
    "clue": {
     "text": "Self-indulgently desire no more",
     "enumeration": "8"
+   },
+   "solution": "WANTONLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-indulgently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "desire",
+       "at": 17,
+       "gives": "WANT",
+       "note": "to desire something is to want it"
+      },
+      {
+       "words": "no more",
+       "at": 24,
+       "gives": "ONLY",
+       "note": "no more than means only, as in 'no more than a child'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone smugly wallows in having given up all their cravings.",
+     "definitionFit": "Acting without restraint or thought for others is giving in to every whim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -440,6 +1767,53 @@
    "clue": {
     "text": "Magician and writer both sides get in",
     "enumeration": "6"
+   },
+   "solution": "MERLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Magician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 31,
+       "note": "to get something is to acquire it, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writer",
+       "at": 13,
+       "gives": "ME",
+       "note": "the writer of the clue would say me"
+      },
+      {
+       "words": "both sides",
+       "at": 20,
+       "gives": "RL",
+       "note": "the two sides are right and left, R and L"
+      },
+      {
+       "words": "in",
+       "at": 35,
+       "gives": "IN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conjuror and an author are admitted by both teams.",
+     "definitionFit": "The wizard of Arthurian legend, adviser to King Arthur."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
