@@ -16,8 +16,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "26 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "SURROGATEMOTHER",
+    "sure": 96,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "MITTEN",
+    "sure": 84,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "THERESNOTELLING",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "SCHOOLLEAVING",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +58,70 @@
    "clue": {
     "text": "Fruit that's old goes off in mouth",
     "enumeration": "8"
+   },
+   "solution": "GOOSEGOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one piece of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mouth",
+       "at": 29,
+       "gives": "GOB",
+       "note": "gob is British slang for the mouth"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old",
+         "at": 13,
+         "gives": "O"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "off",
+           "at": 22,
+           "note": "something off has gone wrong, so letters are disturbed from their order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "goes",
+           "at": 17,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly fruit turns rotten while someone is eating it.",
+     "walkthrough": "'goes off' reads as one verb but splits: 'goes' is fodder and 'off' scrambles it with O to make OOSEG, which 'in' puts inside GOB.",
+     "definitionFit": "This is British dialect for a gooseberry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -43,6 +135,60 @@
    "clue": {
     "text": "Shift more topless yobs, say",
     "enumeration": "7"
+   },
+   "solution": "OUTSELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shift more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless",
+       "at": 11,
+       "note": "in a down clue the top is the start, so first letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "yobs",
+         "at": 19,
+         "gives": "LOUTS",
+         "note": "louts are rowdy young people, and yobs is British slang for them"
+        },
+        {
+         "words": "say",
+         "at": 25,
+         "gives": "TELL",
+         "note": "to say is to tell"
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests moving some bare-chested hooligans along.",
+     "walkthrough": "'topless' works twice, taking the first letter from LOUTS and from TELL.",
+     "definitionFit": "To shift goods is to find buyers for them, so this is to beat a rival at trading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shift"
+    }
    }
   },
   {
@@ -62,6 +208,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SURROGATEMOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who have lost their bearing need her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who have lost their bearing need her",
+       "at": 0,
+       "note": "bearing is not direction here but giving birth: people who can no longer do it need a woman's help"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like lost travellers wanting a guide, but 'bearing' means having babies.",
+     "definitionFit": "She carries a baby on behalf of people unable to have one themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bearing"
+    }
    }
   },
   {
@@ -75,6 +250,49 @@
    "clue": {
     "text": "Popular surfer's no good in town",
     "enumeration": "5"
+   },
+   "solution": "GOOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 17,
+       "note": "no means there is none of it, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Popular surfer's",
+       "at": 0,
+       "gives": "GOOGLE",
+       "note": "Google is a hugely popular tool for surfing the web"
+      },
+      {
+       "words": "good",
+       "at": 20,
+       "gives": "G",
+       "note": "G is the abbreviation for good, as on school marks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-liked wave rider is hopeless away from the beach.",
+     "walkthrough": "The surfing is on the web, not on waves.",
+     "definitionFit": "It is an inland port in the East Riding of Yorkshire, in northern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "surfer's"
+    }
    }
   },
   {
@@ -94,6 +312,70 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUSYBEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "live wire",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 17,
+       "note": "joining means one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Messed up",
+         "at": 0,
+         "note": "messed up means left in disorder, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "USB by",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "terminals of",
+         "at": 25,
+         "note": "terminals are the two ends, so take the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "electrode",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botched wiring job has ruined a computer port.",
+     "walkthrough": "'by' looks like a preposition, but it is fodder: 'Messed up' turns USB BY into BUSYB, and the terminals of 'electrode' finish it.",
+     "definitionFit": "Each is an informal name for an energetic, always active person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wire"
+    }
    }
   },
   {
@@ -107,6 +389,35 @@
    "clue": {
     "text": "Compound four-digit number? Quite the opposite",
     "enumeration": "6"
+   },
+   "solution": "MITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compound four-digit number? Quite the opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Compound four-digit number? Quite the opposite",
+       "at": 0,
+       "note": "digits can be fingers, and a number can be a thing that numbs: this keeps four fingers together and stops them going numb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like arithmetic, but 'digit' is a finger and 'number' is said with a silent B: something that makes you numb.",
+     "definitionFit": "The garment holds four fingers in one shared compartment and, far from numbing them, keeps them warm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -120,6 +431,75 @@
    "clue": {
     "text": "Most of spinster's information about excessive old bastard",
     "enumeration": "9"
+   },
+   "solution": "MISGOTTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old bastard",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most but not all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spinster's",
+         "at": 8,
+         "gives": "MISS",
+         "note": "Miss is the title of an unmarried woman"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 31,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "information",
+         "at": 19,
+         "gives": "GEN",
+         "note": "gen is British slang for information"
+        },
+        {
+         "words": "excessive",
+         "at": 37,
+         "gives": "OTT",
+         "note": "OTT is short for over the top"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly all that an unmarried woman knows concerns an outrageous elderly rotter.",
+     "walkthrough": "'old' marks the answer as an archaic word, and 'bastard' is an adjective.",
+     "definitionFit": "It is an archaic adjective for illegitimate or wrongly begotten."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -143,6 +523,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THERESNOTELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't predict",
+      "at": 0,
+      "meaning": "an idiom for saying that the outcome is anyone's guess"
+     },
+     {
+      "text": "what happens when summer ends",
+      "at": 18,
+      "meaning": "a summer is someone who sums, so when that person stops, no counting goes on"
+     }
+    ],
+    "spelling": "THERE'S NO TELLING",
+    "explanation": {
+     "walkthrough": "'summer' is not the season but one who adds up, and to tell is an old word for to count, as a bank teller does.",
+     "definitionFit": "The idiom means nobody knows how things will turn out; with tell meaning count, it also says the adding up has stopped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "summer"
+    }
    }
   },
   {
@@ -156,6 +562,65 @@
    "clue": {
     "text": "… Is dismissed by English in The Oval?",
     "enumeration": "7"
+   },
+   "solution": "ELLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Oval?",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 15,
+       "note": "by means next to, so a piece is placed alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dismissed",
+         "at": 5,
+         "note": "dismissed means sent away, so letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "…",
+         "at": 0,
+         "gives": "ELLIPSIS",
+         "note": "three dots in a row are an ellipsis"
+        },
+        {
+         "words": "Is",
+         "at": 2,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman is got out by the England side at a London cricket ground.",
+     "walkthrough": "The dots look like a join to another clue but are wordplay. The Oval is a London cricket ground; here it is simply a shape.",
+     "definitionFit": "It is the geometrical name for a regular oval, a flattened circle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Oval"
+    }
    }
   },
   {
@@ -169,6 +634,48 @@
    "clue": {
     "text": "Cat that creeps by some 17",
     "enumeration": "13"
+   },
+   "solution": "TORTOISESHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means next to, so two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that creeps",
+       "at": 4,
+       "gives": "TORTOISE",
+       "note": "a tortoise is a famously slow creature, so one that creeps along"
+      },
+      {
+       "words": "some 17",
+       "at": 19,
+       "gives": "SHELL",
+       "note": "17 across is ammunition, and a shell is an example of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stealthy cat slinks past a group of seventeen.",
+     "definitionFit": "It names a domestic feline with a mottled brown, black and orange coat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "17"
+    }
    }
   },
   {
@@ -182,6 +689,42 @@
    "clue": {
     "text": "Every hour, yet not every second, a donkey appears",
     "enumeration": "6"
+   },
+   "solution": "EEYORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a donkey appears",
+      "at": 34,
+      "note": "the noun to find is the animal; 'appears' just says it turns up"
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "not every second",
+       "at": 16,
+       "note": "leave out every second letter and keep the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Every hour, yet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey keeps turning up on the hour.",
+     "walkthrough": "'second' looks like a unit of time beside 'hour'; it means every other letter, and these are the ones thrown away.",
+     "definitionFit": "He is the gloomy grey ass in A. A. Milne's Winnie-the-Pooh stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -201,6 +744,62 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BOOZEUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What could make one leak in pubs when sozzled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "when sozzled",
+         "at": 33,
+         "note": "sozzled means drunk, so the letters stagger into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pubs",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "leak",
+       "at": 20,
+       "gives": "OOZE",
+       "note": "to leak slowly is to ooze"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Drinking too much at the pub sends you running to the loo.",
+     "walkthrough": "'sozzled' turns PUBS into BUPS and 'in' puts OOZE inside it. 'Leak' also means a pee, so the whole clue describes the answer.",
+     "definitionFit": "Heavy drinking sessions in bars would leave anyone needing to pee."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leak"
+    }
    }
   },
   {
@@ -220,6 +819,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLEANSHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh Chelsea net, keeping this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fresh",
+       "at": 0,
+       "note": "fresh means new, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chelsea net",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Chelsea's unsullied goal net has had no ball in it.",
+     "walkthrough": "Chelsea is a London football club, and 'Fresh' rearranges CHELSEA NET. 'Keeping this' is what a goalkeeper does when the other side fails to score.",
+     "definitionFit": "A football team that concedes no goals is said to keep one, leaving its net untouched."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -239,6 +874,65 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SMALLTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 18,
+       "note": "upset means disturbed, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 24,
+         "note": "shows that the removal happens before anything else"
+        },
+        {
+         "text": "done a bunk",
+         "at": 36,
+         "note": "to do a bunk is British slang for running away, so something has left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "woman still",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "one's",
+         "at": 30,
+         "gives": "I",
+         "note": "one is I, the Roman numeral"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small-minded woman has not got over being deserted.",
+     "walkthrough": "'one's done a bunk' takes the I out of WOMAN STILL before 'upset' rearranges what is left.",
+     "definitionFit": "Applied to attitudes, it suggests narrow, provincial and trivial concerns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -252,6 +946,52 @@
    "clue": {
     "text": "Lack, on the one hand, seen at last",
     "enumeration": "4"
+   },
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "seen at last",
+       "at": 23,
+       "note": "only the final letter of each word is looked at"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on",
+       "at": 6
+      },
+      {
+       "words": "the",
+       "at": 9
+      },
+      {
+       "words": "one",
+       "at": 13
+      },
+      {
+       "words": "hand",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From one point of view, a shortage has finally been noticed.",
+     "definitionFit": "Both mean to be without something required, or the state of being without it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -265,6 +1005,48 @@
    "clue": {
     "text": "Girl harshly criticised has wings clipped",
     "enumeration": "4"
+   },
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has wings clipped",
+       "at": 24,
+       "note": "wings are the parts on either side, so both outside letters are cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "harshly criticised",
+       "at": 5,
+       "gives": "PANNED",
+       "note": "panned means savaged by a critic"
+      },
+      {
+       "gives": "P"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is told off severely and loses her freedom.",
+     "definitionFit": "It is a female given name, as in the youngest Brontë sister."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wings"
+    }
    }
   },
   {
@@ -278,6 +1060,42 @@
    "clue": {
     "text": "She makes horrible sarnies",
     "enumeration": "7"
+   },
+   "solution": "NERISSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "horrible",
+       "at": 10,
+       "note": "horrible suggests something in a nasty mess, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sarnies",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's sandwiches are disgusting.",
+     "walkthrough": "'sarnies' is British slang for sandwiches. The definition is only 'She', so the answer is a female name.",
+     "definitionFit": "This is a woman's name: Portia's maid in The Merchant of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horrible"
+    }
    }
   },
   {
@@ -291,6 +1109,41 @@
    "clue": {
     "text": "WMD? Mini amount, following review",
     "enumeration": "10"
+   },
+   "solution": "AMMUNITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "WMD?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "following review",
+       "at": 18,
+       "note": "after a review things may be revised, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mini amount",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inquiry finds that there were hardly any weapons of mass destruction.",
+     "walkthrough": "The surface recalls the search for Iraq's weapons after the 2003 invasion.",
+     "definitionFit": "Weapons of mass destruction, such as nuclear warheads, are an extreme example; the question mark admits the stretch."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -304,6 +1157,45 @@
    "clue": {
     "text": "Chap getting sick having a small cigar",
     "enumeration": "7"
+   },
+   "solution": "MANILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small cigar",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      },
+      {
+       "words": "sick",
+       "at": 13,
+       "gives": "ILL",
+       "note": "sick means ill"
+      },
+      {
+       "words": "a",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow feels queasy while smoking.",
+     "definitionFit": "It is a cheroot, named after the capital of the Philippines."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -317,6 +1209,78 @@
    "clue": {
     "text": "One calling in favour from old boy, say, caught up in deception",
     "enumeration": "7"
+   },
+   "solution": "OBLIGEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One calling in favour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old boy",
+       "at": 27,
+       "gives": "OB",
+       "note": "OB is short for old boy, a former pupil of a British school"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "caught",
+         "at": 41,
+         "note": "caught means trapped, so a piece is held by another"
+        },
+        {
+         "text": "in",
+         "at": 51,
+         "pick": 2,
+         "note": "one piece of the wordplay sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deception",
+         "at": 54,
+         "gives": "LIE",
+         "note": "a lie is a deception"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 48,
+           "note": "in a down clue, up means letters run from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "say",
+           "at": 36,
+           "gives": "EG",
+           "note": "say means for example, e.g."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a school friend to repay them for being embroiled in a fraud.",
+     "walkthrough": "'up' turns EG into GE, which is 'caught' 'in' LIE.",
+     "definitionFit": "This is the person to whom a debt or duty is owed, and so may claim it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -330,6 +1294,64 @@
    "clue": {
     "text": "Posh child wants black bird and tailless cat",
     "enumeration": "8"
+   },
+   "solution": "BROOKLYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Posh child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "black",
+       "at": 17,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      },
+      {
+       "words": "bird",
+       "at": 23,
+       "gives": "ROOK",
+       "note": "a rook is a bird of the crow family"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 32,
+         "note": "without a tail, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 41,
+         "gives": "LYNX",
+         "note": "a lynx is a wild cat"
+        },
+        {
+         "gives": "X"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An upper-class youngster demands two unusual pets.",
+     "walkthrough": "'Posh' looks like 'upper-class' but is Posh Spice, the Spice Girls nickname of Victoria Beckham.",
+     "definitionFit": "This is the eldest son of Victoria Beckham, the Spice Girl nicknamed Posh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Posh"
+    }
    }
   },
   {
@@ -343,6 +1365,71 @@
    "clue": {
     "text": "Gene Kelly endlessly rejected, consumed by drink",
     "enumeration": "6"
+   },
+   "solution": "ALLELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gene",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed by",
+       "at": 31,
+       "note": "something consumed is swallowed, so it goes inside another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 43,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 21,
+         "note": "rejected means sent back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "endlessly",
+           "at": 11,
+           "note": "without its ends, so the first and last letters go"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Kelly",
+           "at": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The star of Singin' in the Rain is forever turned down and takes to alcohol.",
+     "walkthrough": "The dancer's name must be split: 'Gene' is the biological sort. 'rejected' turns ELL into LLE, and 'consumed by' places it in ALE.",
+     "definitionFit": "In biology it is one of the alternative forms that a unit of heredity can take."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gene"
+    }
    }
   },
   {
@@ -356,6 +1443,41 @@
    "clue": {
     "text": "Collect a setter",
     "enumeration": "5"
+   },
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "setter",
+       "at": 10,
+       "gives": "MASS",
+       "note": "Mass was the pen name of Harold Massingham, a crossword setter for this newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go and pick up a dog.",
+     "walkthrough": "The setter is neither a dog nor the usual 'me', but a fellow compiler for the Independent.",
+     "definitionFit": "Both mean to gather things together into a large quantity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "setter"
+    }
    }
   },
   {
@@ -375,6 +1497,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SCHOOLLEAVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this the age of the classless society?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this the age of the classless society?",
+       "at": 0,
+       "note": "classes can be lessons, so think of the age at which young people have no more of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'classless' suggests social equality, but the classes are lessons. The answer goes before 'age' in a British phrase.",
+     "definitionFit": "It describes the age at which pupils may finish their education and have no more lessons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "classless"
+    }
    }
   },
   {
@@ -388,6 +1539,42 @@
    "clue": {
     "text": "Stark noble's announced",
     "enumeration": "6"
+   },
+   "solution": "BARREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BARREN",
+     "indicators": [
+      {
+       "text": "announced",
+       "at": 14,
+       "note": "announced means spoken, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noble's",
+       "at": 6,
+       "gives": "BARON",
+       "note": "a baron is a member of the nobility"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grim-looking aristocrat's arrival is declared.",
+     "definitionFit": "Both describe a bleak, bare landscape where nothing grows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -401,6 +1588,34 @@
    "clue": {
     "text": "Appointed according to agreed contract",
     "enumeration": "8"
+   },
+   "solution": "ASSIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appointed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AS SIGNED",
+     "parts": [
+      {
+       "words": "according to agreed contract",
+       "at": 10,
+       "note": "split two and six, this is how terms stand once both parties have put their names to them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets the job on the terms that were settled.",
+     "definitionFit": "Someone given a post or a task has been formally allocated to it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
