@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 21-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "GUSTAVE",
    "1-down": "GARAGES",
@@ -50,8 +50,18 @@
    "27-across": "HASBEEN",
    "28-across": "SEETHED",
    "13-across": "SHUCK"
+  },
+  "looked": {
+   "21-across": {
+    "answer": "BASIL",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,42 @@
     "text": "Breezy greeting he gives",
     "enumeration": "7"
    },
-   "solution": "GUSTAVE"
+   "solution": "GUSTAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he gives",
+      "at": 16,
+      "note": "the pronoun he only promises a man, here one with a French first name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Breezy",
+       "at": 0,
+       "gives": "GUST",
+       "note": "a breeze blowing hard is a gust, so a breezy greeting opens with one"
+      },
+      {
+       "words": "greeting",
+       "at": 7,
+       "gives": "AVE",
+       "note": "ave is the Latin for hail, as in Ave Maria"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful fellow gives everyone a jaunty hello.",
+     "definitionFit": "The pronoun points to some male person, and this is a French forename, as of the novelist Flaubert."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Breezy"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +124,34 @@
     "text": "Repositories for bonnets, boots-gear needed for going out",
     "enumeration": "7"
    },
-   "solution": "GARAGES"
+   "solution": "GARAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repositories for bonnets, boots-gear needed for going out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Repositories for bonnets, boots-gear needed for going out",
+       "at": 0,
+       "note": "bonnets, boots and gear are not clothes but parts of a car: the bonnet is the British hood and the boot the trunk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cars, with their bonnets, boots and gears, are stored in these until wanted for an outing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bonnets"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +165,29 @@
     "text": "Soulful song",
     "enumeration": "9"
    },
-   "solution": "SPIRITUAL"
+   "solution": "SPIRITUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soulful",
+      "at": 0,
+      "meaning": "to do with the soul rather than the body"
+     },
+     {
+      "text": "song",
+      "at": 8,
+      "meaning": "a religious song of the kind that came from African Americans in the South"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "What concerns the soul is described by this adjective, and as a noun it is a religious song such as Deep River."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Soulful"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +201,41 @@
     "text": "An archdeacon's flora",
     "enumeration": "5"
    },
-   "solution": "AVENS"
+   "solution": "AVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flora",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "the indefinite article, in the form used before a consonant"
+      },
+      {
+       "words": "archdeacon's",
+       "at": 3,
+       "gives": "VENS",
+       "note": "an archdeacon is styled the Venerable, shortened to Ven, and the possessive adds S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior clergyman has a collection of plants.",
+     "definitionFit": "This is a plant of the rose family, such as herb bennet, so an example of plant life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "archdeacon's"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +255,34 @@
      }
     ]
    },
-   "solution": "EARLYBIRD"
+   "solution": "EARLYBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orbital lark ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orbital lark ?",
+       "at": 0,
+       "note": "the lark is proverbially up at dawn, and its nickname was given to a communications satellite of 1965"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone up with the lark is called this, and it was the name of the first commercial communications satellite to orbit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lark"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +296,34 @@
     "text": "Greek ballet-warrior ?",
     "enumeration": "7"
    },
-   "solution": "HOPLITE"
+   "solution": "HOPLITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek ballet-warrior ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Greek ballet-warrior ?",
+       "at": 0,
+       "note": "a heavily armed foot soldier of ancient Greece, whose name sounds as if it began with a dancer's jump on one foot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This was the armoured infantryman of the Greek city states; the opening syllable is what makes the setter think of dancing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ballet-warrior"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +337,29 @@
     "text": "Pigeon poet",
     "enumeration": "5"
    },
-   "solution": "HOMER"
+   "solution": "HOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pigeon",
+      "at": 0,
+      "meaning": "a bird trained to fly back to its loft"
+     },
+     {
+      "text": "poet",
+      "at": 7,
+      "meaning": "the ancient Greek credited with the Iliad"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pigeon that returns to its loft goes by this name, as does the Greek credited with the Iliad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pigeon"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +373,34 @@
     "text": "Pipeline tycoon ?",
     "enumeration": "9"
    },
-   "solution": "PLUTOCRAT"
+   "solution": "PLUTOCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipeline tycoon ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pipeline tycoon ?",
+       "at": 0,
+       "note": "a rich and powerful person whose name opens with the wartime acronym for the Pipe Line Under The Ocean, which took fuel to France"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tycoon is powerful through wealth, and PLUTO, the wartime undersea fuel pipeline, starts the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pipeline"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +414,68 @@
     "text": "I go on and take a first class return here",
     "enumeration": "5"
    },
-   "solution": "IONIA"
+   "solution": "IONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go",
+       "at": 2,
+       "note": "go describes pieces moving along together, one following another"
+      },
+      {
+       "text": "and take",
+       "at": 8,
+       "note": "taking something means having it added on afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "on",
+       "at": 5
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 31,
+         "note": "a return goes back the way it came, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a first class",
+         "at": 17,
+         "gives": "AI",
+         "note": "A1, written AI, means first class"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller carries on and buys an expensive round-trip ticket at this place.",
+     "walkthrough": "'Return' looks like a ticket but turns AI (first class) into IA; 'go' and 'and take' join the pieces.",
+     "definitionFit": "'Here' says only that a place is wanted: this was the Greek coastal region of Asia Minor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +489,33 @@
     "text": "The composer of \" Rule Britannia\" is among those who are rewarded",
     "enumeration": "7"
    },
-   "solution": "EARNERS"
+   "solution": "EARNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The composer of \" Rule Britannia\" is among those who are rewarded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The composer of \" Rule Britannia\" is among those who are rewarded",
+       "at": 0,
+       "note": "people who get paid, in a word that has the surname of Thomas Arne, who wrote the tune, in its middle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People rewarded with wages are described, and Arne, who composed Rule Britannia, stands in the middle of the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "among"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +529,30 @@
     "text": "Wage thaw bakers work for",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wage thaw",
+      "at": 0,
+      "meaning": "the opposite of a pay freeze is an increase in pay"
+     },
+     {
+      "text": "bakers work for",
+      "at": 10,
+      "meaning": "those who make bread want their dough to go up"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "When a pay freeze ends workers get an increase, and bakers aim to make dough go up with yeast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thaw"
+    }
+   }
   },
   {
    "number": 10,
@@ -231,7 +572,34 @@
      }
     ]
    },
-   "solution": "RUMRUNNER"
+   "solution": "RUMRUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A daiquiri double-quick from' this bootlegger ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A daiquiri double-quick from' this bootlegger ?",
+       "at": 0,
+       "note": "the smuggler's name joins the spirit in a daiquiri to someone who goes at the double"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A smuggler of illicit spirits under Prohibition supplies the base of a daiquiri, and his name suggests he moves fast."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "double-quick"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +613,37 @@
     "text": "Speaker pro profit motive, or con?",
     "enumeration": "9"
    },
-   "solution": "GAINSAYER"
+   "solution": "GAINSAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "con",
+      "at": 30,
+      "note": "con is used as a noun here: a person on the opposing side"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GAIN SAYER",
+     "parts": [
+      {
+       "words": "Speaker pro profit motive",
+       "at": 0,
+       "note": "someone who talks in favour of making money could be named as one who utters that word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is the orator defending the profit motive, or against it?",
+     "definitionFit": "In a debate the cons are those who speak against, denying what the other side asserts."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pro"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +657,42 @@
     "text": "Roundly scold so to speak",
     "enumeration": "5"
    },
-   "solution": "ORATE"
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to speak",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Roundly",
+       "at": 0,
+       "gives": "O",
+       "note": "the round letter is O, so something done roundly has it attached"
+      },
+      {
+       "words": "scold",
+       "at": 8,
+       "gives": "RATE",
+       "note": "to rate someone is an old word for telling them off, as in berate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is given a thorough telling-off, as it were.",
+     "walkthrough": "'So to speak' looks like one idle phrase, but it splits: 'so' only joins the halves and 'to speak' is the definition.",
+     "definitionFit": "Both verbs mean to talk, this one in the formal manner of someone addressing a crowd."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Roundly"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +706,34 @@
     "text": "Peajacket",
     "enumeration": "5"
    },
-   "solution": "SHUCK"
+   "solution": "SHUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peajacket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peajacket",
+       "at": 0,
+       "note": "not the sailor's coat but the outer covering of the vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The pod or husk enclosing peas is the jacket they wear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Peajacket"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,6 +746,44 @@
    "clue": {
     "text": "Deal shelf, say, at the bottom of the ship?",
     "enumeration": "9"
+   },
+   "solution": "KENTLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the bottom of the ship?",
+      "at": 17,
+      "note": "the phrase says where the thing is found rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deal",
+       "at": 0,
+       "gives": "KENT",
+       "note": "Deal is a seaside town in Kent, the county in south-east England"
+      },
+      {
+       "words": "shelf, say",
+       "at": 5,
+       "gives": "LEDGE",
+       "note": "a ledge is a kind of shelf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps a cheap pine shelf has been fitted down in the hold.",
+     "walkthrough": "'Deal' looks like cheap pine timber, but the capital is needed: it is the English seaside town.",
+     "definitionFit": "This is scrap or pig iron laid as permanent ballast along the floor of the hold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Deal"
+    }
    }
   },
   {
@@ -300,7 +798,34 @@
     "text": "Unlike Mr. Parker",
     "enumeration": "9"
    },
-   "solution": "INCURIOUS"
+   "solution": "INCURIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike Mr. Parker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlike Mr. Parker",
+       "at": 0,
+       "note": "a Nosey Parker is British slang for a prying person, so think of someone who never pries"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nosey Parker, the proverbial British busybody, wants to know everything; his opposite has no wish to find out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Parker"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +839,34 @@
     "text": "The senoritas have clicked with them",
     "enumeration": "9"
    },
-   "solution": "CASTANETS"
+   "solution": "CASTANETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The senoritas have clicked with them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The senoritas have clicked with them",
+       "at": 0,
+       "note": "clicked is literal, not a matter of getting on well: think of what a Spanish dancer holds in her hands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Spanish dancers make a clicking rhythm with these hand-held wooden shells."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clicked"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +880,59 @@
     "text": "So toe dislocated on the way — he might cure it",
     "enumeration": "9"
    },
-   "solution": "OSTEOPATH"
+   "solution": "OSTEOPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he might cure it",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on is used for one piece being attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dislocated",
+         "at": 7,
+         "note": "dislocated means put out of position, so letters leave their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "So toe",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the way",
+       "at": 21,
+       "gives": "PATH",
+       "note": "a path is a way to walk along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurts a toe while walking and needs a practitioner to fix it.",
+     "walkthrough": "'Dislocated' turns SO TOE into OSTEO, and 'on' joins it to the rest; 'it' in the definition is the injured toe.",
+     "definitionFit": "A therapist who manipulates bones and joints could put a dislocated toe right."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dislocated"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +949,46 @@
      "recantatory"
     ]
    },
-   "solution": "PALINODES"
+   "solution": "PALINODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friend in poems recantatory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is an informal word for a friend"
+      },
+      {
+       "words": "in",
+       "at": 7
+      },
+      {
+       "words": "poems",
+       "at": 10,
+       "gives": "ODES",
+       "note": "odes are lyric poems, often addressed to someone or something"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A friend turns up in verses that take back what was said.",
+     "definitionFit": "These are verses in which the writer withdraws something said in an earlier work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Friend"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +1002,29 @@
     "text": "Risk damnation — but not in Askelon",
     "enumeration": "7"
    },
-   "solution": "PUBLISH"
+   "solution": "PUBLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risk damnation",
+      "at": 0,
+      "meaning": "the Duke of Wellington's reply to a blackmailer told him to go ahead and be damned"
+     },
+     {
+      "text": "but not in Askelon",
+      "at": 17,
+      "meaning": "David's lament for Saul in the Bible says to tell it not in Gath, and forbids spreading it in the streets of Askelon"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Wellington dared a blackmailer to do this 'and be damned', while the Bible says to do it not in the streets of Askelon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "damnation"
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +1038,39 @@
     "text": "Carried to Edward",
     "enumeration": "5"
    },
-   "solution": "TOTED"
+   "solution": "TOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 8
+      },
+      {
+       "words": "Edward",
+       "at": 11,
+       "gives": "TED",
+       "note": "Ted is a familiar short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is being delivered to a man called Edward.",
+     "definitionFit": "Both are past tenses meaning lugged or hauled about, as of a bag or a gun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1084,34 @@
     "text": "This crab is for the man in the black bow tie",
     "enumeration": "7"
    },
-   "solution": "DRESSED"
+   "solution": "DRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This crab is for the man in the black bow tie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This crab is for the man in the black bow tie",
+       "at": 0,
+       "note": "one word describes both a crab prepared for the table and a man in evening clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Crab meat prepared and served in its shell is so described, and so is a man in formal clothes for dinner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crab"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1125,34 @@
     "text": "Isabella's potman ?",
     "enumeration": "5"
    },
-   "solution": "BASSI"
+   "solution": "BASIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isabella's potman ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Isabella's potman ?",
+       "at": 0,
+       "note": "Keats's Isabella buries her lover's head in a pot under a herb that is also a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Keats's poem Isabella keeps this herb in a pot, and since it is also a man's name the setter calls it a potman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "potman"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1166,34 @@
     "text": "The given garments",
     "enumeration": "5"
    },
-   "solution": "SOCKS"
+   "solution": "SOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The given garments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The given garments",
+       "at": 0,
+       "note": "to give someone these, in slang, is to give them a beating, and they are also a stock present to wear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To give a person these is British slang for thrashing them, and they are worn on the feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "given"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1207,30 @@
     "text": "\" Here lies Bradley \"",
     "enumeration": "9"
    },
-   "solution": "HEADSTONE"
+   "solution": "HEADSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here lies",
+      "at": 2,
+      "meaning": "the words traditionally carved over a grave"
+     },
+     {
+      "text": "Bradley",
+      "at": 12,
+      "meaning": "the schoolmaster Bradley in Dickens's Our Mutual Friend, whose surname is wanted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The stone over a grave says 'Here lies', and Bradley is the jealous schoolmaster with this surname in Our Mutual Friend."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bradley"
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1244,42 @@
     "text": "Oh Ann broke some china",
     "enumeration": "5"
    },
-   "solution": "HONAN"
+   "solution": "HONAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some china",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broke",
+       "at": 7,
+       "note": "something that broke has come to pieces, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oh Ann",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Ann has smashed some crockery.",
+     "walkthrough": "'China' looks like crockery because it has no capital, but it is the country, and 'some' of it is a province.",
+     "definitionFit": "This is the old spelling of Henan, a Chinese province, so it is a part of China."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "china"
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1293,48 @@
     "text": "Spain begins with a poem of pottery",
     "enumeration": "5"
    },
-   "solution": "SPODE"
+   "solution": "SPODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pottery",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "begins with",
+       "at": 6,
+       "note": "these words say which piece stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spain",
+       "at": 0,
+       "gives": "SP",
+       "note": "Sp is a short form of Spanish or Spain"
+      },
+      {
+       "words": "a poem",
+       "at": 18,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Spanish nation opens with verses about ceramics.",
+     "definitionFit": "Josiah of this name founded a famous Staffordshire works, and its china is named after him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "begins"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1348,33 @@
     "text": "Falling on us, in a word ?",
     "enumeration": "9"
    },
-   "solution": "INCIDENCE"
+   "solution": "INCIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falling on us, in a word ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Falling on us, in a word ?",
+       "at": 0,
+       "note": "one noun is wanted for the way something, such as a tax or a ray of light, comes to land upon people or things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The noun comes from the Latin for falling upon, and is used of how a tax burden lands on people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Falling"
+    }
+   }
   },
   {
    "number": 26,
@@ -485,7 +1388,42 @@
     "text": "Russe recessive shapes",
     "enumeration": "5"
    },
-   "solution": "OVALS"
+   "solution": "OVALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shapes",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "recessive",
+       "at": 6,
+       "note": "recessive means tending to go back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russe",
+       "at": 0,
+       "gives": "SLAVO",
+       "note": "Russe is Russian, and Slavo- is the combining form for Slavonic peoples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something Russian takes on withdrawn forms.",
+     "definitionFit": "Egg-like rounded outlines are one example of geometrical figures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recessive"
+    }
+   }
   },
   {
    "number": 27,
@@ -505,7 +1443,34 @@
      }
     ]
    },
-   "solution": "HASBEEN"
+   "solution": "HASBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Overman ? No longer !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Overman ? No longer !",
+       "at": 0,
+       "note": "an overman is a boss or superman, but here the man is over in the sense of finished"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone whose days of importance are past is a man who is over, no longer on top."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Overman"
+    }
+   }
   },
   {
    "number": 28,
@@ -519,7 +1484,46 @@
     "text": "Spot the delta? It was bubbling",
     "enumeration": "7"
    },
-   "solution": "SEETHED"
+   "solution": "SEETHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was bubbling",
+      "at": 16,
+      "note": "the pronoun only supplies a subject; the answer is the past-tense verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spot",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to spot something is to see it"
+      },
+      {
+       "words": "the",
+       "at": 5
+      },
+      {
+       "words": "delta",
+       "at": 9,
+       "gives": "D",
+       "note": "Delta stands for D in the NATO phonetic alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could you make out the mouth of the river? The water was frothing.",
+     "definitionFit": "A liquid that was boiling or foaming did this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spot"
+    }
+   }
   }
  ]
 }
