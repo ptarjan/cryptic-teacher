@@ -31,7 +31,8 @@
    "4-down": {
     "answer": "SCRUB",
     "sure": 56,
-    "flag": true
+    "flag": true,
+    "now": "SHRUB"
    },
    "5-down": {
     "answer": "RAVIOLI",
@@ -70,6 +71,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -89,7 +93,36 @@
      }
     ]
    },
-   "solution": "SADDLESORE"
+   "solution": "SADDLESORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pained when one's overridden?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pained when one's overridden?",
+       "at": 0,
+       "note": "overridden looks like being overruled, but split it: someone has ridden a horse for far too long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hurt at having a decision overruled.",
+     "walkthrough": "'Overridden' suggests a vetoed decision; here it means having done too much riding.",
+     "definitionFit": "Too long on horseback leaves a rider's backside chafed and aching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overridden"
+    }
+   }
   },
   {
    "number": 1,
@@ -100,10 +133,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Buddies falling out about girl-split results",
+    "text": "Buddies falling out about girl — split results",
     "enumeration": "9"
    },
-   "solution": "SUBDIVIDE"
+   "solution": "SUBDIVIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "split",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "falling out",
+         "at": 8,
+         "note": "falling out means coming out of place, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Buddies",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 26,
+       "gives": "VI",
+       "note": "Vi is a girl's name, short for Violet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends quarrel over a young woman and go their separate ways.",
+     "walkthrough": "'Falling out' rearranges BUDDIES as SUBDIDE, which goes 'about' VI. 'Split' is the verb, and 'results' says it is the outcome.",
+     "definitionFit": "To break something already partitioned into smaller sections."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
+   }
   },
   {
    "number": 2,
@@ -117,7 +203,46 @@
     "text": "Dublin house's domestic worker ultimately dismissed",
     "enumeration": "4"
    },
-   "solution": "DAIL"
+   "solution": "DAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dublin house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ultimately dismissed",
+       "at": 31,
+       "note": "the ultimate letter is the last one, and it is sent away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "domestic worker",
+       "at": 15,
+       "gives": "DAILY",
+       "note": "a daily is a British term for a cleaner who comes in each day"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant in an Irish home is sacked in the end.",
+     "walkthrough": "'House' is a chamber of parliament, not a home. 'Ultimately dismissed' takes the Y off DAILY.",
+     "definitionFit": "The lower chamber of the Irish parliament sits in the capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 3,
@@ -137,7 +262,49 @@
      }
     ]
    },
-   "solution": "LIGHTALE"
+   "solution": "LIGHTALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LIGHTALE",
+     "indicators": [
+      {
+       "text": "being told",
+       "at": 23,
+       "note": "being told means spoken, so what matters is how it is heard, not spelt"
+      },
+      {
+       "text": "one after the other",
+       "at": 34,
+       "note": "one after the other means two words are said in succession"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stories",
+       "at": 15,
+       "gives": "LIETALE",
+       "note": "a lie and a tale are both stories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol gets people swapping anecdotes in turn.",
+     "walkthrough": "Two words for stories, 'lie' and 'tale', are spoken in succession.",
+     "definitionFit": "A pale, mild British beer usually sold in bottles."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
+   }
   },
   {
    "number": 4,
@@ -150,6 +317,30 @@
    "clue": {
     "text": "Lop eucalyptus and acacia?",
     "enumeration": "5"
+   },
+   "solution": "SHRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lop",
+      "at": 0,
+      "meaning": "an old, now obsolete, verb meaning to prune or cut branches from"
+     },
+     {
+      "text": "eucalyptus and acacia?",
+      "at": 4,
+      "meaning": "each is an example of a woody plant, some species being low and bushy"
+     }
+    ],
+    "explanation": {
+     "surface": "A gardener is told to prune some trees.",
+     "walkthrough": "The verb meaning to lop is obsolete; the question mark says the two plants are only examples.",
+     "definitionFit": "As an obsolete verb it meant to prune; as a noun it is a woody plant, as some gums and wattles are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -164,7 +355,36 @@
     "text": "Food parcels for Italians",
     "enumeration": "7"
    },
-   "solution": "RAVIOLI"
+   "solution": "RAVIOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food parcels for Italians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food parcels for Italians",
+       "at": 0,
+       "note": "not emergency aid: little packages of something edible, from an Italian kitchen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aid packages are being sent to hungry people in Italy.",
+     "walkthrough": "'Food parcels' suggests charity, but the parcels are themselves made of food.",
+     "definitionFit": "Small pasta envelopes wrapped round a filling are a staple of Italian cooking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parcels"
+    }
+   }
   },
   {
    "number": 6,
@@ -178,7 +398,42 @@
     "text": "Nab treacle pudding found in tent",
     "enumeration": "10"
    },
-   "solution": "TABERNACLE"
+   "solution": "TABERNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tent",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pudding",
+       "at": 12,
+       "note": "a pudding is a mixture stirred together, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nab treacle",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A camper steals a sticky dessert left under canvas.",
+     "walkthrough": "'Treacle pudding' is a sweet British steamed dessert, so 'pudding' hardly looks like an instruction to mix.",
+     "definitionFit": "In the Bible, the Israelites' portable canvas sanctuary in the wilderness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pudding"
+    }
+   }
   },
   {
    "number": 7,
@@ -198,7 +453,61 @@
      }
     ]
    },
-   "solution": "SLAPUP"
+   "solution": "SLAPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sumptuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "featured in",
+       "at": 17,
+       "note": "featured in means included, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first half of",
+         "at": 29,
+         "note": "only the opening half of a word is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meal",
+         "at": 43,
+         "gives": "SUPPER",
+         "note": "supper is an evening meal"
+        }
+       ]
+      },
+      {
+       "words": "course",
+       "at": 10,
+       "gives": "LAP",
+       "note": "a lap is one circuit of a racing course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lavish dish is served early in the dinner.",
+     "walkthrough": "'Course' looks like part of the dinner, but it is a circuit of a track. 'First half of' cuts SUPPER to SUP.",
+     "definitionFit": "British informal description of a meal that is lavish and first-class."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 8,
@@ -218,7 +527,36 @@
      }
     ]
    },
-   "solution": "ADLIBBING"
+   "solution": "ADLIBBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Using stage make-up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Using stage make-up?",
+       "at": 0,
+       "note": "not greasepaint: the performer is inventing lines, making them up in front of the audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is putting on greasepaint.",
+     "walkthrough": "'Make-up' suggests cosmetics, but it is material a performer makes up on the spot.",
+     "definitionFit": "Performers who improvise are delivering lines invented on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 9,
@@ -232,7 +570,42 @@
     "text": "Royal salute evokes lavish praise",
     "enumeration": "4"
    },
-   "solution": "RAVE"
+   "solution": "RAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lavish praise",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Royal",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for Royal, as in RN for Royal Navy"
+      },
+      {
+       "words": "salute",
+       "at": 6,
+       "gives": "AVE",
+       "note": "ave is the Latin for hail, a Roman greeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ceremonial greeting by or for a monarch draws gushing admiration.",
+     "walkthrough": "'Royal salute' reads as one ceremony, but each word gives its own piece.",
+     "definitionFit": "Critics who enthuse wildly about a show give it this kind of glowing review."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Royal"
+    }
+   }
   },
   {
    "number": 10,
@@ -246,7 +619,60 @@
     "text": "Wit revealed by directional volte-face in Pinter play?",
     "enumeration": "6"
    },
-   "solution": "ESPRIT"
+   "solution": "ESPRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "play",
+       "at": 49,
+       "note": "play suggests moving about freely, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "directional volte-face in",
+         "at": 16,
+         "note": "a volte-face is an about-turn, so one compass point is swapped for its opposite"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pinter",
+         "at": 42,
+         "note": "taken as written"
+        },
+        {
+         "gives": "N"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harold Pinter's drama shows its humour when the direction suddenly changes.",
+     "walkthrough": "'Directional volte-face in' turns N (north) to S (south), making PISTER, which 'play' rearranges. 'Pinter play' looks like a drama by Harold Pinter, the British playwright.",
+     "definitionFit": "A word borrowed from French for liveliness of mind and sparkling humour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 11,
@@ -260,7 +686,70 @@
     "text": "Determined to have warship delivered around end of August",
     "enumeration": "8"
    },
-   "solution": "STUBBORN"
+   "solution": "STUBBORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 37,
+         "note": "around means surrounding, so one part goes on the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "warship",
+         "at": 19,
+         "gives": "SUB",
+         "note": "sub is short for submarine, a naval vessel"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 44,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "August",
+           "at": 51
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "delivered",
+       "at": 27,
+       "gives": "BORN",
+       "note": "a baby that has been delivered has been born"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that a naval vessel should arrive by late summer.",
+     "walkthrough": "'Delivered' is about childbirth rather than shipping.",
+     "definitionFit": "Someone obstinate refuses to give way, however strong the opposition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "delivered"
+    }
+   }
   },
   {
    "number": 12,
@@ -274,7 +763,36 @@
     "text": "What we assume to be covered by bedclothes?",
     "enumeration": "10"
    },
-   "solution": "NIGHTDRESS"
+   "solution": "NIGHTDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What we assume to be covered by bedclothes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What we assume to be covered by bedclothes?",
+       "at": 0,
+       "note": "to assume can mean to put on, as a garment, before getting under the sheets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We guess at what lies under the sheets.",
+     "walkthrough": "'Assume' looks like 'suppose', but it means 'put on'.",
+     "definitionFit": "A woman's garment put on for sleeping, then hidden under the blankets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "assume"
+    }
+   }
   },
   {
    "number": 13,
@@ -288,7 +806,52 @@
     "text": "Cloth from North America with pink embroidery",
     "enumeration": "6"
    },
-   "solution": "NAPKIN"
+   "solution": "NAPKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North America",
+       "at": 11,
+       "gives": "NA"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "embroidery",
+         "at": 35,
+         "note": "embroidery is fancy working of material, so the letters are worked into a new pattern"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pink",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fabric from across the Atlantic is decorated with pink stitching.",
+     "walkthrough": "'Embroidery' works PINK into PKIN.",
+     "definitionFit": "A square of fabric or linen for wiping the mouth at table."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "embroidery"
+    }
+   }
   },
   {
    "number": 14,
@@ -302,7 +865,32 @@
     "text": "Social activity which could result in a severe headache?",
     "enumeration": "8"
    },
-   "solution": "CLUBBING"
+   "solution": "CLUBBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social activity",
+      "at": 0,
+      "meaning": "a night out spent dancing at discos and the like"
+     },
+     {
+      "text": "which could result in a severe headache?",
+      "at": 16,
+      "meaning": "beating someone about the head with a heavy stick"
+     }
+    ],
+    "explanation": {
+     "surface": "A night out is likely to end in a hangover.",
+     "walkthrough": "The headache looks like a hangover, but it comes from a blow with a blunt weapon.",
+     "definitionFit": "Going out to dance at nightspots is one sense; hitting with a heavy stick, which would hurt the head, is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "headache"
+    }
+   }
   },
   {
    "number": 15,
@@ -316,7 +904,42 @@
     "text": "Form of iron blade — it's often associated with partisan",
     "enumeration": "9"
    },
-   "solution": "BANDOLIER"
+   "solution": "BANDOLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's often associated with partisan",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Form of",
+       "at": 0,
+       "note": "a form of something is another shape it takes, so the letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron blade",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal weapon is commonly linked with a guerrilla.",
+     "walkthrough": "A partisan is also a kind of spear, so the clue seems to want a weapon; it is the guerrilla fighter.",
+     "definitionFit": "Guerrilla fighters are typically pictured with a cartridge belt slung over the shoulder."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "blade"
+    }
+   }
   },
   {
    "number": 16,
@@ -330,7 +953,78 @@
     "text": "Substantial exercises, involving old man in rolling ball",
     "enumeration": "8"
    },
-   "solution": "PALPABLE"
+   "solution": "PALPABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substantial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 23,
+       "note": "involving means including, so one part wraps round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exercises",
+       "at": 12,
+       "gives": "PE",
+       "note": "PE is physical education, the school gym lesson"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 41,
+         "note": "in means inside, so one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "rolling",
+           "at": 44,
+           "note": "rolling means tumbling about, so the letters change places"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ball",
+           "at": 52,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "old man",
+         "at": 33,
+         "gives": "PA",
+         "note": "pa is father, informally someone's old man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy workout has an elderly fellow rolling a ball.",
+     "walkthrough": "'Rolling' turns BALL into ALBL, PA goes 'in' that to make ALPABL, and PE is 'involving' the lot.",
+     "definitionFit": "Solid enough to be touched or felt, so real and material."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Substantial"
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +1044,41 @@
      }
     ]
    },
-   "solution": "CABLECAR"
+   "solution": "CABLECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Not entirely",
+       "at": 34,
+       "note": "not entirely means only part of the words is wanted, a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amicable caresses",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is carried away by friendly cuddles, though not completely.",
+     "walkthrough": "'Transport' suggests rapture, but it is simply a means of travel.",
+     "definitionFit": "A cabin hung from a moving wire carries passengers up a mountain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Transport"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +1092,60 @@
     "text": "Scare oil pollution will disrupt scientific study",
     "enumeration": "7"
    },
-   "solution": "BIOLOGY"
+   "solution": "BIOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scientific study",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will disrupt",
+       "at": 20,
+       "note": "to disrupt is to break into, so one part interrupts another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scare",
+       "at": 0,
+       "gives": "BOGY",
+       "note": "a bogy is an object of fear, a scare"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pollution",
+         "at": 10,
+         "note": "pollution is spoiling or contamination, so the letters are messed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alarm about an oil spill is going to interfere with research.",
+     "walkthrough": "'Pollution' makes IOL of OIL, which 'will disrupt' BOGY by breaking into it.",
+     "definitionFit": "The branch of learning concerned with living things."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pollution"
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +1159,44 @@
     "text": "Swallow which sounds funny",
     "enumeration": "6"
    },
-   "solution": "INGEST"
+   "solution": "INGEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swallow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INGEST",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 14,
+       "note": "sounds means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "funny",
+       "at": 21,
+       "gives": "INJEST",
+       "note": "something funny is said in jest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has a comical call.",
+     "walkthrough": "'Swallow' looks like a singing bird, but it is the verb. 'Sounds' points to 'in jest'.",
+     "definitionFit": "Taking food or drink into the body through the mouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swallow"
+    }
+   }
   },
   {
    "number": 20,
@@ -389,10 +1207,67 @@
    },
    "length": 6,
    "clue": {
-    "text": "Attempt pro's made 'to reinforce leaderless side",
+    "text": "Attempt pro's made to reinforce leaderless side",
     "enumeration": "6"
    },
-   "solution": "EFFORT"
+   "solution": "EFFORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attempt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "made to reinforce",
+       "at": 14,
+       "note": "to reinforce is to strengthen from within, so one part is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaderless",
+         "at": 32,
+         "note": "leaderless means without its head, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "side",
+         "at": 43,
+         "gives": "LEFT",
+         "note": "left is one of the two sides"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "pro's",
+       "at": 8,
+       "gives": "FOR",
+       "note": "pro means for, in favour of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A professional tries to strengthen a team lacking a captain.",
+     "walkthrough": "'Pro' looks like a sports professional, but it means in favour of. 'Leaderless' cuts LEFT to EFT.",
+     "definitionFit": "A try at something, as in a jumper's second go at a height."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pro's"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1287,36 @@
      }
     ]
    },
-   "solution": "EGOTRIPS"
+   "solution": "EGOTRIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passages using the first person?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Passages using the first person?",
+       "at": 0,
+       "note": "passages are journeys, not extracts of text, and the first person is I, the self"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extracts of a book are narrated by 'I'.",
+     "walkthrough": "Passages look like bits of prose, but they are journeys; the first person is 'I', which is 'ego' in Latin.",
+     "definitionFit": "Journeys of the self: things done purely to boost one's own importance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Passages"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1330,46 @@
     "text": "High point reached by span, regardless of breadth",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "regardless of",
+       "at": 28,
+       "note": "regardless of means paying no heed to, so something is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "span",
+       "at": 22,
+       "gives": "BRIDGE",
+       "note": "a span is a structure across a river or valley"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wide structure rises to a peak.",
+     "walkthrough": "'Regardless of' removes B from BRIDGE.",
+     "definitionFit": "The long crest along the top of a hill or range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breadth"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1383,52 @@
     "text": "Chest and front of collarbone tender",
     "enumeration": "6"
    },
-   "solution": "COFFER"
+   "solution": "COFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 10,
+         "note": "the front of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "collarbone",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "tender",
+       "at": 30,
+       "gives": "OFFER",
+       "note": "to tender is to put forward, as a bid or a resignation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient has soreness in the upper body.",
+     "walkthrough": "'Chest' is a box and 'tender' is a verb, so nobody is hurt.",
+     "definitionFit": "A strongbox for storing money or valuables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tender"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1442,31 @@
     "text": "Driving mishap getting home?",
     "enumeration": "4"
    },
-   "solution": "FLAT"
+   "solution": "FLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Driving mishap",
+      "at": 0,
+      "meaning": "a puncture, when a tyre loses its air"
+     },
+     {
+      "text": "home?",
+      "at": 23,
+      "meaning": "an apartment, for example, is somewhere to live"
+     }
+    ],
+    "explanation": {
+     "surface": "A motorist has an accident on the way back to the house.",
+     "walkthrough": "'Getting' joins the two definitions.",
+     "definitionFit": "A tyre that has lost its air spoils a drive; an apartment is somewhere to live."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1480,52 @@
     "text": "Mental state low -onset of depression",
     "enumeration": "4"
    },
-   "solution": "MOOD"
+   "solution": "MOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mental state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "low",
+       "at": 13,
+       "gives": "MOO",
+       "note": "to low is to make the noise of cattle"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "onset of",
+         "at": 18,
+         "note": "an onset is a beginning, so the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "depression",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is feeling down as a depressive illness begins.",
+     "walkthrough": "'Low' looks like feeling down, but it is the noise a cow makes.",
+     "definitionFit": "How someone feels at a given time, whether cheerful or gloomy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1539,35 @@
     "text": "Sport producing table-top clash?",
     "enumeration": "9"
    },
-   "solution": "BILLIARDS"
+   "solution": "BILLIARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sport producing table-top clash?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sport producing table-top clash?",
+       "at": 0,
+       "note": "the clash is of balls knocking into each other on a cloth-covered table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A game leads to a fight on top of the furniture.",
+     "walkthrough": "The 'clash' is not a fight between players but the knock of one ball on another.",
+     "definitionFit": "Players use cues to make balls collide on a baize-covered surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clash"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1581,42 @@
     "text": "Print worker is kind to dog",
     "enumeration": "10"
    },
-   "solution": "TYPESETTER"
+   "solution": "TYPESETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Print worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "kind",
+       "at": 16,
+       "gives": "TYPE",
+       "note": "a kind is a sort or class of thing"
+      },
+      {
+       "words": "dog",
+       "at": 24,
+       "gives": "SETTER",
+       "note": "a setter is a breed of gundog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper employee treats an animal well.",
+     "walkthrough": "'Kind' looks like an adjective, but it is the noun meaning sort.",
+     "definitionFit": "The person who arranges the text of a page ready for the press."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
+   }
   }
  ]
 }
