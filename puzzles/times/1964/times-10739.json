@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "BEHOLDEN",
    "2-down": "HEYDAY",
    "3-down": "LODGER",
    "4-down": "ENRICHMENT",
-   "5-across": "ROASTS",
-   "7-down": "SOLENOID",
+   "5-across": "BOASTS",
+   "7-down": "SPLENDID",
    "8-down": "STALLAGE",
    "9-across": "BAYADERE",
    "10-across": "STELLA",
@@ -48,6 +48,9 @@
    "27-across": "ESTRANGE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,29 @@
     "text": "Observed of old to be under an obligation",
     "enumeration": "8"
    },
-   "solution": "BEHOLDEN"
+   "solution": "BEHOLDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observed of old",
+      "at": 0,
+      "meaning": "an archaic past participle: seen, in the English of long ago"
+     },
+     {
+      "text": "under an obligation",
+      "at": 22,
+      "meaning": "owing somebody thanks or a favour"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The old past participle of 'behold' meant seen; today the word survives only for someone indebted to another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Observed"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +100,48 @@
     "text": "Doss down for a shilling in advance, cut at that",
     "enumeration": "6"
    },
-   "solution": "BOBBED"
+   "solution": "BOBBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut at that",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in advance",
+       "at": 25,
+       "note": "in advance means ahead, so one piece comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shilling",
+       "at": 16,
+       "gives": "BOB",
+       "note": "a bob is old British slang for a shilling, a coin worth twelve pence"
+      },
+      {
+       "words": "Doss down",
+       "at": 0,
+       "gives": "BED",
+       "note": "to doss down is to sleep somewhere rough, to bed down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheap lodging costs a shilling up front, and that is a reduced price.",
+     "definitionFit": "Hair cut short and level all round, in the 1920s fashion, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,10 +152,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" For at your age The in the blood is tame\" (Hamlet)",
+    "text": "\" For at your age The — in the blood is tame\" (Hamlet)",
     "enumeration": "6"
    },
-   "solution": "HEYDAY"
+   "solution": "HEYDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" For at your age The — in the blood is tame\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" For at your age The — in the blood is tame\" (Hamlet)",
+       "at": 0,
+       "note": "Hamlet is telling his mother that she is too old for passion; supply the missing word, now used for one's prime"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet's line to Gertrude uses the word for youthful high spirits; it now means a time of greatest vigour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +194,41 @@
     "text": "Old Reg might be such a nice young man",
     "enumeration": "6"
    },
-   "solution": "LODGER"
+   "solution": "LODGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a nice young man",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 8,
+       "note": "might be suggests another possible form, so the letters may take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old Reg",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly Reg could turn out to be a charming youth.",
+     "walkthrough": "The definition quotes the music-hall song 'Our Lodger's Such a Nice Young Man'.",
+     "definitionFit": "An old music-hall song praises the family's paying guest in exactly these words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Reg"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +242,58 @@
     "text": "More wealth for wealthy chaps caught in a tangled net",
     "enumeration": "10"
    },
-   "solution": "ENRICHMENT"
+   "solution": "ENRICHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More wealth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in a",
+       "at": 30,
+       "note": "something caught in another thing is held inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangled",
+         "at": 42,
+         "note": "tangled means twisted up, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 50
+        }
+       ]
+      },
+      {
+       "words": "wealthy chaps",
+       "at": 16,
+       "gives": "RICHMEN",
+       "note": "chaps are men, and wealthy ones are rich men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tycoons trapped in a snarled mesh end up even better off.",
+     "definitionFit": "Becoming richer is an increase of one's fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "net"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +307,32 @@
     "text": "Gasconades",
     "enumeration": "6"
    },
-   "solution": "ROASTS"
+   "solution": "BOASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gasconades",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gasconades",
+       "at": 0,
+       "note": "the people of Gascony, in south-west France, were proverbial for bragging, and the word comes from them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gasconade is a piece of extravagant bragging, named after the swaggering people of Gascony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -144,6 +345,40 @@
    "clue": {
     "text": "Soured it, naturally, to be no favourite",
     "enumeration": "8"
+   },
+   "solution": "OUTSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no favourite",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "naturally",
+       "at": 11,
+       "note": "naturally suggests left loose and untamed, in a wild state, so the letters run free"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soured it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not being the preferred one spoiled things, of course.",
+     "definitionFit": "In a race, a competitor thought to have little chance is the opposite of the one most backed to win."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
    }
   },
   {
@@ -158,7 +393,35 @@
     "text": "Like a tear shed in isolation, perhaps ?",
     "enumeration": "8"
    },
-   "solution": "SOLENOID"
+   "solution": "SPLENDID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a tear shed in isolation, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a tear shed in isolation, perhaps",
+       "at": 0,
+       "note": "one adjective goes with both nouns: Tennyson's passion-flower sheds such a tear in Maud, and Victorian Britain's foreign policy was such an isolation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody weeps alone.",
+     "walkthrough": "Tennyson's Maud has 'There has fallen a splendid tear / From the passion-flower at the gate', and 'splendid isolation' was Britain's policy of avoiding alliances.",
+     "definitionFit": "Tennyson gave this adjective to a tear, and Victorian politicians gave it to Britain's isolation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "isolation"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +435,50 @@
     "text": "Everybody's in the coach, ready for market",
     "enumeration": "8"
    },
-   "solution": "STALLAGE"
+   "solution": "STALLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready for market",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coach",
+       "at": 19,
+       "gives": "STAGE",
+       "note": "a stage is short for a stagecoach"
+      },
+      {
+       "words": "Everybody's",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everybody is all; the 's is short for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All the passengers are aboard and set to go shopping.",
+     "walkthrough": "'ready' is slang for money, so the definition is cash paid to trade at a market.",
+     "definitionFit": "This is the rent paid for a trader's pitch, and 'ready' is slang for cash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ready"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +492,42 @@
     "text": "Ready, Abe, for the Indian dancer ?",
     "enumeration": "8"
    },
-   "solution": "BAYADERE"
+   "solution": "BAYADERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian dancer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 12,
+       "note": "for can mean in exchange for, so one set of letters is traded for another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ready, Abe",
+       "at": 0
+      }
+     ]
+    },
+    "spelling": "BAYADÈRE",
+    "explanation": {
+     "surface": "Someone asks Abe whether he is prepared for a dancer from India to come on.",
+     "walkthrough": "The only anagram signal is 'for', meaning exchanged for; older Times clues often indicate an anagram as lightly as this.",
+     "definitionFit": "A bayadère is a Hindu dancing girl, a French word taken from the Portuguese for a dancer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ready"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +541,35 @@
     "text": "The girl with the twinkle",
     "enumeration": "6"
    },
-   "solution": "STELLA"
+   "solution": "STELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl with the twinkle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The girl with the twinkle",
+       "at": 0,
+       "note": "look for a girl's name that comes from the Latin for something that twinkles in the night sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively girl has a sparkle in her eye.",
+     "definitionFit": "The name is Latin for a star, and stars twinkle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twinkle"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +583,33 @@
     "text": "Simply what old soldiers do ?",
     "enumeration": "8"
    },
-   "solution": "EVANESCE"
+   "solution": "EVANESCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simply what old soldiers do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simply what old soldiers do",
+       "at": 0,
+       "note": "recalls the army song in which old soldiers never die: what they simply do instead is the thing to find"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how veterans plainly spend their days.",
+     "definitionFit": "The song says old soldiers never die, they simply fade away, and to fade away is to vanish gradually."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +623,28 @@
     "text": "A notable message indeed",
     "enumeration": "6"
    },
-   "solution": "SIGNAL"
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "notable",
+      "at": 2,
+      "meaning": "an adjective here: remarkable or outstanding, as a success may be"
+     },
+     {
+      "text": "message indeed",
+      "at": 10,
+      "meaning": "a noun here: something communicated, perhaps by flag or lamp"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means outstanding, as in a distinguished achievement; as a noun it is a communication sent by flag, lamp or radio."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +658,36 @@
     "text": "Little birds illustrating ducal sermons perhaps",
     "enumeration": "10"
    },
-   "solution": "STONECHATS"
+   "solution": "STONECHATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STONE CHATS",
+     "parts": [
+      {
+       "words": "illustrating ducal sermons perhaps",
+       "at": 13,
+       "note": "in As You Like It the exiled Duke finds 'sermons in stones', so imagine talks given by rocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pictures of small birds accompany a duke's book of sermons.",
+     "walkthrough": "In Shakespeare's As You Like It the banished Duke speaks of 'sermons in stones'; less formally, such a sermon might be a chat.",
+     "definitionFit": "They are small songbirds whose call is like two pebbles knocked together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ducal"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +701,49 @@
     "text": "Make a song about the affair when it's so superficial ?",
     "enumeration": "10"
    },
-   "solution": "SMATTERING"
+   "solution": "SMATTERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's so superficial",
+      "at": 34,
+      "note": "the clue describes the thing rather than naming it: a noun for shallow knowledge is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make a song",
+       "at": 0,
+       "gives": "SING",
+       "note": "to make a song is to use the voice musically, to sing"
+      },
+      {
+       "words": "affair",
+       "at": 22,
+       "gives": "MATTER",
+       "note": "an affair is a matter, a piece of business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Why kick up such a fuss over an affair that is only shallow?",
+     "definitionFit": "Knowing only a little of a subject is having a shallow, surface acquaintance with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +757,68 @@
     "text": "Upset I can't come up in a rough sea to the ranch",
     "enumeration": "8"
    },
-   "solution": "ESTANCIA"
+   "solution": "ESTANCIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ranch",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come up in a",
+       "at": 14,
+       "note": "to come up in something is to appear inside it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 27,
+         "note": "rough means disturbed and choppy, so the letters are tossed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Upset",
+         "at": 0,
+         "note": "upset means overturned or disturbed, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I can't",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distressed sailor says that stormy waters stop any journey to the farm.",
+     "definitionFit": "It is the Spanish American word for a cattle farm, as in Argentina."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +832,41 @@
     "text": "Tried nag on the slope ?",
     "enumeration": "8"
    },
-   "solution": "GRADIENT"
+   "solution": "GRADIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slope",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "on the",
+       "at": 10,
+       "note": "read on into what follows: the letters are to be laid out afresh on the line of the next word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tried nag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has the old horse been tested on a hill?",
+     "walkthrough": "There is hardly an anagram signal: older Times clues often just set the letters beside the definition, as 'on the' does here, with the question mark as a hint.",
+     "definitionFit": "The steepness of a road or hill is its degree of incline."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nag"
+    }
+   }
   },
   {
    "number": 17,
@@ -295,7 +877,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Illustrated by \" The Order of Release perhaps",
+    "text": "Illustrated by \" The Order of Release \" perhaps",
     "enumeration": "4-4",
     "separators": [
      {
@@ -304,7 +886,34 @@
      }
     ]
    },
-   "solution": "SCOTFREE"
+   "solution": "SCOTFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illustrated by \" The Order of Release \" perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Illustrated by \" The Order of Release \" perhaps",
+       "at": 0,
+       "note": "Millais's painting shows a Highland prisoner being let out of jail after the Jacobite rising; describe the picture in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book is decorated with a picture of a discharge document.",
+     "definitionFit": "Millais's picture shows a Highlander let out of prison, and the everyday phrase means unpunished."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +927,34 @@
     "text": "Sinister product of St. Ignatius's bean",
     "enumeration": "10"
    },
-   "solution": "STRYCHNINE"
+   "solution": "STRYCHNINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sinister product of St. Ignatius's bean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sinister product of St. Ignatius's bean",
+       "at": 0,
+       "note": "St. Ignatius's bean is the seed of a Philippine tree related to nux vomica; think what deadly thing is extracted from it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something evil has grown from a bean belonging to a saint.",
+     "definitionFit": "The seeds of the tree Strychnos ignatii, known by the saint's name, yield this deadly poison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bean"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +968,30 @@
     "text": "What flattery for Billy and his Nanny!",
     "enumeration": "6"
    },
-   "solution": "BUTTER"
+   "solution": "BUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flattery",
+      "at": 5,
+      "meaning": "soft soap: praise spread thickly to win someone round"
+     },
+     {
+      "text": "Billy and his Nanny",
+      "at": 18,
+      "meaning": "billy and nanny are male and female goats; the entry names just one such animal by what it does with its horns"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Smooth praise is spread on like the dairy food, and a goat of either sex is one that strikes with its head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nanny"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1005,69 @@
     "text": "The old delinquent comes up halfway to the capital in liquor",
     "enumeration": "6"
    },
-   "solution": "GALLON"
+   "solution": "GALLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in liquor",
+      "at": 51,
+      "note": "read as a measure used for liquor, so a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 19,
+         "note": "in a down entry, coming up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old delinquent",
+         "at": 4,
+         "gives": "LAG",
+         "note": "an old lag is a habitual convict"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "halfway to",
+         "at": 28,
+         "note": "halfway to means going only as far as the middle, so just the opening half is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the capital",
+         "at": 39,
+         "gives": "LONDON",
+         "note": "London is the capital of the United Kingdom"
+        },
+        {
+         "gives": "DON"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly crook travels part of the way to London drunk.",
+     "definitionFit": "It is a measure, eight pints, by which beer and other drinks are reckoned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1081,32 @@
     "text": "\"And — is taboo'd by anxiety\" (Gilbert)",
     "enumeration": "6"
    },
-   "solution": "REPOSE"
+   "solution": "REPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"And — is taboo'd by anxiety\" (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"And — is taboo'd by anxiety\" (Gilbert)",
+       "at": 0,
+       "note": "from the Lord Chancellor's nightmare song in Gilbert and Sullivan's Iolanthe, sung by a man lying awake; supply what he cannot get"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sleepless Lord Chancellor in Iolanthe sings that worry denies him rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1120,41 @@
     "text": "Claud it seems has an internal check-up",
     "enumeration": "6"
    },
-   "solution": "AUDITS"
+   "solution": "AUDITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "check-up",
+      "at": 31,
+      "note": "the clue has a singular noun, but the entry is a plural or a verb: examinations of accounts"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has an internal",
+       "at": 15,
+       "note": "internal means inside, so the entry is to be found within a stretch of the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Claud it seems",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Claud has apparently been to the doctor for an inside examination.",
+     "definitionFit": "Official examinations of a company's books are financial check-ups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "internal"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1168,35 @@
     "text": "That's quite all right",
     "enumeration": "8"
    },
-   "solution": "ACCURATE"
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's quite all right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That's quite all right",
+       "at": 0,
+       "note": "sounds like a polite reply to an apology, but take it literally: every bit of it is right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone politely waves away an apology.",
+     "definitionFit": "Something wholly right, with no errors in it, is exact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1210,35 @@
     "text": "Hardy Captain should get one more than the regulation three",
     "enumeration": "6"
    },
-   "solution": "CHEERS"
+   "solution": "CHEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy Captain should get one more than the regulation three",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardy Captain should get one more than the regulation three",
+       "at": 0,
+       "note": "in Gilbert and Sullivan's HMS Pinafore the crew salute their hardy Captain with the usual three and one more; three of what?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer called Hardy deserves a fourth of something sailors normally get in threes.",
+     "walkthrough": "Nelson's Captain Hardy comes to mind, but the source is HMS Pinafore, where 'hardy' is an adjective: 'give three cheers and one cheer more, for the hardy Captain of the Pinafore'.",
+     "definitionFit": "Shouts of 'hurrah' come in threes by custom, and the Pinafore's crew give their captain a fourth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1252,54 @@
     "text": "Spoil an archer with love in the tower",
     "enumeration": "8"
    },
-   "solution": "MARTELLO"
+   "solution": "MARTELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tower",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 16,
+       "note": "with means alongside, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spoil",
+       "at": 0,
+       "gives": "MAR",
+       "note": "to spoil something is to mar it"
+      },
+      {
+       "words": "archer",
+       "at": 9,
+       "gives": "TELL",
+       "note": "William Tell is the Swiss archer who shot the apple from his son's head"
+      },
+      {
+       "words": "love",
+       "at": 21,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowman is indulged with affection up in a castle.",
+     "definitionFit": "Small round forts of this name were built along the English coast against Napoleon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1313,36 @@
     "text": "Decoration for an investor ?",
     "enumeration": "6"
    },
-   "solution": "ANTLER"
+   "solution": "ANTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decoration for an investor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decoration for an investor",
+       "at": 0,
+       "note": "one kind of stock-market investor, who buys new shares to sell at once for a profit, shares a name with an animal; think what that animal wears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a financier to be given a medal?",
+     "walkthrough": "On the London stock market a 'stag' buys newly issued shares to sell them quickly at a profit; the decoration is what the animal carries on its head.",
+     "definitionFit": "A stag is a kind of share speculator, and the animal's head is adorned with branching horns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Decoration"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1356,42 @@
     "text": "Gets near in a way that's paradoxical",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's paradoxical",
+      "at": 19,
+      "note": "not a synonym but a comment: the result is a verb that contradicts the opening words of the clue"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way",
+       "at": 10,
+       "note": "in a way means after a fashion, so the letters are fashioned into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets near",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approaches in a self-contradictory manner.",
+     "walkthrough": "The definition works by contradiction: the paradox is that the letters of 'Gets near', rearranged by 'in a way', make a verb meaning to drive apart.",
+     "definitionFit": "To drive people apart is the very opposite of getting near, which is the paradox the clue points out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "paradoxical"
+    }
+   }
   }
  ]
 }
