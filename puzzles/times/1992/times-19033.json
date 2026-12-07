@@ -19,6 +19,9 @@
   "model": "opus",
   "date": "2026-10-04",
   "check": "30 entries, 56 crossings, 0 conflicts",
+  "reopened": {
+   "8-down": "TENTED"
+  },
   "looked": {
    "2-down": {
     "answer": "UTTER",
@@ -33,7 +36,8 @@
    "8-down": {
     "answer": "TENTED",
     "sure": 62,
-    "flag": true
+    "flag": true,
+    "now": "PENTAD"
    },
    "25-down": {
     "answer": "PAIN",
@@ -448,30 +452,59 @@
     "text": "Five or twice as many roughly in residence",
     "enumeration": "6"
    },
-   "solution": "TENTED",
+   "solution": "PENTAD",
    "annotation": {
     "definitions": [
      {
-      "text": "Five or twice as many",
-      "at": 0,
-      "meaning": "surface reading: a count of five, or perhaps double that number"
-     },
-     {
-      "text": "roughly in residence",
-      "at": 22,
-      "meaning": "setter's reading: a group living rough under canvas, whether a five-berth or a ten-berth shelter"
+      "text": "Five",
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "one piece is placed within another, as something kept indoors"
+      }
+     ],
+     "parts": [
+      {
+       "words": "residence",
+       "at": 33,
+       "gives": "PAD",
+       "note": "pad is slang for someone's home"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roughly",
+         "at": 22,
+         "note": "done in a rough, disorderly way, so letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twice as many",
+         "at": 8,
+         "gives": "TEN",
+         "note": "double the number that opens the clue, five, is ten"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A rough head count of people staying somewhere.",
-     "walkthrough": "Camping shelters are sold by size as five-man or ten-man; twice five also gives the first three letters of the answer, TENTED.",
-     "definitionFit": "To be tented is to be lodged under canvas, which is living roughly rather than in a proper house."
+     "surface": "A vague head count of the people living in a house: five of them, or perhaps ten.",
+     "walkthrough": "'Five or twice as many roughly' reads as one loose estimate, but only 'Five' defines; 'twice as many' refers back to it, 'roughly' makes ENT, and 'in' places that.",
+     "definitionFit": "The Greek root for the number, as in pentagon, gives this noun for a group or set of that size."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "Five"
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "roughly"
     }
    }
   },
