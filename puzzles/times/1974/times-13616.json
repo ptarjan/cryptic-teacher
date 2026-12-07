@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-03",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "INSIDE",
    "1-down": "INDICATOR",
@@ -57,8 +57,18 @@
    "28-across": "CABBALA",
    "29-across": "SATIRIST",
    "30-across": "BESSIE"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "PUFFS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,10 +79,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Prison story-secret version",
+    "text": "Prison story — secret version",
     "enumeration": "6"
    },
-   "solution": "INSIDE"
+   "solution": "INSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prison story — secret version",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prison story — secret version",
+       "at": 0,
+       "note": "one word placed before 'story' could mean both that it is told from behind bars and that it is the version only those in the know can tell"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone in jail is said to be inside, and the inside story is the confidential account known to those involved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Prison"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,10 +120,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Shower that one-turns off, on the way",
+    "text": "Shower that one turns off, on the way",
     "enumeration": "9"
    },
-   "solution": "INDICATOR"
+   "solution": "INDICATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shower that one turns off, on the way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shower that one turns off, on the way",
+       "at": 0,
+       "note": "a shower can be a thing that shows, so picture what a driver uses on leaving the road"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the flashing light on a car, showing others on the road that the driver is about to turn off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shower"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +164,41 @@
     "text": "Bone fractured in Munster",
     "enumeration": "7"
    },
-   "solution": "STERNUM"
+   "solution": "STERNUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fractured",
+       "at": 5,
+       "note": "something fractured is broken up, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Munster",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has broken a limb in the south of Ireland.",
+     "definitionFit": "It is the anatomical name for the breastbone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Munster"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,10 +209,67 @@
    },
    "length": 10,
    "clue": {
-    "text": "Ex-copper 'is a new sort. takes fruit, vanishes",
+    "text": "Ex-copper is a new sort, takes fruit, vanishes",
     "enumeration": "10"
    },
-   "solution": "DISAPPEARS"
+   "solution": "DISAPPEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vanishes",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 25,
+       "note": "takes shows that one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ex-copper",
+       "at": 0,
+       "gives": "D",
+       "note": "a copper is a penny, and D stood for the old penny before Britain went decimal in 1971"
+      },
+      {
+       "words": "is",
+       "at": 10
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "new sort",
+       "at": 15,
+       "gives": "P",
+       "note": "the new sort of copper is the decimal penny, written p"
+      },
+      {
+       "words": "fruit",
+       "at": 31,
+       "gives": "PEARS",
+       "note": "tapering orchard fruits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former policeman, a changed character, steals some fruit and makes off.",
+     "walkthrough": "The copper is a coin: D was the penny before Britain's 1971 decimalisation, and P is the new one.",
+     "definitionFit": "Both verbs say that something goes out of sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ex-copper"
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +289,34 @@
      }
     ]
    },
-   "solution": "SPARERIB"
+   "solution": "SPARERIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food Adam had to provide for Eve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food Adam had to provide for Eve",
+       "at": 0,
+       "note": "in Genesis Eve was made from part of Adam's body, so think of a cut of meat whose name suggests he could do without it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cut of pork, and also a description of the surplus bone from which God made the first woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Food"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,10 +327,65 @@
    },
    "length": 9,
    "clue": {
-    "text": "Alaric, with hope unending, is confused and -restricted",
+    "text": "Alaric, with hope unending, is confused and restricted",
     "enumeration": "9"
    },
-   "solution": "PAROCHIAL"
+   "solution": "PAROCHIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restricted",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is confused",
+       "at": 28,
+       "note": "being confused means being mixed up, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alaric",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unending",
+         "at": 18,
+         "note": "unending means having no end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hope",
+         "at": 13,
+         "note": "taken as written before it is cut short"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Gothic king, still ever hopeful, is muddled and hemmed in.",
+     "walkthrough": "'unending' takes the E off HOPE, and 'is confused' mixes ALARIC with HOP.",
+     "definitionFit": "A narrow outlook is restricted as if to the limits of one's own parish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unending"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +399,29 @@
     "text": "Overcharge by the hour",
     "enumeration": "4"
    },
-   "solution": "RUSH"
+   "solution": "RUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overcharge",
+      "at": 0,
+      "meaning": "British slang for making someone pay too much"
+     },
+     {
+      "text": "by the hour",
+      "at": 11,
+      "meaning": "a word that stands beside 'hour' to name the busy time for commuters"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rush someone is slang for charging them too much, and the word sits by 'hour' when traffic is busiest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +432,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Drum sound, to erase, an added, sound-track ?",
+    "text": "Drum sound, to erase an added sound-track?",
     "enumeration": "3-1-3",
     "separators": [
      {
@@ -186,7 +445,40 @@
      }
     ]
    },
-   "solution": "RUBADUB"
+   "solution": "RUBADUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drum sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to erase",
+       "at": 12,
+       "gives": "RUB",
+       "note": "to remove pencil marks with a piece of rubber"
+      },
+      {
+       "words": "an added sound-track",
+       "at": 21,
+       "gives": "ADUB",
+       "note": "a replacement recording of the voices on a film, with the indefinite article in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone beats a drum to blot out a recording laid over a film.",
+     "definitionFit": "It imitates the beat of a drum, as in the nursery rhyme about three men in a tub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -200,7 +492,39 @@
     "text": "Raised a town in Holland for a pre-restoration declaration",
     "enumeration": "5"
    },
-   "solution": "BREDA"
+   "solution": "BREDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town in Holland for a pre-restoration declaration",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Raised",
+       "at": 0,
+       "gives": "BRED",
+       "note": "reared, as of animals or children"
+      },
+      {
+       "words": "a",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone built a Dutch town so that a statement could be made there.",
+     "definitionFit": "From this Dutch town in 1660 Charles II issued the declaration of terms for his return to the English throne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Raised"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,10 +535,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Campbell's dark' winter flower",
+    "text": "Campbell's dark winter flower",
     "enumeration": "4"
    },
-   "solution": "ISER"
+   "solution": "ISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Campbell's dark winter flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Campbell's dark winter flower",
+       "at": 0,
+       "note": "a flower can be a thing that flows; Thomas Campbell's poem Hohenlinden says one was 'dark as winter' in its flow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet or gardener called Campbell grows a gloomy bloom in the cold months.",
+     "definitionFit": "Campbell's poem Hohenlinden has the line 'And dark as winter was the flow of Iser, rolling rapidly', about the Bavarian river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +580,29 @@
     "text": "Adjusts the line of frocks",
     "enumeration": "7"
    },
-   "solution": "DRESSES"
+   "solution": "DRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adjusts the line of",
+      "at": 0,
+      "meaning": "what an officer does to a rank of soldiers on parade, getting them straight"
+     },
+     {
+      "text": "frocks",
+      "at": 20,
+      "meaning": "women's one-piece garments"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To dress troops is to align them in a straight rank, and frocks are the garments of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +616,64 @@
     "text": "Inclined to laugh when taking rise out of confused politician",
     "enumeration": "7"
    },
-   "solution": "RISIBLE"
+   "solution": "RISIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined to laugh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 23,
+       "note": "taking here means accepting, as one piece takes another into its arrangement"
+      },
+      {
+       "text": "out of",
+       "at": 35,
+       "note": "out of is read as on the outside of, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rise",
+       "at": 30
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 42,
+         "note": "something confused is jumbled, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "politician",
+         "at": 51,
+         "gives": "LIB",
+         "note": "Lib is short for Liberal, a member of a British political party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is amused at making fun of a muddled member of parliament.",
+     "walkthrough": "'taking ... out of' suggests removal, but RISE is set outside IBL, the anagram of LIB that 'confused' asks for.",
+     "definitionFit": "An older sense of the adjective describes people given to mirth, rather than things that provoke it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +687,41 @@
     "text": "Studies main offence of illegal combine",
     "enumeration": "10"
    },
-   "solution": "CONSPIRACY"
+   "solution": "CONSPIRACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illegal combine",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Studies",
+       "at": 0,
+       "gives": "CONS",
+       "note": "to con is an old verb meaning to learn or pore over"
+      },
+      {
+       "words": "main offence",
+       "at": 8,
+       "gives": "PIRACY",
+       "note": "the main is the sea, so this is robbery committed on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone examines the principal crime of an unlawful business ring.",
+     "definitionFit": "A group combining to break the law is engaged in a criminal plot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +735,54 @@
     "text": "Notion needs only money to make it perfect",
     "enumeration": "4"
    },
-   "solution": "IDEA"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "needs only",
+       "at": 7,
+       "note": "what something needs is what it lacks, so this is missing from a longer word"
+      },
+      {
+       "text": "to make it",
+       "at": 24,
+       "note": "adding the missing part would complete the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perfect",
+       "at": 35,
+       "gives": "IDEAL",
+       "note": "perfect as an adjective means just as one would wish"
+      },
+      {
+       "words": "money",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the old sign for pounds, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine scheme lacks nothing but funding.",
+     "walkthrough": "The sum is stated backwards: 'needs only' and 'to make it' say the answer plus L gives IDEAL, so take the L off.",
+     "definitionFit": "Both are words for a thought or concept in the mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +796,33 @@
     "text": "Goodwill, for example, is such an asset",
     "enumeration": "10"
    },
-   "solution": "INTANGIBLE"
+   "solution": "INTANGIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goodwill, for example, is such an asset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goodwill, for example, is such an asset",
+       "at": 0,
+       "note": "goodwill is the accountants' term for the value of a firm's reputation, so ask what kind of asset cannot be touched"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Accountants use this word for an asset without physical form, such as a firm's reputation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Goodwill"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +836,29 @@
     "text": "Interferes with packers",
     "enumeration": "7"
    },
-   "solution": "TAMPERS"
+   "solution": "TAMPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interferes",
+      "at": 0,
+      "meaning": "meddles, as someone does with evidence or a lock"
+     },
+     {
+      "text": "packers",
+      "at": 16,
+      "meaning": "people or tools that press something down firmly, such as tobacco in a pipe"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One who tampers meddles, and tools that tamp something down pack it tight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "packers"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +872,31 @@
     "text": "Tends to become a capital bush",
     "enumeration": "9"
    },
-   "solution": "SHEPHERDS"
+   "solution": "SHEPHERDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tends",
+      "at": 0,
+      "meaning": "looks after a flock"
+     },
+     {
+      "text": "to become a capital bush",
+      "at": 6,
+      "meaning": "a word that goes before 'Bush' in the name of a district of London, the capital"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is likely to grow into a splendid shrub.",
+     "definitionFit": "One who shepherds a flock looks after it, and adding Bush makes a district of west London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tends"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +910,47 @@
     "text": "One grand aristocrat, but mean",
     "enumeration": "7"
    },
-   "solution": "IGNOBLE"
+   "solution": "IGNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "grand",
+       "at": 4,
+       "gives": "G",
+       "note": "G is slang for a grand, a thousand pounds or dollars"
+      },
+      {
+       "words": "aristocrat",
+       "at": 10,
+       "gives": "NOBLE",
+       "note": "a peer or person of high birth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid member of the upper classes turns out to be stingy.",
+     "definitionFit": "Mean in the sense of base or dishonourable, not stingy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +964,57 @@
     "text": "Turn out even high-class content of gallery",
     "enumeration": "9"
    },
-   "solution": "EVENTUATE"
+   "solution": "EVENTUATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "even",
+       "at": 9
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "content of",
+         "at": 25,
+         "note": "the content of something is what it holds, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gallery",
+         "at": 36,
+         "gives": "TATE",
+         "note": "a famous art gallery in London, named after a sugar merchant"
+        },
+        {
+         "words": "high-class",
+         "at": 14,
+         "gives": "U",
+         "note": "U stands for upper-class, as in U and non-U speech"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to clear a museum even of its finest pictures.",
+     "definitionFit": "Both mean to happen as a result or come about in the end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1028,41 @@
     "text": "Bad conscience about a walrus",
     "enumeration": "7"
    },
-   "solution": "REMORSE"
+   "solution": "REMORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad conscience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 15,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a letter"
+      },
+      {
+       "words": "a walrus",
+       "at": 21,
+       "gives": "MORSE",
+       "note": "an old name for the walrus, shared with the dot-and-dash code"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels guilty over a tusked sea mammal.",
+     "definitionFit": "It is the guilt that gnaws at someone who has done wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,10 +1073,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Motorway .. allowance for regular traveller",
+    "text": "Motorway allowance for regular traveller",
     "enumeration": "7"
    },
-   "solution": "MIGRANT"
+   "solution": "MIGRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regular traveller",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Motorway",
+       "at": 0,
+       "gives": "MI",
+       "note": "the M1 runs from London to Leeds, with its figure written as the letter I"
+      },
+      {
+       "words": "allowance",
+       "at": 9,
+       "gives": "GRANT",
+       "note": "a sum of money given, such as a student's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who often drives long distances gets expenses for using the fast road.",
+     "definitionFit": "A bird that flies south each autumn is an example of one that journeys with the seasons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "traveller"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,10 +1121,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hence the secret — of, potholing?",
+    "text": "Hence the secret — of potholing?",
     "enumeration": "7"
    },
-   "solution": "LEAKAGE"
+   "solution": "LEAKAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hence the secret — of potholing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hence the secret — of potholing?",
+       "at": 0,
+       "note": "hence can mean away from here, so ask how a secret gets away, and what comes of making a hole in a pot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is how confidential news escapes, and also what happens once a pot has a hole in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "potholing"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,10 +1162,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fur coats in, choice of articles taken by King's Scholar",
+    "text": "Fur coats in choice of articles taken by King's Scholar",
     "enumeration": "7"
    },
-   "solution": "ANORAKS"
+   "solution": "ANORAKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fur coats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 32,
+       "note": "taken by shows one piece standing next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "choice of articles",
+       "at": 13,
+       "gives": "ANORA",
+       "note": "the articles are grammatical, the two forms of the indefinite one, offered as alternatives"
+      },
+      {
+       "words": "King's Scholar",
+       "at": 41,
+       "gives": "KS",
+       "note": "KS is the abbreviation put after such a scholar's name at Eton"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil at a grand school picks out furs from a range of goods.",
+     "definitionFit": "The original garments were hooded Arctic jackets of animal skin, worn in Greenland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1220,33 @@
     "text": "Last place to find a puzzle",
     "enumeration": "4"
    },
-   "solution": "PAGE"
+   "solution": "PAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last place to find a puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Last place to find a puzzle",
+       "at": 0,
+       "note": "think of the newspaper itself: The Times long printed its crossword at the very back, and one word follows 'last' to say where"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The crossword was printed on the last leaf of the newspaper, its back cover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Last"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,10 +1257,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Advertisements-, for pants?",
+    "text": "Advertisements for pants?",
     "enumeration": "5"
    },
-   "solution": "PUFFS"
+   "solution": "PUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advertisements",
+      "at": 0,
+      "meaning": "pieces of exaggerated praise for a product"
+     },
+     {
+      "text": "pants",
+      "at": 19,
+      "meaning": "breathes hard, as after running"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A puff is a promotional notice full of praise, and someone who puffs is short of breath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pants"
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1297,42 @@
     "text": "Everywhere rejected, I hear,",
     "enumeration": "10"
    },
-   "solution": "THROUGHOUT"
+   "solution": "THROUGHOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everywhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "THROUGHOUT",
+     "indicators": [
+      {
+       "text": "I hear",
+       "at": 21,
+       "note": "what I hear is taken by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rejected",
+       "at": 11,
+       "gives": "THREWOUT",
+       "note": "discarded or tossed away, as two words in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone learns by rumour that a person was turned down in every place.",
+     "definitionFit": "In every part of a place, as when a house is carpeted from end to end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1346,32 @@
     "text": "How often was Milton's two-handed engine ready to smite ?",
     "enumeration": "4"
    },
-   "solution": "ONCE"
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How often was Milton's two-handed engine ready to smite ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How often was Milton's two-handed engine ready to smite ?",
+       "at": 0,
+       "note": "recall the lines in Milton's Lycidas about the engine at the door, which needs no second blow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lycidas says the engine 'Stands ready to smite once, and smite no more', a single blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -467,7 +1386,35 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "CHAR"
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make black",
+      "at": 0,
+      "meaning": "to scorch by burning"
+     },
+     {
+      "text": "tea",
+      "at": 11,
+      "meaning": "British slang for the drink, from Chinese"
+     },
+     {
+      "text": "daily",
+      "at": 15,
+      "meaning": "a British word for a woman who comes in to clean each day"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to brew tea without milk every day.",
+     "definitionFit": "To scorch something blackens it, and the same word is slang for tea and for a cleaning woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,6 +1427,56 @@
    "clue": {
     "text": "Effie, say, at her fighting weight",
     "enumeration": "7"
+   },
+   "solution": "FEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fighting weight",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "FE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 7,
+         "note": "to say something is to speak it, so go by the sound"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Effie",
+         "at": 0,
+         "note": "the girl's name sounds just like two letters of the alphabet read one after the other"
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 12
+      },
+      {
+       "words": "her",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Effie is in trim for a bout in the ring.",
+     "walkthrough": "Effie's job is easy to miss: it is the sound of the name that counts, read as two letters of the alphabet.",
+     "definitionFit": "Short for a class of boxer, between bantam and lightweight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -491,10 +1488,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Taxi to'the lake to get secret doctrine",
+    "text": "Taxi to the lake to get secret doctrine",
     "enumeration": "7"
    },
-   "solution": "CABBALA"
+   "solution": "CABBALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secret doctrine",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Taxi",
+       "at": 0,
+       "gives": "CAB",
+       "note": "a car hired for a ride"
+      },
+      {
+       "words": "the lake",
+       "at": 8,
+       "gives": "BALA",
+       "note": "the largest natural lake in Wales, in Gwynedd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is driven to the waterside to learn hidden teachings.",
+     "definitionFit": "It is the mystical Jewish tradition, and so any body of esoteric teaching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -508,7 +1538,47 @@
     "text": "Horace stirs it with a difference",
     "enumeration": "8"
    },
-   "solution": "SATIRIST"
+   "solution": "SATIRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difference",
+       "at": 23,
+       "note": "a difference is a change, so the letters come out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stirs it",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Horace has his own unusual way of mixing something.",
+     "walkthrough": "'stirs' looks like the anagram signal, but it is fodder; 'difference' does the rearranging.",
+     "definitionFit": "The Roman poet is an example, famous for verses mocking human folly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stirs"
+    }
+   }
   },
   {
    "number": 30,
@@ -522,7 +1592,41 @@
     "text": "The Hardwick girl, that is to say",
     "enumeration": "6"
    },
-   "solution": "BESSIE"
+   "solution": "BESSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Hardwick",
+       "at": 0,
+       "gives": "BESS",
+       "note": "the short first name of the Elizabethan countess who built Hardwick Hall in Derbyshire, England"
+      },
+      {
+       "words": "that is to say",
+       "at": 19,
+       "gives": "IE",
+       "note": "i.e., short for the Latin id est"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is explaining which young woman they mean, the one from Hardwick.",
+     "definitionFit": "A female first name, a pet form of Elizabeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   }
  ]
 }
