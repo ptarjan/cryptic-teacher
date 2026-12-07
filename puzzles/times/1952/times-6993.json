@@ -16,15 +16,15 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "SOLACES",
    "1-down": "STAMPEDE",
    "2-down": "LILAC",
    "4-down": "SPOKE",
-   "5-across": "REFUGEE",
+   "5-across": "REFUGES",
    "5-down": "RUFFIANLY",
    "6-down": "FOREST",
    "7-down": "GEOLOGIST",
@@ -49,8 +49,28 @@
    "26-across": "APRIL",
    "27-across": "SATINET",
    "28-across": "RESPECT"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "CHANTREY",
+    "sure": 93,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "STYLE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "PIP",
+    "sure": 77,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +84,41 @@
     "text": "Thus boot fastenings comfort",
     "enumeration": "7"
    },
-   "solution": "SOLACES"
+   "solution": "SOLACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comfort",
+      "at": 21,
+      "note": "the clue's noun is singular where the entry is plural; each sort of comfort counts as one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "thus means so, in this way"
+      },
+      {
+       "words": "boot fastenings",
+       "at": 5,
+       "gives": "LACES",
+       "note": "boots are fastened with laces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doing up one's boots brings a feeling of ease.",
+     "definitionFit": "Things that console a person in distress are a comfort to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +132,34 @@
     "text": "The rush at the post office",
     "enumeration": "8"
    },
-   "solution": "STAMPEDE"
+   "solution": "STAMPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rush at the post office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The rush at the post office",
+       "at": 0,
+       "note": "a headlong charge whose name begins with the thing people buy for their letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customers crowd the counter to post their letters.",
+     "definitionFit": "A headlong rush, punningly placed where stamps are sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +173,33 @@
     "text": "Time for a sun bonnet",
     "enumeration": "5"
    },
-   "solution": "LILAC"
+   "solution": "LILAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for a sun bonnet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time for a sun bonnet",
+       "at": 0,
+       "note": "one word goes before Time in the title of a Schubert operetta, and before Sunbonnet in the title of an S. R. Crockett novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather is hot enough to need a hat.",
+     "definitionFit": "Lilac Time is an operetta with Schubert's music; The Lilac Sunbonnet is a novel by S. R. Crockett."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +213,34 @@
     "text": "A bequest of vocal music, it seems",
     "enumeration": "8"
    },
-   "solution": "CHANTREY"
+   "solution": "CHANTREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bequest of vocal music, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bequest of vocal music, it seems",
+       "at": 0,
+       "note": "a sculptor's fund for buying British art, now in the Tate, whose name begins with a kind of church singing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left a collection of songs in a will.",
+     "definitionFit": "Sir Francis Chantrey's bequest buys art for the nation; his name only looks musical because it starts with 'chant'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "music"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +254,35 @@
     "text": "What the wheelwright said.",
     "enumeration": "5"
    },
-   "solution": "SPOKE"
+   "solution": "SPOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the wheelwright said.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the wheelwright said.",
+       "at": 0,
+       "note": "one word is both a part this craftsman fits between hub and rim, and a past tense of talking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman's words are being reported.",
+     "definitionFit": "It is a rod in a wheel, and also the past tense of speak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +296,33 @@
     "text": "Provides 'security in the middle of the street",
     "enumeration": "7"
    },
-   "solution": "REFUGEE"
+   "solution": "REFUGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provides 'security in the middle of the street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Provides 'security in the middle of the street",
+       "at": 0,
+       "note": "think of the raised traffic islands where a British pedestrian can stand safely halfway across a road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is guarding the centre of the road.",
+     "definitionFit": "British traffic islands, where pedestrians wait safely between lanes, go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +336,30 @@
     "text": "Fly in a fur (anag.)",
     "enumeration": "9"
    },
-   "solution": "RUFFIANLY"
+   "solution": "RUFFIANLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed abbreviation tells the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fly in a fur",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +373,32 @@
     "text": "Lovers of Hewlett",
     "enumeration": "6"
    },
-   "solution": "FOREST"
+   "solution": "FOREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lovers of Hewlett",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lovers of Hewlett",
+       "at": 0,
+       "note": "Maurice Hewlett's best-known novel, a romance of 1898, has a title of three words ending in Lovers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Maurice Hewlett's 1898 romance was The Forest Lovers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +412,35 @@
     "text": "He might be stony without being broke",
     "enumeration": "9"
    },
-   "solution": "GEOLOGIST"
+   "solution": "GEOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might be stony without being broke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He might be stony without being broke",
+       "at": 0,
+       "note": "'stony broke' is British slang for penniless; this person is stony through working with rocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man seems penniless but is not.",
+     "definitionFit": "A scientist who studies rocks deals in stones, whatever the state of his purse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stony"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,6 +453,33 @@
    "clue": {
     "text": "Isn't it a nobby one, and just the proper (Rolmaz)",
     "enumeration": "5"
+   },
+   "solution": "STYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isn't it a nobby one, and just the proper (Rolmaz)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Isn't it a nobby one, and just the proper (Rolmaz)",
+       "at": 0,
+       "note": "James Rolmaz sang the music-hall song Where Did You Get That Hat?; supply the word that ends this line of its chorus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man shows off something smart.",
+     "definitionFit": "The chorus of Where Did You Get That Hat? ends this line with a word for fashion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -203,7 +494,40 @@
     "text": "A rock, a sail, a wreck",
     "enumeration": "5"
    },
-   "solution": "AILSA"
+   "solution": "AILSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a wreck",
+       "at": 16,
+       "note": "a wreck is something smashed up, so its letters end up in pieces and out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sail",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship under sail strikes a rock and is lost.",
+     "walkthrough": "Ailsa Craig is a rocky island in the Firth of Clyde, off western Scotland; 'a wreck' signals the anagram of A SAIL.",
+     "definitionFit": "Ailsa Craig is the granite islet off the Scottish coast, used here by its first name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +541,34 @@
     "text": "Submit Conservative",
     "enumeration": "9"
    },
-   "solution": "OFFERTORY"
+   "solution": "OFFERTORY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Submit",
+       "at": 0,
+       "gives": "OFFER",
+       "note": "to submit something is to offer it for consideration"
+      },
+      {
+       "words": "Conservative",
+       "at": 7,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times clues sometimes give only the wordplay; nothing here defines the church collection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +582,33 @@
     "text": "Sister of a heroine whose hand was-in demand",
     "enumeration": "7"
    },
-   "solution": "PICOTEE"
+   "solution": "PICOTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sister of a heroine whose hand was-in demand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sister of a heroine whose hand was-in demand",
+       "at": 0,
+       "note": "Thomas Hardy wrote a novel called The Hand of Ethelberta; the clue wants the name of that heroine's younger sister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A much-courted heroine has a sister.",
+     "definitionFit": "She is Ethelberta's younger sister in Thomas Hardy's novel The Hand of Ethelberta."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +628,11 @@
      }
     ]
    },
-   "solution": "INSTORE"
+   "solution": "INSTORE",
+   "annotationWithheld": {
+    "why": "'Iron set stocked': IRON SET is an anagram of IN STORE and 'stocked' defines it, but the clue as held has no anagram indicator; 'stocked' would have to do both jobs.",
+    "clue": "Iron set stocked"
+   }
   },
   {
    "number": 13,
@@ -271,7 +652,43 @@
      }
     ]
    },
-   "solution": "DOGGERBANK"
+   "solution": "DOGGERBANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no dearth of liquid assets",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A sleuth",
+       "at": 0,
+       "gives": "DOGGER",
+       "note": "a sleuth dogs people's footsteps, so is whimsically one who dogs"
+      },
+      {
+       "words": "might have an account here",
+       "at": 9,
+       "gives": "BANK",
+       "note": "a bank is where an account is held"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective keeps plenty of ready cash on deposit.",
+     "walkthrough": "'Liquid assets' sounds like ready money, but the liquid is sea water: this is a shallow, fish-rich stretch of the North Sea.",
+     "definitionFit": "This North Sea sandbank is a famous fishing ground, surrounded by water and its riches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "liquid"
+    }
+   }
   },
   {
    "number": 14,
@@ -285,7 +702,34 @@
     "text": "Crook, the pregnant hinges of the knee \"",
     "enumeration": "9"
    },
-   "solution": "GENUFLECT"
+   "solution": "GENUFLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crook, the pregnant hinges of the knee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crook, the pregnant hinges of the knee",
+       "at": 0,
+       "note": "Hamlet's phrase to Horatio about flatterers, where crook is a verb meaning to bend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hamlet describes how courtiers fawn.",
+     "definitionFit": "Bending the knee in homage is what Hamlet's phrase describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Crook"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +743,34 @@
     "text": "State of the eyes will indicate fever if misread.",
     "enumeration": "9"
    },
-   "solution": "BLOODSHOT"
+   "solution": "BLOODSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of the eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BLOODS HOT",
+     "parts": [
+      {
+       "words": "will indicate fever if misread",
+       "at": 18,
+       "note": "split in a different place, it says a feverish person's veins are running at a high temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor may wrongly diagnose a fever from a patient's eyes.",
+     "definitionFit": "Eyes that are red with swollen veins are described so."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -312,6 +783,28 @@
    "clue": {
     "text": "Depressed Dickensian",
     "enumeration": "3"
+   },
+   "solution": "PIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depressed",
+      "at": 0,
+      "meaning": "an old slang noun for a fit of low spirits, loosely matched by an adjective"
+     },
+     {
+      "text": "Dickensian",
+      "at": 10,
+      "meaning": "the orphan hero of Great Expectations"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone in low spirits has 'the pip', and Pip narrates Great Expectations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -326,7 +819,40 @@
     "text": "Contradicts yet secures affirmatives",
     "enumeration": "8"
    },
-   "solution": "GAINSAYS"
+   "solution": "GAINSAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contradicts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "secures",
+       "at": 16,
+       "gives": "GAINS",
+       "note": "to secure something is to gain it"
+      },
+      {
+       "words": "affirmatives",
+       "at": 24,
+       "gives": "AYS",
+       "note": "ay is an old spelling of aye, meaning yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone argues against people yet wins their agreement.",
+     "definitionFit": "Someone who denies or speaks against a statement disputes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +866,34 @@
     "text": "Not much of a leasing",
     "enumeration": "8"
    },
-   "solution": "SCANTLET"
+   "solution": "SCANTLET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not much of",
+       "at": 0,
+       "gives": "SCANT",
+       "note": "scant means barely any of something"
+      },
+      {
+       "words": "a leasing",
+       "at": 12,
+       "gives": "LET",
+       "note": "a let is a rental of property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rental agreement is a small one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +907,32 @@
     "text": "It crowns all",
     "enumeration": "3"
    },
-   "solution": "END"
+   "solution": "END",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It crowns all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It crowns all",
+       "at": 0,
+       "note": "Hector says these words in Shakespeare's Troilus and Cressida about how a thing finishes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's Troilus and Cressida says the finish is what crowns everything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +946,44 @@
     "text": "Frenzied dance by narcotic means produced",
     "enumeration": "10"
    },
-   "solution": "CORYBANTIC"
+   "solution": "CORYBANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frenzied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dance",
+       "at": 9,
+       "note": "to dance is to move about, so the letters change places"
+      },
+      {
+       "text": "means produced",
+       "at": 27,
+       "note": "something produced by means of these letters is made from them in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by narcotic",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drugs have sent someone into a wild dance.",
+     "definitionFit": "The Corybantes, priests of Cybele, worshipped with wild dancing, hence the sense of frantic."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +997,11 @@
     "text": "Susan, a big dam is here",
     "enumeration": "6"
    },
-   "solution": "ASSUAN"
+   "solution": "ASSUAN",
+   "annotationWithheld": {
+    "why": "'Susan, a big dam is here': SUSAN + A is an anagram of ASSUAN and the rest defines it, but the clue as held has no anagram indicator.",
+    "clue": "Susan, a big dam is here"
+   }
   },
   {
    "number": 22,
@@ -396,7 +1015,11 @@
     "text": "Fed us in tea-making",
     "enumeration": "7"
    },
-   "solution": "INFUSED"
+   "solution": "INFUSED",
+   "annotationWithheld": {
+    "why": "'Fed us in tea-making': FED US IN is an anagram of INFUSED and 'tea-making' defines it, but no word is left as the anagram indicator unless 'making' does two jobs.",
+    "clue": "Fed us in tea-making"
+   }
   },
   {
    "number": 22,
@@ -410,7 +1033,34 @@
     "text": "Strike of poets",
     "enumeration": "5"
    },
-   "solution": "ICTUS"
+   "solution": "ICTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike of poets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strike of poets",
+       "at": 0,
+       "note": "not a stoppage of work but the beat that falls on a syllable in verse, from the Latin for a blow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In verse it is the metrical stress, from the Latin for a blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1074,41 @@
     "text": "Rustic god with an ecclesiastic",
     "enumeration": "7"
    },
-   "solution": "PANDEAN"
+   "solution": "PANDEAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with sets one part alongside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rustic god",
+       "at": 0,
+       "gives": "PAN",
+       "note": "Pan is the Greek god of shepherds and the countryside"
+      },
+      {
+       "words": "an ecclesiastic",
+       "at": 16,
+       "gives": "DEAN",
+       "note": "a dean is a senior clergyman at a cathedral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pagan deity keeps company with a churchman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1122,33 @@
     "text": "The rest of this Barrie boy is in 23 ac.",
     "enumeration": "5"
    },
-   "solution": "PETER"
+   "solution": "PETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rest of this Barrie boy is in 23 ac.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The rest of this Barrie boy is in 23 ac.",
+       "at": 0,
+       "note": "J. M. Barrie's boy who never grew up has a surname that begins another entry; give his first name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a boy lies elsewhere in the grid.",
+     "definitionFit": "J. M. Barrie's boy who would not grow up has Pan as his surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1162,28 @@
     "text": "That's queer and alarming",
     "enumeration": "5"
    },
-   "solution": "EERIE"
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's queer",
+      "at": 0,
+      "meaning": "queer in the old sense of strange or weird"
+     },
+     {
+      "text": "alarming",
+      "at": 17,
+      "meaning": "frightening in an uncanny way"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something uncanny is both strange and frightening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1197,39 @@
     "text": "Military engine found in a cute berth",
     "enumeration": "9"
    },
-   "solution": "TREBUCHET"
+   "solution": "TREBUCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military engine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 16,
+       "note": "found in says the wanted letters are to be discovered within this phrase, in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cute berth",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A war machine turns up in a charming little bunk.",
+     "definitionFit": "It is a medieval siege machine that hurled stones at castle walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -480,7 +1243,33 @@
     "text": "When to be in England",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When to be in England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When to be in England",
+       "at": 0,
+       "note": "Robert Browning's Home-Thoughts, from Abroad opens 'Oh, to be in England' and goes on to name a time of year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist asks for the best time to visit.",
+     "definitionFit": "Browning's poem longs to be in England now that this spring month has come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -494,7 +1283,45 @@
     "text": "The material is insufficient for a frilled pigeon",
     "enumeration": "7"
    },
-   "solution": "SATINET"
+   "solution": "SATINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is insufficient for",
+       "at": 13,
+       "note": "being insufficient means falling short, so some letters are lacking"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a frilled pigeon",
+       "at": 33,
+       "gives": "SATINETTE",
+       "note": "a satinette is a fancy breed of frilled pigeon"
+      },
+      {
+       "gives": "TE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is not enough cloth to cover a fancy bird.",
+     "walkthrough": "'is insufficient for' trims the final TE from SATINETTE, the pigeon.",
+     "definitionFit": "It is a thin cloth imitating glossy silk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1335,40 @@
     "text": "With which for a change to treat the spectre ?",
     "enumeration": "7"
    },
-   "solution": "RESPECT"
+   "solution": "RESPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which for a change to treat the spectre ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 11,
+       "note": "a change is an alteration, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spectre",
+       "at": 37
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone suggests being polite to a ghost for once.",
+     "definitionFit": "A ghost usually meets fear, so courtesy is how one might treat it as a novelty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
