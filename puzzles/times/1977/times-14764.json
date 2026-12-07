@@ -22,8 +22,56 @@
   ]
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "MERIDIAN",
+   "1-down": "MEDLAR",
+   "2-down": "RACEHORSE",
+   "3-down": "DOWSERS",
+   "4-down": "ALICE",
+   "5-across": "LIONEL",
+   "6-down": "INNINGS",
+   "7-down": "NATAL",
+   "8-down": "LANDGIRL",
+   "9-down": "ATALANTA",
+   "10-across": "DICKWHITTINGTON",
+   "11-across": "ATHLETE",
+   "12-across": "LONGLEG",
+   "13-across": "PRESSMAN",
+   "14-down": "MONARCHS",
+   "15-across": "SWEAR",
+   "16-down": "EIDERDOWN",
+   "17-down": "PANTHERS",
+   "18-across": "ANENT",
+   "19-down": "TITBITS",
+   "20-across": "NEARSIDE",
+   "21-down": "SPONSOR",
+   "22-down": "INNERS",
+   "23-across": "TOASTER",
+   "24-down": "ANGEL",
+   "25-across": "SPORRAN",
+   "27-across": "SPLASH",
+   "28-across": "BEARINGS"
+  },
+  "looked": {
+   "25-down": {
+    "answer": "SHAPE",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ENGLISHMANSHOME",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,7 +85,59 @@
     "text": "Intend to consume free one at noon",
     "enumeration": "8"
    },
-   "solution": "MERIDIAN"
+   "solution": "MERIDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noon",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to consume",
+       "at": 7,
+       "note": "to consume is to swallow, so one part takes the rest inside itself"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Intend",
+       "at": 0,
+       "gives": "MEAN",
+       "note": "to intend is to mean"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "free",
+         "at": 18,
+         "gives": "RID",
+         "note": "to free someone of something is to rid them of it"
+        },
+        {
+         "words": "one",
+         "at": 23,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans to eat a complimentary lunch at midday.",
+     "definitionFit": "The sun crosses its highest point in the sky at midday, and the old word for that moment came from Latin 'midday'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 1,
@@ -51,7 +151,44 @@
     "text": "One of the fruits of interference, say?",
     "enumeration": "6"
    },
-   "solution": "MEDLAR"
+   "solution": "MEDLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the fruits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MEDLAR",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 35,
+       "note": "to say something is to speak it, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of interference",
+       "at": 18,
+       "gives": "MEDDLER",
+       "note": "a person given to interference is a meddler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking about one of the results of poking one's nose in.",
+     "walkthrough": "'fruits of interference' looks like one phrase meaning its results, but the fruits are literal.",
+     "definitionFit": "It is a small brown fruit, like an apple, eaten when it has begun to decay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fruits"
+    }
+   }
   },
   {
    "number": 2,
@@ -62,10 +199,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Corp's here in a new 25 dn for Ascot",
+    "text": "Cora's here in a new 25 dn for Ascot",
     "enumeration": "9"
    },
-   "solution": "RACEHORSE"
+   "solution": "RACEHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for Ascot",
+      "at": 27,
+      "note": "describes something meant to go to Ascot, the famous English course"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a new 25 dn",
+       "at": 12,
+       "note": "the answer at 25 down means form, so the letters take on a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cora's here",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cora has turned up looking different for a day at Ascot.",
+     "definitionFit": "Ascot is a famous English course where thoroughbreds run, so this animal is meant for it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +251,34 @@
     "text": "They hope they find you well",
     "enumeration": "7"
    },
-   "solution": "DOWSERS"
+   "solution": "DOWSERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hope they find you well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They hope they find you well",
+       "at": 0,
+       "note": "the letter-writer's polite greeting, but the well is a source of water to be found for you"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These people search for underground water with a forked twig, hoping to find you a well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +292,32 @@
     "text": "The balladist questioned her whereabouts",
     "enumeration": "5"
    },
-   "solution": "ALICE"
+   "solution": "ALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The balladist questioned her whereabouts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The balladist questioned her whereabouts",
+       "at": 0,
+       "note": "a Victorian parlour song asks a woman by name 'where art thou?'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the woman of the Victorian song whose title asks 'where art thou?'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +331,46 @@
     "text": "He might do us one ill turn…",
     "enumeration": "6"
    },
-   "solution": "LIONEL"
+   "solution": "LIONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might do us",
+       "at": 3,
+       "note": "the words may do this for us, suggesting a possible result of the rearranging"
+      },
+      {
+       "text": "turn",
+       "at": 23,
+       "note": "to turn things is to move them round, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one ill",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beware of him: he may well do us some harm.",
+     "definitionFit": "The pronoun stands for any man's forename, as with the footballer Messi."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +384,34 @@
     "text": "The last one out closes it",
     "enumeration": "7"
    },
-   "solution": "INNINGS"
+   "solution": "INNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last one out closes it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last one out closes it",
+       "at": 0,
+       "note": "it sounds like a door, but 'out' is dismissed at cricket: when the last batsman goes, the team's turn to bat ends"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cricket team's turn at batting ends when its last batsman is dismissed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,7 +425,41 @@
     "text": "Country place in the sun at all times",
     "enumeration": "5"
    },
-   "solution": "NATAL"
+   "solution": "NATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "being in something means lying within it, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sun at all times",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rural retreat where the weather is always fine.",
+     "walkthrough": "'place in the sun' wants to stay together, but 'in' starts the wordplay.",
+     "definitionFit": "It was once a separate colony in southern Africa, later a province of South Africa."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +479,34 @@
      }
     ]
    },
-   "solution": "LANDGIRL"
+   "solution": "LANDGIRL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did she have harrowing war-time experiences?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did she have harrowing war-time experiences?",
+       "at": 0,
+       "note": "'harrowing' sounds like distressing, but it is breaking up soil with a harrow: British women did farm work in the world wars"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She was a woman doing farm work in wartime Britain, so she might have pulled a harrow over fields."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "harrowing"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +520,34 @@
     "text": "Having picked up occasionally, she lost the race",
     "enumeration": "8"
    },
-   "solution": "ATALANTA"
+   "solution": "ATALANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having picked up occasionally, she lost the race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having picked up occasionally, she lost the race",
+       "at": 0,
+       "note": "'picked up' sounds like gaining speed, but this runner of Greek myth stopped to gather golden apples"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The swift huntress of Greek myth lost a race because she stopped to gather golden apples."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "picked"
+    }
+   }
   },
   {
    "number": 10,
@@ -189,7 +567,34 @@
      }
     ]
    },
-   "solution": "DICKWHITTINGTON"
+   "solution": "DICKWHITTINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but a cat-owner did a good one",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "but a cat-owner did a good one",
+       "at": 2,
+       "note": "'one' is the turn of the previous clue: in the English legend a poor boy with a cat heard London's bells tell him to turn again, and his turning back made his fortune"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The pantomime hero, famous for his cat, turned back at the sound of Bow Bells and became Lord Mayor of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 11,
@@ -200,10 +605,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "He should be fit for bis task, of course",
+    "text": "He should be fit for his task, of course",
     "enumeration": "7"
    },
-   "solution": "ATHLETE"
+   "solution": "ATHLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should be fit for his task, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should be fit for his task, of course",
+       "at": 0,
+       "note": "'fit' is physically trained and 'course' is a running track, not just part of 'naturally'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A competitor in track events must be in good physical condition to run the course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +655,34 @@
      }
     ]
    },
-   "solution": "LONGLEG"
+   "solution": "LONGLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to station Daddy at cricket?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to station Daddy at cricket?",
+       "at": 0,
+       "note": "'Daddy' begins the British nickname of the cranefly, and what follows it suggests a fielding position far out near the boundary"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a fielder's place near the boundary in cricket, and a daddy-long-legs is a gangling insect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Daddy"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +696,34 @@
     "text": "Reporter wielding an iron?",
     "enumeration": "8"
    },
-   "solution": "BRESSMAN"
+   "solution": "PRESSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reporter wielding an iron?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reporter wielding an iron?",
+       "at": 0,
+       "note": "a newspaper journalist's job title could equally describe someone who smooths clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A journalist works for the newspapers, and a worker with a hot iron flattens creases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +737,34 @@
     "text": "They're expected to \" work to rule \"",
     "enumeration": "8"
    },
-   "solution": "MONARCHS"
+   "solution": "MONARCHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're expected to \" work to rule \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're expected to \" work to rule \"",
+       "at": 0,
+       "note": "a British union go-slow, but here ruling a country is the work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kings and queens have ruling as their job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +778,32 @@
     "text": "Ghostly injunction to Hamlet",
     "enumeration": "5"
    },
-   "solution": "SWEAR"
+   "solution": "SWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghostly injunction to Hamlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ghostly injunction to Hamlet",
+       "at": 0,
+       "note": "in Shakespeare's play the dead king cries one word from under the stage, demanding an oath of secrecy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Ghost repeats this single command from below the stage, so that Hamlet's friends take an oath of silence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -276,10 +814,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cover for the night twist I wondered",
+    "text": "Cover for the night — new twist, I wondered",
     "enumeration": "9"
    },
-   "solution": "EIDERDOWN"
+   "solution": "EIDERDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover for the night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new twist",
+       "at": 22,
+       "note": "a twist bends things out of line, so the letters are put in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I wondered",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muses on a fresh idea for passing the night unnoticed.",
+     "definitionFit": "It is a quilt stuffed with soft feathers, spread over a sleeper in bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +865,53 @@
     "text": "They're beastly, putting her in trousers",
     "enumeration": "8"
    },
-   "solution": "PANTHERS"
+   "solution": "PANTHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're beastly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 17,
+       "note": "putting is placing, so one part is placed relative to another"
+      },
+      {
+       "text": "in",
+       "at": 29,
+       "note": "being in something means one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trousers",
+       "at": 32,
+       "gives": "PANTS",
+       "note": "trousers are pants, in American use"
+      },
+      {
+       "words": "her",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cruel people force a woman to wear trousers.",
+     "definitionFit": "These big cats are beasts in the literal sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,10 +922,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Concerning the start of an — entertainment",
+    "text": "Concerning the start of an entertainment",
     "enumeration": "5"
    },
-   "solution": "ANENT"
+   "solution": "ANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "the start of",
+       "at": 11,
+       "note": "only the opening letters of what follows are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an entertainment",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about how a show begins.",
+     "definitionFit": "An old preposition, still used in Scotland, meaning about or regarding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Concerning"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +972,34 @@
     "text": "Choice morsels, not necessarily for birds",
     "enumeration": "7"
    },
-   "solution": "TITBITS"
+   "solution": "TITBITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choice morsels, not necessarily for birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Choice morsels, not necessarily for birds",
+       "at": 0,
+       "note": "the word for tasty scraps opens with the name of a small garden bird, though anyone may eat them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are tasty little pieces of food, and a tit is a small garden bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "birds"
+    }
+   }
   },
   {
    "number": 20,
@@ -332,7 +1010,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Carmen's' left",
+    "text": "Carmen's left",
     "enumeration": "4,4",
     "separators": [
      {
@@ -341,7 +1019,34 @@
      }
     ]
    },
-   "solution": "NEARSIDE"
+   "solution": "NEARSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carmen's left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carmen's left",
+       "at": 0,
+       "note": "not Bizet's heroine but car men, drivers: in Britain, where they keep to the left, their left is next to the kerb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British motorists use this term for the kerb half of a vehicle, which is on their left."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Carmen's"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,10 +1057,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "An undertaker as godfather?",
+    "text": "An undertaker as a godfather?",
     "enumeration": "7"
    },
-   "solution": "SPONSOR"
+   "solution": "SPONSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An undertaker",
+      "at": 0,
+      "meaning": "not a funeral director but someone who undertakes, or pledges, to be responsible"
+     },
+     {
+      "text": "a godfather?",
+      "at": 17,
+      "meaning": "one who makes promises for a child at baptism"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is someone who undertakes responsibility for another, and a godparent does so for a child at baptism."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "undertaker"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1097,34 @@
     "text": "They just don't catch the eye, bovinely speaking",
     "enumeration": "6"
    },
-   "solution": "INNERS"
+   "solution": "INNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They just don't catch the eye, bovinely speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They just don't catch the eye, bovinely speaking",
+       "at": 0,
+       "note": "the bovine eye is the bull's-eye of a target, and these shots only just miss it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shots that hit the ring next to the bull's-eye have narrowly missed the centre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1138,34 @@
     "text": "Browning gives a clue to its function in the kitchen",
     "enumeration": "7"
    },
-   "solution": "TOASTER"
+   "solution": "TOASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Browning gives a clue to its function in the kitchen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Browning gives a clue to its function in the kitchen",
+       "at": 0,
+       "note": "not the poet: browning is what this appliance does to slices of bread"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The kitchen appliance turns bread brown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Browning"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1179,29 @@
     "text": "This cake's a heavenly one",
     "enumeration": "5"
    },
-   "solution": "ANGEL"
+   "solution": "ANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This cake",
+      "at": 0,
+      "meaning": "a kind of light sponge"
+     },
+     {
+      "text": "a heavenly one",
+      "at": 12,
+      "meaning": "a winged being that lives in heaven"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names a light sponge cake, and also a celestial being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heavenly"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,7 +1215,34 @@
     "text": "Bags singularly enough for one in a kilt",
     "enumeration": "7"
    },
-   "solution": "SPORRAN"
+   "solution": "SPORRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bags singularly enough for one in a kilt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bags singularly enough for one in a kilt",
+       "at": 0,
+       "note": "'bags' is British slang for trousers, which a kilted man does without; make it singular and he needs just one bag"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the single pouch a Highlander wears at the front of the kilt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bags"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,6 +1255,33 @@
    "clue": {
     "text": "Attic form of a Grecian urn",
     "enumeration": "5"
+   },
+   "solution": "SHAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attic form of a Grecian urn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Attic form of a Grecian urn",
+       "at": 0,
+       "note": "Keats's ode to the urn addresses it as 'O Attic ...', and the missing noun means form"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 'Ode on a Grecian Urn', Keats calls the vessel by this noun for outline, after the word 'Attic'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Attic"
+    }
    }
   },
   {
@@ -443,6 +1301,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENGLISHMANSHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a castle in Spain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a castle in Spain",
+       "at": 0,
+       "note": "a castle in Spain is a daydream; the proverb about a man's castle concerns another nation and a real dwelling"
+      }
+     ]
+    },
+    "spelling": "ENGLISHMAN'S HOME",
+    "explanation": {
+     "definitionFit": "The proverb says it is his castle, so this castle stands in a different country from Spain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "castle"
+    }
    }
   },
   {
@@ -457,7 +1343,34 @@
     "text": "It weakens one's spirits",
     "enumeration": "6"
    },
-   "solution": "SPLASH"
+   "solution": "SPLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It weakens one's spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It weakens one's spirits",
+       "at": 0,
+       "note": "the spirits are strong drink, not mood: this is the dash of soda that dilutes them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A small squirt of soda or water added to whisky makes it less strong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1384,29 @@
     "text": "Machine parts taken by a navigator",
     "enumeration": "8"
    },
-   "solution": "BEARINGS"
+   "solution": "BEARINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Machine parts",
+      "at": 0,
+      "meaning": "the components that support a turning shaft and cut friction"
+     },
+     {
+      "text": "taken by a navigator",
+      "at": 14,
+      "meaning": "compass directions read off to fix a ship's position"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They support moving shafts in machinery, and a navigator takes them by compass to find a position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   }
  ]
 }
