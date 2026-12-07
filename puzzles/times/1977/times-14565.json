@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "2-down": "NEWSAGENT",
    "3-down": "UPSET",
@@ -44,8 +44,28 @@
    "27-across": "PALMERS",
    "28-across": "TONNAGE",
    "1-down": "JACKTAR"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "REEFS",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "MASON",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SCRAP",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +79,61 @@
     "text": "Judge taking on old writer almost makes a bloomer",
     "enumeration": "7"
    },
-   "solution": "JONQUIL"
+   "solution": "JONQUIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Judge",
+       "at": 0,
+       "gives": "J"
+      },
+      {
+       "words": "on",
+       "at": 13
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 27,
+         "note": "almost means not quite the whole word, so its final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old writer",
+         "at": 16,
+         "gives": "QUILL",
+         "note": "a quill is a feather pen, an old tool for writing"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge who hires an ageing author very nearly makes a blunder.",
+     "walkthrough": "The 'old writer' is a pen, not a person, and 'almost' trims its last letter. A 'bloomer' here is something that blooms, not a blunder.",
+     "definitionFit": "A jonquil is a kind of narcissus, a flower, and so something that blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +153,60 @@
      }
     ]
    },
-   "solution": "JACKTAR"
+   "solution": "JACKTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vessel",
+       "at": 31,
+       "gives": "JAR",
+       "note": "a jar is a vessel, a container"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficult",
+         "at": 13,
+         "note": "difficult can mean awkward or unruly, so the letters will not stay in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tack",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman carries out a tricky manoeuvre under sail.",
+     "walkthrough": "'difficult' rearranges TACK as ACKT, set 'in' JAR. The 'vessel' is a container, not a ship.",
+     "definitionFit": "It is a traditional nickname for a seaman."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +220,50 @@
     "text": "He supplies daily intelligence on the Scottish factor",
     "enumeration": "9"
    },
-   "solution": "NEWSAGENT"
+   "solution": "NEWSAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He supplies daily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "in a down entry, on means one piece sits above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intelligence",
+       "at": 18,
+       "gives": "NEWS",
+       "note": "intelligence can mean news, information received"
+      },
+      {
+       "words": "the Scottish factor",
+       "at": 34,
+       "gives": "AGENT",
+       "note": "in Scotland a factor is a person who manages property for its owner, an agent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gives regular reports on Scotland's influence.",
+     "walkthrough": "'Daily' looks like an adjective for intelligence, but it ends the definition as a noun: a daily is a newspaper.",
+     "definitionFit": "The shopkeeper sells newspapers, which are called dailies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +277,42 @@
     "text": "Disturb order of words for its antonym",
     "enumeration": "5"
    },
-   "solution": "UPSET"
+   "solution": "UPSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disturb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "order of words",
+       "at": 8,
+       "note": "this refers to the sequence of words in a phrase, which needs to be switched"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its antonym",
+       "at": 27,
+       "gives": "SETUP",
+       "note": "the opposite of disturbing a thing is to set up, to put it in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to jumble a sentence to find an opposite.",
+     "walkthrough": "The antonym is SET UP; exchanging the order of its two words gives the opposite meaning.",
+     "definitionFit": "To trouble or unsettle someone, or to knock a thing out of place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +332,34 @@
      }
     ]
    },
-   "solution": "LIFEBLOOD"
+   "solution": "LIFEBLOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Julius Caesar's ultimate loss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Julius Caesar's ultimate loss",
+       "at": 0,
+       "note": "not a lost battle: think of what flowed from him when he was stabbed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman general is finally defeated.",
+     "definitionFit": "Stabbed to death by the conspirators, Caesar bled away what kept him alive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "loss"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,10 +370,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stone dead, bis foes",
+    "text": "Stone dead, his foes",
     "enumeration": "7"
    },
-   "solution": "PERSEUS"
+   "solution": "PERSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone dead, his foes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stone dead, his foes",
+       "at": 0,
+       "note": "read 'stone' literally: the enemies of this Greek hero died by being turned to rock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's enemies have all been well and truly killed.",
+     "definitionFit": "The Greek hero showed the severed head of Medusa to his enemies, and the sight petrified them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +415,42 @@
     "text": "Standard direction to grammar students",
     "enumeration": "5"
    },
-   "solution": "PARSE"
+   "solution": "PARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard direction to grammar students",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Standard",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par is the standard score for a golf hole"
+      },
+      {
+       "words": "direction",
+       "at": 9,
+       "gives": "SE",
+       "note": "SE is south-east, a compass direction"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Pupils learning a language are given a routine instruction.",
+     "walkthrough": "The first two words give the letters, and the whole clue describes the answer: a typical order in a grammar lesson.",
+     "definitionFit": "Pupils are told to do this to a sentence: analyse its words by part of speech and function."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -166,10 +461,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Phone about broken lutes ( in their repair?)",
+    "text": "Phone about broken lutes (---- in their repair?)",
     "enumeration": "9"
    },
-   "solution": "RESULTING"
+   "solution": "RESULTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in their repair?",
+      "at": 31,
+      "note": "the dash before these words is the gap that the entry fills"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Phone",
+       "at": 0,
+       "gives": "RING",
+       "note": "to ring someone is to phone them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 12,
+         "note": "broken means in pieces, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lutes",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should call a craftsman to have damaged instruments mended.",
+     "walkthrough": "'broken' makes ESULT of LUTES, with RING 'about' it. The definition is a gap: the answer fits the dash.",
+     "definitionFit": "The word completes the bracketed phrase, where the call leads to, or ends in, the mending."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +531,52 @@
     "text": "Exercise that Rex expects back in this",
     "enumeration": "5"
    },
-   "solution": "EXERT"
+   "solution": "EXERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exercise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 26,
+       "note": "back means in the opposite direction, so read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in this",
+         "at": 31,
+         "note": "in this says to look inside the words given"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that Rex expects",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king hopes to have some training returned.",
+     "definitionFit": "To bring force or influence to bear is to put it into use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rex"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +590,34 @@
     "text": "May there be no ---- of farewell\" (Tennyson)",
     "enumeration": "7"
    },
-   "solution": "SADNESS"
+   "solution": "SADNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May there be no ---- of farewell\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May there be no ---- of farewell\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation from the poem Crossing the Bar with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet hopes that parting will be free of something.",
+     "walkthrough": "The line is from Tennyson's 'Crossing the Bar', about facing death calmly; supply the missing word.",
+     "definitionFit": "Tennyson asks that there be no sorrow when he departs, and this is the word in his line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +631,44 @@
     "text": "Does it, say, intimidate yachting visitors?",
     "enumeration": "5"
    },
-   "solution": "COWES"
+   "solution": "COWES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it, say, intimidate yachting visitors?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COWES",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 9,
+       "note": "say means spoken, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intimidate",
+       "at": 14,
+       "gives": "COWS",
+       "note": "something that does intimidate a person cows them"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a place frightens the sailing crowd.",
+     "walkthrough": "'Does ... intimidate' is COWS, which 'say' turns into a place name of the same sound: the yachting resort on the Isle of Wight, off southern England.",
+     "definitionFit": "The Isle of Wight port is famous for its annual regatta, so it is where sailing visitors go."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +679,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Where master is involved in craze of living off die land",
+    "text": "Where master is involved in craze of living off the land",
     "enumeration": "4-5",
     "separators": [
      {
@@ -231,7 +688,59 @@
      }
     ]
    },
-   "solution": "FARMSTEAD"
+   "solution": "FARMSTEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where master is involved in craze of living off the land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "craze",
+       "at": 28,
+       "gives": "FAD",
+       "note": "a fad is a short-lived craze"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 16,
+         "note": "involved can mean tangled or complicated, so the letters get mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "master",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A householder has joined the fashion for self-sufficiency.",
+     "walkthrough": "'involved' rearranges MASTER as ARMSTE, and 'in' puts it inside FAD. The whole clue also describes the place.",
+     "definitionFit": "It is the house and buildings of an agricultural holding, where the owner lives by what the soil yields."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +754,56 @@
     "text": "Leads in The Rivals can be performed — easily managed",
     "enumeration": "9"
    },
-   "solution": "TRACTABLE"
+   "solution": "TRACTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easily managed",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Leads in",
+         "at": 0,
+         "note": "the leads are the ones in front, so take the opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 9
+        },
+        {
+         "words": "Rivals",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "can be performed",
+       "at": 20,
+       "gives": "ACTABLE",
+       "note": "a play that can be performed is actable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The main parts in Sheridan's comedy are not hard to play.",
+     "walkthrough": "The 'leads' look like star roles in Sheridan's play The Rivals, but 'Leads in' only picks initial letters.",
+     "definitionFit": "A docile or amenable person or animal is easy to handle or control."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Leads"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +817,40 @@
     "text": "Over a pint needed to get engineer tiddly",
     "enumeration": "5"
    },
-   "solution": "LITRE"
+   "solution": "LITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over a pint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tiddly",
+       "at": 35,
+       "gives": "LIT",
+       "note": "lit is slang for drunk, as tiddly is"
+      },
+      {
+       "words": "engineer",
+       "at": 26,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, the British army's engineering corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes more than one beer to make a technician tipsy.",
+     "definitionFit": "The metric measure holds about one and three-quarter British pints."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -272,6 +863,28 @@
    "clue": {
     "text": "Thus shortens sail — to avoid these dangers?",
     "enumeration": "5"
+   },
+   "solution": "REEFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thus shortens sail",
+      "at": 0,
+      "meaning": "takes in part of the canvas, as a crew does in a strong wind"
+     },
+     {
+      "text": "to avoid these dangers?",
+      "at": 21,
+      "meaning": "ridges of rock or coral near the surface, which a ship must steer clear of"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To reef is to reduce a sail by rolling or folding part of it; reefs are also underwater hazards to shipping."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -286,7 +899,45 @@
     "text": "Student hopes to get room changed",
     "enumeration": "9"
    },
-   "solution": "SOPHOMORE"
+   "solution": "SOPHOMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 26,
+       "note": "changed means altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hopes",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "room",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undergraduate would like different lodgings.",
+     "definitionFit": "In American universities this is someone in the second year of study."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +951,54 @@
     "text": "A girl's in love, madly, with new creations",
     "enumeration": "9"
    },
-   "solution": "ORIGINALS"
+   "solution": "ORIGINALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new creations",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 12,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "madly",
+         "at": 18,
+         "note": "madly means in a wild, disordered way, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A girl's in",
+         "at": 0,
+         "gives": "AGIRLSIN",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has fallen head over heels for the latest fashions.",
+     "walkthrough": "'in love' reads as a phrase but splits: IN joins the letters that 'madly' rearranges into RIGINALS, and 'love' is the O in front.",
+     "definitionFit": "Works made for the first time, not copied from anything, are fresh inventions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +1012,58 @@
     "text": "Five enter in water off 9, or in Queer Street",
     "enumeration": "9"
    },
-   "solution": "INSOLVENT"
+   "solution": "INSOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Queer Street",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 11,
+       "gives": "IN"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enter",
+         "at": 5,
+         "note": "enter means go inside, so one piece goes within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "water off 9",
+         "at": 14,
+         "gives": "SOLENT",
+         "note": "the Solent is the strait off the Isle of Wight port named at 9 across"
+        },
+        {
+         "words": "Five",
+         "at": 0,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people go for a swim, or find themselves in a seedy road.",
+     "walkthrough": "'Queer Street' is an old British expression for financial trouble, and 'enter' sends V into SOLENT.",
+     "definitionFit": "Being in Queer Street is an old British idiom for being in debt and unable to pay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -325,10 +1074,71 @@
    },
    "length": 9,
    "clue": {
-    "text": "A song about a cur tangled in a monkey -puzzle",
+    "text": "A song about a cur tangled in a monkey-puzzle",
     "enumeration": "9"
    },
-   "solution": "ARAUCARIA"
+   "solution": "ARAUCARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a monkey-puzzle",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean around, so what comes first surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "song",
+         "at": 2,
+         "gives": "ARIA",
+         "note": "an aria is a song in an opera"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangled",
+         "at": 19,
+         "note": "tangled means twisted together, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a cur",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sings of a mongrel caught in the branches of a tree.",
+     "walkthrough": "'tangled' rearranges A CUR as RAUC, and 'about' wraps A + ARIA round it.",
+     "definitionFit": "It is the botanical name of the spiky South American conifer with that nickname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +1152,33 @@
     "text": "Visited by Puck in twenty minutes ?",
     "enumeration": "9"
    },
-   "solution": "ANTIPODES"
+   "solution": "ANTIPODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visited by Puck in twenty minutes ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Visited by Puck in twenty minutes ?",
+       "at": 0,
+       "note": "Puck says he can circle the earth in forty minutes, so ask how far he would be at half time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In A Midsummer Night's Dream Puck promises to 'put a girdle round about the earth in forty minutes'; halfway through he would be on the far side of the globe.",
+     "definitionFit": "Halfway round the world from the start is the diametrically opposite place on the globe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -353,10 +1189,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "New part exchange arrange in Belgium",
+    "text": "New part exchange arrangement in Belgium",
     "enumeration": "7"
    },
-   "solution": "ANTWERP"
+   "solution": "ANTWERP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Belgium",
+      "at": 30,
+      "note": "a loose definition: a place to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exchange arrangement",
+       "at": 9,
+       "note": "letters exchange places to make another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New part",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Belgian dealers offer a fresh scheme for trading in old goods.",
+     "walkthrough": "'Part exchange' is the British term for trading in an old item, but the phrase splits: 'part' is fodder and 'exchange' belongs to the indicator.",
+     "definitionFit": "It is a major port city in Flanders, so it is found in that country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exchange"
+    }
+   }
   },
   {
    "number": 19,
@@ -369,6 +1241,42 @@
    "clue": {
     "text": "Grand to do nothing but mend broken windows",
     "enumeration": "5"
+   },
+   "solution": "GLAZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mend broken windows",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grand",
+       "at": 0,
+       "gives": "G",
+       "note": "G is the abbreviation for grand, a thousand pounds or dollars"
+      },
+      {
+       "words": "to do nothing",
+       "at": 6,
+       "gives": "LAZE",
+       "note": "to laze is to be idle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It would be splendid to spend all one's time repairing smashed panes.",
+     "walkthrough": "'nothing but' reads as 'only', but the phrase divides after 'nothing'.",
+     "definitionFit": "To fit panes of glass is how a smashed window gets repaired."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grand"
+    }
    }
   },
   {
@@ -380,8 +1288,67 @@
    },
    "length": 7,
    "clue": {
-    "text": "Maybe .see about film-cuts of the black-out",
+    "text": "Maybe see about film-cuts of the black-out",
     "enumeration": "7"
+   },
+   "solution": "ECLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the black-out",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean around, so one piece surrounds another"
+      },
+      {
+       "text": "cuts",
+       "at": 21,
+       "note": "what cuts something goes into it, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Maybe",
+         "at": 0,
+         "note": "maybe means possibly, so this is one possible order of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "film",
+       "at": 16,
+       "gives": "CLIP",
+       "note": "a clip is a short piece of film"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may look into edits made to footage of wartime darkness.",
+     "walkthrough": "'Maybe' makes ESE of SEE, which stands 'about' CLIP; equally, the film 'cuts' into it.",
+     "definitionFit": "When the moon hides the sun or the earth's shadow covers the moon, the light is cut off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "black-out"
+    }
    }
   },
   {
@@ -393,10 +1360,64 @@
    },
    "length": 5,
    "clue": {
-    "text": "Capital is in order in toy making",
+    "text": "Capital is in order in toy-making",
     "enumeration": "5"
    },
-   "solution": "TOKYO"
+   "solution": "TOKYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "pick": 2,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "making",
+         "at": 27,
+         "note": "making suggests constructing something from the letters supplied, so they are put together anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toy",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "in order",
+       "at": 11,
+       "gives": "OK",
+       "note": "something in order is OK, all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money is well arranged in the business of producing playthings.",
+     "walkthrough": "'making' turns TOY into TYO, and the second 'in' sets OK inside it. 'Capital' looks like investment but is a city.",
+     "definitionFit": "It is the city where Japan has its government."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1431,58 @@
     "text": "Put up bird outside a native village",
     "enumeration": "5"
    },
-   "solution": "KRAAL"
+   "solution": "KRAAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "native village",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 12,
+       "note": "outside means one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Put up",
+         "at": 0,
+         "note": "in a down entry, put up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bird",
+         "at": 7,
+         "gives": "LARK",
+         "note": "a lark is a songbird"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mounts a bird beyond the edge of a tribal settlement.",
+     "walkthrough": "'Put up' turns LARK into KRAL, which goes 'outside' A.",
+     "definitionFit": "In South Africa it is a traditional settlement of huts, often within a fence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -421,8 +1493,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "I came unstuck in voting that's .controversial",
+    "text": "I came unstuck in voting that's controversial",
     "enumeration": "9"
+   },
+   "solution": "POLEMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "controversial",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "voting",
+       "at": 18,
+       "gives": "POLL",
+       "note": "a poll is a vote, or the process of voting"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unstuck",
+         "at": 7,
+         "note": "unstuck means come apart, so the letters are loosened and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I came",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate failed badly in a disputed election.",
+     "walkthrough": "'came unstuck' is an idiom for failing, but only 'unstuck' signals: it rearranges I CAME as EMICA, which goes 'in' POLL.",
+     "definitionFit": "Such writing or speech attacks an opinion and provokes argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unstuck"
+    }
    }
   },
   {
@@ -437,7 +1563,34 @@
     "text": "The Hamlet thing being one of them",
     "enumeration": "5"
    },
-   "solution": "PLAYS"
+   "solution": "PLAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Hamlet thing being one of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Hamlet thing being one of them",
+       "at": 0,
+       "note": "Hamlet says what 'the thing' is for catching the king's conscience, and Hamlet is itself one of this kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hamlet plans to have a drama staged: 'the play's the thing wherein I'll catch the conscience of the king'.",
+     "definitionFit": "Hamlet is one of Shakespeare's stage works, and Hamlet's own 'thing' is a drama performed at court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thing"
+    }
+   }
   },
   {
    "number": 24,
@@ -450,6 +1603,31 @@
    "clue": {
     "text": "Novelist, crafty type",
     "enumeration": "5"
+   },
+   "solution": "MASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novelist",
+      "at": 0,
+      "meaning": "A. E. W., the British author of The Four Feathers"
+     },
+     {
+      "text": "crafty type",
+      "at": 10,
+      "meaning": "a member of the Craft, the secret brotherhood of lodges and handshakes, or a worker in the craft of stone"
+     }
+    ],
+    "explanation": {
+     "surface": "A fiction writer is a sly character.",
+     "definitionFit": "A. E. W. Mason wrote The Four Feathers; a Freemason belongs to the brotherhood known as the Craft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crafty"
+    }
    }
   },
   {
@@ -464,7 +1642,54 @@
     "text": "Put back flag, make speech and vanish",
     "enumeration": "9"
    },
-   "solution": "EVAPORATE"
+   "solution": "EVAPORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vanish",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Put back",
+         "at": 0,
+         "note": "put back means set the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flag",
+         "at": 9,
+         "gives": "PAVE",
+         "note": "to flag a path is to pave it with flagstones"
+        }
+       ]
+      },
+      {
+       "words": "make speech",
+       "at": 15,
+       "gives": "ORATE",
+       "note": "to orate is to deliver a speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns a banner, says a few words and disappears.",
+     "walkthrough": "'Flag' is not a banner but a verb, to lay with flagstones; 'Put back' turns PAVE into EVAP.",
+     "definitionFit": "Hopes or liquids that turn to vapour disappear into thin air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 26,
@@ -477,6 +1702,28 @@
    "clue": {
     "text": "A bit of a fight",
     "enumeration": "5"
+   },
+   "solution": "SCRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit",
+      "at": 0,
+      "meaning": "a small piece or fragment, as of paper"
+     },
+     {
+      "text": "a fight",
+      "at": 9,
+      "meaning": "a brawl or scuffle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word means a small fragment, and also an informal word for a brawl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -491,7 +1738,30 @@
     "text": "Card-sharpers returning from the Holy Land?",
     "enumeration": "7"
    },
-   "solution": "PALMERS"
+   "solution": "PALMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card-sharpers",
+      "at": 0,
+      "meaning": "cheats who conceal cards in the hand"
+     },
+     {
+      "text": "returning from the Holy Land?",
+      "at": 14,
+      "meaning": "pilgrims coming home from Palestine, who carried a leaf as a sign of the journey; the phrase describes them"
+     }
+    ],
+    "explanation": {
+     "surface": "Cheats at cards are on their way home from Palestine.",
+     "definitionFit": "Cheats palm cards, hiding them in the hand; medieval palmers were pilgrims back from the Holy Land with a palm leaf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,7 +1775,40 @@
     "text": "No agent misrepresented cargo capacity",
     "enumeration": "7"
    },
-   "solution": "TONNAGE"
+   "solution": "TONNAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cargo capacity",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misrepresented",
+       "at": 9,
+       "note": "misrepresented means shown wrongly, so the letters appear in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No agent",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not one shipping representative lied about how much a vessel can carry.",
+     "definitionFit": "It is the measure of how much freight a ship can carry."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
