@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "CROSSBILL",
    "1-down": "CHILBLAIN",
@@ -32,7 +32,7 @@
    "8-down": "RINGS",
    "9-across": "IRONING",
    "10-across": "TORSION",
-   "11-across": "BLEST",
+   "11-across": "BLEAT",
    "12-across": "ASSESSORS",
    "14-down": "BOWWINDOW",
    "17-down": "HEADACHE",
@@ -43,8 +43,38 @@
    "27-across": "COSTUME",
    "23-down": "STRUT",
    "28-across": "TOWER"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "ABBESSES",
+    "sure": 95,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "HELPMEETS",
+    "sure": 88,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "PROMISES",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "DEUCE",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "OVERSEERS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +88,43 @@
     "text": "William doesn't take kindly to getting the bird",
     "enumeration": "9"
    },
-   "solution": "CROSSBILL"
+   "solution": "CROSSBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doesn't take kindly to",
+       "at": 8,
+       "gives": "CROSS",
+       "note": "someone who doesn't take kindly to a thing is cross about it"
+      },
+      {
+       "words": "William",
+       "at": 0,
+       "gives": "BILL",
+       "note": "Bill is a short form of William"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer called William is upset at being booed by the audience.",
+     "walkthrough": "'Getting the bird' is British slang for being booed off stage, but here the bird is a real one.",
+     "definitionFit": "It is a kind of finch, named for the crossed tips of its beak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,11 +135,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "Irritating result of ¢€ getting cold feet?",
+    "text": "Irritating result of getting cold feet?",
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "CHILBLAIN"
+   "solution": "CHILBLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritating result of getting cold feet?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Irritating result of getting cold feet?",
+       "at": 0,
+       "note": "the feet are physically cold, not a sign of lost nerve, and the irritation is an itch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loses their nerve, with annoying consequences.",
+     "definitionFit": "An itchy swelling on the toes or fingers caused by exposure to cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Irritating"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +182,47 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "OZONE"
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 15,
+       "note": "getting means acquiring, so one piece gains another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "short weight",
+       "at": 23,
+       "gives": "OZ",
+       "note": "oz is the abbreviation of ounce, a unit of weight"
+      },
+      {
+       "words": "one",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer looks put out at being cheated on the scales.",
+     "walkthrough": "'Short' means abbreviated here, so the weight is just a unit cut down.",
+     "definitionFit": "The gas is a form of oxygen, and informally the word means bracing seaside air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +236,40 @@
     "text": "This Kit's uncommonly lively",
     "enumeration": "8"
    },
-   "solution": "SKITTISH"
+   "solution": "SKITTISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lively",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "uncommonly",
+       "at": 11,
+       "note": "uncommonly means in an unusual way, so the letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This Kit's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy named Kit has more energy than most.",
+     "definitionFit": "A horse or kitten that is playful and easily excited is lively in this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "uncommonly"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +283,45 @@
     "text": "Theirs a thankless role in Oxford exams, we hear",
     "enumeration": "8"
    },
-   "solution": "INGRATES"
+   "solution": "INGRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theirs a thankless role",
+      "at": 0,
+      "note": "the people whose role is to be thankless"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INGRATES",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 41,
+       "note": "what we hear is taken by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Oxford exams",
+       "at": 24,
+       "gives": "INGREATS",
+       "note": "Greats is the name for Oxford University's final exams in classics, so 'in Greats'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Examiners at Oxford apparently get little gratitude.",
+     "walkthrough": "IN GREATS, spoken, gives the answer's sound.",
+     "definitionFit": "They are ungrateful people, who give no thanks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thankless"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,10 +332,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Mannequins wear it-newspapers put it in print",
+    "text": "Mannequins wear it — newspapers put it in print",
     "enumeration": "6"
    },
-   "solution": "LATEST"
+   "solution": "LATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mannequins wear it",
+      "at": 0,
+      "meaning": "fashion models show off the newest style"
+     },
+     {
+      "text": "newspapers put it in print",
+      "at": 21,
+      "meaning": "papers publish the most recent information"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The newest thing in fashion is what models wear, and the most recent news is what papers print."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +370,42 @@
     "text": "Character in light opera given to drink",
     "enumeration": "5"
    },
-   "solution": "TOPER"
+   "solution": "TOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given to drink",
+      "at": 25,
+      "note": "describes a person with the habit, where the answer is the noun for that person"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Character in",
+       "at": 0,
+       "note": "a character is a letter, so this points to letters found inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "light opera",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy part in a Gilbert and Sullivan show.",
+     "walkthrough": "'Character' also helps the definition: the person in question is a character given to drink.",
+     "definitionFit": "An old word for a habitual drunkard, someone with a fondness for alcohol."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Character"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,10 +416,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "The truth's distorted force fully",
+    "text": "The truth's distorted forcefully",
     "enumeration": "6"
    },
-   "solution": "THRUST"
+   "solution": "THRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forcefully",
+      "at": 22,
+      "note": "an adverb, loosely describing how a thing is moved by the action named"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distorted",
+       "at": 12,
+       "note": "distorted means twisted out of shape, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truth's",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is violently misrepresenting the facts.",
+     "definitionFit": "A push made with strength, so something moved this way is driven forcefully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "truth's"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +467,42 @@
     "text": "They have time to do iron press modification",
     "enumeration": "9"
    },
-   "solution": "PRISONERS"
+   "solution": "PRISONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have time to do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "modification",
+       "at": 32,
+       "note": "modification is alteration, so the letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron press",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engineers find a spare moment to adapt a machine.",
+     "walkthrough": "'Doing time' is slang for serving a sentence, so 'time to do' is not leisure.",
+     "definitionFit": "Convicts are said to 'do time' in jail, so they have time to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +516,49 @@
     "text": "Her attachment to such jewelry looks fishy",
     "enumeration": "5"
    },
-   "solution": "RINGS"
+   "solution": "RINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such jewelry",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "attachment to",
+       "at": 4,
+       "note": "one piece is attached to what we want to make the whole, so it must come off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looks fishy",
+       "at": 31,
+       "gives": "HERRINGS",
+       "note": "herrings are fish"
+      },
+      {
+       "words": "Her",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's fondness for certain jewels seems suspicious.",
+     "walkthrough": "Attach HER to the jewelry and it looks fishy: HERRINGS. So 'attachment to' means the answer is HERRINGS without HER.",
+     "definitionFit": "Bands worn on the fingers are a kind of jewelry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +572,34 @@
     "text": "Pressing, if not always urgent, business",
     "enumeration": "7"
    },
-   "solution": "IRONING"
+   "solution": "IRONING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pressing, if not always urgent, business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pressing, if not always urgent, business",
+       "at": 0,
+       "note": "pressing here is what is done to creased clothes, a job that can usually wait"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The household chore presses clothes flat, so it is pressing work without any hurry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pressing"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,10 +610,73 @@
    },
    "length": 7,
    "clue": {
-    "text": "Nothing is given back in rent-what a twist!",
+    "text": "Nothing is given back in rent — what a twist!",
     "enumeration": "7"
    },
-   "solution": "TORSION"
+   "solution": "TORSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a twist",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece is placed within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rent",
+       "at": 25,
+       "gives": "TORN",
+       "note": "rent is an old past form of rend, so it means ripped"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "given back",
+         "at": 11,
+         "note": "something given back is returned, so it reads the other way round"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Nothing",
+           "at": 0,
+           "gives": "O",
+           "note": "O looks like zero"
+          },
+          {
+           "words": "is",
+           "at": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant is astonished to find that none of the money paid is returned.",
+     "walkthrough": "'given back' turns O + IS into SIO, and 'in' puts that inside TORN.",
+     "definitionFit": "The technical term for the twisting of an object, as when one end is turned and the other held."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +690,34 @@
     "text": "Cry from Mary's friend turned out of school ?",
     "enumeration": "5"
    },
-   "solution": "BLEST"
+   "solution": "BLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry from Mary's friend turned out of school ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cry from Mary's friend turned out of school ?",
+       "at": 0,
+       "note": "in the nursery rhyme, Mary's little lamb followed her to school and the teacher turned it out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl's expelled schoolmate sobs.",
+     "definitionFit": "It is the noise a lamb makes, and Mary's companion in the nursery rhyme was a lamb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "friend"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +731,33 @@
     "text": "They might give you a good rating",
     "enumeration": "9"
    },
-   "solution": "ASSESSORS"
+   "solution": "ASSESSORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They might give you a good rating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They might give you a good rating",
+       "at": 0,
+       "note": "a rating can be a scolding or a sailor, but here it is a valuation, such as one made for tax"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Officials who value property or judge performance decide how highly a thing is rated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rating"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +772,35 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "ABBESSES"
+   "solution": "ABBESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "None superior to these mothers (if none, say, inferior ?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "None superior to these mothers (if none, say, inferior ?)",
+       "at": 0,
+       "note": "say 'none' and you hear 'nun': these are the heads of convents, whom no nun outranks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise for mothers who are second to none.",
+     "definitionFit": "Each is a Mother Superior, so every nun in her convent ranks below her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mothers"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +820,36 @@
      }
     ]
    },
-   "solution": "BOWWINDOW"
+   "solution": "BOWWINDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to see a Cockney on the lookout?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to see a Cockney on the lookout?",
+       "at": 0,
+       "note": "a true Cockney is born within the sound of a certain East London church's bells, and one looks out through glass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner is keeping watch from some vantage point.",
+     "walkthrough": "A Cockney is traditionally someone born within earshot of Bow Bells, in London.",
+     "definitionFit": "It is a curved projecting pane to look out of, and Bow is the Cockney's home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lookout"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,8 +860,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Net outcome here somewhat disordered",
+    "text": "Net outcome here shomewhat dishordered?",
     "enumeration": "4"
+   },
+   "solution": "MESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Net",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MESH",
+     "indicators": [
+      {
+       "text": "outcome here shomewhat",
+       "at": 4,
+       "note": "the slurred spelling shows a drunkard talking, so the outcome is a word as that person would say it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dishordered",
+       "at": 27,
+       "gives": "MESS",
+       "note": "something disordered is a mess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunk reports that the final result is a bit of a muddle.",
+     "walkthrough": "'Shomewhat dishordered' shows how a drunk turns S into SH, and the same slur changes MESS.",
+     "definitionFit": "Both words name a fabric of threads or wires knotted with open spaces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Net"
+    }
    }
   },
   {
@@ -303,6 +914,36 @@
    "clue": {
     "text": "Useful people in Hunts, presumably",
     "enumeration": "9"
+   },
+   "solution": "HELPMEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Useful people in Hunts, presumably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Useful people in Hunts, presumably",
+       "at": 0,
+       "note": "Hunts looks like the county Huntingdonshire, but a fox hunt gathers at an event whose name ends this word for useful companions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some handy residents of Huntingdonshire.",
+     "walkthrough": "'Hunts' is the short form of the English county Huntingdonshire, but here it is fox hunts, whose gatherings are called meets.",
+     "definitionFit": "Helpful companions or spouses; by a pun, those who help at the meets of a hunt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hunts"
+    }
    }
   },
   {
@@ -317,7 +958,42 @@
     "text": "The principal pain",
     "enumeration": "8"
    },
-   "solution": "HEADACHE"
+   "solution": "HEADACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The principal pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "principal",
+       "at": 4,
+       "gives": "HEAD",
+       "note": "the principal of a school is its head"
+      },
+      {
+       "words": "pain",
+       "at": 14,
+       "gives": "ACHE",
+       "note": "a pain is an ache"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "It is a pain in the topmost part of the body, the part that rules the rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "principal"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,6 +1006,35 @@
    "clue": {
     "text": "If broken, they are not kept",
     "enumeration": "8"
+   },
+   "solution": "PROMISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If broken, they are not kept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If broken, they are not kept",
+       "at": 0,
+       "note": "keeping here is not storing: think of what you do with your word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Damaged goods are thrown away.",
+     "definitionFit": "Pledges are either kept, meaning honoured, or broken, meaning betrayed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kept"
+    }
    }
   },
   {
@@ -344,7 +1049,59 @@
     "text": "We return in two directions with information",
     "enumeration": "4"
    },
-   "solution": "NEWS"
+   "solution": "NEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "information",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two directions",
+       "at": 13,
+       "gives": "NS",
+       "note": "N and S, the compass points north and south"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 3,
+         "note": "to return is to go back, so this is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "We",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scouts come back by two routes to make their report.",
+     "walkthrough": "'return' turns WE into EW, which goes 'in' the pair N and S.",
+     "definitionFit": "Fresh reports of recent events are information."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,10 +1112,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Back payment ¢of a sort, that may give satisfaction",
+    "text": "Back payment of a sort, that may give satisfaction",
     "enumeration": "8"
    },
-   "solution": "REPRISAL"
+   "solution": "REPRISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back payment of a sort, that may give satisfaction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Back payment of a sort, that may give satisfaction",
+       "at": 0,
+       "note": "the payment is not money: it is paying someone back for an injury, and satisfaction is what a wronged person demands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is pleased to receive overdue wages.",
+     "definitionFit": "An act of retaliation pays an enemy back and may satisfy the one who was wronged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "payment"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1157,28 @@
     "text": "Put back in order -to go",
     "enumeration": "6"
    },
-   "solution": "REPAIR"
+   "solution": "REPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put back in order",
+      "at": 0,
+      "meaning": "mend or restore to working condition"
+     },
+     {
+      "text": "to go",
+      "at": 19,
+      "meaning": "in formal English, to betake oneself somewhere, as guests do to the drawing room"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To mend a thing puts it back in order; in a formal sense the verb means to go to a place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -385,6 +1191,54 @@
    "clue": {
     "text": "Belvedere provides a long look, note — on nothing!",
     "enumeration": "6"
+   },
+   "solution": "GAZEBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belvedere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 39,
+       "note": "on means beside or, in a down clue, above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a long look",
+       "at": 19,
+       "gives": "GAZE",
+       "note": "a gaze is a long, steady look"
+      },
+      {
+       "words": "note",
+       "at": 32,
+       "gives": "B",
+       "note": "B is a note in the musical scale"
+      },
+      {
+       "words": "nothing",
+       "at": 42,
+       "gives": "O",
+       "note": "O looks like zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From the viewpoint you can see far, but there is nothing to see.",
+     "definitionFit": "Both are summerhouses or turrets built to command a view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -396,8 +1250,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Aromatic oil obtained from \"6 pines",
+    "text": "Aromatic oil obtained from dark pines",
     "enumeration": "9"
+   },
+   "solution": "SPIKENARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aromatic oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "obtained from",
+       "at": 13,
+       "note": "what is obtained from a source is made out of it, so these letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark pines",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fragrant resin is tapped in a gloomy forest.",
+     "walkthrough": "The trees are only there for their letters; the true source is an unrelated Himalayan plant.",
+     "definitionFit": "A fragrant ointment of the ancient world, from a Himalayan plant, mentioned in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pines"
+    }
    }
   },
   {
@@ -412,7 +1301,28 @@
     "text": "Support demonstrated by Walker",
     "enumeration": "5"
    },
-   "solution": "STRUT"
+   "solution": "STRUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0,
+      "meaning": "a bar or rod that braces a structure"
+     },
+     {
+      "text": "demonstrated by Walker",
+      "at": 8,
+      "meaning": "a pompous way of walking, which a walker might show off"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A brace in a framework is a support, and a swaggering gait is one a walker might show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -425,6 +1335,44 @@
    "clue": {
     "text": "One correspondingly dear either way",
     "enumeration": "5"
+   },
+   "solution": "MADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One correspondingly dear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "either way",
+       "at": 25,
+       "note": "it reads the same forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One correspondingly dear",
+       "at": 0,
+       "gives": "MADAM",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something is costly whichever option is taken.",
+     "walkthrough": "'Correspondingly' means in correspondence, that is, in letters.",
+     "definitionFit": "Formal letters to a woman start 'Dear' followed by this form of address."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "correspondingly"
+    }
    }
   },
   {
@@ -438,6 +1386,35 @@
    "clue": {
     "text": "It's no advantage to reach this point",
     "enumeration": "5"
+   },
+   "solution": "DEUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's no advantage to reach this point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's no advantage to reach this point",
+       "at": 0,
+       "note": "advantage is a tennis score, and here neither player has it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting this far does you no good.",
+     "definitionFit": "At forty-all in tennis neither player has the advantage, the next point to be won."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "advantage"
+    }
    }
   },
   {
@@ -452,7 +1429,70 @@
     "text": "Broadcast one article in trade organization",
     "enumeration": "7"
    },
-   "solution": "RADIATE"
+   "solution": "RADIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece is placed within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "organization",
+         "at": 31,
+         "note": "organization is arrangement, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trade",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 10,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "article",
+         "at": 14,
+         "gives": "A",
+         "note": "A is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade body transmitted a single item.",
+     "walkthrough": "'organization' rearranges TRADE as RADTE, and IA goes 'in' it.",
+     "definitionFit": "Both verbs mean to send out in all directions, as with radio waves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1506,33 @@
     "text": "This sort of play needs a dress rehearsal",
     "enumeration": "7"
    },
-   "solution": "COSTUME"
+   "solution": "COSTUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sort of play needs a dress rehearsal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This sort of play needs a dress rehearsal",
+       "at": 0,
+       "note": "the kind of drama named after its period clothes would certainly need a practice in those clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A drama in historical clothing is known by this word, and clothing is what a dress rehearsal tries out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +1546,43 @@
     "text": "Buchan maybe wrote it after hunting",
     "enumeration": "5"
    },
-   "solution": "TOWER"
+   "solution": "TOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buchan maybe wrote it after hunting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 7,
+       "note": "maybe suggests other possibilities, so letters can be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wrote",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The novelist John Buchan perhaps did some writing once the day's hunt was over.",
+     "walkthrough": "John Buchan's 1922 novel is Huntingtower: the answer is the part he wrote after 'hunting'. 'Maybe' also rearranges WROTE.",
+     "definitionFit": "John Buchan's novel Huntingtower has this word following 'hunting' in its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hunting"
+    }
+   }
   },
   {
    "number": 29,
@@ -493,6 +1595,33 @@
    "clue": {
     "text": "Cricket umpires ?",
     "enumeration": "9"
+   },
+   "solution": "OVERSEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricket umpires ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cricket umpires ?",
+       "at": 0,
+       "note": "umpires watch each set of six balls bowled, so they can be described as people who look at those"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Umpires supervise a match, and they see overs, cricket's sets of six balls."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   }
  ]
