@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "DEATHMASKS",
    "2-down": "EMERGE",
@@ -45,8 +45,18 @@
    "25-across": "ANACREON",
    "26-across": "NEEDLE",
    "27-across": "STEAKHOUSE"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "WIDOWS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +76,35 @@
      }
     ]
    },
-   "solution": "DEATHMASKS"
+   "solution": "DEATHMASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Casts used to making feature-recordings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Casts used to making feature-recordings",
+       "at": 0,
+       "note": "not actors making full-length films: these casts are plaster moulds, and the features recorded are those of a face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Experienced groups of actors are at work on full-length films.",
+     "definitionFit": "A plaster mould taken from the face of someone who has died keeps a record of their features."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Casts"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,7 +118,53 @@
     "text": "Issue, for example, Corps raised",
     "enumeration": "6"
    },
-   "solution": "EMERGE"
+   "solution": "EMERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 26,
+       "note": "in a down clue, raised means lifted so that letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 7,
+         "gives": "EG"
+        },
+        {
+         "words": "Corps",
+         "at": 20,
+         "gives": "REME",
+         "note": "REME is the Royal Electrical and Mechanical Engineers, a corps of the British Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One matter that came up was the army corps, for instance.",
+     "walkthrough": "'Issue' is a verb here, not a topic. 'Raised' turns EG and REME (a British Army corps of engineers) upwards as one run.",
+     "definitionFit": "Both are verbs for coming out into view, as water does from a spring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Issue"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,10 +175,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Figure is not great when .broken down",
+    "text": "Figure is not great when broken down",
     "enumeration": "8"
    },
-   "solution": "TETRAGON"
+   "solution": "TETRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when broken down",
+       "at": 20,
+       "note": "something broken down falls into bits, which can be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not great",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once analysed in detail, the number turns out to be unimpressive.",
+     "definitionFit": "It is a geometrical shape with four angles and four sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +232,42 @@
      }
     ]
    },
-   "solution": "MOUNTGUARD"
+   "solution": "MOUNTGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go on watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "favourite",
+       "at": 15,
+       "gives": "MOUNT",
+       "note": "the favourite in a race is a horse, and so a rider's mount"
+      },
+      {
+       "words": "protector",
+       "at": 25,
+       "gives": "GUARD",
+       "note": "one who protects is a guard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a turn on duty as the bodyguard people like best.",
+     "walkthrough": "'Favourite' is the horse tipped to win, hence a mount.",
+     "definitionFit": "Both mean to start duty as a sentry."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +281,35 @@
     "text": "It brings bloodshed to an end",
     "enumeration": "7"
    },
-   "solution": "STYPTIC"
+   "solution": "STYPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It brings bloodshed to an end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It brings bloodshed to an end",
+       "at": 0,
+       "note": "not a peace treaty: the bloodshed is literal, from a small cut, as when shaving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A truce finally stops the slaughter.",
+     "definitionFit": "It is a substance dabbed on a wound to stop bleeding, often in pencil form for shaving nicks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloodshed"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +323,31 @@
     "text": "Slough the place for garden tools?",
     "enumeration": "4"
    },
-   "solution": "SHED"
+   "solution": "SHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slough",
+      "at": 0,
+      "meaning": "to cast off, as a snake does its skin"
+     },
+     {
+      "text": "the place for garden tools",
+      "at": 7,
+      "meaning": "a small outbuilding where spades and forks are kept"
+     }
+    ],
+    "explanation": {
+     "surface": "The town of Slough is recommended for buying spades and rakes.",
+     "definitionFit": "To slough skin is to cast it off, and a garden outbuilding is where spades and forks are kept."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Slough"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +361,35 @@
     "text": "A cosmetic-not a sealant for Trappists",
     "enumeration": "8"
    },
-   "solution": "LIPSTICK"
+   "solution": "LIPSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cosmetic-not a sealant for Trappists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cosmetic-not a sealant for Trappists",
+       "at": 0,
+       "note": "Trappist monks keep silent, so the make-up's name could suggest a glue for keeping their mouths shut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains that a beauty product is not meant for gluing monks.",
+     "definitionFit": "It is make-up for the mouth; taken literally, its name sounds like something to hold silent monks' mouths shut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sealant"
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +403,30 @@
     "text": "Old men may be full of spirit",
     "enumeration": "10"
    },
-   "solution": "GREYBEARDS"
+   "solution": "GREYBEARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old men",
+      "at": 0,
+      "meaning": "elderly males, named from their whiskers"
+     },
+     {
+      "text": "may be full of spirit",
+      "at": 8,
+      "meaning": "large stoneware jugs, decorated with a bearded face, that hold liquor"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word describes elderly men by their whiskers, and it is also a name for big stoneware jugs used for liquor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +440,34 @@
     "text": "More like Charlemagne's Roman Empire than Nero's?",
     "enumeration": "6"
    },
-   "solution": "HOLIER"
+   "solution": "HOLIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More like Charlemagne's Roman Empire than Nero's?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More like Charlemagne's Roman Empire than Nero's?",
+       "at": 0,
+       "note": "Charlemagne's realm is known by a pious adjective in front of 'Roman Empire', one that pagan Nero's never had; 'more' asks for the comparative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historian compares Charlemagne's realm with the one Nero ruled.",
+     "definitionFit": "Charlemagne was the first Holy Roman Emperor, so his empire had the more sacred title of the two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +481,48 @@
     "text": "About a hundred years producing this plant",
     "enumeration": "8"
    },
-   "solution": "CENTAURY"
+   "solution": "CENTAURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this plant",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about can mean around, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hundred years",
+       "at": 8,
+       "gives": "CENTURY",
+       "note": "a hundred years make a century"
+      },
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant takes roughly a hundred years to be produced.",
+     "walkthrough": "'About' looks like 'roughly', but it puts one piece around the single letter that follows it.",
+     "definitionFit": "It is a pink-flowered herb of the gentian family, once used in medicine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +536,43 @@
     "text": "Silk taken from Kate's home — what sauce!",
     "enumeration": "8"
    },
-   "solution": "PADUASOY"
+   "solution": "PADUASOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kate's home",
+       "at": 16,
+       "gives": "PADUA",
+       "note": "Kate, in Shakespeare's The Taming of the Shrew, lives in the Italian city of Padua"
+      },
+      {
+       "words": "what sauce",
+       "at": 30,
+       "gives": "SOY",
+       "note": "asks which sauce: soy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has had the cheek to steal silk from Kate's house.",
+     "walkthrough": "'What sauce!' sounds like outrage at someone's cheek, but it asks for a kind of sauce.",
+     "definitionFit": "It is a strong, corded fabric woven from silkworm thread, popular in the 18th century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sauce"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,10 +583,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Titanic finale for a =om-poser",
+    "text": "Titanic finale for a composer",
     "enumeration": "4"
    },
-   "solution": "BERG"
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Titanic finale",
+      "at": 0,
+      "meaning": "the floating mass of ice that ended the liner's voyage in 1912"
+     },
+     {
+      "text": "composer",
+      "at": 21,
+      "meaning": "Alban, the Austrian who wrote the operas Wozzeck and Lulu"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Titanic was finished off by a mass of floating ice, and Alban Berg was the Austrian composer of Wozzeck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Titanic"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +623,43 @@
     "text": "Money sure to be mentioned in officer's dramatic conversion",
     "enumeration": "10"
    },
-   "solution": "BRASSBOUND"
+   "solution": "BRASSBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mentioned in officer's dramatic conversion",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "BRASS",
+       "note": "brass is British slang for money"
+      },
+      {
+       "words": "sure to be",
+       "at": 6,
+       "gives": "BOUND",
+       "note": "sure to be, as in sure to be late, is bound to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash is certain to come up in the tale of an officer's sudden change of faith.",
+     "walkthrough": "The 'dramatic conversion' is a stage play: Bernard Shaw's Captain Brassbound's Conversion.",
+     "definitionFit": "Shaw's play Captain Brassbound's Conversion has this name in its title, the captain being the officer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dramatic"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,10 +670,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "Topping way to silence: Bill's enemies",
+    "text": "Topping way to silence Bill's enemies",
     "enumeration": "10"
    },
-   "solution": "GUILLOTINE"
+   "solution": "GUILLOTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topping way to silence Bill's enemies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Topping way to silence Bill's enemies",
+       "at": 0,
+       "note": "topping is cutting off a head, and the Bill is one before Parliament, whose opponents are silenced when debate is cut short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a splendid scheme for shutting up the people who hate Bill.",
+     "definitionFit": "It beheads people, and in Parliament it is the motion that limits debate so a bill's opponents cannot talk on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Topping"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +715,54 @@
     "text": "The feller could maybe rumble a knave",
     "enumeration": "10"
    },
-   "solution": "LUMBERJACK"
+   "solution": "LUMBERJACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The feller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could maybe",
+         "at": 11,
+         "note": "expresses possibility: the letters might be put another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rumble",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a knave",
+       "at": 30,
+       "gives": "JACK",
+       "note": "the knave in a pack of cards is the jack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "That chap might be able to see through a rogue.",
+     "walkthrough": "'Feller' looks like a casual 'fellow', but it is one who fells. 'Could maybe' signals the anagram of RUMBLE, giving LUMBER.",
+     "definitionFit": "A worker who cuts down trees fells them for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feller"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,10 +773,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dearchild from Dublin gives a pound to Anna at Holyhead",
+    "text": "Dear child from Dublin gives a pound to Anna at Holyhead",
     "enumeration": "7"
    },
-   "solution": "ALANNAH"
+   "solution": "ALANNAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dear child from Dublin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "words": "pound",
+       "at": 31,
+       "gives": "L",
+       "note": "L stands for a pound sterling, from the Latin libra"
+      },
+      {
+       "words": "Anna",
+       "at": 40,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 52,
+         "note": "Holyhead, the Welsh ferry port for Dublin, split as 'Holy head': the head, or first letter, of 'Holy'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Holy",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweet child off the Dublin ferry hands Anna some money at the Welsh port.",
+     "walkthrough": "Holyhead is the Welsh port where Dublin ferries land; here it is read as the head of 'Holy'.",
+     "definitionFit": "It is an Irish term of endearment, from the Gaelic for 'O child'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Holyhead"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +845,64 @@
     "text": "Gets added to bill on island at start of summer",
     "enumeration": "8"
    },
-   "solution": "ACCRETES"
+   "solution": "ACCRETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets added",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down entry, one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bill",
+       "at": 14,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to AC"
+      },
+      {
+       "words": "island",
+       "at": 22,
+       "gives": "CRETE",
+       "note": "Crete is a Greek island"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at start of",
+         "at": 29,
+         "note": "points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "summer",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extra charge appears on a holiday island's bill as the season opens.",
+     "definitionFit": "Both describe something joining on, so that a mass grows bit by bit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +916,30 @@
     "text": "Fisherman's kiss ?",
     "enumeration": "7"
    },
-   "solution": "SMACKER"
+   "solution": "SMACKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fisherman's",
+      "at": 0,
+      "meaning": "someone who sails in a smack, a small fishing boat"
+     },
+     {
+      "text": "kiss",
+      "at": 12,
+      "meaning": "a loud, hearty one on the lips"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A smack is a fishing boat, so a person who works on one could take this name, and it is slang for a noisy kiss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fisherman's"
+    }
+   }
   },
   {
    "number": 18,
@@ -321,8 +950,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Composition in harmony with + The Ring \"?",
+    "text": "Composition in harmony with \"The Ring\"?",
     "enumeration": "8"
+   },
+   "solution": "CONCERTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "harmony",
+       "at": 15,
+       "gives": "CONCERT",
+       "note": "harmony or agreement is concert, as in working in concert"
+      },
+      {
+       "words": "The Ring",
+       "at": 29,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music fits well with Wagner's opera cycle.",
+     "walkthrough": "'The Ring' suggests Wagner's operas but is only a letter shaped like one.",
+     "definitionFit": "It is a musical work for a solo instrument and orchestra."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -337,7 +1002,42 @@
     "text": "River hold-up causing public fury",
     "enumeration": "7"
    },
-   "solution": "BARRAGE"
+   "solution": "BARRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River hold-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "public",
+       "at": 22,
+       "gives": "BAR",
+       "note": "in a British pub, the public is the public bar, the plainer drinking room"
+      },
+      {
+       "words": "fury",
+       "at": 29,
+       "gives": "RAGE",
+       "note": "fury is rage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delays on the river make everyone angry.",
+     "walkthrough": "The 'hold-up' is not a delay or a robbery: it holds up the water.",
+     "definitionFit": "It is a dam-like structure built across a river to hold back its water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "public"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1057,41 @@
      }
     ]
    },
-   "solution": "SECONDRATE"
+   "solution": "SECONDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lower-class",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To support",
+       "at": 0,
+       "gives": "SECOND",
+       "note": "to support a motion in a debate is to second it"
+      },
+      {
+       "words": "standard charge",
+       "at": 11,
+       "gives": "RATE",
+       "note": "a standard charge is a rate, such as so much an hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is vulgar to be in favour of everyone paying the same fee.",
+     "definitionFit": "Both describe something of inferior quality, below the top grade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lower-class"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1105,34 @@
     "text": "All-encompassing intelligence?",
     "enumeration": "4"
    },
-   "solution": "NEWS"
+   "solution": "NEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All-encompassing intelligence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All-encompassing intelligence?",
+       "at": 0,
+       "note": "intelligence is information received, and 'all-encompassing' puns on the compass, whose four points supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Intelligence can mean fresh information, and the initials of north, east, west and south take in the whole compass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "intelligence"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,6 +1145,35 @@
    "clue": {
     "text": "Ladies who may have grass in the front and weeds at the back",
     "enumeration": "6"
+   },
+   "solution": "WIDOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ladies who may have grass in the front and weeds at the back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ladies who may have grass in the front and weeds at the back",
+       "at": 0,
+       "note": "no gardens: 'grass' can come in front of the word, for wives whose husbands are away, and 'weeds', mourning clothes, can follow it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some women have neat front lawns but neglected back gardens.",
+     "definitionFit": "A grass widow's husband is away, and widow's weeds are mourning clothes, so the word takes grass before and weeds after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weeds"
+    }
    }
   },
   {
@@ -398,7 +1188,43 @@
     "text": "Catch by chance what is said on our side",
     "enumeration": "8"
    },
-   "solution": "OVERHEAR"
+   "solution": "OVERHEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch by chance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "OVERHEAR",
+     "indicators": [
+      {
+       "text": "what is said",
+       "at": 16,
+       "note": "something said is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on our side",
+       "at": 29,
+       "gives": "OVERHERE",
+       "note": "on our side, not theirs, is over here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone accidentally picks up talk among our own team.",
+     "definitionFit": "To pick up someone's words by accident is to catch them without meaning to listen."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,10 +1235,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "These viewers are heard to in agreement",
+    "text": "These viewers are heard to be in agreement",
     "enumeration": "4"
    },
-   "solution": "EYES"
+   "solution": "EYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These viewers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYES",
+     "indicators": [
+      {
+       "text": "are heard",
+       "at": 14,
+       "note": "what is heard is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be in agreement",
+       "at": 24,
+       "gives": "AYES",
+       "note": "those who agree vote yes, and in Parliament are the ayes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television audience is said to share one opinion.",
+     "definitionFit": "They are the organs people see with, so they do the viewing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "viewers"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,10 +1286,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Port swallowed by unnamed Greek, poet",
+    "text": "Port swallowed by unnamed Greek poet",
     "enumeration": "8"
    },
-   "solution": "ANACREON"
+   "solution": "ANACREON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek poet",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 5,
+       "note": "what is swallowed ends up inside the thing that swallows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unnamed",
+       "at": 18,
+       "gives": "ANON",
+       "note": "anon, short for anonymous, marks an unnamed author"
+      },
+      {
+       "words": "Port",
+       "at": 0,
+       "gives": "ACRE",
+       "note": "Acre is an ancient port in Israel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anonymous Greek writer of verse downs a fortified wine.",
+     "walkthrough": "'Port' looks like a drink but is a harbour town; 'swallowed by' puts it inside the word for 'unnamed'.",
+     "definitionFit": "He wrote lyric verse about love and wine in the sixth century BC."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,10 +1342,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "Nervous irritation (unnecessary if ship' comes alongside- side)",
+    "text": "Nervous irritation (unnecessary if ship comes alongside)",
     "enumeration": "6"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nervous irritation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if",
+       "at": 32,
+       "note": "sets a condition: the longer word appears only once something extra is added, so take that off"
+      },
+      {
+       "text": "comes alongside",
+       "at": 40,
+       "note": "something drawn up at the side makes the longer word, so it must be taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unnecessary",
+       "at": 20,
+       "gives": "NEEDLESS",
+       "note": "unnecessary means needless"
+      },
+      {
+       "words": "ship",
+       "at": 35,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor feels jitters that would vanish if another vessel drew up.",
+     "walkthrough": "'If' and 'comes alongside' work in reverse: adding SS to the answer would give NEEDLESS, so here SS comes off.",
+     "definitionFit": "In informal British use it is a feeling of edginess or annoyance, as before a contest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ship"
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1412,45 @@
      }
     ]
    },
-   "solution": "STEAKHOUSE"
+   "solution": "STEAKHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restaurant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STEAKHOUSE",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 11,
+       "note": "something said is judged by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "better accommodation",
+       "at": 24,
+       "gives": "STAKEHOUSE",
+       "note": "a better is one who bets, putting up a stake, so a better's lodging might be a stake house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant is rumoured to have superior rooms.",
+     "walkthrough": "'Better' is not 'superior' but a person who bets. 'Said' signals that the bettor's lodging is heard, not spelt.",
+     "definitionFit": "It is an eating place that specialises in grilled beef."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
+   }
   }
  ]
 }
